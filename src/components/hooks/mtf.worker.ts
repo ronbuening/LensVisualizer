@@ -95,6 +95,11 @@ function* stationSteps(request: AnalysisRequest, job: MtfJob, cache: MtfJobCache
   throw new Error("No zoom field candidates");
 }
 
+/** The engine throws an `MtfErrorCode` as a RangeError, sent as it is; any other failure keeps its class name. */
+function errorText(error: unknown): string {
+  return error instanceof RangeError ? error.message : String(error);
+}
+
 function pump(): void {
   const job = active;
   if (!job) return;
@@ -123,7 +128,7 @@ function pump(): void {
     }
   } catch (error) {
     if (active === job) active = null;
-    post({ type: "error", id: job.id, error: String(error) });
+    post({ type: "error", id: job.id, error: errorText(error) });
   }
 }
 
@@ -165,6 +170,6 @@ self.onmessage = (event: MessageEvent<MtfWorkerRequest>) => {
     };
     pump();
   } catch (error) {
-    post({ type: "error", id: message.id, error: String(error) });
+    post({ type: "error", id: message.id, error: errorText(error) });
   }
 };

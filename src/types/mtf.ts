@@ -1,5 +1,10 @@
 /** Explicit inputs and serializable outputs for simulated, image-space lens MTF. */
-import type { FiniteConjugate } from "./optics.js";
+import type {
+  FiniteConjugate,
+  RefractiveIndexReferenceLine,
+  SourceOmission,
+  CorrectedSourceErratum,
+} from "./optics.js";
 
 /** One aperture or zoom station in a UI sweep; null reserves a pending or withheld point. */
 export interface MtfSweepSample {
@@ -10,7 +15,7 @@ export interface MtfSweepSample {
   edge?: MtfResult["sweepEdge"];
   stationFieldReference?: boolean;
   limitations?: readonly MtfDataLimitation[];
-  notes?: readonly string[];
+  notes?: readonly MtfNote[];
   blocked?: boolean;
   error?: string;
   result: MtfResult | null;
@@ -99,12 +104,115 @@ export interface MtfSpectralLine {
   weight: number;
 }
 
+/** Why one element's glass data cannot supply indices across the spectrum. */
+export type MtfGlassGap =
+  | { class: "high-vd-no-partial"; reference: RefractiveIndexReferenceLine; vd: number }
+  | { class: "e-line-no-catalog" | "no-abbe" | "unusable-measured-span" };
+
+/** Statements about a request or a result that need no values. */
+export type MtfPlainNoteCode =
+  | MtfUnsupportedPathReason
+  /* Refused requests. */
+  | "active-movement"
+  | "folded-diffraction"
+  | "obstructed-diffraction"
+  | "both-geometric"
+  | "folded-finite-distance"
+  | "finite-station-required"
+  | "documented-station-required"
+  | "invalid-wavelength"
+  | "invalid-request"
+  | "focus-mode-required"
+  | "unknown-method"
+  | "unverified-scale"
+  | "mixed-references"
+  /* What the model assumes. */
+  | "authored-simulation"
+  | "circular-iris"
+  | "excluded-effects"
+  | "convergence-scope"
+  | "isotropic-point"
+  | "references-converted"
+  | "cdf-estimate"
+  | "photopic-estimate"
+  | "catalog-proxies"
+  | "folded-shift-sign"
+  | "geometric-method"
+  | "diffraction-method"
+  /* One field's outcome. */
+  | "waiting"
+  | "converged"
+  | "unconverged"
+  | "no-frequency-in-band"
+  | "phase-unresolved"
+  | "second-comparison-needed"
+  | "no-chief-ray"
+  | "no-field-reference"
+  | "no-chief-ray-at-height"
+  | "no-rays-at-height"
+  | "too-little-pupil"
+  | "launch-plane-sampling"
+  | "chief-ray-clipped"
+  | "open-border";
+
+/**
+ * One statement about an MTF request or result: a code and the values its sentence needs. The engine runs in a worker,
+ * which cannot see the page's language, so `mtfNoteText` holds the sentences.
+ */
+export type MtfNote =
+  | { code: MtfPlainNoteCode }
+  | { code: "spectrum-unavailable" | "spectrum-fallback"; spectrum: MtfSpectrum; gap: MtfGlassGap }
+  /** Glasses whose dispersion is estimated; `partialLine` of them have measured indices but no g index. */
+  | {
+      code: "dispersion-estimated" | "glasses-estimated";
+      glasses: number;
+      partialLine: number;
+      references: RefractiveIndexReferenceLine[];
+    }
+  | { code: "cylindrical-image" | "curved-image"; radiusMm: number }
+  | { code: "scale"; designMm: number; marketingMm: number }
+  | { code: "single-line-estimate"; wavelengthNm: number }
+  /** Samples no ray could be aimed at, by reason; `chief` is set when the stop-centre ray failed too. */
+  | {
+      code: "aim-failed";
+      cells: number;
+      wavelengthNm: number;
+      samples: Partial<Record<MtfAimFailure, number>>;
+      chief: MtfAimFailure | null;
+    }
+  | { code: "outside-model" | "outside-annulus"; edgeHeightMm: number }
+  /** `errorBound` limits the MTF error from the omitted flux; null for diffraction, which has no bound. */
+  | {
+      code: "unresolved-samples";
+      samples: number;
+      inBeam: number;
+      fluxFraction: number;
+      errorBound: number | null;
+      folded: boolean;
+    }
+  | { code: "too-much-unresolved"; inBeam: number; fluxFraction: number }
+  | { code: "samples-off-beam" | "off-path"; samples: number }
+  | { code: "straddling-pairs"; share: number }
+  | { code: "phase-undersampled" | "phase-unconfirmed"; frequency: number }
+  | { code: "no-finer-curve"; gridSize: number; failedSize: number; failure: MtfNote[] };
+
+/** Why no ray could be aimed at a pupil sample; the aimer's `AimedPupilUnaimedReason`. */
+export type MtfAimFailure = "aim-not-converged" | "stop-unreachable" | "trace-failed";
+
+/** Failures of a calculation that the reader can act on; any other error keeps its own text. */
+export type MtfErrorCode =
+  | "held-plane-not-finite"
+  | "held-plane-outside-legs"
+  | "held-plane-before-last-surface"
+  | "worker-failed";
+
 export interface MtfSupport {
   available: boolean;
   reason: MtfUnavailableReason | null;
   /** All applicable unsupported-path prerequisites in stable display order; absent for other results. */
   pathReasons?: readonly MtfUnsupportedPathReason[];
-  message: string;
+  /** What the result is, or every reason there is none. */
+  message: MtfNote[];
   referenceWavelengthNm: number;
   /**
    * Trace with anchored per-wavelength indices instead of the authored reference indices:
@@ -114,7 +222,7 @@ export interface MtfSupport {
   /** Actual wavelengths used, reference line first; incident weights precede throughput normalization. */
   spectralLines: MtfSpectralLine[];
   conjugate?: FiniteConjugate;
-  limitations: string[];
+  limitations: MtfNote[];
 }
 
 /** Image-height axis shared by every field of one result. */
@@ -167,26 +275,48 @@ export interface MtfAxialVignetting {
 }
 
 /** What a lens's data lacks for the chart on screen; see `assessMtfDataLimitations`. */
-export type MtfDataLimitationKind =
-  | "reference-only"
-  | "estimated-dispersion"
-  | "image-plane"
-  | "short-field"
-  | "scale"
-  | "incomplete-prescription"
-  | "estimated-apertures"
-  | "source-erratum"
-  | "source-inconsistent"
-  | "folded-model"
-  | "traced-scale";
+export type MtfDataLimitationKind = MtfDataLimitationFacts["kind"];
 
-/** One data gap or note, worded for the reader of the chart it qualifies. */
-export interface MtfDataLimitation {
-  kind: MtfDataLimitationKind;
-  text: string;
+/** What each kind of data limitation says about the lens; `mtfLimitationText` holds the sentences. */
+export type MtfDataLimitationFacts =
+  | { kind: "reference-only"; spectrum: MtfSpectrum; gap: MtfGlassGap; referenceWavelengthNm: number }
+  | {
+      kind: "estimated-dispersion";
+      spectrum: MtfSpectrum;
+      /** Names of the estimated elements, with a mounted converter's listed apart. */
+      lensElements: string[];
+      converterElements: string[];
+      converterMounted: boolean;
+      /** Estimated elements that have measured red/blue indices but no g index. */
+      partialLine: number;
+      glasses: number;
+      references: RefractiveIndexReferenceLine[];
+    }
+  /** Paraxial focus minus the authored plane, in mm. */
+  | { kind: "image-plane"; offsetMm: number; refocused: boolean }
+  | {
+      kind: "short-field";
+      edgeHeightMm: number;
+      referenceHeightMm: number;
+      uncharted: number;
+      fields: number;
+      annular: boolean;
+    }
+  | { kind: "scale"; designMm: number; marketingMm: number }
+  | { kind: "incomplete-prescription"; omissions: readonly SourceOmission[] }
+  | { kind: "estimated-apertures"; measured: boolean }
+  | { kind: "source-erratum"; errata: readonly CorrectedSourceErratum[] }
+  | { kind: "source-inconsistent"; notes: string[] }
+  | { kind: "folded-model"; disc: { label: string; radiusMm: number } | null; innerRadiusMm: number | null }
+  | { kind: "traced-scale"; tracedMm: number; declaredMm: number };
+
+/** One data gap or note that qualifies a chart. */
+export type MtfDataLimitation = MtfDataLimitationFacts & {
   /** True when the chart stays behind the warning until the reader dismisses it; false for a note beside it. */
   blocking: boolean;
-}
+  /** Aperture or focal length the limitation belongs to, in a sweep. */
+  station?: string;
+};
 
 export type MtfFieldStatus = "converged" | "unconverged" | "unavailable" | "pending";
 
@@ -202,9 +332,10 @@ export interface MtfFieldResult {
   tangential: number[];
   status: MtfFieldStatus;
   reason: MtfUnavailableReason | null;
-  message: string;
+  /** What the status means here, in reading order. */
+  message: MtfNote[];
   /** Qualifications that keep a result usable, e.g. pupil samples that could not be aimed or traced. */
-  notes: string[];
+  notes: MtfNote[];
   /**
    * Where the pupil is sampled: `stop`, positions evenly spaced on the real aperture stop (OpticStudio with ray aiming,
    * CODE V); `launch-plane`, equal cells on the launch plane, kept for a field launched from the bounding sphere.

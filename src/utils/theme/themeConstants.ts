@@ -5,9 +5,14 @@
 
 import type { ThemeMode } from "./themePreferences.js";
 import type { HolidayTheme } from "./holidayThemes.js";
+import { msg } from "../../i18n/msg.js";
 
 export const THEME_ICON: Record<ThemeMode, string> = { auto: "◑", dark: "🌙", light: "☀️" };
-export const THEME_LABEL: Record<ThemeMode, string> = { auto: "AUTO", dark: "DARK", light: "LIGHT" };
+export const THEME_LABEL: Record<ThemeMode, string> = {
+  auto: msg("common.theme.auto"),
+  dark: msg("common.theme.dark"),
+  light: msg("common.theme.light"),
+};
 
 /**
  * Icon + label for the theme toggle's current slot. On a holiday the "auto" slot

@@ -289,6 +289,7 @@ const LENS_DATA = {
       R: 80.11,
       d: 9.67,
       sd: 21.3,
+      clearSd: 20.75, // JP 2020-038295 A, Example 2, S1 D = 41.50 mm. Inferred optical extent on G1.
       medium: 1,
       asphere: {
         K: 0,
@@ -404,6 +405,11 @@ const LENS_DATA = {
     nominalFNumber: 1.25,
     fStops: [1.25, 1.4, 1.8, 2, 2.5, 2.8, 4, 5.6, 8, 11, 16],
     blades: 10,
+  },
+
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source defines back focus as an air-equivalent length and lists no plate.",
   },
 
   /* ── Group and doublet annotations ── */

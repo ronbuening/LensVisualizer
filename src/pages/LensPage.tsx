@@ -23,11 +23,14 @@ import {
   lensDisplaySubtitle,
   lensLiteratureSource,
   lensPatentAttribution,
-  patentExampleSuffix,
   SITE_URL,
 } from "../utils/catalog/lensMetadata.js";
 import { breadcrumbJsonLd } from "../utils/seo/structuredData.js";
 import { textRun } from "../utils/text.js";
+import { msg } from "../i18n/msg.js";
+import { elementTypeTerm } from "../i18n/elementTerms.js";
+import { exampleSuffix, specTerm } from "../i18n/lensTerms.js";
+import { ENGLISH_CONTENT_LANG } from "../i18n/pageLocale.js";
 
 const CONTENT_STYLE: React.CSSProperties = {
   maxWidth: 960,
@@ -80,8 +83,8 @@ export default function LensPage() {
         jsonLd={[
           lensJsonLd(lens, slug),
           breadcrumbJsonLd([
-            { name: "Home", url: SITE_URL },
-            { name: "Makers", url: `${SITE_URL}/makers` },
+            { name: msg("nav.home"), url: SITE_URL },
+            { name: msg("nav.makers"), url: `${SITE_URL}/makers` },
             { name: maker.display, url: `${SITE_URL}/makers/${maker.slug}` },
             { name: lens.name, url: lensCanonicalURL(slug) },
           ]),
@@ -94,11 +97,11 @@ export default function LensPage() {
           <div style={CONTENT_STYLE}>
             <nav style={NAV_STYLE}>
               <Link to="/" style={NAV_LINK_STYLE}>
-                Home
+                {msg("nav.home")}
               </Link>
               <span>{" / "}</span>
               <Link to="/lenses/" style={NAV_LINK_STYLE}>
-                Lenses
+                {msg("nav.lenses")}
               </Link>
               <span>{" / "}</span>
               <Link to={`/makers/${maker.slug}/`} style={NAV_LINK_STYLE}>
@@ -116,7 +119,7 @@ export default function LensPage() {
                     <PatentNumberLink patentNumber={patentAttribution.patentNumber} color="#7ec8e3" />
                     <span>
                       {textRun(
-                        patentExampleSuffix(patentAttribution.example),
+                        exampleSuffix(patentAttribution.example).text,
                         patentAttribution.authors.length > 0 && ` — ${patentAttribution.authors.join(", ")}`,
                       )}
                     </span>
@@ -132,9 +135,11 @@ export default function LensPage() {
             {lens.catalog.specs && lens.catalog.specs.length > 0 && (
               <table style={SPEC_TABLE_STYLE}>
                 <tbody>
-                  {lens.catalog.specs.map((spec, i) => (
+                  {lens.catalog.specs.map(specTerm).map(({ text, lang }, i) => (
                     <tr key={i}>
-                      <td style={TD_STYLE}>{spec}</td>
+                      <td lang={lang} style={TD_STYLE}>
+                        {text}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -143,40 +148,50 @@ export default function LensPage() {
 
             {lens.focus.description && (
               <section style={{ marginBottom: "1rem" }}>
-                <h2 style={{ fontSize: "0.95rem", fontWeight: 600, marginBottom: "0.25rem" }}>Focus Mechanism</h2>
-                <p style={{ fontSize: "0.8rem", color: "#ccc", lineHeight: 1.5 }}>{lens.focus.description}</p>
+                <h2 style={{ fontSize: "0.95rem", fontWeight: 600, marginBottom: "0.25rem" }}>
+                  {msg("pages.lens.focusMechanism")}
+                </h2>
+                <p lang={ENGLISH_CONTENT_LANG} style={{ fontSize: "0.8rem", color: "#ccc", lineHeight: 1.5 }}>
+                  {lens.focus.description}
+                </p>
               </section>
             )}
 
             {lens.elements && lens.elements.length > 0 && (
               <section style={{ marginBottom: "1rem" }}>
                 <h2 style={{ fontSize: "0.95rem", fontWeight: 600, marginBottom: "0.5rem" }}>
-                  {textRun(
-                    "Optical Elements (",
-                    lens.catalog.elementCount ?? lens.elements.length,
-                    " physical",
-                    lens.catalog.elementCount !== undefined && lens.catalog.elementCount !== lens.elements.length
-                      ? `; ${lens.elements.length} modeled media`
-                      : "",
-                    ")",
-                  )}
+                  {lens.catalog.elementCount !== undefined && lens.catalog.elementCount !== lens.elements.length
+                    ? msg("pages.lens.elementsModeled", {
+                        count: lens.catalog.elementCount,
+                        media: lens.elements.length,
+                      })
+                    : msg("pages.lens.elements", { count: lens.elements.length })}
                 </h2>
                 <table style={SPEC_TABLE_STYLE}>
                   <thead>
                     <tr>
-                      <th style={{ ...TD_STYLE, fontWeight: 600, fontSize: "0.75rem" }}>Element</th>
-                      <th style={{ ...TD_STYLE, fontWeight: 600, fontSize: "0.75rem" }}>Type</th>
-                      <th style={{ ...TD_STYLE, fontWeight: 600, fontSize: "0.75rem" }}>Glass</th>
+                      <th style={{ ...TD_STYLE, fontWeight: 600, fontSize: "0.75rem" }}>{msg("pages.lens.element")}</th>
+                      <th style={{ ...TD_STYLE, fontWeight: 600, fontSize: "0.75rem" }}>{msg("pages.lens.type")}</th>
+                      <th style={{ ...TD_STYLE, fontWeight: 600, fontSize: "0.75rem" }}>{msg("pages.lens.glass")}</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {lens.elements.map((el) => (
-                      <tr key={el.id}>
-                        <td style={TD_STYLE}>{el.name || el.label}</td>
-                        <td style={TD_STYLE}>{el.type}</td>
-                        <td style={TD_STYLE}>{el.glass || "—"}</td>
-                      </tr>
-                    ))}
+                    {lens.elements.map((el) => {
+                      const type = elementTypeTerm(el.type);
+                      return (
+                        <tr key={el.id}>
+                          <td lang={ENGLISH_CONTENT_LANG} style={TD_STYLE}>
+                            {el.name || el.label}
+                          </td>
+                          <td lang={type.lang} style={TD_STYLE}>
+                            {type.text}
+                          </td>
+                          <td lang={ENGLISH_CONTENT_LANG} style={TD_STYLE}>
+                            {el.glass || "—"}
+                          </td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </section>
@@ -184,7 +199,9 @@ export default function LensPage() {
 
             {teleconverters.length > 0 && (
               <section style={{ marginBottom: "1rem" }}>
-                <h2 style={{ fontSize: "0.95rem", fontWeight: 600, marginBottom: "0.25rem" }}>Teleconverters</h2>
+                <h2 style={{ fontSize: "0.95rem", fontWeight: 600, marginBottom: "0.25rem" }}>
+                  {msg("nav.teleconverters")}
+                </h2>
                 <p style={{ fontSize: "0.8rem", color: "#ccc", lineHeight: 1.5 }}>
                   {teleconverters.map((teleconverter, index) => (
                     <span key={teleconverter.key}>
@@ -200,10 +217,10 @@ export default function LensPage() {
 
             {hasAnalysis && (
               <section style={{ marginBottom: "1rem" }}>
-                <h2 style={{ fontSize: "0.95rem", fontWeight: 600, marginBottom: "0.5rem" }}>Analysis</h2>
-                <p style={{ fontSize: "0.8rem", color: "#999" }}>
-                  Detailed analysis available in the interactive viewer above.
-                </p>
+                <h2 style={{ fontSize: "0.95rem", fontWeight: 600, marginBottom: "0.5rem" }}>
+                  {msg("pages.lens.analysis")}
+                </h2>
+                <p style={{ fontSize: "0.8rem", color: "#999" }}>{msg("pages.lens.analysisNote")}</p>
               </section>
             )}
           </div>

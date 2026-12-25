@@ -168,3 +168,32 @@ The native Eq. 1 raster prints numerator 1/R without H², plus A2H². No selecte
 Surface/image-circle checks pass; 65/65 infinity aperture/field checks pass. Geometry-identical clone difference 0; all 1,365 contour states have 19 connected/closed/finite paths, zero renderer trim. Actual final SVGs compared with native Fig. 1; physical CG traced/hidden. Focus 0→1 has zero position/iris change, so no actual finite-focus coverage is claimed. Current iris 13.202218/14.889121/15.968497 gives paraxial F2.06; real collimated 2.110866/2.144038/2.166898 is distinct from old nominal-input stop heights 13.545413/15.554651/16.905398.
 
 Collimated 65 × 3 × 97 grid: 18,915 rays, axial/chief clear, 2,779 ordinary clips, 659 bounded cap misses (609 first/50 next), zero seed/unexplained/unaimed failures. Source 21.64 endpoint grid: 873 rays, axial/chief clear, 131 clips, 28 bounded misses (24 first/four next). Worst illustrative post-CG infinity residual −0.451194 mm at zoom 0.265625 retained. Source fidelity, sampled runtime and production correlation remain separate; L17/bonded-margin, AP/CG-aperture, finite-focus and material limitations are public in the [analysis](CanonRF2870mmf2L.analysis.md).
+
+## 2026-12-22 — S22, defer
+
+JP 2020-118807 A, Example A. AP is a flare diaphragm. The recorded Figure 1 tips at 450 and 702–703 px about
+576 at 8.70 px/mm support 14.5 ± 0.6 mm at wide. The −2.59 mm interval puts it beyond the S23 vertex, so only
+the air crossings count. At 90% field, lower 30 lp/mm rises .489 → .548 at wide and .472 → .507 at 50 mm. At
+tele the same mask rejects 24/448 axial cells. Holding the original +51.681 µm focus gives .573 → .673 there,
+versus .677 after refocusing. A 15.1 mm opening clears the sampled tele axis. Require a tele dimension or
+mechanical schedule before applying the wide estimate.
+
+The wide-end 14.5 mm trial at infinity changes the 21.63 mm corner pupil fraction from 0.445 to 0.413 and
+relative illumination from 0.304 to 0.284. These are wide-open sensitivities. The positions come from the
+existing transcription or section readings. No fresh scan measurement was available.
+
+## 2026-12-22 — S22 source check
+
+[JP 2020-118807 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP002020118807A), Fig. 1
+and Example A (printed pp. 17, 29). AP about 14.5 mm at wide. D22 is −2.59 mm. AP follows S23 on L4, crossing
+the vertex but clear of the tip of the glass. In a 420 px wide crop the opposed tips are about 174 px apart.
+The S23–34 span is 223 px for 37.13 mm. Allow ±0.6 mm and unknown zoom variation. The 14.5 mm trial rejects 24
+of 448 axial cells at tele. A single wide section cannot establish the schedule.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2020118807A.pdf`, Example A, PDF page 18.
+- The source tabulates all three infinity states. The focal lengths match (28.9 / 50 / 67.9 mm).
+- The zoom gaps after S5, S13A and S34 match the print at every station.
+- The gap after S21 is the printed spacing less a constant 2.590 mm.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

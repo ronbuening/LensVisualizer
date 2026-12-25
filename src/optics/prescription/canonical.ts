@@ -20,6 +20,7 @@ import type { AsphericCoefficients } from "../../types/asphericSchema.js";
 import type { FocusV2Input } from "../../types/lensDataV2.js";
 import type {
   AnnotationData,
+  AirAperture,
   DiffractivePhaseSurface,
   FiniteConjugate,
   LensProjectionConfig,
@@ -36,6 +37,7 @@ import type {
   SemiDiameterSource,
   SurfaceInteraction,
 } from "../../types/optics.js";
+import type { RearPlateIdentity, SensorStackPolicyData, SensorStackSimulation } from "../../types/sensorStack.js";
 import type { ImageFormatId, LensMountId } from "../../utils/catalog/lensTaxonomy.js";
 import { itemPath, memberPath } from "./sourcePaths.js";
 
@@ -71,6 +73,9 @@ export interface CanonicalSurface {
   /** Clear semi-diameter in mm. Absent only on a stop whose radius the engine derives or takes from a schedule. */
   sd?: number;
   innerSd?: number;
+  /** Effective radius at the exact hit, independent of the drawn cap. */
+  clearSd?: number;
+  airAperture?: AirAperture;
   rimCutDepthMm?: number;
   rimCutDepthSource?: string;
   rimExtensionSd?: number;
@@ -128,6 +133,8 @@ export interface CanonicalRearPlate {
   gapAfterMm: number;
   sd?: number;
   source?: string;
+  /** What the plate physically is; metadata outside every trace. */
+  identity?: RearPlateIdentity;
 }
 
 /* ── States ── */
@@ -363,6 +370,8 @@ export interface CanonicalLens {
   opticalPath?: OpticalPathData;
   perspectiveControl?: PerspectiveControlConfig;
   rearPlates?: CanonicalRearPlate[];
+  /** Reviewed relation to camera sensor glass; metadata outside every trace. */
+  sensorStack?: SensorStackPolicyData;
   imageSurface?: ResolvedImageSurfaceData;
   groups?: AnnotationData[];
   doublets?: AnnotationData[];
@@ -525,6 +534,8 @@ export interface IngestedPrescription<Prescription extends CanonicalPrescription
   provenance: CanonicalProvenance;
   /** Composition identity and plate placement, outside authored prescription semantics. */
   attachedTeleconverter?: LensData["attachedTeleconverter"];
+  /** What a simulated camera stack did to the source prescription; absent on every source prescription. */
+  sensorStackSimulation?: SensorStackSimulation;
 }
 
 /**

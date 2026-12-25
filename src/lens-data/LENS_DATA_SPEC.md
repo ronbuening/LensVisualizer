@@ -1,6 +1,6 @@
 # Lens Data Specification
 
-Reference for writing `*.data.ts` lens files in `src/lens-data/`, in lens-data format V2.1 (`schema: 2`). The sections
+Reference for writing `*.data.ts` lens files in `src/lens-data/`, in lens-data format V2.3 (`schema: 2`). The sections
 follow the order a file is written in. Teleconverters have their own spec,
 [TELECONVERTER_DATA_SPEC.md](TELECONVERTER_DATA_SPEC.md); the optional `*.analysis.md` companion follows
 [LENS_ANALYSIS_SPEC.md](LENS_ANALYSIS_SPEC.md).
@@ -28,6 +28,8 @@ between spec revisions requires no file changes.
 | --- | --- |
 | V2.0 (2026-10-16) | Baseline as of 2026-10-16, including [rear plates](#rear-plates), plus optional fields added in place before V2.1: [rear-plate gap schedules](#rear-plates), [image surfaces](#image-surface), [`source.literature`](#literature-reconstructions-sourceliterature), [`source.issuer`](#patent-metadata-source), [`source.example`](#the-transcribed-example-sourceexample), [`source.omissions`](#surface-definition-omissions-sourceomissions), [`source.sdSource`](#clear-aperture-provenance-sourcesdsource), [`sourceMagnification`](#finite-conjugates-focusconjugates), [`rimCutDepthMm` and `rimCutDepthSource`](#rim-cuts-rimcutdepthmm), [`rimExtensionSd`](#rim-extensions-rimextensionsd), [native sodium D](#elements-elements), [`catalog.closeFocusM.marketing`](#catalog-catalog), a [`[wide, tele]` `aperture.maxFNumber`](#zoom-apertures) and [teleconverter image formats](TELECONVERTER_DATA_SPEC.md#optional). |
 | V2.1 (2026-12-02) | [Finite-only focus](#focus-focus), including fixed focus and [zoom station far distances](#zoom-zoom). |
+| V2.2 (2026-12-22) | [Independent clear apertures](#independent-clear-apertures) on a face or in an air interval. |
+| V2.3 (2026-12-24) | [Rear-plate identities](#rear-plate-identity) and the lens's relation to [sensor glass](#sensor-stack). Both are optional and leave every trace unchanged. |
 
 ## Quick Start
 
@@ -80,8 +82,9 @@ and log format.
 
 - **Camera-side plates** the source prescription lists behind the last lens surface: sensor cover glass and IR-cut /
   low-pass stacks, which sit a few millimetres ahead of the image and stay with the camera when the lens or a
-  teleconverter changes. See [Rear Plates](#rear-plates). A drop-in filter in the lens's own holder is not one of
-  these, even when it is the last glass in the prescription.
+  teleconverter changes. See [Rear Plates](#rear-plates), and state in [`sensorStack`](#sensor-stack) which of them
+  make up the camera's sensor glass. A drop-in filter in the lens's own holder is not one of these, even when it is the
+  last glass in the prescription.
 
 **Do not include:**
 
@@ -104,7 +107,8 @@ Older files may fold a listed rear plate into the last air gap as the air-equiva
 after). New work uses `rearPlates` with source-backed physical gaps and glass values. Where usable plate data is
 missing or the path is unsupported, keep the documented omission and any source-backed spacing conversion; do not
 invent plate parameters. An air-equivalent replacement preserves paraxial propagation, not higher-order or chromatic
-behavior; see [`Omitted Sensor Optics`](../../agent_docs/architecture/optics-engine.md#omitted-sensor-optics).
+behavior; see [`Omitted Sensor Optics`](../../agent_docs/architecture/optics-engine.md#omitted-sensor-optics). Such a
+file states [`sensorStack.source: "airEquivalent"`](#sensor-stack), so a simulation never reads the fold as real air.
 
 ## File Shape
 
@@ -138,6 +142,7 @@ const LENS_DATA = {
   opticalPath: { … },
   perspectiveControl: { … },
   rearPlates: [ … ],
+  sensorStack: { … },
 
   groups: [ … ],
   doublets: [ … ],
@@ -710,7 +715,9 @@ in particular, choose either a rim cut or a rim extension on one face.
 | `R < 0` | Center of curvature to the left. |
 | `R: "flat"` | A flat surface. Ingest also reads a number past `1e10` as flat and keeps the number as provenance; new files write `"flat"`. |
 | `d` | Axial displacement to the next listed surface. Non-negative for ordinary sequential lenses; folded models may use negative values for a return toward object space and `0` for coincident or passive planes. |
-| `sd` | Clear semi-diameter: a hard clip. A ray beyond it is clipped, with no margin. |
+| `sd` | Cap semi-diameter in mm. This is the outer clip unless a rim cut or independent opening limits it further. |
+| `clearSd` | Optional smaller clear radius at the exact surface hit. Leaves the drawn cap and its land intact. |
+| `airAperture` | Optional circular diaphragm in the following sequential air interval. See [Independent clear apertures](#independent-clear-apertures). |
 | `medium` left out | Air after the surface. |
 | `medium: <element id>` | That element's glass after the surface. |
 | `medium: "<media id>"` | That undrawn medium after the surface. |
@@ -855,6 +862,52 @@ as published; do not convert them to aspheric terms or fold diffractive power in
 Surfaces refract by default. `interaction` and `innerSd` are for mirrors, blockers, side-specific behavior, tilted
 planes and annular apertures; they are described with the folded-path model in [Folded Paths](#folded-paths). Leave
 them off ordinary refractive lenses.
+
+### Independent clear apertures
+
+Use `clearSd` when a source distinguishes the useful opening on a face from the physical cap.
+The positive radius in mm must exceed `innerSd` and fit inside both `sd` and any rim cut.
+It applies at the exact curved hit. A flat mask at the vertex can intercept a different ray.
+Keep the blank, rim cut, extension and sag as measured. The primary `STO` has its own aperture rule.
+
+Use `airAperture` for one thin, centered circular diaphragm between consecutive sequential
+surfaces. Put the record on the row that starts the air gap and keep the full vertex-to-vertex
+spacing in `d` or `gaps`. For example, Canon RF 15–35 mm S20 carries the following record.
+
+```ts
+airAperture: {
+  label: "21",
+  from: "current",
+  offsetMm: 3.52,
+  sd: [12.965, 11.245, 10.955],
+},
+```
+
+- Give the aperture a unique source label. It adds no surface index, optical power or optical path.
+- Measure the signed offset from the host vertex (`"current"`) or the following vertex (`"next"`).
+  Positive is imageward. The opening moves with its anchor through focus and zoom.
+- Supply a positive radius in mm or one radius per zoom station in station order. Divide printed
+  diameters by two. Linear interpolation follows the zoom control. Stopping down changes only `STO`.
+- A vertex can project through the opening. Verify that the opaque annulus clears both complete
+  outlines throughout travel, including at intermediate zooms. The validator samples these outlines.
+  A ray encounters the diaphragm only where it crosses its plane in air between the two actual hits.
+  This rule preserves the order of refractions and the nonnegative sequential gap requirement.
+  Check the opaque material all the way from the aperture radius to the outer edge of each
+  adjacent blank. A clear ray at the inner edge can coexist with a collision farther out on a
+  concave face or its flat land. A virtual surface with a tabulated spacing alone supplies no
+  evidence for a physical opening. Keep such trials out of the prescription.
+- Use this form only for an internal air gap in a sequential path. Folded paths, noncircular masks
+  and multiple masks in one gap require separate modeling. A same-index reference without a
+  demonstrated clipping boundary can remain folded into the adjoining air space.
+
+For a documented circular stop in the final air space, a separate flat air-to-air row works
+when the entire plane clears the glass and both spacings are nonnegative. Split the existing
+gap at the source position, use the printed opening radius as `sd` and leave the working iris
+alone. For example, Canon EF-M 15–45 mm S20 to image is 0.20 mm to FS followed by 10.60 mm.
+On a zoom, split the final gap at every station so that the stop keeps its own track, as flare stopper F does on the
+Nikon 18–55mm f/3.5–5.6 G ED II. The system matrix includes this air transfer. The back focal distance still starts at the
+rear lens vertex. Check that the glass, image position and surviving ray intercepts agree
+through travel. Keep any camera-side plates and their physical gaps intact.
 
 ### Rim cuts (`rimCutDepthMm`)
 
@@ -1199,9 +1252,11 @@ focus: {
 - `distanceReference` is the one the source defines (a defining sentence, or an object row whose gap precedes surface 1
   in the surface table). Where the source prints a distance without defining its reference, declare it only when the
   audit below reports `consistent`, meaning the other reference fails or is impossible, and say in `source` that the
-  conjugate audit identified the reference. Other states in the same source table then take that reference. Leave
-  the state undeclared when the source's stated reference and the audit disagree, unless the maintainer has ruled on
-  that source; then declare the ruled reference and say in `source` what the table states and why it is not followed.
+  conjugate audit identified the reference. On a re-solved near row the audit agrees with whichever reading the re-solve
+  used, so make this test on the source's printed focus gaps, with the printed or the re-solved back focus. Other states
+  in the same source table then take that reference. Leave the state undeclared when the source's stated reference and the audit disagree, unless the
+  maintainer has ruled on that source; then declare the ruled reference and say in `source` what the table states and
+  why it is not followed.
   Ruled so far: the Sony `d0` object rows of the FE 12-24mm F2.8 GM, FE 20-70mm F4 G, FE 70-200mm F2.8 GM II and
   FE PZ 16-35mm F4 G patents are object-to-image distances, because every state of each table focuses only that way.
 - `sourceMagnification` is for a tabulated state whose source prints a magnification and no object distance. Give the
@@ -1219,6 +1274,9 @@ focus: {
   the factor in `source`. When the source omits the image spacing at its printed object distance, identify the
   calculated spacing in `source`.
 - Every conjugate also counts as a published state (below).
+- Every certified row is in paraxial focus at its stated distance, except on a lens kept at a deliberate best-focus
+  plane ([Image-Plane Consistency](#image-plane-consistency)).
+  The source's distance is never changed to fit the spacings.
 - Run `npm run audit:finite-conjugates` to check declared distances and focus spacings using paraxial defocus
   wavefront error on the exit-pupil sphere referenced to the authored image plane, at the open physical stop.
   The limit is 25 quarter waves; the millimetre depth uses the cone from the exit-pupil rim to the authored plane
@@ -1230,9 +1288,6 @@ focus: {
   written to 0.01 mm, and has a magnification that rounds to the print.
   The audit is a screen, not proof: on a short or slow lens a wrong distance can stay inside the limit, so read the
   printed value, unit, example and close-focus column against the source as well.
-- Source-rounded prescriptions may keep residual defocus: MTF evaluates the authored image plane by default, reports the
-  axial best-focus shift as a diagnostic, and moves the plane only when the viewer asks. Do not edit the authored image
-  distance to improve simulated MTF.
 
 ### Published Stations
 
@@ -1259,6 +1314,53 @@ station whose rounded source row was re-solved for paraxial consistency is still
 - Do not publish a reconstructed close-focus endpoint, a production minimum-focus distance or a code-solved keyframe.
 - A teleconverter has no stations. A composed host + converter keeps the host's; its focal lengths and f-numbers there
   are computed, not tabulated.
+
+### Image-Plane Consistency
+
+Every authored row (zoom station × focus keyframe) is in paraxial focus on the authored image plane at its own object
+distance. That distance is infinity for keyframe 0 (the far end of `focus.range` on a finite-only lens), the source's
+printed distance and reference for a published near row, and the target it was solved for on an app-derived row.
+`scripts/audit-mtf.mjs --focus` checks the infinity row of every station; it skips folded and finite-only lenses. A
+station is out of focus beyond `MTF_IMAGE_PLANE_DEPTHS` (10) depths of focus, 2λN² at the d line and that station's
+open f-number. Once any station is out, every row of the lens is worked, so its rows stay consistent.
+
+Look for a wrong value before re-solving. Read every row against the page, trace each element and group focal length,
+total length and condition value the source prints, compare its sibling examples, and check where its
+spherical-aberration curve starts. A digit that repairs all of them is a transcription error or a misprint, not
+rounding.
+
+| Cause | Action |
+| --- | --- |
+| Transcription error, or a misprint the source-errata standard isolates | Correct it ([Source errata](#source-errata-sourceerrata)) |
+| Model artefact: a missing water medium, plate, or air the source omits | Fix the structure |
+| Source rounding, or an inconsistency no single value isolates | Re-solve the rows; published rows stay published |
+| Our own residual: solved cams, sampled stations, reconstructed close rows | Re-solve the rows |
+| Deliberate best-focus plane: the source evaluates at it (its own aberration plots, a stated convention), or the real-ray axial best focus (the audit's `bestFocusShiftMm`) lies within 10 depths of the plane at every station. The second ground does not hold where a published near row then fails the conjugate audit | Keep it, and say so in the header |
+| A residual no rounding-sized gap change explains (focus drifting across a zoom against a claimed fixed image plane) | Keep the printed values, add an `unresolved` erratum, and queue the lens in Section G of `agent_docs/sd-audit-queue.md` |
+
+Re-solve air gaps only. Never change radii, glass, aspheres, plates or the image plane, and keep every gap above its
+rim clearance at every row.
+
+- **Infinity rows:** the back-focus gap, which is the air between the last lens surface and the image plane or the first
+  rear plate. Solve it per row where it is a variable gap, and once on a prime. On a zoom whose back focus is one fixed
+  value, move the source's focus mechanism per station instead (the gaps its near rows move, in their own proportions).
+  Solve that one value, balanced over the stations, where the zoom models no focus travel, where another configuration's
+  file shares its infinity gaps, or where it brings every station within 10 depths and moving the mechanism would take
+  the focal lengths further from the printed ones. Where the back-focus solve, or a near row after it, would close a gap
+  below rim clearance, move the focus mechanism at the infinity row as well.
+- **Near rows:** move the focus mechanism at the row's object distance, after carrying the infinity row's back-focus
+  change. A published row whose printed distance contradicts its own spacings keeps the carried change only, and
+  gets an `unresolved` erratum.
+- **Close focus:** `closeFocusM` follows the re-solved close row, and a maker's different figure stays in
+  `catalog.closeFocusM.marketing`. Never certify a re-solved distance the source does not print.
+- **Labels:**
+  - An inline comment on each re-solved value names the printed value: `// printed 36.467; re-solved for paraxial focus`.
+  - The header carries a one-line re-solve note with the before and after values.
+  - `focus.description` and a conjugate's `source` say so where they quote the values.
+  - The `*.audit.md` entry is dated and records the before and after values, the residual, the travel and the EFL
+    change.
+  - A re-solve claims no misprint, so it gets no `source.errata` entry. An `unresolved` entry whose only subject was
+    the residual is removed.
 
 ### Aberration control (`aberrationControl`)
 
@@ -1700,6 +1802,7 @@ rearPlates: [
 | `label` | `string` | | Source designation (`"CG"`, `"FL"`, `"GB"`, `"LPF"`). |
 | `sd` | `number` | | Published clear semi-diameter. Left out, the generated rim never clips rays. |
 | `source` | `string` | | Source citation (publication, example, surface numbers). |
+| `identity` | object | | What the plate physically is; see [below](#rear-plate-identity). Write it on every new plate. |
 
 - The last lens surface's `d` (or its scheduled gap) is the physical gap to the first plate. If the gap from the final
   plate to the image varies with focus or zoom, put its schedule in `gaps` under that plate's rear-face label
@@ -1714,7 +1817,83 @@ rearPlates: [
 - Not with `opticalPath`, non-refracting surfaces or `perspectiveControl`: keep the air-equivalent fold for those
   lenses. A plate ahead of the last lens surface cannot use `rearPlates`, and a drop-in filter in the lens's own holder
   is a drawn element wherever it sits ([Scope: What to Include](#scope-what-to-include)).
-- Do not invent a camera stack: `rearPlates` holds only plates the source lists.
+- Do not invent a camera stack: `rearPlates` holds only plates the source lists. The app can put a camera's glass behind
+  a lens without the file listing it; see [Sensor Stack](#sensor-stack).
+
+### Rear-plate identity
+
+`identity` records what a plate does and whose part it is. The two are separate facts: a housing window belongs to the
+lens and a prism block to the camera, and neither is sensor glass. No trace reads it.
+
+```ts
+identity: {
+  role: "coverGlass",
+  owner: "camera",
+  basis: "stated",
+  evidence: "The patent provides a cover glass CG immediately ahead of the image surface.",
+},
+```
+
+| Field | Values |
+| --- | --- |
+| `role` | Can be sensor glass: `coverGlass`; `lowPassFilter`; `infraredCutFilter`; `sensorStack` (one plate the source uses for cover glass and filters together); `opticalFilter` (a filter whose kind the source does not say). Never sensor glass: `protectiveWindow` (a housing or dust window); `prism` (the plane-parallel equivalent of a prism or beam splitter); `unresolved` (reviewed, and the source does not settle it). |
+| `owner` | `camera`, `lens` or `unknown`. |
+| `basis` | `stated` when the source's text or table names both; `inferred` when they are read from a drawing, a reference sign, a sibling patent or the camera the lens was made for. |
+| `evidence` | One or two sentences in plain English that paraphrase or quote the source, with its paragraph number where that helps, and any conflict left open. The app shows it, so do not refer to files or to this repository. |
+
+- Read the source's words first. Thickness, a table label and the distance from the image settle nothing by themselves:
+  a 1 mm plate can be a lens filter, `FL` can be removable, and a plate 12 mm ahead of the image can still be the
+  camera's.
+- When the text leaves the function or the owner open and nothing else settles it, write `unresolved` or `unknown`.
+  Do not guess.
+- Each plate has its own identity. Three plates labelled together (`FL`) share one evidence sentence only when the
+  source describes them together.
+
+## Sensor Stack
+
+`sensorStack` records how the source prescription relates to the glass ahead of a camera's sensor. The app then knows
+what it may replace when a reader simulates another camera. It never changes the source prescription: without a choice
+by the reader, every page and analysis shows the file as written.
+
+```ts
+rearPlates: [{ label: "FL", thicknessMm: 1.6, …, identity: { role: "opticalFilter", owner: "camera", … } }],
+sensorStack: { source: "assembly", plates: 1 },
+```
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `source` | see below | ✓ | What stands between the last lens surface and the image in the source prescription. |
+| `plates` | `number` | with `"assembly"` | How many trailing `rearPlates` make up the complete assembly. Each needs `owner: "camera"` and a role that can be sensor glass. Plates ahead of them stay in every simulation. |
+| `note` | `string` | without `"assembly"` | What the review rests on, in plain English. |
+| `defaultMount` | mount id | | The mount a simulation starts from on a multi-mount lens. Left out, the reader is asked. |
+| `profile` | profile | | A default for this lens on every mount; see below. |
+| `byMount` | `{ [mountId]: profile }` | | A default for one mount, ahead of `profile` and of the shared default. |
+
+| `source` | Use it when | Simulation |
+| --- | --- | --- |
+| `"assembly"` | The last `plates` rear plates are the source's whole sensor glass. | Replaces them as one unit. |
+| `"air"` | The source lists no sensor glass and its last gap is physical air to the image, checked against its paraxial focus. | Puts the camera's glass into that air. |
+| `"airEquivalent"` | The last gap counts glass as air (t/n), as an "in air" back focus or a hand-made fold does. | Puts the glass in at its true length and places the image plane where the source focuses. |
+| `"unresolved"` | It was reviewed, and the plates or the gap cannot be read with confidence. | Refused, with the reason shown. |
+| `"none"` | No digital sensor stands behind the design: a film-only mount, a film camera with a fixed lens, a camera tube. | Refused, with the reason shown. |
+
+Left out, nobody has reviewed the lens, and it shows its source prescription only. A plain back focus is no evidence
+for `"air"`. Before writing it, check that the source says nothing of a filter or cover glass, that the gap is not
+labelled as an air-converted value, and that the design focuses on its own image plane.
+
+A `profile` or a `byMount` entry is one of three things:
+
+- a string: the id of a shared profile in `src/utils/catalog/sensorStackProfiles.ts`, whose mounts must fit the lens;
+- an object: a profile for this lens alone, `{ name, kind, layers, sources, assumptions? }`, with the layers in order
+  from lens to image, each `{ role, thicknessMm, nd, vd, glass?, gapAfterMm, sd? }`. Give a fixed-lens camera with known
+  sensor glass this form;
+- `null`: no automatic default, although shared ones exist.
+
+Most lenses need neither: the default comes from the mount (`SENSOR_STACK_MOUNT_DEFAULTS`). A lens with an
+`"assembly"` keeps its own plates as its default, because the source designed for them. Never write a stack into a file to
+bring a simulated curve closer to a maker's. How the choices are resolved and traced is in
+[Sensor Stack Simulation](../../agent_docs/architecture/optics-engine.md#sensor-stack-simulation); adding a profile is
+in [Adding a Sensor-Stack Profile](../../agent_docs/adding_a_sensor_stack_profile.md).
 
 ## Image Surface
 
@@ -1869,6 +2048,8 @@ Code: `src/optics/prescription/validate/`.
 | `projection` kind, fields and field-angle bounds | `validateProjection` (`schema.ts`) |
 | `perspectiveControl` ranges, steps and pivot; `catalog.imageFormat` present; not with `opticalPath` | `validatePerspectiveControl` (`schema.ts`), `validateTopLevel` |
 | `rearPlates` field bounds; not with folded paths or `perspectiveControl` | `validateRearPlates` (`schema.ts`) |
+| `rearPlates[].identity` holds its four members with known values | `validateRearPlateIdentity` (`sensorStack.ts`) |
+| `sensorStack` fields; `plates` counts trailing plates that are camera-owned sensor glass and leaves none out ahead of them; `note` present without `"assembly"`; mounts the lens lists; profiles registered for those mounts or complete inline; no profile where no simulation is possible | `validateSensorStackPolicy` (`sensorStack.ts`) |
 | `imageSurface` fields; `R` finite and curved; single-valued out to `sd`; `sd` covers the image circle; clears the last lens surface or rear plate at every authored state of the last gap (a cylinder in its straight direction too); not with `perspectiveControl` | `validateImageSurface` (`imageSurface.ts`) |
 | Labels unique and not reserved; `R`, `d`, `sd` present; `sd` positive; `innerSd` non-negative and below `sd`; `rimCutDepthMm` positive, and not on the stop, an annular or diffractive surface, one with an `interaction` or a folded lens; `rimCutDepthSource` a non-empty string beside a `rimCutDepthMm`; `interaction` enums and normals; `diffractive` only on refracting surfaces; `stopPlacement` only on `STO`; exactly one `STO` | `validateSurfaces` (`schema.ts`) |
 | Element ids unique; `maxSdRatio` ≥ 1; `indexReference`, `apd` and `absorptionCoefficientPerMm` valid; no absorption on folded paths | `validateElements` (`schema.ts`) |
@@ -2423,7 +2604,7 @@ the map below gives each of its fields' V2 paths.
 | teleconverter `minHostFno` | `minHostFNumber` |
 
 Names not listed keep their name and place: `projection`, `opticalPath`, `perspectiveControl`, `rearPlates`,
-`groups`, `doublets`, every element field but `fl` and the span, and every surface field but `nd`, `elemId` and the
+`sensorStack`, `groups`, `doublets`, every element field but `fl` and the span, and every surface field but `nd`, `elemId` and the
 aspheres.
 
 ### V1 conventions an audit may assume

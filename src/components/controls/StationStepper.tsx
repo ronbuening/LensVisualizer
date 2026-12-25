@@ -24,6 +24,9 @@ interface StationStepperProps {
   t: Theme;
   /** Names the group for assistive tech, e.g. "Zoom position". */
   ariaLabel: string;
+  /** Names the step buttons shown for a long station list, e.g. "Previous zoom position". */
+  previousLabel: string;
+  nextLabel: string;
   stations: readonly StationOption[];
   /** Selected station id; null selects nothing and puts the tab stop on the first station. */
   activeId: number | null;
@@ -42,6 +45,8 @@ const STATION_BUTTON_MIN_WIDTH = 44;
 export default function StationStepper({
   t,
   ariaLabel,
+  previousLabel,
+  nextLabel,
   stations,
   activeId,
   onSelect,
@@ -68,13 +73,12 @@ export default function StationStepper({
 
   if (stations.length > MAX_STATION_BUTTONS) {
     const shownIndex = Math.max(activeIndex, 0);
-    const lowerName = ariaLabel.toLowerCase();
     return (
       <div>
         <div role="group" aria-label={ariaLabel} style={toggleGroup(t, { width: "100%" })}>
           <button
             type="button"
-            aria-label={`Previous ${lowerName}`}
+            aria-label={previousLabel}
             disabled={disabled || shownIndex <= 0}
             onClick={() => select(shownIndex - 1)}
             style={{ ...buttonStyle(false), flex: "0 0 36px", borderRight: `1px solid ${t.toggleBorder}` }}
@@ -87,7 +91,7 @@ export default function StationStepper({
           </span>
           <button
             type="button"
-            aria-label={`Next ${lowerName}`}
+            aria-label={nextLabel}
             disabled={disabled || shownIndex >= stations.length - 1}
             onClick={() => select(shownIndex + 1)}
             style={{ ...buttonStyle(false), flex: "0 0 36px", borderLeft: `1px solid ${t.toggleBorder}` }}

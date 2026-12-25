@@ -10,6 +10,7 @@ import buildMeta from "../../generated/client-metadata.json";
 import makerPrefixes from "../../generated/maker-prefixes.json";
 import { canonicalPageUrl, SITE_URL } from "../seo/siteUrls.js";
 import { lensLiteratureSource, lensPatentReference, literatureShortCitation } from "./lensPatentMetadata.js";
+import { msg } from "../../i18n/msg.js";
 
 const SITE_NAME = "Surface & Stop";
 const SOCIAL_IMAGE_PATH = "/branding/social-dark.png";
@@ -81,22 +82,24 @@ function lensSpecSummary(lens: CanonicalLens, maxSpecs = 3): string {
 
 /** Title-case a lens name (e.g., "NIKON NIKKOR Z 50mm f/1.8 S" stays as-is since it's already styled). */
 export function lensPageTitle(lens: CanonicalLens): string {
-  return `${lens.name} — Optical Cross-Section & Ray Tracing | ${SITE_NAME}`;
+  return `${msg("pages.lens.title", { lens: lens.name })} | ${SITE_NAME}`;
 }
 
 /** Generate a meta description from lens specs and patent or literature metadata. */
 export function lensPageDescription(lens: CanonicalLens): string {
   const specStr = lensSpecSummary(lens);
-  const specClause = specStr ? ` (${specStr})` : "";
+  const name = specStr ? `${lens.name} (${specStr})` : lens.name;
   const literature = lensLiteratureSource(lens);
   if (literature) {
-    const base = `${lens.name}${specClause}: optical analysis of the prescription published in ${literatureShortCitation(literature)}, interactive ray tracing, and aberration tools.`;
-    return truncateAtWord(base);
+    const source = literatureShortCitation(literature);
+    return truncateAtWord(msg("pages.lens.descriptionLiterature", { lens: name, source }));
   }
-  const patentRef = lensPatentReference(lens);
-  const patentClause = patentRef ? ` from ${patentRef}` : "";
-  const base = `${lens.name}${specClause}: patent-derived optical analysis${patentClause}, interactive ray tracing, and aberration tools.`;
-  return truncateAtWord(base);
+  const source = lensPatentReference(lens);
+  return truncateAtWord(
+    source
+      ? msg("pages.lens.descriptionPatent", { lens: name, source })
+      : msg("pages.lens.description", { lens: name }),
+  );
 }
 
 /** The work a lens page is based on, for JSON-LD: the source patent or the published literature. */

@@ -15,6 +15,7 @@ import { SUMITA_GLASS_ENTRIES } from "./glassCatalogEntries/sumita.js";
 import { CDGM_GLASS_ENTRIES } from "./glassCatalogEntries/cdgm.js";
 import { NHG_GLASS_ENTRIES } from "./glassCatalogEntries/nhg.js";
 import { LZOS_GLASS_ENTRIES } from "./glassCatalogEntries/lzos.js";
+import { CHANCE_GLASS_ENTRIES } from "./glassCatalogEntries/chance.js";
 import { SPECIAL_GLASS_ENTRIES } from "./glassCatalogEntries/special.js";
 
 export type { GlassEntry } from "./glassCatalogTypes.js";
@@ -130,6 +131,31 @@ const GLASS_CATALOG_SOURCE_ORDER = [
   "N-KZFS5",
   "SF2",
   "N-SK16",
+  "F14",
+  "SF55",
+  "N-K5",
+  "DEDF748278",
+  "PK50",
+  "PK51A",
+  "K4",
+  "BK8",
+  "BAK5",
+  "LAKL12",
+  "LAK31",
+  "LAF9",
+  "LAF13",
+  "BAF50",
+  "BASF10",
+  "BASF13",
+  "BASF51",
+  "SF53",
+  "NBF3",
+  "LAFN21",
+  "BASF52",
+  "BAF4",
+  "LF8",
+  "S-FPM5",
+  "K-VC80",
   "N-KZFS4",
   "N-FK51A",
   "N-SK11",
@@ -801,6 +827,7 @@ const GLASS_CATALOG_ENTRIES_BY_NAME: ReadonlyMap<string, GlassEntry> = new Map(
     ...CDGM_GLASS_ENTRIES,
     ...NHG_GLASS_ENTRIES,
     ...LZOS_GLASS_ENTRIES,
+    ...CHANCE_GLASS_ENTRIES,
     ...SPECIAL_GLASS_ENTRIES,
   ].map((entry) => [entry.name, entry] as const),
 );

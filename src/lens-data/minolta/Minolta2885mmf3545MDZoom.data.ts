@@ -89,7 +89,8 @@ const LENS_DATA = {
   },
 
   // fl: standalone thick-lens focal length in air (mm). Glass: class/equivalent labels from an unseeded
-  // six-catalog search on the patent nd/νd; the patent publishes no spectral data beyond νd.
+  // six-catalog search on the patent nd/νd, plus the discontinued Schott LAK31 on E6 and HOYA NBFD9 on E13; the patent
+  // publishes no spectral data beyond νd.
   elements: [
     {
       id: 1,
@@ -161,7 +162,7 @@ const LENS_DATA = {
       nd: 1.6968,
       vd: 56.5,
       focalLengthMm: 18.24,
-      glass: "H-LaK12 (CDGM) (697565 lanthanum crown; nd-exact, Δνd −0.33; equivalent)",
+      glass: "LAK31 (Schott) (lanthanum crown; Δnd −0.0001, Δνd −0.08; discontinued glass; equivalent)",
       apd: false,
       role: "Biconvex core of the L2 cemented triplet",
       cemented: "T1",
@@ -286,9 +287,9 @@ const LENS_DATA = {
     // (moved from nominalFno) F-numbers retained from the former fixed-iris calibration; printed F3.6 / 4.0 / 4.63.
     // The working radius is derived from the design f-number and held at every station.
     stations: [
-      { focalLengthMm: 28.8, nominalFNumber: 3.637, label: "Wide" },
-      { focalLengthMm: 50, nominalFNumber: 3.967 },
-      { focalLengthMm: 82.5, nominalFNumber: 4.63, label: "Tele" },
+      { focalLengthMm: 28.8, nominalFNumber: 3.637, published: true, label: "Wide" },
+      { focalLengthMm: 50, nominalFNumber: 3.967, published: true },
+      { focalLengthMm: 82.5, nominalFNumber: 4.63, published: true, label: "Tele" },
     ],
     apertureModel: "fixed-iris",
   },

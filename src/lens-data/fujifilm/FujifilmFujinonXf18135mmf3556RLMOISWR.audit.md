@@ -14,3 +14,10 @@
 ## 2026-11-01 — Glass row for L51
 
 SUMITA's catalog lists K-VC78 in its moulding state at nd 1.66624, νd 55.12; the row was missing from the repo. L51 is aspherical on both faces and prints 1.66630/55.16, so it now resolves to the new `K-VC78-M` row.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US9651761.pdf`, Example 1, PDF page 18.
+- The source tabulates all three infinity states. The focal lengths match (18.5 / 49.19 / 130.78 mm).
+- The zoom gaps after S5, S11, S13A, S22 and S27 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

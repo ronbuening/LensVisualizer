@@ -10,10 +10,10 @@
  * height measurement and alignment in comparison mode.
  */
 
-import { textRun } from "../../utils/text.js";
 import { forwardRef, memo } from "react";
 import InventorLinks from "../content/InventorLinks.js";
 import LiteratureCitation from "../content/LiteratureCitation.js";
+import PatentExampleSuffix from "../content/PatentExampleSuffix.js";
 import PatentNumberLink from "../content/PatentNumberLink.js";
 import {
   eflAtFocus,
@@ -35,11 +35,13 @@ import {
   lensDisplaySubtitle,
   lensLiteratureSource,
   lensPatentAttribution,
-  patentExampleSuffix,
 } from "../../utils/catalog/lensPatentMetadata.js";
 import type { RuntimeLens } from "../../types/optics.js";
 import type { Theme } from "../../types/theme.js";
 import type { OffAxisMode, RayDensity } from "../../types/state.js";
+import { msg } from "../../i18n/viewerMsg.js";
+import { specTerm } from "../../i18n/lensTerms.js";
+import { ENGLISH_CONTENT_LANG } from "../../i18n/pageLocale.js";
 
 interface CompactReadoutsProps {
   L: RuntimeLens;
@@ -104,6 +106,8 @@ interface DiagramHeaderProps {
   comparisonDetails?: { expanded: boolean; onChange: (expanded: boolean) => void };
   /** The lens builder's drafts have no production lens to photograph, so it hides the Flickr search link. */
   showPhotoSearch?: boolean;
+  /** Opens the prescription export. Left out, there is no export link; pass a stable function, since this is memoized. */
+  onOpenExport?: () => void;
 }
 
 const DiagramHeader = memo(
@@ -159,6 +163,7 @@ const DiagramHeader = memo(
       minHeaderHeight,
       comparisonDetails,
       showPhotoSearch = true,
+      onOpenExport,
     },
     ref,
   ) {
@@ -168,7 +173,7 @@ const DiagramHeader = memo(
     /* With a converter attached the title names the whole system; photo searches and the second patent line
        still need the two parts separately. A converter covered by the lens's own patent example is not repeated. */
     const teleconverter = L.attachedTeleconverter;
-    const photoSearchName = teleconverter?.hostName ?? L.source.name;
+    const photoSearchName = teleconverter?.hostName ?? L.sensorStackSimulation?.sourceName ?? L.source.name;
     const hostExample = L.source.source.example;
     const teleconverterPatent =
       teleconverter?.patentNumber &&
@@ -215,7 +220,7 @@ const DiagramHeader = memo(
                   href={`https://www.flickr.com/search/?text=${encodeURIComponent(photoSearchName)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  title={`Search Flickr for "${photoSearchName}"`}
+                  title={msg("viewer.photoSearch", { lens: photoSearchName })}
                   style={{
                     fontSize: 11,
                     color: t.descLinkColor,
@@ -228,6 +233,33 @@ const DiagramHeader = memo(
                 >
                   flickr ↗
                 </a>
+              )}
+              {onOpenExport && (
+                <button
+                  type="button"
+                  aria-haspopup="dialog"
+                  title={msg("viewer.export.title")}
+                  onClick={onOpenExport}
+                  style={{
+                    background: isWide ? "none" : t.toggleBg,
+                    borderStyle: "solid",
+                    borderWidth: isWide ? "0 0 1px" : 1,
+                    borderColor: isWide ? `${t.descLinkColor}40` : t.toggleBorder,
+                    borderRadius: isWide ? 0 : 5,
+                    color: t.descLinkColor,
+                    cursor: "pointer",
+                    fontFamily: "inherit",
+                    fontSize: compact ? 10 : 11,
+                    letterSpacing: "0.06em",
+                    lineHeight: "inherit",
+                    minHeight: isWide ? undefined : 28,
+                    padding: isWide ? 0 : "4px 10px",
+                    transition: "color 0.3s, border-color 0.3s",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  {msg("viewer.export.open")}
+                </button>
               )}
               <LensTaxonomyBadges
                 key={L.source.key}
@@ -250,14 +282,14 @@ const DiagramHeader = memo(
                   {patentAttribution ? (
                     <span>
                       <PatentNumberLink patentNumber={patentAttribution.patentNumber} color={t.descLinkColor} />
-                      <span>{patentExampleSuffix(patentAttribution.example)}</span>
+                      <PatentExampleSuffix example={patentAttribution.example} />
                       {patentAttribution.authors.length > 0 && (
                         <span>
                           {" — "}
                           <InventorLinks
                             names={patentAttribution.authors}
                             theme={t}
-                            titleForName={(author) => `View patents by ${author}`}
+                            titleForName={(author) => msg("viewer.authorPatents", { author })}
                             linkStyle={{
                               borderBottom: `1px solid ${t.descLinkColor}60`,
                               transition: "color 0.3s, border-color 0.3s",
@@ -279,14 +311,14 @@ const DiagramHeader = memo(
                     <span>
                       <span>{" · TC "}</span>
                       <PatentNumberLink patentNumber={teleconverterPatent.patentNumber} color={t.descLinkColor} />
-                      <span>{patentExampleSuffix(teleconverterPatent.example)}</span>
+                      <PatentExampleSuffix example={teleconverterPatent.example} />
                       {teleconverterPatent.authors.length > 0 && (
                         <span>
                           {" — "}
                           <InventorLinks
                             names={teleconverterPatent.authors}
                             theme={t}
-                            titleForName={(author) => `View patents by ${author}`}
+                            titleForName={(author) => msg("viewer.authorPatents", { author })}
                             linkStyle={{
                               borderBottom: `1px solid ${t.descLinkColor}60`,
                               transition: "color 0.3s, border-color 0.3s",
@@ -301,7 +333,7 @@ const DiagramHeader = memo(
               {(comparisonDetails || !isWide) && (
                 <CollapseButton
                   expanded={detailsExpanded}
-                  label={comparisonDetails ? "DETAILS" : undefined}
+                  label={comparisonDetails ? msg("viewer.details") : undefined}
                   onToggle={() =>
                     comparisonDetails
                       ? comparisonDetails.onChange(!detailsExpanded)
@@ -324,17 +356,19 @@ const DiagramHeader = memo(
                   flexWrap: "wrap",
                 }}
               >
-                {L.source.catalog.specs?.map((s, i) => (
-                  <span key={i}>{s}</span>
+                {L.source.catalog.specs?.map(specTerm).map(({ text, lang }, i) => (
+                  <span key={i} lang={lang}>
+                    {text}
+                  </span>
                 ))}
               </div>
             )}
             {L.source.source.errata?.length ? (
               <details style={{ marginTop: 6, fontSize: compact ? 9 : 10.5, color: t.subtitle }}>
                 <summary style={{ cursor: "pointer" }}>
-                  {textRun("Source prescription notes (", L.source.source.errata.length, ")")}
+                  {msg("viewer.errata", { count: L.source.source.errata.length })}
                 </summary>
-                <ul style={{ margin: "6px 0", paddingLeft: 18, lineHeight: 1.5 }}>
+                <ul lang={ENGLISH_CONTENT_LANG} style={{ margin: "6px 0", paddingLeft: 18, lineHeight: 1.5 }}>
                   {L.source.source.errata.map((entry, index) => (
                     <li key={index}>{entry.note}</li>
                   ))}
@@ -397,11 +431,11 @@ const DiagramHeader = memo(
                 {/* Ray mode */}
                 <div style={toggleGroup(t, { width: "100%" })}>
                   {isFiniteOnlyFocus(L) ? (
-                    <span style={{ ...toggleBtn(t, true), cursor: "default" }}>FROM OBJECT</span>
+                    <span style={{ ...toggleBtn(t, true), cursor: "default" }}>{msg("viewer.rays.fromObject")}</span>
                   ) : (
                     [
-                      { label: "FROM \u221e", val: false, icon: "\u2225" },
-                      { label: "TRACKS FOCUS", val: true, icon: "\u27e9" },
+                      { label: msg("viewer.rays.fromInfinity"), val: false, icon: "\u2225" },
+                      { label: msg("viewer.rays.tracksFocus"), val: true, icon: "\u27e9" },
                     ].map(({ label, val, icon }) => (
                       <button
                         key={label}
@@ -427,9 +461,9 @@ const DiagramHeader = memo(
                 <div style={toggleGroup(t, { width: "100%" })}>
                   {(
                     [
-                      { label: "NORMAL", val: "normal" },
-                      { label: "DENSE", val: "dense" },
-                      { label: "DIAGNOSTIC", val: "diagnostic" },
+                      { label: msg("viewer.rays.normal"), val: "normal" },
+                      { label: msg("viewer.rays.dense"), val: "dense" },
+                      { label: msg("viewer.rays.diagnostic"), val: "diagnostic" },
                     ] as const
                   ).map(({ label, val }, idx) => (
                     <button
@@ -468,7 +502,9 @@ const DiagramHeader = memo(
 export function CompactReadouts({ L, t, focusT, zoomT, aberrationT, dynamicEFL, fNumber }: CompactReadoutsProps) {
   const projection = L.projection ?? { kind: "rectilinear" };
   const compactFocalReadout = isFisheyeProjection(projection)
-    ? `Proj f ${(fisheyeProjectionFocalLengthAtZoom(projection, zoomT) ?? L.apertureReferenceFocalLength).toFixed(1)}`
+    ? msg("viewer.projectionFocalShort", {
+        value: (fisheyeProjectionFocalLengthAtZoom(projection, zoomT) ?? L.apertureReferenceFocalLength).toFixed(1),
+      })
     : L.isFoldedOptics
       ? `EFL ${(dynamicEFL ?? eflAtFocus(focusT, zoomT, L, aberrationT)).toFixed(2)} mm`
       : `EFL ${L.isZoom ? eflAtZoom(zoomT, L).toFixed(1) : L.EFL.toFixed(1)}`;

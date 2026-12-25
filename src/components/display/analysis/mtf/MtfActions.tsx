@@ -2,12 +2,14 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type RefObject } from "react";
 import type { MtfSweepSample, MtfResult } from "../../../../types/mtf.js";
 import type { Theme } from "../../../../types/theme.js";
+import { msg } from "../../../../i18n/viewerMsg.js";
 import type { MtfChartFrequency, MtfChartView, MtfFrequencyField } from "../../../../utils/state/mtfPreferences.js";
 import { mtfCsv } from "./mtfCsv.js";
-import type { MtfExportContext } from "./mtfExportContext.js";
+import type { MtfExportInfo } from "./mtfExportContext.js";
 import { mtfSweepCsv, mtfAllSamplesCsv, mtfViewCsv } from "./mtfExportCsv.js";
 import { buildMtfSvg } from "./mtfExportImage.js";
-import { downloadMtfBlob, mtfPngBlob, snapshotMtfChart } from "./mtfDownload.js";
+import { downloadBlob } from "../../../../utils/downloadBlob.js";
+import { mtfPngBlob, snapshotMtfChart } from "./mtfDownload.js";
 
 interface MtfActionsProps {
   result: MtfResult | null;
@@ -23,7 +25,7 @@ interface MtfActionsProps {
   comparisonFNumber?: number;
   diffractionLimit?: boolean;
   getMtfLink?: () => string;
-  getExportContext?: () => MtfExportContext;
+  getExportInfo?: () => MtfExportInfo;
   chartRef?: RefObject<HTMLElement | null>;
   view?: MtfChartView;
   frequencyField?: MtfFrequencyField;
@@ -44,21 +46,20 @@ export default function MtfActions({
   comparisonFNumber = 8,
   diffractionLimit = false,
   getMtfLink,
-  getExportContext,
+  getExportInfo,
   chartRef,
   view = "field",
   frequencyField = "overview",
   exportComparison = comparison,
 }: MtfActionsProps) {
   const dataDisabledReason =
-    disabledReason ||
-    (stale ? "Values are updating for the current settings." : !result ? "No current MTF result." : undefined);
+    disabledReason || (stale ? msg("mtf.updating") : !result ? msg("mtf.noResult") : undefined);
   const isSweep = view === "aperture" || view === "zoom";
   const [copyStatus, setCopyStatus] = useState<string | null>(null);
   const [exportOpen, setExportOpen] = useState(false);
   const [exportBusy, setExportBusy] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
-  const menuOpen = exportOpen && !dataDisabledReason && !!getExportContext;
+  const menuOpen = exportOpen && !dataDisabledReason && !!getExportInfo;
   const menuId = useId();
   const exportButton = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
@@ -98,13 +99,14 @@ export default function MtfActions({
     }
   };
   const exportChart = async (kind: "view" | "all" | "svg" | "png") => {
-    if (dataDisabledReason || !result || exportBusy || !getExportContext) return;
+    if (dataDisabledReason || !result || exportBusy || !getExportInfo) return;
     setExportOpen(false);
     exportButton.current?.focus();
     setExportError(null);
     setExportBusy(true);
     try {
-      const context = getExportContext();
+      const info = getExportInfo();
+      const { context } = info;
       const options = {
         result,
         context,
@@ -121,21 +123,19 @@ export default function MtfActions({
       const stem = `${context.lens_key.replace(/[^a-zA-Z0-9_-]/g, "-")}-${view === "field" ? "image-height" : view}-${context.generation_date}`;
       if (kind === "view" || kind === "all") {
         const csv = kind === "view" ? mtfViewCsv(options) : mtfAllSamplesCsv(options);
-        downloadMtfBlob(
+        downloadBlob(
           new Blob([csv], { type: "text/csv;charset=utf-8" }),
           `${stem}-${kind === "all" ? "all-sampled-values" : "this-view"}.csv`,
         );
       } else {
         if (!chartRef?.current) throw new Error("Chart unavailable");
-        const image = buildMtfSvg(snapshotMtfChart(chartRef.current), context, t);
+        const image = buildMtfSvg(snapshotMtfChart(chartRef.current), info, t);
         const blob =
           kind === "png" ? await mtfPngBlob(image) : new Blob([image.svg], { type: "image/svg+xml;charset=utf-8" });
-        downloadMtfBlob(blob, `${stem}.${kind}`);
+        downloadBlob(blob, `${stem}.${kind}`);
       }
     } catch {
-      setExportError(
-        kind === "png" ? "PNG export unavailable in this browser. Try SVG." : "Export unavailable in this browser.",
-      );
+      setExportError(msg(kind === "png" ? "mtf.exportPngFailed" : "mtf.exportFailed"));
     } finally {
       setExportBusy(false);
     }
@@ -148,18 +148,18 @@ export default function MtfActions({
           ? mtfSweepCsv({ sweepSamples, sweepFields, frequencies, diagnostic, diffractionLimit })
           : mtfCsv(result, frequencies, diagnostic, comparison, diffractionLimit, comparisonFNumber),
       );
-      setCopyStatus("Copied");
+      setCopyStatus(msg("mtf.copied"));
     } catch {
-      setCopyStatus("Copy unavailable in this browser");
+      setCopyStatus(msg("mtf.copyFailed"));
     }
   };
   const copyLink = async () => {
     if (!getMtfLink) return;
     try {
       await navigator.clipboard.writeText(getMtfLink());
-      setCopyStatus("Copied");
+      setCopyStatus(msg("mtf.copied"));
     } catch {
-      setCopyStatus("Copy unavailable in this browser");
+      setCopyStatus(msg("mtf.copyFailed"));
     }
   };
   return (
@@ -180,7 +180,7 @@ export default function MtfActions({
             padding: "2px 8px",
           }}
         >
-          Copy CSV
+          {msg("mtf.copyCsv")}
         </button>
         {getMtfLink ? (
           <button
@@ -196,7 +196,7 @@ export default function MtfActions({
               padding: "2px 8px",
             }}
           >
-            Copy MTF link
+            {msg("mtf.copyLink")}
           </button>
         ) : null}
         <div
@@ -211,14 +211,14 @@ export default function MtfActions({
             aria-haspopup="menu"
             aria-expanded={menuOpen}
             aria-controls={menuId}
-            disabled={!!dataDisabledReason || !getExportContext || exportBusy}
+            disabled={!!dataDisabledReason || !getExportInfo || exportBusy}
             title={dataDisabledReason}
             onClick={() => {
               openAtEnd.current = false;
               setExportOpen(!exportOpen);
             }}
             onKeyDown={(event) => {
-              if (dataDisabledReason || !getExportContext || exportBusy) return;
+              if (dataDisabledReason || !getExportInfo || exportBusy) return;
               if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
               event.preventDefault();
               openAtEnd.current = event.key === "ArrowUp";
@@ -234,14 +234,14 @@ export default function MtfActions({
               padding: "2px 8px",
             }}
           >
-            {exportBusy ? "Exporting…" : "Export"}
+            {msg(exportBusy ? "mtf.exporting" : "mtf.export")}
           </button>
           <div
             ref={menu}
             id={menuId}
             hidden={!menuOpen}
             role="menu"
-            aria-label="MTF exports"
+            aria-label={msg("mtf.exports")}
             onKeyDown={menuKeys}
             style={{
               position: "absolute",
@@ -257,8 +257,8 @@ export default function MtfActions({
           >
             {(
               [
-                ["view", "CSV — this view"],
-                ["all", "CSV — all sampled values"],
+                ["view", msg("mtf.exportView")],
+                ["all", msg("mtf.exportAll")],
                 ["svg", "SVG"],
                 ["png", "PNG"],
               ] as const
@@ -268,9 +268,7 @@ export default function MtfActions({
                 type="button"
                 role="menuitem"
                 tabIndex={-1}
-                disabled={
-                  !!dataDisabledReason || !getExportContext || ((kind === "svg" || kind === "png") && !chartRef)
-                }
+                disabled={!!dataDisabledReason || !getExportInfo || ((kind === "svg" || kind === "png") && !chartRef)}
                 title={dataDisabledReason}
                 onClick={() => void exportChart(kind)}
                 style={{
@@ -294,7 +292,7 @@ export default function MtfActions({
         <span aria-live="polite">{copyStatus}</span>
       </div>
       {exportError ? <p role="alert">{exportError}</p> : null}
-      {stale ? <p>Previous settings: values are updating. CSV export is disabled. Downloads are disabled.</p> : null}
+      {stale ? <p>{msg("mtf.exportStale")}</p> : null}
     </div>
   );
 }

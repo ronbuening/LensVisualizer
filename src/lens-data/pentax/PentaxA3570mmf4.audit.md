@@ -276,3 +276,11 @@ Left open:
 - The chamfer Fig. 9 draws on the rear of L6 is not modeled. Surface 12 carries 9.4 mm where the figure ends the r12 arc at about 8.4 mm, 11 % lower. That is inside the roughly 15 % at which the rule records a conflict, and the rule never lowers a semi-diameter.
 - Every rear rim stands 4 to 5 % under the Fig. 9 reading for its element (10.8 against 11.3 mm, 10.3 against 10.7 mm, 9.7 against 10.2 mm, 7.8 against 8.2 mm). The figure is the check and not the source, so the values stay at the stated ray.
 - L2 is drawn at about 18.6 mm against 17.6 mm in the file. No front-group rim clips the stated beam, so the rule does not reach it.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US4812022.pdf`, Example 3, PDF page 10.
+- The source tabulates both infinity states. The focal lengths match (36 / 68.5 mm).
+- The gap after S6 is the printed d6 (41.111 / 3.821 mm) less a constant 1.9105 mm.
+- The gap after S14 is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

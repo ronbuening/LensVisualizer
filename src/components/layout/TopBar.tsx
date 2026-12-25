@@ -10,7 +10,10 @@ import type { OpticalConfigurationOption } from "../../utils/catalog/lensCatalog
 import type { TeleconverterOption } from "../../utils/catalog/teleconverterCatalog.js";
 import AboutButtonRow from "../display/AboutButtonRow.js";
 import LensSelector from "../controls/LensSelector.js";
+import SensorStackControl from "../controls/SensorStackControl.js";
+import type { SensorStackControlState } from "../controls/SensorStackControl.js";
 import TeleconverterControl from "../controls/TeleconverterControl.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 interface TopBarProps {
   theme: Theme;
@@ -39,6 +42,11 @@ interface TopBarProps {
   teleconverterOptionsB: ReadonlyArray<TeleconverterOption>;
   activeTeleconverterKeyB: string | null;
   onTeleconverterChange: (panel: "a" | "b", key: string | null) => void;
+  /** Camera choice of the single-lens view or comparison pane A; null hides the control. */
+  sensorStackA: SensorStackControlState | null;
+  /** Camera choice of comparison pane B; only read while comparing. */
+  sensorStackB: SensorStackControlState | null;
+  onSensorStackChange: (panel: "a" | "b", token: string | null) => void;
 }
 
 function TopBar({
@@ -66,6 +74,9 @@ function TopBar({
   teleconverterOptionsB,
   activeTeleconverterKeyB,
   onTeleconverterChange,
+  sensorStackA,
+  sensorStackB,
+  onSensorStackChange,
 }: TopBarProps) {
   const lStyle = makeLabelStyle(t);
 
@@ -85,7 +96,7 @@ function TopBar({
         flexWrap: "wrap",
       }}
     >
-      <span style={lStyle}>{comparing ? "LENS A" : "LENS"}</span>
+      <span style={lStyle}>{comparing ? msg("viewer.lensA") : msg("viewer.lens")}</span>
       <LensSelector
         theme={t}
         isWide={isWide}
@@ -97,8 +108,8 @@ function TopBar({
 
       {!comparing && configurationOptions.length > 1 && (
         <>
-          <span style={lStyle}>CONFIG</span>
-          <div role="group" aria-label="Optical configuration" style={toggleGroup(t)}>
+          <span style={lStyle}>{msg("viewer.config")}</span>
+          <div role="group" aria-label={msg("viewer.configLabel")} style={toggleGroup(t)}>
             {configurationOptions.map((option, index) => (
               <button
                 key={option.key}
@@ -123,14 +134,24 @@ function TopBar({
         options={teleconverterOptions}
         activeKey={activeTeleconverterKey}
         onChange={(key) => onTeleconverterChange("a", key)}
-        ariaLabel={comparing ? "Teleconverter for lens A" : "Teleconverter"}
+        ariaLabel={comparing ? msg("viewer.teleconverterA") : msg("viewer.teleconverter")}
         selectorStyle={selectorStyle}
       />
+
+      {sensorStackA && (
+        <SensorStackControl
+          theme={t}
+          isWide={isWide}
+          state={sensorStackA}
+          onChange={(token) => onSensorStackChange("a", token)}
+          ariaLabel={comparing ? msg("sensorStack.labelA") : msg("sensorStack.label")}
+        />
+      )}
 
       {comparing && (
         <button
           onClick={onSwapLenses}
-          title="Swap lenses"
+          title={msg("viewer.swapLenses")}
           style={{
             background: "none",
             border: `1.5px solid ${t.sliderAccent}40`,
@@ -151,7 +172,7 @@ function TopBar({
 
       {comparing && (
         <>
-          <span style={lStyle}>LENS B</span>
+          <span style={lStyle}>{msg("viewer.lensB")}</span>
           <LensSelector
             theme={t}
             isWide={isWide}
@@ -166,9 +187,18 @@ function TopBar({
             options={teleconverterOptionsB}
             activeKey={activeTeleconverterKeyB}
             onChange={(key) => onTeleconverterChange("b", key)}
-            ariaLabel="Teleconverter for lens B"
+            ariaLabel={msg("viewer.teleconverterB")}
             selectorStyle={selectorStyle}
           />
+          {sensorStackB && (
+            <SensorStackControl
+              theme={t}
+              isWide={isWide}
+              state={sensorStackB}
+              onChange={(token) => onSensorStackChange("b", token)}
+              ariaLabel={msg("sensorStack.labelB")}
+            />
+          )}
         </>
       )}
 
@@ -191,7 +221,7 @@ function TopBar({
             transition: "all 0.3s",
           }}
         >
-          {comparing ? "EXIT COMPARE" : "COMPARE"}
+          {comparing ? msg("viewer.exitCompare") : msg("viewer.compare")}
         </button>
       )}
 

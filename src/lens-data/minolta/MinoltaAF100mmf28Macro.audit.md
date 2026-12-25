@@ -54,3 +54,7 @@ Patent: US4764000.pdf; source locators below use one-based PDF pages.
 State 0/1: reference basis is audit-resolved. "In the tables, object distance represents the distance from the lens system to the focussed object." (PDF p. 19, col. 7) The text names the lens system without identifying a vertex. The first-surface reference is discriminated by the conjugate audit. The negative printed sign denotes the object side; objectDistanceMm stores its positive magnitude. Source length units are interpreted as mm. The distance, focus gaps and image plane are retained without adjustment.
 
 State 0/2: reference basis is audit-resolved. "In the tables, object distance represents the distance from the lens system to the focussed object." (PDF p. 19, col. 7) The text names the lens system without identifying a vertex. The first-surface reference is discriminated by the conjugate audit. The negative printed sign denotes the object side; objectDistanceMm stores its positive magnitude. Source length units are interpreted as mm. The distance, focus gaps and image plane are retained without adjustment.
+
+## 2026-12-24 — L5 glass label
+
+Printed pair 1.69680 / 56.47. L5 now takes the curve of the discontinued SCHOTT LAK31 (1.69673 / 56.42; Δnd −0.0001, Δνd −0.05) in place of CDGM H-LaK12, which missed by −0.29 in νd. The trace keeps the printed nd; only the dispersion curve changes. On axis at infinity the g focus moves by −0.006 mm, F by −0.003 mm and C by +0.001 mm. That is under 0.01 % of the focal length, so it was not compared with the patent's figures.

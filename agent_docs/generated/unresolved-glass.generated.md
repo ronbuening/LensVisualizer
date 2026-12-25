@@ -8,11 +8,11 @@ or per-lens patent backfills.
 
 ## Summary
 
-- **1385** lenses scanned
-- **14591** non-air surfaces examined
-- **14601** element glass declarations examined
-- **217** non-explicit-unmatched annotations did not resolve
-- **113** distinct unresolved glass-like tokens found
+- **1388** lenses scanned
+- **14622** non-air surfaces examined
+- **14631** element glass declarations examined
+- **216** non-explicit-unmatched annotations did not resolve
+- **111** distinct unresolved glass-like tokens found
 
 ## Tokens by Frequency
 
@@ -53,7 +53,6 @@ or per-lens patent backfills.
 | 545486 | 1 | 1 | |
 | 554381 | 1 | 1 | |
 | 554522 | 1 | 1 | |
-| 564438 | 1 | 1 | |
 | 570481 | 1 | 1 | |
 | 570575 | 1 | 1 | |
 | 575391 | 1 | 1 | |
@@ -130,7 +129,6 @@ or per-lens patent backfills.
 | FPL51 | 1 | 1 | |
 | KZF4 | 1 | 1 | |
 | LAFN8 | 1 | 1 | |
-| LF8 | 1 | 1 | |
 
 ## Occurrences
 
@@ -303,10 +301,6 @@ or per-lens patent backfills.
 ### 554522 — 1 occurrence
 
 - [CANON TS-E 24mm f/3.5 L II](../../src/lens-data/canon/CanonTSE24mmf35LII.data.ts) 18: `554522 — source coordinate; no compatible curve in checked vendor catalogs; historical supplier unresolved`
-
-### 564438 — 1 occurrence
-
-- [CARL ZEISS SONNAR SUPERACHROMAT 250mm f/5.6 (Hasselblad V)](../../src/lens-data/carl-zeiss-oberkochen/ZeissSonnarSuperachromat250mmf56.data.ts) 11: `LF8 class (Schott, obsolete, 564438; patent "LF 8")`
 
 ### 570481 — 1 occurrence
 
@@ -611,8 +605,4 @@ or per-lens patent backfills.
 ### LAFN8 — 1 occurrence
 
 - [CARL ZEISS SONNAR SUPERACHROMAT 250mm f/5.6 (Hasselblad V)](../../src/lens-data/carl-zeiss-oberkochen/ZeissSonnarSuperachromat250mmf56.data.ts) 1: `LaFN8 class (Schott, obsolete, 735416; patent "LaFN 8")`
-
-### LF8 — 1 occurrence
-
-- [CARL ZEISS SONNAR SUPERACHROMAT 250mm f/5.6 (Hasselblad V)](../../src/lens-data/carl-zeiss-oberkochen/ZeissSonnarSuperachromat250mmf56.data.ts) 11: `LF8 class (Schott, obsolete, 564438; patent "LF 8")`
 

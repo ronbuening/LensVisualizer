@@ -426,8 +426,16 @@ const LENS_DATA = {
       glass: "N-BK7",
       gapAfterMm: 1.0,
       source: "US 2024/0241349 A1, Example 1 Table 1A surfaces 24–25",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes the plate ahead of the image plane as a low-pass filter, cover glass or similar camera glass.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Group and doublet annotations ── */
   groups: [

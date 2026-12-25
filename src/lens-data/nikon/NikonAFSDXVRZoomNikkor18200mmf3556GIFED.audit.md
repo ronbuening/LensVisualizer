@@ -54,3 +54,13 @@ All18source nd/νd pairs match Table2 at d-line587.6nm:16physical glass elements
 | L44 | 1.516800 / 64.12 | N-BK7 |
 
 Absolute-path candidate surface, image-circle and aperture audits pass; resolver/`assertCatalogConsistent()` pass. Nine native SVG focus/zoom states were rendered and visually inspected with zero hidden rim trim. All source indices, actual spectral constraints, and selected qualified curves are retained; no tolerance is relaxed. Shared dispersion/partial-dispersion suites passed2files/93tests earlier in this wave. Coordinator records full gates/commit integration.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20060072213A1.pdf`, Example 2, PDF pages 36-37.
+- The source tabulates all three infinity states. The focal lengths match (18.50109 / 70.58244 / 194.9958 mm).
+- The zoom gaps after S5, S14 and S24 match the print at every station.
+- The gap after S31 is the printed Bf at the middle and tele stations. The source prints 33.04456 mm at wide; the file
+  uses 38.04456 mm, the correction its header documents. Wide is still a tabulated state, with that one value
+  corrected.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

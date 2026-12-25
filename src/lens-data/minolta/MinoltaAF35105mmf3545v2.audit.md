@@ -135,3 +135,21 @@ After #933's paraxial stop rule, `npm run audit:aperture -- --raise` lists 14: 8
 "nominalFno faster than design". The stations carry the marketed f/3.5, f/4.2 and f/4.5 against the 3.6 design value,
 which is the `sd-audit-queue.md` Section H row. Section I raises wait for the source's design f-number at every
 station, so the rims are unchanged. Rerun the raise once that row is closed.
+
+## 2026-12-24 — L3 glass label
+
+Printed pair 1.69680 / 56.47. L3 now takes the curve of the discontinued SCHOTT LAK31 (1.69673 / 56.42; Δnd −0.0001,
+Δνd −0.05) in place of CDGM H-LaK12, which missed by −0.29 in νd. The trace keeps the printed nd; only the dispersion
+curve changes. On axis at infinity, relative to the d focus, g moves by +0.002 mm at wide and +0.014 mm at tele
+(+0.180 to +0.194 mm), F by +0.001 and +0.007 mm. Figs. 27a–29a (PDF page 15) draw the d line and the sine condition
+only, so there is no colour check.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US4871239.pdf`, Example 3, PDF page 48.
+- The source tabulates all three infinity states. The focal lengths match (35.998 / 59.997 / 101.996 mm).
+- The zoom gaps after S5 and S18 match the print at every station.
+- The gap after S13 is d13 less a constant 1.000 mm. The source prints d13 = 5.505 mm at wide; the file uses 15.505
+  mm, the correction its header documents. Wide is still a tabulated state, with that one value corrected.
+- The gap after S23 is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

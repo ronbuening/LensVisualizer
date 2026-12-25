@@ -134,7 +134,7 @@ const LENS_DATA = {
       nd: 1.64831,
       vd: 33.7,
       focalLengthMm: 37.73,
-      glass: "J-SF2 spectral proxy (patent 648337; production supplier unconfirmed)",
+      glass: "SF12 spectral proxy (SUMITA catalog; production supplier unconfirmed)",
       role: "Rear positive dense-flint element providing the final convergence before the image plane.",
     },
   ],
@@ -166,9 +166,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 28.8, nominalFNumber: 3.3, label: "28.8 mm" },
-      { focalLengthMm: 50.0, nominalFNumber: 4.5, label: "50.0 mm" },
-      { focalLengthMm: 77.6, nominalFNumber: 5.6, label: "77.6 mm" },
+      { focalLengthMm: 28.8, nominalFNumber: 3.3, published: true, label: "28.8 mm" },
+      { focalLengthMm: 50.0, nominalFNumber: 4.5, published: true, label: "50.0 mm" },
+      { focalLengthMm: 77.6, nominalFNumber: 5.6, published: true, label: "77.6 mm" },
     ],
     step: 0.004,
   },

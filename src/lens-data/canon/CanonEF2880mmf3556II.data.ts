@@ -201,9 +201,9 @@ const LENS_DATA = {
     // (moved from nominalFno) Retain the patent optical states; the stop radius is derived from these f-numbers, and
     // imposing the marketed tele f/5.6 would exceed the rear-L2 apertures.
     stations: [
-      { focalLengthMm: 28.98, nominalFNumber: 3.46, label: "Wide" },
-      { focalLengthMm: 50.0, nominalFNumber: 4.51 },
-      { focalLengthMm: 77.08, nominalFNumber: 5.88, label: "Tele" },
+      { focalLengthMm: 28.98, nominalFNumber: 3.46, published: true, label: "Wide" },
+      { focalLengthMm: 50.0, nominalFNumber: 4.51, published: true },
+      { focalLengthMm: 77.08, nominalFNumber: 5.88, published: true, label: "Tele" },
     ],
   },
 

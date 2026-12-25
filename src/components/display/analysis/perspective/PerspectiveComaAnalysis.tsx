@@ -13,6 +13,9 @@ import {
   PerspectiveUnavailable,
 } from "./perspectiveAnalysisUi.js";
 import { textRun } from "../../../../utils/text.js";
+import { msg } from "../../../../i18n/viewerMsg.js";
+import { displayList } from "../../../../i18n/lists.js";
+import { comaTailLabel } from "../comaTailLabel.js";
 
 interface PerspectiveComaAnalysisProps {
   result: PerspectiveFieldAberrationAnalysis;
@@ -38,17 +41,10 @@ export default function PerspectiveComaAnalysis({ result, t }: PerspectiveComaAn
     .sort((left, right) => Math.abs(right.requestedSensorUv.v) - Math.abs(left.requestedSensorUv.v))[0];
 
   return (
-    <PerspectiveSection
-      first
-      title="Fixed-Sensor Coma Footprints & Ray Fans"
-      copy={
-        "Circular-pupil points are measured relative to the physical chief hit on the stationary sensor. Each tile also extracts field-radial tangential and perpendicular sagittal fans from the same retained bundle. Signed top and bottom positions are shown independently; crosses and status text identify unavailable samples."
-      }
-      t={t}
-    >
+    <PerspectiveSection first title={msg("perspective.coma.title")} copy={msg("perspective.coma.intro")} t={t}>
       <div
         style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 8 }}
-        aria-label="Movement-aware coma samples from sensor top through center to bottom"
+        aria-label={msg("perspective.coma.samples")}
       >
         {analysis.samples.map((sample) => (
           <ComaTile
@@ -61,16 +57,24 @@ export default function PerspectiveComaAnalysis({ result, t }: PerspectiveComaAn
       </div>
       <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
         <AnalysisMetricRow
-          label="Fields"
+          label={msg("charts.fields")}
           value={`${analysis.usableSampleCount}/${analysis.samples.length}`}
-          note="signed sensor positions"
+          note={msg("charts.signedPositions")}
           t={t}
         />
-        <AnalysisMetricRow label="Shared range" value={`±${formatUnsignedUm(halfRange)}`} t={t} />
-        <AnalysisMetricRow label="Outer RMS" value={formatUnsignedUm(outer?.rmsRadiusMm)} t={t} />
         <AnalysisMetricRow
-          label="Outer tail"
-          value={outer?.tailDirection ?? "n/a"}
+          label={msg("perspective.coma.sharedRange")}
+          value={`±${formatUnsignedUm(halfRange)}`}
+          t={t}
+        />
+        <AnalysisMetricRow
+          label={msg("perspective.coma.outerRms")}
+          value={formatUnsignedUm(outer?.rmsRadiusMm)}
+          t={t}
+        />
+        <AnalysisMetricRow
+          label={msg("perspective.coma.outerTail")}
+          value={comaTailLabel(outer?.tailDirection)}
           note={outer?.tailSkewRatio === null || outer === undefined ? undefined : `${outer.tailSkewRatio.toFixed(2)}x`}
           t={t}
         />
@@ -112,7 +116,7 @@ function ComaTile({ sample, halfRange, t }: { sample: PerspectiveComaFieldSample
         width="100%"
         style={{ display: "block" }}
         role="img"
-        aria-label={`${perspectiveFieldLabel(sample.requestedSensorUv)} fixed-sensor coma point cloud and ray fans`}
+        aria-label={msg("perspective.coma.tile", { field: perspectiveFieldLabel(sample.requestedSensorUv) })}
       >
         <rect x={12} y={8} width={116} height={96} rx={4} fill="none" stroke={t.panelBorder} />
         <line x1={70} y1={14} x2={70} y2={98} stroke={t.axis} strokeWidth={0.7} strokeDasharray="3,3" />
@@ -133,7 +137,7 @@ function ComaTile({ sample, halfRange, t }: { sample: PerspectiveComaFieldSample
           )
         ) : (
           <text x={70} y={59} textAnchor="middle" fill={t.muted} fontSize={8} fontFamily="inherit">
-            Unavailable
+            {msg("charts.unavailableTile")}
           </text>
         )}
         {sample.centroidSagittalMm !== null && sample.centroidTangentialMm !== null ? (
@@ -151,41 +155,38 @@ function ComaTile({ sample, halfRange, t }: { sample: PerspectiveComaFieldSample
         <Fan fan={tangentialFan} axis="tangential" halfRange={halfRange} color={t.value} dashed={false} />
         <Fan fan={sagittalFan} axis="sagittal" halfRange={halfRange} color={t.pupilEntrance} dashed />
         <text x={16} y={113} fill={t.value} fontSize={7.2} fontFamily="inherit">
-          T solid
+          {msg("perspective.tSolid")}
         </text>
         <text x={53} y={113} fill={t.pupilEntrance} fontSize={7.2} fontFamily="inherit">
-          S dashed
+          {msg("perspective.sDashed")}
         </text>
         <text x={70} y={190} textAnchor="middle" fill={t.muted} fontSize={7.2} fontFamily="inherit">
-          normalized pupil -1 to +1
+          {msg("perspective.coma.pupilAxis")}
         </text>
       </svg>
       {sample.usable ? (
         <div style={{ color: t.muted, fontSize: 8, lineHeight: 1.45, fontVariantNumeric: "tabular-nums" }}>
           <div>
-            {textRun(
-              "RMS ",
-              formatUnsignedUm(sample.rmsRadiusMm),
-              " · ",
-              sample.usableSampleCount,
-              "/",
-              sample.sampleCount,
-              " rays",
-            )}
+            {msg("perspective.coma.rays", {
+              rms: formatUnsignedUm(sample.rmsRadiusMm),
+              usable: sample.usableSampleCount,
+              total: sample.sampleCount,
+            })}
           </div>
           <div>
             {textRun("T ", formatUnsignedUm(sample.tangentialSpanMm), " · S ", formatUnsignedUm(sample.sagittalSpanMm))}
           </div>
           <div>
-            {textRun(
-              "Tail ",
-              sample.tailDirection ?? "n/a",
-              sample.tailSkewRatio === null ? "" : ` ${sample.tailSkewRatio.toFixed(2)}x`,
-            )}
+            {sample.tailSkewRatio === null
+              ? msg("perspective.coma.tail", { direction: comaTailLabel(sample.tailDirection) })
+              : msg("perspective.coma.tailRatio", {
+                  direction: comaTailLabel(sample.tailDirection),
+                  ratio: sample.tailSkewRatio.toFixed(2),
+                })}
           </div>
           {unavailableStatuses.length > 0 ? (
             <div>
-              {textRun("Unavailable pupil positions: ", unavailableStatuses.map(perspectiveStatusLabel).join(", "))}
+              {msg("perspective.coma.missing", { list: displayList(unavailableStatuses.map(perspectiveStatusLabel)) })}
             </div>
           ) : null}
         </div>

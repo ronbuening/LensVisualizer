@@ -226,9 +226,10 @@ export function computeAperturePair(
 }
 
 /**
- * Convert an f-number to a per-lens stopdownT value, clamped to [0, 1].
+ * Convert an f-number to a slider position on the scale from FOPEN to maxFstop, clamped to [0, 1].
+ * A scale with no travel (one fixed aperture) gives an endpoint.
  */
-function fToStopdownT(fNumber: number, FOPEN: number, maxFstop: number): number {
+export function fToStopdownT(fNumber: number, FOPEN: number, maxFstop: number): number {
   if (fNumber <= FOPEN) return 0;
   if (fNumber >= maxFstop) return 1;
   return Math.log(fNumber / FOPEN) / Math.log(maxFstop / FOPEN);

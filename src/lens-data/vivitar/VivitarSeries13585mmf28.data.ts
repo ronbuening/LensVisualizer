@@ -323,8 +323,8 @@ const LENS_DATA = {
   zoom: {
     /* (moved from zoomPositions) ── Zoom positions (patent's stated station focal lengths) ── */
     stations: [
-      { focalLengthMm: 36, closeFocusM: 0.26, label: "Wide" },
-      { focalLengthMm: 83, closeFocusM: 0.885, label: "Tele" },
+      { focalLengthMm: 36, closeFocusM: 0.26, published: true, label: "Wide" },
+      { focalLengthMm: 83, closeFocusM: 0.885, published: true, label: "Tele" },
     ],
     apertureModel: "fixed-iris",
     step: 0.004,

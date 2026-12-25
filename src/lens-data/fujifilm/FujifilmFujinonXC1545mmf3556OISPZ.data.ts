@@ -465,8 +465,16 @@ const LENS_DATA = {
       glass: "S-BSL7 — coordinate-compatible spectral proxy; supplier unspecified",
       gapAfterMm: 2.41,
       source: "JP 2021-15312 A, Example 3 Tables 9 and 11, surfaces 21-22",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes PP, a plane-parallel optical member between the lens and the image plane, as standing for camera-side cover glass and filters.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1 (-)", fromSurface: "1", toSurface: "6" },

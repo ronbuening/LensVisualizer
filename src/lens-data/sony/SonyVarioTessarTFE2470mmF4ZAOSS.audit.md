@@ -609,3 +609,10 @@ Open: L4/L5 stay about 15 % shorter than drawn and L3 still wraps L4 (see above)
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US_2015085165_A1.pdf`, Numerical Example 3, PDF page 31.
+- The source tabulates all three infinity states. The focal lengths match (24.72 / 47 / 67.9 mm).
+- The zoom gaps after S3, S9, S19A, S21A and S23 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

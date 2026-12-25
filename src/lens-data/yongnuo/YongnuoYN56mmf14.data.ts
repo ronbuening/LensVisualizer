@@ -7,10 +7,14 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Elements carry the patent's names G1–G10 and groups GR1–GR3 (claim 1, ¶0031–¶0033); the diagram numbers 1–10
  * are Fig. 1's reference numerals.
  * R, d, nd and νd follow Table 1 as printed (nd to three decimals). The table has no row 11: row 10 is the stop SP,
- * and the 2 mm plate at rows 22–23 (nd 1.517, νd 64.2), with its 11.5 mm and 1 mm gaps, is kept as a rear plate.
+ * and the 2 mm plate at rows 22–23 (nd 1.517, νd 64.2), with its 11.5 mm (re-solved, below) and 1 mm gaps, is
+ * kept as a rear plate.
  * The rounded table traces to 58.096 mm. The stop is sized from the entrance-pupil radius 19.4398 mm printed on
- * Fig. 2 (F/1.494), not from the header's F/1.4. The printed 1 mm image gap is kept; the paraxial focus lies
- * 0.033 mm behind it at infinity.
+ * Fig. 2 (F/1.494), not from the header's F/1.4.
+ * Image plane re-solved for paraxial focus (LENS_DATA_SPEC Image-Plane Consistency): S21 d 11.5 -> 11.532832 mm (offset
+ * +0.032832 -> 0), then GR2 at the printed object distances: X20 D10 / D15 9.460 / 5.728 -> 9.389468 / 5.798532, MOD
+ * 5.903 / 9.285 -> 5.761001 / 9.426999 mm. Fig. 2 plots the d-line paraxial focus on the image plane
+ * (its C and d labels are interchanged; see the audit log).
  * Semi-diameters are not printed. They are estimated from Fig. 1, which is drawn to scale: 16.44 px/mm along the
  * axis at 300 dpi (S1 to image, 94.998 mm), arc fits of S1, S5, S9, S12, S13, S18 and S19 give 16.2–16.9 px/mm
  * across it, and the stop tick ends at 11.47 mm against the 11.50 mm stop. G1/G2 20, G3 19, G4 16, G6 12.5,
@@ -61,7 +65,7 @@ const LENS_DATA = {
       "id": null
     },
     "patentYear": 2023,
-    "errata": [{"status": "unresolved", "note": "The header prints f = 56 mm, Fno = 1.4; Table 2 prints 58.066 mm at infinity and Fig. 2 an entrance-pupil radius of 19.4398 mm. The rounded table traces to 58.096 mm, so the stop is sized from the Fig. 2 pupil (F/1.494). The printed 1 mm image gap is kept, with the paraxial focus 0.033 mm behind it."}],
+    "errata": [{"status": "unresolved", "note": "The header prints f = 56 mm, Fno = 1.4; Table 2 prints 58.066 mm at infinity and Fig. 2 an entrance-pupil radius of 19.4398 mm. The rounded table traces to 58.096 mm, so the stop is sized from the Fig. 2 pupil (F/1.494)."}],
     "authors": [
       "Ying Zhuang",
       "Yuanhua Ye",
@@ -314,7 +318,7 @@ const LENS_DATA = {
     {
       "label": "21",
       "R": -266.251,
-      "d": 11.5,
+      "d": 11.532832, // printed 11.5; re-solved for paraxial focus
       "sd": 14
     }
   ],
@@ -322,28 +326,28 @@ const LENS_DATA = {
     "closeFocusM": 0.6,
     "keyframes": [
       0,
-      0.475755343,
+      0.476185,
       1
     ],
     "published": [
       1,
       2
     ],
-    "description": "PUBLISHED inner focus: CN 220171327 U, Table 2 prints D10 and D15 at infinity, at X20 (object at 1127.602 mm, about 1:20) and at the minimum distance MOD (505 mm): D10 12.688 \u2192 9.460 \u2192 5.903 and D15 2.500 \u2192 5.728 \u2192 9.285 mm. The first group, the iris and the rear group stay fixed; the two-element second group (G6\u2013G7) moves 6.785 mm toward the object. The object distances are read from the first surface: 505 mm plus the 95 mm track gives 600 mm object to image at about 0.11\u00d7, matching Yongnuo's 0.6 m minimum focus and 0.11\u00d7. The image plane stays at the printed 1 mm behind the cover plate. Intermediate positions interpolate the gaps linearly. The iris keeps its infinity f/1.49 diameter.",
+    "description": "PUBLISHED inner focus: CN 220171327 U, Table 2 prints D10 and D15 at infinity, at X20 (object at 1127.602 mm, about 1:20) and at the minimum distance MOD (505 mm): D10 12.688 \u2192 9.460 \u2192 5.903 and D15 2.500 \u2192 5.728 \u2192 9.285 mm. The X20 and MOD gaps are re-solved for paraxial focus at those distances: D10 9.389468 and 5.761001, D15 5.798532 and 9.426999 mm. The first group, the iris and the rear group stay fixed; the two-element second group (G6\u2013G7) moves 6.926999 mm toward the object. The object distances are read from the first surface: 505 mm plus the 95.03 mm track gives 600 mm object to image at about 0.11\u00d7, matching Yongnuo's 0.6 m minimum focus and 0.11\u00d7. The image plane stays at the printed 1 mm behind the cover plate. Intermediate positions interpolate the gaps linearly. The iris keeps its infinity f/1.49 diameter.",
     "conjugates": [
       {
         "zoomStation": 0,
         "keyframe": 1,
         "objectDistanceMm": 1127.602,
         "distanceReference": "first-surface",
-        "source": "CN 220171327 U, Table 2, X20 object distance, read from the first surface"
+        "source": "CN 220171327 U, Table 2, X20 object distance, read from the first surface; printed D10 / D15 9.460 / 5.728 mm re-solved to 9.389468 / 5.798532 mm for paraxial focus there"
       },
       {
         "zoomStation": 0,
         "keyframe": 2,
         "objectDistanceMm": 505,
         "distanceReference": "first-surface",
-        "source": "CN 220171327 U, Table 2, MOD object distance, read from the first surface"
+        "source": "CN 220171327 U, Table 2, MOD object distance, read from the first surface; printed D10 / D15 5.903 / 9.285 mm re-solved to 5.761001 / 9.426999 mm for paraxial focus there"
       }
     ]
   },
@@ -353,8 +357,8 @@ const LENS_DATA = {
       "values": [
         [
           12.688,
-          9.46,
-          5.903
+          9.389468, // printed 9.460; re-solved for paraxial focus at 1127.602 mm
+          5.761001 // printed 5.903; re-solved for paraxial focus at 505 mm
         ]
       ]
     },
@@ -363,8 +367,8 @@ const LENS_DATA = {
       "values": [
         [
           2.5,
-          5.728,
-          9.285
+          5.798532, // printed 5.728; re-solved with D10
+          9.426999 // printed 9.285; re-solved with D10
         ]
       ]
     }
@@ -393,9 +397,17 @@ const LENS_DATA = {
       "vd": 64.2,
       "gapAfterMm": 1,
       "glass": "H-K9L (CDGM catalog equivalent; nearest row to the printed nd 1.517, νd 64.2)",
-      "source": "CN 220171327 U Table 1, S22\u2013S23: plate thickness, index and the gap to the image as printed"
+      "source": "CN 220171327 U Table 1, S22\u2013S23: plate thickness, index and the gap to the image as printed",
+      "identity": {
+        "role": "sensorStack",
+        "owner": "camera",
+        "basis": "inferred",
+        "evidence":
+          "The patent's table ends with a flat plate ahead of the image plane without saying what it is. It stands 1 mm ahead of the image, inside the camera body.",
+      },
     }
   ],
+  "sensorStack": { "source": "assembly", "plates": 1 },
   "groups": [
     {
       "text": "GR1",

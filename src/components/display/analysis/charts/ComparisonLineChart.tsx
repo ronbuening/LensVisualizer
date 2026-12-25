@@ -17,12 +17,15 @@ import {
   symmetricDomain,
   type ChartPoint,
 } from "./chartMath.js";
+import { msg } from "../../../../i18n/viewerMsg.js";
 import { SvgChartFrame } from "./SvgChartFrame.js";
 import { useChartCrosshair } from "./useChartCrosshair.js";
 
 export interface ComparisonLineSeries {
   key: string;
   label: string;
+  /** Short name at the curve's end, where a chart draws several curves for one lens; `label` when omitted. */
+  endLabel?: string;
   /** Points in ascending x; null breaks the line where a sample has no value. */
   points: ChartPoint[];
 }
@@ -114,18 +117,20 @@ export default function ComparisonLineChart({
   const seriesLabels = [...new Map(lenses.flatMap((lens) => lens.series.map((s, i) => [s.key, { ...s, i }]))).values()];
   const labels = endLabels(curves, seriesLabels.length > 1, xScale, yScale, plotTop, plotBottom);
   const plotted = lenses.filter((lens) => curves.some((curve) => curve.lens === lens && curve.drawn.length));
-  const lensLabel = plotted.length === 2 ? "both lenses" : plotted[0]?.name;
+  const chartName =
+    plotted.length === 2
+      ? msg("compare.chart.both", { title })
+      : plotted.length === 1
+        ? msg("compare.chart.one", { title, lens: plotted[0].name })
+        : title;
 
   return (
-    <figure
-      style={{ margin: "12px 0", maxWidth: AREA.width }}
-      aria-label={lensLabel ? `${title}, ${lensLabel}` : title}
-    >
+    <figure style={{ margin: "12px 0", maxWidth: AREA.width }} aria-label={chartName}>
       <div style={{ color: t.value, fontSize: 11, fontWeight: 600 }}>{title}</div>
       <div
         tabIndex={0}
         role="group"
-        aria-label={`${title} values: hover, or focus and use the arrow keys`}
+        aria-label={msg("compare.chart.values", { title })}
         {...handlers}
         style={{ outlineOffset: 2, touchAction: "pan-y" }}
       >
@@ -226,7 +231,8 @@ export default function ComparisonLineChart({
                   if (!point) return [`${curve.series.label} —`];
                   /* A curve sampled elsewhere says where its value was read, not just what it is. */
                   const elsewhere = Math.abs(point.x - activeX) > 1e-6 * (maxX - minX);
-                  return [`${curve.series.label} ${yFormat(point.y)}${elsewhere ? ` at ${xFormat(point.x)}` : ""}`];
+                  const value = `${curve.series.label} ${yFormat(point.y)}`;
+                  return [elsewhere ? msg("compare.chart.valueAt", { value, position: xFormat(point.x) }) : value];
                 });
                 return `${lens.side.toUpperCase()}: ${values.join(" · ")}`;
               })
@@ -280,7 +286,7 @@ function endLabels(
       ? [
           {
             key: `${lens.side}/${series.key}`,
-            text: named ? `${series.label.split(" ")[0]} ${side}` : side,
+            text: named ? `${series.endLabel ?? series.label} ${side}` : side,
             x: xScale(last.x) + 5,
             y: yScale(last.y),
           },

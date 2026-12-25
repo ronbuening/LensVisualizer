@@ -121,6 +121,25 @@ describe("SliderControl", () => {
     expect(buttons.length).toBeGreaterThan(0);
   });
 
+  it("gives up the label's alignment padding before a button loses width", () => {
+    render(
+      <SliderControl
+        {...baseProps}
+        displayNote="marketed 23 cm"
+        action={<button>MOTION</button>}
+        collapsible
+        expanded={false}
+      />,
+    );
+    const label = screen.getByText("Focus");
+    expect(label.style.maxWidth).toBe("60px");
+    expect(label.style.minWidth).not.toBe("60px");
+    const action = screen.getByRole("button", { name: "MOTION" }).parentElement!;
+    expect(action.style.flexShrink).toBe("0");
+    expect(action.style.whiteSpace).toBe("nowrap");
+    expect(document.querySelector<HTMLElement>("[aria-expanded]")!.style.flexShrink).toBe("0");
+  });
+
   it("applies side layout styles when useSideLayout is true", () => {
     const { container } = render(<SliderControl {...baseProps} useSideLayout={true} />);
     const wrapper = container.firstElementChild as HTMLElement;

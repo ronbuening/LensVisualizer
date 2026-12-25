@@ -61,3 +61,45 @@ Patent: US 6,621,643 B2, Example 1. Page locators below are one-based PDF pages.
 Reference basis: audit-resolved. The patent prints the distance without an explicit datum definition. The first-surface reference is identified by the conjugate audit, which discriminates the image-plane alternative. The declaration records `referenceBasis: audit-resolved` in its source string because the conjugate schema has no separate reference-basis field.
 
 All declared states are consistent within the audit’s 25-depth threshold. Existing published-state flags already include these keyframes; the spacings and authored image plane are retained.
+
+## 2026-12-22 — S24, defer
+
+US 6,621,643 B2, Example 1. S24 is fixed stop SF at the S23A vertex. A flat at the vertex and the adjacent
+asphere have different crossings. Establish a smaller effective opening and its physical support before adding
+a second limit.
+
+Wide-open exact traces at 0 mm after S23A give peak sampled axial / all-field radii of 8.40 / 9.30 mm.
+Illustrative circular limits of 8.66 / 9.08 mm reject at most 24.6% / 7.7% of otherwise passing off-axis cells
+on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+The wide close-focus corner chief was clipped. That point is excluded from the loss comparison.
+
+## 2026-12-22 — S24 source check
+
+[US 6,621,643 B2](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6621643), Fig. 1 and Table
+1 (PDF 2, 27). SF is a fixed stop without a printed bore. The S24 reference is coincident with the S23 asphere
+vertex in moving Gm. The drawing labels SF beside L2 and gives no separate readable opposed tips. A flat ring
+and a smaller aspheric face have different footprints. Preserve the real face.
+
+## 2026-12-23 — SF from the printed coma curves, adopted
+
+Add SF as an `airAperture` on the vertex plane of 23A with an 8.7 mm radius.
+
+[US 6,621,643 B2](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6621643), Table 1 (PDF 27),
+prints S23 d = 0.0000 and “Fixed Stop” S24 d = 7.8500 mm, without a diameter. Figs. 2–4 (PDF 3–5) plot coma at Y = 21.6, 15.1 and
+10.8 mm for W, M and T. Vignetting shortens every curve.
+
+| Reading of the axis | Nine lower ends at the SF plane, mm | Scatter | Common plane, blind |
+|---|---:|---:|---:|
+| Fraction of the iris radius | 7.65–8.38 | 0.25 | 1.0 mm behind (search limit) |
+| Image-side cone, tangent | 8.27–8.62 | 0.12 | 1.0 mm behind (search limit) |
+| Image-side cone, sine | 8.60–8.74 | 0.05 | 0.08 mm ahead |
+
+On the sine reading all nine ends, from 29 to 192 mm, give one circle of 8.68 mm, and a search that ignores the
+table finds the printed plane. The scatter is below the reading error. The f/5.9 axial beam at tele needs 8.67–8.68 mm at that plane, so the
+stop is sized to pass it. The other two readings would cut that beam. An earlier trace used the iris fraction and found no common circle.
+23A curves away from the plane, so the ring is clear of the glass throughout the zoom.
+
+At infinity the passed iris area falls from 45.1 to 39.4% at wide, 89.6 to 84.8% at mid and 55.5 to 51.9% at tele,
+at 90% field. No state loses axial light. Iris, entrance pupil, vertices, image plane and drawing paths are unchanged. No
+manufacturer chart was found on Nikon's current site. As sensitivity only, corner illumination at 28 mm changes .176 → .136.

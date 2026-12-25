@@ -55,11 +55,19 @@ The prior measured caps are retained: G1/G2 21.3, G3 19.9, G4 front 18.5/rear 16
 
 Two resolved connected blank outlines were tested as outer shoulders, but **both trials were rejected**. S7 outer 18.5 mm over clear 16.0 intrudes **7.304 mm** into D7=7.450, exceeding the unchanged .97 allowance **7.226 mm** despite positive physical air. S23 outer 19.1 over clear 17.5 intrudes **7.473 mm** into D22=7.140, exceeding allowance **6.926 mm** and actual physical separation. Full enlarged optical caps are not a substitute: they violate the retained tight-gap constraints. Smaller arbitrary lands would fit a guard without establishing the drawn shape. The current SVG therefore retains tapered G4/G14 ends rather than forcing unsupported equal-height blocks. No rim extension or concave cut is adopted, no bonded opaque land is added, and the existing **gapSagFrac=.97** is unchanged.
 
+## Front clear aperture
+
+The front asphere (S1A) has a modeled clear radius of **20.75 mm** inside the **21.3 mm** glass outline. Canon’s [JP 2020-038295 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP002020038295A), Numerical Example 2, lists an effective diameter of 41.50 mm at this face. The opening follows G1 as the front unit focuses. The table may describe the extent of the ray bundle, so the position and size of any production retaining ring remain uncertain.
+
+At infinity and f/1.25 this limit trims off-axis rays while preserving the axial beam. Simulated corner illumination at 21.63 mm image height falls from 20.90% to 19.64% of the center. The separate 17.95 mm radius inferred for the rear of G11 (S19) remains unconfirmed and is omitted.
+
 ## Runtime and Focus Limits
 
 Current canonical iris radius is **15.228704085 mm**, derived from source f/1.25; older 15.44 mm runtime prose is superseded. The original publishes no numerical physical stop radius. At infinity the current exact working value is **f/1.268472**, distinct from the nominal/paraxial convention. The source-station aperture and image-circle audits pass, and the generic full-frame chief reaches **21.65 mm** at about 23.1°. At the printed infinity half-field 22.95°, its height is **21.529047 mm**; that source-angle comparison is distinct from runtime corner clearance. Figures 4A/4B label ω=22.9° and f/1.25; their plotted aberrations are not new material-index data or production-performance proof.
 
-A geometry-identical 21-position focus sweep at the current iris uses **12,159 collimated rays per version** (193 pupil samples × three fields × 21 controls). All 4,053 axial samples and all 63 chiefs pass; off-axis vignetting remains. Infinity/close bundles are **193/150/84** and **193/161/110** at axial/half/corner field. Counts are identical before and after this review. This control sweep is collimated where the data declares no numerical source finite conjugate; it is not a finite-focus certification.
+### October 2026 checks before the S1A limit
+
+The original 21-position focus sweep used **12,159 collimated rays per version** (193 pupil samples × three fields × 21 controls). All 4,053 axial samples and all 63 chiefs passed. Infinity/close bundles were **193/150/84** and **193/161/110** at axial/half/corner field. This collimated control predates the finite conjugate and the separate front opening.
 
 A separate Gaussian finite-conjugate supplement derives each real object plane from the literal current paraxial matrix, then solves its chief to the generic 21.65 mm image-height edge. Across **20 non-infinity controls and 11,580 rays**, all **60 chiefs** pass with zero unaimed or failed intersections. Of **3,860 axial samples**, **3,716 pass**: at focus 0.75–1.00 the outer24/193 clip S17, leaving169/193. Closest-focus bundles are **169/159/100**. This is retained source-cap vignetting, not a new glass or height change. At **f/1.4**, all 3,860 finite axial samples and all 60 chiefs pass; peripheral clipping remains.
 

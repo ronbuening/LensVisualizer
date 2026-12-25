@@ -36,3 +36,25 @@ Removed derived zoom stations and focus keyframes that the solves did not need; 
 Against the earlier model at the same slider position and object: added defocus ≤ 0.0043 mm (0.15 R), half-field ≤ 0.066°, stop radius ≤ 0.000 %, f-number ≤ 0.000 %, variable gaps ≤ 0.004 mm, axial diffraction MTF at 30 lp/mm -0.020 at the worst infinity point (wide open, authored plane). Kept station objects, kept gap values and every field outside the thinned arrays are unchanged; published-station EFL, f-number and half-fields are bit-identical; the validator reports no errors.
 
 Text sync: no count or residual claims outside this log (the < 0.05 mm residuals quoted are at the printed stations).
+
+## 2026-12-22 — SP2, defer
+
+JP 2002-236254 A, Numerical Example 2. SP2 is the second flare stop. Its 35.73 mm image reference is inferred
+by closure. Require an independent rear spacing and radius before clipping there.
+
+Wide-open exact traces at 35.73 mm before image give peak sampled axial / all-field radii of 4.96 / 15.66 mm.
+Illustrative circular limits of 14.08 / 14.76 mm reject at most 35.8% / 19.4% of otherwise passing off-axis
+cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+## 2026-12-22 — SP2 source check
+
+[JP 2002-236254 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP002002236254A), Fig. 5
+(printed p. 6). SP2 is a transverse mark behind G3. SP2 appears stationary through zoom. The 35.73 mm image
+reference still depends on rear closure. The line crosses the axis and provides no readable bore. Require an
+independent axial distance and radius before splitting the last gap.
+
+## 2026-12-23 — SP2 in the text and figures, still deferred
+
+[JP 2002-236254 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP002002236254A) calls SP2 a fixed stop that cuts upper-ray flare near the tele end. Fig. 5 (printed p. 6) confirms that it does not move
+with zoom. It draws SP2 as one line through the axis, without a gap, and draws the iris SP1 the same way. The aberration sheets plot no ray curves.
+The source gives the station and no opening.

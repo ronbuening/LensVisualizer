@@ -205,9 +205,9 @@ const LENS_DATA = {
   zoom: {
     /* (moved from nominalFno) ── Aperture configuration ── */
     stations: [
-      { focalLengthMm: 18.53, nominalFNumber: 4.56, label: "Wide" },
-      { focalLengthMm: 30.0, nominalFNumber: 5.48 },
-      { focalLengthMm: 43.65, nominalFNumber: 6.5, label: "Tele" },
+      { focalLengthMm: 18.53, nominalFNumber: 4.56, published: true, label: "Wide" },
+      { focalLengthMm: 30.0, nominalFNumber: 5.48, published: true },
+      { focalLengthMm: 43.65, nominalFNumber: 6.5, published: true, label: "Tele" },
     ],
   },
 
@@ -255,6 +255,11 @@ const LENS_DATA = {
   },
 
   aperture: { fStops: [4.56, 5.6, 6.5, 8, 11, 16], blades: 7 },
+
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source defines back focus as an air-equivalent length and lists no plate.",
+  },
 
   groups: [
     { text: "B1", fromSurface: "1", toSurface: "6" },

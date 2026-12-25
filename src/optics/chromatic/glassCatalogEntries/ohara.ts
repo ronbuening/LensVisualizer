@@ -2495,4 +2495,14 @@ export const OHARA_GLASS_ENTRIES: readonly GlassEntry[] = [
     code6: "596387",
     source: "OHARA all-products Zemax catalog 2026-07-01 (OHARA_260701.AGF); vendor Sellmeier coefficients for PBM18Y.",
   },
+  {
+    name: "S-FPM5",
+    vendor: "Ohara",
+    B: [0.839899764, 0.537721312, 0.953247759],
+    C: [0.00376448295, 0.0148022622, 145.67555],
+    nd: 1.552,
+    vd: 70.7,
+    PgF: 0.5422,
+    source: "OHARA all-products Zemax catalog 2026-07-01 (OHARA_260701.AGF); vendor Sellmeier coefficients for S-FPM5.",
+  },
 ];

@@ -5,7 +5,7 @@
 import { canonicalLensFromRuntime } from "../../optics/buildLens.js";
 import type { CanonicalLens, IngestedPrescription } from "../../optics/buildLens.js";
 import type { RuntimeLens } from "../../types/optics.js";
-import type { MtfOptions, MtfRequestOptions, MtfResult } from "../../types/mtf.js";
+import type { MtfErrorCode, MtfOptions, MtfRequestOptions, MtfResult } from "../../types/mtf.js";
 import type { computeMtfSteps } from "../../optics/mtf.js";
 import type { AnalysisRequest } from "../../optics/analysis.js";
 
@@ -235,8 +235,7 @@ export class MtfWorkerClient {
           if (!this.worker) {
             this.worker = this.createWorker();
             this.worker.onmessage = ({ data }) => this.receive(data);
-            this.worker.onerror = () =>
-              this.failed(new Error("MTF background calculation failed. Try again or reduce sampling."));
+            this.worker.onerror = () => this.failed(new Error("worker-failed" satisfies MtfErrorCode));
             this.worker.postMessage({ type: "init", input: canonicalLensFromRuntime(this.lens) });
           }
           this.worker.postMessage({ type: "compute", id, job });

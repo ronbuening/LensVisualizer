@@ -3,11 +3,7 @@
 import { useMemo, type ReactNode } from "react";
 import { useAnalysisJob, useTabAnalysisRequest } from "../../hooks/useAnalysisJob.js";
 import { formatFNumber as formatMarkedFNumber, isFiniteOnlyFocus } from "../../../optics/optics.js";
-import {
-  createAnalysisRequest,
-  FINITE_LAUNCH_UNAVAILABLE,
-  WORKING_F_NUMBER_AXIAL_PLANE_REASON,
-} from "../../../optics/analysis.js";
+import { createAnalysisRequest } from "../../../optics/analysis.js";
 import { AnalysisPending, AnalysisMetricRow } from "./analysisUi.js";
 import usePreparedAnalysisState from "./usePreparedAnalysisState.js";
 import type { PreparedOpticalState } from "../../../optics/types.js";
@@ -16,6 +12,9 @@ import type { FieldGeometryState } from "../../../optics/fieldGeometry.js";
 import type { RuntimeLens, TiltPivot } from "../../../types/optics.js";
 import type { Theme } from "../../../types/theme.js";
 import { describeImageSurface } from "../imageSurfaceText.js";
+import { msg } from "../../../i18n/viewerMsg.js";
+import { analysisReasonText } from "./analysisReasonText.js";
+import { perspectiveStatusLabel } from "./perspective/perspectiveAnalysisUi.js";
 
 interface OpticalSummaryTabProps {
   L: RuntimeLens;
@@ -70,146 +69,181 @@ export default function OpticalSummaryTab({
   return (
     <div style={{ display: "grid", gap: 14, padding: "8px 0", fontSize: 9.5 }}>
       {perspectiveContext ? (
-        <SummarySection title="Current Perspective Pose" t={t}>
-          <span style={{ color: t.muted, fontSize: 9, lineHeight: 1.45 }}>
-            The camera frame and sensor stay fixed. These controls rigidly pose the complete lens and stop around the
-            declared camera-frame pivot.
-          </span>
-          <AnalysisMetricRow label="Shift" value={formatSignedMm(perspectiveContext.pose.movement.shiftMm)} t={t} />
-          <AnalysisMetricRow label="Tilt" value={formatSignedDeg(perspectiveContext.pose.movement.tiltDeg)} t={t} />
+        <SummarySection title={msg("summary.pose.title")} t={t}>
+          <span style={{ color: t.muted, fontSize: 9, lineHeight: 1.45 }}>{msg("summary.pose.intro")}</span>
           <AnalysisMetricRow
-            label="Pivot basis"
+            label={msg("summary.pose.shift")}
+            value={formatSignedMm(perspectiveContext.pose.movement.shiftMm)}
+            t={t}
+          />
+          <AnalysisMetricRow
+            label={msg("summary.pose.tilt")}
+            value={formatSignedDeg(perspectiveContext.pose.movement.tiltDeg)}
+            t={t}
+          />
+          <AnalysisMetricRow
+            label={msg("summary.pose.pivotBasis")}
             value={formatPivotBasis(perspectiveContext.pose.tiltPivot?.basis)}
             t={t}
           />
           <AnalysisMetricRow
-            label="Pivot from sensor"
+            label={msg("summary.pose.pivotOffset")}
             value={formatSignedMm(perspectiveContext.pose.tiltPivot?.zOffsetFromImagePlaneMm)}
-            note="objectward is negative"
+            note={msg("summary.pose.objectward")}
             t={t}
           />
-          <AnalysisMetricRow label="Sensor center" value={sensorCenterFocus?.status ?? "unavailable"} t={t} />
           <AnalysisMetricRow
-            label="Center best focus"
+            label={msg("summary.pose.sensorCenter")}
+            value={sensorCenterFocus ? perspectiveStatusLabel(sensorCenterFocus.status) : msg("charts.unavailable")}
+            t={t}
+          />
+          <AnalysisMetricRow
+            label={msg("summary.pose.centerFocus")}
             value={formatSignedMm(sensorCenterFocus?.bestFocus?.normalOffsetMm)}
-            note="along fixed sensor normal"
+            note={msg("summary.pose.alongNormal")}
             t={t}
           />
           <AnalysisMetricRow
-            label="Sensor coverage"
+            label={msg("summary.pose.sensorCoverage")}
             value={`${perspectiveFocus?.usableSampleCount ?? 0}/${perspectiveFocus?.samples.length ?? 0}`}
-            note="signed samples usable"
+            note={msg("charts.signedSamples")}
             t={t}
           />
         </SummarySection>
       ) : null}
-      <SummarySection title="Optical State" t={t}>
-        <AnalysisMetricRow label="Path" value={summary.opticalPath === "folded" ? "Folded" : "Sequential"} t={t} />
-        <AnalysisMetricRow label="Surfaces" value={summary.surfaceCount.toString()} t={t} />
+      <SummarySection title={msg("summary.state.title")} t={t}>
+        <AnalysisMetricRow
+          label={msg("summary.state.path")}
+          value={summary.opticalPath === "folded" ? msg("summary.state.folded") : msg("summary.state.sequential")}
+          t={t}
+        />
+        <AnalysisMetricRow label={msg("summary.state.surfaces")} value={summary.surfaceCount.toString()} t={t} />
         {summary.rearPlateCount > 0 ? (
           <AnalysisMetricRow
-            label="Rear plates"
+            label={msg("summary.state.rearPlates")}
             value={`${summary.rearPlateCount} · ${formatMm(summary.rearPlateThicknessMm, 2)}`}
-            note="cover/filter glass, traced but not drawn"
+            note={
+              summary.simulatedSensorStack
+                ? msg("summary.state.rearPlatesSimulated")
+                : msg("summary.state.rearPlatesNote")
+            }
             t={t}
           />
         ) : null}
-        <AnalysisMetricRow label="Focus" value={formatFocusDistance(summary.focusDistanceM, finiteOnly)} t={t} />
-        <AnalysisMetricRow label="Zoom" value={formatControl(summary.zoomT)} t={t} />
-        <AnalysisMetricRow label="Aberration" value={formatControl(summary.aberrationT)} t={t} />
+        <AnalysisMetricRow
+          label={msg("summary.state.focus")}
+          value={formatFocusDistance(summary.focusDistanceM, finiteOnly)}
+          t={t}
+        />
+        <AnalysisMetricRow label={msg("summary.state.zoom")} value={formatControl(summary.zoomT)} t={t} />
+        <AnalysisMetricRow label={msg("summary.state.aberration")} value={formatControl(summary.aberrationT)} t={t} />
       </SummarySection>
 
-      <SummarySection title="First Order — Intrinsic / Lens-local" t={t}>
-        <span style={{ color: t.muted, fontSize: 9, lineHeight: 1.45 }}>
-          Rigid perspective movement does not change focal length, paraxial cardinals, Petzval sum, or focus breathing.
-        </span>
+      <SummarySection title={msg("summary.firstOrder.title")} t={t}>
+        <span style={{ color: t.muted, fontSize: 9, lineHeight: 1.45 }}>{msg("summary.firstOrder.intro")}</span>
         <AnalysisMetricRow
-          label="Current EFL"
+          label={msg("summary.firstOrder.currentEfl")}
           value={formatMm(summary.currentEFLMm, summary.opticalPath === "folded" ? 2 : 1)}
           t={t}
         />
         <AnalysisMetricRow
-          label={finiteOnly ? "Far-end EFL" : "Infinity EFL"}
+          label={finiteOnly ? msg("summary.firstOrder.farEfl") : msg("summary.firstOrder.infinityEfl")}
           value={formatMm(finiteOnly ? (summary.farEndEFLMm ?? null) : summary.infinityEFLMm)}
           t={t}
         />
         {finiteOnly ? (
           <AnalysisMetricRow
-            label="Paraxial magnification"
-            value={summary.paraxialMagnification == null ? "n/a" : `${summary.paraxialMagnification.toPrecision(3)}×`}
+            label={msg("summary.firstOrder.magnification")}
+            value={
+              summary.paraxialMagnification == null
+                ? msg("charts.notAvailable")
+                : `${summary.paraxialMagnification.toPrecision(3)}×`
+            }
             t={t}
           />
         ) : null}
         <AnalysisMetricRow
-          label="Breathing"
+          label={msg("charts.breathing")}
           value={formatSignedPercent(summary.breathingPercent)}
-          note={summary.breathingUnavailableReason}
+          note={summary.breathingUnavailableReason && analysisReasonText(summary.breathingUnavailableReason)}
           t={t}
         />
         <AnalysisMetricRow label="FFD" value={formatMm(summary.ffdMm)} t={t} />
-        <AnalysisMetricRow label="Hiatus" value={formatMm(summary.principalHiatusMm)} t={t} />
+        <AnalysisMetricRow label={msg("summary.firstOrder.hiatus")} value={formatMm(summary.principalHiatusMm)} t={t} />
       </SummarySection>
 
-      <SummarySection title="Aperture And Field" t={t}>
+      <SummarySection title={msg("summary.aperture.title")} t={t}>
         <span style={{ color: t.muted, fontSize: 9, lineHeight: 1.45 }}>
-          {finiteOnly
-            ? "Image-space f/# is the current EFL divided by the paraxial entrance-pupil diameter. Both working values use the modeled object distance. The paraxial working f/# uses the marginal ray slope, and the real working f/# uses the sine of the stop-rim ray angle."
-            : "The stop gives a paraxial entrance pupil of F/N at infinity focus, F the focal length (a fisheye's projection focal length) and N the marked f-number, and stays fixed as focus changes. A published zoom iris schedule, a fixed iris, or a stop inside glass or in a folded path keeps its own wide-open size. Image-space f/# is EFL / EPD, paraxial; paraxial working f/# is 1 / (2n′|u′|) of the paraxial marginal ray; working f/# is 1 / (2n′ sin θ′) of the real marginal ray through the stop rim. Both working values are at the current object distance."}
+          {finiteOnly ? msg("summary.aperture.introFinite") : msg("summary.aperture.intro")}
         </span>
-        {fNumber ? <AnalysisMetricRow label="Marked" value={`f/${formatMarkedFNumber(fNumber)}`} t={t} /> : null}
-        <AnalysisMetricRow label="Image-space f/#" value={formatFNumber(summary.imageSpaceFNumber)} t={t} />
+        {fNumber ? (
+          <AnalysisMetricRow label={msg("summary.aperture.marked")} value={`f/${formatMarkedFNumber(fNumber)}`} t={t} />
+        ) : null}
         <AnalysisMetricRow
-          label="Paraxial working f/#"
-          value={formatFNumber(summary.paraxialWorkingFNumber)}
-          note={summary.opticalPath === "folded" ? "not defined on a folded path" : undefined}
+          label={msg("summary.aperture.imageSpace")}
+          value={formatFNumber(summary.imageSpaceFNumber)}
           t={t}
         />
         <AnalysisMetricRow
-          label="Working f/#"
+          label={msg("summary.aperture.paraxialWorking")}
+          value={formatFNumber(summary.paraxialWorkingFNumber)}
+          note={summary.opticalPath === "folded" ? msg("viewer.aperture.workingFolded") : undefined}
+          t={t}
+        />
+        <AnalysisMetricRow
+          label={msg("summary.aperture.working")}
           value={formatWorkingFNumber(summary.workingFNumber)}
           note={workingFNumberNote(summary.workingFNumber)}
           t={t}
         />
-        <AnalysisMetricRow label="Entrance pupil" value={formatMm(summary.entrancePupilDiameterMm)} t={t} />
-        <AnalysisMetricRow label="Physical stop" value={formatMm(summary.physicalStopDiameterMm)} t={t} />
         <AnalysisMetricRow
-          label="Half field"
-          value={formatDeg(summary.halfFieldDeg)}
-          note={finiteOnly && summary.halfFieldDeg === null ? "Finite chief-ray field unavailable" : undefined}
+          label={msg("summary.aperture.entrancePupil")}
+          value={formatMm(summary.entrancePupilDiameterMm)}
           t={t}
         />
-        <AnalysisMetricRow label="Full field" value={formatDeg(summary.fullFieldDeg)} t={t} />
+        <AnalysisMetricRow
+          label={msg("summary.aperture.physicalStop")}
+          value={formatMm(summary.physicalStopDiameterMm)}
+          t={t}
+        />
+        <AnalysisMetricRow
+          label={msg("summary.aperture.halfField")}
+          value={formatDeg(summary.halfFieldDeg)}
+          note={finiteOnly && summary.halfFieldDeg === null ? msg("summary.aperture.halfFieldMissing") : undefined}
+          t={t}
+        />
+        <AnalysisMetricRow label={msg("summary.aperture.fullField")} value={formatDeg(summary.fullFieldDeg)} t={t} />
       </SummarySection>
 
-      <SummarySection title="Image Plane" t={t}>
+      <SummarySection title={msg("summary.plane.title")} t={t}>
         <AnalysisMetricRow
-          label={perspectiveContext ? "Fixed sensor Z" : "Image plane Z"}
+          label={perspectiveContext ? msg("summary.plane.sensorZ") : msg("summary.plane.imageZ")}
           value={formatMm(perspectiveContext?.sensorPlane.point[2] ?? summary.imagePlaneZMm)}
-          note={perspectiveContext ? "camera frame" : undefined}
+          note={perspectiveContext ? msg("summary.plane.cameraFrame") : undefined}
           t={t}
         />
         {L.imageSurface && (
           <AnalysisMetricRow
-            label="Image surface"
+            label={msg("charts.imageSurface")}
             value={describeImageSurface(L.imageSurface)}
-            note="heights are lateral"
+            note={msg("summary.plane.lateralHeights")}
             t={t}
           />
         )}
         <AnalysisMetricRow
-          label="Cardinal EFL"
+          label={msg("summary.plane.cardinalEfl")}
           value={formatMm(summary.cardinalEFLMm)}
-          note="intrinsic / lens-local"
+          note={msg("summary.plane.intrinsic")}
           t={t}
         />
       </SummarySection>
-      <SummarySection title="Geometry" t={t}>
+      <SummarySection title={msg("summary.geometry.title")} t={t}>
         <AnalysisMetricRow label="BFD" value={formatMm(summary.bfdMm)} t={t} />
-        <AnalysisMetricRow label="Total track" value={formatMm(summary.totalTrackMm)} t={t} />
+        <AnalysisMetricRow label={msg("summary.geometry.totalTrack")} value={formatMm(summary.totalTrackMm)} t={t} />
         <AnalysisMetricRow
-          label="Telephoto ratio"
-          value={summary.telephotoRatio === null ? "n/a" : summary.telephotoRatio.toFixed(2)}
-          note="track ÷ focal length; below 1 is telephoto"
+          label={msg("summary.geometry.telephotoRatio")}
+          value={summary.telephotoRatio === null ? msg("charts.notAvailable") : summary.telephotoRatio.toFixed(2)}
+          note={msg("summary.geometry.telephotoNote")}
           t={t}
         />
       </SummarySection>
@@ -237,37 +271,37 @@ function SummarySection({ title, t, children }: { title: string; t: Theme; child
 }
 
 function formatMm(value: number | null, digits = 1): string {
-  return value === null ? "n/a" : `${value.toFixed(digits)} mm`;
+  return value === null ? msg("charts.notAvailable") : `${value.toFixed(digits)} mm`;
 }
 
 function formatDeg(value: number | null): string {
-  return value === null ? "n/a" : `${value.toFixed(1)}°`;
+  return value === null ? msg("charts.notAvailable") : `${value.toFixed(1)}°`;
 }
 
 function formatSignedMm(value: number | null | undefined): string {
   return value === null || value === undefined || !Number.isFinite(value)
-    ? "unavailable"
+    ? msg("charts.unavailable")
     : `${value >= 0 ? "+" : ""}${value.toFixed(2)} mm`;
 }
 
 function formatSignedDeg(value: number | null | undefined): string {
   return value === null || value === undefined || !Number.isFinite(value)
-    ? "unavailable"
+    ? msg("charts.unavailable")
     : `${value >= 0 ? "+" : ""}${value.toFixed(2)}°`;
 }
 
 function formatPivotBasis(basis: TiltPivot["basis"] | undefined): string {
   return basis === "mechanical-axis"
-    ? "Mechanical axis"
+    ? msg("summary.pivot.mechanical")
     : basis === "patent-principal-point-guidance"
-      ? "Patent-guided principal point"
+      ? msg("summary.pivot.patent")
       : basis === "rear-vertex-fallback"
-        ? "Rear-vertex fallback"
-        : "Shift only / no tilt pivot";
+        ? msg("summary.pivot.rearVertex")
+        : msg("summary.pivot.shiftOnly");
 }
 
 function formatFNumber(value: number | null): string {
-  return value === null ? "n/a" : `f/${value.toFixed(2)}`;
+  return value === null ? msg("charts.notAvailable") : `f/${value.toFixed(2)}`;
 }
 
 function formatWorkingFNumber(working: OpticalSummaryMetrics["workingFNumber"]): string {
@@ -275,31 +309,55 @@ function formatWorkingFNumber(working: OpticalSummaryMetrics["workingFNumber"]):
     case "traced":
       return formatFNumber(working.value);
     case "vignetted":
-      return "vignetted";
+      return msg("summary.working.vignetted");
     case "unaimed":
-      return "unaimed";
+      return msg("summary.working.unaimed");
     case "unavailable":
-      return "n/a";
+      return msg("charts.notAvailable");
   }
 }
+
+type WorkingFNumber = OpticalSummaryMetrics["workingFNumber"];
+type TraceReason = Exclude<
+  Extract<WorkingFNumber, { status: "unaimed" | "unavailable" }>["reason"],
+  "finite-launch-not-modelled" | "axial-plane-working-f-number"
+>;
+
+const TRACE_REASON: Record<TraceReason, string> = {
+  "no-stop": msg("summary.trace.noStop"),
+  "object-inside-lens": msg("summary.trace.objectInside"),
+  "stop-unreachable": msg("diagram.zone.unreachable"),
+  "aim-not-converged": msg("diagram.zone.notConverged"),
+  "trace-failed": msg("diagram.zone.traceFailed"),
+  invalidDirection: msg("summary.trace.noIntersection"),
+  invalidBounds: msg("summary.trace.noIntersection"),
+  noBracket: msg("summary.trace.noIntersection"),
+  noConvergedIntersection: msg("summary.trace.noIntersection"),
+  totalInternalReflection: msg("summary.trace.internalReflection"),
+  nonPropagatingDiffractionOrder: msg("summary.trace.noOrder"),
+  loopDetected: msg("summary.trace.endless"),
+  maxInteractions: msg("summary.trace.endless"),
+};
 
 function workingFNumberNote(working: OpticalSummaryMetrics["workingFNumber"]): string | undefined {
   switch (working.status) {
     case "traced":
-      return `real marginal ray, ${working.indexLine} line`;
+      return msg("summary.working.traced", { line: working.indexLine });
     case "vignetted":
-      return `marginal ray clipped at ${working.surfaceLabel}${working.beforeStop ? ", before the stop" : ""}`;
+      return working.beforeStop
+        ? msg("summary.working.clippedBeforeStop", { surface: working.surfaceLabel })
+        : msg("summary.working.clipped", { surface: working.surfaceLabel });
     case "unaimed":
-      return `no ray reaches the stop rim (${working.reason})`;
+      return msg("summary.working.noRay", { reason: TRACE_REASON[working.reason] });
     case "unavailable":
-      return working.reason === FINITE_LAUNCH_UNAVAILABLE || working.reason === WORKING_F_NUMBER_AXIAL_PLANE_REASON
-        ? working.reason
-        : `marginal ray not traced (${working.reason})`;
+      return working.reason === "finite-launch-not-modelled" || working.reason === "axial-plane-working-f-number"
+        ? analysisReasonText(working.reason)
+        : msg("summary.working.notTraced", { reason: TRACE_REASON[working.reason] });
   }
 }
 
 function formatSignedPercent(value: number | null): string {
-  return value === null ? "n/a" : `${value >= 0 ? "+" : ""}${value.toFixed(1)}%`;
+  return value === null ? msg("charts.notAvailable") : `${value >= 0 ? "+" : ""}${value.toFixed(1)}%`;
 }
 
 function formatControl(value: number): string {
@@ -307,6 +365,6 @@ function formatControl(value: number): string {
 }
 
 function formatFocusDistance(value: number | null, finiteOnly: boolean): string {
-  if (value === null) return finiteOnly ? "n/a" : "Infinity";
+  if (value === null) return finiteOnly ? msg("charts.notAvailable") : msg("charts.infinity");
   return `${value.toFixed(value >= 10 ? 1 : 2)} m`;
 }

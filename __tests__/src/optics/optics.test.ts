@@ -56,17 +56,17 @@ describe("marketedCloseFocusNote", () => {
     >[0];
 
   it("names the maker's distance at the close end when it differs from the label", () => {
-    expect(marketedCloseFocusNote(lens(0.1), 1, 1)).toBe("marketed 10 cm");
+    expect(marketedCloseFocusNote(lens(0.1), 1, 1)).toBe("10 cm");
   });
 
   it("compares a [wide, tele] figure with its own end at the zoom extremes and names both ends between them", () => {
     const zoom = lens([0.25, 0.45]);
-    expect(marketedCloseFocusNote(zoom, 1, 0.3, 0)).toBe("marketed 25 cm");
+    expect(marketedCloseFocusNote(zoom, 1, 0.3, 0)).toBe("25 cm");
     expect(marketedCloseFocusNote(zoom, 1, 0.25, 0)).toBe("");
-    expect(marketedCloseFocusNote(zoom, 1, 0.6, 1)).toBe("marketed 45 cm");
+    expect(marketedCloseFocusNote(zoom, 1, 0.6, 1)).toBe("45 cm");
     expect(marketedCloseFocusNote(zoom, 1, 0.45, 1)).toBe("");
     expect(marketedCloseFocusNote(zoom, 1, 0.35, 0.5)).toBe("");
-    expect(marketedCloseFocusNote(zoom, 1, 0.6, 0.5)).toBe("marketed 25 cm wide / 45 cm tele");
+    expect(marketedCloseFocusNote(zoom, 1, 0.6, 0.5)).toEqual({ wide: "25 cm", tele: "45 cm" });
   });
 
   it("stays empty away from the close end, when the two agree, or without a marketed distance", () => {

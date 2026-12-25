@@ -57,9 +57,9 @@ BFD from the surface-15 vertex is **19.636496 mm**. Consequently, under the proj
 neither “telephoto” (`TL/EFL = 1.31143`, not below 1) nor “retrofocus” (`BFD/EFL = 0.55452`, not above 1).
 
 The patent gives 19 mm in prose for the intercept distance but tabulates **19.595 mm** from surface 15 to image plane 16
-and explicitly defines that row as the image-plane separation. The implemented model follows the tabulated 19.595 mm.
-The approximately 0.0415 mm difference between that source plane and the calculated Gaussian BFD is consistent with the
-limited precision of the patent's three-decimal refractive indices; it is not removed by changing the rear spacing.
+and explicitly defines that row as the image-plane separation. Rounded to three decimals like the rest of the table, that
+row leaves the image plane 0.0415 mm in front of the calculated Gaussian focus. The model re-solves it to **19.636496 mm**
+(`LENS_DATA_SPEC.md`, Image-Plane Consistency); see Image plane below.
 
 ## Element-by-Element Analysis
 
@@ -201,25 +201,33 @@ $$
 
 and explicitly states that $K(1)$ is the reciprocal of the vertex radius. [US 5,161,060, PDF p. 6, printed p. 3.]
 
-LensVisualizer's authored asphere form has no independent $A_2$ term. The exact representation therefore uses the
-standard conic carrier with **K = −1**, for which the base sag becomes exactly $h^2/(2R)$, together with
-$R=1/K(1)$ and $A_{2n}=K(n)/2^n$ for $n\ge2$. The `K = -1` values in the data are algebraic carriers for the patent's
-direct polynomial; they are not a claim that Leica specified paraboloidal physical surfaces.
+Here $s$ is the chord from the vertex to the surface point, "the separation of a point on the lens surface from the lens
+vertex" (col. 3), so $s^2 = h^2 + p^2$ and the law is implicit in the sag. With $K(1)$ alone it is an exact sphere of
+radius $1/K(1)$. LensVisualizer has no chord-form surface, so each asphere is stored as $R=1/K(1)$ with a **K = −1**
+carrier plus $A_4$–$A_{20}$ fitted by least squares to the implicit law over the clear radius, the method used for the
+Leitz Noctilux 50 mm. The stored sag matches the patent equation to better than $10^{-5}$ µm within each semi-diameter.
+The `K = −1` values are carriers, not a claim of paraboloidal physical surfaces, and the A-terms are derived, not printed.
 
-The final mapped coefficients are:
+Until 2026-11-03 the file read $s$ as the radial height ($A_{2n}=K(n)/2^n$), a different surface: its rim sag was
+2.464 mm on 4A and 1.462 mm on 13A against the chord law's 2.546 and 1.476 mm. That error left the on-axis marginal rays
+focusing about 1.2 mm behind the image plane.
 
-| Surface | Vertex radius R (mm) | Carrier K | A4 | A6 | A8 | A10 | A12 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| 4A | 28.3462781337 | −1 | −9.7585e−6 | −3.925875e−8 | +3.2073125e−10 | −2.1098125e−12 | +4.71109375e−15 |
-| 13A | 60.0276127018 | −1 | −5.85875e−6 | +4.007375e−9 | +1.285e−11 | −1.7418125e−13 | +3.7078125e−16 |
+| Coefficient | 4A ($K(n)$ printed) | 13A ($K(n)$ printed) |
+|---|---:|---:|
+| $K(1)$ | 0.35278e−1 | 0.16659e−1 |
+| $K(2)$ | −0.39034e−4 | −0.23435e−4 |
+| $K(3)$ | −0.31407e−6 | 0.32059e−7 |
+| $K(4)$ | 0.51317e−8 | 0.20560e−9 |
+| $K(5)$ | −0.67514e−10 | −0.55738e−11 |
+| $K(6)$ | 0.30151e−12 | 0.23730e−13 |
 
 The source construction table prints radii 28.346 mm and 60.026 mm. Those are slightly rounded relative to the radii
 implied by the published $K(1)$ values. The final data uses the equation-consistent radii above while the raw printed
 values remain preserved in the evidence record.
 
-At the modeled semi-diameters of **12.6 mm** on 4A and **14.2 mm** on 13A, the mapped sag equation is algebraically
-identical to the source polynomial within floating-point precision. Relative to same-radius spherical vertex carriers,
-the modeled departures are approximately **−0.49061 mm** and **−0.24143 mm**, respectively. These departures are quoted
+At the modeled semi-diameters of **12.6 mm** on 4A and **14.2 mm** on 13A, the chord-law sags are **2.54624 mm** and
+**1.47574 mm**. Relative to same-radius spherical vertex carriers, the departures are approximately **−0.40808 mm** and
+**−0.22800 mm**, respectively. These departures are quoted
 only at the modeled apertures; the patent does not publish those clear semi-diameters.
 
 The patent argues that its two convex aspherical surfaces permit the desired marginal-image correction without resorting
@@ -235,7 +243,7 @@ calculation agree for the first-order model.
 | Quantity | Final implemented result | Interpretation |
 |---|---:|---|
 | EFL | 35.411722 mm | e-line Gaussian result; patent heading gives nominal 35 mm |
-| Gaussian BFD | 19.636496 mm | from surface-15 vertex; source image-plane spacing is 19.595 mm |
+| Gaussian BFD | 19.636496 mm | from surface-15 vertex; the model's image-plane spacing (19.595 mm printed) |
 | Surface 1 → surface 15 track | 46.440 mm | physical vertex track excluding rear image spacing |
 | Petzval sum | +0.00405420 mm⁻¹ | surface-by-surface $\phi/(n n')$ over the 14 refracting surfaces |
 | Stop semi-diameter | 9.754773 mm | modeled calibration, not a published physical diaphragm dimension |
@@ -249,8 +257,8 @@ sampled ray bundles. These results support the authored geometry, but they are n
 `computeElementRenderDiagnostics()` results; those remain integration checks.
 
 The prescription contains no sensor cover glass, filter, inactive dummy plane, or mechanical plane, and no dimensional
-scale factor is applied. The precise source surface-15-to-image-plane spacing of 19.595 mm is retained directly; there is
-no air-equivalent rear-plate conversion.
+scale factor is applied. The surface-15-to-image-plane spacing is re-solved from the printed 19.595 mm; there is no
+air-equivalent rear-plate conversion.
 
 ## Sources and References
 
@@ -271,11 +279,15 @@ no air-equivalent rear-plate conversion.
 7. **HIKARI GLASS CO., LTD.**, current optical-glass catalog, used for native-e coordinate-neighbor/candidate checks:
    https://www.hikari-g.co.jp/optical_glass/catalog/document/HIKARI_Catalog.pdf
 
-## Image-plane source audit (2026-09-25)
+## Image plane
 
-MTF source audit: the e-line prescription gives BFL 19.636496 against
-published S15-to-image 19.595 mm (offset +0.041496), EFL 35.411722
-against nominal 35. The source discusses best focusing and −0.07 mm
-defocus for field curvature, but does not tie those to the S15 spacing.
-Retain the equation-consistent aspheres and published image plane; do not
-interpret this small offset as a proven designer optimum.
+The e-line prescription gives a Gaussian BFL of 19.636496 mm against the published 19.595 mm intercept (offset
++0.041496 mm, 18 depths of focus at f/1.4), and EFL 35.411722 mm against the nominal 35 mm. The model sets the image
+plane at the Gaussian focus, because that is where the patent draws its aberrations. FIG. 2's on-axis 546 nm curve
+(marked λ2, λ3) leaves the origin with no slope and falls to about −15 µm at half aperture and −36 µm near the rim. The
+model gives −13 and −30 µm at Gaussian focus, but only −6 and −16 µm at 19.595 mm. The curves that first rise slightly
+are λ1 and λ4 (436 and 644 nm).
+
+With the chord-law aspheres the real-ray axial best focus lies 0.086 mm in front of this plane, and the best-focus RMS
+spot is about 4 µm, matching the patent's "less than 7 µm in the best focusing plane", which it states separately. The
+patent's −0.07 mm defocus for meridional field flatness is likewise a separate statement and is not modeled.

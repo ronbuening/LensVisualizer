@@ -13,7 +13,7 @@ import { deriveMaker } from "../../utils/catalog/lensMetadata.js";
 import { canonicalPagePath } from "../../utils/seo/siteUrls.js";
 import { panelCard } from "../../utils/style/styles.js";
 import { ENABLE_LENS_BUILDER } from "../../utils/featureFlags.js";
-import { textRun } from "../../utils/text.js";
+import { msg } from "../../i18n/msg.js";
 
 interface QuickNavCardsProps {
   theme: Theme;
@@ -32,8 +32,8 @@ interface CardDef {
 }
 
 const START_HERE: CardDef = {
-  title: "Start Here",
-  subtitle: "New to lens design? Begin with the basics",
+  title: msg("home.cards.startHere"),
+  subtitle: msg("home.cards.startHereDescription"),
   to: "/articles/start-here",
 };
 
@@ -42,18 +42,22 @@ export default function QuickNavCards({ theme: t }: QuickNavCardsProps) {
   const viewerLens = RECENT_LENS_KEYS.length > 0 ? RECENT_LENS_KEYS[0].key : SUMMARY_KEYS[0];
 
   const cards: CardDef[] = [
-    { title: "Lens Library", subtitle: `${SUMMARY_KEYS.length} interactive diagrams`, to: "/lenses" },
-    { title: "Browse by Maker", subtitle: `${makerCount} manufacturers`, to: "/makers" },
     {
-      title: "Open Viewer",
-      subtitle: viewerLens ? LENS_SUMMARIES[viewerLens].name : "Explore a lens",
+      title: msg("nav.lensLibrary"),
+      subtitle: msg("home.cards.libraryCount", { count: SUMMARY_KEYS.length }),
+      to: "/lenses",
+    },
+    { title: msg("home.cards.makers"), subtitle: msg("home.cards.makerCount", { count: makerCount }), to: "/makers" },
+    {
+      title: msg("home.cards.viewer"),
+      subtitle: viewerLens ? LENS_SUMMARIES[viewerLens].name : msg("home.cards.viewerFallback"),
       to: viewerLens ? `/lens/${viewerLens}` : "/lenses",
     },
     ...(ENABLE_LENS_BUILDER
       ? [
           {
-            title: "Lens Builder",
-            subtitle: "Design your own lens and trace it live",
+            title: msg("home.cards.builder"),
+            subtitle: msg("home.cards.builderDescription"),
             to: "/lens-builder",
             isNew: true,
           },
@@ -104,7 +108,7 @@ export default function QuickNavCards({ theme: t }: QuickNavCardsProps) {
                   verticalAlign: "middle",
                 }}
               >
-                New
+                {msg("home.cards.new")}
               </span>
             )}
           </div>
@@ -126,7 +130,7 @@ export default function QuickNavCards({ theme: t }: QuickNavCardsProps) {
         }}
       >
         <span style={titleStyle}>{START_HERE.title}</span>
-        <span style={subtitleStyle}>{textRun(START_HERE.subtitle, " →")}</span>
+        <span style={subtitleStyle}>{START_HERE.subtitle}</span>
       </Link>
     </section>
   );

@@ -10,7 +10,7 @@ import type {
 } from "../types.js";
 import { foldedDesignPathForState } from "../field/geometry.js";
 import { buildStateSurfaces, sumSurfaceThicknesses, buildZPositions } from "../state/layout.js";
-import { zoomIndexToT } from "../state/stationTables.js";
+import { airApertureAtZoom, zoomIndexToT } from "../state/stationTables.js";
 import { fNumberRuleStop } from "../state/apertureStop.js";
 import { FLAT_R_THRESHOLD } from "../geometry/surfaceProfile.js";
 import { clearSemiDiameter, outlineSemiDiameter } from "../geometry/rimCut.js";
@@ -287,13 +287,23 @@ function buildTraceGeometry(
   imagePlane?: ResolvedImagePlane,
   compiled?: readonly CompiledSurface[],
   imageSurface: ImageSurfaceShape | null = null,
+  zoomT = 0,
 ): TraceGeometry {
   const z = buildZPositions(S.map((surface) => surface.d));
   const surfaces = compiled
     ? compiled.map((surface, i) => Object.freeze({ ...surface, d: S[i].d, sd: S[i].sd }))
     : compileSurfaces(S, S, asphByIdx);
   return createTraceGeometry({
-    surfaces: Object.freeze(surfaces.map((surface, i) => Object.freeze({ ...surface, base: surface, z: z[i] }))),
+    surfaces: Object.freeze(
+      surfaces.map((surface, i) =>
+        Object.freeze({
+          ...surface,
+          base: surface,
+          z: z[i],
+          ...(surface.airApertureSchedule && { airAperture: airApertureAtZoom(surface.airApertureSchedule, zoomT) }),
+        }),
+      ),
+    ),
     z: Object.freeze(z),
     stopSurfaceIndex: stopIdx,
     imagePlane: resolvedImagePlaneToPlane3(
@@ -694,7 +704,7 @@ export function computeLensConstants(lens: CompiledPrescription): LensConstants 
     if (i === stopIdx || S[i].clips === false) continue;
     const c = Math.abs(hB[i] - r * hA[i]);
     if (c > 1e-8) {
-      const uMax = clearSemiDiameter(S[i].sd, lens.surfaces[i].rimCut) / c;
+      const uMax = clearSemiDiameter(S[i].clearSd ?? S[i].sd, lens.surfaces[i].rimCut) / c;
       if (uMax < minU) minU = uMax;
     }
   }
@@ -883,7 +893,16 @@ export function computeLensConstants(lens: CompiledPrescription): LensConstants 
             ? fNumberRuleStop(lens, zNomFno, zZoomT)
             : S[stopIdx].sd;
       tmpS[stopIdx].sd = stationStopSD;
-      const stationGeometry = buildGeometry(tmpS, asphByIdx, stopIdx, opticalPath);
+      const stationGeometry = buildTraceGeometry(
+        tmpS,
+        asphByIdx,
+        stopIdx,
+        opticalPath,
+        undefined,
+        lens.surfaces,
+        lens.imageSurface,
+        zZoomT,
+      );
       zoomStopSDs?.push(stationStopSD);
       zoomEPs.push(zNomEP);
       zoomYRatios.push(epT.y);
@@ -933,7 +952,7 @@ export function computeLensConstants(lens: CompiledPrescription): LensConstants 
         if (j === stopIdx || tmpS[j].clips === false) continue;
         const coeff = Math.abs(zB2[j] - zr * zA[j]);
         if (coeff > 1e-8) {
-          const uMax = clearSemiDiameter(tmpS[j].sd, lens.surfaces[j].rimCut) / coeff;
+          const uMax = clearSemiDiameter(tmpS[j].clearSd ?? tmpS[j].sd, lens.surfaces[j].rimCut) / coeff;
           if (uMax < zMinU) zMinU = uMax;
         }
       }

@@ -4,7 +4,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * JP 2004-085846 A, Numerical Example 2, pp. 7–8 and Fig. 8. Lengths are in mm.
  * Glass labels are catalog equivalents for the patent’s d-line indices and Abbe numbers.
  * The r27 iris radius is calculated for f/5.87.
- * Omitting the glassless flare stop at r28 gives 70.4470 mm from the iris to r29. The filter at r31–r32
+ * The flare stop at r28 stands 36.5282 mm behind the iris in the 70.4470 mm space to r29. Its 14.8 mm radius
+ * is where the lower rays of the Figs. 9–11 lateral aberration curves end. The filter at r31–r32
  * uses the printed air gaps. Sigma’s construction drawing places it roughly 37 mm farther forward.
  * Rims follow Fig. 8. At r11–r14 they just clear the 7 m axial ray. At r17 and r18 the curves end at 19.6 mm
  * and flat lands extend to the drawn rims. At r4 the curve ends at 64.9 mm, where Fig. 8 bevels the rear corner
@@ -454,6 +455,8 @@ const LENS_DATA = {
       label: "STO",
       R: "flat",
       d: 70.447,
+      // Flare stop r28, printed 36.5282 mm behind r27; radius read from the Figs. 9–11 ray fans
+      airAperture: { label: "28", from: "current", offsetMm: 36.5282, sd: 14.8 },
     },
     {
       label: "29",

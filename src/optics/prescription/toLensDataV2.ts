@@ -220,7 +220,15 @@ function writeSurfaces(
     if (keepNumber) write.restore(record, at, "R", `${at}.R`);
     else write.put(record, at, "R", surface.R, `${at}.R`);
     if (!gapSurfaces.has(surface.label)) write.put(record, at, "d", surface.d, `${at}.d`);
-    write.copy(record, at, surface, at, ["sd", "innerSd", "rimCutDepthMm", "rimCutDepthSource", "rimExtensionSd"]);
+    write.copy(record, at, surface, at, [
+      "sd",
+      "innerSd",
+      "clearSd",
+      "airAperture",
+      "rimCutDepthMm",
+      "rimCutDepthSource",
+      "rimExtensionSd",
+    ]);
     if (surface.medium !== null) {
       const medium = typeof surface.medium === "string" ? mediumIds.get(surface.medium) : surface.medium;
       write.put(record, at, "medium", medium, `${at}.medium`);
@@ -249,7 +257,7 @@ function writeRearPlates(write: Writer, out: Untyped, plates: readonly Canonical
     write.item("rearPlates", index, at);
     write.copy(record, at, plate, at, ["label", "thicknessMm", "nd", "vd", "glass"]);
     write.defaulted(record, at, "indexReference", plate.indexReference, `${at}.indexReference`);
-    write.copy(record, at, plate, at, ["dPgF", "nC", "nF", "ng", "gapAfterMm", "sd", "source"]);
+    write.copy(record, at, plate, at, ["dPgF", "nC", "nF", "ng", "gapAfterMm", "sd", "source", "identity"]);
   });
 }
 
@@ -291,6 +299,7 @@ export const V2_GROUP_STARTS: readonly string[] = [
   "opticalPath",
   "perspectiveControl",
   "rearPlates",
+  "sensorStack",
   "imageSurface",
   "groups",
   "layout",
@@ -426,7 +435,7 @@ function writeLens(write: Writer, lens: CanonicalLens): Untyped {
 
   write.copy(out, "", lens, "", ["projection", "opticalPath", "perspectiveControl"]);
   writeRearPlates(write, out, lens.rearPlates);
-  write.copy(out, "", lens, "", ["imageSurface", "groups", "doublets"]);
+  write.copy(out, "", lens, "", ["sensorStack", "imageSurface", "groups", "doublets"]);
 
   for (const [group, fields] of [
     ["layout", ["svgW", "svgH", "scFill", "yScFill", "maxAspectRatio", "lensShiftFrac"]],

@@ -2,6 +2,8 @@
 export { computeMtf, computeMtfSteps, mtfUnresolvedFluxFraction, resolveMtfGeometry } from "./analysis/mtf/mtf.js";
 export type { MtfJobCache } from "./analysis/mtf/mtf.js";
 export {
+  formatMtfTolerance,
+  MTF_CONVERGENCE_BAND_LPMM,
   MTF_ESTIMATED_DISPERSION_MAX_VD,
   MTF_FIELDS,
   MTF_FREQUENCIES,
@@ -18,7 +20,12 @@ export type {
 } from "./analysis/mtf/mtfConjugateConsistency.js";
 export { combineOtfs, geometricOtf, otfMagnitude } from "./analysis/mtf/mtfMath.js";
 export { mtfIncidentFluxWeights } from "./analysis/mtf/mtfIncidentFlux.js";
-export { findAxialBestFocus, landingPoints, mtfNearestImagePlaneZ } from "./analysis/mtf/mtfFocus.js";
+export {
+  findAxialBestFocus,
+  landingPoints,
+  MAX_SEARCH_SHIFT_MM,
+  mtfNearestImagePlaneZ,
+} from "./analysis/mtf/mtfFocus.js";
 export { mtfChiefHeight, resolveMtfFieldTargets } from "./analysis/mtf/mtfFields.js";
 export { expandMtfFootprint } from "./analysis/mtf/mtfFootprint.js";
 export type { ComplexOtf, MtfSpot } from "./analysis/mtf/mtfMath.js";

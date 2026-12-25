@@ -122,7 +122,7 @@ const LENS_DATA = {
       nd: 1.68893,
       vd: 31.1,
       focalLengthMm: 64.388,
-      glass: "N-SF8 nonidentical spectral proxy (source 689311; supplier unspecified)",
+      glass: "PBM28 spectral proxy (OHARA; supplier unspecified)",
       apd: false,
       role: "Positive component at the front of the negative variator.",
       cemented: "D2",
@@ -299,9 +299,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 80, label: "80 mm" },
-      { focalLengthMm: 126.4 },
-      { focalLengthMm: 200.3, label: "200 mm" },
+      { focalLengthMm: 80, published: true, label: "80 mm" },
+      { focalLengthMm: 126.4, published: false },
+      { focalLengthMm: 200.3, published: true, label: "200 mm" },
     ],
     apertureModel: "fixed-iris",
   },

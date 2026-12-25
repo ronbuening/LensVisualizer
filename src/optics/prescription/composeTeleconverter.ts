@@ -2,7 +2,27 @@
 import type { AnnotationData } from "../../types/optics.js";
 import type { TeleconverterGeometry } from "../../types/teleconverter.js";
 import type { CanonicalLens, CanonicalTeleconverter, IngestedPrescription } from "./canonical.js";
-import { rearPlateSurfaceLabels, TELECONVERTER_LABEL_PREFIX as PREFIX } from "./teleconverterCompatibility.js";
+import {
+  rearPlateSurfaceLabels,
+  TELECONVERTER_LABEL_PREFIX as PREFIX,
+  withoutTrailingAirStops,
+} from "./teleconverterCompatibility.js";
+
+/** Leave out the host's trailing air stops the converter passes through, with every reference to them. */
+function dropPassedAirStops(host: IngestedPrescription<CanonicalLens>, count: number): void {
+  const lens = host.prescription;
+  const removed = new Set(lens.surfaces.slice(-count).map((surface) => surface.label));
+  lens.surfaces = withoutTrailingAirStops(lens.surfaces, count);
+  const kept = lens.surfaces.length;
+  for (const group of lens.groups ?? []) {
+    if (removed.has(group.toSurface)) group.toSurface = lens.surfaces[kept - 1].label;
+  }
+  const isRemoved = (path: string) => Number(/^surfaces\[(\d+)\]/.exec(path)?.[1] ?? -1) >= kept;
+  host.provenance.defaulted = host.provenance.defaulted.filter((path) => !isRemoved(path));
+  for (const path of Object.keys(host.provenance.ignored)) {
+    if (isRemoved(path)) delete host.provenance.ignored[path];
+  }
+}
 
 /**
  * Append a converter before first-order metadata is rescaled by the public composer.
@@ -18,6 +38,7 @@ export function composeTeleconverter(
   geometry: TeleconverterGeometry,
 ): IngestedPrescription<CanonicalLens> {
   const result = structuredClone(host);
+  if (geometry.passedAirStops) dropPassedAirStops(result, geometry.passedAirStops);
   const lens = result.prescription;
   const tc = structuredClone(converter.prescription);
   const surfaceOffset = lens.surfaces.length;
@@ -113,6 +134,9 @@ export function composeTeleconverter(
       fromSurface: label(tc.surfaces[0].label),
       toSurface: label(tc.surfaces[tc.surfaces.length - 1].label),
     });
+  /* The composed final gap is the converter's air back focus less the host's plates, so with no host plate it already
+   * counts the converter's own reference glass as air. */
+  if (lens.sensorStack?.source === "air") lens.sensorStack.source = "airEquivalent";
   delete lens.catalog.acceptsTeleconverters;
   delete lens.catalog.opticalConfiguration;
   result.attachedTeleconverter = {

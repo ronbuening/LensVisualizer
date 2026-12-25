@@ -228,7 +228,7 @@ describe("request breathing", () => {
       const summary = computeOpticalSummary(request);
       expect(computeFocusEFL(request)).toBe(L.EFL);
       expect(summary.breathingPercent).toBeNull();
-      const reason = "Focus breathing needs a first-order solve this folded path does not have yet.";
+      const reason = "breathing-folded-path";
       expect(summary).toHaveProperty("breathingUnavailableReason", reason);
       expect(computeFocusBreathingSeries(request)).toEqual({ reason });
       if (focusT === 0) {
@@ -240,7 +240,7 @@ describe("request breathing", () => {
       } else {
         expect(summary.workingFNumber).toEqual({
           status: "unavailable",
-          reason: "Finite-distance launch is not modelled on this optical path yet.",
+          reason: "finite-launch-not-modelled",
         });
       }
     }

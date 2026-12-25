@@ -4,6 +4,9 @@ import type { ComaPointCloudPreviewResult } from "../../../hooks/analysisTranspo
 import type { Theme } from "../../../../types/theme.js";
 import { formatComaSpanUm } from "./format.js";
 import SectionHeader from "./SectionHeader.js";
+import { msg } from "../../../../i18n/viewerMsg.js";
+import { fieldFractionLabel } from "../fieldLabel.js";
+import { comaTailLabel } from "../comaTailLabel.js";
 
 interface ComaPreviewSectionProps {
   result: ComaPointCloudPreviewResult | null;
@@ -11,17 +14,6 @@ interface ComaPreviewSectionProps {
   expanded: boolean;
   onToggle: () => void;
   theme: Theme;
-}
-
-function formatTailDirection(direction: ComaPointCloudPreviewResult["fields"][number]["tailDirection"]): string {
-  switch (direction) {
-    case "toward-edge":
-      return "toward edge";
-    case "toward-center":
-      return "toward center";
-    default:
-      return "balanced";
-  }
 }
 
 export default function ComaPreviewSection({ result, annular, expanded, onToggle, theme }: ComaPreviewSectionProps) {
@@ -41,13 +33,9 @@ export default function ComaPreviewSection({ result, annular, expanded, onToggle
       }}
     >
       <SectionHeader
-        title={annular ? "Annulus-Referenced Spot Footprints" : "Chief-Ray Spot Footprints"}
-        helpLabel="Spot footprint help"
-        helpText={
-          annular
-            ? "Each traced spot is plotted relative to the mean image point of the annulus reference rays. The schematic uses the traced spot extent."
-            : "The traced pane samples a fixed circular pattern of positions on the real aperture stop, evenly as in OpticStudio with ray aiming and in CODE V, at representative fields and plots each image-plane hit relative to the chief ray. These real-ray footprints include coma plus defocus, astigmatism, clipping, and higher-order aberrations. The schematic pane is not another trace; it converts the measured footprint extents into a textbook-style coma sketch for visual comparison."
-        }
+        title={annular ? msg("coma.spots.titleAnnulus") : msg("coma.spots.title")}
+        helpLabel={msg("coma.spots.helpLabel")}
+        helpText={annular ? msg("coma.spots.helpAnnulus") : msg("coma.spots.help")}
         expanded={expanded}
         onToggle={onToggle}
         theme={theme}
@@ -56,9 +44,7 @@ export default function ComaPreviewSection({ result, annular, expanded, onToggle
       {expanded ? (
         <>
           <span style={{ fontSize: 9, color: theme.muted, lineHeight: 1.4, transition: "color 0.3s" }}>
-            {annular
-              ? "Traced spot footprints show the sampled annulus on the same scale as the schematic."
-              : "Left: chief-ray-referenced real-ray spot footprints with equal tangential / sagittal scale, centroid, and RMS radius cues. Right: a schematic coma comparison normalized to that same measured scale."}
+            {annular ? msg("coma.spots.introAnnulus") : msg("coma.spots.intro")}
           </span>
 
           {result ? (
@@ -72,7 +58,7 @@ export default function ComaPreviewSection({ result, annular, expanded, onToggle
               >
                 <div style={{ flex: "1 1 320px", minWidth: 0, display: "flex", flexDirection: "column", gap: 6 }}>
                   <span style={{ fontSize: 8.5, color: theme.muted, lineHeight: 1.4, transition: "color 0.3s" }}>
-                    Traced real-ray spot footprints
+                    {msg("coma.spots.traced")}
                   </span>
                   <ComaPreviewGrid
                     result={result}
@@ -84,7 +70,7 @@ export default function ComaPreviewSection({ result, annular, expanded, onToggle
                 </div>
                 <div style={{ flex: "1 1 320px", minWidth: 0, display: "flex", flexDirection: "column", gap: 6 }}>
                   <span style={{ fontSize: 8.5, color: theme.muted, lineHeight: 1.4, transition: "color 0.3s" }}>
-                    Schematic coma comparison
+                    {msg("coma.spots.schematic")}
                   </span>
                   <ComaPreviewGrid
                     result={result}
@@ -96,7 +82,9 @@ export default function ComaPreviewSection({ result, annular, expanded, onToggle
                 </div>
               </div>
               {outerField?.obstructedSampleCount !== undefined && outerField.fieldFraction !== 0.75 ? (
-                <span style={{ color: theme.muted }}>{`Outer spot summaries at ${outerField.label} field`}</span>
+                <span style={{ color: theme.muted }}>
+                  {msg("coma.spots.outerSummary", { field: fieldFractionLabel(outerField.fieldFraction) })}
+                </span>
               ) : null}
               <div
                 style={{
@@ -107,65 +95,50 @@ export default function ComaPreviewSection({ result, annular, expanded, onToggle
                 }}
               >
                 <AberrationValueDisplay
-                  label="FIELDS"
+                  label={msg("charts.fields")}
                   value={`${result.usableFieldCount}/${result.fields.length}`}
                   t={theme}
                 />
-                <div title="Shared square spot half-range used to normalize all representative traced and schematic tiles.">
+                <div title={msg("coma.spots.rangeTitle")}>
                   <AberrationValueDisplay
-                    label="RANGE"
+                    label={msg("coma.spots.range")}
                     value={`±${formatComaSpanUm(result.sharedSpotHalfRangeMm * 1000)}`}
                     t={theme}
                   />
                 </div>
                 {outerField ? (
-                  <div title="Outermost usable field weighted RMS radius around the traced spot centroid.">
+                  <div title={msg("coma.spots.rmsTitle")}>
                     <AberrationValueDisplay
-                      label="OUTER RMS"
+                      label={msg("coma.spots.rms")}
                       value={formatComaSpanUm(outerField.rmsRadiusUm)}
                       t={theme}
                     />
                   </div>
                 ) : null}
                 {outerField ? (
-                  <div
-                    title={
-                      annular
-                        ? "Outermost usable field tangential span from the annulus-referenced point cloud."
-                        : "Outermost usable field tangential span from the chief-ray-referenced point cloud."
-                    }
-                  >
+                  <div title={annular ? msg("coma.spots.tTitleAnnulus") : msg("coma.spots.tTitle")}>
                     <AberrationValueDisplay
-                      label="T SPAN"
+                      label={msg("coma.spots.tSpan")}
                       value={formatComaSpanUm(outerField.tangentialSpanUm)}
                       t={theme}
                     />
                   </div>
                 ) : null}
                 {outerField ? (
-                  <div
-                    title={
-                      annular
-                        ? "Outermost usable field sagittal span from the annulus-referenced point cloud."
-                        : "Outermost usable field sagittal span from the chief-ray-referenced point cloud."
-                    }
-                  >
+                  <div title={annular ? msg("coma.spots.sTitleAnnulus") : msg("coma.spots.sTitle")}>
                     <AberrationValueDisplay
-                      label="S SPAN"
+                      label={msg("coma.spots.sSpan")}
                       value={formatComaSpanUm(outerField.sagittalSpanUm)}
                       t={theme}
                     />
                   </div>
                 ) : null}
                 {outerField ? (
-                  <div
-                    style={{ display: "flex", alignItems: "center", gap: 8 }}
-                    title="Outermost usable field tail bias derived from the traced point cloud by comparing the dominant tangential extent on either side of the centroid."
-                  >
+                  <div style={{ display: "flex", alignItems: "center", gap: 8 }} title={msg("coma.spots.tailTitle")}>
                     <span
                       style={{ fontSize: 10, color: theme.label, letterSpacing: "0.1em", transition: "color 0.3s" }}
                     >
-                      OUTER TAIL
+                      {msg("coma.spots.tail")}
                     </span>
                     <span
                       style={{
@@ -175,14 +148,14 @@ export default function ComaPreviewSection({ result, annular, expanded, onToggle
                         transition: "color 0.3s",
                       }}
                     >
-                      {`${formatTailDirection(outerField.tailDirection)} ${outerField.tailSkewRatio.toFixed(2)}×`}
+                      {`${comaTailLabel(outerField.tailDirection)} ${outerField.tailSkewRatio.toFixed(2)}×`}
                     </span>
                   </div>
                 ) : null}
                 {outerField ? (
-                  <div title="Outermost usable field sagittal-to-tangential span ratio from the traced point cloud. Smaller values indicate a more elongated coma footprint.">
+                  <div title={msg("coma.spots.ratioTitle")}>
                     <AberrationValueDisplay
-                      label="OUTER S/T"
+                      label={msg("coma.spots.ratio")}
                       value={outerField.sagittalToTangentialRatio.toFixed(2)}
                       t={theme}
                     />
@@ -192,7 +165,7 @@ export default function ComaPreviewSection({ result, annular, expanded, onToggle
             </>
           ) : (
             <div style={{ color: theme.muted, fontSize: 10, lineHeight: 1.5, transition: "color 0.3s" }}>
-              Unable to compute a usable real-ray spot diagram for this lens state.
+              {msg("coma.spots.unusable")}
             </div>
           )}
         </>

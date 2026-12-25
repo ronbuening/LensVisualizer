@@ -13,6 +13,7 @@ import {
   PerspectiveUnavailable,
 } from "./perspectiveAnalysisUi.js";
 import { textRun } from "../../../../utils/text.js";
+import { msg } from "../../../../i18n/viewerMsg.js";
 
 interface PerspectiveFieldCurvesProps {
   result: PerspectiveFieldAberrationAnalysis;
@@ -46,19 +47,13 @@ export default function PerspectiveFieldCurves({ result, t }: PerspectiveFieldCu
   );
 
   return (
-    <PerspectiveSection
-      title="Fixed-Sensor Field Focus & Astigmatism"
-      copy={
-        "Tangential and sagittal best-focus offsets are solved along the fixed sensor normal at signed top-to-bottom format positions. Positive is imageward along the sensor normal; negative is lensward. Missing positions stay visible instead of being interpolated. The Petzval sum/reference remains intrinsic and lens-local, so it is not overlaid on these fixed-sensor curves where that would mix coordinate frames."
-      }
-      t={t}
-    >
+    <PerspectiveSection title={msg("perspective.field.title")} copy={msg("perspective.field.intro")} t={t}>
       <svg
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
         width="100%"
         style={{ maxWidth: WIDTH, display: "block" }}
         role="img"
-        aria-label="Movement-aware fixed-sensor tangential and sagittal field focus"
+        aria-label={msg("perspective.field.label")}
       >
         {[-halfRange, 0, halfRange].map((tick) => (
           <g key={tick}>
@@ -130,10 +125,10 @@ export default function PerspectiveFieldCurves({ result, t }: PerspectiveFieldCu
           />
         ))}
         <text x={MARGIN.left + 4} y={11} fill={t.value} fontSize={8} fontFamily="inherit">
-          T solid
+          {msg("perspective.tSolid")}
         </text>
         <text x={MARGIN.left + 56} y={11} fill={t.pupilEntrance} fontSize={8} fontFamily="inherit">
-          S dashed
+          {msg("perspective.sDashed")}
         </text>
         <text
           x={MARGIN.left + PLOT_WIDTH / 2}
@@ -143,26 +138,30 @@ export default function PerspectiveFieldCurves({ result, t }: PerspectiveFieldCu
           fontSize={8.5}
           fontFamily="inherit"
         >
-          Fixed sensor position · T top / C center / B bottom
+          {msg("perspective.axis")}
         </text>
       </svg>
 
       <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
         <AnalysisMetricRow
-          label="Fields"
+          label={msg("charts.fields")}
           value={`${analysis.usableSampleCount}/${analysis.samples.length}`}
-          note="signed sensor positions"
+          note={msg("charts.signedPositions")}
           t={t}
         />
         <AnalysisMetricRow
-          label="Center T / S"
+          label={msg("perspective.field.center")}
           value={`${formatSignedMm(center?.tangential.bestFocus?.normalOffsetMm)} / ${formatSignedMm(center?.sagittal.bestFocus?.normalOffsetMm)}`}
           t={t}
         />
-        <AnalysisMetricRow label="Max T-S split" value={formatSignedUm(analysis.maxAbsAstigmaticDifferenceMm)} t={t} />
+        <AnalysisMetricRow
+          label={msg("perspective.field.maxSplit")}
+          value={formatSignedUm(analysis.maxAbsAstigmaticDifferenceMm)}
+          t={t}
+        />
       </div>
 
-      <div style={{ display: "grid", gap: 5 }} aria-label="Fixed-sensor field focus samples">
+      <div style={{ display: "grid", gap: 5 }} aria-label={msg("perspective.field.samples")}>
         {analysis.samples.map((sample) => (
           <div
             key={`${sample.requestedSensorUv.u}:${sample.requestedSensorUv.v}`}
@@ -200,7 +199,9 @@ export default function PerspectiveFieldCurves({ result, t }: PerspectiveFieldCu
         ))}
       </div>
       <span style={{ color: t.muted, fontSize: 8.5 }}>
-        {textRun("Statuses: ", analysis.samples.map((sample) => perspectiveStatusLabel(sample.status)).join(" · "))}
+        {msg("perspective.statuses", {
+          list: analysis.samples.map((sample) => perspectiveStatusLabel(sample.status)).join(" · "),
+        })}
       </span>
     </PerspectiveSection>
   );

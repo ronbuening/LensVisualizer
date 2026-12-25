@@ -18,3 +18,18 @@ Patent: CN 120386081 A, Numerical Example 1 / FIG. 1
 - Label changed from `LAF45 (HOYA) / S-NBM51 class` to `S-NBM51 (OHARA) / LAF45 (HOYA) class` so the element keeps
   resolving to the exact S-NBM51 curve now that LAF45 is also a named catalog row. Stored nd and νd are unchanged;
   the analysis lines for L15 follow the new order.
+
+## 2026-12-24 — L2 glass label
+
+- Printed pair 1.55200 / 70.70, which is the OHARA S-FPM5 coordinate exactly. The label named S-FPM5 and FCD500, and
+  only HOYA FCD500 had a catalog row (Δnd +0.0020, Δνd +1.06). S-FPM5 now has one, and the label names it alone. The
+  trace keeps the printed nd; only the dispersion curve changes.
+- On axis at infinity no line moves by more than 0.005 mm at either end of the zoom (0.01 % of the focal length), so
+  it was not compared with the patent's figures.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/CN_120386081_A.pdf`, Numerical Example 1, PDF pages 18-19.
+- The source tabulates all three infinity states. The focal lengths match (28.84 / 35.06 / 43.66 mm).
+- The zoom gaps after S8, S10, S12, S21, S25 and S28 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

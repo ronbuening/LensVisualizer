@@ -40,3 +40,11 @@ Catalog version: local working tree, 2026-06-25
 ### Batch follow-up
 
 Batch RCA: outer/interior ray investigation identified a misplaced inferred stop, not total internal reflection. S6 curved rim sag is about 6.12 mm; old 1 mm vertex-to-stop spacing caused a backwards stop intersection (noBracket). Replaced 1/5.95 with 6.3/0.65 mm, preserving source gap. Interior 0.25/0.5/0.75 pupil rays transmit; added clearance/transmission regression. Updated live infinity view confirms rays reach the corrected image plane. Stop position remains inferred.
+
+## 2026-12-24 — L4 glass label
+
+Printed pair 1.6890 / 31.0 (d-line). L4 is now labelled PBM28, OHARA's discontinued leaded SF8-type glass at 1.68893 / 31.08: Δnd −0.00007, Δνd +0.08. The
+N-SF8 row used before missed by −0.00006 / +0.31. N-SF8 is a modern lead-free glass, and its P_g,F is 0.5999 against 0.5942 for PBM28.
+
+Paraxial colour from the d focus moves from C +0.095, F −0.164, g −0.233 mm to C +0.090, F −0.154, g −0.226 mm. Fig. 2 compares the spherical aberration of
+two designs with one curve each and names no line, so there is no colour plot to compare.

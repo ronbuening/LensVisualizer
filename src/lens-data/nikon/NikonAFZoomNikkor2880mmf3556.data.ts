@@ -9,9 +9,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  Eight all-spherical, air-spaced glass elements in two zoom groups. ║
  * ║                                                                    ║
  * ║  Zoom variable gaps: D8 (G1-G2 separation) and BF.                 ║
- * ║  The patent also describes a moving fixed-diameter auxiliary stop  ║
- * ║  on the image side of G2; it is not modeled because no numerical   ║
- * ║  location or aperture diameter is published.                       ║
+ * ║  A fixed-diameter auxiliary stop behind G2 moves with zoom         ║
+ * ║  (¶0025, not drawn). Row 17 models it. See the Bf note below.      ║
  * ║  Focus: unit-focus approximation only. The patent publishes        ║
  * ║  infinity-focus zoom spacings but no close-focus prescription.     ║
  * ║                                                                    ║
@@ -21,8 +20,13 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  published prescription give in-focus BFD values of 45.756923,     ║
  * ║  65.249564, and 90.996686 mm at 28.8, 50.0, and 78.0 mm.          ║
  * ║  The printed Bf row (46.553, 57.664, 72.340 mm) does not focus     ║
- * ║  the mid and tele positions. It is retained in the analysis as a    ║
- * ║  published inconsistency, but not used for the rendered model.      ║
+ * ║  the mid and tele positions, and Fig. 1 draws the longer spaces.    ║
+ * ║  Read as the distance from the auxiliary stop to the image, the     ║
+ * ║  row puts that stop -0.80, 7.59 and 18.66 mm behind surface 16.     ║
+ * ║  The coma curves in Figs. 2-4 end their lower rays on a 7.15 mm     ║
+ * ║  circle at those places, independently of the row. The wide-end     ║
+ * ║  position lies inside the convex rear rim, so it is held at the     ║
+ * ║  vertex plane of surface 16.                                        ║
  * ║                                                                    ║
  * ║  NOTE ON STOP PLACEMENT:                                           ║
  * ║  The patent places the iris substantially midway between L5 and L6. ║
@@ -187,13 +191,14 @@ const LENS_DATA = {
     { label: "14", R: 18.928, d: 1.6, sd: 7.3 },
     { label: "15", R: 34.353, d: 4.7, sd: 8.6, medium: 8 },
     { label: "16", R: -35.233, sd: 10.5 },
+    { label: "17", R: "flat", sd: 7.15 }, // fixed-diameter auxiliary stop, ¶0025; radius read from Figs. 2–4
   ],
 
   zoom: {
     stations: [
-      { focalLengthMm: 28.8, nominalFNumber: 3.57, label: "28.8 mm" },
-      { focalLengthMm: 50.0, nominalFNumber: 4.57 },
-      { focalLengthMm: 78.0, nominalFNumber: 5.81, label: "78.0 mm" },
+      { focalLengthMm: 28.8, nominalFNumber: 3.57, published: true, label: "28.8 mm" },
+      { focalLengthMm: 50.0, nominalFNumber: 4.57, published: true },
+      { focalLengthMm: 78.0, nominalFNumber: 5.81, published: true, label: "78.0 mm" },
     ],
     step: 0.004,
   },
@@ -213,12 +218,22 @@ const LENS_DATA = {
         [0.988, 0.988],
       ],
     },
+    // L8 → auxiliary stop: solved back focus minus the printed Bf row, 0 at wide (-0.796 source)
     "16": {
+      label: "D16",
+      values: [
+        [0, 0],
+        [7.585564, 7.585564],
+        [18.656686, 18.656686],
+      ],
+    },
+    // Auxiliary stop → image: the printed Bf row at mid and tele. The whole lens carries the stop in close focus.
+    "17": {
       label: "BF",
       values: [
         [45.756923, 48.706768],
-        [65.249564, 75.071976],
-        [90.996686, 123.596601],
+        [57.664, 67.486412],
+        [72.34, 104.939915],
       ],
     },
   },

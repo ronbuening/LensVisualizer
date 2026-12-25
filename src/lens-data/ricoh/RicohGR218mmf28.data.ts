@@ -245,8 +245,16 @@ const LENS_DATA = {
       glass: "BSC7 (HOYA)",
       gapAfterMm: 0.5,
       source: "US 2013/0321936 A1, Example 3 ¶[0136] surfaces 14–15; 0.5 mm to image from ¶[0045]",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent uses one parallel plate F for the low-pass and infrared-cut filters and the cover glass (seal glass) of the sensor.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Group and doublet annotations ── */
   groups: [

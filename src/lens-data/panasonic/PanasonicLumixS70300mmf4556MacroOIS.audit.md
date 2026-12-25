@@ -22,3 +22,10 @@
   `PANASONIC LUMIX S 70-300mm f/4.5-5.6 MACRO O.I.S.` is correct and was retained.
 - Romanized the inventor names and normalized the assignee to the existing
   `Panasonic Intellectual Property Management Co., Ltd.` catalog identity.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2022125453A.pdf`, Embodiment 1, PDF pages 24-25.
+- The source tabulates all three infinity states. The focal lengths match (72.8 / 144.7974 / 287.997 mm).
+- The zoom gaps after S6, S12, the stop, S23, S27, S31 and S35 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

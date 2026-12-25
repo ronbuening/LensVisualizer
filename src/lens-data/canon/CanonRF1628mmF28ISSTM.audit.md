@@ -100,3 +100,10 @@ Preserve October 1 whole review, October 8 partial check and October 30 shoulder
 | E16     | N-FK5 → FC5               |        +0.048617 → -0.001757 |        -0.001330373 → +0.000293543 | Adopt qualified curve |
 
 E4/E9/E10/E16 adopt TAFD35/S-LAH63/FDS90/FC5, with exact primary HOYA/OHARA coefficient parity. E15 K-SKLD200-M trial is rejected: better unused native PgF does not justify +1.141769% C/F span error versus current −.001519%. FC5, rather than S-FSL5, best preserves E16 C/F among the closer-partial leads. All choices remain qualified spectral proxies, without historical supplier/melt/process identification. Coverage 16/16 unchanged; no new catalog row or source numerical/geometry/control change. Published absolute source ratios remain authoritative at g and all prior finite/field/source constraints remain applicable.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2024101615A.pdf`, Numerical Example 1, PDF page 16.
+- The source tabulates all three infinity states. The focal lengths match (15.488 / 24.114 / 27.16 mm).
+- The zoom gaps after S8, S10, S12 and S28A match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

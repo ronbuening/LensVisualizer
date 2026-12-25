@@ -21,3 +21,11 @@ Retrieved missing US2627204.pdf from Google Patents, kept ignored. Example II ta
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-24 — L6 glass label
+
+Printed pair 1.72381 / 38.0. L6 now takes the curve of SUMITA BASF8 (1.72342 / 37.97; Δnd −0.0004, Δνd −0.03), the row
+the Dynaron 100mm f/4.5 uses for the same printed pair, in place of OHARA S-BAH28 (Δnd −0.0004, Δνd −0.04). The two
+rows fit the coordinates equally well and differ in partial dispersion (PgF 0.5780 against 0.5837). The trace keeps
+the printed nd; only the dispersion curve changes. On axis at infinity the g focus moves by +0.005 mm; the C and F
+foci move by 0.001 mm or less. That is 0.01 % of the focal length, so it was not compared with the patent's figures.

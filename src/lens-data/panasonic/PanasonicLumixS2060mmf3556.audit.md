@@ -114,3 +114,11 @@ meniscus), is unchanged. The wide analysis field now runs to 47.4° (20.08 mm, 9
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2021179551A.pdf`, Numerical Example 2, PDF page 19.
+- The source tabulates all three infinity states. The focal lengths match (20.8053 / 34.6272 / 57.6301 mm).
+- The zoom gaps after S2, S9, S17 and S19A match the print at every station.
+- The gap after S21 is a fixed length plus the change in the printed BF (0.03347 / 0.03308 / 0.00531 mm).
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

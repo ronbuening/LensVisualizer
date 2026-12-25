@@ -28,6 +28,7 @@ import {
 import { resolveTeleconverterKey, teleconverterOptionsForLens } from "../../utils/catalog/teleconverterCatalog.js";
 import useAfterLensLoad from "../hooks/useAfterLensLoad.js";
 import useLensAnalysisMarkdown from "../hooks/useLensAnalysisMarkdown.js";
+import useSensorStackState from "../hooks/useSensorStackState.js";
 import usePreferences from "../../utils/state/usePreferences.js";
 import useURLSync from "../../utils/state/useURLSync.js";
 import {
@@ -60,6 +61,7 @@ import {
   SET_MOBILE_VIEW,
   SET_DESKTOP_VIEW,
   SET_OPTICAL_CONFIGURATION,
+  SET_SENSOR_STACK,
   SET_TELECONVERTER,
 } from "../../utils/state/lensReducer.js";
 import useComparisonOrchestration from "../../comparison/useComparisonOrchestration.js";
@@ -70,7 +72,10 @@ import useOverlays from "../hooks/useOverlays.js";
 import ViewerChrome from "./lensViewer/ViewerChrome.js";
 import ViewerContent from "./lensViewer/ViewerContent.js";
 import ViewerOverlays from "./lensViewer/ViewerOverlays.js";
+import { buildLensViewQuery } from "../../utils/state/lensViewUrlState.js";
 import { buildLensNavigationUrl } from "../../utils/state/mtfUrlState.js";
+import { FULL_VIEW_HEIGHT } from "../../utils/style/styles.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 const ABOUT_ME_MD = stripFrontmatter(_ABOUT_ME_MD);
 const ABOUT_SITE_MD = stripFrontmatter(_ABOUT_SITE_MD);
@@ -113,8 +118,17 @@ export default function LensVisualization({ initialLensKey, initialLensKeyB }: L
 
   /* ── Destructure state slices for convenient access ── */
   const { lens, display, rays, sharedSliders, panels, overlays } = state;
-  const { lensKeyA, lensKeyB, selectedConfigurationKey, teleconverterKeyA, teleconverterKeyB, comparing, scaleMode } =
-    lens;
+  const {
+    lensKeyA,
+    lensKeyB,
+    selectedConfigurationKey,
+    teleconverterKeyA,
+    teleconverterKeyB,
+    sensorStackA,
+    sensorStackB,
+    comparing,
+    scaleMode,
+  } = lens;
   const { dark, highContrast, mobileView, desktopView } = display;
   const { showAbout, showAboutSite, showOpticsPrimer, showAberrationsPrimer } = overlays;
 
@@ -163,6 +177,15 @@ export default function LensVisualization({ initialLensKey, initialLensKeyB }: L
       dispatch({ type: SET_TELECONVERTER, panel, key });
     },
     [dispatch, teleconverterOptions, teleconverterOptionsB],
+  );
+
+  /* The camera behind each pane's system. A choice the system cannot take stays selected, shows the source
+     prescription and says why. */
+  const sensorStackStateA = useSensorStackState(diagramLensKey, activeTeleconverterKey, sensorStackA);
+  const sensorStackStateB = useSensorStackState(comparing ? lensKeyB : null, activeTeleconverterKeyB, sensorStackB);
+  const switchSensorStack = useCallback(
+    (panel: "a" | "b", token: string | null) => dispatch({ type: SET_SENSOR_STACK, panel, token }),
+    [dispatch],
   );
 
   /* ── Comparison mode orchestration ── */
@@ -225,11 +248,11 @@ export default function LensVisualization({ initialLensKey, initialLensKeyB }: L
   const markdown = useLensAnalysisMarkdown(lensKeyA);
 
   const desktopViewOptions = useMemo(() => {
-    if (!ENABLE_ANALYSIS_VIEW) return [{ label: "DIAGRAM", val: "diagram" }] as const;
+    if (!ENABLE_ANALYSIS_VIEW) return [{ label: msg("viewer.view.diagram"), val: "diagram" }] as const;
     return [
-      { label: "DIAGRAM", val: "diagram" },
-      { label: "BOTH", val: "both" },
-      { label: "ANALYSIS", val: "analysis" },
+      { label: msg("viewer.view.diagram"), val: "diagram" },
+      { label: msg("viewer.view.both"), val: "both" },
+      { label: msg("viewer.view.analysis"), val: "analysis" },
     ] as const;
   }, []);
   const defaultDesktopView = ENABLE_ANALYSIS_VIEW ? "both" : "diagram";
@@ -251,9 +274,10 @@ export default function LensVisualization({ initialLensKey, initialLensKeyB }: L
 
   /* ── Lens switching (single-lens mode resets sliders, comparison mode does not) ──
    * A compare-route switch carries shared MTF settings but rebuilds other query state.
-   * The URL writer only reruns when the view state it watches changes, which a switch
-   * on the other pane (or a swap of identical converters) does not do, so it is scheduled
-   * explicitly: the surviving pane's `a_tc` / `b_tc` must stay in a shareable URL.
+   * What each pane still shows (its converter and camera) travels in the navigation itself: the debounced writer can
+   * run before the router applies a navigation, which would then wipe the query it had written.
+   * The writer only reruns when the view state it watches changes, which a switch on the other pane (or a swap of
+   * identical converters) does not do, so it is scheduled explicitly for the rest of the view state.
    * A switch waits for the lens's prescription, since state must never name an unloaded lens. */
   const afterLensLoad = useAfterLensLoad();
   const switchLensA = useCallback(
@@ -261,7 +285,8 @@ export default function LensVisualization({ initialLensKey, initialLensKeyB }: L
       afterLensLoad([key], () => {
         dispatch({ type: SET_LENS_A, key });
         if (isComparePage) {
-          void navigate(buildLensNavigationUrl(`/compare/${key}/${lensKeyB}`, window.location.search), {
+          const params = buildLensViewQuery({ comparing: true, teleconverterKeyB, sensorStackB });
+          void navigate(buildLensNavigationUrl(`/compare/${key}/${lensKeyB}`, window.location.search, params), {
             replace: true,
           });
           updateURLWithSliders();
@@ -275,6 +300,8 @@ export default function LensVisualization({ initialLensKey, initialLensKeyB }: L
       isLensPage,
       isComparePage,
       lensKeyB,
+      teleconverterKeyB,
+      sensorStackB,
       state.lens.comparing,
       navigate,
       updateURLWithSliders,
@@ -286,24 +313,43 @@ export default function LensVisualization({ initialLensKey, initialLensKeyB }: L
       afterLensLoad([key], () => {
         dispatch({ type: SET_LENS_B, key });
         if (isComparePage) {
-          void navigate(buildLensNavigationUrl(`/compare/${lensKeyA}/${key}`, window.location.search), {
+          const params = buildLensViewQuery({ comparing: true, teleconverterKeyA, sensorStackA });
+          void navigate(buildLensNavigationUrl(`/compare/${lensKeyA}/${key}`, window.location.search, params), {
             replace: true,
           });
           updateURLWithSliders();
         }
       }),
-    [afterLensLoad, dispatch, isComparePage, lensKeyA, navigate, updateURLWithSliders],
+    [afterLensLoad, dispatch, isComparePage, lensKeyA, teleconverterKeyA, sensorStackA, navigate, updateURLWithSliders],
   );
 
   const swapLenses = useCallback(() => {
     dispatch({ type: SWAP_LENSES });
     if (isComparePage) {
-      void navigate(buildLensNavigationUrl(`/compare/${lensKeyB}/${lensKeyA}`, window.location.search), {
+      const params = buildLensViewQuery({
+        comparing: true,
+        teleconverterKeyA: teleconverterKeyB,
+        teleconverterKeyB: teleconverterKeyA,
+        sensorStackA: sensorStackB,
+        sensorStackB: sensorStackA,
+      });
+      void navigate(buildLensNavigationUrl(`/compare/${lensKeyB}/${lensKeyA}`, window.location.search, params), {
         replace: true,
       });
       updateURLWithSliders();
     }
-  }, [dispatch, isComparePage, lensKeyA, lensKeyB, navigate, updateURLWithSliders]);
+  }, [
+    dispatch,
+    isComparePage,
+    lensKeyA,
+    lensKeyB,
+    teleconverterKeyA,
+    teleconverterKeyB,
+    sensorStackA,
+    sensorStackB,
+    navigate,
+    updateURLWithSliders,
+  ]);
 
   /* ── Context value (replaces sharedProps prop drilling) ── */
   const ctxValue = useMemo(
@@ -383,10 +429,10 @@ export default function LensVisualization({ initialLensKey, initialLensKeyB }: L
               background: t.bg,
               color: t.body,
               fontFamily: "'JetBrains Mono','SF Mono','Fira Code',monospace",
-              minHeight: "100vh",
+              minHeight: FULL_VIEW_HEIGHT,
               ...(isWide
                 ? {
-                    height: "100vh",
+                    height: FULL_VIEW_HEIGHT,
                     display: "flex",
                     flexDirection: "column",
                     overflow: "hidden",
@@ -421,6 +467,9 @@ export default function LensVisualization({ initialLensKey, initialLensKeyB }: L
                 teleconverterOptionsB={teleconverterOptionsB}
                 activeTeleconverterKeyB={activeTeleconverterKeyB}
                 onTeleconverterChange={switchTeleconverter}
+                sensorStackA={sensorStackStateA}
+                sensorStackB={sensorStackStateB}
+                onSensorStackChange={switchSensorStack}
                 controlsBarProps={controlsBarProps}
                 mobileView={mobileView}
                 onMobileViewChange={onMobileViewChange}
@@ -444,6 +493,7 @@ export default function LensVisualization({ initialLensKey, initialLensKeyB }: L
                         lensKeyB={lensKeyB}
                         diagramLensKey={diagramLensKey}
                         teleconverterKey={activeTeleconverterKey}
+                        sensorStack={sensorStackA}
                         comparisonLenses={comparisonLenses}
                         scaleRatios={scaleRatios}
                         maxHeaderHeight={maxHeaderHeight}

@@ -416,9 +416,9 @@ const LENS_DATA = {
   zoom: {
     // (moved from nominalFno) middle: Fig. 27(a) prints 3.628 (source erratum); the fixed iris gives 5.546
     stations: [
-      { focalLengthMm: 28.776, nominalFNumber: 3.628, label: "Wide" },
-      { focalLengthMm: 91.5, nominalFNumber: 5.546 },
-      { focalLengthMm: 291.2621, nominalFNumber: 6.459, label: "Tele" },
+      { focalLengthMm: 28.776, nominalFNumber: 3.628, published: true, label: "Wide" },
+      { focalLengthMm: 91.5, nominalFNumber: 5.546, published: true },
+      { focalLengthMm: 291.2621, nominalFNumber: 6.459, published: true, label: "Tele" },
     ],
     // One iris radius (9.50 mm) gives the wide and tele FNO of Figs. 26(a) and 28(a) to 0.01 % and f/5.546 at 91.5 mm,
     // the beam whose spherical aberration Fig. 27(a) plots. The 3.628 printed there repeats the wide label and would

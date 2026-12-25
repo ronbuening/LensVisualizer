@@ -125,3 +125,38 @@ The patent names no spectral line for its index and Abbe columns, and the 2026-1
 | Group 4 rear positive meniscus | 1.51633 / 64.1 | S-BSL7 | -0.000000 | +0.042 |
 
 The other medium has no exact catalog match and stays `Unmatched`: Group 4 negative asphere; material unresolved (1.58306 / 30.2).
+
+## 2026-12-22 — S20, defer
+
+JP 2009-282554 A, Numerical Example 6. S20 is a rear flare cutter. The tested 0/13.06/36.8 mm offsets depend
+on the reconstructed rear separation. Confirm that spacing and the clear radius separately.
+
+Wide-open exact traces at 0/13.06/36.8 mm after S19 give peak sampled axial / all-field radii of 5.05 / 14.92
+mm. Illustrative circular limits of 12.33 / 12.93 mm reject at most 60.2% / 44.4% of otherwise passing
+off-axis cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+## 2026-12-22 — S20 source check
+
+[JP 2009-282554 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP002009282554A), Fig. 21
+and Table 7 (printed pp. 15, 28). FC about the size of the last element, aperture unknown. D19 to R20 is 0.00
+/ 13.06 / 36.80 mm, varying behind L4. The drawing places FC against the rear vertex at wide. The remaining
+image distance is reconstructed. Retain the combined spacing. A flare label and the wide coincidence do not
+supply the diameter.
+
+## 2026-12-23 — FC measured, still deferred
+
+[JP 2009-282554 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP002009282554A), Fig. 21 (printed p. 28), draws Example 6 at wide, 5.091 px/mm over the whole track. The iris strokes give 6.9 mm
+against the calculated 6.93 mm. The FC strokes give 13.4 mm at the S19 vertex plane, where D19 = 0 puts them.
+
+D19 = 0 / 13.06 / 36.80 mm keeps FC 38.72–38.74 mm before the image at all three stations, so it is fixed in the barrel. The text says that FC cuts unwanted
+rays on the wide side and at intermediate fields. As drawn it cannot: at wide the last lens, 0 mm ahead, ends at 10.2 mm and no modeled ray passes
+beyond 10.5 mm. In the model a 13.4 mm stop would act only at the tele corner (76 to 52% of the iris area). The drawn gap and the stated
+purpose disagree, so the opening stays unresolved and FC stays omitted.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2009282554A.pdf`, Numerical Example 6, PDF page 15.
+- The source tabulates all three infinity states. The focal lengths match (28.9 / 50.02 / 86.89 mm).
+- The zoom gaps after S6, S11 and S15 match the print at every station.
+- The gap after S19 is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

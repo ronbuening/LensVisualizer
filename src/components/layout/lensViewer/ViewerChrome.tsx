@@ -11,6 +11,7 @@ import BreadcrumbBar from "../BreadcrumbBar.js";
 import CardinalControls from "../../controls/CardinalControls.js";
 import ControlsBar from "../ControlsBar.js";
 import TopBar from "../TopBar.js";
+import type { SensorStackControlState } from "../../controls/SensorStackControl.js";
 import ViewToggleBar from "../ViewToggleBar.js";
 import { ENABLE_ANALYSIS_VIEW, ENABLE_CARDINAL_ELEMENTS } from "../../../utils/featureFlags.js";
 import { SET_RAY_TOGGLE } from "../../../utils/state/lensReducer.js";
@@ -19,6 +20,7 @@ import type { Theme } from "../../../types/theme.js";
 import type { DesktopView, MobileView } from "../../../types/state.js";
 import type { OpticalConfigurationOption } from "../../../utils/catalog/lensCatalog.js";
 import type { TeleconverterOption } from "../../../utils/catalog/teleconverterCatalog.js";
+import { msg } from "../../../i18n/viewerMsg.js";
 
 interface ViewerChromeProps {
   theme: Theme;
@@ -45,6 +47,9 @@ interface ViewerChromeProps {
   teleconverterOptionsB: ReadonlyArray<TeleconverterOption>;
   activeTeleconverterKeyB: string | null;
   onTeleconverterChange: (panel: "a" | "b", key: string | null) => void;
+  sensorStackA: SensorStackControlState | null;
+  sensorStackB: SensorStackControlState | null;
+  onSensorStackChange: (panel: "a" | "b", token: string | null) => void;
   controlsBarProps: Omit<ComponentProps<typeof ControlsBar>, "compact" | "showScaleMode">;
   mobileView: MobileView;
   onMobileViewChange: (value: MobileView) => void;
@@ -79,6 +84,9 @@ function ViewerChrome({
   teleconverterOptionsB,
   activeTeleconverterKeyB,
   onTeleconverterChange,
+  sensorStackA,
+  sensorStackB,
+  onSensorStackChange,
   controlsBarProps,
   mobileView,
   onMobileViewChange,
@@ -103,14 +111,14 @@ function ViewerChrome({
     >
       <div style={toggleGroup(t, { width: 90 })}>
         <button
-          aria-label="Show ray controls"
+          aria-label={msg("viewer.rays.show")}
           onClick={() => setMobileControlPage("standard")}
           style={toggleBtn(t, mobileControlPage === "standard", { hasRightBorder: true, padding: "5px 8px" })}
         >
           <span>{"\u2039"}</span>
         </button>
         <button
-          aria-label="Show cardinal controls"
+          aria-label={msg("viewer.cardinals.show")}
           onClick={() => setMobileControlPage("cardinals")}
           style={toggleBtn(t, mobileControlPage === "cardinals", { hasRightBorder: false, padding: "5px 8px" })}
         >
@@ -149,6 +157,9 @@ function ViewerChrome({
         teleconverterOptionsB={teleconverterOptionsB}
         activeTeleconverterKeyB={activeTeleconverterKeyB}
         onTeleconverterChange={onTeleconverterChange}
+        sensorStackA={sensorStackA}
+        sensorStackB={sensorStackB}
+        onSensorStackChange={onSensorStackChange}
       />
 
       {comparing && <ControlsBar {...controlsBarProps} compact={false} showScaleMode={true} inlineGroups={isWide} />}
@@ -158,8 +169,8 @@ function ViewerChrome({
           theme={t}
           options={
             [
-              { label: "DIAGRAM", val: "diagram" },
-              { label: "ANALYSIS", val: "description" },
+              { label: msg("viewer.view.diagram"), val: "diagram" },
+              { label: msg("viewer.view.analysis"), val: "description" },
             ] as const
           }
           activeValue={mobileView}

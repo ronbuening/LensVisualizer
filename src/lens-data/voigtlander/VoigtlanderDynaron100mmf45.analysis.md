@@ -33,13 +33,13 @@ The strong positive front collector provides the front member's main convergence
 
 ### L2 — Biconcave Negative
 
-nd = 1.72381, νd = 38.0. Glass: BASF8 (Sumita), nearest catalog row. f = −54.26 mm.
+nd = 1.72381, νd = 38.0. Glass: BASF8 (Sumita), nd 0.0004 lower, νd within 0.03. f = −54.26 mm.
 
 This high-index, lower-Abbe negative member shares the first doublet and opposes the strong front convergence; its chromatic balancing role is consistent with the paired dispersions.
 
 ### L3 — Negative Meniscus
 
-nd = 1.72381, νd = 38.0. Glass: BASF8 (Sumita), nearest catalog row. f = −183.90 mm.
+nd = 1.72381, νd = 38.0. Glass: BASF8 (Sumita), nd 0.0004 lower, νd within 0.03. f = −183.90 mm.
 
 A separate negative meniscus, convex to the object, completes the three-element front member and bounds the large diaphragm space. With L2 it encloses the meniscus-shaped air space, convex toward the object, that the patent describes for Example 1.
 
@@ -63,13 +63,13 @@ This high-index rear positive element shares the final cemented interface and co
 
 ## Glass Identification and Selection
 
-The patent defines its indices at the yellow helium d line and gives Abbe numbers; the data file keeps those printed values. Each element is labeled with the nearest modern catalog glass (SK5, BASF8, LF5) or a catalog equivalent (E-BAF8, SF4). These are catalog equivalents chosen from the printed nd and νd, which they match to within 0.001 in nd and 0.1 in νd; they do not identify the production melts. The front member pairs a dense crown with a dense barium flint, and the rear member pairs a barium-flint positive with a cemented light-flint / dense-flint pair. No anomalous partial dispersion is claimed.
+The patent defines its indices at the yellow helium d line and gives Abbe numbers; the data file keeps those printed values. Each element is labeled with a catalog glass close to the printed pair: SK5, BASF8 and LF5 lie 0.0004 to 0.0007 below it in nd, and E-BAF8 and SF4 lie within 0.0002. These are catalog equivalents chosen from the printed nd and νd, which they match to within 0.001 in nd and 0.1 in νd; they do not identify the production melts. The front member pairs a dense crown with a dense barium flint, and the rear member pairs a barium-flint positive with a cemented light-flint / dense-flint pair. No anomalous partial dispersion is claimed.
 
 | Element | nd | νd | Glass identity |
 |---|---:|---:|---|
 | L1 | 1.58987 | 61.2 | SK5 (Sumita), nearest catalog row |
-| L2 | 1.72381 | 38.0 | BASF8 (Sumita), nearest catalog row |
-| L3 | 1.72381 | 38.0 | BASF8 (Sumita), nearest catalog row |
+| L2 | 1.72381 | 38.0 | BASF8 (Sumita), nd 0.0004 lower, νd within 0.03 |
+| L3 | 1.72381 | 38.0 | BASF8 (Sumita), nd 0.0004 lower, νd within 0.03 |
 | L4 | 1.62355 | 47.0 | E-BAF8 (Hikari), catalog equivalent |
 | L5 | 1.58192 | 40.8 | LF5 (Schott), nearest catalog row |
 | L6 | 1.75512 | 27.5 | SF4 (Schott), catalog equivalent |

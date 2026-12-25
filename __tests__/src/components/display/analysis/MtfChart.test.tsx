@@ -13,13 +13,16 @@ import {
 } from "../../../../../src/components/display/analysis/mtf/mtfOverlay.js";
 import { syntheticMtfResult } from "./mtfFixtures.js";
 import type { MtfSweepSample, MtfResult } from "../../../../../src/types/mtf.js";
+import type { SensorStackSimulation } from "../../../../../src/types/sensorStack.js";
 import { mockTheme } from "../../../../testUtils.js";
 import type { RuntimeLens } from "../../../../../src/types/optics.js";
 import { DEFAULT_MTF_PREFERENCES } from "../../../../../src/utils/state/mtfPreferences.js";
 import {
-  buildMtfExportContext,
+  buildMtfExportInfo,
   mtfContextBlock,
-  MTF_EXPORT_DISCLAIMER,
+  MTF_DISCLAIMER,
+  type MtfExportInfo,
+  type MtfExportInput,
 } from "../../../../../src/components/display/analysis/mtf/mtfExportContext.js";
 import MtfActions from "../../../../../src/components/display/analysis/mtf/MtfActions.js";
 import MtfFieldSummary from "../../../../../src/components/display/analysis/mtf/MtfFieldSummary.js";
@@ -31,11 +34,8 @@ import {
 import { mtfSweepPointStatus } from "../../../../../src/components/display/analysis/mtf/mtfPresentation.js";
 import { mtfCsv } from "../../../../../src/components/display/analysis/mtf/mtfCsv.js";
 import { buildMtfSvg } from "../../../../../src/components/display/analysis/mtf/mtfExportImage.js";
-import {
-  downloadMtfBlob,
-  mtfPngBlob,
-  snapshotMtfChart,
-} from "../../../../../src/components/display/analysis/mtf/mtfDownload.js";
+import { mtfPngBlob, snapshotMtfChart } from "../../../../../src/components/display/analysis/mtf/mtfDownload.js";
+import { downloadBlob } from "../../../../../src/utils/downloadBlob.js";
 
 const syntheticResult = syntheticMtfResult;
 
@@ -92,8 +92,8 @@ describe("MTF export builders", () => {
       zoomFOPENs: [4.6, 5.2, 5.8],
       source: { ...lens.source, catalog: { fNumber: { design: 4.6, marketing } } },
     }) as unknown as RuntimeLens;
-  const contextFor = (result: MtfResult, overrides: Partial<Parameters<typeof buildMtfExportContext>[0]> = {}) =>
-    buildMtfExportContext({
+  const infoFor = (result: MtfResult, overrides: Partial<MtfExportInput> = {}): MtfExportInfo =>
+    buildMtfExportInfo({
       lens,
       result,
       preferences: DEFAULT_MTF_PREFERENCES,
@@ -102,10 +102,11 @@ describe("MTF export builders", () => {
       zoomT: 0.25,
       focusT: 0,
       link: "https://example.com/lens/control/?v=1&tab=mtf&mtf=1",
-      spectrumNote: "Missing spectral data\nfor a glass",
+      spectrumNote: { code: "spectrum-fallback", spectrum: "photopic", gap: { class: "no-abbe" } },
       date: new Date("2026-11-13T23:30:00-05:00"),
       ...overrides,
     });
+  const contextFor = (...input: Parameters<typeof infoFor>) => infoFor(...input).context;
   const captionResult = () => {
     const result = syntheticResult();
     result.spectrum = "photopic";
@@ -126,8 +127,8 @@ describe("MTF export builders", () => {
     };
     return result;
   };
-  const captionFor = (context: ReturnType<typeof contextFor>) => {
-    const image = buildMtfSvg({ content: "", width: 600, height: 300, legend: [] }, context, mockTheme);
+  const captionFor = (info: MtfExportInfo) => {
+    const image = buildMtfSvg({ content: "", width: 600, height: 300, legend: [] }, info, mockTheme);
     const doc = new DOMParser().parseFromString(image.svg, "image/svg+xml");
     expect(doc.querySelector("parsererror")).toBeNull();
     const lines = [...doc.querySelectorAll('[aria-label="MTF export caption"] text')].map((node) => node.textContent!);
@@ -135,7 +136,7 @@ describe("MTF export builders", () => {
   };
   it("exports aperture samples, applied planes, visibility and context for both CSV scopes and images", () => {
     const result = captionResult();
-    result.fields[0].notes = ["=SUM(1,2)"];
+    result.fields[0].notes = [{ code: "chief-ray-clipped" }, { code: "open-border" }];
     const uncertain = structuredClone(result);
     uncertain.fields[0].status = "unconverged";
     uncertain.fields[2].convergedThroughLpMm = 10;
@@ -152,12 +153,13 @@ describe("MTF export builders", () => {
       advanced: true,
       comparisonFocus: "hold" as const,
     };
-    const context = contextFor(result, {
+    const info = infoFor(result, {
       preferences,
       sweepSamples: samples,
-      sweepCaption: "Holds the charted aperture's image plane.",
+      sweep: { view: "aperture", held: true },
       partial: true,
     });
+    const { context } = info;
     expect(context.view).toBe("aperture");
     expect(context.status).toBe("partial");
     expect(context.aperture_planes).toContain("f/2.8: held; shift");
@@ -200,7 +202,9 @@ describe("MTF export builders", () => {
       "best-axial",
       String(result.focus!.appliedShiftMm),
     ]);
-    expect(raw[1][10]).toBe("'=SUM(1,2)");
+    expect(raw[1][10]).toBe(
+      "A clear aperture stops the chief ray at this height; the curve comes from the part of the beam that still passes.; Transmitted rays reach the edge of the sampled pupil region; some flux may be missing.",
+    );
     expect(raw[7].slice(4, 7)).toEqual(["", "", "unconverged"]);
     expect(raw[10].slice(4, 7)).toEqual(["", "", "unconverged"]);
     expect(raw[11].slice(4, 7)).toEqual(["", "", "unavailable"]);
@@ -218,10 +222,10 @@ describe("MTF export builders", () => {
     expect(all).toHaveLength(1 + 3 * 3 * result.frequenciesPerMm.length);
     expect(all.some((row) => row[2] === "100")).toBe(true);
     const { container } = render(<MtfChart {...options} t={mockTheme} sweepCaption={context.aperture_sweep} />);
-    const image = buildMtfSvg(snapshotMtfChart(container.querySelector("figure")!), context, mockTheme);
+    const image = buildMtfSvg(snapshotMtfChart(container.querySelector("figure")!), info, mockTheme);
     expect(image.svg).toContain("# view: aperture");
     expect(image.svg).toContain("f-number");
-    expect(image.svg).toContain("Holds the charted aperture");
+    expect(image.svg).toContain("Aperture sweep holds the charted aperture");
     expect(image.svg).toContain("partial result");
   });
 
@@ -243,15 +247,16 @@ describe("MTF export builders", () => {
     const finite = contextFor(result);
     expect(finite.magnification).toBe("-0.5");
     expect(finite.object_distance).toBe("450 mm from image-plane");
-    expect(captionFor({ ...finite, working_f_number: "500", magnification: "-2" }).lines).toEqual(
-      captionFor(finite).lines,
-    );
-    expect(captionFor(finite).lines.join(" ")).not.toContain("working");
+    const finiteInfo = infoFor(result);
+    expect(
+      captionFor({ ...finiteInfo, context: { ...finite, working_f_number: "500", magnification: "-2" } }).lines,
+    ).toEqual(captionFor(finiteInfo).lines);
+    expect(captionFor(finiteInfo).lines.join(" ")).not.toContain("working");
     const csv = mtfContextBlock(finite);
     expect(csv).toContain("# working_f_number: 5.7");
     expect(csv).toContain("# magnification: -0.5");
     expect(csv).toContain("# object_distance: 450 mm from image-plane");
-    expect(captionFor(finite).doc.querySelector("desc")!.textContent).toContain("# magnification: -0.5");
+    expect(captionFor(finiteInfo).doc.querySelector("desc")!.textContent).toContain("# magnification: -0.5");
     expect(contextFor({ ...result, workingFNumber: null, magnification: null })).toMatchObject({
       working_f_number: "unavailable",
       magnification: "unavailable",
@@ -264,16 +269,18 @@ describe("MTF export builders", () => {
     result.spectrum = "single";
     result.support.spectralLines = [{ wavelengthNm: 532.125, weight: 1 }];
     const preferences = { ...DEFAULT_MTF_PREFERENCES, spectrum: "single" as const, wavelengthNm: 532.125 };
-    const context = contextFor(result, { preferences });
+    const info = infoFor(result, { preferences });
+    const { context } = info;
     expect(context.spectrum).toBe("single; 532.125 nm (weight 1)");
     expect(context.preferred_spectrum).toBeUndefined();
-    expect(captionFor(context).lines.join(" ")).toContain("single wavelength, 532.125 nm");
+    expect(captionFor(info).lines.join(" ")).toContain("single wavelength, 532.125 nm");
     result.spectrum = "reference";
     result.support.spectralLines = [{ wavelengthNm: 587.5618, weight: 1 }];
-    const fallback = contextFor(result, { preferences });
+    const fallbackInfo = infoFor(result, { preferences });
+    const fallback = fallbackInfo.context;
     expect(fallback.preferred_spectrum).toBe("single; 532.125 nm");
-    expect(fallback.spectrum_fallback_reason).toContain("Missing spectral data");
-    expect(captionFor(fallback).lines.join(" ")).toContain("reference, 587.6 nm");
+    expect(fallback.spectrum_fallback_reason).toContain("because a glass has no Abbe number");
+    expect(captionFor(fallbackInfo).lines.join(" ")).toContain("reference, 587.6 nm");
   });
 
   // Catalog aperture metadata must describe the same station as the chart.
@@ -282,11 +289,12 @@ describe("MTF export builders", () => {
     [0.25, 4.9, 4.5],
     [1, 5.8, 5.6],
   ])("exports the charted zoom aperture at zoom %s", (zoomT, design, marketing) => {
-    const context = contextFor(captionResult(), { lens: zoomLens([4.5, 5.6]), zoomT, fNumber: 8 });
+    const info = infoFor(captionResult(), { lens: zoomLens([4.5, 5.6]), zoomT, fNumber: 8 });
+    const { context } = info;
     const expected = `selected f/8; design wide-open f/${design}; marketed wide-open f/${marketing}`;
     expect(context.aperture).toBe(expected);
     expect(mtfContextBlock(context)).toContain(`# aperture: ${expected}`);
-    const { doc, lines } = captionFor(context);
+    const { doc, lines } = captionFor(info);
     expect(doc.querySelector("desc")!.textContent).toContain(`# aperture: ${expected}`);
     expect(lines[1]).toContain(`f/8.0 (design f/${design}, marketed f/${marketing})`);
   });
@@ -317,10 +325,11 @@ describe("MTF export builders", () => {
   });
 
   it.each([0, 1])("qualifies a single marketed zoom aperture as a catalog value at zoom %s", (zoomT) => {
-    const context = contextFor(captionResult(), { lens: zoomLens(4.5), zoomT });
+    const info = infoFor(captionResult(), { lens: zoomLens(4.5), zoomT });
+    const { context } = info;
     expect(context.aperture).toContain("; catalog marketed f/4.5");
     expect(context.aperture).not.toContain("; marketed wide-open");
-    const { doc, lines } = captionFor(context);
+    const { doc, lines } = captionFor(info);
     expect(doc.querySelector("desc")!.textContent).toContain("; catalog marketed f/4.5");
     expect(lines[1]).toContain(", catalog marketed f/4.5)");
   });
@@ -336,6 +345,32 @@ describe("MTF export builders", () => {
     };
     expect(contextFor(syntheticResult(), { lens: sameAperture }).aperture).toBe(
       "selected f/5.6; design wide-open f/4.1",
+    );
+  });
+
+  it("names simulated camera glass, which the source it cites does not list", () => {
+    expect(contextFor(syntheticResult())).not.toHaveProperty("sensor_glass");
+    const sensorStackSimulation: SensorStackSimulation = {
+      profileId: "synthetic-body-v1",
+      profile: {
+        name: "Synthetic body",
+        kind: "measured",
+        layers: [{ role: "coverGlass", thicknessMm: 1.5, nd: 1.5168, vd: 64.2, gapAfterMm: 1 }],
+        sources: ["Synthetic"],
+      },
+      mountId: null,
+      sourceName: "Control & Lens",
+      sourceState: "air",
+      imagePlane: "fixed",
+      sourceGlassMm: 0,
+      glassMm: 1.5,
+      frontGapMm: 10,
+      focusShiftMm: 0.51,
+      imagePlaneShiftMm: 0,
+      droppedConjugates: false,
+    };
+    expect(contextFor(syntheticResult(), { lens: { ...lens, sensorStackSimulation } }).sensor_glass).toBe(
+      "simulated, Synthetic body (synthetic-body-v1, measured); 1.5 mm in 1 layer(s); image plane kept, paraxial focus 0.51 mm from it",
     );
   });
 
@@ -367,12 +402,14 @@ describe("MTF export builders", () => {
       reference_image_height: "20 mm; format-corner",
       generation_date: "2026-11-14",
       shared_link: "https://example.com/lens/control/?v=1&tab=mtf&mtf=1",
-      disclaimer: MTF_EXPORT_DISCLAIMER,
+      disclaimer: MTF_DISCLAIMER,
       status: "complete",
     });
     const block = mtfContextBlock(context);
     expect(parseCsv(block)).toHaveLength(Object.keys(context).length);
-    expect(block).toContain('"# spectrum_fallback_reason: Missing spectral data\nfor a glass"');
+    expect(block).toContain(
+      "# spectrum_fallback_reason: Photopic MTF is unavailable because a glass has no Abbe number; showing the reference wavelength.",
+    );
     expect(block).toContain("# shared_link: https://example.com/");
     result.fields[0].status = "pending";
     result.support.conjugate = {
@@ -389,8 +426,9 @@ describe("MTF export builders", () => {
   });
 
   it("prints a short default caption while retaining every metadata key and spectral weight in desc", () => {
-    const context = contextFor(captionResult(), { focalLengthMm: 51.28923234165664 });
-    const { doc, lines } = captionFor(context);
+    const info = infoFor(captionResult(), { focalLengthMm: 51.28923234165664 });
+    const { context } = info;
+    const { doc, lines } = captionFor(info);
     expect(lines).toHaveLength(6);
     expect(lines.slice(0, 4)).toEqual([
       "Control & Lens — US 123 A, Example 2",
@@ -398,7 +436,7 @@ describe("MTF export builders", () => {
       "Diffraction-corrected · photopic, 9 lines 470–650 nm · best axial focus estimate, −0.051 mm · grid cap 256",
       `${context.shared_link} · 2026-11-14`,
     ]);
-    expect(lines.slice(4).join(" ")).toBe(MTF_EXPORT_DISCLAIMER);
+    expect(lines.slice(4).join(" ")).toBe(MTF_DISCLAIMER);
     expect(lines.join(" ")).not.toMatch(/weight|lens key|status:|zoom 0.25/);
     const metadata = doc.querySelector("desc")!.textContent!;
     expect(parseCsv(metadata).map(([line]) => line.slice(2, line.indexOf(": ")))).toEqual(Object.keys(context));
@@ -419,7 +457,7 @@ describe("MTF export builders", () => {
     const comparison = captionResult();
     comparison.focus!.mode = "held";
     const { lines } = captionFor(
-      contextFor(result, {
+      infoFor(result, {
         comparison,
         preferences: { ...DEFAULT_MTF_PREFERENCES, view: "frequency", diffractionLimit: true, pixelPitchUm: 5 },
       }),
@@ -434,8 +472,9 @@ describe("MTF export builders", () => {
   it("wraps long lens names and truncates long links while preserving their full metadata", () => {
     const name = `${"X".repeat(300)} & <Control>`;
     const link = `https://example.com/?mtf=${"settings".repeat(50)}`;
-    const context = contextFor(captionResult(), { lens: { ...lens, source: { ...lens.source, name } }, link });
-    const { image, doc, lines } = captionFor(context);
+    const info = infoFor(captionResult(), { lens: { ...lens, source: { ...lens.source, name } }, link });
+    const { context } = info;
+    const { image, doc, lines } = captionFor(info);
     expect(lines).toHaveLength(8);
     expect(lines.slice(0, 3).join("")).toBe(`${name} — US 123 A, Example 2`);
     expect(lines.every((line) => line.length <= 128)).toBe(true);
@@ -454,8 +493,9 @@ describe("MTF export builders", () => {
     ["combining marks", "e\u0301".repeat(140), "e\u0301".repeat(128)],
     ["joined emoji", "👩🏽‍🔬".repeat(70), "👩🏽‍🔬".repeat(64)],
   ])("wraps %s names at grapheme boundaries with wider glyphs taking two columns", (_, name, firstLine) => {
-    const context = contextFor(captionResult(), { lens: { ...lens, source: { ...lens.source, name } } });
-    const { doc, lines } = captionFor(context);
+    const info = infoFor(captionResult(), { lens: { ...lens, source: { ...lens.source, name } } });
+    const { context } = info;
+    const { doc, lines } = captionFor(info);
     expect(lines[0]).toBe(firstLine);
     expect(lines.join("")).toContain(name);
     expect(doc.querySelector("title")!.textContent).toBe(`Simulated MTF — ${name}`);
@@ -468,7 +508,7 @@ describe("MTF export builders", () => {
     ["combining marks", "e\u0301".repeat(140), `${"e\u0301".repeat(114)}…`],
     ["joined emoji", "👩🏽‍🔬".repeat(70), `${"👩🏽‍🔬".repeat(57)}…`],
   ])("truncates %s links at grapheme boundaries within the caption width", (_, link, shortened) => {
-    const { doc, lines } = captionFor(contextFor(captionResult(), { link }));
+    const { doc, lines } = captionFor(infoFor(captionResult(), { link }));
     expect(lines).toContain(`${shortened} · 2026-11-14`);
     expect(doc.querySelector("desc")!.textContent).toContain(`# shared_link: ${link}`);
   });
@@ -476,8 +516,8 @@ describe("MTF export builders", () => {
   it("replaces lone surrogates and XML-invalid characters in names, links and legend text", () => {
     const name = `🔭\ud800X\udc00\u0000\u000b\ufffe\uffff & <Lens>`;
     const safeName = "🔭�X����� & <Lens>";
-    const context = contextFor(captionResult(), { lens: { ...lens, source: { ...lens.source, name } }, link: name });
-    const image = buildMtfSvg({ content: "", width: 600, height: 300, legend: [{ text: name }] }, context, mockTheme);
+    const info = infoFor(captionResult(), { lens: { ...lens, source: { ...lens.source, name } }, link: name });
+    const image = buildMtfSvg({ content: "", width: 600, height: 300, legend: [{ text: name }] }, info, mockTheme);
     const doc = new DOMParser().parseFromString(image.svg, "image/svg+xml");
     expect(doc.querySelector("parsererror")).toBeNull();
     expect(doc.querySelector("title")!.textContent).toBe(`Simulated MTF — ${safeName}`);
@@ -489,11 +529,12 @@ describe("MTF export builders", () => {
   it("keeps code points intact when grapheme segmentation is unavailable", () => {
     const name = `${"A".repeat(127)}${"🔭".repeat(20)}`;
     const link = `${"A".repeat(113)}${"🔭".repeat(20)}`;
-    const context = contextFor(captionResult(), { lens: { ...lens, source: { ...lens.source, name } }, link });
+    const info = infoFor(captionResult(), { lens: { ...lens, source: { ...lens.source, name } }, link });
+    const { context } = info;
     const intl = Object.create(Intl);
     Object.defineProperty(intl, "Segmenter", { value: undefined });
     vi.stubGlobal("Intl", intl);
-    const { doc, lines } = captionFor(context);
+    const { doc, lines } = captionFor(info);
     expect(lines[0]).toBe("A".repeat(127));
     expect(lines.join("")).toContain(name);
     expect(lines).toContain(`${"A".repeat(113)}… · 2026-11-14`);
@@ -513,7 +554,7 @@ describe("MTF export builders", () => {
     const intl = Object.create(Intl);
     Object.defineProperty(intl, "Segmenter", { value: undefined });
     vi.stubGlobal("Intl", intl);
-    const { lines } = captionFor(contextFor(captionResult(), { lens: { ...lens, source: { ...lens.source, name } } }));
+    const { lines } = captionFor(infoFor(captionResult(), { lens: { ...lens, source: { ...lens.source, name } } }));
     expect(lines[0]).toBe(firstLine);
     expect(lines.join("")).toContain(name);
   });
@@ -522,7 +563,7 @@ describe("MTF export builders", () => {
     const result = captionResult();
     result.fields[0].status = "pending";
     result.focus = null;
-    const { lines } = captionFor(contextFor(result, { diagnostic: true }));
+    const { lines } = captionFor(infoFor(result, { diagnostic: true }));
     expect(lines).toHaveLength(7);
     expect(lines[2]).toContain("image plane not yet available");
     expect(lines[3]).toBe("diagnostic estimates shown · partial result");
@@ -533,7 +574,7 @@ describe("MTF export builders", () => {
     const result = captionResult();
     result.focus!.mode = mode;
     result.focus!.appliedShiftMm = -0.0514996;
-    const { lines } = captionFor(contextFor(result));
+    const { lines } = captionFor(infoFor(result));
     expect(lines[2]).toContain(mode === "design" ? "design plane" : "held plane, −0.051 mm");
   });
 
@@ -551,9 +592,10 @@ describe("MTF export builders", () => {
     comparison.focus!.mode = "held";
     comparison.focus!.appliedShiftMm = 1.23456789e-7;
     const link = "https://example.com/?distance=51.28923234165664";
-    const context = contextFor(result, { focalLengthMm: 51.28923234165664, comparison, link });
+    const info = infoFor(result, { focalLengthMm: 51.28923234165664, comparison, link });
+    const { context } = info;
     const options = { result, context, view: "field" as const, frequencies: [10] };
-    const description = captionFor(context).doc.querySelector("desc")!.textContent;
+    const description = captionFor(info).doc.querySelector("desc")!.textContent;
     for (const text of [mtfViewCsv(options), mtfAllSamplesCsv(options), description]) {
       expect(text).toContain("# station: 51.289232 mm; 500.123457 mm from image-plane;");
       expect(text).toContain("# focus: best-axial; shift -0.051057 mm");
@@ -567,10 +609,11 @@ describe("MTF export builders", () => {
   it("names non-default comparison columns, context and image captions with the selected stop", () => {
     const result = captionResult();
     const comparison = captionResult();
-    const context = contextFor(result, {
+    const info = infoFor(result, {
       preferences: { ...DEFAULT_MTF_PREFERENCES, compareF8: true, comparisonFNumber: 5.6, advanced: false },
       comparison,
     });
+    const { context } = info;
     const options = {
       result,
       comparison,
@@ -599,7 +642,7 @@ describe("MTF export builders", () => {
     expect(contextFor(result, { comparisonRequested: true, comparisonFNumber: 11 }).comparison).toBe(
       "f/11 not available",
     );
-    const { doc, lines } = captionFor(context);
+    const { doc, lines } = captionFor(info);
     expect(lines.join(" ")).toContain("f/5.6 comparison: best axial focus estimate, −0.051 mm");
     expect(doc.querySelector("desc")!.textContent).toContain("# comparison: f/5.6;");
     expect(lines.join(" ")).not.toContain("f/8");
@@ -607,9 +650,9 @@ describe("MTF export builders", () => {
 
   it("exports the selected image-height table with quoted notes and f/8 notes", () => {
     const result = syntheticResult();
-    result.fields[0].notes = ['Aim, with "qualification"'];
+    result.fields[0].notes = [{ code: "too-much-unresolved", inBeam: 6, fluxFraction: 0.02 }];
     const comparison = syntheticResult();
-    comparison.fields[0].notes = ["Overlay note"];
+    comparison.fields[0].notes = [{ code: "too-little-pupil" }];
     const csv = mtfViewCsv({
       result,
       comparison,
@@ -622,7 +665,11 @@ describe("MTF export builders", () => {
     expect(header.slice(2, 4)).toEqual(["10 lp/mm sagittal", "10 lp/mm tangential"]);
     expect(header).not.toContain("30 lp/mm sagittal");
     expect(header.slice(-3)).toEqual(["f/8 10 lp/mm diffraction limit tangential", "Notes", "f/8 notes"]);
-    expect(first.slice(-2)).toEqual(['Aim, with "qualification"', "Overlay note"]);
+    expect(csv).toContain(',"6 pupil samples beside the transmitted beam');
+    expect(first.slice(-2)).toEqual([
+      "6 pupil samples beside the transmitted beam could not be aimed or traced and carry 2.0% of its flux, too much for an MTF estimate.",
+      "Too little pupil remains to estimate MTF.",
+    ]);
     expect(rest).toHaveLength(4);
   });
 
@@ -641,40 +688,37 @@ describe("MTF export builders", () => {
     "  \tNote",
     "  \rNote",
     '\n=HYPERLINK("https://example.com", "caption")',
-  ])("neutralizes formula-capable notes and messages before CSV quoting: %j", (text) => {
+  ])("neutralizes a formula-capable error text before CSV quoting: %j", (text) => {
     const result = syntheticResult();
-    result.fields[0].notes = [text];
-    const comparison = syntheticResult();
-    comparison.fields[0].message = text;
-    const options = { result, comparison, context: contextFor(result), view: "field" as const, frequencies: [10] };
-    for (const [csv, notes] of [
-      [mtfViewCsv(options), "Notes"],
-      [mtfViewCsv({ ...options, view: "frequency" }), "Field notes"],
-      [mtfAllSamplesCsv(options), "Field notes"],
-    ]) {
+    const sweepSamples = [{ fNumber: 2, result: null, error: text }];
+    const options = {
+      result,
+      context: contextFor(result),
+      view: "aperture" as const,
+      frequencies: [10],
+      sweepSamples,
+      sweepFields: [0],
+    };
+    for (const csv of [mtfViewCsv(options), mtfAllSamplesCsv(options)]) {
       const [header, ...rows] = dataRows(csv);
       expect(rows.every((row) => row.length === header.length)).toBe(true);
-      expect(rows[0][header.indexOf(notes)]).toBe(`'${text}`);
-      expect(rows[0][header.findIndex((name) => name.toLowerCase() === `f/8 ${notes.toLowerCase()}`)]).toBe(`'${text}`);
+      expect(rows[0][header.indexOf("Notes")]).toBe(`'${text}`);
     }
   });
 
-  it("keeps negative numeric cells numeric while guarding numeric-looking free text", () => {
+  it("keeps negative numeric cells numeric", () => {
     const result = syntheticResult();
     result.fields[0].imageHeightMm = -1.25;
     result.fields[0].sagittal[1] = -0.25;
-    result.fields[0].notes = ["-1.25"];
     const options = { result, context: contextFor(result), view: "field" as const, frequencies: [10] };
     const [header, first] = dataRows(mtfViewCsv(options));
     expect(first[header.indexOf("Image height (mm)")]).toBe("-1.250");
     expect(first[header.indexOf("10 lp/mm sagittal")]).toBe("-0.2500");
-    expect(first[header.indexOf("Notes")]).toBe("'-1.25");
     for (const csv of [mtfViewCsv({ ...options, view: "frequency" }), mtfAllSamplesCsv(options)]) {
       const [header, ...rows] = dataRows(csv);
       const row = rows.find((row) => row[0] === "0" && row[1] === "10")!;
       expect(row[header.indexOf("Image height (mm)")]).toBe("-1.25");
       expect(row[header.indexOf("Sagittal")]).toBe("-0.2500");
-      expect(row[header.indexOf("Field notes")]).toBe("'-1.25");
     }
   });
 
@@ -703,11 +747,11 @@ describe("MTF export builders", () => {
     }
   });
 
-  it("keeps Copy CSV bytes unchanged when free-text notes and messages contain formulas", () => {
+  it("leaves notes and messages out of Copy CSV", () => {
     const result = syntheticResult();
     result.fields = result.fields.slice(0, 1);
-    result.fields[0].notes = ["=1+1"];
-    result.fields[0].message = "@SUM(1)";
+    result.fields[0].notes = [{ code: "open-border" }];
+    result.fields[0].message = [{ code: "converged" }];
     expect(mtfCsv(result, [10])).toBe(
       "Image height (mm),Field (%),10 lp/mm sagittal,10 lp/mm tangential,Status,Values,Stable through (lp/mm)\n" +
         "0.000,0,0.9000,0.8000,converged,converged band only,100",
@@ -816,7 +860,7 @@ describe("MTF export builders", () => {
       />,
     );
     const snapshot = snapshotMtfChart(ref.current!);
-    const image = buildMtfSvg(snapshot, contextFor(result), mockTheme);
+    const image = buildMtfSvg(snapshot, infoFor(result), mockTheme);
     const document = new DOMParser().parseFromString(image.svg, "image/svg+xml");
     expect(document.querySelector("parsererror")).toBeNull();
     expect(image.svg).toContain(snapshot.content);
@@ -830,7 +874,7 @@ describe("MTF export builders", () => {
     expect(document.documentElement.getAttribute("font-family")).toContain("JetBrains Mono");
     expect(document.querySelector("rect")?.getAttribute("fill")).toBe(mockTheme.panelBg);
     expect(document.documentElement.textContent).toContain("Control & Lens");
-    expect(document.documentElement.textContent).toContain(MTF_EXPORT_DISCLAIMER);
+    expect(document.documentElement.textContent).toContain(MTF_DISCLAIMER);
     expect(document.documentElement.textContent).toContain("25 % · 5.0 mm (circle markers)");
     expect(document.documentElement.textContent).toContain("Nyquist, 5 µm pixels: 100 lp/mm");
     expect(image.svg).not.toContain("foreignObject");
@@ -851,7 +895,7 @@ describe("MTF export builders", () => {
       expect(this.isConnected).toBe(true);
       expect(this.download).toBe("control-frequency-2026-11-13.csv");
     });
-    downloadMtfBlob(new Blob(["data"], { type: "text/csv" }), "control-frequency-2026-11-13.csv");
+    downloadBlob(new Blob(["data"], { type: "text/csv" }), "control-frequency-2026-11-13.csv");
     expect(click).toHaveBeenCalledOnce();
     expect(document.querySelector("a[download]")).toBeNull();
     expect(revokeObjectURL).not.toHaveBeenCalled();
@@ -1054,12 +1098,12 @@ describe("MTF chart presentation", () => {
       ...result.fields[0],
       status,
       convergedThroughLpMm: null,
-      message: "No usable rays",
+      message: [{ code: "too-little-pupil" }],
     };
     const { container } = render(<MtfChart result={result} view="field" frequencies={[10]} t={mockTheme} advanced />);
     fireEvent.keyDown(screen.getByRole("group", { name: /MTF chart values/ }), { key: "Home" });
     expect(container.querySelector('[aria-live="polite"]')!.textContent).toBe(
-      `0.00 mm (${status}; stable through: Not established): ${status === "pending" ? "still calculating" : "No usable rays"}`,
+      `0.00 mm (${status}; stable through: Not established): ${status === "pending" ? "still calculating" : "Too little pupil remains to estimate MTF."}`,
     );
   });
 

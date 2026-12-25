@@ -101,3 +101,10 @@ fails past 45.6° (4.17 mm), so the 4.65 mm corner is not reachable at wide in a
 The 4A rim departure is now −1.0360 mm at 8.1 mm (was −0.7304 mm at 7.7 mm), the largest rim angle 48.418° (4A) and
 the largest shared-gap sag intrusion 0.8639 (4A→5); `LeicaDCVarioSummilux47177mmf1423PanasonicLX7.analysis.md` quotes
 those figures and was updated.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20150124127A1.pdf`, Embodiment 1, PDF pages 19-20.
+- The source tabulates all three infinity states. The focal lengths match (4.8862 / 9.1227 / 17.1948 mm).
+- The zoom gaps after S2, S8, S19A, S21A and S23 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

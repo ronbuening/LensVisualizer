@@ -239,9 +239,9 @@ const LENS_DATA = {
     /* (moved from zoomPositions) ── Zoom lens fields ── */
     // Design EFLs at W / M / T (patent values)
     stations: [
-      { focalLengthMm: 51.52, label: "50 mm" },
-      { focalLengthMm: 83.69 },
-      { focalLengthMm: 135.96, label: "140 mm" },
+      { focalLengthMm: 51.52, published: true, label: "50 mm" },
+      { focalLengthMm: 83.69, published: true },
+      { focalLengthMm: 135.96, published: true, label: "140 mm" },
     ],
     apertureModel: "fixed-iris",
   },
@@ -307,8 +307,16 @@ const LENS_DATA = {
       glass: "N-BK7",
       gapAfterMm: 1.1,
       source: "US 2017/0090163 A1, master lens Table 1 surfaces 41–42",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes PP, a plane-parallel optical member between the lens and the image plane, as standing for camera-side cover glass and filters.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Group and doublet annotations ── */
   groups: [

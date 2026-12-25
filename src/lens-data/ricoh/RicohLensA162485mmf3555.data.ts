@@ -290,9 +290,9 @@ const LENS_DATA = {
   zoom: {
     /* (moved from zoomPositions) ── Zoom and constrained focus spacings ── */
     stations: [
-      { focalLengthMm: 16.15, nominalFNumber: 3.62, closeFocusM: 0.349, label: "Wide" },
-      { focalLengthMm: 29.49, nominalFNumber: 4.65, closeFocusM: 0.357 },
-      { focalLengthMm: 53.85, nominalFNumber: 5.67, closeFocusM: 0.376, label: "Tele" },
+      { focalLengthMm: 16.15, nominalFNumber: 3.62, closeFocusM: 0.349, published: true, label: "Wide" },
+      { focalLengthMm: 29.49, nominalFNumber: 4.65, closeFocusM: 0.357, published: true },
+      { focalLengthMm: 53.85, nominalFNumber: 5.67, closeFocusM: 0.376, published: true, label: "Tele" },
     ],
   },
 
@@ -357,6 +357,13 @@ const LENS_DATA = {
       vd: 66.6,
       gapAfterMm: 1.5,
       source: "US 2012/0307375 A1, Embodiment 3 table surfaces 22–23",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent uses virtual parallel plates F for the filters and the cover glass of the sensor (¶¶0102–0104).",
+      },
     },
     {
       label: "F",
@@ -366,8 +373,16 @@ const LENS_DATA = {
       gapAfterMm: 0.500027,
       source:
         "US 2012/0307375 A1, Embodiment 3 table surfaces 24–25; gap to FP derived, not printed (previous Gaussian image plane)",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent uses virtual parallel plates F for the filters and the cover glass of the sensor (¶¶0102–0104).",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 2 },
 
   /* ── Group annotations ── */
   groups: [

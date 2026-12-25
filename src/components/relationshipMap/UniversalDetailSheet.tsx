@@ -14,8 +14,8 @@ import {
   type UniversalRelationshipGraph,
   type UniversalRelationshipNode,
 } from "../../utils/catalog/universalRelationshipGraph.js";
-import { pluralize } from "../../utils/text.js";
 import { viewButton } from "./RelationshipViewShared.js";
+import { msg } from "../../i18n/mapMsg.js";
 
 /** Above the full-screen map overlay (z-index 1000), so a selection made there still shows its details. */
 const SHEET_Z_INDEX = 1001;
@@ -36,35 +36,33 @@ interface UniversalDetailSheetProps {
   children: ReactNode;
 }
 
-function counted(count: number, noun: string): string {
-  return `${count} ${pluralize(count, noun)}`;
-}
-
 /** One line naming the node's kind and its key counts, e.g. "Patent · 1998 · 3 inventors · 2 lenses". */
 export function universalNodeSummary(graph: UniversalRelationshipGraph, node: UniversalRelationshipNode): string {
   if (node.kind === "patent") {
     const { patent } = node;
     return [
-      "Patent",
+      msg("maps.label.patent"),
       patent.patentYear === undefined ? undefined : String(patent.patentYear),
-      counted(patent.authors.length, "inventor"),
-      counted(patent.lenses.length, "lens"),
+      msg("maps.count.inventors", { count: patent.authors.length }),
+      msg("maps.count.lenses", { count: patent.lenses.length }),
     ]
       .filter((part) => part !== undefined)
       .join(" · ");
   }
-  if (node.kind === "author") return `Inventor · ${counted(node.patentCount, "patent")}`;
-  if (node.kind === "assignee") return `Assignee · ${counted(node.patentCount, "patent")}`;
-  if (node.kind === "lens") return "Non-patent catalog model";
+  if (node.kind === "author")
+    return `${msg("maps.label.inventor")} · ${msg("common.patentCount", { count: node.patentCount })}`;
+  if (node.kind === "assignee")
+    return `${msg("maps.label.assignee")} · ${msg("common.patentCount", { count: node.patentCount })}`;
+  if (node.kind === "lens") return msg("maps.label.nonPatentCatalogModel");
   if (node.kind === "maker") {
     // Catalog-maker edges run from each model to its maker.
     const models = graph.edges.filter((edge) => edge.kind === "catalog-maker" && edge.to === node.id).length;
-    return `Catalog maker · ${counted(models, "model")}`;
+    return `${msg("maps.label.maker")} · ${msg("maps.count.models", { count: models })}`;
   }
   const links = graph.edges.filter(
     (edge) => isUniversalCorporateEdge(edge.kind) && (edge.from === node.id || edge.to === node.id),
   ).length;
-  return `${node.kind === "family" ? "Corporate family" : "Organization"} · ${counted(links, "corporate link")}`;
+  return `${msg(`maps.label.${node.kind}`)} · ${msg("maps.count.corporateLinks", { count: links })}`;
 }
 
 export default function UniversalDetailSheet({
@@ -174,14 +172,14 @@ export default function UniversalDetailSheet({
             onClick={() => setExpanded((current) => !current)}
             style={{ ...viewButton(t, expanded), flex: "0 0 auto", gap: 6 }}
           >
-            Details
+            {msg("maps.sheet.details")}
             <span aria-hidden="true" style={{ fontSize: 11, lineHeight: 1 }}>
               {expanded ? "▾" : "▴"}
             </span>
           </button>
           <button
             type="button"
-            aria-label="Close details"
+            aria-label={msg("maps.sheet.close")}
             onClick={onClose}
             style={{ ...viewButton(t), flex: "0 0 44px", padding: 0, fontSize: "1.1rem", lineHeight: 1 }}
           >

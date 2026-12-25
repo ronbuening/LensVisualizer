@@ -16,8 +16,7 @@ import { isFiniteOnlyFocus, isInfinityFocus } from "../../state/focusDistance.js
 import { farEndEFL, foldedBreathingAtState } from "./breathing.js";
 import { modeledFiniteHalfField } from "../pupils/finiteObjectField.js";
 import type { AnalysisRequest } from "../request.js";
-
-export const FINITE_LAUNCH_UNAVAILABLE = "Finite-distance launch is not modelled on this optical path yet.";
+import type { SummaryUnavailableReason } from "../reasons.js";
 
 /**
  * Scalar metrics shown by the Summary analysis tab for one current optical state.
@@ -33,13 +32,15 @@ export interface OpticalSummaryMetrics {
   /** Signed transverse magnification at the modeled object distance, present for finite-only lenses. */
   paraxialMagnification?: number | null;
   breathingPercent: number | null;
-  breathingUnavailableReason?: string;
+  breathingUnavailableReason?: Extract<SummaryUnavailableReason, "breathing-folded-path">;
   /** OpticStudio's image-space F/#: EFL / EPD, paraxial, of the current state. */
   imageSpaceFNumber: number | null;
   /** 1 / (2 n′ |u′|) of the paraxial marginal ray at the current object distance; null on a folded path. */
   paraxialWorkingFNumber: number | null;
   /** 1 / (2 n′ sin θ′) of the real marginal ray through the stop rim, or the state that ray is in. */
-  workingFNumber: WorkingFNumberResult | { status: "unavailable"; reason: typeof FINITE_LAUNCH_UNAVAILABLE };
+  workingFNumber:
+    | WorkingFNumberResult
+    | { status: "unavailable"; reason: Extract<SummaryUnavailableReason, "finite-launch-not-modelled"> };
   entrancePupilDiameterMm: number | null;
   physicalStopDiameterMm: number | null;
   halfFieldDeg: number | null;
@@ -63,6 +64,8 @@ export interface OpticalSummaryMetrics {
   rearPlateCount: number;
   /** Summed physical thickness of modeled rear plates in mm (0 when none). */
   rearPlateThicknessMm: number;
+  /** The plates are a simulated camera stack, not the source's. */
+  simulatedSensorStack: boolean;
   opticalPath: "sequential" | "folded";
   cardinalEFLMm: number | null;
   bfdMm: number | null;
@@ -141,7 +144,7 @@ export function computeOpticalSummary(request: AnalysisRequest): OpticalSummaryM
     paraxialWorkingFNumber: paraxialWorkingFNumber(state, currentPhysStopSD),
     workingFNumber:
       folded && !isInfinityFocus(state.lens, state.focusT)
-        ? { status: "unavailable", reason: FINITE_LAUNCH_UNAVAILABLE }
+        ? { status: "unavailable", reason: "finite-launch-not-modelled" }
         : computeWorkingFNumber(request),
     entrancePupilDiameterMm,
     physicalStopDiameterMm,
@@ -157,6 +160,7 @@ export function computeOpticalSummary(request: AnalysisRequest): OpticalSummaryM
     surfaceCount: L.S.filter((surface) => !surface.synthetic).length,
     rearPlateCount: L.source.rearPlates?.length ?? 0,
     rearPlateThicknessMm: (L.source.rearPlates ?? []).reduce((sum, plate) => sum + plate.thicknessMm, 0),
+    simulatedSensorStack: L.sensorStackSimulation !== undefined,
     opticalPath: folded ? "folded" : "sequential",
     cardinalEFLMm,
     bfdMm: finiteOrNull(cardinals?.distances.bfd.valueMm),

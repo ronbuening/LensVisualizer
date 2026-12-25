@@ -145,3 +145,10 @@ Actual-object 65 × 7 × 3 × 97 grid: 349 positive finite controls, 41 virtual 
 Source 21.64mm endpoint grid: 1,746 rays, clear chiefs, 317 ordinary clips, zero trace failures. Tele-close axial outer 24/97 clip S21 by 0.032400mm; that state is reconstructed, not a published finite prescription. Paraxial-scaled object-field grids do not force an actual image edge. A stronger unclipped-geometry inverse check at five zooms and focus 0.25/0.5/1 targets source 21.64 and generic 21.65: 30 converged clear chiefs, residual≤0.000000039mm; 2,910 pupil rays, 1,152 ordinary clips, zero trace failures/unaimed rays. Chief clearance is not full-pupil or moved-IS coverage.
 
 Source fidelity, sampled runtime clearance and production correlation remain separate; manufacturing and historical chemistry claims are now qualified throughout the public analysis and labels. See the [analysis](CanonRF24105mmf 4L.analysis.md) for retained finite-pupil, virtual-control/interpolation and production limits.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20190278068A1.pdf`, Numerical Example 2, PDF page 21.
+- The source tabulates all three infinity states. The focal lengths match (24.72 / 50.92 / 101.84 mm).
+- The zoom gaps after S5, S13, S27A, S29, S31A and S33 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

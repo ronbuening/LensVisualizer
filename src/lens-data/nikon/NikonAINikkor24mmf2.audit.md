@@ -22,3 +22,9 @@ Patent: US 4,163,603, Embodiment III / Claim 4
 
 - US4163603.pdf EmbodimentIII tablePDF5 and definitionsPDF4 re-viewed directly. All11 source n/ν pairs retained;11/11 current coefficient curves remain compatible proxies, including nonidentical S-LAM7 and S-LAM60. No source C/F/g/θgF or anomalous-material claim is supplied, and the coordinate-based d-line convention remains qualified.
 - Actual current resolver/`assertCatalogConsistent` pass. Data and public analysis are byte-identical to fresh live copies; no source indices, dispersion fields, geometry, controls, labels or spectral overrides changed. This unchanged reinspection accompanies the separate Micro105 FF5 proxy correction.
+
+## 2026-12-24 — L6 glass label
+
+- Printed pair: 1.7495 / 35. Label is now SCHOTT LAFN7 (1.74950 / 34.95; Δnd 0.00000, Δνd −0.05). The previous row, OHARA S-LAM7, missed by Δνd +0.28 at the same index.
+- Axial colour at the paraxial focus: C from d 0.070 → 0.074 mm, F −0.077 → −0.082 mm, g −0.051 → −0.058 mm.
+- The patent's Figure 2 draws one line only, so there is no figure to check the curve against. The label is a catalog equivalent; the production supplier stays unspecified.

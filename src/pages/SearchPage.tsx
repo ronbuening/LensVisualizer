@@ -15,25 +15,26 @@ import CatalogSearchResults from "../components/search/CatalogSearchResults.js";
 import { SITE_NAME, SITE_URL } from "../utils/catalog/lensMetadata.js";
 import { collectionPageJsonLd } from "../utils/seo/structuredData.js";
 import { H1_STYLE } from "../utils/style/pageStyles.js";
+import { msg } from "../i18n/msg.js";
 
 export default function SearchPage() {
   const [searchParams] = useSearchParams();
   const urlQuery = searchParams.get("q") ?? "";
   const [query, setQuery] = useState(urlQuery);
-  const seoDescription = "Search Surface & Stop by camera lens name, optical patent number, or named inventor.";
+  const seoDescription = msg("search.description");
 
   useEffect(() => setQuery(urlQuery), [urlQuery]);
 
   return (
     <StaticPageShell
-      breadcrumbs={[{ label: "Home", to: "/" }, { label: "Search" }]}
+      breadcrumbs={[{ label: msg("nav.home"), to: "/" }, { label: msg("nav.search") }]}
       seo={
         <SEOHead
-          title={`Search Lens Patents and Authors | ${SITE_NAME}`}
+          title={`${msg("search.title")} | ${SITE_NAME}`}
           description={seoDescription}
           canonicalURL={`${SITE_URL}/search`}
           jsonLd={collectionPageJsonLd({
-            name: "Lens Patent Search",
+            name: msg("search.structuredName"),
             description: seoDescription,
             url: `${SITE_URL}/search`,
             route: "/search",
@@ -43,9 +44,9 @@ export default function SearchPage() {
     >
       {({ theme: t }) => (
         <>
-          <h1 style={H1_STYLE}>Search the Catalog</h1>
+          <h1 style={H1_STYLE}>{msg("search.heading")}</h1>
           <p style={{ color: t.muted, fontSize: "0.8rem", lineHeight: 1.5, marginBottom: "1rem" }}>
-            Find an interactive lens diagram by name or patent number, or open an author’s related patent list.
+            {msg("search.intro")}
           </p>
           <CatalogSearchBox theme={t} query={query} onQueryChange={setQuery} />
           <CatalogSearchResults query={query} theme={t} />

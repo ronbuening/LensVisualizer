@@ -15,3 +15,10 @@
 - Initial S8 cap9.4 missed the strict0.05mm inferred-trim margin;9.42 clears it. A separate domain-valid numeric-cut equivalent with untrimmed radius11.894237mm passes the full unchanged field/zoom guard: reach9.299946mm at zoom.05/field36.77294°, no untraced field. The drawn12.8mm body exceeds R8=12.2621, so the extension starts at the valid cap instead of extrapolating the sphere. No source-depth exemption.
 - Rejected S13 front shoulder to9.6mm: a cap8.05 misses the full-beam margin (reach8.439103+0.05); moving the cap to8.5 gives1.284mm intrusion into the1.300mm S12→S13 gap versus1.248 allowed. The two conditions cannot both be met by this trial. Original S13 cap8.05 is retained, with the source's wider block still constrained. S20/S21 facing curves likewise retain their source-qualified shorter heights. These are documented constraints, not omitted concave-end reviews.
 - All three centered-format chiefs and native apertures pass, with retained peripheral vignetting. Nine actual SVG states show zero hidden trim. Stop-lattice comparison retains8646, loses0 and gains6 samples; counts are not flux. Source radii, gaps, aspheres, focus, iris schedule and .96 policy are unchanged. Prior layer isolated focal-length label was removed because the equal-radius shell's huge standalone value did not describe system power; no layer power was changed.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP_2007133138_A.pdf`, Example 2, PDF pages 18-19.
+- The source tabulates all three infinity states. The focal lengths match (17.4 / 30 / 48.5 mm).
+- The zoom gaps after S5, S15, S22 and S32 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

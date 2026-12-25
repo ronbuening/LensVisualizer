@@ -35,3 +35,10 @@ A narrow metadata check of the same original's First Numerical Example (US 2024/
 Current-runtime follow-up: a geometry-identical 65-position clone confirms z/sd equality. All three source-station aperture criteria and all 65 format chiefs pass, while only 63/65 aperture states lie within 3%; S8 clips the two exceptions, worst +3.074152%. This is the paraxial/derived-iris census, not exact working f-number. Exact working results trace at 42/65 states; the other 23 (including tele) are vignetted at S8. Current source iris radii are 12.986356/13.219894/13.250667 mm, without a new published schedule.
 
 Source back-focus residuals are +0.003068/−0.005817/+0.042698 mm. Maximum interpolated residual is +12.664589 mm at zoom 0.8125 (computed EFL 656.232305 versus displayed 631.565 mm). Retain all source spacings and qualify interpolation as illustrative rather than focus preserving. Finite focus remains disabled and IS centered. At each state's iris, 65×4 fields of 193 aimed samples give source axial 193/193/169 and corner 123/135/132; numerical ray clearance does not certify production illumination. Across 65 current rendered states, all 1,105 paths are finite, closed and connected with zero hidden trimming.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20240134166A1.pdf`, Numerical Example 1, PDF page 18.
+- The source tabulates all three infinity states. The focal lengths match (203 / 390.84 / 776 mm).
+- The zoom gaps after S5, S10, the stop, S22, S26 and S29 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

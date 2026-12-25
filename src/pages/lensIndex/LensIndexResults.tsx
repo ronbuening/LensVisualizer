@@ -38,6 +38,8 @@ import type { Theme } from "../../types/theme.js";
 import type { PatentPartyRole } from "../../types/catalog.js";
 import { countSuffix } from "../../utils/style/styles.js";
 import { textRun } from "../../utils/text.js";
+import { mountLabel } from "../../i18n/taxonomyLabels.js";
+import { catalogText } from "../../i18n/catalogText.js";
 
 function MakerSections({
   groups,
@@ -52,6 +54,7 @@ function MakerSections({
     <>
       {groups.map((group) => {
         const details = getMakerDetails(group.slug);
+        const summary = details && catalogText("maker", group.slug, details.summary);
         return (
           <section
             key={group.slug}
@@ -64,8 +67,9 @@ function MakerSections({
               </Link>
               <span style={countSuffix(theme)}>{textRun("(", group.lenses.length, ")")}</span>
             </h2>
-            {details && (
+            {summary && (
               <p
+                lang={summary.lang}
                 style={{
                   fontSize: "0.8rem",
                   color: theme.muted,
@@ -74,7 +78,7 @@ function MakerSections({
                   marginBottom: "0.75rem",
                 }}
               >
-                {details.summary}
+                {summary.text}
               </p>
             )}
             {group.lenses.map((entry) => (
@@ -82,7 +86,7 @@ function MakerSections({
                 key={entry.key}
                 lensKey={entry.key}
                 text={entry.data.name}
-                meta={entry.data.specs && entry.data.specs.length > 0 ? entry.data.specs.slice(0, 2).join(", ") : null}
+                specs={entry.data.specs}
                 theme={theme}
                 hrefForLens={hrefForLens}
               />
@@ -107,8 +111,8 @@ function FocalSections({
     <>
       {sections.map((section) => (
         <section
-          key={section.label}
-          id={focalSectionAnchorId(section.label)}
+          key={section.id}
+          id={focalSectionAnchorId(section.id)}
           style={{ scrollMarginTop: STICKY_NAV_SCROLL_MARGIN }}
         >
           <h2
@@ -130,8 +134,8 @@ function FocalSections({
           </h2>
           {section.subGroups.map((group) => (
             <div
-              key={group.label}
-              id={focalSubGroupAnchorId(section.label, group.label)}
+              key={group.id}
+              id={focalSubGroupAnchorId(section.id, group.id)}
               style={{ marginBottom: "1rem", scrollMarginTop: STICKY_NAV_SCROLL_MARGIN }}
             >
               <h3
@@ -151,9 +155,7 @@ function FocalSections({
                   key={entry.key}
                   lensKey={entry.key}
                   text={entry.data.name}
-                  meta={
-                    entry.data.specs && entry.data.specs.length > 0 ? entry.data.specs.slice(0, 2).join(", ") : null
-                  }
+                  specs={entry.data.specs}
                   theme={theme}
                   hrefForLens={hrefForLens}
                 />
@@ -217,13 +219,9 @@ function PatentYearSections({
   return (
     <>
       {groups.map((group) => (
-        <section
-          key={group.decade}
-          id={yearGroupAnchorId(group.decade)}
-          style={{ scrollMarginTop: STICKY_NAV_SCROLL_MARGIN }}
-        >
+        <section key={group.id} id={yearGroupAnchorId(group.id)} style={{ scrollMarginTop: STICKY_NAV_SCROLL_MARGIN }}>
           <h2 style={{ ...SECTION_HEADING_BASE_STYLE, borderBottom: `1px solid ${theme.panelBorder}` }}>
-            <span>{group.decade}</span>
+            <span>{group.label}</span>
             <span style={countSuffix(theme)}>{textRun("(", group.lenses.length, ")")}</span>
           </h2>
           {group.lenses.map((entry) => (
@@ -270,7 +268,7 @@ function MountSections({
               key={`${group.id}-${entry.key}`}
               lensKey={entry.key}
               text={entry.data.name}
-              meta={entry.data.specs && entry.data.specs.length > 0 ? entry.data.specs.slice(0, 2).join(", ") : null}
+              specs={entry.data.specs}
               theme={theme}
               hrefForLens={(lensKey) =>
                 hrefForLens(lensKey, isLensMountId(group.id) ? { type: "mount", id: group.id } : undefined)
@@ -315,7 +313,9 @@ function ImageFormatSections({
               key={`${group.id}-${entry.key}`}
               lensKey={entry.key}
               text={entry.data.name}
-              meta={entry.lensMounts.length > 0 ? entry.lensMounts.map((mount) => mount.label).join(", ") : null}
+              meta={
+                entry.lensMounts.length > 0 ? entry.lensMounts.map((mount) => mountLabel(mount.id)).join(", ") : null
+              }
               theme={theme}
               hrefForLens={(lensKey) =>
                 hrefForLens(lensKey, isImageFormatId(group.id) ? { type: "format", id: group.id } : undefined)

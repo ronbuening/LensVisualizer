@@ -31,3 +31,10 @@ Patent: US 9,256,059 B2, Example 1
 - S1 continuous clear cap25→27mm; S2 clear20.5 preserved with outer27 land; S5 clear15.2 preserved with outer17 land. Original raster q≈.69±.007 and .80±.010 at edge258/184nativepx; adopted.759/.894 keeps larger clear caps. The full native vertex span suggests frontheight~30mm, whereas local S1curvature fit suggests~27mm; adopted27 conservatively acknowledges the schematic's nonuniform scale (original image310×282ppi). Every exposed/cemented face was checked. No hybrid/cemented interface land is added; tiny near-flat features are unresolved. A convex S20cut trial is rejected by the existing rim-direction contract, rather than bypassing it. No inferred cut is retained.
 - Corrected design nominal3.5/4.0/4.5→source3.6/4.15/4.63 (PDF46Fno row), withcatalog marketing3.5/design3.6 and unchanged name/user stopchoices. All printed radii/thicknesses/aspheres/focus gaps remain unchanged; existing source TL mismatch and absent close-focus spacings remain explicit.
 - Focused surface/circle pass; W/M/T axial apertures iris-limited within3%; all3 formatcorner stations>=99%. Nine actualSVG states have18finite paths/zero trim, with connected lands and no thin-layer wing. All19 sourcepairs/catalog checks pass; shared dispersion/parity/partial tests3files94pass.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US_9256059_B2.pdf`, Example 1, PDF page 46.
+- The source tabulates all three infinity states. The focal lengths match (18.5 / 25.08 / 34 mm).
+- The zoom gaps after S10 and S27A match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

@@ -113,7 +113,7 @@ const LENS_DATA = {
       vd: 28.4,
       indexReference: "d",
       focalLengthMm: 69.989001373897,
-      glass: "J-LAFH3 coordinate-compatible spectral proxy (patent 795284; production supplier unspecified)",
+      glass: "LAF9 coordinate-compatible spectral proxy (SCHOTT, discontinued; production supplier unspecified)",
       apd: false,
       role: "Positive meniscus completing the negative-power front group.",
       diagramLabel: "L3",
@@ -155,7 +155,7 @@ const LENS_DATA = {
       vd: 28.4,
       indexReference: "d",
       focalLengthMm: -20.562586867498,
-      glass: "J-LAFH3 coordinate-compatible spectral proxy (patent 795284; production supplier unspecified)",
+      glass: "LAF9 coordinate-compatible spectral proxy (SCHOTT, discontinued; production supplier unspecified)",
       apd: false,
       role: "Strong negative corrector in the rear group.",
       diagramLabel: "L6",
@@ -213,8 +213,8 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 37, label: "Wide" },
-      { focalLengthMm: 69, label: "Tele" },
+      { focalLengthMm: 37, published: true, label: "Wide" },
+      { focalLengthMm: 69, published: true, label: "Tele" },
     ],
   },
 

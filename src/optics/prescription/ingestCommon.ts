@@ -206,6 +206,7 @@ const REAR_PLATE_FIELDS: Readonly<Record<keyof RearPlateData, true>> = {
   gapAfterMm: true,
   sd: true,
   source: true,
+  identity: true,
 };
 
 /** Plate members read as written; the index reference is read through its default. */
@@ -246,6 +247,7 @@ export function ingestRearPlates(plates: unknown, context: IngestContext): Canon
     out.gapAfterMm = plate.gapAfterMm;
     put(out, "sd", plate.sd);
     put(out, "source", plate.source);
+    put(out, "identity", plate.identity);
     if (context.sources) {
       context.sources.records[at] = at;
       recordReads(context.sources, at, at, out, REAR_PLATE_READ_FIELDS);

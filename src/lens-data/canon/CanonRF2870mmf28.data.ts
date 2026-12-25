@@ -393,9 +393,9 @@ const LENS_DATA = {
     /* (moved from zoomPositions) ── Zoom configuration ── */
     /* (moved from nominalFno) ── Aperture configuration ── */
     stations: [
-      { focalLengthMm: 28.8, nominalFNumber: 2.88, label: "Wide" },
-      { focalLengthMm: 49.0, nominalFNumber: 2.88 },
-      { focalLengthMm: 67.9, nominalFNumber: 2.92, label: "Tele" },
+      { focalLengthMm: 28.8, nominalFNumber: 2.88, published: true, label: "Wide" },
+      { focalLengthMm: 49.0, nominalFNumber: 2.88, published: true },
+      { focalLengthMm: 67.9, nominalFNumber: 2.92, published: true, label: "Tele" },
     ],
     step: 0.004,
   },
@@ -482,8 +482,16 @@ const LENS_DATA = {
       glass: "Unmatched (source d-line 1.54400/66.3; material unidentified)",
       gapAfterMm: 1.09,
       source: "US 2024/0329367 A1, First Numerical Example surfaces 29–30",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent calls the two surfaces closest to the image a glass block GB without saying what it does. It stands 1.09 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Group and doublet annotations ── */
   groups: [

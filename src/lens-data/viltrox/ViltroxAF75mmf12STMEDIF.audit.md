@@ -61,3 +61,12 @@ Four resolved concave rear lands now use inferred cuts. Measured q and one-nativ
 All sixteen nd/νd rows match the table's coarse d-line coordinates. Ten lens media retain qualified catalog spectral proxies; six remain unmatched with Abbe dispersion. No individual measured partial dispersion is published and no APD or source spectral indices are added. L16's figure/table disagreement, S10 reconstruction and unverified finite endpoint remain disclosed; the lens remains hidden.
 
 `audit:surface`, `audit:image-circle`, and `audit:aperture` passed. Nine prepared-state SVGs were generated and rasterized over focus 0/.5/1 and the ignored prime zoom coordinate: sixteen finite element paths each, zero renderer trim. Shared dispersion/resolver/partial-dispersion checks passed (3 files/94 tests).
+
+## 2026-12-22 — S31, retain
+
+CN 114755806 A, Example 1. The rear S31 datum provides no clear diameter. Keep the existing treatment of GL
+and the image spacing unchanged.
+
+The baseline passes 100 of 448 wide-open pupil cells at the modeled edge of 12.124 mm. Splitting a retained air
+path with an unlimited same-index plane adds zero clipping and zero optical path. Reopen only with evidence of
+an opaque edge.

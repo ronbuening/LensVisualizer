@@ -191,6 +191,13 @@ describe("DiagramControls", () => {
     expect(screen.queryByText(/marketed/)).toBeNull();
   });
 
+  it("keeps a marketed distance and its unit on one line", () => {
+    const L = buildLens(constructionFixtureData(LENS_CATALOG["sonnar-50f15"]));
+    const catalog = { ...L.source.catalog, closeFocusM: { marketing: 0.23 } };
+    renderControls({ ...L, source: { ...L.source, catalog } }, { focusT: 1 });
+    expect(screen.getByText("marketed 23 cm").textContent).toBe("marketed 23\u00a0cm");
+  });
+
   it("names the paraxial working f-number where it differs, and says why where there is none", () => {
     const L = buildSimplePositiveElementLens();
     renderControls(L, { showEffectiveAperture: true, paraxialWorkingFNum: { status: "computed", value: L.FOPEN + 1 } });

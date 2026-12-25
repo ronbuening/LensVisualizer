@@ -9,6 +9,7 @@ import * as chiefSolves from "../../../src/optics/field/chiefRaySolve.js";
 import {
   chiefRayImageHeight,
   chiefRayImageHeightAccurate,
+  computeAnalysisFieldGeometry,
   invertChiefRayImageHeights,
   solveFieldAngleForImageHeight,
 } from "../../../src/optics/field/imageHeight.js";
@@ -21,6 +22,7 @@ import { prepareRuntimeState } from "../../../src/optics/state/runtimeAdapters.j
 import {
   buildFoldedTirLens,
   buildSimplePositiveElementLens,
+  buildVariableStopGapLens,
   sharedNikkorZ70200,
   sharedNokton50f1,
 } from "./testLensFixtures.js";
@@ -823,6 +825,30 @@ describe("image-height inversion", () => {
       ...(status === "unreachable" ? { reason: "trace-failure" } : {}),
     });
     expect(outside).toEqual({ status: "unreachable", reason: "trace-failure" });
+  });
+
+  it("caps a declared field at the format corner when its edge chief ray misses the glass", () => {
+    const L = buildVariableStopGapLens([1, 1], "test-declared-field-miss", undefined, {
+      projection: { kind: "rectilinear", maxTraceFieldDeg: 20 },
+      imageCircleMm: 20,
+    });
+    const prepare = rayAdapters.prepareRayTraceForState;
+    // Past 15 degrees the ray fails partway and reports a height inside the frame.
+    vi.spyOn(rayAdapters, "prepareRayTraceForState").mockImplementation((...args) => {
+      const adapter = prepare(...args);
+      return {
+        ...adapter,
+        ray(y, u) {
+          const result = adapter.ray(y, u);
+          const angle = (Math.atan(-u) * 180) / Math.PI;
+          if (angle <= 15) return { ...result, y: -angle, u: 0 };
+          return { ...result, y: -5, u: 0, diagnostics: { ...result.diagnostics!, terminalSurfaceIndex: 1 } };
+        },
+      };
+    });
+    const state = prepareStateUncached(compiledLensFromRuntime(L), 0, 0);
+    expect(computePreparedFieldGeometry(state).halfFieldDeg).toBe(20);
+    expect(computeAnalysisFieldGeometry(state).halfFieldDeg).toBeCloseTo(10, 3);
   });
 
   it("replays legacy bisection at a rootless jump and allows later valid targets", () => {

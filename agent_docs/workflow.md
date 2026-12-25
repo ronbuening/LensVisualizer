@@ -26,6 +26,8 @@ npm run build              # Organize lens data, generate metadata, build, prere
 npm run generate:metadata  # Organize lens data, refresh src/generated/build-metadata.json
 npm run generate:readmes   # Write the gitignored src/**/readme.md folder maps on demand; never committed
 npm run generate:feeds     # Rebuild dist/feeds/ RSS from metadata, lens summaries, changelog
+npm run i18n:status        # Missing and outdated translations per language, and lens wording without one
+npm run i18n:record -- <id> [keys] # Record the English source of new or updated translations
 npm run organize:lens-data # Convert archived V1 files and file root-level lenses/converters under their makers
 npm run convert:lens-data -- --input <file|dir> # Convert lens files between V1 and V2; dry run unless --write
 npm run preview
@@ -52,6 +54,8 @@ npm run audit:image-circle          # semi-diameters that cannot cover their own
 npm run audit:mtf-weighting         # Geometric magnitude/complex gaps, diffraction weight sensitivity and gated reference
 npm run audit:mtf-drift             # Opt-in MTF numerical signature check; --update replaces the baseline
 npm run audit:patent-figure         # measure a patent cross-section against a lens data file
+npm run audit:prescription-export   # Every published position exported, read back by optiland and ray-traced; needs Python, see the script header
+npm run audit:sensor-stack          # rear-plate census (--census), unreviewed lenses, or what other camera glass does to a lens
 npm run audit:surface               # aspheric domain scan + validator with trial semi-diameters
 npm run audit:rim-cut-probe         # dense grid check of a lens's inferred rim cuts against its beams
 npm run benchmark:optics-rendering  # On-demand optics/render benchmark; --heavy and --memory select focused runs (not part of build or test)

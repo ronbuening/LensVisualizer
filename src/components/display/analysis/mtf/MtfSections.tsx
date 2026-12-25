@@ -5,21 +5,19 @@
  */
 import { useContext, useEffect, useMemo, useState } from "react";
 import type { RuntimeLens } from "../../../../types/optics.js";
-import type {
-  MtfAxialVignetting,
-  MtfMethod,
-  MtfRequestOptions,
-  MtfResult,
-  MtfSpectrum,
-} from "../../../../types/mtf.js";
+import type { MtfAxialVignetting, MtfMethod, MtfRequestOptions, MtfResult } from "../../../../types/mtf.js";
 import { createAnalysisRequest } from "../../../../optics/analysis.js";
 import type { Theme } from "../../../../types/theme.js";
-import { assessMtfSupport } from "../../../../optics/mtf.js";
+import { sentences } from "../../../../i18n/lists.js";
+import { ENGLISH_CONTENT_LANG } from "../../../../i18n/pageLocale.js";
+import { msg } from "../../../../i18n/viewerMsg.js";
+import { assessMtfSupport, formatMtfTolerance } from "../../../../optics/mtf.js";
 import { formatFNumber, prepareRuntimeState, stopInnerBlockedSemiDiameter } from "../../../../optics/optics.js";
 import { publishedFocusStations, publishedZoomStations } from "../../../../optics/publishedStations.js";
 import { LensDispatchContext, LensStateContext } from "../../../../utils/state/LensContext.js";
 import { SET_PATENT_STATION } from "../../../../utils/state/lensReducer.js";
-import { mtfSweepLabel } from "./mtfPresentation.js";
+import { mtfErrorText, mtfLimitationText, mtfNoteText, mtfNotesText } from "./mtfNoteText.js";
+import { MTF_PLANE_LABEL, mtfShiftLabel, mtfSweepLabel, mtfVignettedLabel } from "./mtfPresentation.js";
 import type { MtfProgress } from "../../../hooks/mtfWorkerClient.js";
 import { buildMtfLink } from "../../../../utils/state/mtfUrlState.js";
 import { AnalysisEmptyState } from "../analysisUi.js";
@@ -27,9 +25,8 @@ import type { ChartDomain } from "../charts/chartMath.js";
 import MtfChart from "../MtfChart.js";
 import MtfFieldSummary from "./MtfFieldSummary.js";
 import MtfActions from "./MtfActions.js";
-import { buildMtfExportContext } from "./mtfExportContext.js";
-import { axialVignettingNote, type MtfTabModel } from "./useMtfTabModel.js";
-import { textRun } from "../../../../utils/text.js";
+import { buildMtfExportInfo } from "./mtfExportContext.js";
+import type { MtfTabModel } from "./useMtfTabModel.js";
 
 interface MtfSectionProps {
   model: MtfTabModel;
@@ -62,14 +59,8 @@ interface ConjugateReadoutProps extends FocusSearchProps {
 }
 
 const METHOD_LABELS: Record<MtfMethod, string> = {
-  diffraction: "Diffraction-corrected",
-  geometric: "Geometric",
-};
-const SPECTRUM_LABELS: Record<MtfSpectrum, string> = {
-  photopic: "photopic",
-  cdf: "C/d/F",
-  reference: "reference line",
-  single: "single wavelength",
+  diffraction: msg("mtf.method.diffraction"),
+  geometric: msg("mtf.method.geometric"),
 };
 
 const mutedStyle = (t: Theme) => ({ color: t.muted, margin: "4px 0" });
@@ -80,7 +71,7 @@ export function MtfSettingsNotice({ model, t }: MtfSectionProps) {
   const muted = mutedStyle(t);
   return sharedSettings ? (
     <p role="status" style={muted}>
-      <span>Settings from a shared link</span>{" "}
+      <span>{msg("mtf.shared")}</span>{" "}
       <button
         type="button"
         onClick={restoreStoredSettings}
@@ -93,7 +84,7 @@ export function MtfSettingsNotice({ model, t }: MtfSectionProps) {
           font: "inherit",
         }}
       >
-        Use my settings
+        {msg("mtf.shared.restore")}
       </button>
     </p>
   ) : null;
@@ -107,22 +98,21 @@ export function MtfLensHeader({ model, t }: MtfSectionProps) {
     <>
       <p style={muted}>
         {view === "zoom"
-          ? "MTF across published focal lengths at infinity, each wide open."
+          ? msg("mtf.header.zoom")
           : headerLine(options, support.referenceWavelengthNm, fNumber, focalLengthMm, shown, vignetting)}
       </p>
-      {view !== "zoom" && spectrum.note ? <p style={muted}>{spectrum.note}</p> : null}
+      {view !== "zoom" && spectrum.note ? <p style={muted}>{mtfNoteText(spectrum.note)}</p> : null}
       {L.isFoldedOptics && support.available && (options.spectrum === "photopic" || options.spectrum === "cdf") ? (
-        <p style={muted}>
-          {`Field heights are placed at ${support.referenceWavelengthNm} nm, the MTF spectrum’s reference wavelength.`}
-        </p>
+        <p style={muted}>{msg("mtf.header.placement", { wavelength: support.referenceWavelengthNm })}</p>
       ) : null}
-      {L.isFoldedOptics && shown?.focus ? (
-        <p style={muted}>
-          A positive shift follows the +z image-plane normal and shortens the final leg of a returning beam.
-        </p>
-      ) : null}
+      {L.isFoldedOptics && shown?.focus ? <p style={muted}>{msg("mtf.header.shiftSign")}</p> : null}
       {view !== "zoom" ? (
-        <ImagePlaneNote result={shown} t={t} onUseAuto={() => updatePreferences({ focus: "auto" })} />
+        <ImagePlaneNote
+          result={shown}
+          simulated={L.sensorStackSimulation !== undefined}
+          t={t}
+          onUseAuto={() => updatePreferences({ focus: "auto" })}
+        />
       ) : null}
     </>
   );
@@ -151,78 +141,89 @@ export function MtfStatus({ model, t }: MtfSectionProps) {
     setDiagnostic,
   } = model;
   const muted = mutedStyle(t);
+  const compared = (text: string) => msg("mtf.progress.compared", { aperture: comparisonAperture, text });
+  const comparedUnconverged = comparisonShown?.fields.filter((field) => field.status === "unconverged").length ?? 0;
   return (
     <>
       {isSweep ? (
         sweep.error ? (
-          <p role="alert">{`${view === "zoom" ? "Zoom" : "Aperture"} sweep: ${sweep.error}`}</p>
+          <p role="alert">
+            {msg(view === "zoom" ? "mtf.progress.zoomError" : "mtf.progress.sweepError", {
+              error: mtfErrorText(sweep.error),
+            })}
+          </p>
         ) : sweep.running ? (
           <MtfProgressStatus
             color={t.muted}
             text={
               sweep.phase?.kind === "waiting"
-                ? "Waiting…"
-                : `Calculating ${mtfSweepLabel(sweep.samples[sweep.index])}, ${sweep.index + 1} of ${sweep.samples.length}…${sweep.phase ? ` · ${progressText(sweep.phase)}` : ""}`
+                ? msg("mtf.progress.waiting")
+                : [
+                    msg("mtf.progress.station", {
+                      station: mtfSweepLabel(sweep.samples[sweep.index]),
+                      index: sweep.index + 1,
+                      count: sweep.samples.length,
+                    }),
+                    ...(sweep.phase ? [progressText(sweep.phase)] : []),
+                  ].join(" · ")
             }
           />
         ) : view === "aperture" && !sweepReady && support.available && running && !error ? (
           <p role="status" style={muted}>
-            Aperture sweep: waiting for the charted aperture's fields and image plane…
+            {msg("mtf.progress.sweepWaiting")}
           </p>
         ) : null
       ) : null}
       {comparisonEnabled ? (
         comparisonJob && comparison.error ? (
-          <p role="alert">{`${comparisonAperture} comparison: ${comparison.error}`}</p>
+          <p role="alert">{compared(mtfErrorText(comparison.error))}</p>
         ) : comparisonShown && !comparisonShown.support.available ? (
-          <p role="status" style={muted}>{`${comparisonAperture} comparison: ${comparisonShown.support.message}`}</p>
+          <p role="status" style={muted}>
+            {compared(mtfNotesText(comparisonShown.support.message))}
+          </p>
         ) : comparison.running || !comparisonJob ? (
           <MtfProgressStatus
             color={t.muted}
             text={
               comparisonJob
                 ? comparison.phase && comparison.phase.kind !== "geometry"
-                  ? `${comparisonAperture} comparison: ${progressText(comparison.phase)}`
-                  : `Calculating ${comparisonAperture} comparison…`
-                : `${comparisonAperture} comparison: waiting for the wide-open image plane…`
+                  ? compared(progressText(comparison.phase))
+                  : msg("mtf.progress.comparing", { aperture: comparisonAperture })
+                : msg("mtf.progress.comparedWaiting", { aperture: comparisonAperture })
             }
           />
         ) : null
       ) : null}
       {view !== "zoom" && !support.available ? (
         <AnalysisEmptyState t={t}>
-          <span role="status">{support.message}</span>
+          <span role="status">{mtfNotesText(support.message)}</span>
         </AnalysisEmptyState>
       ) : view !== "zoom" && error ? (
-        <p role="alert">{error}</p>
+        <p role="alert">{mtfErrorText(error)}</p>
       ) : !shown ? (
         <MtfProgressStatus color={t.muted} text={progressText(phase)} />
       ) : (
         <>
           {view !== "zoom" && running ? <MtfProgressStatus color={t.muted} text={progressText(phase)} /> : null}
           {!displayStale ? (
-            <div role="note" aria-label="MTF numerical limits" style={{ margin: "8px 0", color: t.value }}>
+            <div role="note" aria-label={msg("mtf.limits")} style={{ margin: "8px 0", color: t.value }}>
               <p>
-                {textRun(
-                  "Normal view shows converged fields within their stable frequency band.",
-                  unconvergedCount > 0
-                    ? ` ${view === "zoom" ? "Sweep" : "Main result"}: ${unconvergedCount} unconverged fields.`
-                    : "",
-                  comparisonShown?.fields.some((field) => field.status === "unconverged")
-                    ? ` ${comparisonAperture} comparison: ${comparisonShown.fields.filter((field) => field.status === "unconverged").length} unconverged fields.`
-                    : "",
-                  " Sampling has not demonstrated stability within 0.01 MTF for unconverged fields; this does not establish physical invalidity. Stopping down may improve convergence.",
-                )}
+                {sentences([
+                  msg("mtf.limits.normal"),
+                  unconvergedCount > 0 &&
+                    msg(view === "zoom" ? "mtf.limits.sweep" : "mtf.limits.main", { count: unconvergedCount }),
+                  comparedUnconverged > 0 &&
+                    msg("mtf.limits.compared", { aperture: comparisonAperture, count: comparedUnconverged }),
+                  msg("mtf.limits.meaning", { tolerance: formatMtfTolerance() }),
+                ])}
               </p>
               <label style={{ cursor: "pointer" }}>
                 <input type="checkbox" checked={diagnostic} onChange={(event) => setDiagnostic(event.target.checked)} />
-                Show diagnostic estimates (unconverged or unverified frequencies)
+                <span>{msg("mtf.limits.diagnostic")}</span>
               </label>
             </div>
           ) : null}
-          {displayStale ? (
-            <p role="status">Previous settings are shown while the current calculation updates.</p>
-          ) : null}
+          {displayStale ? <p role="status">{msg("mtf.progress.previous")}</p> : null}
         </>
       )}
     </>
@@ -246,7 +247,7 @@ export function MtfModelActions({ model, t }: MtfSectionProps) {
     sweep,
     sweepReady,
     sweepSamples,
-    sweepCaption,
+    sweepPolicy,
     displayFields,
     displayStale,
     diagnostic,
@@ -277,24 +278,24 @@ export function MtfModelActions({ model, t }: MtfSectionProps) {
       view={view}
       frequencyField={preferences.frequencyField}
       exportComparison={comparisonShown}
-      getExportContext={
+      getExportInfo={
         chartResult
           ? () =>
-              buildMtfExportContext({
+              buildMtfExportInfo({
                 lens: L,
                 result: chartResult,
                 preferences,
                 sweepSamples: isSweep ? sweepSamples : undefined,
-                sweepCaption: isSweep ? sweepCaption : undefined,
+                sweep: isSweep ? sweepPolicy : undefined,
                 focalLengthMm: focalLengthMm ?? (request.dynamicEFL || L.EFL),
                 fNumber,
                 zoomT: preparedState.zoomT,
                 focusT: view === "zoom" ? 0 : preparedState.focusT,
                 spectrumNote: spectrum.note,
                 diffractionUnavailable: model.diffractionUnavailable,
-                limitations: model.warningLimitations
-                  .filter(({ kind }) => kind === "folded-model" || kind === "traced-scale")
-                  .map(({ text }) => text),
+                limitations: model.warningLimitations.filter(
+                  ({ kind }) => kind === "folded-model" || kind === "traced-scale",
+                ),
                 link: buildMtfLink(window.location.href, preferences),
                 date: new Date(),
                 partial: isSweep
@@ -333,6 +334,7 @@ export function MtfDetails({ model, t }: MtfSectionProps) {
     comparisonLabel,
     comparisonFNumber,
   } = model;
+  const mainLabel = fNumber ? msg("mtf.mainAt", { fNumber: formatFNumber(fNumber) }) : msg("mtf.mainAperture");
   return chartResult ? (
     <>
       {preferences.advanced && view !== "zoom" ? (
@@ -341,7 +343,7 @@ export function MtfDetails({ model, t }: MtfSectionProps) {
             result={chartResult}
             comparison={comparisonShown}
             comparisonFNumber={comparisonFNumber}
-            mainLabel={fNumber ? `f/${formatFNumber(fNumber)} (main)` : "Main aperture"}
+            mainLabel={mainLabel}
             t={t}
           />
           <ConjugateReadout
@@ -351,7 +353,7 @@ export function MtfDetails({ model, t }: MtfSectionProps) {
             result={chartResult}
             comparison={comparisonShown}
             comparisonFNumber={comparisonFNumber}
-            mainLabel="Main aperture"
+            mainLabel={msg("mtf.mainAperture")}
             fNumber={fNumber}
             frequencies={preferences.frequencies}
             stale={displayStale}
@@ -370,18 +372,26 @@ export function MtfDetails({ model, t }: MtfSectionProps) {
         comparison={preferences.advanced ? comparisonShown : comparisonValues}
         comparisonLabel={comparisonLabel}
         comparisonFNumber={comparisonFNumber}
-        mainLabel={fNumber ? `f/${formatFNumber(fNumber)} (main)` : "Main aperture"}
+        mainLabel={mainLabel}
         diffractionLimit={preferences.diffractionLimit && model.options.method === "diffraction"}
         pixelPitchUm={view === "frequency" ? preferences.pixelPitchUm : null}
         advanced={preferences.advanced}
         view={view}
       />
       {view === "zoom" && preferences.advanced ? (
-        <ul aria-label="Zoom station limitations" style={{ color: t.muted, paddingLeft: 16 }}>
+        <ul aria-label={msg("mtf.zoomLimitations")} style={{ color: t.muted, paddingLeft: 16 }}>
           {sweepSamples.map((sample) => (
-            <li
-              key={sample.zoomT}
-            >{`${sample.focalLengthMm} mm · f/${formatFNumber(sample.fNumber)}: ${[...sample.limitations.map(({ text }) => text), ...sample.notes, ...(sample.error ? [sample.error] : [])].join("; ") || (sample.result ? "No additional data limitations." : "Pending.")}`}</li>
+            <li key={sample.zoomT}>
+              {msg("mtfData.atStation", {
+                station: `${sample.focalLengthMm} mm · f/${formatFNumber(sample.fNumber)}`,
+                text:
+                  sentences([
+                    ...sample.limitations.map((limitation) => mtfLimitationText(limitation)),
+                    ...sample.notes.map((note) => mtfNoteText(note)),
+                    sample.error && mtfErrorText(sample.error),
+                  ]) || msg(sample.result ? "mtf.zoomNoLimitations" : "mtf.zoomPending"),
+              })}
+            </li>
           ))}
         </ul>
       ) : null}
@@ -438,32 +448,27 @@ export function MtfAssumptions({ model, t }: MtfSectionProps) {
   const { displaySupport } = model;
   return (
     <details style={{ color: t.muted, fontSize: 11 }}>
-      <summary style={{ cursor: "pointer" }}>Model assumptions</summary>
-      <p>{displaySupport.message}</p>
+      <summary style={{ cursor: "pointer" }}>{msg("mtf.assumptions")}</summary>
+      <p>{mtfNotesText(displaySupport.message)}</p>
       {displaySupport.conjugate ? (
         <p>
-          {textRun(
-            "Finite object ",
-            displaySupport.conjugate.objectDistanceMm.toFixed(1),
-            " mm from",
-            " ",
-            displaySupport.conjugate.distanceReference === "image-plane" ? "the image plane" : "the first surface",
-            ". Source:",
-            " ",
-            displaySupport.conjugate.source,
-          )}
+          <span>
+            {msg(
+              displaySupport.conjugate.distanceReference === "image-plane"
+                ? "mtf.assumptions.fromImage"
+                : "mtf.assumptions.fromSurface",
+              { distance: displaySupport.conjugate.objectDistanceMm.toFixed(1) },
+            )}
+          </span>{" "}
+          <span lang={ENGLISH_CONTENT_LANG}>{displaySupport.conjugate.source}</span>
         </p>
       ) : null}
       <ul>
-        {displaySupport.limitations.map((text) => (
-          <li key={text}>{text}</li>
+        {displaySupport.limitations.map((note) => (
+          <li key={note.code}>{mtfNoteText(note)}</li>
         ))}
       </ul>
-      <p>
-        Best axial focus is an estimated common image plane; it is not a numerically verified physical optimum. Field
-        positions are fractions of the format-corner image height, or of the modeled edge when the lens declares no
-        format.
-      </p>
+      <p>{msg("mtf.assumptions.focus")}</p>
     </details>
   );
 }
@@ -504,50 +509,69 @@ function ConjugateReadout({
   const sources = [
     { result, label: mainLabel, marked: fNumber },
     ...(comparison
-      ? [{ result: comparison, label: `f/${comparisonFNumber} comparison`, marked: comparisonFNumber }]
+      ? [{ result: comparison, label: msg("mtf.compared", { fNumber: comparisonFNumber }), marked: comparisonFNumber }]
       : []),
   ];
   const finite = result.conjugate?.kind === "finite";
   const ratio = (m: number) => `1:${(1 / Math.abs(m)).toFixed(2)}`;
+  const unavailable = msg("mtf.conjugate.unavailable");
   const rows = [
     [
-      "Object",
-      (r) =>
-        r.conjugate?.kind === "infinity"
-          ? "At infinity"
-          : r.conjugate?.kind === "finite"
-            ? `${r.conjugate.objectDistanceMm.toFixed(1)} mm from the ${r.conjugate.distanceReference === "image-plane" ? "authored image plane" : "first surface"}`
-            : "Unavailable",
+      msg("mtf.conjugate.object"),
+      ({ conjugate }) =>
+        conjugate?.kind === "infinity"
+          ? msg("mtf.conjugate.atInfinity")
+          : conjugate?.kind === "finite"
+            ? msg(
+                conjugate.distanceReference === "image-plane" ? "mtf.conjugate.fromImage" : "mtf.conjugate.fromSurface",
+                { distance: conjugate.objectDistanceMm.toFixed(1) },
+              )
+            : unavailable,
     ],
     [
-      "Aperture",
+      msg("mtf.conjugate.aperture"),
       (r, marked) =>
-        `${marked ? `Marked f/${formatFNumber(marked)}` : "Marked f-number unavailable"} · ${r.workingFNumber === null ? `working f-number unavailable${r.axialVignetting ? " (axial marginal ray vignetted)" : ""}` : `working f/${formatFNumber(r.workingFNumber)}`}`,
+        [
+          marked
+            ? msg("mtf.conjugate.marked", { fNumber: formatFNumber(marked) })
+            : msg("mtf.conjugate.markedUnavailable"),
+          r.workingFNumber === null
+            ? msg(r.axialVignetting ? "mtf.conjugate.workingVignetted" : "mtf.conjugate.workingUnavailable")
+            : msg("mtf.conjugate.working", { fNumber: formatFNumber(r.workingFNumber) }),
+        ].join(" · "),
     ],
     [
-      "On-axis diffraction cutoff",
+      msg("mtf.conjugate.cutoff"),
       (r) => {
         const nm = r.support.spectralLines[0]?.wavelengthNm;
         return r.workingFNumber !== null && nm
-          ? `${(1e6 / (nm * r.workingFNumber)).toFixed(1)} lp/mm at ${nm.toFixed(1)} nm; 1/(λ·N_working)`
-          : "Unavailable";
+          ? msg("mtf.conjugate.cutoffAt", {
+              frequency: (1e6 / (nm * r.workingFNumber)).toFixed(1),
+              wavelength: nm.toFixed(1),
+            })
+          : unavailable;
       },
     ],
     ...(finite
       ? ([
           [
-            "Magnification (on axis)",
-            (r) =>
-              r.magnification === null
-                ? "Unavailable"
-                : `m = ${r.magnification.toFixed(4)}; ${r.magnification === 0 ? "ratio unavailable" : ratio(r.magnification)}`,
+            msg("mtf.conjugate.magnification"),
+            ({ magnification: m }) =>
+              m === null
+                ? unavailable
+                : m === 0
+                  ? msg("mtf.conjugate.magnificationZero", { magnification: m.toFixed(4) })
+                  : msg("mtf.conjugate.magnificationIs", { magnification: m.toFixed(4), ratio: ratio(m) }),
           ],
           [
-            "Object-side frequencies (on axis)",
-            (r) =>
-              r.magnification === null
-                ? "Unavailable"
-                : `ν_object = |m|·ν_image: ${frequencies.join(", ")} image lp/mm → ${frequencies.map((f) => (Math.abs(r.magnification!) * f).toFixed(2)).join(", ")} object lp/mm`,
+            msg("mtf.conjugate.objectSide"),
+            ({ magnification: m }) =>
+              m === null
+                ? unavailable
+                : msg("mtf.conjugate.objectSideAre", {
+                    image: frequencies.join(", "),
+                    object: frequencies.map((f) => (Math.abs(m) * f).toFixed(2)).join(", "),
+                  }),
           ],
         ] satisfies ReadonlyArray<[string, (r: MtfResult) => string]>)
       : []),
@@ -555,23 +579,20 @@ function ConjugateReadout({
   const cell = { padding: "2px 6px", textAlign: "left" as const, fontWeight: "normal" as const };
   return (
     <section
-      aria-label="Conjugate and working aperture"
+      aria-label={msg("mtf.conjugate")}
       style={{ margin: "8px 0", fontSize: 11, color: t.muted, minWidth: 0, maxWidth: "100%" }}
     >
-      <h4 style={{ margin: "0 0 4px", color: t.value, fontSize: 12 }}>Conjugate and working aperture</h4>
+      <h4 style={{ margin: "0 0 4px", color: t.value, fontSize: 12 }}>{msg("mtf.conjugate")}</h4>
       {stale ? (
-        <p>Updating chart-state readouts…</p>
+        <p>{msg("mtf.conjugate.updating")}</p>
       ) : (
         <div style={{ overflowX: "auto" }}>
           <table style={{ borderCollapse: "collapse" }}>
-            <caption style={{ textAlign: "left", paddingBottom: 4 }}>
-              Working aperture uses the real axial stop-rim ray at the first spectral line; magnification uses a small
-              off-axis chief ray on the charted plane.
-            </caption>
+            <caption style={{ textAlign: "left", paddingBottom: 4 }}>{msg("mtf.conjugate.caption")}</caption>
             <thead>
               <tr>
                 <th scope="col" style={cell}>
-                  Chart state
+                  {msg("mtf.conjugate.state")}
                 </th>
                 {sources.map(({ label }) => (
                   <th key={label} scope="col" style={cell}>
@@ -600,7 +621,7 @@ function ConjugateReadout({
       {stations.length ? (
         <div
           role="group"
-          aria-label="Finite conjugate stations"
+          aria-label={msg("mtf.conjugate.stations")}
           style={{ display: "flex", flexWrap: "wrap", gap: 4, marginTop: 6 }}
         >
           {stations.map((station) => {
@@ -615,7 +636,12 @@ function ConjugateReadout({
                 key={`${station.zoomT}/${station.focusT}`}
                 type="button"
                 aria-pressed={active}
-                title={`${distance} from the ${station.distanceReference === "image-plane" ? "authored image plane" : "first surface"}; zoom ${station.zoomT}. ${station.source}`}
+                title={msg(
+                  station.distanceReference === "image-plane"
+                    ? "mtf.conjugate.stationFromImage"
+                    : "mtf.conjugate.stationFromSurface",
+                  { distance, zoom: station.zoomT, source: station.source },
+                )}
                 onClick={() => dispatch?.({ type: SET_PATENT_STATION, zoomT: station.zoomT, focusT: station.focusT })}
                 style={{
                   background: "none",
@@ -642,43 +668,41 @@ function FocusSearch({ result, comparison, mainLabel, comparisonFNumber, t }: Fo
     { result, label: mainLabel },
     ...(comparison ? [{ result: comparison, label: `f/${comparisonFNumber}` }] : []),
   ];
-  const modes = { auto: "Auto", design: "Design plane", "best-axial": "Best axial focus", held: "Held image plane" };
-  const shift = (mm: number | null | undefined) =>
-    mm == null ? "—" : `${mm >= 0 ? "+" : "−"}${Math.abs(mm).toFixed(4)} mm`;
+  const shift = (mm: number | null | undefined) => (mm == null ? "—" : mtfShiftLabel(mm, 4));
   const cell = { padding: "2px 6px", textAlign: "left" as const, fontWeight: "normal" as const };
   const rows = [
-    ["Requested mode", (focus) => (focus ? modes[focus.requestedMode] : "—")],
-    ["Applied mode", (focus) => (focus ? modes[focus.mode] : "—")],
-    ["Applied shift from authored plane", (focus) => shift(focus?.appliedShiftMm)],
-    ["Best-axial shift from authored plane", (focus) => shift(focus?.bestAxialShiftMm)],
-    ["Design-plane score (mean axial geometric MTF at 10–50 lp/mm)", (focus) => focus?.designScore?.toFixed(4) ?? "—"],
-    ["Best-plane score (mean axial geometric MTF at 10–50 lp/mm)", (focus) => focus?.bestScore?.toFixed(4) ?? "—"],
-    ["Image-plane offset (paraxial focus − authored plane)", (focus) => shift(focus?.imagePlaneOffsetMm)],
+    [msg("mtf.focus.requested"), (focus) => (focus ? MTF_PLANE_LABEL[focus.requestedMode] : "—")],
+    [msg("mtf.focus.applied"), (focus) => (focus ? MTF_PLANE_LABEL[focus.mode] : "—")],
+    [msg("mtf.focus.appliedShift"), (focus) => shift(focus?.appliedShiftMm)],
+    [msg("mtf.focus.bestShift"), (focus) => shift(focus?.bestAxialShiftMm)],
+    [msg("mtf.focus.designScore"), (focus) => focus?.designScore?.toFixed(4) ?? "—"],
+    [msg("mtf.focus.bestScore"), (focus) => focus?.bestScore?.toFixed(4) ?? "—"],
+    [msg("mtf.focus.offset"), (focus) => shift(focus?.imagePlaneOffsetMm)],
     [
-      "Image-plane consistency",
+      msg("mtf.focus.consistency"),
       (focus) =>
-        focus?.imagePlaneOffsetMm == null
-          ? "Not assessed"
-          : focus.imagePlaneInconsistent
-            ? "Flagged inconsistent"
-            : "Not flagged inconsistent",
+        msg(
+          focus?.imagePlaneOffsetMm == null
+            ? "mtf.focus.notAssessed"
+            : focus.imagePlaneInconsistent
+              ? "mtf.focus.inconsistent"
+              : "mtf.focus.consistent",
+        ),
     ],
   ] satisfies ReadonlyArray<[string, (focus: MtfResult["focus"]) => string]>;
   return (
     <section
-      aria-label="Focus search"
+      aria-label={msg("mtf.focus")}
       style={{ margin: "8px 0", fontSize: 11, color: t.muted, minWidth: 0, maxWidth: "100%" }}
     >
-      <h4 style={{ margin: "0 0 4px", color: t.value, fontSize: 12 }}>Focus search</h4>
+      <h4 style={{ margin: "0 0 4px", color: t.value, fontSize: 12 }}>{msg("mtf.focus")}</h4>
       <div style={{ overflowX: "auto" }}>
         <table style={{ borderCollapse: "collapse" }}>
-          <caption style={{ textAlign: "left", paddingBottom: 4 }}>
-            These details describe numerical sampling and the focus search, not physical accuracy.
-          </caption>
+          <caption style={{ textAlign: "left", paddingBottom: 4 }}>{msg("mtf.focus.caption")}</caption>
           <thead>
             <tr>
               <th scope="col" style={cell}>
-                Focus diagnostic
+                {msg("mtf.focus.diagnostic")}
               </th>
               {sources.map(({ label }) => (
                 <th key={label} scope="col" style={cell}>
@@ -716,7 +740,7 @@ function headerLine(
   vignetting: MtfAxialVignetting | null,
 ): string {
   const parts: string[] = [];
-  if (fNumber) parts.push(`f/${formatFNumber(fNumber)}${axialVignettingNote(vignetting)}`);
+  if (fNumber) parts.push(mtfVignettedLabel(`f/${formatFNumber(fNumber)}`, vignetting));
   if (focalLengthMm) parts.push(`${focalLengthMm.toFixed(1)} mm`);
   parts.push(METHOD_LABELS[options.method]);
   parts.push(
@@ -724,38 +748,40 @@ function headerLine(
       ? `${options.wavelengthNm} nm`
       : options.spectrum === "reference"
         ? `${referenceWavelengthNm.toFixed(1)} nm`
-        : `${SPECTRUM_LABELS[options.spectrum]} spectrum`,
+        : msg(options.spectrum === "cdf" ? "mtf.header.cdf" : "mtf.header.photopic"),
   );
-  // Label the plane actually applied: auto may refocus a lens whose image plane is inconsistent.
-  const focus = result?.focus;
-  const bestAxial = focus ? focus.mode === "best-axial" : options.focus === "best-axial";
-  const shift = focus?.appliedShiftMm;
-  const shiftLabel = shift === undefined ? null : `${shift >= 0 ? "+" : "−"}${Math.abs(shift).toFixed(3)} mm`;
-  parts.push(
-    focus?.mode === "held"
-      ? `Held image plane (${shiftLabel} from authored plane)`
-      : bestAxial
-        ? `Best axial focus estimate${shiftLabel ? ` (${shiftLabel})` : ""}`
-        : "Design image plane",
-  );
+  parts.push(planeText(options, result));
   return parts.join(" · ");
+}
+
+/** Label the plane actually applied: auto may refocus a lens whose image plane is inconsistent. */
+function planeText(options: MtfRequestOptions, result: MtfResult | null): string {
+  const focus = result?.focus;
+  if (!focus) return msg(options.focus === "best-axial" ? "mtf.header.best" : "mtf.header.design");
+  const shift = mtfShiftLabel(focus.appliedShiftMm);
+  if (focus.mode === "held") return msg("mtf.header.held", { shift });
+  return focus.mode === "best-axial" ? msg("mtf.header.bestShift", { shift }) : msg("mtf.header.design");
 }
 
 /** Short visible phases keep line-by-line progress distinct from completed field counts. */
 function progressText(phase: MtfProgress["phase"] | null): string {
   switch (phase?.kind) {
     case "waiting":
-      return "Waiting…";
+      return msg("mtf.progress.waiting");
     case "geometry":
-      return "Resolving fields…";
+      return msg("mtf.progress.geometry");
     case "focus":
-      return "Finding focus…";
+      return msg("mtf.progress.focus");
     case "aperture":
-      return "Checking aperture…";
-    case "field":
-      return `Field ${phase.fieldIndex} of ${phase.fieldCount} · ${phase.gridSize} cells${phase.lineCount > 1 ? ` · line ${phase.lineIndex} of ${phase.lineCount}` : ""}`;
+      return msg("mtf.progress.aperture");
+    case "field": {
+      const values = { index: phase.fieldIndex, count: phase.fieldCount, cells: phase.gridSize };
+      return phase.lineCount > 1
+        ? msg("mtf.progress.fieldLine", { ...values, line: phase.lineIndex, lines: phase.lineCount })
+        : msg("mtf.progress.field", values);
+    }
     default:
-      return "Calculating MTF in the background…";
+      return msg("mtf.progress.background");
   }
 }
 
@@ -792,28 +818,40 @@ function MtfProgressStatus({ text, color }: MtfProgressStatusProps) {
 }
 
 /**
- * Explains a lens whose authored image plane contradicts its own prescription's paraxial focus
- * (see `mtfImagePlaneOffset`); spherical-aberration focus shift alone never shows it.
+ * Explains an image plane that is off paraxial focus (see `mtfImagePlaneOffset`): one that contradicts its own
+ * prescription, or simulated sensor glass that moved the focus. Spherical-aberration focus shift alone never shows it.
  */
-function ImagePlaneNote({ result, t, onUseAuto }: { result: MtfResult | null; t: Theme; onUseAuto: () => void }) {
+function ImagePlaneNote({
+  result,
+  simulated,
+  t,
+  onUseAuto,
+}: {
+  result: MtfResult | null;
+  simulated: boolean;
+  t: Theme;
+  onUseAuto: () => void;
+}) {
   const focus = result?.focus;
   if (!focus?.imagePlaneInconsistent || focus.imagePlaneOffsetMm === null) return null;
   const offset = focus.imagePlaneOffsetMm;
   const shift = focus.appliedShiftMm;
   return (
     <p style={{ color: t.muted, margin: "4px 0" }}>
-      <span>{`The lens data places the image plane ${Math.abs(offset).toFixed(2)} mm ${offset > 0 ? "in front of" : "behind"} its own prescription's paraxial focus: the printed back focus, or its transcription, disagrees with the prescription.`}</span>{" "}
+      <span>
+        {simulated
+          ? msg(offset > 0 ? "mtf.planeNote.simulatedFront" : "mtf.planeNote.simulatedBehind", {
+              offset: Math.abs(offset).toFixed(2),
+            })
+          : msg(offset > 0 ? "mtf.planeNote.front" : "mtf.planeNote.behind", { offset: Math.abs(offset).toFixed(2) })}
+      </span>{" "}
       {focus.mode === "best-axial" ? (
-        <span>
-          {`These curves use best axial focus (${shift >= 0 ? "+" : "−"}${Math.abs(shift).toFixed(3)} mm); choose “Design plane (always)” to see the authored plane.`}
-        </span>
+        <span>{msg("mtf.planeNote.best", { shift: mtfShiftLabel(shift) })}</span>
       ) : focus.mode === "held" && shift !== 0 ? (
-        <span>
-          {`These curves use a held image plane (${shift >= 0 ? "+" : "−"}${Math.abs(shift).toFixed(3)} mm from the authored plane).`}
-        </span>
+        <span>{msg("mtf.planeNote.held", { shift: mtfShiftLabel(shift) })}</span>
       ) : (
         <span>
-          <span>Curves at the authored plane are out of focus. </span>
+          <span>{msg("mtf.planeNote.outOfFocus")}</span>{" "}
           <button
             type="button"
             onClick={onUseAuto}
@@ -826,7 +864,7 @@ function ImagePlaneNote({ result, t, onUseAuto }: { result: MtfResult | null; t:
               font: "inherit",
             }}
           >
-            Refocus automatically
+            {msg("mtf.planeNote.refocus")}
           </button>
         </span>
       )}

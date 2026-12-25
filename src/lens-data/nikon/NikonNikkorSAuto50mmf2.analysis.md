@@ -82,7 +82,7 @@ front cemented pair and supplies positive power before the strongly curved surfa
 
 #### L4 — Negative Meniscus
 
-$ n_d = 1.6483$, $\nu_d = 33.8$. Glass: 648338 — SF2 class, catalog equivalent; vendor unconfirmed. Standalone
+$ n_d = 1.6483$, $\nu_d = 33.8$. Glass: 648338 — SF12 class, catalog equivalent; vendor unconfirmed. Standalone
 focal length: $-37.651\ \mathrm{mm}$.
 
 L4 is the negative, more dispersive member of D1. The patent expressly constrains both its index and Abbe number
@@ -129,7 +129,7 @@ The original source gives d-line nd and Abbe number only. No numeric C/F/g ancho
 | L1 | 1.612700 / 58.6 | BACD4 (Hoya; 1.612720 / 58.580000) | Spectral proxy; supplier/melt unconfirmed |
 | L2 | 1.614100 / 55.1 | SK9 (Hikari; 1.614050 / 55.061200) | Spectral proxy; supplier/melt unconfirmed |
 | L3 | 1.614100 / 55.1 | SK9 (Hikari; 1.614050 / 55.061200) | Spectral proxy; supplier/melt unconfirmed |
-| L4 | 1.648300 / 33.8 | SF2 (Schott; 1.647690 / 33.850000) | Spectral proxy; supplier/melt unconfirmed |
+| L4 | 1.648300 / 33.8 | SF12 (Sumita; 1.648314 / 33.769) | Spectral proxy; supplier/melt unconfirmed |
 | L5 | 1.740800 / 27.7 | S-TIH13 (Ohara; 1.740769 / 27.789359) | Spectral proxy; supplier/melt unconfirmed |
 | L6 | 1.744000 / 44.9 | LAF2 (Hoya; 1.744000 / 44.900000) | Spectral proxy; supplier/melt unconfirmed |
 | L7 | 1.744000 / 44.9 | LAF2 (Hoya; 1.744000 / 44.900000) | Spectral proxy; supplier/melt unconfirmed |
@@ -226,4 +226,4 @@ five-group, seven-element solution rather than the later 50 mm f/2 formula.
 
 The original Figure 1 review makes the two iris-side cap ends explicit. S7 has outer radius 11.5 mm, cut depth 3.50 mm and clear cap 8.944831 mm; S8 has outer 10.1 mm, depth 3.16 mm and cap 8.624755 mm. The figure’s measured cap fractions are about.750/.835; adopted fractions.777811/.853936 move outward to clear every traced beam by at least.05 mm. The cuts preserve the inferred stop position and source prescription. S2/S4 now have continuous12.4 mm caps, while S8 regains its10.1 mm drawn outer rim. The source’s small beveled mechanical edges are not additional optical surfaces.
 
-All seven elements use qualified catalog curves. The source itself supplies only d-line index/Abbe pairs; the curves estimate wavelengths without proving a historical supplier, melt, APD designation or production spectrum. SF2’s nonidentical L4 coordinates remain explicit in the glass table. The focused checks pass, with no hidden SVG trim.
+All seven elements use qualified catalog curves. The source itself supplies only d-line index/Abbe pairs; the curves estimate wavelengths without proving a historical supplier, melt, APD designation or production spectrum. The glass table lists each curve's native coordinates. The focused checks pass, with no hidden SVG trim.

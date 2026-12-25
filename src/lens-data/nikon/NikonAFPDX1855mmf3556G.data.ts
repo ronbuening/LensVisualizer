@@ -277,9 +277,9 @@ const LENS_DATA = {
     /* (moved from zoomPositions) ── Zoom and focus variables ── */
     /* (moved from nominalFno) ── Aperture configuration ── */
     stations: [
-      { focalLengthMm: 18.5, nominalFNumber: 3.64, label: "18.5 mm" },
-      { focalLengthMm: 35.0, nominalFNumber: 4.62, label: "35 mm" },
-      { focalLengthMm: 53.4, nominalFNumber: 5.88, label: "53.4 mm" },
+      { focalLengthMm: 18.5, nominalFNumber: 3.64, published: true, label: "18.5 mm" },
+      { focalLengthMm: 35.0, nominalFNumber: 4.62, published: true, label: "35 mm" },
+      { focalLengthMm: 53.4, nominalFNumber: 5.88, published: true, label: "53.4 mm" },
     ],
     step: 0.004,
   },

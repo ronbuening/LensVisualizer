@@ -5,6 +5,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * The patent gives dimensions in millimetres, nD and Abbe numbers, f/4.5 and a
  * 27-degree half-field. Its nominal 100 mm focal length computes to 100.20 mm;
  * the printed 89.7 mm back focus is retained, versus 89.99 mm paraxially.
+ * Image plane kept as a best-focus plane (LENS_DATA_SPEC Image-Plane Consistency): paraxial
+ * offset +0.290 mm (12.2 depths); real-ray axial best focus -0.016 mm (0.7 depths at f/4.5).
  * The stop is inferred within the 7.5 mm rear air space, split 4.2 / 3.3 mm;
  * its radius is derived from the nominal aperture. Clear semi-diameters are
  * inferred from the drawing-sheet section: 13.3 mm at the front and 12.4 mm

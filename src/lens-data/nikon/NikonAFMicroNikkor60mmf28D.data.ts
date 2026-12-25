@@ -148,7 +148,7 @@ const LENS_DATA = {
       vd: 33.75,
       indexReference: "d",
       focalLengthMm: 52.65275641687556,
-      glass: "S-TIM22-class (coordinate-compatible spectral proxy; supplier unproven)",
+      glass: "SF12 (coordinate-compatible spectral proxy; supplier unproven)",
       apd: false,
       role: "Positive front singlet of the fixed rear patent group G3.",
     },

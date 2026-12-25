@@ -34,3 +34,9 @@ Patent: DE 1 228 820 B, sole claimed prescription
 - Visually rechecked `patents/DE_1228820_B.pdf`, PDF page 1. L4 remains `nd = 1.519573`, `νd = 59.4`.
 - Hikari J-K3 is within the runtime catalog-equivalent window (`Δnd = -0.000720`, `Δνd = +1.52`).
 - Relabeled L4 as a J-K3 optical equivalent while leaving the production supplier unspecified. No prescription geometry changed.
+
+## 2026-12-24 — L4 glass label
+
+- Printed pair 1.51895 / 57.3. L4 now takes the curve of the discontinued SCHOTT K4 (1.51895 / 57.40; Δnd 0.0000, Δνd +0.10), for which no coefficients were available in the earlier entries, in place of Hikari J-K3, which missed by −0.0007 in nd and +1.52 in νd. The trace keeps the printed nd; only the dispersion curve changes.
+- On axis at infinity, relative to the d focus, g moves from −0.152 to −0.178 mm, F from −0.134 to −0.148 mm and C from +0.098 to +0.104 mm.
+- The only drawing (PDF page 2) is the lens section. The patent has no aberration figure, so there is no colour check.

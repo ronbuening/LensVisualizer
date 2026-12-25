@@ -301,6 +301,8 @@ const LENS_DATA = {
 
   aperture: { nominalFNumber: 0.98, fStops: [0.98, 1.4, 2, 2.8, 4, 5.6, 8, 11, 16], maxFNumber: 16, blades: 15 },
 
+  sensorStack: { source: "air", note: "The source table lists no cover glass or filter behind the last lens surface." },
+
   groups: [
     { text: "G1 (FIXED)", fromSurface: "1", toSurface: "2" },
     { text: "G2 (AUX FOCUS)", fromSurface: "3", toSurface: "9" },

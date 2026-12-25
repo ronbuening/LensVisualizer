@@ -39,3 +39,46 @@ A geometry-identical 65-state diagnostic has zero z/sd/current-iris difference, 
 All 65 field states reach at least 99%; independent source-angle vector chiefs clear. Fixed-baseline 260-field grids with 193 pupil samples retain axial 193/193; source-station format-edge counts change 180/149/124 to 175/142/119. There are 139 unchanged fields, 45 improvements and 76 decreases, with at most twelve fewer samples. Source fidelity does not imply production illumination.
 
 Source infinity residuals are -0.012428/+0.008168/+0.013553 mm. The largest interpolated residual is +1.556956 mm at zoom 0.3125, actual EFL 108.364839 versus displayed 111.488750 mm. Three source stations do not certify a focus-preserving continuous zoom. Finite focus and moved IS remain unavailable. All 1,040 actual SVG paths are finite, closed and connected, with zero hidden trimming; wide/middle/tele renders were compared with native Figure 1. Source fidelity, sampled clearance and production correlation remain distinct.
+
+## 2026-12-22 — S6, defer
+
+US 2021/0033835 A1, Numerical Example 1. The flat S6 row is a possible FP, 1.55 mm before the next vertex. A
+common 13.55 mm radius moves the wide 90% lower 30 lp/mm from .421 to .453 and leaves tele .566. An 8.5 mm
+opening removes 260/448 axial cells at tele. Require evidence of a variable opening before using a smaller
+wide diameter.
+
+The wide-end 13.55 mm trial at infinity changes the 21.63 mm corner pupil fraction from 0.888 to 0.812 and
+relative illumination from 0.775 to 0.709. These are wide-open sensitivities. The positions come from the
+existing transcription or section readings. No fresh scan measurement was available.
+
+## 2026-12-22 — S6 source check
+
+[US 2021/0033835 A1](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20210033835), Fig. 1 and
+Numerical Example 1 (PDF 2, 17). FP about 13 mm at wide. D5 varies, while D6 is 1.55 mm. The flat row follows
+S7 at that fixed offset on the object side. The 275 px crop gives about 83 px from axis to tip at roughly 6.3
+px/mm from the full 137.52 mm track. Allow ±0.8 mm. The opening away from wide is unspecified. An 8.5 mm trial
+clips tele axial rays. A single wide FP drawing does not establish a common opening.
+
+## 2026-12-23 — FP opening at the wide end, still deferred
+
+[US 2021/0033835 A1](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20210033835), ¶0021, calls FP “a
+flare cutting diaphragm.” Fig. 1 grounds L2 and draws FP at the printed plane, 1.55 mm ahead of S7, so FP stays with
+L2. On the 2560 × 3300 px raster the S1–S29 span gives 10.71 px/mm. The iris strokes SP end 9.10 mm from the axis
+against 9.24 mm in the model at wide. FP ends 13.1 mm from the axis by the axial scale and 13.3 mm by the iris scale.
+The earlier ±0.8 mm allowance narrows to about ±0.2 mm.
+
+Fig. 1 shows the wide end only, and the text does not say whether the opening is fixed. The f/4 axial beam at that
+plane grows from 8.21 mm at wide to 13.16 mm at tele. A fixed 13.2 mm opening would clear it by 0.04 mm, less than the reading error.
+Canon schedules the flare stop of the RF 15–35mm f/2.8 L with zoom, so the wide size is not carried to tele here.
+
+As sensitivity only, a 13.2 mm FP at wide changes the all-field error on the held baseline plane from 0.037 to 0.034
+against Canon, from 0.021 to 0.018 against corrected LABORI and from 0.019 to 0.023 against raw LABORI. A tele section, a
+stated diameter or a measured part would settle the opening.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20210033835A1.pdf`, Numerical Example 1, PDF page 17.
+- The source tabulates all three infinity states. The focal lengths match (72.27 / 135.02 / 193.89 mm).
+- The zoom gaps after S11, S14, S17, S22, S25 and S29 match the print at every station.
+- The gap after S5 is the printed spacing plus a constant 1.550 mm.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.
