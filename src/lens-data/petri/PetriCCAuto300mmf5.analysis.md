@@ -32,8 +32,9 @@ The calculated focal lengths of the two halves come out as round numbers. The fr
 doublet −200.0 mm. These figures are not printed on the sheet. They suggest that the designer first fixed the power of
 each half and then shaped the elements inside it.
 
-Each half has its own crown and flint, so each half limits its own color error. The two halves can then sit far apart
-without a large shift of color across the picture.
+Each half has its own crown and flint, so each half limits its own color error. The two halves can then sit far apart.
+In the model the red (C line, 656.3 nm) and blue (F line, 486.1 nm) images of a point at the corner of the frame lie
+0.04 mm apart.
 
 ## Element-by-Element Analysis
 
@@ -57,24 +58,31 @@ because the doublet as a whole diverges light. All three of its surfaces are con
 ## Glass Identification and Selection
 
 The sheet prints glass names only. The refractive indices and Abbe numbers here are the d-line values of Ohara's
-catalogue. With them the prescription gives a focal length of 300.001 mm, a back focus of 117.117 mm and a front focus of
+catalog. With them the prescription gives a focal length of 300.001 mm, a back focus of 117.117 mm and a front focus of
 453.550 mm, against the printed 300.00, 117.116 and 453.548 mm.
 
-| Sheet name | Elements | Ohara glass |      nd |   νd |
-| ---------- | -------- | ----------- | ------: | ---: |
-| BK7        | L1, L3   | S-BSL7      | 1.51633 | 64.1 |
-| F1         | L2       | S-TIM1      | 1.62588 | 35.7 |
-| SK5        | L4       | S-BAL35     | 1.58913 | 61.1 |
-| F5         | L5       | S-TIM5      | 1.60342 | 38.0 |
+| Sheet name | Elements |      nd |   νd | Dispersion curve |
+| ---------- | -------- | ------: | ---: | ---------------- |
+| BK7        | L1, L3   | 1.51633 | 64.1 | Ohara S-BSL7     |
+| F1         | L2       | 1.62588 | 35.7 | Sumita F1        |
+| SK5        | L4       | 1.58913 | 61.1 | Ohara S-BAL35    |
+| F5         | L5       | 1.60342 | 38.0 | Schott F5        |
+
+F1 and F5 are flints, and flints of that time contained lead. Their dispersion curves are therefore those of two leaded
+glasses, Schott's F5 and Sumita's F1, which is no longer made. Ohara's later lead-free S-TIM1 and S-TIM5 have the same
+index and Abbe number but refract violet light slightly more strongly. In the model the violet focus (g line, 435.8 nm)
+lies 0.07 mm ahead of the d-line focus. With the lead-free glasses it would lie 0.04 mm ahead.
 
 The agreement settles the index of BK7. Ohara and Sumita list this glass at 1.51633, while Schott's BK7 has 1.5168. The
 Schott value would give 298.59 mm, well off the printed figure. The agreement does not show which Japanese maker supplied
-the glass, since Sumita's catalogue has the same four indices. The Abbe numbers are catalogue values as well, so the color
+the glass, since Sumita's catalog has the same four indices. The Abbe numbers are catalog values as well, so the color
 behavior shown for this lens is that of the named glass types and not of the melts Petri used.
 
 ## Focus Mechanism
 
-The sheet gives the infinity setting only. Petri's accessory guide states a closest distance of 18 ft, or 5.5 m.
+The sheet gives the infinity setting only. Petri's accessory guide states a closest distance of 18 ft, and the distance
+scale of the lens ends at 18 ft and 5.5 m
+([photograph](https://img.atwiki.jp/petri/attach/333/1954/petri300mm_f5_2.jpg)).
 
 The closer settings are calculated here. They assume that the whole lens moves forward as one unit. No source cited here
 describes the movement, so this is an assumption.
@@ -92,7 +100,7 @@ The accessory guide gives a smallest opening of f/22 and a field of 8°15′. It
 The sheet does not mark the iris. The rear doublet is the narrowest place in the lens, and its three printed effective
 diameters are all 23.3 mm. The model therefore puts the iris 3 mm ahead of that doublet, just clear of the edge of its
 hollow front face. A position just behind the doublet would be equally possible and would change the light at the corner
-of the picture by less than two percentage points.
+of the picture by less than one percentage point.
 
 Rays at the air-facing surfaces are limited to the printed effective diameters. On the axis these pass a beam of about
 f/5.1, slightly less than the nominal f/5. At the corner of the 24 × 36 mm frame, 4.1° off the axis, about 52% of the full
@@ -108,3 +116,5 @@ beam needs. Stopping down reduces it.
 - Petri Camera Company, Inc., [_Petri FTE_ instruction book](https://www.cameramanuals.org/petri_pdf/petri_fte.pdf), list of
   interchangeable lenses, PDF p. 35.
 - Petri International Corp., [price list, 1971](https://www.pacificrimcamera.com/rl/02972/02972.pdf), PDF p. 2.
+- [Photograph of the lens](https://img.atwiki.jp/petri/attach/333/1954/petri300mm_f5_2.jpg) on a Petri FT, petri @ wiki
+  archive.

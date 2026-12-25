@@ -4,8 +4,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Petri C.C. Auto 300mm f/5, telephoto for Petri's 35 mm single-lens reflex cameras.
  * Petri's optical data sheet headed "F No 5.0, f = 300 mm", an undated sheet kept by a former Petri engineer and
  * published on the petri @ wiki archive. Dimensions are in millimetres at the sheet's own scale.
- * The sheet prints glass names, not indices. The nd and νd values are Ohara catalogue values for BK7, F1, SK5 and F5.
+ * The sheet prints glass names, not indices. The nd and νd values are Ohara catalog values for BK7, F1, SK5 and F5.
  * They reproduce the printed focal length (300.00), back focus (117.116) and front focus (453.548) within 0.002 mm.
+ * The dispersion curves of the flints F1 and F5 are those of two leaded glasses, Sumita F1 and Schott F5, because
+ * flints of that time contained lead.
  * Rims: every face is drawn to its printed glass diameter, as on the sheet's section. Rays at the air-facing surfaces
  * are limited to the printed effective diameters (有効径). The two cemented faces carry no such limit, because a
  * glass-to-glass face cannot stop light.
@@ -58,7 +60,7 @@ const LENS_DATA = {
       nd: 1.62588,
       vd: 35.7,
       focalLengthMm: -154.63,
-      glass: "F1 (catalog row S-TIM1, Ohara)",
+      glass: "F1 (catalog row F1, Sumita)",
       role: "Flint half of the front doublet, opposing the color error of the crown elements.",
       cemented: "C1",
     },
@@ -93,7 +95,7 @@ const LENS_DATA = {
       nd: 1.60342,
       vd: 38.0,
       focalLengthMm: 160.08,
-      glass: "F5 (catalog row S-TIM5, Ohara)",
+      glass: "F5 (catalog row F5, Schott)",
       role: "Flint positive of the rear doublet, opposing the color error of element 4.",
       cemented: "C2",
     },
