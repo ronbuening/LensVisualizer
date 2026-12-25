@@ -1,141 +1,162 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * ╔══════════════════════════════════════════════════════════════════════╗
- * ║ LENS DATA — Ricoh XR Rikenon28mm f/2.8 — seven-element source        ║
- * ║ reference                                                            ║
- * ╠══════════════════════════════════════════════════════════════════════╣
- * ║ Exported from Build your own lens. Verify data and provenance.       ║
- * ╚══════════════════════════════════════════════════════════════════════╝
+ * Ricoh XR Rikenon 28mm f/2.8, seven-element K-mount wide-angle lens.
+ * JP S56-12612 A, Example 1, printed at f = 100, f/2.8, 76° and back focus 134.23. Every length is scaled by 0.28.
+ * The patent prints the radii, spacings, indices, Abbe numbers and back focus. Everything below is inferred.
+ * Iris: neither drawn nor described. It stands one third of the way from surface 8 to surface 9, where the model
+ * reproduces the astigmatism and distortion curves of Fig. 2.
+ * Rims: the element heights drawn in Fig. 1. Surfaces 2 and 6 end in a flat that runs out to the edge of the element.
+ * Focus: the patent prints no near spacings and no source states how the lens focuses. The rows are calculated on
+ * the assumption that the whole lens moves, to Ricoh's 0.3 m minimum distance.
  */
-
 const LENS_DATA = {
   schema: 2,
-  key: "ricoh-xr-rikenon28-f28-jps5612612-e1",
+  key: "ricoh-xr-rikenon-28mm-f28",
   maker: "Ricoh",
-  name: "Ricoh XR Rikenon28mm f/2.8 — seven-element source reference",
-  subtitle: "JPS5612612A E1 provisional association; inferred iris/rims; d-line infinity",
-  visible: false,
+  name: "RICOH XR RIKENON 28mm f/2.8",
+  subtitle: "JP S56-12612 A, Example 1 — Ricoh / Fujioka",
+  visible: true,
 
   catalog: {
     lensMounts: ["pentax-k"],
     imageFormat: "135-full-frame",
-    imageCircleMm: 42.837603793729116,
-    specs: [
-      "Seven-element/seven-group K-mount source association; exact E1 attribution from Photons to Photos, no independent unique factory contour",
-      "Period OEM76-degree7/7 specifications support family;1978 reported release predates1979 filing; no first-series or all P-variant claim",
-      "Literal signed R/d/Nd/Vd retained at0.28 scale including37.5844mm signed image interval;Gaussian residual minus0.830micron",
-      "Unsigned iris inferred within D8 via independent source-curve controls; unsigned clear rims inferred from ray envelope and geometry",
-      "Nominal source f2.8 real entrance pupil; paraxial fnumber differs, no forced retail aperture or endpoints",
-      "Source38-degree half-field covers only inferred42.84mm imagecircle; no forced full-frame corners",
-      "d-line infinity only; no finite movement, vendor glass identification, photopic or production MTF parity",
-    ],
+    specs: ["7 ELEMENTS / 7 GROUPS", "2ω = 76°", "ALL SPHERICAL"],
     elementCount: 7,
     groupCount: 7,
-    focalLengthMm: { marketing: 28, design: 28.000065736656932 },
-    fNumber: { marketing: 2.8, design: 2.7220980836583277 },
+    focalLengthMm: { marketing: 28, design: 28 },
+    fNumber: { marketing: 2.8, design: 2.8 },
+    closeFocusM: { marketing: 0.3 },
   },
 
-  source: { sdSource: "heuristic", issuer: "Ricoh JPS5612612A E1" },
+  source: {
+    patentNumber: "JP S56-12612 A",
+    example: { label: "Example 1", id: "1" },
+    patentYear: 1981,
+    authors: ["Yoshisato Fujioka"],
+    assignees: ["Ricoh Co., Ltd."],
+    sdSource: "figure-measured",
+  },
 
   elements: [
     {
       id: 1,
       name: "L1",
-      label: "Original E1 d-line reference glass 1",
-      type: "Spherical d-line reference",
+      label: "Element 1",
+      type: "Negative Meniscus",
       nd: 1.58913,
       vd: 61.3,
       indexReference: "d",
-      glass: "Original signed Nd/Vd; no named vendor, melt or spectral parity",
+      focalLengthMm: -54.9,
+      glass: "BACD5 (HOYA catalog equivalent; production supplier unspecified)",
+      role: "Bends the wide field toward the axis and starts the long back focus.",
     },
     {
       id: 2,
       name: "L2",
-      label: "Original E1 d-line reference glass 2",
-      type: "Spherical d-line reference",
+      label: "Element 2",
+      type: "Positive Meniscus",
       nd: 1.72,
       vd: 43.9,
       indexReference: "d",
-      glass: "Original signed Nd/Vd; no named vendor, melt or spectral parity",
+      focalLengthMm: 52.74,
+      glass: "Unmatched (nd 1.72000 / νd 43.9)",
+      role: "Balances the distortion and lateral colour of the two negative menisci around it.",
     },
     {
       id: 3,
       name: "L3",
-      label: "Original E1 d-line reference glass 3",
-      type: "Spherical d-line reference",
+      label: "Element 3",
+      type: "Negative Meniscus",
       nd: 1.58913,
       vd: 61.3,
       indexReference: "d",
-      glass: "Original signed Nd/Vd; no named vendor, melt or spectral parity",
+      focalLengthMm: -26.96,
+      glass: "BACD5 (HOYA catalog equivalent; production supplier unspecified)",
+      role: "Strongest diverging element of the front part; it makes the first three elements negative as a whole.",
     },
     {
       id: 4,
       name: "L4",
-      label: "Original E1 d-line reference glass 4",
-      type: "Spherical d-line reference",
+      label: "Element 4",
+      type: "Biconvex Positive",
       nd: 1.7433,
       vd: 49.2,
       indexReference: "d",
-      glass: "Original signed Nd/Vd; no named vendor, melt or spectral parity",
+      focalLengthMm: 20.17,
+      glass: "NBF1 (HOYA catalog equivalent; production supplier unspecified)",
+      role: "Very thick main positive element; its thickness and the gap ahead of it govern field flatness and spherical aberration.",
     },
     {
       id: 5,
       name: "L5",
-      label: "Original E1 d-line reference glass 5",
-      type: "Spherical d-line reference",
+      label: "Element 5",
+      type: "Biconcave Negative",
       nd: 1.7618,
       vd: 26.9,
       indexReference: "d",
-      glass: "Original signed Nd/Vd; no named vendor, melt or spectral parity",
+      focalLengthMm: -19.28,
+      glass: "SF55 (SCHOTT catalog equivalent; production supplier unspecified)",
+      role: "The only dense flint; it corrects the colour and spherical aberration of the positive elements.",
     },
     {
       id: 6,
       name: "L6",
-      label: "Original E1 d-line reference glass 6",
-      type: "Spherical d-line reference",
+      label: "Element 6",
+      type: "Positive Meniscus",
       nd: 1.713,
       vd: 53.9,
       indexReference: "d",
-      glass: "Original signed Nd/Vd; no named vendor, melt or spectral parity",
+      focalLengthMm: 37.86,
+      glass: "LAC8 (HOYA catalog equivalent; production supplier unspecified)",
+      role: "Converges the beam behind the flint; its concave front face meets the oblique rays gently.",
     },
     {
       id: 7,
       name: "L7",
-      label: "Original E1 d-line reference glass 7",
-      type: "Spherical d-line reference",
+      label: "Element 7",
+      type: "Biconvex Positive",
       nd: 1.64,
       vd: 60.2,
       indexReference: "d",
-      glass: "Original signed Nd/Vd; no named vendor, melt or spectral parity",
+      focalLengthMm: 51.81,
+      glass: "LACL60 (HOYA catalog equivalent; production supplier unspecified)",
+      role: "Shares the rear positive power with element 6; its front face is almost flat.",
     },
   ],
+
   surfaces: [
-    { label: "S1", R: 35.638400000000004, d: 1.9796000000000002, sd: 17.4, medium: 1 },
-    { label: "S2", R: 16.60708, d: 4.1748, sd: 13.7 },
-    { label: "S3", R: 30.349480000000003, d: 3.2648, sd: 13.7, medium: 2 },
-    { label: "S4", R: 144.34196, d: 0.23800000000000002, sd: 13.9 },
-    { label: "S5", R: 54.201840000000004, d: 1.5932000000000002, sd: 13.1, medium: 3 },
-    { label: "S6", R: 12.149760000000002, d: 8.260000000000002, sd: 10.4 },
-    { label: "S7", R: 29.7864, d: 12.037200000000002, sd: 10.2, medium: 4 },
-    { label: "S8", R: -24.990000000000002, d: 1.0919999999999987, sd: 8.8 },
-    { label: "STO", R: "flat", d: 2.1840000000000015 },
-    { label: "S9", R: -21.96712, d: 4.905600000000001, sd: 6.9, medium: 5 },
-    { label: "S10", R: 48.62004, d: 1.1536000000000002, sd: 7.05 },
-    { label: "S11", R: -41.75052000000001, d: 2.5816000000000003, sd: 7.05, medium: 6 },
-    { label: "S12", R: -16.8168, d: 0.098, sd: 8 },
-    { label: "S13", R: 581.4421200000002, d: 2.1756, sd: 9, medium: 7 },
-    { label: "S14", R: -35.11256, d: 37.5844, sd: 9.3 },
+    { label: "1", R: 35.6384, d: 1.9796, sd: 15.33, medium: 1 },
+    { label: "2", R: 16.60708, d: 4.1748, sd: 12.64, rimExtensionSd: 15.33 },
+    { label: "3", R: 30.34948, d: 3.2648, sd: 12.17, medium: 2 },
+    { label: "4", R: 144.34196, d: 0.238, sd: 12.17 },
+    { label: "5", R: 54.20184, d: 1.5932, sd: 10.97, medium: 3 },
+    { label: "6", R: 12.14976, d: 8.26, sd: 8.53, rimExtensionSd: 10.97 },
+    { label: "7", R: 29.7864, d: 12.0372, sd: 7.33, medium: 4 },
+    { label: "8", R: -24.99, d: 1.092, sd: 7.33 },
+    { label: "STO", R: "flat", d: 2.184 },
+    { label: "9", R: -21.96712, d: 4.9056, sd: 6.8, medium: 5 },
+    { label: "10", R: 48.62004, d: 1.1536, sd: 6.8 },
+    { label: "11", R: -41.75052, d: 2.5816, sd: 7.15, medium: 6 },
+    { label: "12", R: -16.8168, d: 0.098, sd: 7.15 },
+    { label: "13", R: 581.44212, d: 2.1756, sd: 8.33, medium: 7 },
+    { label: "14", R: -35.11256, sd: 8.33 },
   ],
 
-  focus: { closeFocusM: 1000000000, description: "Infinity source reference only; no signed finite schedule." },
+  focus: {
+    closeFocusM: 0.3,
+    keyframes: [0, 0.306, 0.571, 0.8, 1],
+    description:
+      "Calculated: the whole lens moves forward 3.62 mm from infinity to 0.3 m. The patent prints no focus spacings, and whole-lens movement is an assumption.",
+  },
 
-  aperture: { nominalFNumber: 2.7220980836583277, fStops: [2.7220980836583277], maxFNumber: 2.7220980836583277 },
+  gaps: {
+    "14": { label: "BF", values: [[37.5844, 38.4561, 39.352, 40.2672, 41.2091]] },
+  },
 
-  projection: { kind: "rectilinear", fullFieldDeg: 76, maxTraceFieldDeg: 38 },
+  aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16], maxFNumber: 16 },
 
   layout: { scFill: 0.6, yScFill: 0.5 },
-  checks: { gapSagFrac: 0.966 },
 } satisfies LensDataV2Input;
 
 export default LENS_DATA;
