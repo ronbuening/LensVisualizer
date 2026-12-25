@@ -63,8 +63,8 @@ schedule give no element count. The table is neither example of JP S46-6144 B. E
 would have a radius of 495 mm at S7, where the sheet has 453.1 mm. Example 1 has negative radii at r7, r9 and r10.
 
 The lens tables in the [FT instruction book](https://www.pacificrimcamera.com/rl/03017/03017.pdf), p. 31, and the
-[accessory guide](https://cameramanuals.org/lenses/petri_accessories.pdf), p. 9, do not contain a 135 mm f/2.8. An
-earlier [FT instruction book](https://www.cameramanuals.org/petri_pdf/petri_ft.pdf), PDF p. 11, lists the 135 mm f/2.8
+[accessory guide](https://cameramanuals.org/lenses/petri_accessories.pdf), p. 9, do not contain a 135 mm f/2.8.
+Another [FT instruction book](https://www.cameramanuals.org/petri_pdf/petri_ft.pdf), PDF p. 11, lists the 135 mm f/2.8
 with preset diaphragm, which is a different lens.
 
 ## Corrections, 2026-12-25

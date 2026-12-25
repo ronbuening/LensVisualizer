@@ -94,8 +94,8 @@ does the same here, 4.75 mm behind L4. The aperture ring is engraved from f/2.8 
 
 The clear diameters printed on the sheet follow an axial beam of f/2.9 from the first surface to the front of L5. The
 model uses f/2.9, one tenth of a stop less than the f/2.8 marked on the lens. The curves continue beyond the clear
-openings to the glass edge, as the sheet draws them. At f/2.9 about 56% of the full beam at that angle reaches
-the corner of the 24 × 36 mm frame, 9.1° off-axis. Distortion there is about +0.7%.
+openings to the glass edge, as the sheet draws them. At the corner of the 24 × 36 mm frame, 9.1° off the
+axis, about 56% of the full beam passes at f/2.9. Distortion there is about +0.7%.
 
 ## Sources
 

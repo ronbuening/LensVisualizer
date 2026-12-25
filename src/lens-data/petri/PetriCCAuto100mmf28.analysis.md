@@ -31,7 +31,7 @@ mm behind it. The distance from the first surface to the film is 94.48 mm, or 0.
 is slightly shorter than its focal length.
 
 The classic Ernostar has one strongly curved meniscus behind the front element. Petri's patent for the design explains
-that this surface causes the zonal spherical aberration that limits the type to about f/3.5. Splitting the meniscus into
+that the strong curve of its front face causes the zonal spherical aberration that limits the type to about f/3.5. Splitting the meniscus into
 two weaker ones allows f/2.8 with thin elements throughout.
 [JP S46-6144 B, p. 1](https://img.atwiki.jp/petri/attach/13/10/JPB_1971006144.pdf).
 
@@ -108,8 +108,8 @@ the edge of its hollow rear face.
 
 The clear diameters printed on the sheet follow an axial beam of f/2.9 from the first surface to the rear of L4. The
 model uses f/2.9, one tenth of a stop less than the f/2.8 marked on the lens. The curves continue beyond the clear
-openings to the glass edge, as the sheet draws them. At f/2.9 about 52% of the full beam at that angle reaches the
-corner of the 24 × 36 mm frame, 12.1° off-axis. Distortion there is about +1.1%, close to the patent's curve.
+openings to the glass edge, as the sheet draws them. At the corner of the 24 × 36 mm frame, 12.1° off the
+axis, about 52% of the full beam passes at f/2.9. Distortion there is about +1.1%, close to the patent's curve.
 
 ## Sources
 
