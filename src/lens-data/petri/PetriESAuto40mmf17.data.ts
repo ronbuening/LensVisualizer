@@ -3,13 +3,14 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 /**
  * Petri C.C. 40mm f/1.7, the fixed lens of the Petri ES Auto rangefinder camera.
  * Petri's optical data sheet headed "F No 1.7, f = 40 mm", undated, kept by a former Petri engineer.
- * Radii, spacings, clear diameters, glass diameters and glass names are the sheet's own, in millimetres.
- * The sheet gives glass names without indices. The nd and νd values come from Ohara's catalogue, and from Sumita's
- * for BaSF8 and SF15. They give a focal length of 40.0254 mm, a back focus of 22.5839 mm and a front focus of
+ * Radii, spacings, clear diameters, glass diameters and glass names are the sheet's own, in millimeters.
+ * The sheet gives glass names without indices. The nd and νd values come from Ohara's catalog, and from Sumita's
+ * for BaSF8 and SF15. BaSF8, SF15 and F2 use the rows of discontinued leaded glasses, the kind made when the lens was
+ * designed. The values give a focal length of 40.0254 mm, a back focus of 22.5839 mm and a front focus of
  * 17.6203 mm, against the printed 40.025, 22.584 and 17.620 mm. LaK08 is nd 1.6935, not LaK8 with 1.713. The name of
  * the second glass runs into the table border. LaK10 gives the printed values and LaK12 does not.
- * The iris position is inferred. A small red mark on the sheet shows the gap between surfaces 5 and 6. The small lens section
- * in the ES Auto instruction book, page 12, puts the iris about 5.7 mm behind surface 5.
+ * The iris position is inferred. A small red mark on the sheet shows the gap between surfaces 5 and 6. The small lens
+ * section in the ES Auto instruction book, page 12, puts the iris about 5.7 mm behind surface 5.
  * Clear semi-diameters at the air-facing surfaces are half the printed clear diameters. The curves are drawn out to the
  * printed glass diameters, as on the sheet. The concave faces beside the iris end at Ø17 and Ø14.2, measured on the
  * sheet's section, where cones begin. The two cemented faces open to the glass edge (Ø21.15 and Ø20.35), because a

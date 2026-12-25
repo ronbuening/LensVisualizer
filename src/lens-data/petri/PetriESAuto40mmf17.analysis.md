@@ -60,7 +60,7 @@ The focal lengths describe each element in air.
 
 ## Glass Identification and Selection
 
-The sheet gives glass names without indices. The values below come from Ohara's catalogue, with Sumita's for BaSF8 and SF15.
+The sheet gives glass names without indices. The values below come from Ohara's catalog, with Sumita's for BaSF8 and SF15.
 The printed focal length and back focus confirm them.
 
 | Element | Sheet glass |      nd |   νd | Dispersion          |
@@ -72,10 +72,16 @@ The printed focal length and back focus confirm them.
 | L5      | LaK14       | 1.69680 | 55.5 | Ohara S-LAL14 curve |
 | L6      | LaK08       | 1.69350 | 50.8 | Ohara S-LAL58 curve |
 
+BaSF8, SF15 and F2 use the dispersion curves of discontinued leaded glasses, because glasses of these types contained lead
+when the lens was designed. The lead-free glasses that replaced them have nearly the same index and Abbe number but spread
+blue light more. In this lens the choice hardly matters. BaSF8 sits in a converging element, SF15 and F2 in diverging
+ones, and their changes cancel: with the lead-free glasses the calculated focus for violet-blue light (the g line,
+435.8 nm) would move by less than 0.001 mm.
+
 LaK08, with a leading zero, is a different glass from LaK8, whose index is 1.713. Only the index 1.6935 gives the printed focal
 length. Three of the four positive elements are lanthanum crowns with indices near 1.70. The high index gives them their power
 with weaker curves than an ordinary crown would need. In each doublet a flint of lower Abbe number is cemented to the
-lanthanum crown to correct colour.
+lanthanum crown to correct color.
 
 ## Focus Mechanism
 
@@ -94,18 +100,20 @@ The two near settings are calculated. The magnification at 0.8 m is 0.055.
 
 ## Stop, Field and Clear Apertures
 
-The sheet prints no iris. A small red mark at the left edge of the table shows the 10.55 mm gap between surfaces 5 and 6. The small lens section in the
-instruction book draws the iris in that gap, about 5.7 mm behind surface 5. The model uses 5.69 mm. This position is
-inferred from a sketch whose surfaces lie up to 1 mm from their true positions. Placing the iris anywhere from 5.0 to 6.2 mm
-behind surface 5 changes the share of light at the corner by no more than 0.3 percentage points.
+The sheet prints no iris. A small red mark at the left edge of the table shows the 10.55 mm gap between surfaces 5 and
+6. The small lens section in the instruction book draws the iris in that gap, about 5.7 mm behind surface 5. The model
+uses 5.69 mm. This position is inferred from a sketch whose surfaces lie up to 1 mm from their true positions. Placing
+the iris anywhere from 5.0 to 6.2 mm behind surface 5 changes the share of light at the corner by no more than 0.3
+percentage points.
 
 The clear radii at the air-facing surfaces are half the printed clear diameters. Cemented faces open to the glass edge,
 since a glass-to-glass face cannot stop light. The outlines run to the printed glass diameters. The printed clear diameters of
 surfaces 3 and 6 are slightly smaller than an f/1.7 beam needs, so the full beam on the axis corresponds to f/1.74.
 
 The corner of the frame is reached at 28.7° off the axis. At the widest aperture about 74% of a full f/1.7 beam passes at 11.5°, 55% at
-20° and 17% at the corner. The guide-number ring in the instruction book carries f-numbers from 1.7 to 16.
-[ES Auto instruction book, p. 5](https://www.cameramanuals.org/petri_pdf/petri_es_auto.pdf).
+20° and 17% at the corner. The guide-number ring in the instruction book carries f-numbers from 1.7 to 16. The camera takes
+52 mm screw-in filters and a 54 mm slip-on hood.
+[ES Auto instruction book, pp. 5, 28 and 30](https://www.cameramanuals.org/petri_pdf/petri_es_auto.pdf).
 
 ## Sources
 
@@ -113,6 +121,6 @@ The corner of the frame is reached at 28.7° off the axis. At the widest apertur
   [petri @ wiki archive, page 308](https://w.atwiki.jp/petri/pages/308.html) ·
   [sheet image](https://img.atwiki.jp/petri/attach/308/1706/img205.jpg).
 - Petri Camera Co., Inc., [_Petri ES Auto_ instruction book](https://www.cameramanuals.org/petri_pdf/petri_es_auto.pdf),
-  specifications (p. 4), scales (p. 5) and lens section (p. 12).
-- Petri, plan for a 35 mm lens-shutter camera with coupled exposure meter (35ミリレンズシャッター付露出計連動カメラ性能表), 25 January 1969.
+  specifications (p. 4), scales (p. 5), lens section (p. 12), hood (p. 28) and filters (p. 30).
+- Petri, plan for a 35 mm lens-shutter camera with coupled exposure meter (35ミリレンズシャッター付露出計連動カメラ性能表(案)), 25 January 1969.
 - [_Petri ES Auto, 1974_](https://www.collectorsweekly.com/stories/115688-petri-es-auto-1974), Collectors Weekly.
