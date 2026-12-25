@@ -3,20 +3,23 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 /**
  * Petri C.C. Auto 21mm f/4, wide-angle lens for Petri single-lens reflex cameras.
  * Petri's optical data sheet headed "F No 4.0, f = 21 mm", undated, kept by a former Petri engineer.
- * Radii, spacings, clear diameters, glass diameters and glass names are the sheet's own, in millimetres.
- * The sheet gives glass names without indices. The nd and νd values come from Ohara's catalogue, and from Sumita's
- * for SF15. They give a focal length of 21.6007 mm, a back focus of 37.0994 mm and a front focus of -19.3875 mm,
+ * Radii, spacings, clear diameters, glass diameters and glass names are the sheet's own, in millimeters.
+ * The sheet gives glass names without indices. The nd and νd values come from Ohara's catalog, and from Sumita's
+ * for SF15. The three flints use the rows of discontinued leaded glasses, the kind made when the lens was designed. The
+ * values give a focal length of 21.6007 mm, a back focus of 37.0994 mm and a front focus of -19.3875 mm,
  * against the printed 21.60, 37.099 and -19.388 mm. BK7 takes the Japanese index 1.51633. The usual 1.5168 misses the
  * printed values.
  * The last digit of R9, 14.6, could be read as an 8. Only 14.6 gives the printed focal length and focus distances.
- * The iris position is inferred. A small red mark on the sheet shows the gap between surfaces 10 and 11, and the beams passed
- * by the printed clear diameters are centred 1.1 to 1.9 mm behind surface 10. The iris stands 1.5 mm behind it.
+ * The iris position is inferred. A small red mark on the sheet shows the gap between surfaces 10 and 11, and the
+ * beams passed by the printed clear diameters are centered 0.8 to 1.9 mm behind surface 10. The iris stands 1.5 mm
+ * behind it.
  * Clear semi-diameters at the air-facing surfaces are half the printed clear diameters. The curves are drawn out to the
  * printed glass diameters, as on the sheet. Surfaces 3, 7, 10 and 11 end at Ø58.2, Ø18.2, Ø13 and Ø12, measured on the
  * sheet's section, where a chamfer or cone begins. The three cemented faces open to the glass edge (Ø59.95, Ø14.95 and
  * Ø13.95), because a glass-to-glass face cannot stop light.
- * Surfaces 5 and 6 touch at the 24.13 mm edge of element 4. Surface 5 therefore ends at its printed clear diameter,
- * with the flat land that the sheet draws out to Ø34, and the clearance limit is raised to 0.92.
+ * Surfaces 5 and 6 touch at the 24.13 mm edge of element 4. The sheet carries surface 5 a little past that contact and
+ * then draws a flat land out to Ø34. The curve ends here at Ø25.2, within the reading error of that corner. Surface 6
+ * ends at Ø24.12 so that the two curves do not cross, and the clearance limit is raised to 1 for the contact.
  * The sheet gives the infinity setting only.
  */
 const LENS_DATA = {
@@ -152,8 +155,8 @@ const LENS_DATA = {
     { label: "2", R: "flat", d: 1.5, sd: 29.975, medium: 2 },
     { label: "3", R: 160.5, d: 0.1, sd: 29.1, clearSd: 25.5 },
     { label: "4", R: 25.57, d: 2, sd: 17, clearSd: 16, medium: 3 },
-    { label: "5", R: 14.03, d: 5, sd: 11.75, rimExtensionSd: 17 },
-    { label: "6", R: 39.92, d: 1.5, sd: 12.065, clearSd: 11.75, medium: 4 },
+    { label: "5", R: 14.03, d: 5, sd: 12.6, clearSd: 11.75, rimExtensionSd: 17 },
+    { label: "6", R: 39.92, d: 1.5, sd: 12.06, clearSd: 11.75, medium: 4 },
     { label: "7", R: 10.12, d: 6.9, sd: 9.1, clearSd: 8.25 },
     { label: "8", R: 43.732, d: 5, sd: 7.5, clearSd: 7, medium: 5 },
     { label: "9", R: 14.6, d: 7.9, sd: 7.475, medium: 6 },
@@ -181,7 +184,7 @@ const LENS_DATA = {
   ],
 
   projection: { kind: "rectilinear" },
-  checks: { gapSagFrac: 0.92 },
+  checks: { gapSagFrac: 1 },
   layout: { scFill: 0.6, yScFill: 0.5 },
 } satisfies LensDataV2Input;
 

@@ -57,14 +57,15 @@ The focal lengths describe each element in air.
 | L8      | Biconvex positive      |    +11.97 mm | Strong crown, 7.27 mm on the axis.                         |
 | L9      | Positive meniscus      |    +45.97 mm | Rear converging element in low-index crown.                |
 
-L3 and L4 sit very close together. The curves of surfaces 5 and 6 meet at a diameter of 24.13 mm, which is the glass diameter
-printed for L4. The edge of L4 therefore rests on the concave face of L3.
+L3 and L4 stand 5.0 mm apart on the axis and touch at the rim. The curves of surfaces 5 and 6 meet at a diameter of
+24.13 mm, which is the glass diameter printed for L4. The edge of L4 therefore rests on the concave face of L3. The sheet
+draws this contact. Beyond it the concave face of L3 ends in a flat land that runs out to the edge of the glass.
 
 ## Glass Identification and Selection
 
-The sheet gives glass names without indices. The values below come from Ohara's catalogue, with Sumita's for SF15, a leaded glass like those of the period. The
-printed focal length and back focus confirm them. BK7 takes the Japanese index 1.51633. With 1.5168, the value of the German
-glass, the back focus would be 37.072 mm in place of the printed 37.099 mm.
+The sheet gives glass names without indices. The values below come from Ohara's catalog, with Sumita's for SF15. The
+printed focal length and back focus confirm them. BK7 takes the Japanese index 1.51633. With 1.5168, the value of the
+German glass, the back focus would be 37.072 mm in place of the printed 37.099 mm.
 
 | Element        | Sheet glass |      nd |   νd | Dispersion          |
 | -------------- | ----------- | ------: | ---: | ------------------- |
@@ -75,9 +76,13 @@ glass, the back focus would be 37.072 mm in place of the printed 37.099 mm.
 | L8             | SK10        | 1.62280 | 57.0 | Ohara S-BSM10 curve |
 | L9             | BK7         | 1.51633 | 64.1 | Ohara S-BSL7 curve  |
 
+The three flints, SF8, SF15 and SF1, use the dispersion curves of discontinued leaded glasses, because the flints of that
+period contained lead. The lead-free glasses that replaced them have nearly the same index and Abbe number but spread
+blue light more. With them the calculated focus for violet-blue light (the g line, 435.8 nm) would move by 0.02 mm.
+
 Four of the nine elements use the same dense crown, SK18. The doublet C3 pairs SF1 with SK10. Their Abbe numbers differ by
-27.5, which gives that doublet most of its effect on colour. The converging element L6 is a flint, so its dispersion acts
-against the crown negatives ahead of it. The sheet does not name a glass maker. The Ohara and Sumita catalogues agree on these
+27.5, which gives that doublet most of its effect on color. The converging element L6 is a flint, so its dispersion acts
+against the crown negatives ahead of it. The sheet does not name a glass maker. The Ohara and Sumita catalogs agree on these
 indices to within 0.00001, so the focal data cannot tell them apart.
 
 ## Focus Mechanism
@@ -87,10 +92,11 @@ the closest distance of the 21 mm lens or which parts move, so the model holds a
 
 ## Stop, Field and Clear Apertures
 
-The sheet prints no iris. A small red mark at the left edge of the table shows the 3.3 mm gap between surfaces 10 and 11, between the two inner
-doublets. The printed clear diameters support that reading. The oblique beams that they pass are centred 1.1 to 1.9 mm
-behind surface 10. The model places the iris 1.5 mm behind it. This position is inferred. Moving the iris forward
-by half a millimetre changes the share of light at the corner by 0.2 percentage points.
+The sheet prints no iris. A small red mark at the left edge of the table shows the 3.3 mm gap between surfaces 10 and
+11, between the two inner doublets. The printed clear diameters support that reading. The oblique beams that they pass
+are centered 0.8 to 1.9 mm behind surface 10. The model places the iris 1.5 mm behind it. This position is inferred.
+Moving the iris half a millimeter either way changes the share of light at the corner by no more than 0.2 percentage
+points.
 
 The clear radii at the air-facing surfaces are half the printed clear diameters. Cemented faces open to the glass edge,
 since a glass-to-glass face cannot stop light. The outlines run to the printed glass diameters.
@@ -105,3 +111,5 @@ field of 90°. About 85% of the f/4 beam passes at 30°, 66% at 39° and 22% at 
   [sheet image](https://img.atwiki.jp/petri/attach/308/1706/img205.jpg).
 - Petri Camera Company, Inc., [_Petri FTE_ instruction book](https://www.cameramanuals.org/petri_pdf/petri_fte.pdf),
   lens mount (p. 2) and interchangeable lenses (pp. 31–32).
+- Petri design department, development schedule (新製品大日程), 21 December 1967.
+  [Schedule image](https://img.atwiki.jp/petri/attach/296/1633/img172.jpg).

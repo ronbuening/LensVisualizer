@@ -5,7 +5,7 @@
 Petri's optical data sheet headed "F No 4.0, f = 21 mm", the left of three lenses on one page. It is an undated sheet
 kept by a former Petri engineer and published on the petri @ wiki archive
 ([page 308](https://w.atwiki.jp/petri/pages/308.html), [sheet image](https://img.atwiki.jp/petri/attach/308/1706/img205.jpg)).
-Its columns are R, d, 有効径 (clear diameter), φ (glass diameter) and 材質 (glass). Dimensions are in millimetres and
+Its columns are R, d, 有効径 (clear diameter), φ (glass diameter) and 材質 (glass). Dimensions are in millimeters and
 are used unscaled.
 
 ## Transcription Check
@@ -61,21 +61,27 @@ difference of 0.37 mm. Its axial and vertical scales agree within about 1%.
 
 ## Values Not Printed in the Factory Sheet
 
-- **Glass values.** The sheet prints names only. The nd and νd values are those of Ohara's catalogue, with νd 30.0 from
+- **Glass values.** The sheet prints names only. The nd and νd values are those of Ohara's catalog, and of
   Sumita's for SF15. The three printed focal values confirm the indices. They do not test the Abbe numbers. The index of SF8
   has little effect on them, and a change of 0.0005 would still agree within 0.002 mm.
-- **Iris position.** The iris stands 1.5 mm behind surface 10 and 1.8 mm ahead of surface 11. A small red mark at the left edge of the table
-  marks this 3.3 mm gap. The centres of the oblique beams passed by the printed clear diameters cross the axis 1.1 to
-  1.9 mm behind surface 10. The redrawing named above draws the iris 1.0 mm behind it.
+- **Dispersion curves.** SF8, SF1 and SF15 use the curves of the discontinued leaded glasses PBM28, PBH1 and SF15. With
+  these the calculated g-line focus lies 0.067 mm ahead of the d-line focus. The lead-free rows S-TIM28, S-TIH1 and
+  S-TIM35 would put it 0.047 mm ahead. The sheet prints no color data that could test the choice.
+- **Iris position.** The iris stands 1.5 mm behind surface 10 and 1.8 mm ahead of surface 11. A small red mark at the left edge
+  of the table marks this 3.3 mm gap. The centers of the oblique beams passed by the printed clear diameters, from 5° to
+  the corner, cross the axis 0.8 to 1.9 mm behind surface 10. The redrawing named above draws the iris 1.0 mm behind it.
 - **Iris radius.** The paraxial radius at f/4 is 4.048 mm. A real marginal ray for f/4 crosses the iris at 4.130 mm.
 - **Cemented faces.** Surfaces 2, 9 and 12 open to the glass edge at Ø59.95, Ø14.95 and Ø13.95. Their printed clear
   diameters are 56.0, 11.0 and 8.5 mm.
 - **Outlines.** The air-facing curves run out to half the printed glass diameters. Surfaces 3, 10 and 11 end at small
   chamfers, at Ø58.2, Ø13.0 and Ø12.0 on the sheet's section. Surface 7 ends at Ø18.2, where a cone runs out to Ø24.13.
   The diagram joins those ends to the next edge with one straight line. The clear radii do not depend on these outlines.
-- **Elements 3 and 4.** Because surfaces 5 and 6 touch at Ø24.13, surface 5 ends at its printed clear diameter of
-  23.5 mm. A flat land continues to Ø34, as the sheet draws it, although the sheet starts that land at about Ø25.5. The
-  curves fill 91.9% of the gap at that height, so the clearance limit is 0.92.
+- **Elements 3 and 4.** Surfaces 5 and 6 touch at Ø24.13, as the sheet draws them. The sheet carries surface 5 a little
+  farther and starts the flat land there, at Ø25.3 by its axial position and about Ø25.6 by its height. The model starts
+  it at Ø25.2, which keeps the slope of the rim within the usual limit, and runs it out to Ø34. The edge of element 3 is
+  then 3.4 mm thick, against about 3.6 mm drawn. By calculation the curves cross by 0.002 mm at Ø24.13, so surface 6 ends at
+  Ø24.12. The curves fill 99.9% of the gap at that height, and the clearance limit is 1. The clear radius of surface 5
+  is half the printed 23.5 mm.
 - **Smallest stop.** The aperture scale ends at f/16 by default. No Petri document consulted gives the lens's smallest stop.
 
 The rims pass the full f/4 beam on the axis. The chief ray reaches 21.65 mm image height at 45.0°, and 21.7% of the
@@ -90,6 +96,9 @@ The identification is strong.
 [FTE instruction book, pp. 2 and 31–32](https://www.cameramanuals.org/petri_pdf/petri_fte.pdf).
 Petri's accessory guide does not list a 21 mm lens.
 [Accessory guide, p. 9](https://cameramanuals.org/lenses/petri_accessories.pdf).
+The design department's schedule of 21 December 1967 enters a "21A F=4" with its design finished on 20 November. Its
+later dates for that lens, the glass on 30 March and the other parts on 5 April 1968, are plans.
+[Schedule](https://img.atwiki.jp/petri/attach/296/1633/img172.jpg).
 
 The issuer is given in the English form engraved on Petri lens rings, Petri Camera Co., Inc.
 
@@ -99,7 +108,13 @@ The issuer is given in the English form engraved on Petri lens rings, Petri Came
 - The three cemented faces open to the glass edge. The first version limited them to the printed clear diameters, and
   surface 12 then held the axial beam to f/4.04.
 - The outlines follow the printed glass diameters. The first version drew each element only to its clear diameter.
-- The Abbe numbers follow Ohara's catalogue. The first version used Sumita's, which differ by 0.1. The indices are unchanged.
+- The Abbe numbers follow Ohara's catalog. The first version used Sumita's, which differ by 0.1. The indices are unchanged.
+- 2026-12-25 rim, glass and data review:
+  - The concave face of element 3 runs to Ø25.2 before its flat land, as the sheet draws it. It had stopped at the printed
+    clear diameter of 23.5 mm, which left the edge of the element 1.9 mm thick. Surface 6 went from Ø24.13 to Ø24.12
+    and the clearance limit from 0.92 to 1. The printed clear diameters, and so the light at every field, are unchanged.
+  - The centers of the oblique beams lie 0.8 to 1.9 mm behind surface 10. The text had 1.1 to 1.9 mm.
+  - The reason for the leaded flint curves and the 1967 schedule are stated.
 
 ## Remaining Questions
 
