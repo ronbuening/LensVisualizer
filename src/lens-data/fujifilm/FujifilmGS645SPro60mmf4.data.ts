@@ -21,6 +21,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Focus: only the infinity row comes from the patent, which names no focusing group. The three near rows, down to the
  * camera's 1 m, are calculated on the assumption that the whole lens moves; they keep the 0.025 mm offset above.
  *
+ * Glass: the patent names none. All seven printed pairs stand digit for digit in Sumita's catalogue. The labels are
+ * Sumita's own glasses for L1 and L2 and close equivalents from other makers for L3 to L7.
+ *
  * Not printed, read from drawings: the iris stands midway between L4 and L5, as Fig. 11 draws it. Clear semi-diameters
  * come from the section in the 1984 brochure. The brochure draws surfaces 3 and 4 touching at a height of 6.9 to 7.0 mm;
  * surface 4 stops at 6.8 mm, where 97 % of the axial gap is used, which is why checks.gapSagFrac is 0.97. Surfaces 3 and
@@ -94,7 +97,7 @@ const LENS_DATA = {
       nd: 1.6968,
       vd: 55.6,
       focalLengthMm: 21.7,
-      glass: "LAC14 (HOYA)",
+      glass: "K-LaK14 (Sumita)",
       cemented: "C1",
       role: "Thick front element; the strongest positive power in the lens, almost all of it on the front face.",
     },
@@ -106,7 +109,7 @@ const LENS_DATA = {
       nd: 1.69895,
       vd: 30,
       focalLengthMm: -32.8,
-      glass: "E-FD15 (HOYA)",
+      glass: "SF15 (Sumita)",
       cemented: "C1",
       role: "Dense flint cemented to L1; cancels most of L1's axial colour at nearly the same index.",
     },
@@ -118,7 +121,7 @@ const LENS_DATA = {
       nd: 1.54072,
       vd: 47.2,
       focalLengthMm: -23.67,
-      glass: "E-FEL2 (HOYA)",
+      glass: "S-TIL2 (OHARA)",
       role: "Low-index negative element of the front group; offsets the field curvature of the positive elements.",
     },
     {
@@ -151,7 +154,7 @@ const LENS_DATA = {
       nd: 1.58144,
       vd: 40.8,
       focalLengthMm: -23.06,
-      glass: "E-FL5 (HOYA)",
+      glass: "LF5 (Schott)",
       cemented: "C2",
       role: "Negative front half of the rear doublet; its deep front face counters field curvature.",
     },

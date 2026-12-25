@@ -36,19 +36,19 @@ Focal lengths are for each element alone in air at 60 mm scale.
 
 ### L1 — Biconvex Positive, cemented to L2
 
-nd = 1.69680, νd = 55.6. Glass: LAC14 (HOYA). f = +21.70 mm.
+nd = 1.69680, νd = 55.6. Glass: K-LaK14 (Sumita). f = +21.70 mm.
 
 L1 is the strongest element and the thickest, at 5.72 mm. Nearly all its power is on the front face; the cemented rear face is almost flat (R = −276.6 mm). The high-index crown glass keeps that front curve moderate for so much power.
 
 ### L2 — Biconcave Negative, cemented to L1
 
-nd = 1.69895, νd = 30.0. Glass: E-FD15 (HOYA). f = −32.80 mm.
+nd = 1.69895, νd = 30.0. Glass: SF15 (Sumita). f = −32.80 mm.
 
 L2 has nearly the same index as L1 but a much lower Abbe number. The cemented face therefore bends light very little at the design wavelength, and the pair works almost as one thick meniscus whose dispersion is corrected. L2 cancels close to nine tenths of L1's axial colour. The patent describes the pair as a meniscus doublet of positive power; its focal length is +48.43 mm.
 
 ### L3 — Biconcave Negative
 
-nd = 1.54072, νd = 47.2. Glass: E-FEL2 (HOYA). f = −23.67 mm.
+nd = 1.54072, νd = 47.2. Glass: S-TIL2 (OHARA). f = −23.67 mm.
 
 L3 is a strong negative element of low index. Low index raises its contribution to flattening the field, and L3 and L6 supply most of the lens's correction of field curvature. Its front face sits so close to the rear of L2 that Fuji's drawing shows the two touching near the rim.
 
@@ -66,7 +66,7 @@ L5 stands behind the iris and curves around it. It is the weakest element in the
 
 ### L6 — Biconcave Negative, cemented to L7
 
-nd = 1.58144, νd = 40.8. Glass: E-FL5 (HOYA). f = −23.06 mm.
+nd = 1.58144, νd = 40.8. Glass: LF5 (Schott). f = −23.06 mm.
 
 The front face of L6 is the most strongly curved in the lens (R = −13.61 mm) and carries nearly all of the element's power. The cemented rear face is almost flat. L6 counters the field curvature of the positive elements and corrects the colour of L5 and L7.
 
@@ -78,19 +78,21 @@ L7 is the tallest element, because the oblique beams have spread out by the time
 
 ## Glass Identification
 
-The patent prints an index and an Abbe number for each element and names no glass maker. All seven pairs match catalogue glasses at the d line within 0.00002 in index and 0.15 in Abbe number.
+The patent prints an index and an Abbe number for each element and names no glass maker. All seven pairs match catalogue glasses at the d line within 0.00002 in index and 0.08 in Abbe number.
 
-| Element | Printed nd / νd | Catalogue glass | Catalogue nd / νd | Type |
-| ------- | --------------: | --------------- | ----------------: | ---- |
-| L1 | 1.69680 / 55.60 | LAC14 (HOYA) | 1.69680 / 55.46 | Lanthanum crown |
-| L2 | 1.69895 / 30.00 | E-FD15 (HOYA) | 1.69895 / 30.05 | Dense flint |
-| L3 | 1.54072 / 47.20 | E-FEL2 (HOYA) | 1.54072 / 47.20 | Extra light flint |
-| L4 | 1.62606 / 39.10 | BAFD1 (HOYA) | 1.62606 / 39.09 | Dense barium flint |
-| L5 | 1.62280 / 56.90 | N-SK10 (Schott) | 1.62278 / 56.98 | Dense crown |
-| L6 | 1.58144 / 40.80 | E-FL5 (HOYA) | 1.58144 / 40.89 | Light flint |
-| L7 | 1.67003 / 47.20 | BAF10 (HOYA) | 1.67003 / 47.19 | Barium flint |
+| Element | Printed nd / νd | Catalogue glass  | Catalogue nd / νd | Type               |
+| ------- | --------------: | ---------------- | ----------------: | ------------------ |
+| L1      | 1.69680 / 55.60 | K-LaK14 (Sumita) |   1.69680 / 55.60 | Lanthanum crown    |
+| L2      | 1.69895 / 30.00 | SF15 (Sumita)    |   1.69895 / 30.00 | Dense flint        |
+| L3      | 1.54072 / 47.20 | S-TIL2 (OHARA)   |   1.54072 / 47.23 | Extra light flint  |
+| L4      | 1.62606 / 39.10 | BAFD1 (HOYA)     |   1.62606 / 39.09 | Dense barium flint |
+| L5      | 1.62280 / 56.90 | N-SK10 (Schott)  |   1.62278 / 56.98 | Dense crown        |
+| L6      | 1.58144 / 40.80 | LF5 (Schott)     |   1.58144 / 40.85 | Light flint        |
+| L7      | 1.67003 / 47.20 | BAF10 (HOYA)     |   1.67003 / 47.19 | Barium flint       |
 
-Other makers sell equivalents of several of these glasses, so the names supply dispersion data and do not show who made the glass. Neither the patent nor Fuji's brochure mentions a special low-dispersion glass. Colour correction is the classical kind, with crown and flint paired in both doublets.
+Sumita's catalogue is the only one of the four checked (HOYA, Ohara, Schott and Sumita) that gives all seven printed pairs exactly, as LaK14, SF15, LLF2, BaSF1, SK10, LF5 and BaF10. It lists Abbe numbers to one decimal, and every Abbe number in the patent's table ends in a zero. That points to Sumita's list as the source of the design values, but the patent does not say so. The names in the table supply dispersion data: Sumita's own for L1 and L2, and close equivalents from other makers for the rest. They do not show who made the glass.
+
+Neither the patent nor Fuji's brochure mentions a special low-dispersion glass. Colour correction is the classical kind, with crown and flint paired in both doublets.
 
 ## Focus Mechanism
 
@@ -100,10 +102,10 @@ Fuji gives 1 m as the nearest rangefinder distance. The calculated states are:
 
 | Object to film | Last surface to film | Extension | Magnification |
 | -------------- | -------------------: | --------: | ------------: |
-| Infinity | 37.344 mm | 0 | 0 |
-| 2.76 m | 38.710 mm | 1.366 mm | 0.023× |
-| 1.44 m | 40.089 mm | 2.745 mm | 0.046× |
-| 1.00 m | 41.473 mm | 4.129 mm | 0.069× |
+| Infinity       |            37.344 mm |         0 |             0 |
+| 2.76 m         |            38.710 mm |  1.366 mm |        0.023× |
+| 1.44 m         |            40.089 mm |  2.745 mm |        0.046× |
+| 1.00 m         |            41.473 mm |  4.129 mm |        0.069× |
 
 Between these states the calculated focus stays within 0.016 mm of the film.
 
@@ -111,16 +113,16 @@ Between these states the calculated focus stays within 0.016 mm of the film.
 
 The patent sets six conditions and two further, preferred ones. The radius numbers are those of Table VI, which counts each cemented face twice.
 
-| Condition | Range | Printed for Example 6 | Recalculated | Met |
-| --------- | ----: | --------------------: | -----------: | --- |
-| (1) f/f4 | 0.28 to 2.55 | 2.32 | 2.318 | Yes |
-| (2) f/f5 | 0 to 1.80 | 0.96 | 0.963 | Yes |
-| (3) f/f67 | −1.15 to 0.65 | −0.93 | −0.932 | Yes |
-| (4) (R6 − R7)/(R6 + R7) | −0.55 to −0.17 | −0.20 | −0.205 | Yes |
-| (5) (R10 − R11)/(R10 + R11) | 0.03 to 0.31 | 0.16 | 0.161 | Yes |
-| (6) (R11 − R14)/(R11 + R14) | −0.45 to 0.10 | −0.35 | −0.351 | Yes |
-| (7) f/f4, preferred | 0.28 to 1.36 | not claimed | 2.318 | No |
-| (8) (R6 − R7)/(R6 + R7), preferred | −0.65 to −0.28 | not claimed | −0.205 | No |
+| Condition                          |          Range | Printed for Example 6 | Recalculated | Met |
+| ---------------------------------- | -------------: | --------------------: | -----------: | --- |
+| (1) f/f4                           |   0.28 to 2.55 |                  2.32 |        2.318 | Yes |
+| (2) f/f5                           |      0 to 1.80 |                  0.96 |        0.963 | Yes |
+| (3) f/f67                          |  −1.15 to 0.65 |                 −0.93 |       −0.932 | Yes |
+| (4) (R6 − R7)/(R6 + R7)            | −0.55 to −0.17 |                 −0.20 |       −0.205 | Yes |
+| (5) (R10 − R11)/(R10 + R11)        |   0.03 to 0.31 |                  0.16 |        0.161 | Yes |
+| (6) (R11 − R14)/(R11 + R14)        |  −0.45 to 0.10 |                 −0.35 |       −0.351 | Yes |
+| (7) f/f4, preferred                |   0.28 to 1.36 |           not claimed |        2.318 | No  |
+| (8) (R6 − R7)/(R6 + R7), preferred | −0.65 to −0.28 |           not claimed |       −0.205 | No  |
 
 The patent says that its first five examples meet all eight conditions and that Example 6 meets the first six. Example 6 stands apart in another way: Claim 1 asks for a first element with a concave rear face, while the L1 of Example 6 is biconvex, as the patent's own description says.
 
@@ -142,18 +144,18 @@ The patent tabulates no diameters. The clear heights used here are read from the
 
 Fuji's drawing gives L2 and L6 smaller edges than the partners they are cemented to, 9.0 and 9.25 mm. Here each cemented face takes the height of the taller element, and the flat rims around the hollow faces of L2 and L6 are drawn as opaque lands.
 
-Fig. 11 draws the diaphragm midway between L4 and L5, and it stands there in the model. An opening of 11.1 mm gives f/4. With these heights, about half of the on-axis beam reaches the corner of the picture at f/4 by geometry alone (49.5% at 30.3°). This is a calculation from the drawn outlines, not a measurement.
+Fig. 11 draws the diaphragm midway between L4 and L5, and it stands there in the model. An opening of 11.1 mm gives f/4. With these heights, about half of the full beam for that angle reaches the corner of the picture at f/4 (49.5% at 30.3°), before the natural falloff. This is a calculation from the drawn outlines, not a measurement.
 
 ## Production Data
 
-| Item | Value | Source |
-| ---- | ----- | ------ |
-| Introduced | 1984: March according to Photo Thinking, October according to Wikipedia | 5, 6 |
-| Lens | EBC Fujinon W 60 mm f/4, 7 elements in 5 components, 60° | 3, 4 |
-| Smallest aperture | f/22 (last row of the depth-of-field table for the lens) | 4, 5 |
-| Closest focus | 1 m | 3, 4 |
-| Filter | 49 mm | 3, 4 |
-| Shutter | Copal No. 00 leaf shutter, 1 to 1/500 s and T | 3, 4 |
+| Item              | Value                                                                   | Source |
+| ----------------- | ----------------------------------------------------------------------- | ------ |
+| Introduced        | 1984: March according to Photo Thinking, October according to Wikipedia | 5, 6   |
+| Lens              | EBC Fujinon W 60 mm f/4, 7 elements in 5 components, 60°                | 3, 4   |
+| Smallest aperture | f/22 (last row of the depth-of-field table for the lens)                | 4, 5   |
+| Closest focus     | 1 m                                                                     | 3, 4   |
+| Filter            | 49 mm                                                                   | 3, 4   |
+| Shutter           | Copal No. 00 leaf shutter, 1 to 1/500 s and T                           | 3, 4   |
 
 EBC is Fuji's name for its multilayer coating. "Wide60" is a second name for the camera. No source for the number of diaphragm blades was found.
 
