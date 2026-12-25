@@ -3,6 +3,7 @@
 ## Patent Reference and Design Identification
 
 **Patent:** [DD 149 427](https://patents.google.com/patent/DD149427A1/de)\
+**Application Number:** WP G 02 B / 219 371\
 **Filed:** 3 March 1980\
 **Published:** 8 July 1981\
 **Inventors:** Harald Maenz, Volker Tautz, Christine Thiele\
@@ -24,8 +25,9 @@ calculations, each with a section drawing, a list of glasses and a glass length:
 2. The six indices of Table 1 belong to the six glasses named for 002.25: SK16, SF9, FK3, F8, LLF7 and FK5.
 3. Marco Kröger's history names DD 149 427 as the basis of the lens and states that only calculation 002.25 was produced.
 
-Production began with 30 lenses in the summer of 1980 and went into series on 17 November 1980. A last batch of 100
-followed from February 1982, and Kröger puts the total at a few hundred.
+Production began with a pre-series of 30 lenses in the summer of 1980. According to Kröger, who cites Hartmut Thiele, 500
+more were assembled in two lots from 17 November 1980. A last lot of 100 from February 1982 seems to have followed, and
+another 460 cannot be verified.
 [Prakticar 2,8/200 history](https://zeissikonveb.de/start/objektive/wechselobjektive-1980er/carl_zeiss_jena/prakticar-2-8-200.html).
 
 Table 2 of the patent, printed at 1:4 and with seven elements, describes a different lens. It fits the published section
@@ -71,13 +73,17 @@ overview.
 | L1      | SK16       | 1.62287 | 60.01 | Schott N-SK16 curve, a match                      |
 | L2      | SF9        | 1.65968 | 33.15 | Estimated from the printed index and Abbe number  |
 | L3      | FK3        | 1.46619 | 65.48 | Schott FK3 curve, a match                         |
-| L4      | F8         | 1.59910 | 38.95 | Hoya E-F8 curve, a match                          |
+| L4      | F8         | 1.59910 | 38.95 | Ohara PBM8 curve, a match                         |
 | L5      | LLF7       | 1.55156 | 45.14 | Sumita LLF7 curve, a match                        |
 | L6      | FK5        | 1.48915 | 69.78 | Sumita FK5 curve (0.45 higher in νe)              |
 
 The patent's Fig. 5 shows how much the choice matters for L2. It places the red C′ focus about 0.24 mm and the violet
-g focus about 0.09 mm behind the e focus. The estimate for SF9 gives 0.26 and 0.08 mm. The catalog glasses of this type
-have Abbe numbers 0.3 to 0.5 higher and would move the g focus onto the e focus or past it.
+g focus about 0.09 mm behind the e focus. The estimate for SF9 gives 0.26 and 0.09 mm. The catalog glasses of this type
+have Abbe numbers 0.3 to 0.5 higher and would move the g focus almost onto the e focus or past it.
+
+For F8 and LLF7 the model uses discontinued glasses that contain lead, as the Jena flints of that time did. Today's
+lead-free F8 has the same index and Abbe number but bends violet light a little more, and its g focus follows Fig. 5
+slightly less well.
 
 ## Focus Mechanism
 
@@ -95,8 +101,14 @@ The patent says that the iris lies in the long air space, and Fig. 1 draws it 1.
 model uses that position. The maker's scale runs from f/2.8 to f/22.
 
 No clear diameters are published. The rims of the model are the glass edges on the factory section of 002.25, about
-70.9, 65.0, 60.8, 28.0, 28.5 and 25.0 mm across for the six elements. The mounts of the real lens cover a little of each
-edge, so the light in the corners shown here is an upper limit: about 44 % of the full beam at f/2.8.
+70.9, 65.0, 60.8, 28.0, 28.5 and 25.0 mm across for the six elements. The section shows small facets at both edges of
+L2, at the rear edge of L3 and at the front edge of L6, and the polished surfaces end there. The mounts of the real lens
+cover a little of each edge, so the light in the corners shown here is an upper limit: about 43 % of the full beam at
+f/2.8.
+
+The maker's table lists an M72 × 0.75 filter thread. Two collectors' tables count six iris blades
+([Camera-wiki](https://camera-wiki.org/wiki/Prakticar),
+[All Photo Lenses](https://allphotolenses.com/lenses/item/c_4849.html)).
 
 The patent states a full field of 11.6°. The corner of the 24 × 36 mm frame lies slightly outside it, at 6.2° from the
 axis. The distortion curve in Fig. 8 reaches about +1.5 % at the edge of the stated field, a slight pincushion. The model
@@ -112,5 +124,5 @@ The patent sets no conditional expressions. Its claims consist of the lens form 
   8 July 1981.
 - Marco Kröger, [_Prakticar 2,8/200_](https://zeissikonveb.de/start/objektive/wechselobjektive-1980er/carl_zeiss_jena/prakticar-2-8-200.html):
   history, and the factory's overview of the three calculations from the archive of Günther Benedix.
-- Jenoptik Jena, [_Essential technical data of the PRAKTICAR lenses from JENA_](https://prakticar-user.de/wp-content/uploads/2024/11/88140.pdf), publication no. 54-362a-2: smallest
-  aperture f/22 and nearest distance 2.00 m for the Prakticar 2.8/200.
+- Jenoptik Jena GmbH, [_Essential technical data of the PRAKTICAR lenses from JENA_](https://prakticar-user.de/wp-content/uploads/2024/11/88140.pdf), publication no. 54-362a-2: smallest
+  aperture f/22, nearest distance 2.00 m and filter thread M72 × 0.75 for the Prakticar 2.8/200.

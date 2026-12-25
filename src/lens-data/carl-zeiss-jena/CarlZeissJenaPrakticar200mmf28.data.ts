@@ -10,8 +10,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * dispersion of element 2 is estimated from the two printed values.
  * The patent prints no back focus. The image gap at infinity is the calculated paraxial value, 50.92 mm.
  * The iris position is measured on Fig. 1, 1.92 mm ahead of S7. Its radius is derived from f/2.8.
- * Semi-diameters are the glass edges on the factory's section of 550530:002.25. S6 ends where its drawn facet begins,
- * and a land runs from there to the edge. The real clear openings will be slightly smaller.
+ * Semi-diameters are the glass edges on the factory's section of 550530:002.25. S3, S4, S6 and S10 end where their
+ * drawn facets begin, and a land runs from there to the edge. The real clear openings will be slightly smaller.
  * The focus rows move the whole lens to 2 m. They are calculated, and whole-lens movement is an assumption.
  */
 const LENS_DATA = {
@@ -88,7 +88,7 @@ const LENS_DATA = {
       vd: 38.95,
       indexReference: "e",
       focalLengthMm: 63.93,
-      glass: "F8 (Jena; catalog row E-F8, Hoya)",
+      glass: "F8 (Jena; catalog row PBM8, Ohara)",
       role: "Positive half of the doublet behind the iris, with a steeply curved cemented face.",
       cemented: "C1",
     },
@@ -114,7 +114,7 @@ const LENS_DATA = {
       vd: 69.78,
       indexReference: "e",
       focalLengthMm: -140.79,
-      glass: "FK5 (Jena; spectral proxy FK5, Sumita; patent ne 1.48915 / νe 69.78)",
+      glass: "FK5 (Jena; nearest catalog row FK5, Sumita)",
       role: "Rear negative that shortens the lens and helps to flatten the field.",
     },
   ],
@@ -122,15 +122,15 @@ const LENS_DATA = {
   surfaces: [
     { label: "1", R: 109.7562, d: 16.4918, sd: 35.45, medium: 1 },
     { label: "2", R: -166.7934, d: 8.5781, sd: 35.45 },
-    { label: "3", R: -118.3929, d: 3.8885, sd: 32.5, medium: 2 },
-    { label: "4", R: 174.0037, d: 0.9965, sd: 32.5 },
+    { label: "3", R: -118.3929, d: 3.8885, sd: 31.75, rimExtensionSd: 32.5, medium: 2 },
+    { label: "4", R: 174.0037, d: 0.9965, sd: 31.75, rimExtensionSd: 32.5 },
     { label: "5", R: 62.4694, d: 14.7136, sd: 30.4, medium: 3 },
     { label: "6", R: 289.8564, d: 61.3701, sd: 28.95, rimExtensionSd: 30.4 },
     { label: "STO", R: "flat", d: 1.92 },
     { label: "7", R: -273.3451, d: 4.5919, sd: 14, medium: 4 },
     { label: "8", R: -33.8042, d: 2.4034, sd: 14, medium: 5 },
     { label: "9", R: -157.7464, d: 12.0366, sd: 14.25 },
-    { label: "10", R: -32.9054, d: 4.2011, sd: 12.5, medium: 6 },
+    { label: "10", R: -32.9054, d: 4.2011, sd: 11.65, rimExtensionSd: 12.5, medium: 6 },
     { label: "11", R: -65.6544, sd: 12.5 },
   ],
 
@@ -152,7 +152,7 @@ const LENS_DATA = {
       "The whole lens moves forward as one unit, 25.5 mm from infinity to 2 m. The patent gives only the infinity setting, so this travel is calculated and the whole-lens movement is an assumption.",
   },
 
-  aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 6 },
 
   doublets: [{ text: "C1", fromSurface: "7", toSurface: "9" }],
 
