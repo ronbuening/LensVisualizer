@@ -10,8 +10,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Product: the patent describes a series of six lenses, and Zeiss's own data for the DigiPrimes agree with the example
  * for each focal length. Only Example 2 is a 20 mm lens. No Zeiss document names the patent.
  *
- * Assignee: the front page names none. An assignment of this application to Carl-Zeiss-Stiftung was signed between
- * 27 April and 16 May 2003 and recorded on 9 June 2003, before publication.
+ * Assignee: the front page names none. An assignment of this application to Carl-Zeiss-Stiftung was recorded on
+ * 9 June 2003, before publication.
  *
  * Image plane: the printed one, 219.200 mm behind the first lens vertex; the paraxial focus lies 0.012 mm behind it.
  *
@@ -33,8 +33,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * edge of the element, as drawn. Surface 19 reads 13.1 to 13.7 mm and is set to 13.85 mm, just clear of the f/1.5 axial
  * beam (13.81 mm), which the figure draws passing the lens.
  *
- * Glass: the printed indices lie 0.00002 to 0.00009 above those of the named catalog glasses. The names are catalog
- * matches; the patent names no supplier and only the type of the 1.49702 glass, a fluor crown.
+ * Glass: the patent names no supplier and only the type of the 1.49702 glass, a fluor crown. The printed indices equal
+ * those of the named catalog glasses at 587.0 nm to about 0.000005, which puts them 0.00002 to 0.00009 above the
+ * catalog nd, and the Abbe numbers agree within 0.01. Element 2 is the exception: no available catalog curve has its
+ * Abbe number, and S-TIL1, 0.07 lower, stands for it. The names are catalog matches.
  */
 const LENS_DATA = {
   schema: 2,
@@ -47,8 +49,14 @@ const LENS_DATA = {
   catalog: {
     lensMounts: ["b4"],
     imageFormat: "2-3-inch-type",
-    imageCircleMm: 11,
-    specs: ["15 ELEMENTS / 11 GROUPS", "ALL SPHERICAL", "DESIGN f = 20.10 mm", "GEOMETRIC f/1.5", "30.8° FIELD"],
+    specs: [
+      "15 ELEMENTS / 11 GROUPS",
+      "ALL SPHERICAL",
+      "3 ANOMALOUS-DISPERSION ELEMENTS",
+      "DESIGN f = 20.10 mm",
+      "GEOMETRIC f/1.5",
+      "30.8° FIELD",
+    ],
     elementCount: 15,
     groupCount: 11,
     focalLengthMm: { marketing: 20, design: 20.1 },
@@ -306,7 +314,7 @@ const LENS_DATA = {
         owner: "camera",
         basis: "stated",
         evidence:
-          "The patent draws block 5 behind the last lens and calls it the beam splitter prism of the HDTV camera, which separates the image into color channels (paragraphs 0030 and 0050). EBU Tech 3294 gives the prism of 2/3-inch HDTV cameras the same thickness, 33 mm.",
+          "The patent draws block 5 behind the last lens and calls it the beam splitter prism of the HDTV camera, which separates the image into color channels (paragraphs 0030 and 0050). EBU Tech 3294 gives the prism of 2/3-inch HDTV cameras the same thickness, 33 mm, and names BaF52 as its glass.",
       },
     },
     {
