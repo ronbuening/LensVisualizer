@@ -1,0 +1,49 @@
+# ZEISS DigiPrime7mm T1.6 — numbered E5 axial-reference infinity model
+
+Provisional source-associated US20030189767A1 E5, native2/3-inch image circle11mm, reference d-line587.5618nm, **signed infinity pose only**. No actualthree-wayRGBprism, generic sensorstack, finite cam, manufacture-exact prescription, calibratedT1.6 or green-channelproductionMTF certification. Onecanonicalpair only.
+
+## Attribution correction and original source
+
+Primary PtP Hub exactindex row: “Zeiss DigiPrime T1.6 7mm”, US20030189767, Example05P. The primary-site search extraction independently exposed these three exactfields; parent also verified the downloaded index. PTP_E5_ADDENDUM.md and PTP_E5_EXACT_FIELDS.json preserve the correction and citation. This supersedes only E5's portion of the unchanged family-note blanket unnumbered statement; no originalsource hash is rewritten, extra unreturnedJS fields not invented. PtP itself warns that patent andproduction prescriptions may differ. The OpticalBench UI label7mmf1.49 is not treated as a signed iris measurement or tuning target.
+
+Same verified family packet1QPsz2_dUlnftc6p8SsjDdlDL366T95hq reused, not refetched:1,604,022bytes SHA25670c6a1ceae3ba79978f44b9131cfd1ec91754ee745dc79b63c35f3de097bc973; complete localreceipt/CRC/all8payload hashes reverified. OriginalPDF10–11 Table5 andcontinuation were actually rendered/read. Every42runtime surface radius/distance/index matches originalliteral rows; sourceHTML is secondaryreplay input, not controlling overoriginalpixels. SourceinventorsBertramAchtner,JuergenNoffke,DietmarGaengler,ElkeSchmidt,BoMoeller. OriginalFig8 is internal schematicrim/topologyevidence, not an independent OEM7mm contour. Primary ZEISS09/10catalog/periodtable independently confirm7mmT1.6,18/14,.5m,76.6degrees, geometricDistagon1.5. Sixoriginalfamily focal/countcorrespondences and neartelecentricity corroborate numberedassignment; no exactmelt/manufacturing proof.
+
+## Immutable source rows, reference planes and camera media
+
+EFL7.053453304mm versus signed7.05, imageZ225.610mm and paraxialresidual+14.865473694micron retained. No scale to7mm, glass/index/Abbe/radius/thickness/air or image-plane repair. Allspherical; no asphere borrowed fromE6. Eighteenpoweredbodies/fourteencomponents, four cementedinterfacesS14/S23/S28/S33. Two additionalunpoweredcamera media are not included in retail18/14;20modeledglassbodies must not be called20poweredlenses.
+
+All dummyinfiniteair references S10/S18/S19/S26/S39/S43 remain literal, including zero distances. They have no indextransition, glass medium, opticalpower or opaque manufacturedaperture. SourceS25 is the physicaliris, coincident with dummyS26 but not replaced by a secondiris. Broad scaffold bounds atvirtualplanes clip no native or uncapped sampledpath in the qualifiedscope; per-plane envelope/bound receipts are explicit. Zero-length neutral propagation adds no physical path or OPL. Everyacceptedindependent path has nonnegativeforwardsteps. No sourceplanescollapsed, negativegap hidden, inventedmedia orglass reconstruction.
+
+A rawadjacent-face clearance helper misleadingly gives−1.068511mm atS17→18 when the mathematicalair referenceplane is treated as a solidboundary, at outeruntracedblank radii. That rawnegative result is preserved. Correct physical-boundary clearance sums all sourceintervals across virtualplanes and checks true refracting/materialfaces/iris; independentwholeglass-solid check separately findsnooverlap. This changes only audit classification, not data,engine orgeometryguards. See dummy-reference-plane-audit.json and bothgeometryreceipts.
+
+SignedcameraS40=33mm Nd1.60863 V46.44, S41=13.2mm Nd1.51682 V64.17 directlysharing aflatinterface; S38air1.140,S39air7.600,S42air.860,S43air1.000 unchanged. LastpoweredS38→image56.800mm. Pureglass opticalpath73.106814mm, totalrear opticalpathwithair83.706814mm. DesignerFig33 for40mm says glass-block path>82mm and physicaldistance>55mm; addingair doesnot establishequalpureglass paths. Actual camera/prismidentity remainsunproved. `sensorStack.source=unresolved,profile=null` prevents genericstackreplacement while retaining literalglass. No realRGBreflections/refractions, coatings or sensorresponse reconstruction.
+
+OriginalTable7 front/focus focalvalues−191.321/−31.186 reproduce as−191.324917/−31.186054mm. Reported fixed29.897 matches the commonpostirisrelay S27–38 at29.896956; the entirepostfocusassembly including littleprestopcells S18–38 gives30.665065. This sourcegroup-extent/convention ambiguity is retained, not solved by radius/gap edits. It is not used to invent finite motion or alter the fullyreproduced wholeobjectiveEFL/plane.
+
+## Unsigned aperture/rims and physical scope
+
+SignedS25iris station115.900mm, radius9.983953391mm inferred from primaryOEMnominalgeometricf1.5; source tabledoesnot signirisdiameter. Paraxialf1.5 distinct from T1.6transmission. Independentadmittedinputradius2.266412742mm, mainirislimited, yields realaxialf1.556083138 and nativeworkingcone1.556523368. No aperture retuning to secondaryPtPUI f1.49 or T1.6;198/198sampledaxispaths pass.
+
+All poweredclearcaps estimated from roughsourceFig8, constrained by actualR/d; no effectiveproductionaperturemetrology. InitialunqualifiedS23–24 at13.5mm had−1.994mmglassedge and S12–13at16mm intruded8.53mm into7mmgap. Independentcontactradius11.661283mm (S23–24), default90%airradius14.237378/contact14.848514mm (S12–13). Conservative S12/S13=14mm,S22–24=10.5mm adopted, no signedopticalchange/guardoverride. OriginalFig8 littlefixedcells S20–24 scale to~10.16mm outerradius; genericinitialS20/S21=14.5mm over-read them and was replaced by consistent10.5mm. This source-schematicrevision has **identicalnativepath outcomes** over all testedrays; not MTFoptimization. Fullhistory retained separately fromcanonicalpair. Pixel/blank-vs-clear uncertainty at least.5–1mm; not a factoryblank or exactrim claim.
+
+Default90%gapguard and standardrimslope only, maxTrim0. Independentwholeglass-solid10012radiusgrid:zeroinvalidbodies/overlap, minnoncontactair.200000mm, minshared-radiusglass1.029928767mm, maxrim63.118934degrees. Virtualairplane intersectionswithuntracedouterprofiles are not glassoverlap. No engineedit, forcedgeometry, runtime trimming or fieldcrop.
+
+## Native rays, MTF and published benchmark
+
+Native5.5mmcorner and OEM38.3deghalfangle chiefheight5.498855mm bothchecked, plus0/1.65/2.75/3.85mm, atf1.5/f2.8/f8.18cases, all18chiefs pass;3440acceptednative paths independentlyreplay,0mismatches,maxposition1.06e−13mm/direction3.59e−14. All124rejections independentlyfirsthitdeclaredpoweredcaps; zero failed/unaimed/unexplainedflux/backwardsteps. Coincidentneutralplanes giveexpectedzero steps. Nativecorner150/198stop-gridpathspassopen,198/198stopped; counts arenot measuredilluminationpercentages, EV orTnumbers. Broader source/rawfieldnot silentlycropped.
+
+All15d-line diffractionMTFfieldcases converge under ordinary.01criterion, no failed/unaimed/unresolvedin-beam paths. Designmodeappliedshift0, source+14.865micronresidualretained even though currentordinaryimage-plane flagfalse. At40lp/mm opencenterS/T.93157/.93157, nativeedge.20050/.50614. Weakmonochromaticedge is explicit, not called factorydiffractionlimit. No polychromatic/greenRGBparity without missingpartialdispersion;photopicunsupported. Circulariris only, no Tstop/coating/flare/scatter calibration.
+
+Genericperiodmanufacturer table states>90%at56lp/mm GNchannel/infinity, withoutfield-resolvedmeasurements/instrument/focus conventions. Retainedplane reference587.5618nm56lp/mmcenter.897808, nativeedgeS/T.099361/.236809. Separatebest-axialdiagnostic+4.567562micron givescenter.921373, edge.149138/.313818; **not applied** to canonicalimageplane orqualifieddesign-MTF. No numericoriginalaber/MTFplots to digitize inthispatent. Qualitativecentralcomparison is not calibratedOEMMTFproof, edgefiguresarenothidden and aperture/sourceparametersnotfitted tothreshold.
+
+## Current engineering, Builder and custody
+
+Freshmain561a11ba1bf19f7b26c4897728860b3e9689c58a/all27PRheads unchangedsinceE3, verifiedreadonlycheckout reused.1388native modules/479completechangedPRpaths and available287ZIPs/76443members/literalradiussequence screen foundnoE5duplicate; sharedpatenthits are distinct14/20/40models. Dynamic32files/nestedcompressedassets/allremotedeliveryhistory notexhaustive; parentretainsfinalcounting/custody. Exactsiteindexsearch supportsPtPbut nolive7mmmodel identified.
+
+StrictcandidateTS/exactJSON-TSparity pass,6currentprojectsuites355tests pass. BothactualDesktop1440 andCompact390 Builder imports, apertureoperation, unsupportedfinitefocusdisabled, exactJSONexport/persistentreload requiredandretained. **AdvancedJSON** path preservesliteralreferences/sharedcamera-interface; graphicaltraineditingisnotqualified. Validdiagram/trace/exportscope only, no sourceplanescollapsed to fit editor. Task-local font/cache, no systemsettingchanges.
+
+Currentcanonicalregistry1388 and priorverifiedprivatebootstrap metadata used; fullmetadata generationlacksgitpublicationhistoryandrefusesdate-diversity, no guardmodified. Borrowed052dbd9a routebootstrapsolelyforprivateBuilder; no newpubliccatalogmodule installed, fullreleasebuild/deploy/teleconvertercompatibilitynotcertified.
+
+Infinityonly: sourcefocusS10–17 andretail.5m contextual, no numericfinitegaps, no finitecam/MFDextrapolation. No RGBprism,exactmanufacture,cameraidentity/transmission or measuredvignetteclaim. Onecanonicalpair; parentownsintegration/delivery. No publicchange,ownerpackage delivery or furthercandidate.
+
+Primarysources: https://www.photonstophotos.net/GeneralTopics/Lenses/OpticalBench/OpticalBenchHub.htm ; https://patentimages.storage.googleapis.com/96/09/af/5629171fc2e2d5/US20030189767A1.pdf ; https://imagecraftproductions.com/wp-content/uploads/Carl_Zeiss_DigiPrime_and_DigiZoom.pdf . OriginalfamilySHA/bytesandnewexactrowaddendumretainedseparately.
