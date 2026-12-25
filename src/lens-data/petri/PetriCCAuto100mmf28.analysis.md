@@ -17,7 +17,8 @@ field, a smallest aperture of f/16, a minimum distance of 4 ft and a 52 mm filte
 Petri's own patent for the design prints the same 24°25′ field, so the identification is strong. [Petri FT instruction
 book, p. 31](https://www.pacificrimcamera.com/rl/03017/03017.pdf). Petri's accessory guide recommends the lens for
 portraits in available light, but leaves it out of its own lens table. [Petri accessory guide, pp. 2 and
-9](https://cameramanuals.org/lenses/petri_accessories.pdf).
+9](https://cameramanuals.org/lenses/petri_accessories.pdf). Petri's 1971 price list does not offer it either. [Petri
+price list, p. 2](https://www.pacificrimcamera.com/rl/02972/02972.pdf).
 
 Few examples are known. The petri @ wiki archive shows No. 471010, engraved “C.C Auto petri 1:2.8 f=100mm” and “PETRI
 CAMERA CO., INC.” ([lens page](https://w.atwiki.jp/petri/pages/245.html)).
@@ -57,11 +58,17 @@ focus confirm the indices to 0.001 mm. A change of 0.00001 in one index is enoug
 | Element    | Glass on the sheet |      nd |   νd | Dispersion curve            |
 | ---------- | ------------------ | ------: | ---: | --------------------------- |
 | L1, L2, L3 | SK5                | 1.58913 | 61.2 | SK5, Sumita                 |
-| L4         | SF18               | 1.72151 | 29.3 | S-TIH18, Ohara (νd 29.23)   |
-| L5         | SF3                | 1.74000 | 28.2 | S-TIH3, Ohara (νd 28.30)    |
+| L4         | SF18               | 1.72151 | 29.3 | PBH18, Ohara (νd 29.24)     |
+| L5         | SF3                | 1.74000 | 28.2 | FD3, Hoya (νd 28.25)        |
 
 All positive power at the front is in one dense crown with a high Abbe number. Both elements behind it are dense
 flints. The negative L4 corrects the color of the front elements, and L5 returns a little of that correction.
+
+Flint glasses of the 1960s contained lead. Their lead-free successors have the same index and Abbe number but refract
+violet light slightly more strongly. L4 and L5 therefore use the dispersion curves of two discontinued leaded glasses,
+PBH18 and FD3. They reproduce the distance between the g-line (435.8 nm) and d-line (587.6 nm) curves plotted in the
+patent to 0.02 mm RMS, about twice as closely as the lead-free glasses. For paraxial rays the g focus lies 0.12 mm
+ahead of the d focus.
 
 ## Relation to JP S46-6144 B
 
@@ -101,8 +108,8 @@ the edge of its hollow rear face.
 
 The clear diameters printed on the sheet follow an axial beam of f/2.9 from the first surface to the rear of L4. The
 model uses f/2.9, one tenth of a stop less than the f/2.8 marked on the lens. The curves continue beyond the clear
-openings to the glass edge, as the sheet draws them. At f/2.9 about 52% of the axial beam reaches the corner of the 24
-× 36 mm frame, 12.1° off-axis. Distortion there is about +1.1%, close to the patent's curve.
+openings to the glass edge, as the sheet draws them. At f/2.9 about 52% of the full beam at that angle reaches the
+corner of the 24 × 36 mm frame, 12.1° off-axis. Distortion there is about +1.1%, close to the patent's curve.
 
 ## Sources
 
@@ -111,4 +118,5 @@ openings to the glass edge, as the sheet draws them. At f/2.9 about 52% of the a
 - Petri Camera Co., Inc., [JP S46-6144 B](https://img.atwiki.jp/petri/attach/13/10/JPB_1971006144.pdf), Kunio Shimada, published 16 February 1971.
 - Petri, [_Petri FT_ instruction book](https://www.pacificrimcamera.com/rl/03017/03017.pdf), p. 31.
 - Petri, [accessory guide](https://cameramanuals.org/lenses/petri_accessories.pdf), pp. 2 and 9.
+- Petri, [price list, 1971](https://www.pacificrimcamera.com/rl/02972/02972.pdf), p. 2.
 - petri @ wiki, [C.C Auto 100 mm f/2.8](https://w.atwiki.jp/petri/pages/245.html), photographs of No. 471010.

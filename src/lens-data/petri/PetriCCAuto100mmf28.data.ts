@@ -4,9 +4,11 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Petri C.C. Auto 100mm f/2.8, short telephoto lens for Petri single-lens reflex cameras.
  * Petri's optical data sheet headed "F No 2.8, f = 100 mm", undated, kept by a former Petri engineer.
  * Radii, spacings, clear diameters, glass diameters and glass names are the sheet's own, in millimetres.
- * The sheet gives glass names without indices. The nd and νd values are those of Sumita's catalogue, and JP S46-6144 B
- * prints the same ones for Example 2, this design at a focal length of 1. They give a focal length of 99.9527 mm, a back
- * focus of 52.1755 mm and a front focus of 105.5820 mm, against the printed 99.953, 52.176 and 105.582 mm.
+ * The sheet gives glass names without indices. The nd and νd values are those of Sumita's catalogue. JP S46-6144 B
+ * prints the same ones for Example 2, this design at a focal length of 1. They give a focal length of 99.9527 mm,
+ * a back focus of 52.1755 mm and a front focus of 105.5820 mm, against the printed 99.953, 52.176 and 105.582 mm.
+ * SF18 and SF3 take their dispersion curves from discontinued leaded glasses, PBH18 (Ohara) and FD3 (Hoya). These
+ * follow the g line plotted in the patent more closely than today's lead-free glasses do.
  * The iris position is inferred. The entrance pupil printed for Example 1 of the patent places the stop 0.0332 of the
  * focal length behind surface 8, and the aberration sums printed for Example 2 agree. That is 3.32 mm here.
  * Every curve runs out to the glass edge, as the sheet draws it, at half the printed glass diameter.
@@ -78,7 +80,7 @@ const LENS_DATA = {
       nd: 1.72151,
       vd: 29.3,
       focalLengthMm: -29.15,
-      glass: "SF18 (catalog row S-TIH18, Ohara)",
+      glass: "SF18 (catalog row PBH18, Ohara)",
       role: "Dense flint with a deep concave rear face, the only negative element. It corrects color and field curvature and shortens the lens.",
     },
     {
@@ -89,7 +91,7 @@ const LENS_DATA = {
       nd: 1.74,
       vd: 28.2,
       focalLengthMm: 97.7,
-      glass: "SF3 (catalog row S-TIH3, Ohara)",
+      glass: "SF3 (catalog row FD3, Hoya)",
       role: "Weak flint positive far behind the iris. The long air space ahead of it serves to correct distortion.",
     },
   ],

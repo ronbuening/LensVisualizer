@@ -38,14 +38,20 @@ The sheet's own section is drawn at about life size. The surface positions measu
 
 - **Indices and Abbe numbers.** The sheet has glass names only. The nd and νd values of SK5, SF18 and SF3 are those of
   Sumita's catalogue and are printed in the patent. The three first-order values confirm the indices.
-- **Dispersion curves.** SK5 uses Sumita's curve. SF18 and SF3 use Ohara's S-TIH18 and S-TIH3, whose Abbe numbers differ by
-  0.07 and 0.10. They place the g-line focus 0.09 mm ahead of the d-line focus. The patent's curve shows about 0.07 mm.
+- **Dispersion curves.** SK5 uses Sumita's curve. SF18 and SF3 use two discontinued leaded glasses, Ohara's PBH18 and
+  Hoya's FD3, whose Abbe numbers differ by 0.06 and 0.05. Fig. 4 of the patent plots the g line. At twelve heights from
+  the axis to f/2.9 the distance between its g and d curves agrees with these glasses to 0.020 mm RMS, and with today's
+  lead-free S-TIH18 and S-TIH3 to 0.045 mm. The patent also prints chromatic sums for Example 2, 0.00088 for longitudinal
+  and −0.00051 for lateral color. The leaded glasses give 0.00072 and −0.00052, the lead-free ones 0.00040 and −0.00046.
+  On the axis alone the lead-free pair is closer. The plot has the g focus 0.08 mm ahead of the d focus, where the
+  leaded pair gives 0.12 mm and the lead-free pair 0.09 mm.
 - **Iris position.** The patent prints the entrance pupil of Example 1 at 0.3236 f, which corresponds to an iris 0.0332 f
   behind r8. The coma, astigmatism and sagittal sums printed for Example 2 correspond to 3.1 to 3.5 mm. The iris is set
   3.32 mm behind S8 and 15.84 mm ahead of S9. The patent's field curves agree with this position but would also
   allow 2.3 to 4.5 mm.
 - **Working aperture.** The printed clear diameters of S1 to S8 are within 0.12 mm of an axial beam at f/2.90, and S6 limits
-  the beam at f/2.901. The design aperture is therefore f/2.9. The iris radius of 10.53 mm follows from it.
+  the beam at f/2.901. The design aperture is therefore f/2.9. The iris radius of 10.53 mm follows from it. In Figs. 3 and
+  4 of the patent the top line, marked F2.8, also stands at about f/2.9 on the scale of the F3.5, F4 and F5.6 lines.
 - **Glass edges.** Each curve runs to half the printed glass diameter, as the section draws it, and the clear radius is half
   the printed clear diameter. S8 is the exception. Its curve ends at a bevel, measured at about 22.0 mm across and set to
   21.9 mm so that the glass stays ahead of the iris. The sheet draws a cylindrical edge and a 45° bevel there, and the
@@ -62,7 +68,8 @@ aperture, element count and field agree with the sheet and the patent. The ident
 
 Petri's accessory guide recommends the 100 mm f/2.8 on p. 2 and omits it from the lens table on p. 9 ([accessory
 guide](https://cameramanuals.org/lenses/petri_accessories.pdf)). The lens list in the [FTE instruction
-book](https://www.cameramanuals.org/petri_pdf/petri_fte.pdf), p. 32, also omits it. Few examples are known. The petri
+book](https://www.cameramanuals.org/petri_pdf/petri_fte.pdf), p. 32, and Petri's 1971 [price
+list](https://www.pacificrimcamera.com/rl/02972/02972.pdf), p. 2, also omit it. Few examples are known. The petri
 @ wiki archive shows No. 471010 ([lens page](https://w.atwiki.jp/petri/pages/245.html)).
 
 ## Corrections, 2026-12-25
@@ -73,6 +80,13 @@ book](https://www.cameramanuals.org/petri_pdf/petri_fte.pdf), p. 32, also omits 
 - The glass is drawn to the printed glass diameters, and the printed clear diameters limit the light.
 - Focus settings to Petri's 4 ft minimum distance are added and marked as calculated.
 - The issuer is given as Petri Camera Co., Inc.
+
+2026-12-25 rim, glass and data review:
+
+- SF18 and SF3 use the dispersion curves of the leaded glasses PBH18 (Ohara) and FD3 (Hoya) in place of the lead-free
+  S-TIH18 and S-TIH3. The indices and Abbe numbers are unchanged.
+- The corner light is stated as a share of the full beam at that angle, not of the axial beam.
+- The absence of the lens from Petri's 1971 price list is added.
 
 ## Remaining Questions
 
