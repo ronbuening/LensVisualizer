@@ -1,123 +1,135 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * ╔══════════════════════════════════════════════════════════════════════╗
- * ║ LENS DATA — Petri C.C. Auto 300mm f/5 — factory reference            ║
- * ╠══════════════════════════════════════════════════════════════════════╣
- * ║ Exported from Build your own lens. Verify data and provenance.       ║
- * ╚══════════════════════════════════════════════════════════════════════╝
+ * Petri C.C. Auto 300mm f/5, telephoto for Petri's 35 mm single-lens reflex cameras.
+ * Petri's optical data sheet headed "F No 5.0, f = 300 mm", an undated sheet kept by a former Petri engineer and
+ * published on the petri @ wiki archive. Dimensions are in millimetres at the sheet's own scale.
+ * The sheet prints glass names, not indices. The nd and νd values are Ohara catalogue values for BK7, F1, SK5 and F5.
+ * They reproduce the printed focal length (300.00), back focus (117.116) and front focus (453.548) within 0.002 mm.
+ * Rims: every face is drawn to its printed glass diameter, as on the sheet's section. Rays at the air-facing surfaces
+ * are limited to the printed effective diameters (有効径). The two cemented faces carry no such limit, because a
+ * glass-to-glass face cannot stop light.
+ * The sheet marks no iris. Its position 3 mm ahead of the rear doublet is inferred.
+ * The infinity image gap is the printed back focus. The closer focus settings are calculated for movement of the whole
+ * lens, which is an assumption.
  */
-
 const LENS_DATA = {
   schema: 2,
-  key: "petri-cc-auto300-f5-factory",
+  key: "petri-cc-auto-300mm-f5",
   maker: "Petri",
-  name: "Petri C.C. Auto 300mm f/5 — factory reference",
-  subtitle: "Original in-house five-element/three-group prescription; distinct from300f5.5",
-  visible: false,
+  name: "PETRI C.C. AUTO 300mm f/5",
+  subtitle: "Petri factory data sheet, F No 5.0, f = 300 mm; f 300.00 mm, back focus 117.116 mm",
+  visible: true,
 
   catalog: {
+    lensMounts: ["petri-breech-lock"],
     imageFormat: "135-full-frame",
-    imageCircleMm: 43.2666,
-    specs: [
-      "Actual Petri factory5/3 telephoto, not outsourced300f5.5",
-      "Original effective clear diameters retained separately from physical glass phi; faint readings58.7/54.9 audited with lower controls",
-      "Iris assumed3mm before rear doublet in the long air gap; not a signed or measured stop",
-      "Literal source117.116mm image interval and122.01mm track retained without focus fitting",
-      "Nominal Sumita d-line infinity only; no finite schedule, generic stack, historic melt or photopic claim",
-      "Aperture ring position is exterior evidence only; no exact physical iris or retail MTF parity assertion",
-      "Ideal nominalf5 iris inferred; admitted axial aperture is independently source-cap limited, no signed rim enlarged",
-    ],
+    specs: ["5 ELEMENTS / 3 GROUPS", "ALL SPHERICAL"],
     elementCount: 5,
     groupCount: 3,
     focalLengthMm: { marketing: 300, design: 300 },
-    fNumber: { marketing: 5, design: 5.099066022203192 },
+    fNumber: { marketing: 5, design: 5 },
+    closeFocusM: { marketing: 5.5 },
   },
 
-  source: { sdSource: "source-table", issuer: "Petri Camera Co." },
+  source: {
+    issuer: "Petri Camera Co., Inc.",
+    sdSource: "source-table",
+  },
 
   elements: [
     {
       id: 1,
       name: "L1",
-      label: "Factory glass 1",
-      type: "Factory named spherical glass",
+      label: "Element 1",
+      type: "Biconvex Positive",
       nd: 1.51633,
       vd: 64.1,
-      indexReference: "d",
-      glass: "BK7 — supplied nominal Sumita d-line catalog; no historic melt or broadband identity claim",
+      focalLengthMm: 111.94,
+      glass: "BK7 (catalog row S-BSL7, Ohara)",
+      role: "Crown half of the front doublet and the strongest converging element.",
       cemented: "C1",
     },
     {
       id: 2,
       name: "L2",
-      label: "Factory glass 2",
-      type: "Factory named spherical glass",
+      label: "Element 2",
+      type: "Biconcave Negative",
       nd: 1.62588,
-      vd: 35.6,
-      indexReference: "d",
-      glass: "F1 — supplied nominal Sumita d-line catalog; no historic melt or broadband identity claim",
+      vd: 35.7,
+      focalLengthMm: -154.63,
+      glass: "F1 (catalog row S-TIM1, Ohara)",
+      role: "Flint half of the front doublet, opposing the color error of the crown elements.",
       cemented: "C1",
     },
     {
       id: 3,
       name: "L3",
-      label: "Factory glass 3",
-      type: "Factory named spherical glass",
+      label: "Element 3",
+      type: "Positive Meniscus",
       nd: 1.51633,
       vd: 64.1,
-      indexReference: "d",
-      glass: "BK7 — supplied nominal Sumita d-line catalog; no historic melt or broadband identity claim",
+      focalLengthMm: 348.25,
+      glass: "BK7 (catalog row S-BSL7, Ohara)",
+      role: "Takes about half of the front group's converging power, so the doublet can be weaker.",
     },
     {
       id: 4,
       name: "L4",
-      label: "Factory glass 4",
-      type: "Factory named spherical glass",
+      label: "Element 4",
+      type: "Negative Meniscus",
       nd: 1.58913,
-      vd: 61.2,
-      indexReference: "d",
-      glass: "SK5 — supplied nominal Sumita d-line catalog; no historic melt or broadband identity claim",
+      vd: 61.1,
+      focalLengthMm: -84.68,
+      glass: "SK5 (catalog row S-BAL35, Ohara)",
+      role: "Dense-crown negative of the rear doublet, which makes the focal length longer than the lens itself.",
       cemented: "C2",
     },
     {
       id: 5,
       name: "L5",
-      label: "Factory glass 5",
-      type: "Factory named spherical glass",
+      label: "Element 5",
+      type: "Positive Meniscus",
       nd: 1.60342,
-      vd: 38,
-      indexReference: "d",
-      glass: "F5 — supplied nominal Sumita d-line catalog; no historic melt or broadband identity claim",
+      vd: 38.0,
+      focalLengthMm: 160.08,
+      glass: "F5 (catalog row S-TIM5, Ohara)",
+      role: "Flint positive of the rear doublet, opposing the color error of element 4.",
       cemented: "C2",
     },
   ],
+
   surfaces: [
-    { label: "S1", R: 79.14, d: 11, sd: 29.45, medium: 1 },
-    { label: "S2", R: -204.16, d: 2, sd: 29.35, medium: 2 },
-    { label: "S3", R: 184.71, d: 0.4, sd: 28.3 },
-    { label: "S4", R: 83.75, d: 5.5, sd: 28, medium: 3 },
-    { label: "S5", R: 153.262, d: 91.11, sd: 27.45 },
+    { label: "1", R: 79.14, d: 11, sd: 30.475, clearSd: 29.45, medium: 1 },
+    { label: "2", R: -204.16, d: 2, sd: 30.475, medium: 2 },
+    { label: "3", R: 184.71, d: 0.4, sd: 30.5, clearSd: 28.3 },
+    { label: "4", R: 83.75, d: 5.5, sd: 29, clearSd: 28, medium: 3 },
+    { label: "5", R: 153.262, d: 91.11, sd: 29, clearSd: 27.45 },
     { label: "STO", R: "flat", d: 3 },
-    { label: "S6", R: -41, d: 2, sd: 11.65, medium: 4 },
-    { label: "S7", R: -234.36, d: 7, sd: 11.65, medium: 5 },
-    { label: "S8", R: -69.17, d: 117.116, sd: 11.65 },
+    { label: "6", R: -41, d: 2, sd: 12.75, clearSd: 11.65, medium: 4 },
+    { label: "7", R: -234.36, d: 7, sd: 12.725, medium: 5 },
+    { label: "8", R: -69.17, sd: 12.725, clearSd: 11.65 },
   ],
 
-  focus: { closeFocusM: 1000000000, description: "Factory infinity reference only; no signed finite prescription." },
-  gaps: {},
-
-  aperture: {
-    nominalFNumber: 5.0508065141437,
-    fStops: [5.0508065141437, 5.656903295840943, 8.08129042262992, 11.11177433111614, 16.16258084525984, 22.22354866223228],
-    maxFNumber: 22.22354866223228,
+  focus: {
+    closeFocusM: 5.5,
+    keyframes: [0, 0.185, 0.362, 0.531, 0.694, 0.85, 1],
+    description:
+      "Whole-lens focusing, calculated to 5.5 m, the closest distance in Petri's accessory guide (18 ft). The factory sheet gives only the infinity setting, and movement of the whole lens is an assumption.",
+  },
+  gaps: {
+    "8": { label: "BF", values: [[117.116, 120.2158, 123.3253, 126.4368, 129.5815, 132.7348, 135.911]] },
   },
 
-  projection: { kind: "rectilinear" },
+  aperture: { nominalFNumber: 5, fStops: [5, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
-  sensorStack: { source: "unresolved", note: "No signed plate or generic stack added", profile: null },
+  doublets: [
+    { text: "C1", fromSurface: "1", toSurface: "3" },
+    { text: "C2", fromSurface: "6", toSurface: "8" },
+  ],
 
-  layout: { scFill: 0.6, yScFill: 0.45 },
+  projection: { kind: "rectilinear", fullFieldDeg: 8.25 },
+  layout: { yScFill: 0.45 },
 } satisfies LensDataV2Input;
 
 export default LENS_DATA;
