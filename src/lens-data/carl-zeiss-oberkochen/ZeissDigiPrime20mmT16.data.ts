@@ -62,7 +62,6 @@ const LENS_DATA = {
     patentYear: 2003,
     authors: ["Bertram Achtner", "Jürgen Noffke", "Dietmar Gängler", "Elke Schmidt", "Bo Möller"],
     assignees: ["Carl-Zeiss-Stiftung"],
-    sdSource: "figure-measured",
   },
 
   elements: [

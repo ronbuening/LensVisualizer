@@ -146,9 +146,9 @@ The lens focuses internally. Elements 6 to 9 move toward the image as one unit; 
 | Object to image | Air behind L5 (mm) | Air behind L9 (mm) | Group travel (mm) | Magnification |
 | --------------- | -----------------: | -----------------: | ----------------: | ------------: |
 | Infinity, printed |            4.002 |             18.588 |                 — |             — |
-| 1.28 m, calculated |          4.990 |             17.600 |              0.99 |        −0.018 |
-| 0.69 m, calculated |          5.995 |             16.595 |              1.99 |        −0.036 |
-| 0.50 m, calculated |          7.041 |             15.549 |              3.04 |        −0.056 |
+| 1.28 m, calculated |          4.990 |             17.600 |              0.99 |        0.018× |
+| 0.69 m, calculated |          5.995 |             16.595 |              1.99 |        0.036× |
+| 0.50 m, calculated |          7.041 |             15.549 |              3.04 |        0.056× |
 
 The focal length falls from 20.10 to 19.57 mm over this travel, so the picture widens slightly as the lens focuses closer.
 
@@ -170,7 +170,7 @@ The TV distortion uses the patent's own formula for both the 4:3 and the 16:9 fr
 ## Values Not Printed in the Patent
 
 - **Aperture.** The patent prints no f-number. f/1.5 follows from Zeiss's designation of the lens and from the axial rays drawn in Fig. 5. The iris radius for it is 12.55 mm. Because the iris passes a slightly narrower beam than simple theory gives, a traced edge ray corresponds to f/1.54.
-- **Clear radii.** They are measured on Fig. 5, to about 0.25 mm. With them, about 77 % of the full aperture reaches the picture corner at f/1.5.
+- **Clear radii.** They are measured on Fig. 5, to about 0.25 mm, except that surface 19 is set 0.15 mm above the highest reading so that the f/1.5 axial beam passes. With them, about 77 % of the full aperture reaches the picture corner at f/1.5.
 - **Image plane.** The printed position is kept. The calculated focus lies 0.012 mm behind it.
 
 ## Production Lens
