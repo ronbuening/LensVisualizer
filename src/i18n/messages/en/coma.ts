@@ -37,6 +37,15 @@ export const coma = {
   "coma.spots.range": "RANGE",
   "coma.spots.rmsTitle": "Outermost usable field weighted RMS radius around the traced spot centroid.",
   "coma.spots.rms": "OUTER RMS",
+  /* Encircled-energy radii of the outer spot, and the note that they are ray-traced, without diffraction. The labels have little room. */
+  "coma.spots.ee50Title":
+    "Radius about the spot centroid that holds half of the traced energy at the outermost usable field.",
+  "coma.spots.ee50": "OUTER EE50",
+  "coma.spots.ee80Title":
+    "Radius about the spot centroid that holds 80% of the traced energy at the outermost usable field.",
+  "coma.spots.ee80": "OUTER EE80",
+  "coma.spots.geometric":
+    "RMS and encircled-energy radii are geometric: they count traced rays and leave out diffraction.",
   "coma.spots.tTitleAnnulus": "Outermost usable field tangential span from the annulus-referenced point cloud.",
   "coma.spots.tTitle": "Outermost usable field tangential span from the chief-ray-referenced point cloud.",
   "coma.spots.tSpan": "T SPAN",

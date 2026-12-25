@@ -66,6 +66,11 @@ export function isAnalysisPresentation(value: unknown): value is AnalysisPresent
 export interface LensSlice {
   lensKeyA: string;
   lensKeyB: string;
+  /**
+   * Whether pane B's lens came from the reader or the URL. Until it has, `lensKeyB` is only a placeholder, and entering
+   * comparison replaces it with a lens suggested for pane A.
+   */
+  lensBChosen: boolean;
   selectedConfigurationKey: string;
   /** Teleconverter mounted on the single-lens view and comparison pane A; null = bare lens. */
   teleconverterKeyA: string | null;

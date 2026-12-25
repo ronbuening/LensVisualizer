@@ -32,6 +32,12 @@ export const coma = {
   "coma.spots.range": "範囲",
   "coma.spots.rmsTitle": "有効な最も外側の視野での、スポットの重心まわりの重み付きRMS半径。",
   "coma.spots.rms": "外側のRMS",
+  "coma.spots.ee50Title": "最も外側の有効な像高で、スポット重心を中心に追跡エネルギーの半分を含む半径。",
+  "coma.spots.ee50": "外側 EE50",
+  "coma.spots.ee80Title": "最も外側の有効な像高で、スポット重心を中心に追跡エネルギーの80%を含む半径。",
+  "coma.spots.ee80": "外側 EE80",
+  "coma.spots.geometric":
+    "RMS半径とエンサークルドエネルギー半径は幾何光学的な値です。追跡した光線を数えたもので、回折は含みません。",
   "coma.spots.tTitleAnnulus": "有効な最も外側の視野での、輪帯基準のスポットのタンジェンシャル方向の幅。",
   "coma.spots.tTitle": "有効な最も外側の視野での、主光線基準のスポットのタンジェンシャル方向の幅。",
   "coma.spots.tSpan": "Tの幅",

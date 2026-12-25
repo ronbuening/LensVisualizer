@@ -14,6 +14,7 @@ export const compare = {
   "compare.lensesShown": "표시할 렌즈",
   "compare.both": "둘 다",
   "compare.lens": "렌즈 {side}",
+  "compare.lensActions": "렌즈 {side} 작업",
   "compare.settings": "설정",
   "compare.settingsBoth": "두 렌즈의 설정",
   "compare.eachOwn": "각 렌즈의 값",

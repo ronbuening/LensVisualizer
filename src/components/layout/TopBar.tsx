@@ -32,6 +32,8 @@ interface TopBarProps {
   onOpenAberrationsPrimer: () => void;
   catalogKeys: string[];
   catalogNames: Record<string, string>;
+  /** Lenses opened lately on this device, newest first; the pickers offer them behind a toggle. */
+  recentLensKeys: readonly string[];
   configurationOptions: ReadonlyArray<OpticalConfigurationOption>;
   activeConfigurationKey: string;
   onConfigurationChange: (key: string) => void;
@@ -48,6 +50,8 @@ interface TopBarProps {
   sensorStackB: SensorStackControlState | null;
   onSensorStackChange: (panel: "a" | "b", token: string | null) => void;
 }
+
+const LENS_FILTER = { placeholder: msg("viewer.lensFilter"), noMatches: msg("viewer.lensFilterNone") };
 
 function TopBar({
   theme: t,
@@ -66,6 +70,7 @@ function TopBar({
   onOpenAberrationsPrimer,
   catalogKeys,
   catalogNames,
+  recentLensKeys,
   configurationOptions,
   activeConfigurationKey,
   onConfigurationChange,
@@ -84,6 +89,7 @@ function TopBar({
     () => catalogKeys.map((key) => ({ key, label: catalogNames[key] })),
     [catalogKeys, catalogNames],
   );
+  const recentLenses = useMemo(() => ({ keys: recentLensKeys, label: msg("viewer.recentLenses") }), [recentLensKeys]);
   const selectorStyle = useMemo(() => ({ flex: isWide ? "0 1 280px" : "1 1 0%", minWidth: 0 }), [isWide]);
 
   return (
@@ -104,6 +110,8 @@ function TopBar({
         options={lensOptions}
         onChange={onSwitchLensA}
         style={selectorStyle}
+        filter={LENS_FILTER}
+        recent={recentLenses}
       />
 
       {!comparing && configurationOptions.length > 1 && (
@@ -163,7 +171,6 @@ function TopBar({
             fontSize: 14,
             lineHeight: 1,
             flexShrink: 0,
-            outline: "none",
           }}
         >
           ⇄
@@ -180,6 +187,8 @@ function TopBar({
             options={lensOptions}
             onChange={onSwitchLensB}
             style={selectorStyle}
+            filter={LENS_FILTER}
+            recent={recentLenses}
           />
           <TeleconverterControl
             theme={t}
@@ -215,7 +224,6 @@ function TopBar({
             color: comparing ? t.toggleActiveText : t.selectorText,
             fontFamily: "inherit",
             letterSpacing: "0.08em",
-            outline: "none",
             flexShrink: 0,
             boxShadow: `0 0 6px ${t.sliderAccent}18`,
             transition: "all 0.3s",

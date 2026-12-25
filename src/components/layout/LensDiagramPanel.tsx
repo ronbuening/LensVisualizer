@@ -28,7 +28,8 @@ import useOverlayState from "../hooks/useOverlayState.js";
 import useHeaderHeight from "../hooks/useHeaderHeight.js";
 import useFlashOverlay from "../hooks/useFlashOverlay.js";
 import useSideLayoutDetection from "../hooks/useSideLayoutDetection.js";
-import DiagramHeader from "../controls/DiagramHeader.js";
+import DiagramHeader, { compactReadoutTexts } from "../controls/DiagramHeader.js";
+import { lensDisplaySubtitle } from "../../utils/catalog/lensPatentMetadata.js";
 import PrescriptionExportDialog from "../display/export/PrescriptionExportDialog.js";
 import PanelErrorBoundary from "../errors/PanelErrorBoundary.js";
 import { useLensCtx, useLensDispatch, usePanelCtx, useSliderCtx } from "../../utils/state/LensContext.js";
@@ -322,6 +323,18 @@ function DiagramPanelContent({
       exportOpen && L && simulatedStackIdentity(L) ? buildLens(resolveLensSystemData(lensKey, teleconverterKey)) : L,
     [exportOpen, L, lensKey, teleconverterKey],
   );
+  /* The picture is of the lens on screen, sensor glass included, in the state the sliders hold. */
+  const diagramPicture = useMemo(() => {
+    if (!exportOpen || !L) return undefined;
+    const source = lensDisplaySubtitle(L.source);
+    const readouts = compactReadoutTexts({ L, focusT, zoomT, aberrationT, dynamicEFL, fNumber }).join(" · ");
+    return {
+      find: () => document.getElementById(filterId)?.closest("svg") ?? null,
+      title: L.source.name,
+      lines: [...(source ? [source] : []), readouts],
+      fileStem: lensKey.replace(/[^a-zA-Z0-9_-]/g, "-"),
+    };
+  }, [exportOpen, L, focusT, zoomT, aberrationT, dynamicEFL, fNumber, filterId, lensKey]);
   const analysisClient = useMemo(
     () =>
       L && typeof Worker !== "undefined"
@@ -762,6 +775,7 @@ function DiagramPanelContent({
           isWide={isWide}
           zoomT={zoomT}
           focusT={focusT}
+          diagramPicture={diagramPicture}
           onClose={closeExport}
         />
       ) : null}

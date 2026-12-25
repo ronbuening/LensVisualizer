@@ -40,6 +40,11 @@ export const viewer = {
   "viewer.lens": "LENS",
   "viewer.lensA": "LENS A",
   "viewer.lensB": "LENS B",
+  /* The lens picker's filter box, its empty result, and the toggle that lists the lenses opened lately. The toggle
+     has little room. */
+  "viewer.lensFilter": "Filter lenses",
+  "viewer.lensFilterNone": "No lens matches.",
+  "viewer.recentLenses": "RECENT",
   "viewer.swapLenses": "Swap lenses",
   "viewer.compare": "COMPARE",
   "viewer.exitCompare": "EXIT COMPARE",
@@ -166,7 +171,13 @@ export const viewer = {
   "viewer.overlay.asphere": "Aspheric surface comparison",
   /* Prescription export. File extensions, program names and the license name stay as they are. */
   "viewer.export.open": "export ↓",
-  "viewer.export.title": "Export prescription",
+  "viewer.export.title": "Export",
+  "viewer.export.linkTitle": "Export the prescription or a picture of the diagram",
+  /* A picture of the diagram, offered in the same dialog as the prescription files. */
+  "viewer.export.picture": "DIAGRAM PICTURE",
+  "viewer.export.pictureHelp": "The diagram as it is on screen now, with its rays and overlays.",
+  "viewer.export.pictureUnavailable":
+    "The diagram is not on screen. Close the dialog, bring the diagram back and try again.",
   "viewer.export.loading": "Preparing the export…",
   "viewer.export.failed": "The export could not be prepared. Reload the page and try again.",
   "viewer.export.position": "POSITION",

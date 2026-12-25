@@ -811,6 +811,18 @@ describe("lensReducer", () => {
       expect(next.lens.lensKeyB).toBe("canon_50");
     });
 
+    it("takes the suggested partner only while pane B is a placeholder", () => {
+      state.lens = { ...state.lens, lensKeyA: "nikon_58", lensKeyB: "canon_50" };
+      const enter = { type: ENTER_COMPARE, catalogKeys: CATALOG_KEYS, partnerKey: "zeiss_35" } as const;
+      expect(state.lens.lensBChosen).toBe(false);
+      expect(lensReducer(state, enter).lens.lensKeyB).toBe("zeiss_35");
+
+      const chosen = lensReducer(state, { type: SET_LENS_B, key: "canon_50" });
+      expect(chosen.lens.lensBChosen).toBe(true);
+      expect(lensReducer(chosen, enter).lens.lensKeyB).toBe("canon_50");
+      expect(createInitialState({}, { lensKeyB: "canon_50" }, true, CATALOG_KEYS).lens.lensBChosen).toBe(true);
+    });
+
     it("compares a mounted teleconverter against its own bare host", () => {
       state.lens = { ...state.lens, lensKeyA: "nikon_58", lensKeyB: "canon_50", teleconverterKeyA: "tc_14" };
       const next = lensReducer(state, { type: ENTER_COMPARE, catalogKeys: CATALOG_KEYS });

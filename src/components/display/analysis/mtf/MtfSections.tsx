@@ -12,10 +12,15 @@ import { sentences } from "../../../../i18n/lists.js";
 import { ENGLISH_CONTENT_LANG } from "../../../../i18n/pageLocale.js";
 import { msg } from "../../../../i18n/viewerMsg.js";
 import { assessMtfSupport, formatMtfTolerance } from "../../../../optics/mtf.js";
-import { formatFNumber, prepareRuntimeState, stopInnerBlockedSemiDiameter } from "../../../../optics/optics.js";
+import {
+  formatFNumber,
+  isFiniteOnlyFocus,
+  prepareRuntimeState,
+  stopInnerBlockedSemiDiameter,
+} from "../../../../optics/optics.js";
 import { publishedFocusStations, publishedZoomStations } from "../../../../optics/publishedStations.js";
 import { LensDispatchContext, LensStateContext } from "../../../../utils/state/LensContext.js";
-import { SET_PATENT_STATION } from "../../../../utils/state/lensReducer.js";
+import { SET_FOCUS_T, SET_PATENT_STATION, SET_SHARED_FOCUS_T } from "../../../../utils/state/lensReducer.js";
 import { mtfErrorText, mtfLimitationText, mtfNoteText, mtfNotesText } from "./mtfNoteText.js";
 import { MTF_PLANE_LABEL, mtfShiftLabel, mtfSweepLabel, mtfVignettedLabel } from "./mtfPresentation.js";
 import type { MtfProgress } from "../../../hooks/mtfWorkerClient.js";
@@ -119,7 +124,7 @@ export function MtfLensHeader({ model, t }: MtfSectionProps) {
 }
 
 /** Progress, errors and the numerical-limits note for the main result, its comparison and any sweep. */
-export function MtfStatus({ model, t }: MtfSectionProps) {
+export function MtfStatus({ model, t, diagnosticToggle = true }: MtfSectionProps & { diagnosticToggle?: boolean }) {
   const {
     view,
     isSweep,
@@ -197,6 +202,10 @@ export function MtfStatus({ model, t }: MtfSectionProps) {
       {view !== "zoom" && !support.available ? (
         <AnalysisEmptyState t={t}>
           <span role="status">{mtfNotesText(support.message)}</span>
+          {/* A finite-only lens has no infinity to return to. */}
+          {support.message.some(({ code }) => INFINITY_FOCUS_FIXES.has(code)) && !isFiniteOnlyFocus(model.L) ? (
+            <InfinityFocusButton t={t} />
+          ) : null}
         </AnalysisEmptyState>
       ) : view !== "zoom" && error ? (
         <p role="alert">{mtfErrorText(error)}</p>
@@ -217,10 +226,17 @@ export function MtfStatus({ model, t }: MtfSectionProps) {
                   msg("mtf.limits.meaning", { tolerance: formatMtfTolerance() }),
                 ])}
               </p>
-              <label style={{ cursor: "pointer" }}>
-                <input type="checkbox" checked={diagnostic} onChange={(event) => setDiagnostic(event.target.checked)} />
-                <span>{msg("mtf.limits.diagnostic")}</span>
-              </label>
+              {/* The comparison workspace offers one toggle for both lenses in its settings. */}
+              {diagnosticToggle ? (
+                <label style={{ cursor: "pointer" }}>
+                  <input
+                    type="checkbox"
+                    checked={diagnostic}
+                    onChange={(event) => setDiagnostic(event.target.checked)}
+                  />
+                  <span>{msg("mtf.limits.diagnostic")}</span>
+                </label>
+              ) : null}
             </div>
           ) : null}
           {displayStale ? <p role="status">{msg("mtf.progress.previous")}</p> : null}
@@ -230,8 +246,16 @@ export function MtfStatus({ model, t }: MtfSectionProps) {
   );
 }
 
+interface MtfModelActionsProps extends MtfSectionProps {
+  /** One button with a menu, for a comparison column's header. */
+  variant?: "row" | "menu";
+  menuLabel?: string;
+  /** False where the link to the shared settings is offered once for both lenses. */
+  link?: boolean;
+}
+
 /** Copy and export for one lens's chart. */
-export function MtfModelActions({ model, t }: MtfSectionProps) {
+export function MtfModelActions({ model, t, variant, menuLabel, link = true }: MtfModelActionsProps) {
   const {
     L,
     preparedState,
@@ -273,8 +297,10 @@ export function MtfModelActions({ model, t }: MtfSectionProps) {
       comparison={preferences.advanced ? comparisonShown : comparisonValues}
       comparisonFNumber={comparisonFNumber}
       diffractionLimit={preferences.diffractionLimit && model.options.method === "diffraction"}
-      getMtfLink={() => buildMtfLink(window.location.href, preferences)}
+      getMtfLink={link ? () => buildMtfLink(window.location.href, preferences) : undefined}
       chartRef={chartRef}
+      variant={variant}
+      menuLabel={menuLabel}
       view={view}
       frequencyField={preferences.frequencyField}
       exportComparison={comparisonShown}
@@ -470,6 +496,40 @@ export function MtfAssumptions({ model, t }: MtfSectionProps) {
       </ul>
       <p>{msg("mtf.assumptions.focus")}</p>
     </details>
+  );
+}
+
+/* Reasons an infinity-capable lens has no chart only because the focus slider is away from infinity. */
+const INFINITY_FOCUS_FIXES: ReadonlySet<string> = new Set(["documented-station-required", "folded-finite-distance"]);
+
+/**
+ * Puts the focus slider back at infinity, where the chart is available: the lens's own slider, or the shared one in
+ * comparison, which moves both lenses. Absent where the tab is shown without a viewer around it.
+ */
+function InfinityFocusButton({ t }: { t: Theme }) {
+  const viewer = useContext(LensStateContext);
+  const dispatch = useContext(LensDispatchContext);
+  if (!viewer || !dispatch) return null;
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        dispatch({ type: viewer.state.lens.comparing ? SET_SHARED_FOCUS_T : SET_FOCUS_T, value: 0 });
+        viewer.updateURLWithSliders();
+      }}
+      style={{
+        display: "block",
+        marginTop: 8,
+        background: "none",
+        border: `1px solid ${t.muted}`,
+        color: t.value,
+        font: "inherit",
+        cursor: "pointer",
+        padding: "3px 8px",
+      }}
+    >
+      {msg("mtf.focusInfinity")}
+    </button>
   );
 }
 

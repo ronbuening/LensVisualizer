@@ -23,6 +23,7 @@ import { ARTICLE_CONTENT, ARTICLES, HOMEPAGE_ARTICLES } from "../../../src/utils
 import { CATALOG_KEYS, COMPARISON_CATALOG_KEYS, LENS_CATALOG } from "../../../src/utils/catalog/lensCatalog.js";
 import { lensDisplaySubtitle } from "../../../src/utils/catalog/lensPatentMetadata.js";
 import { espacenetPatentUrl } from "../../../src/utils/catalog/patentCatalog.js";
+import { RECENT_LENSES_KEY } from "../../../src/utils/state/recentLenses.js";
 import { clearBrowserState, installMatchMediaMock, renderPage } from "../../testUtils.js";
 
 vi.mock("../../../src/components/SEOHead.js", () => ({
@@ -110,6 +111,24 @@ describe("static page renders", () => {
     const hcToggle = screen.getByRole("button", { name: /HC/i, pressed: false });
     fireEvent.click(hcToggle);
     expect(screen.getByRole("button", { name: /HC/i, pressed: true })).toBeTruthy();
+  });
+
+  it("lists the lenses this browser opened recently on the homepage, and forgets them on request", () => {
+    renderRoutes("/", <HomePage />);
+    expect(screen.queryByRole("navigation", { name: "Lenses you opened recently" })).toBeNull();
+    cleanup();
+
+    const lensKey = CATALOG_KEYS[0];
+    localStorage.setItem(RECENT_LENSES_KEY, JSON.stringify([lensKey, "no-longer-in-the-catalog"]));
+    renderRoutes("/", <HomePage />);
+    const viewed = screen.getByRole("navigation", { name: "Lenses you opened recently" });
+    const links = within(viewed).getAllByRole("link");
+    expect(links.map((link) => link.getAttribute("href"))).toEqual([`/lens/${lensKey}/`]);
+    expect(links[0].textContent).toBe(LENS_SUMMARIES[lensKey].name);
+
+    fireEvent.click(within(viewed).getByRole("button", { name: "Clear" }));
+    expect(screen.queryByRole("navigation", { name: "Lenses you opened recently" })).toBeNull();
+    expect(localStorage.getItem(RECENT_LENSES_KEY)).toBeNull();
   });
 
   it.each(legacyMtfQueries)("redirects legacy lens queries with $label MTF settings", async ({ query, carried }) => {

@@ -178,6 +178,50 @@ describe("PrescriptionExportDialog", () => {
     expect(await screen.findByText("Copy unavailable in this browser")).toBeTruthy();
   });
 
+  it("downloads the diagram on screen as a captioned picture, and says so when it is not there", async () => {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    /* A zoomed diagram: the picture must keep the window, not the full extent. */
+    svg.setAttribute("viewBox", "100 20 540 161");
+    svg.innerHTML = '<path id="element-1" d="M0 0L1 1"/>';
+    let mounted: SVGSVGElement | null = svg;
+    const L = runtimeLens(singletFile());
+    render(
+      <PrescriptionExportDialog
+        L={L}
+        theme={themes.light}
+        isWide
+        zoomT={0}
+        focusT={0}
+        diagramPicture={{
+          find: () => mounted,
+          title: "Lens <A> & B",
+          lines: ["US 1,234,567, Example 1", "∞ · f/2.8 · EFL 50.0"],
+          fileStem: "lens-a",
+        }}
+        onClose={onClose}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Download .svg" }));
+    await waitFor(() => expect(downloadBlob).toHaveBeenCalledTimes(1));
+    const [blob, fileName] = vi.mocked(downloadBlob).mock.calls[0];
+    expect(fileName).toMatch(/^lens-a-diagram-\d{4}-\d{2}-\d{2}\.svg$/);
+    const text = await blob.text();
+    expect(text).toContain('viewBox="100 20 540 161"><path id="element-1" d="M0 0L1 1"></path></svg>');
+    expect(text).toContain(`fill="${themes.light.bg}"`);
+    expect(text).toContain(">Lens &lt;A&gt; &amp; B</text>");
+    expect(text).toContain(">∞ · f/2.8 · EFL 50.0</text>");
+    expect(text).toContain("Surface &amp; Stop · http://localhost");
+    /* The whole picture stays well-formed XML with the caption below the diagram. */
+    const parsed = new DOMParser().parseFromString(text, "image/svg+xml");
+    expect(parsed.querySelector("parsererror")).toBeNull();
+    expect(Number(parsed.documentElement.getAttribute("height"))).toBeGreaterThan((161 / 540) * 1168);
+
+    mounted = null;
+    fireEvent.click(screen.getByRole("button", { name: "Download .png" }));
+    expect(await screen.findByText(/^The diagram is not on screen\./)).toBeTruthy();
+    expect(downloadBlob).toHaveBeenCalledTimes(1);
+  });
+
   it("keeps Escape from reaching what lies behind it", async () => {
     const behind = vi.fn();
     document.addEventListener("keydown", behind);

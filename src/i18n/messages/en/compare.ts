@@ -16,6 +16,8 @@ export const compare = {
   "compare.lensesShown": "Lenses shown",
   "compare.both": "Both",
   "compare.lens": "Lens {side}",
+  /* Names the small menu button in a lens's column header: copy or export that lens's result. */
+  "compare.lensActions": "Lens {side} actions",
   "compare.settings": "Settings",
   "compare.settingsBoth": "Settings for both lenses",
   "compare.eachOwn": "each lens's own",

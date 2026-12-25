@@ -1,0 +1,1 @@
+Added SVG and PNG downloads of the lens diagram, with a caption, to the export dialog

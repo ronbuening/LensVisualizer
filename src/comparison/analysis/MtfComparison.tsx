@@ -7,10 +7,11 @@
  * presentation changes (`COMPARISON_ANALYSIS_PLAN.md`, Constraints).
  */
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useContext, useMemo, useState, type ReactNode } from "react";
 import { AnalysisNotice } from "../../components/layout/lensDiagram/AnalysisDrawerContent.js";
 import { unionDomains } from "../../components/display/analysis/charts/chartMath.js";
 import { mtfChartDomain } from "../../components/display/analysis/mtf/mtfChartSeries.js";
+import { MtfCopyLinkButton } from "../../components/display/analysis/mtf/MtfActions.js";
 import MtfControls from "../../components/display/analysis/mtf/MtfControls.js";
 import MtfDataWarning, {
   MtfWarningCover,
@@ -41,7 +42,8 @@ import type { MtfNote } from "../../types/mtf.js";
 import { msg } from "../../i18n/viewerMsg.js";
 import type { ComparisonSide } from "./comparisonAnalysisStore.js";
 import type { ComparisonLensColumn, ComparisonTabProps } from "./comparisonTabs.js";
-import ComparisonTabFrame, { type ComparisonRow } from "./ComparisonTabFrame.js";
+import ComparisonTabFrame, { ComparisonFrameLayoutContext, type ComparisonRow } from "./ComparisonTabFrame.js";
+import { buildMtfLink } from "../../utils/state/mtfUrlState.js";
 
 /** Where the reader's pointer is, in the x units of the chart it is over. */
 interface LinkedCrosshair {
@@ -92,6 +94,20 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
         ),
       )
     : null;
+  const stacked = useContext(ComparisonFrameLayoutContext) === "stacked";
+  /* Each model still drops its diagnostic estimates when its own request changes; the one toggle sets both, and
+     reads as on only while every lens with a current chart shows them. */
+  const diagnosable = lenses.filter(({ column, model }) => !column.session.guard && model.shown && !model.displayStale);
+  const lensActions = ({ column, model }: (typeof lenses)[number]) =>
+    column.session.guard ? null : (
+      <MtfModelActions
+        model={model}
+        t={t}
+        variant="menu"
+        menuLabel={msg("compare.lensActions", { side: column.side.toUpperCase() })}
+        link={false}
+      />
+    );
   const onCrosshair = (side: ComparisonSide) => (x: number | null) =>
     setCrosshair((current) => (x === null ? (current?.side === side ? null : current) : { side, x }));
 
@@ -112,7 +128,7 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
       ) : (
         <>
           <MtfLensHeader model={model} t={t} />
-          <MtfStatus model={model} t={t} />
+          <MtfStatus model={model} t={t} diagnosticToggle={false} />
         </>
       )}
     </>
@@ -200,7 +216,8 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
   const rows: ComparisonRow[] = [
     { id: "state", a: state(lenses[0]), b: state(lenses[1]) },
     ...(overlayModel ? overlayRows : [sideBySideChart]),
-    row("actions", ({ model }) => <MtfModelActions model={model} t={t} />),
+    /* Without column headers, each lens's copy and export stay in a row of their own. */
+    ...(stacked ? [row("actions", ({ model }) => <MtfModelActions model={model} t={t} link={false} />)] : []),
     row("details", ({ model }) => (
       <MtfWarningCover {...warningProps(model)}>
         <MtfDetails model={model} t={t} />
@@ -215,6 +232,7 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
       b={b}
       rows={rows}
       dimWhenHeld
+      headerActions={stacked ? undefined : { a: lensActions(lenses[0]), b: lensActions(lenses[1]) }}
       cellStyle={{ color: t.value, fontSize: 12 }}
       controls={
         <div style={{ color: t.value, fontSize: 12 }}>
@@ -237,12 +255,25 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
             result={modelA.shown ?? modelB.shown}
             isZoom={shared.zoomSweepAvailable}
           />
-          {overlayModel ? null : (
-            <label style={{ display: "inline-flex", alignItems: "center", gap: 4, color: t.muted, cursor: "pointer" }}>
-              <input type="checkbox" checked={sharedAxes} onChange={(event) => setSharedAxes(event.target.checked)} />
-              <span>{msg("compare.mtf.sharedAxes")}</span>
-            </label>
-          )}
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "4px 14px", color: t.muted }}>
+            {overlayModel ? null : (
+              <label style={{ display: "inline-flex", alignItems: "center", gap: 4, cursor: "pointer" }}>
+                <input type="checkbox" checked={sharedAxes} onChange={(event) => setSharedAxes(event.target.checked)} />
+                <span>{msg("compare.mtf.sharedAxes")}</span>
+              </label>
+            )}
+            {diagnosable.length > 0 ? (
+              <label style={{ display: "inline-flex", alignItems: "center", gap: 4, cursor: "pointer" }}>
+                <input
+                  type="checkbox"
+                  checked={diagnosable.every(({ model }) => model.diagnostic)}
+                  onChange={(event) => diagnosable.forEach(({ model }) => model.setDiagnostic(event.target.checked))}
+                />
+                <span>{msg("mtf.limits.diagnostic")}</span>
+              </label>
+            ) : null}
+            <MtfCopyLinkButton getLink={() => buildMtfLink(window.location.href, modelA.preferences)} t={t} />
+          </div>
           {presentation === "overlay" && !overlayModel ? (
             <span role="note" style={{ color: t.muted }}>
               {msg("compare.mtf.sweepsSideBySide")}

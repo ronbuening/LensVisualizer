@@ -268,6 +268,7 @@ export const mtf = {
   "mtf.exportPngFailed": "このブラウザーではPNGを書き出せません。SVGをお試しください。",
   "mtf.exportStale": "前の設定での結果です。値を更新しているため、CSVのコピーとファイルの書き出しはできません。",
   "mtf.noResult": "現在のMTFの結果がありません。",
+  "mtf.focusInfinity": "∞に合わせる",
   "mtf.updating": "現在の設定での値に更新しています。",
   "mtf.acknowledgeFirst": "値をコピーまたは書き出すには、データに関する注意を確認してください。",
   "mtf.zoomLimitations": "ズーム位置ごとの制限",

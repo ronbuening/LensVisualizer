@@ -306,6 +306,8 @@ export const mtf = {
   "mtf.exportPngFailed": "PNG export unavailable in this browser. Try SVG.",
   "mtf.exportStale": "Previous settings: values are updating. CSV export is disabled. Downloads are disabled.",
   "mtf.noResult": "No current MTF result.",
+  /* A button under the note that MTF needs infinity focus; it moves the focus slider there. */
+  "mtf.focusInfinity": "Focus at ∞",
   "mtf.updating": "Values are updating for the current settings.",
   "mtf.acknowledgeFirst": "Acknowledge the data warning to copy or export values.",
   /* Details under the chart. */

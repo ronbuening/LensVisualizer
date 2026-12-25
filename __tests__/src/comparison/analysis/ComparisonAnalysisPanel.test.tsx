@@ -306,7 +306,23 @@ describe("ComparisonAnalysisPanel", () => {
     const curves = [...overlay()!.querySelectorAll('[data-testid="mtf-overlay-curve"]')];
     expect(new Set(curves.map((curve) => curve.getAttribute("data-lens")))).toEqual(new Set(["a", "b"]));
     expect(screen.queryByRole("checkbox", { name: "Shared axes" })).toBeNull();
-    expect(screen.getAllByRole("button", { name: "Copy CSV" })).toHaveLength(2);
+    /* What stays per lens is a menu in each column header; the link and the diagnostics toggle exist once. */
+    const menus = screen.getAllByRole("button", { name: /^Lens [AB] actions$/ });
+    expect(menus).toHaveLength(2);
+    expect(screen.queryByRole("button", { name: "Copy CSV" })).toBeNull();
+    fireEvent.click(menus[1]);
+    expect(screen.getAllByRole("menuitem").map((item) => item.textContent)).toEqual([
+      "Copy CSV",
+      "CSV — this view",
+      "CSV — all sampled values",
+      "SVG",
+      "PNG",
+    ]);
+    expect(screen.getAllByRole("button", { name: "Copy MTF link" })).toHaveLength(1);
+    const diagnostics = screen.getByRole<HTMLInputElement>("checkbox", { name: /^Show diagnostic estimates/ });
+    expect(diagnostics.checked).toBe(false);
+    fireEvent.click(diagnostics);
+    expect(diagnostics.checked).toBe(true);
   });
 
   it("shows the Summary tab as one scorecard and leaves a finite-only lens's heavier rows empty", () => {

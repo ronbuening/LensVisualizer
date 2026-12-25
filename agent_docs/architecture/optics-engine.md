@@ -2312,7 +2312,10 @@ and pupil samples across its diagnostics. Pupil samples are aimed at the real st
 a sample's `clipped` means vignetted and `unaimedReason` names an unaimed one, which every result counts separately.
 A whole annulus pair centres obstructed-stop coma at its mean landing. Folded fan and spot counts report
 obstructed and off-path rays separately from clipped rays, and fan lines break at missing samples. The annular
-fan derives its odd and even components from a matched equal-radius pair. The Coma tab reuses the context's
+fan derives its odd and even components from a matched equal-radius pair. A point-cloud field's centroid, RMS
+radius and the radii enclosing 50 % and 80 % of its traced energy come from `computeSpotMetrics`
+(`analysis/aberration/spotMetrics.ts`): geometric, weighted by each ray's pupil area, and null below ten usable
+rays. The tab prints the two enclosed-energy radii for the outer field on sequential lenses only. The Coma tab reuses the context's
 request for default sampling. A custom detail field creates a distinct request using the supplied apertures and field,
 with the detail fraction retained in the memo dependencies. Standalone calls preserve supplied
 surface positions with `stateWithZ`. Every centered family consumes requests.

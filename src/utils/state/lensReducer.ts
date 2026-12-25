@@ -144,6 +144,7 @@ export function createInitialState(
     lens: {
       lensKeyA,
       lensKeyB: urlState.lensKeyB || catalogKeys[Math.min(1, catalogKeys.length - 1)],
+      lensBChosen: Boolean(urlState.lensKeyB),
       selectedConfigurationKey: urlState.configurationKey ?? lensKeyA,
       teleconverterKeyA: (urlState.comparing ? urlState.teleconverterKeyA : urlState.teleconverterKey) ?? null,
       teleconverterKeyB: (urlState.comparing ? urlState.teleconverterKeyB : null) ?? null,
@@ -277,7 +278,7 @@ export default function lensReducer(state: LensState, action: LensAction): LensS
     case SET_LENS_B:
       return {
         ...state,
-        lens: { ...state.lens, lensKeyB: action.key, teleconverterKeyB: null, sensorStackB: null },
+        lens: { ...state.lens, lensKeyB: action.key, lensBChosen: true, teleconverterKeyB: null, sensorStackB: null },
         panels: { ...state.panels, selectedElementIdB: null },
       };
     case SET_OPTICAL_CONFIGURATION:
@@ -317,6 +318,8 @@ export default function lensReducer(state: LensState, action: LensAction): LensS
           ...state.lens,
           lensKeyA: state.lens.lensKeyB,
           lensKeyB: state.lens.lensKeyA,
+          /* Pane B now holds the lens the reader had in pane A. */
+          lensBChosen: true,
           selectedConfigurationKey: state.lens.lensKeyB,
           teleconverterKeyA: state.lens.teleconverterKeyB,
           teleconverterKeyB: state.lens.teleconverterKeyA,

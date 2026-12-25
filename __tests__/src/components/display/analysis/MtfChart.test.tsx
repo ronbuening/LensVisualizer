@@ -34,7 +34,8 @@ import {
 import { mtfSweepPointStatus } from "../../../../../src/components/display/analysis/mtf/mtfPresentation.js";
 import { mtfCsv } from "../../../../../src/components/display/analysis/mtf/mtfCsv.js";
 import { buildMtfSvg } from "../../../../../src/components/display/analysis/mtf/mtfExportImage.js";
-import { mtfPngBlob, snapshotMtfChart } from "../../../../../src/components/display/analysis/mtf/mtfDownload.js";
+import { snapshotMtfChart } from "../../../../../src/components/display/analysis/mtf/mtfDownload.js";
+import { svgPngBlob } from "../../../../../src/utils/svgExport.js";
 import { downloadBlob } from "../../../../../src/utils/downloadBlob.js";
 
 const syntheticResult = syntheticMtfResult;
@@ -929,15 +930,15 @@ describe("MTF export builders", () => {
     const png = new Blob(["stub"], { type: "image/png" });
     const toBlob = vi.spyOn(HTMLCanvasElement.prototype, "toBlob").mockImplementation((callback) => callback(png));
     const image = { svg: "<svg/>", width: 100, height: 50 };
-    expect(await mtfPngBlob(image)).toBe(png);
+    expect(await svgPngBlob(image)).toBe(png);
     const canvas = getContext.mock.instances[0] as HTMLCanvasElement;
     expect([canvas.width, canvas.height]).toEqual([200, 100]);
     expect(drawImage).toHaveBeenCalledWith(expect.anything(), 0, 0, 200, 100);
     expect(toBlob).toHaveBeenCalledWith(expect.any(Function), "image/png");
     getContext.mockReturnValueOnce(null);
-    await expect(mtfPngBlob(image)).rejects.toThrow("Canvas unavailable");
+    await expect(svgPngBlob(image)).rejects.toThrow("Canvas unavailable");
     toBlob.mockImplementationOnce((callback) => callback(null));
-    await expect(mtfPngBlob(image)).rejects.toThrow("PNG encoding unavailable");
+    await expect(svgPngBlob(image)).rejects.toThrow("PNG encoding unavailable");
     expect(revokeObjectURL).toHaveBeenCalledTimes(3);
   });
 });

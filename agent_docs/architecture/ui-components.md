@@ -14,10 +14,16 @@ covered by [`viewer-and-diagram.md`](viewer-and-diagram.md).
 
 - `src/components/search/CatalogSearchBox.tsx` navigates an exact lens-name/patent/author hit straight to its page and
   sends every other query to `/search?q=`. The homepage mounts it below the hero; `PageNavBar` and the viewer's
-  `BreadcrumbBar` provide a persistent Search link on every other route.
+  `BreadcrumbBar` provide a persistent Search link on every other route. `/search` focuses the box when it opens
+  without a query. The homepage suggestions stay a list of links: the arrow keys move focus through them and back to
+  the box, and a typed character returns there.
 - `SidebarLayout` is a sticky column on wide viewports (>= 1200 px) and stacks above the content on narrow ones; the
   stacked layout is the SSR/first-render default so crawlers see the links.
 - Maker, mount, format, and teleconverter indexes use `LinkListSidebar` for in-page jumps to their displayed entries.
+- `LensSelector` moves focus into its open panel and takes arrow keys, Enter and Escape there. Given a `filter` it puts
+  a filter box above the list, matched with the catalog search's lens-name rules (`src/utils/catalog/searchText.ts`, which
+  stays free of the search index so the control does not load it); given `recent` it adds a toggle that lists those
+  keys. The viewer's lens pickers pass both.
 - `DropdownPanel` (used by `LensSelector`) and `HelpTooltipButton` render through portals with viewport positioning and
   Escape handling; reuse them instead of adding inline dropdowns. `HelpTooltipButton` opens on mouse hover only (pointer
   events), so a tap's compatibility `mouseenter` cannot open it before the tap's click toggles it.

@@ -7,6 +7,7 @@ import { prepareRuntimeState } from "../../../../../src/optics/optics.js";
 import { CATALOG_CONSTRUCTION_FIXTURES } from "../../../optics/constructionFixtures.js";
 import { build } from "../../../optics/testLensFixtures.js";
 import ComaPreviewGrid from "../../../../../src/components/display/analysis/ComaPreviewGrid.js";
+import ComaPreviewSection from "../../../../../src/components/display/analysis/aberrations/ComaPreviewSection.js";
 import type {
   ComaPointCloudPreviewResult,
   ComaPreviewResult,
@@ -235,6 +236,8 @@ function pointCloudResult(): ComaPointCloudPreviewResult {
         centroidSagittalImageHeight: 0,
         rmsRadiusMm: 0.03,
         rmsRadiusUm: 30,
+        ee50RadiusUm: null,
+        ee80RadiusUm: null,
         tangentialSpanMm: 0.2,
         tangentialSpanUm: 200,
         sagittalSpanMm: 0.08,
@@ -265,6 +268,8 @@ function pointCloudResult(): ComaPointCloudPreviewResult {
         centroidSagittalImageHeight: 0.01,
         rmsRadiusMm: 0.05,
         rmsRadiusUm: 50,
+        ee50RadiusUm: null,
+        ee80RadiusUm: null,
         tangentialSpanMm: 0.4,
         tangentialSpanUm: 400,
         sagittalSpanMm: 0.1,
@@ -295,6 +300,8 @@ function pointCloudResult(): ComaPointCloudPreviewResult {
         centroidSagittalImageHeight: 0,
         rmsRadiusMm: 0,
         rmsRadiusUm: 0,
+        ee50RadiusUm: null,
+        ee80RadiusUm: null,
         tangentialSpanMm: 0,
         tangentialSpanUm: 0,
         sagittalSpanMm: 0,
@@ -325,6 +332,8 @@ function pointCloudResult(): ComaPointCloudPreviewResult {
         centroidSagittalImageHeight: 0.01,
         rmsRadiusMm: 0.04,
         rmsRadiusUm: 40,
+        ee50RadiusUm: null,
+        ee80RadiusUm: null,
         tangentialSpanMm: 0.1,
         tangentialSpanUm: 100,
         sagittalSpanMm: 0.2,
@@ -413,6 +422,33 @@ describe("ComaPreviewGrid", () => {
     render(<ComaPreviewGrid result={pointCloudResult()} t={theme} mode="pointCloud" />);
 
     expect(screen.getByText("Insufficient data")).toBeTruthy();
+  });
+});
+
+describe("ComaPreviewSection", () => {
+  it("prints the outer spot's enclosed-energy radii as geometric values, and not where the lens withholds them", () => {
+    const result = pointCloudResult();
+    const outer = result.fields[result.fields.length - 1];
+    expect(outer.usable).toBe(true);
+    Object.assign(outer, { ee50RadiusUm: 5.2, ee80RadiusUm: 8.6 });
+    const section = (encircledEnergy?: boolean) => (
+      <ComaPreviewSection
+        result={result}
+        encircledEnergy={encircledEnergy}
+        expanded
+        onToggle={() => {}}
+        theme={theme}
+      />
+    );
+    const { rerender } = render(section());
+    expect(screen.getByText("OUTER EE50").nextSibling?.textContent).toBe("5.20 µm");
+    expect(screen.getByText("OUTER EE80").nextSibling?.textContent).toBe("8.60 µm");
+    expect(screen.getByText(/^RMS and encircled-energy radii are geometric/)).toBeTruthy();
+
+    rerender(section(false));
+    expect(screen.getByText("OUTER RMS")).toBeTruthy();
+    expect(screen.queryByText("OUTER EE50")).toBeNull();
+    expect(screen.queryByText(/encircled-energy radii are geometric/)).toBeNull();
   });
 });
 

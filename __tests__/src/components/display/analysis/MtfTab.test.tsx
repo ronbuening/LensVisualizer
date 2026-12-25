@@ -1159,6 +1159,39 @@ describe("MTF chart", () => {
     },
   );
 
+  it.each([false, true])(
+    "offers infinity focus where the chart needs it, on the slider the view uses (comparing=%s)",
+    (comparing) => {
+      const viewerState = makeTestLensState({ lens: { comparing } });
+      const dispatch = vi.fn();
+      const updateURLWithSliders = vi.fn();
+      stubWorker({ resultForJob: () => diagnostics });
+      const tab = (focusT: number) => (
+        <MtfTab
+          L={L}
+          t={mockTheme}
+          preparedState={prepareRuntimeState(L, focusT, 0)}
+          currentEPSD={1}
+          currentPhysStopSD={1}
+        />
+      );
+      /* Shown without a viewer, the note has no slider to move. */
+      const bare = render(tab(0.5));
+      expect(screen.getByRole("status").textContent).toMatch(/^Finite MTF requires/);
+      expect(screen.queryByRole("button", { name: "Focus at ∞" })).toBeNull();
+      bare.unmount();
+
+      render(
+        <LensStateContext.Provider value={{ state: viewerState, theme: mockTheme, isWide: true, updateURLWithSliders }}>
+          <LensDispatchContext.Provider value={dispatch}>{tab(0.5)}</LensDispatchContext.Provider>
+        </LensStateContext.Provider>,
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Focus at ∞" }));
+      expect(dispatch).toHaveBeenCalledWith({ type: comparing ? "SET_SHARED_FOCUS_T" : "SET_FOCUS_T", value: 0 });
+      expect(updateURLWithSliders).toHaveBeenCalledTimes(1);
+    },
+  );
+
   it("shows the comparison's own focus and unavailable field diagnostics", async () => {
     const comparison: MtfResult = {
       ...diagnostics,

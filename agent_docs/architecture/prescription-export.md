@@ -15,6 +15,7 @@ Complete files: `agent_docs/prescription-export/samples/`. Writers: `src/optics/
 | `display/export/PrescriptionExportDialog.tsx` | The dialog, centred on a wide screen and a bottom sheet below 900 px |
 | `display/export/usePrescriptionExport.ts` | The choices and the files they stand for; `packDownload` makes the download |
 | `display/export/exportText.ts` | Words for formats, positions, refusal codes and note codes |
+| `display/export/diagramImage.ts` | The dialog's diagram picture: the rendered SVG with a background and a caption |
 | `src/utils/storedZip.ts`, `src/utils/downloadBlob.ts` | Zip without compression or a dependency; hand a file to the reader |
 
 - The title row is the only per-lens row on desktop, on phones and in both comparison panes. Each pane exports its own
@@ -29,6 +30,11 @@ Complete files: `agent_docs/prescription-export/samples/`. Writers: `src/optics/
   off at first, because such a `.zmx` opens correctly only where the reader has installed the catalog.
 - One file downloads as it is and several as a zip. Lens files have no text type, because some phones rename a
   `text/plain` `.zmx` to `.txt`.
+- The dialog's first group downloads a picture of the diagram as SVG or PNG. It copies the markup of the diagram on
+  screen, found through the panel's `filterId`, so it shows that panel's lens with any sensor glass, at the sliders'
+  state, with the rays and overlays switched on; the position and format below do not apply to it. The caption follows
+  the page's language, like the MTF picture's, and both pictures share `src/utils/svgExport.ts`. The zoom mode hides the
+  title row, so a zoomed diagram cannot be exported yet.
 - The dialog keeps Escape to itself. The analysis drawer and the diagram's zoom mode listen for it on the document.
 - Every lens format says it has not been checked in its program. Remove a program's `unchecked` text in
   `exportText.ts` only after a file has been opened there.

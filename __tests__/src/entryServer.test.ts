@@ -27,6 +27,7 @@ import {
   SOCIAL_IMAGE_TYPE,
   SOCIAL_IMAGE_URL,
   SOCIAL_IMAGE_WIDTH,
+  lensTitleName,
 } from "../../src/utils/catalog/lensMetadata.js";
 
 /* ── Fixtures (dynamic, drawn from real catalog) ── */
@@ -281,9 +282,9 @@ describe("SSR render — patents index", () => {
 /* ── Lens page ── */
 
 describe("SSR render — lens page /lens/:slug", () => {
-  it("title contains the lens name", () => {
+  it("title contains the lens name, with its maker in natural case", () => {
     const { helmet } = render(`/lens/${TEST_LENS_SLUG}`);
-    expect(helmet.title.toString()).toContain(TEST_LENS.name);
+    expect(helmet.title.toString()).toContain(lensTitleName(TEST_LENS));
   });
 
   it("canonical contains the lens slug", () => {

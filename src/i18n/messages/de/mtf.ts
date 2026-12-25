@@ -297,6 +297,7 @@ export const mtf = {
   "mtf.exportStale":
     "Vorherige Einstellungen: Die Werte werden aktualisiert. CSV-Export und Herunterladen sind deaktiviert.",
   "mtf.noResult": "Kein aktuelles MTF-Ergebnis.",
+  "mtf.focusInfinity": "Auf ∞ fokussieren",
   "mtf.updating": "Die Werte werden für die aktuellen Einstellungen aktualisiert.",
   "mtf.acknowledgeFirst": "Zum Kopieren oder Exportieren der Werte zuerst die Datenwarnung bestätigen.",
   "mtf.zoomLimitations": "Einschränkungen je Zoomstellung",

@@ -44,6 +44,16 @@ Single-lens mode keeps the fallback path where `useLensComputation` builds from 
 Both panes' prescriptions are fetched before the comparison view names them: the compare route preloads the pair, and
 a pane switch or entering comparison waits in `useAfterLensLoad` (`routing-and-content.md`, Prescription Loading).
 
+## Pane B On Entry
+
+`compareEntryLensB` (`comparisonReducer.ts`) decides the lens pane B opens with, for both the reducer and the toggle
+that has to load it first. A mounted converter or simulated camera is compared against its own bare lens. Otherwise,
+until the reader or the URL has named a lens for pane B (`LensSlice.lensBChosen`), it is the lens
+`suggestComparisonPartner` (`src/utils/catalog/comparisonPartner.ts`) picks from the lens summaries: same image
+format and kind, then nearest focal length, aperture and patent year. The focal length is the marketed one; a lens
+with none (a patent design, a historical reconstruction) is matched by `focalLengthDesign`, which the summaries carry
+for those lenses alone.
+
 ## Shared Slider Flow
 
 Shared sliders represent a normalized comparison control surface. `comparisonSliders.ts` maps shared positions into each
@@ -127,7 +137,11 @@ in its own column while the other lens keeps its tab.
 
 A tab registered in `COMPARISON_TABS` lays out both lenses itself. MTF is the first: its settings render once in the
 frame's settings band, offering only what both lenses support (the zoom sweep when both are zooms, the comparison
-f-numbers both can reach). Its rows are lens state, chart, actions, details and assumptions. With Shared axes on
+f-numbers both can reach), with one diagnostic-estimates toggle that sets both lenses and one Copy MTF link. Its rows
+are lens state, chart, details and assumptions. What stays per lens (Copy CSV and the CSV, SVG and PNG exports) is a
+menu in that lens's column header, passed to the frame as `headerActions`; the stacked narrow layout has no column
+headers and keeps an actions row. A lens whose chart needs infinity focus offers a button that returns the shared
+focus there. With Shared axes on
 (the default), both charts use the union of the two lenses' x ranges, and a crosshair on one chart reads the nearest
 sample on the other. Column markers use `compareSeries` with a round marker for A and a square one for B.
 
