@@ -1,130 +1,162 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * ╔══════════════════════════════════════════════════════════════════════╗
- * ║ LENS DATA — Carl Zeiss Jena Prakticar 200mm f/2.8 — early 002.25     ║
- * ║ source reference                                                     ║
- * ╠══════════════════════════════════════════════════════════════════════╣
- * ║ Exported from Build your own lens. Verify data and provenance.       ║
- * ╚══════════════════════════════════════════════════════════════════════╝
+ * Carl Zeiss Jena Prakticar 200mm f/2.8, for the Praktica B bayonet.
+ * Source: DD 149 427, Table 1 and Fig. 1, published 8 July 1981. The table is printed at f' = 1, 1:2.8, 2σ = 11.6°.
+ * Every printed length is multiplied by 195.4. The factory's record of the production version, Sach-Nr. 550530:002.25,
+ * gives 131.21 mm from the first to the last glass vertex, and the patent prints 0.6715 for the same distance.
+ * Indices and Abbe numbers are the patent's e-line values (ne / νe).
+ * SK16, FK3, F8, LLF7 and FK5 use catalog curves. The catalog SF9 is too far from the patent's Abbe number, so the
+ * dispersion of element 2 is estimated from the two printed values.
+ * The patent prints no back focus. The image gap at infinity is the calculated paraxial value, 50.92 mm.
+ * The iris position is measured on Fig. 1, 1.92 mm ahead of S7. Its radius is derived from f/2.8.
+ * Semi-diameters are the glass edges on the factory's section of 550530:002.25. S6 ends where its drawn facet begins,
+ * and a land runs from there to the edge. The real clear openings will be slightly smaller.
+ * The focus rows move the whole lens to 2 m. They are calculated, and whole-lens movement is an assumption.
  */
-
 const LENS_DATA = {
   schema: 2,
-  key: "carl-zeiss-jena-prakticar200-f28-early-00225",
+  key: "carl-zeiss-jena-prakticar-200mm-f28",
   maker: "Carl Zeiss Jena",
-  name: "Carl Zeiss Jena Prakticar 200mm f/2.8 — early 002.25 source reference",
-  subtitle: "DD149427 Table 1; production-associated 550530:002.25, inferred rims/iris and infinity registration",
-  visible: false,
+  name: "CARL ZEISS JENA PRAKTICAR 200mm f/2.8",
+  subtitle: "DD 149 427, Table 1 — Harald Maenz, Volker Tautz, Christine Thiele",
+  visible: true,
 
   catalog: {
     lensMounts: ["praktica-b"],
     imageFormat: "135-full-frame",
-    imageCircleMm: 40.353428284969056,
-    specs: [
-      "Original DD149427 Table 1, six elements/five groups, production-associated 550530:002.25; not Sonnar or 001.25/003.25",
-      "All signed radii, spacings and ne/Ve retained; 131.21mm production track sets approximate scale",
-      "Signed normalized spacing sum .6714 differs from printed .6715; no gap altered to force summary",
-      "Final image interval is independently derived Gaussian infinity registration, not signed factory back focus",
-      "Iris .6mm ahead of S7 and clear caps inferred from source figures and rough production contours; controls required",
-      "Source paraxial f/2.8 reference pupil; exact axial entrance pupil predicts geometric f/2.8756, not forced to retail f/2.8",
-      "Signed 11.6-degree full field limit, no asserted full-frame corner coverage beyond source",
-      "E-line infinity only, no actual production melt/dispersion, sensor stack, finite motion or measured MTF claim",
-    ],
+    specs: ["6 ELEMENTS / 5 GROUPS", "DESIGN f = 195.4 mm", "ALL SPHERICAL"],
     elementCount: 6,
     groupCount: 5,
-    focalLengthMm: { marketing: 200, design: 195.48039322502663 },
-    fNumber: { marketing: 2.8, design: 2.875591349896157 },
+    focalLengthMm: { marketing: 200, design: 195.4 },
+    fNumber: { marketing: 2.8, design: 2.8 },
+    closeFocusM: { marketing: 2 },
   },
 
-  source: { sdSource: "heuristic", issuer: "VEB Carl Zeiss Jena" },
+  source: {
+    patentNumber: "DD 149 427",
+    example: { label: "Table 1", id: "1" },
+    patentYear: 1981,
+    authors: ["Harald Maenz", "Volker Tautz", "Christine Thiele"],
+    assignees: [],
+    sdSource: "figure-measured",
+  },
 
   elements: [
     {
       id: 1,
       name: "L1",
-      label: "Table 1 glass 1",
-      type: "Spherical e-line patent reference",
+      label: "Element 1",
+      type: "Biconvex Positive",
       nd: 1.62287,
       vd: 60.01,
       indexReference: "e",
-      glass: "SK16 — signed ne/Ve, no reconstructed dispersion or exact production melt",
+      focalLengthMm: 108.76,
+      glass: "SK16 (Jena; catalog row N-SK16, Schott)",
+      role: "Strong front collector; carries most of the converging power ahead of the iris.",
     },
     {
       id: 2,
       name: "L2",
-      label: "Table 1 glass 2",
-      type: "Spherical e-line patent reference",
+      label: "Element 2",
+      type: "Biconcave Negative",
       nd: 1.65968,
       vd: 33.15,
       indexReference: "e",
-      glass: "SF9 — signed ne/Ve, no reconstructed dispersion or exact production melt",
+      focalLengthMm: -106.24,
+      glass: "Unmatched (SF9, Jena, ne 1.65968 / νe 33.15)",
+      role: "Flint that corrects the color and spherical aberration of the two front positives.",
     },
     {
       id: 3,
       name: "L3",
-      label: "Table 1 glass 3",
-      type: "Spherical e-line patent reference",
+      label: "Element 3",
+      type: "Positive Meniscus",
       nd: 1.46619,
       vd: 65.48,
       indexReference: "e",
-      glass: "FK3 — signed ne/Ve, no reconstructed dispersion or exact production melt",
+      focalLengthMm: 167.36,
+      glass: "FK3 (Jena; catalog row FK3, Schott)",
+      role: "Low-index meniscus that makes the beam converge again after element 2.",
     },
     {
       id: 4,
       name: "L4",
-      label: "Table 1 glass 4",
-      type: "Spherical e-line patent reference",
+      label: "Element 4",
+      type: "Positive Meniscus",
       nd: 1.5991,
       vd: 38.95,
       indexReference: "e",
-      glass: "F8 — signed ne/Ve, no reconstructed dispersion or exact production melt",
+      focalLengthMm: 63.93,
+      glass: "F8 (Jena; catalog row E-F8, Hoya)",
+      role: "Positive half of the doublet behind the iris, with a steeply curved cemented face.",
       cemented: "C1",
     },
     {
       id: 5,
       name: "L5",
-      label: "Table 1 glass 5",
-      type: "Spherical e-line patent reference",
+      label: "Element 5",
+      type: "Negative Meniscus",
       nd: 1.55156,
       vd: 45.14,
       indexReference: "e",
-      glass: "LLF7 — signed ne/Ve, no reconstructed dispersion or exact production melt",
+      focalLengthMm: -78.55,
+      glass: "LLF7 (Jena; catalog row LLF7, Sumita)",
+      role: "Negative half of the doublet; leaves the pair weakly positive.",
       cemented: "C1",
     },
     {
       id: 6,
       name: "L6",
-      label: "Table 1 glass 6",
-      type: "Spherical e-line patent reference",
+      label: "Element 6",
+      type: "Negative Meniscus",
       nd: 1.48915,
       vd: 69.78,
       indexReference: "e",
-      glass: "FK5 — signed ne/Ve, no reconstructed dispersion or exact production melt",
+      focalLengthMm: -140.79,
+      glass: "FK5 (Jena; spectral proxy FK5, Sumita; patent ne 1.48915 / νe 69.78)",
+      role: "Rear negative that shortens the lens and helps to flatten the field.",
     },
   ],
+
   surfaces: [
-    { label: "S1", R: 109.7716070896634, d: 16.494078045874296, sd: 35.6, medium: 1 },
-    { label: "S2", R: -166.81688412272865, d: 8.579265713434616, sd: 35.6 },
-    { label: "S3", R: -118.40950104259757, d: 3.8890065534703613, sd: 32, medium: 2 },
-    { label: "S4", R: 174.02815758117367, d: 0.9966800714924041, sd: 32 },
-    { label: "S5", R: 62.47816056002384, d: 14.715688114387849, sd: 30.3, medium: 3 },
-    { label: "S6", R: 289.8971015787906, d: 62.698955913017585, sd: 30.3 },
-    { label: "STO", R: "flat", d: 0.6 },
-    { label: "S7", R: -273.3834807864165, d: 4.592545427464999, sd: 14.1, medium: 4 },
-    { label: "S8", R: -33.808951444742334, d: 2.4037578194816804, sd: 14.1, medium: 5 },
-    { label: "S9", R: -157.7685924932976, d: 12.038331843908253, sd: 14.1 },
-    { label: "S10", R: -32.909985105749186, d: 4.201690497467977, sd: 12.3, medium: 6 },
-    { label: "S11", R: -65.66362823949956, d: 50.92399600253926, sd: 12.3 },
+    { label: "1", R: 109.7562, d: 16.4918, sd: 35.45, medium: 1 },
+    { label: "2", R: -166.7934, d: 8.5781, sd: 35.45 },
+    { label: "3", R: -118.3929, d: 3.8885, sd: 32.5, medium: 2 },
+    { label: "4", R: 174.0037, d: 0.9965, sd: 32.5 },
+    { label: "5", R: 62.4694, d: 14.7136, sd: 30.4, medium: 3 },
+    { label: "6", R: 289.8564, d: 61.3701, sd: 28.95, rimExtensionSd: 30.4 },
+    { label: "STO", R: "flat", d: 1.92 },
+    { label: "7", R: -273.3451, d: 4.5919, sd: 14, medium: 4 },
+    { label: "8", R: -33.8042, d: 2.4034, sd: 14, medium: 5 },
+    { label: "9", R: -157.7464, d: 12.0366, sd: 14.25 },
+    { label: "10", R: -32.9054, d: 4.2011, sd: 12.5, medium: 6 },
+    { label: "11", R: -65.6544, sd: 12.5 },
   ],
 
-  focus: { closeFocusM: 1000000000, description: "Infinity reference only; no finite source stations." },
+  gaps: {
+    "11": {
+      label: "BF",
+      values: [
+        [
+          50.92, 53.1589, 55.4222, 57.7049, 60.0011, 62.304, 64.6322, 66.9533, 69.3164, 71.6886, 74.0628, 76.4655,
+        ],
+      ],
+    },
+  },
 
-  aperture: { nominalFNumber: 2.8, fStops: [2.8], maxFNumber: 2.8 },
+  focus: {
+    closeFocusM: 2,
+    keyframes: [0, 0.114, 0.223, 0.327, 0.426, 0.52, 0.61, 0.695, 0.777, 0.855, 0.929, 1],
+    description:
+      "The whole lens moves forward as one unit, 25.5 mm from infinity to 2 m. The patent gives only the infinity setting, so this travel is calculated and the whole-lens movement is an assumption.",
+  },
 
-  projection: { kind: "rectilinear", fullFieldDeg: 11.6, maxTraceFieldDeg: 5.8 },
+  aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
-  layout: { scFill: 0.6, yScFill: 0.5 },
+  doublets: [{ text: "C1", fromSurface: "7", toSurface: "9" }],
+
+  layout: { yScFill: 0.5 },
 } satisfies LensDataV2Input;
 
 export default LENS_DATA;
