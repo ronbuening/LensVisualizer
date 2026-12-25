@@ -1,1 +1,1 @@
-The homepage lists the lenses you opened recently, with a link to clear the list
+Added a list of recently viewed lenses to the homepage, with a link to clear it

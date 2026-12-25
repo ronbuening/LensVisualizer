@@ -1,1 +1,1 @@
-Added a filter box and arrow-key selection to the lens picker, with a list of recently opened lenses
+Added a filter box, arrow-key selection and a recent-lenses list to the lens picker

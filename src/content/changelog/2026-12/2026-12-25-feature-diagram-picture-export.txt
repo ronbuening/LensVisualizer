@@ -1,1 +1,1 @@
-The export dialog can download the lens diagram as an SVG or PNG picture with a caption
+Added SVG and PNG downloads of the lens diagram, with a caption, to the export dialog
