@@ -3,10 +3,12 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 /**
  * Petri C.C. 500mm f/5.6, preset long-focus lens for Petri single-lens reflex cameras.
  * Petri's optical data sheet headed "F No 5.6, f = 500 mm", undated, kept by a former Petri engineer.
- * Radii, spacings, clear diameters, glass diameters and glass names are the sheet's own, in millimetres.
- * The sheet gives glass names without indices. The nd and νd values come from Ohara's catalogue. They give a focal
- * length of 500.002 mm, a back focus of 440.780 mm and a front focus of 458.109 mm, against the printed 500.00, 440.78
- * and 458.13 mm. BK7 takes the Japanese index 1.51633. The usual 1.5168 misses the printed values by about 1.1 mm.
+ * Radii, spacings, clear diameters, glass diameters and glass names are the sheet's own, in millimeters.
+ * The sheet gives glass names without indices. The nd and νd values are catalog values, from Ohara for BK7 and from
+ * Schott for F5. They give a focal length of 500.002 mm, a back focus of 440.780 mm and a front focus of 458.109 mm,
+ * against the printed 500.00, 440.78 and 458.13 mm. BK7 takes the Japanese index 1.51633. The usual 1.5168 misses the
+ * printed values by about 1.1 mm. Schott's F5 is a leaded flint, the kind the sheet's name stands for. Lead-free glasses
+ * with the same nd and νd focus violet light differently.
  * The sheet draws the curves out to the glass edge, so sd is half the printed glass diameter and clearSd is half the
  * printed clear diameter. The 88.4 mm front opening passes an axial beam of f/5.66.
  * The sheet shows no iris. Its position 180 mm in front of the film is an assumption: a photograph of the lens shows
@@ -54,7 +56,7 @@ const LENS_DATA = {
       nd: 1.60342,
       vd: 38.0,
       focalLengthMm: -272.4,
-      glass: "F5 (catalog row S-TIM5, Ohara)",
+      glass: "F5 (catalog row F5, Schott)",
       role: "Flint that offsets the color and spherical aberration of the two crowns.",
     },
     {
@@ -82,7 +84,7 @@ const LENS_DATA = {
 
   gaps: {
     STO: {
-      label: "BF",
+      label: "Stop to image",
       values: [[180, 184.1697, 188.3773, 192.585, 196.7873, 201.0171, 205.2316, 209.4654, 213.7151, 217.977]],
     },
   },

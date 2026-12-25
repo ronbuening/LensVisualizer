@@ -47,25 +47,30 @@ The focal lengths describe each element in air.
 
 The flint is the strongest of the three. It sits where the beam from L1 has already narrowed, so it corrects the crowns
 without cancelling all their power. Spherical aberration at the d line is small: the focus of the ray at half the opening
-lies 0.07 mm in front of the paraxial focus, that of the ray at 0.7 of the opening 0.10 mm, and the ray at the edge of the f/5.6 beam returns to within 0.01 mm of it.
+lies 0.07 mm in front of the paraxial focus, that of the ray at 0.7 of the opening 0.10 mm, and the ray at the edge of
+the f/5.6 beam returns to within 0.01 mm of it.
 
 ## Glass Identification and Selection
 
-The sheet names the glasses BK7, F5 and BK7 without indices. The values used here come from Ohara's catalogue, and the
-printed focal length and back focus confirm them.
+The sheet names the glasses BK7, F5 and BK7 without indices. The values used here come from the catalogs of Ohara for BK7
+and Schott for F5, and the printed focal length and back focus confirm the indices.
 
-| Element | Name on the sheet | Catalogue row |      nd |   νd |
+| Element | Name on the sheet | Catalog row |      nd |   νd |
 | ------- | ----------------- | ------------- | ------: | ---: |
 | L1, L3  | BK7               | Ohara S-BSL7  | 1.51633 | 64.1 |
-| L2      | F5                | Ohara S-TIM5  | 1.60342 | 38.0 |
+| L2      | F5                | Schott F5     | 1.60342 | 38.0 |
 
 With these values the focal length is 500.002 mm and the back focus 440.780 mm, against the printed 500.00 and 440.78 mm.
-The 1.5168 of Schott's BK7 gives 498.88 and 439.67 mm. The sheet does not name the glass maker, and other catalogues hold
+The 1.5168 of Schott's BK7 gives 498.88 and 439.67 mm. The sheet does not name the glass maker, and other catalogs hold
 rows with the same indices.
 
-BK7 and F5 are ordinary, inexpensive glasses, and the color correction shows it. Calculated with the Ohara rows, red light
-at the C line focuses 0.45 mm behind yellow light at the d line, and blue light at the F line focuses 0.26 mm in front
-of it.
+Schott's F5 is a leaded flint, the kind of glass the name F5 stood for when Petri made this lens. Today's lead-free
+glasses with the same nd and νd, such as Ohara's S-TIM5, treat violet light differently, so the leaded glass gives the
+better picture of the color correction. The sheet prints no color curves that could test this choice.
+
+BK7 and F5 are ordinary, inexpensive glasses, and the color correction shows it. Calculated with the two catalog glasses,
+red light at the C line focuses 0.45 mm behind yellow light at the d line, blue light at the F line 0.26 mm in front of it,
+and violet light at the g line 0.15 mm behind it.
 
 ## Focus Mechanism
 
@@ -89,8 +94,9 @@ The sheet shows no iris. The photograph places the preset and aperture rings on 
 roughly 150 mm in front of the film. The model puts the iris 180 mm in front of the film. This is an assumption: closer
 than about 169 mm, the front element would cut off the corner of the frame even at small stops.
 
-The light at the edge of the picture depends on this choice. At f/5.6 the model passes 44% of the beam at the corner, and would pass 92% with the iris directly behind the third element. The real iris may also
-open wider than the f/5.6 beam, which would brighten the corners.
+The light at the edge of the picture depends on this choice. At f/5.6 the model passes 44% of the beam at the corner, and
+would pass 92% with the iris directly behind the third element. The real iris may also open wider than the f/5.6 beam,
+which would brighten the corners.
 
 The clear radii are half the printed clear diameters. The sheet draws each curve out to the glass edge, so the elements
 are drawn to the printed glass diameters of 91.7, 81.6 and 82.4 mm. The 88.4 mm front opening passes f/5.66, slightly less
