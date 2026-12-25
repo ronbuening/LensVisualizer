@@ -228,7 +228,7 @@ The TypeScript prescription retains the mechanism-constrained infinity state pre
 
 The physical stop semi-diameter is inferred rather than patent-published. The current derived radius is 8.324063162 mm, computed from the unchanged reconstructed infinity geometry under the nominal F/11.31 pupil convention. The earlier 8.323960831 mm wording is historical. All glass-surface semi-diameters are likewise modeling quantities derived from ray envelopes and geometric constraints; none is presented as a patent clear-aperture value.
 
-Surface-by-surface Petzval computation using `φ/(n·n')` gives a refractive sum of -0.000519695048412 mm^-1. The DOE adds +0.000041478191111 mm^-1 at surface 4, for a total of -0.000478216857302 mm^-1 and `Rp = -1/P = 2091.101526 mm` under the stated sign convention.
+Surface-by-surface Petzval computation using `φ/(n·n')` gives a refractive sum of -0.000519695048412 mm^-1. The DOE phase at surface 4 adds nothing, so this is also the total, and `Rp = -1/P = 1924.205364 mm` under the stated sign convention.
 
 No sensor cover glass, filter plate, inactive dummy plane, flare cutter, or mechanical component is included. The patent's optional rear optical blocks are not part of the selected numerical example. No scaling is applied, and no geometric asphere coefficient transformation is required.
 

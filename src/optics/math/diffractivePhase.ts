@@ -130,14 +130,3 @@ export function diffractiveParaxialPower(
   if (quadraticCoefficient === 0) return 0;
   return -2 * quadraticCoefficient * diffractiveWavelengthScale(phase, wavelengthNm);
 }
-
-/** Thin-surface Petzval contribution for the equivalent diffractive paraxial power. */
-export function diffractivePetzvalContribution(
-  phase: PhasePowerSource | null | undefined,
-  nBefore: number,
-  nAfter: number,
-  wavelengthNm: number = DEFAULT_PHASE_WAVELENGTH_NM,
-): number {
-  if (!phase || nBefore <= 0 || nAfter <= 0) return 0;
-  return diffractiveParaxialPower(phase, wavelengthNm) / (nBefore * nAfter);
-}

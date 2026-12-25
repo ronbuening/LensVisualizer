@@ -227,7 +227,7 @@ The final data file was checked against independent sequential y–ν tracing an
 | Full field from Y/EFL                              |               8.417938° |                    8.4° |
 | G1a EFL                                            |           106.691266 mm |               106.69 mm |
 | Wide-open f-number from authored stop              |                4.080000 |                    4.08 |
-| Petzval sum, Σ φ/(n·n′) including DOE contribution |       0.0002173364 mm⁻¹ | Computed audit quantity |
+| Petzval sum, Σ φ/(n·n′); the DOE contributes none  |       0.0001832225 mm⁻¹ | Computed audit quantity |
 
 Figure 1 (PDF page 16) resolves flat lands at the concave ends S5, S12, S15 and S22. S5 retains its 36.5 mm cap with a land to 37.5 mm; S12 retains 19.6 mm with a land to 20.7 mm. A 20.8 mm S12 rim would make L16's edge thickness −0.080 mm, so the source's taller outline is only partly represented. S15 has a 2.66 mm inferred cut (cap radius 14.789045 mm inside the 17 mm rim), moved outward from the measured figure share to clear the full beams plus their margin. S22 also ends at radius 8.480454 mm (1.23 mm depth) inside its 8.6 mm rim; its source-sized trim must move outward to clear the off-axis beam. S23 cannot meet both its beam margin and the minimum 0.1 mm land at the required 0.01 mm depth precision; S24 needs more than its current clear radius for the margin, so both remain uncut. Near-plane S19 has no reliably resolved endpoint break in the native raster. All other external faces and cemented/DOE interfaces were inspected; no additional eligible land was adopted. The compound DOE keeps its substrate and both resin layers connected, with no added wing or change to its diffractive interface.
 

@@ -243,7 +243,7 @@ Accordingly, the data file models no VR displacement. The presence of production
 
 The implemented infinity prescription reproduces the selected source model at first order. From the final parsed data, the independently recomputed EFL is 780.00836 mm, BFD is 74.57185 mm from the last physical vertex, and first-surface-to-image track is 393.45457 mm. The corresponding patent values are 779.99933 mm, 74.56937 mm, and 393.4547 mm. The small residuals are consistent with the finite precision of the published surface table.
 
-The surface-by-surface Petzval calculation uses φ/(n·n′) for every refracting interface and keeps the PF phase contribution separate. The combined verified Petzval sum is +2.77118594×10^-4 mm^-1. The prescription therefore retains the project distinction between ordinary refractive surface power and the additional diffractive phase power.
+The surface-by-surface Petzval calculation uses φ/(n·n′) for every refracting interface; the PF phase surface contributes nothing. The verified Petzval sum is +2.43192864×10^-4 mm^-1. The prescription therefore retains the project distinction between ordinary refractive surface power and the additional diffractive phase power.
 
 The patent does not publish a physical diaphragm diameter. The implemented stop semi-diameter, 10.5056371475 mm, is therefore a model calibration chosen so that the parsed pre-stop pupil matrix reproduces the design FNO 6.41999. Agreement with that f-number is not independent evidence of the real diaphragm size.
 

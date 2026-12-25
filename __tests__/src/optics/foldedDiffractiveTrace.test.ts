@@ -21,7 +21,8 @@ import {
   diffractiveParaxialPower,
   radialPhaseKick,
 } from "../../../src/optics/math/diffractivePhase.js";
-import { doLayoutForRuntimeLens as doLayout } from "../../../src/optics/state/runtimeAdapters.js";
+import { foldedPetzvalSumForState } from "../../../src/optics/first-order/lensConstants.js";
+import { doLayoutForRuntimeLens as doLayout, prepareRuntimeState } from "../../../src/optics/state/runtimeAdapters.js";
 import {
   traceRay,
   traceRayVector,
@@ -96,6 +97,10 @@ describe("folded diffractive fixture — data contract", () => {
     // ~410), so it echoes authored metadata and would report 200 even with the
     // phase term deleted.
     expect(diffractiveParaxialPower(PHASE, PHASE.referenceWavelengthNm)).toBeCloseTo(1 / 200, 12);
+  });
+
+  it("has no Petzval curvature, because the plate and the fold are flat and phase power adds none", () => {
+    expect(foldedPetzvalSumForState(prepareRuntimeState(buildFixture(), 0, 0))).toBe(0);
   });
 });
 
