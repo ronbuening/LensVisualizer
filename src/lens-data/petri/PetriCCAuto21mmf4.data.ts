@@ -183,7 +183,6 @@ const LENS_DATA = {
     { text: "C3", fromSurface: "11", toSurface: "13" },
   ],
 
-  projection: { kind: "rectilinear" },
   checks: { gapSagFrac: 1 },
   layout: { scFill: 0.6, yScFill: 0.5 },
 } satisfies LensDataV2Input;
