@@ -27,9 +27,9 @@ The patent prints six telephoto designs. Example 4 is a strong match for the pro
 Two differences remain, so the example should not be read as the exact factory prescription:
 
 - The maker marks L12 as the E-HR element. Example 4 prints an ordinary index of 1.618 for it.
-- Some faces are drawn with a weaker curve than the table gives. The rear of L5 is drawn at a radius of about 273 mm against 220.1 mm, the front of L13 at about 46 mm against 35.6 mm and its rear at about 58 mm against 47.7 mm. The rear of L15 is drawn with a stronger one, about 64 mm against 79.5 mm. At the rims these differences change the depth of a face by 0.33 mm at most.
+- Some faces are drawn with a weaker curve than the table gives. The rear of L5 is drawn at a radius of about 273 mm against 220.1 mm, the front of L13 at about 46 mm against 35.6 mm and its rear at about 58 mm against 47.7 mm. The rear of L15 is drawn with a stronger one, about 64 mm against 79.5 mm. At the rims used here, these differences change the depth of a face by 0.35 mm at most.
 
-The maker's section also draws larger glass blanks behind the iris than the patent figure does, by up to 3 mm in radius at L17.
+The maker's section also draws most of the glass larger than the patent figure does, by about 2.5 mm in radius at L5 and up to 3 mm at L17. The rims here follow the patent figure.
 
 The prescription is used at the patent's own size. It has a focal length of 291.00 mm at f/4.08 and covers 4.27° across an image circle of 21.64 mm. The 300 mm and f/4 in the name are the marketed values. The maker's 4.1° angle of view is what a true 300 mm lens gives on the same image circle.
 
@@ -57,49 +57,49 @@ The iris stands between G1 and G2. The patent prefers this place because the iri
 
 ### L1 · Positive Meniscus, convex to the object
 
-nd = 1.48749, νd = 70.23. Glass: S-FSL5 (Ohara). f = +222.99 mm.
+nd = 1.48749, νd = 70.23. Glass: S-FSL5 (OHARA). f = +222.99 mm.
 
 L1 is by far the largest element, with a clear radius of 36.6 mm. It does one job: it starts the convergence so that everything behind the long air space can be smaller. Its own focal length is 0.77 times that of the whole lens. The patent keeps this power moderate because a stronger front unit would add high-order spherical aberration.
 
 ### L2 and L3 · First Cemented Doublet
 
-- **L2, negative meniscus:** nd = 1.73400, νd = 51.47. Glass: S-LAL59 (Ohara). f = −123.84 mm.
-- **L3, positive meniscus:** nd = 1.43875, νd = 94.93. Glass: S-FPL53 (Ohara). f = +129.59 mm. Super ED element.
+- **L2, negative meniscus:** nd = 1.73400, νd = 51.47. Glass: S-LAL59 (OHARA). f = −123.84 mm.
+- **L3, positive meniscus:** nd = 1.43875, νd = 94.93. Glass: S-FPL53 (OHARA). f = +129.59 mm. Super ED element.
 
 The two powers nearly cancel, and the doublet as a whole has a focal length of about −2,000 mm. Its value lies in the cemented face between them. An index step of 0.295 at a strong curve corrects spherical aberration, and the very low dispersion of L3 corrects color. The patent asks for a low-dispersion glass with anomalous dispersion in this position (condition 15A).
 
 ### L4 and L5 · Second Cemented Doublet
 
-- **L4, biconvex positive:** nd = 1.43875, νd = 94.93. Glass: S-FPL53 (Ohara). f = +97.51 mm. Super ED element.
-- **L5, biconcave negative:** nd = 1.80610, νd = 40.92. Glass: S-LAH53 (Ohara). f = −99.49 mm.
+- **L4, biconvex positive:** nd = 1.43875, νd = 94.93. Glass: S-FPL53 (OHARA). f = +97.51 mm. Super ED element.
+- **L5, biconcave negative:** nd = 1.80610, νd = 40.92. Glass: S-LAH53 (OHARA). f = −99.49 mm.
 
 This doublet reverses the order, positive first, and again has little net power, with a focal length of about +1,290 mm. The index step at the cemented face is larger still, 0.367. The patent asks for the same kind of anomalous low-dispersion glass in L4 (condition 16A). The rear of L5 is the face that differs most from Olympus's drawing in radius.
 
 ### L6 and L7 · Third Cemented Doublet
 
-- **L6, negative meniscus:** nd = 1.73400, νd = 51.47. Glass: S-LAL59 (Ohara). f = −111.24 mm.
-- **L7, biconvex positive:** nd = 1.54814, νd = 45.79. Glass: S-TIL1 (Ohara). f = +67.26 mm.
+- **L6, negative meniscus:** nd = 1.73400, νd = 51.47. Glass: S-LAL59 (OHARA). f = −111.24 mm.
+- **L7, biconvex positive:** nd = 1.54814, νd = 45.79. Glass: S-TIL1 (OHARA). f = +67.26 mm.
 
 This is the first doublet with real power, +175.4 mm. The positive element here has a lower Abbe number than the negative one, the opposite of the usual achromat. The patent explains the choice. A more dispersive glass also has a larger partial dispersion, which lets this doublet correct the secondary spectrum that SU1 and SU2 leave (condition 4).
 
 ### L8 and L9 · Focusing Doublet
 
-- **L8, biconvex positive:** nd = 1.80810, νd = 22.76. Glass: S-NPH1 (Ohara). f = +107.81 mm.
-- **L9, biconcave negative:** nd = 1.71300, νd = 53.87. Glass: S-LAL8 (Ohara). f = −32.75 mm.
+- **L8, biconvex positive:** nd = 1.80810, νd = 22.76. Glass: S-NPH1 (OHARA). f = +107.81 mm.
+- **L9, biconcave negative:** nd = 1.71300, νd = 53.87. Glass: S-LAL8 (OHARA). f = −32.75 mm.
 
 The pair forms the whole second group, with a focal length of −47.34 mm. It is only 2.9 mm thick on the axis and 21 mm across. The strongly dispersive L8 corrects the color of L9, so that color changes little as the pair moves.
 
 ### L10 · Biconvex Positive
 
-nd = 1.43875, νd = 94.93. Glass: S-FPL53 (Ohara). f = +57.99 mm. Super ED element.
+nd = 1.43875, νd = 94.93. Glass: S-FPL53 (OHARA). f = +57.99 mm. Super ED element.
 
 L10 is the third group by itself. It converges the beam onto the stabilizing group so that G4 can be small. With a glass of such low dispersion, one element can do this without a partner to correct its color.
 
 ### L11, L12 and L13 · Stabilizing Group
 
-- **L11, biconvex positive:** nd = 1.92286, νd = 20.88. Glass: E-FDS1 (Hoya). f = +51.61 mm. HR element.
-- **L12, biconcave negative:** nd = 1.61800, νd = 63.40. Glass: PCD4 (Hoya). f = −26.46 mm. Marked E-HR by the maker.
-- **L13, biconcave negative:** nd = 1.69680, νd = 55.53. Glass: S-LAL14 (Ohara). f = −29.12 mm.
+- **L11, biconvex positive:** nd = 1.92286, νd = 20.88. Glass: E-FDS1 (HOYA). f = +51.61 mm. HR element.
+- **L12, biconcave negative:** nd = 1.61800, νd = 63.40. Glass: PCD4 (HOYA). f = −26.46 mm. Marked E-HR by the maker.
+- **L13, biconcave negative:** nd = 1.69680, νd = 55.53. Glass: S-LAL14 (OHARA). f = −29.12 mm.
 
 G4 has the shortest focal length of the five groups, −18.32 mm. L11 and L12 form a cemented achromat, and L13 shares the negative power. The two hollow faces between L12 and L13 meet at the edge in the patent's figure. They end at a clear radius of 10.2 mm here, where they fill 98% of the 3.96 mm air space.
 
@@ -107,15 +107,15 @@ L12 is the unresolved element. The maker's drawing gives it the E-HR color, but 
 
 ### L14 and L15 · First Rear Doublet
 
-- **L14, biconvex positive:** nd = 1.74951, νd = 35.33. Glass: S-NBH51 (Ohara). f = +23.01 mm.
-- **L15, negative meniscus:** nd = 1.92286, νd = 20.88. Glass: E-FDS1 (Hoya). f = −36.69 mm. HR element.
+- **L14, biconvex positive:** nd = 1.74951, νd = 35.33. Glass: S-NBH51 (OHARA). f = +23.01 mm.
+- **L15, negative meniscus:** nd = 1.92286, νd = 20.88. Glass: E-FDS1 (HOYA). f = −36.69 mm. HR element.
 
 L14 is the strongest positive element. L15 has a very high partial dispersion, which the patent uses to correct lateral color at the blue end of the spectrum (condition 8).
 
 ### L16 and L17 · Second Rear Doublet
 
-- **L16, biconvex positive:** nd = 1.59551, νd = 39.24. Glass: S-TIM8 (Ohara). f = +32.23 mm.
-- **L17, negative meniscus:** nd = 1.92286, νd = 20.88. Glass: E-FDS1 (Hoya). f = −75.58 mm. HR element.
+- **L16, biconvex positive:** nd = 1.59551, νd = 39.24. Glass: S-TIM8 (OHARA). f = +32.23 mm.
+- **L17, negative meniscus:** nd = 1.92286, νd = 20.88. Glass: E-FDS1 (HOYA). f = −75.58 mm. HR element.
 
 The second doublet repeats the pattern of the first. The patent uses two positive elements in this group because that helps correct coma and chromatic aberration. Both doublets put the positive element first, which keeps the off-axis rays close to square on the cemented faces.
 
@@ -125,30 +125,27 @@ The patent prints d-line indices and Abbe numbers without glass names. Each pair
 
 | Glass           | nd / νd         | Elements      | Role                                  |
 | --------------- | --------------- | ------------- | ------------------------------------- |
-| S-FPL53 (Ohara) | 1.43875 / 94.93 | L3, L4, L10   | Super ED positives                    |
-| E-FDS1 (Hoya)   | 1.92286 / 20.88 | L11, L15, L17 | HR elements with very high dispersion |
-| S-LAL59 (Ohara) | 1.73400 / 51.47 | L2, L6        | Negative halves of two front doublets |
-| S-FSL5 (Ohara)  | 1.48749 / 70.23 | L1            | Light front crown                     |
-| S-LAH53 (Ohara) | 1.80610 / 40.92 | L5            | High-index partner of L4              |
-| S-TIL1 (Ohara)  | 1.54814 / 45.79 | L7            | Dispersive positive ahead of the iris |
-| S-NPH1 (Ohara)  | 1.80810 / 22.76 | L8            | Corrects the color of L9              |
-| S-LAL8 (Ohara)  | 1.71300 / 53.87 | L9            | Focusing negative                     |
-| PCD4 (Hoya)     | 1.61800 / 63.40 | L12           | Stabilizing negative                  |
-| S-LAL14 (Ohara) | 1.69680 / 55.53 | L13           | Stabilizing negative                  |
-| S-NBH51 (Ohara) | 1.74951 / 35.33 | L14           | Strong rear positive                  |
-| S-TIM8 (Ohara)  | 1.59551 / 39.24 | L16           | Rear positive                         |
+| S-FPL53 (OHARA) | 1.43875 / 94.93 | L3, L4, L10   | Super ED positives                    |
+| E-FDS1 (HOYA)   | 1.92286 / 20.88 | L11, L15, L17 | HR elements with very high dispersion |
+| S-LAL59 (OHARA) | 1.73400 / 51.47 | L2, L6        | Negative halves of two front doublets |
+| S-FSL5 (OHARA)  | 1.48749 / 70.23 | L1            | Light front crown                     |
+| S-LAH53 (OHARA) | 1.80610 / 40.92 | L5            | High-index partner of L4              |
+| S-TIL1 (OHARA)  | 1.54814 / 45.79 | L7            | Dispersive positive ahead of the iris |
+| S-NPH1 (OHARA)  | 1.80810 / 22.76 | L8            | Corrects the color of L9              |
+| S-LAL8 (OHARA)  | 1.71300 / 53.87 | L9            | Focusing negative                     |
+| PCD4 (HOYA)     | 1.61800 / 63.40 | L12           | Stabilizing negative                  |
+| S-LAL14 (OHARA) | 1.69680 / 55.53 | L13           | Stabilizing negative                  |
+| S-NBH51 (OHARA) | 1.74951 / 35.33 | L14           | Strong rear positive                  |
+| S-TIM8 (OHARA)  | 1.59551 / 39.24 | L16           | Rear positive                         |
 
-The patent's own numbers support two of these choices. It prints a partial dispersion ratio θgF of 0.639 for the negative elements of the rear group, and E-FDS1 has 0.6390. Fig. 5E plots spherical aberration for the d-line and, with broken lines, for two more wavelengths that the text does not name. With the catalog glasses, the C-line and g-line foci near the axis lie 0.035 mm and 0.021 mm behind the d-line focus, and the full-aperture foci lie 0.050 mm and 0.039 mm behind it. The two broken curves run from about 0.034 mm to 0.050 mm and from about 0.020 mm to 0.038 mm.
+The patent's own numbers support two of these choices. It prints a partial dispersion ratio θgF of 0.639 for the negative elements of the rear group, and E-FDS1 has 0.6390. The aberration plots support the whole set. Figs. 5E and 5H plot three lines, and the key beside Fig. 4 gives them as 587.56 nm (d), 656.27 nm (C) and 435.84 nm (g). The table compares the plotted C and g curves with the values calculated from the catalog glasses.
 
-## Chromatic Correction Strategy
-
-A 291 mm lens magnifies the color error of its front group, so most of the correction happens there. The scheme has three steps:
-
-1. **Low dispersion where the beam is wide.** L3 and L4 carry the positive power of SU2 in glass with νd 94.93. The patent asks for anomalous dispersion in both, so that the correction reaches the secondary spectrum as well as the primary color.
-2. **A dispersive positive ahead of the iris.** L7 removes part of the secondary spectrum left by the front elements.
-3. **Dispersive negatives near the image.** L15 and L17 correct lateral color. The beam is thin there, so they do this with little effect on axial color.
-
-The maker describes the parts the same way. The Super ED glass reduces axial color fringing, and the HR elements mainly correct lateral color. [Digital Camera Watch, interview](https://dc.watch.impress.co.jp/docs/news/interview_dcm/744033.html)
+| Distance from the d-line                        | C, plotted | C, calculated | g, plotted | g, calculated |
+| ----------------------------------------------- | ---------: | ------------: | ---------: | ------------: |
+| Focus near the axis (Fig. 5E)                   |   0.034 mm |      0.035 mm |   0.020 mm |      0.021 mm |
+| Focus at full aperture (Fig. 5E)                |   0.049 mm |      0.050 mm |   0.038 mm |      0.039 mm |
+| Image height, largest value (Fig. 5H)           | −0.0011 mm |    −0.0011 mm |  0.0021 mm |     0.0022 mm |
+| Image height at the edge of the field (Fig. 5H) | −0.0005 mm |    −0.0005 mm |       0 mm |          0 mm |
 
 ## Focus Mechanism
 
@@ -165,6 +162,16 @@ The patent prints these two columns. It does not say where the 1.4 m is measured
 The 15 positions between the two printed ones are calculated. Each keeps the image on the fixed image plane, and between positions the image stays within 0.02 mm of it. A straight line between the two printed columns would put the image as much as 4.6 mm off that plane at the marked distances.
 
 The interview adds that the group sits behind the iris to keep it small, that its negative lens is ground very thin at the center, and that a stepping motor with a lead screw drives it. [Digital Camera Watch, interview](https://dc.watch.impress.co.jp/docs/news/interview_dcm/744033.html)
+
+## Chromatic Correction Strategy
+
+A 291 mm lens magnifies the color error of its front group, so most of the correction happens there. The scheme has three steps:
+
+1. **Low dispersion where the beam is wide.** L3 and L4 carry the positive power of SU2 in glass with νd 94.93. The patent asks for anomalous dispersion in both, so that the correction reaches the secondary spectrum as well as the primary color.
+2. **A dispersive positive ahead of the iris.** L7 removes part of the secondary spectrum left by the front elements.
+3. **Dispersive negatives near the image.** L15 and L17 correct lateral color. The beam is thin there, so they do this with little effect on axial color.
+
+The maker describes the parts the same way. The Super ED glass reduces axial color fringing, and the HR elements mainly correct lateral color. [Digital Camera Watch, interview](https://dc.watch.impress.co.jp/docs/news/interview_dcm/744033.html)
 
 ## Image Stabilization
 
@@ -208,7 +215,7 @@ Conditions 1 and 20 have the same printed value for every example. The text defi
 - **Calculated:** the iris radius of 15.22 mm, which follows from f/4.08, and the 15 focus positions between the printed ones. Fig. 2B draws the iris opening at about 15.05 mm.
 - **Inferred:** the 4 mm plate behind the lens stands for the camera's filters and cover glass. The patent describes such a plate in general terms but does not name it in the table. It is traced but not drawn.
 
-With these radii, the corner of the picture receives about 85% of the light at the center at f/4.08 and infinity, before the natural falloff.
+With these radii, about 85% of the full beam for that angle reaches the corner of the picture at f/4.08 and infinity. The natural falloff toward the corner comes on top of this.
 
 ## Sources
 

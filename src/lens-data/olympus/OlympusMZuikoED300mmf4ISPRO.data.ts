@@ -15,6 +15,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Clear radii: the patent prints none. They are read from Fig. 2B to about 0.15 mm, and each cemented joint takes the
  * smaller member's radius. The figure brings S20 and S21 together at their rims, near 10.3 mm. They end at 10.2 mm here,
  * where the two faces fill 98% of the 3.96 mm air gap.
+ * Glass: the patent names none. Each label is a catalog row with the printed index and Abbe number. Together the rows
+ * follow the C-line and g-line curves of Figs. 5E and 5H within 0.002 mm.
  * Iris: at surface 12 as printed. Its 15.22 mm radius is calculated from f/4.08; Fig. 2B draws about 15.05 mm.
  * The fourth group (L11–L13) moves sideways for stabilization. The patent prints no shift, and none is modelled.
  */
