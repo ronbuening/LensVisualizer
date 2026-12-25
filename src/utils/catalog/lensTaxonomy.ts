@@ -18,6 +18,7 @@ export const LENS_MOUNTS = [
   { id: "argus-c", label: "Argus C-series", sortOrder: 57 },
   { id: "arri-pl", label: "ARRI PL", sortOrder: 60 },
   { id: "arri-standard", label: "ARRI Standard", sortOrder: 65 },
+  { id: "b4", label: "B4 (2/3-inch three-chip)", sortOrder: 67 },
   { id: "c-mount", label: "C-mount", sortOrder: 70 },
   { id: "d-mount", label: "D-mount", sortOrder: 75 },
   { id: "canon-ef", label: "Canon EF", sortOrder: 100 },

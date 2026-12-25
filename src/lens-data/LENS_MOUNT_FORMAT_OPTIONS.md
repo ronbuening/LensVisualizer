@@ -26,6 +26,7 @@ while the catalog is being backfilled, but when present it must be a non-empty a
 | `argus-c` | Argus C-series | The geared screw mount of the Argus C2/C3 and later C-series rangefinders; usually pairs with `135-full-frame`. |
 | `arri-pl` | ARRI PL | The Positive Lock cinema mount used by ARRI and many other camera makers. |
 | `arri-standard` | ARRI Standard | The original cylindrical ARRIFLEX lens mount used before ARRI Bayonet and PL. |
+| `b4` | B4 (2/3-inch three-chip) | Bayonet of 2/3-inch three-chip video cameras, whose lenses are corrected for the camera's beam-splitter prism; pairs with `2-3-inch-type`. |
 | `c-mount` | C-mount | The one-inch, 32-thread-per-inch screw mount used across cine and imaging systems. |
 | `d-mount` | D-mount | The smaller screw mount used for many interchangeable-lens 8 mm movie cameras. |
 | `fujica-x` | Fujica X | Fuji’s historical Fujica X bayonet for X-Fujinon SLR lenses. |
