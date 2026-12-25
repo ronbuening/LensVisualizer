@@ -3,13 +3,15 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 /**
  * Petri C.C. 1000mm f/8, long-focus lens for Petri single-lens reflex cameras.
  * Petri's optical data sheet headed "F No 8, f = 1000 mm", undated, kept by a former Petri engineer.
- * Radii, spacings, clear diameters, glass diameters and glass names are the sheet's own, in millimetres.
+ * Radii, spacings, clear diameters, glass diameters and glass names are the sheet's own, in millimeters.
  * The decimal points of R4 and R5 are missing on the sheet, which reads 10858 and 13541. Read as 1085.8 and 1354.1,
  * they give a focal length of 999.982 mm, a back focus of 883.751 mm and a front focus of 917.053 mm, exactly as
  * printed. Without the points the focal length is 905.8 mm. The 500 mm lens on the same sheet has 549.28 and 689.49 mm
  * at these surfaces, about half as long, and the curves drawn on the sheet fit the restored values.
- * The sheet gives glass names without indices. The nd and νd values come from Ohara's catalogue. BK7 takes the Japanese
- * index 1.51633. The usual 1.5168 misses the printed values by about 2.3 mm.
+ * The sheet gives glass names without indices. The nd and νd values are catalog values, from Ohara for BK7 and from
+ * Schott for F5. BK7 takes the Japanese index 1.51633. The usual 1.5168 misses the printed values by about 2.3 mm.
+ * Schott's F5 is a leaded flint, the kind the sheet's name stands for. Lead-free glasses with the same nd and νd focus
+ * violet light differently.
  * The sheet draws the curves out to the glass edge, so sd is half the printed glass diameter and clearSd is half the
  * printed clear diameter.
  * The sheet shows no iris. Its position 300 mm in front of the film is an assumption: a photograph of the lens shows
@@ -80,7 +82,7 @@ const LENS_DATA = {
       nd: 1.60342,
       vd: 38.0,
       focalLengthMm: -537.85,
-      glass: "F5 (catalog row S-TIM5, Ohara)",
+      glass: "F5 (catalog row F5, Schott)",
       role: "Flint that offsets the color and spherical aberration of the two crowns.",
     },
     {
@@ -107,7 +109,10 @@ const LENS_DATA = {
   ],
 
   gaps: {
-    STO: { label: "BF", values: [[300, 305.8416, 311.6849, 317.5263, 323.398, 329.2618, 335.1511]] },
+    STO: {
+      label: "Stop to image",
+      values: [[300, 305.8416, 311.6849, 317.5263, 323.398, 329.2618, 335.1511]],
+    },
   },
 
   focus: {

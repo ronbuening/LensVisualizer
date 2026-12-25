@@ -19,11 +19,9 @@ The sheet names no product, but the link to the Petri 1000 mm f/8 is strong:
    [Accessory guide, p. 9](https://cameramanuals.org/lenses/petri_accessories.pdf) ·
    [Petri FT instruction book, p. 31](https://www.pacificrimcamera.com/rl/03017/03017.pdf).
 2. The sheet's lens has three elements and works at f/8. Its field across the diagonal of the 24 × 36 mm frame is 2°29′.
-3. A Petri catalogue entry copied on a Japanese lens forum gives the 1000 mm f/8 a 125 mm opening. The sheet prints a
-   clear diameter of 125.0 mm for the first surface.
-   [Forum page](https://yumarin7.sakura.ne.jp/joytalk/joyfulyy.cgi?page=85).
-4. The length fits. The accessory guide gives a barrel 139 mm across and 1048 mm long. The front vertex stands 1080.2 mm
-   in front of the film, or 1036.7 mm in front of the lens mount with the 43.5 mm flange distance of Petri cameras.
+3. The size fits. The accessory guide gives a barrel 139 mm across and 1048 mm long, and a weight of 8 kg. The front glass
+   on the sheet is 127.5 mm across. The front vertex stands 1080.2 mm in front of the film, or 1036.7 mm in front of the
+   lens mount with the 43.5 mm flange distance of Petri cameras.
    [Flange distance](https://japb.net/theory/lensmounts/petri-ft/).
 
 ## Optical Architecture
@@ -46,9 +44,9 @@ The focal lengths describe each element in air.
 | L2      | Biconcave negative |   −537.85 mm | Offsets the color and spherical aberration of the crowns. |
 | L3      | Biconvex positive  |   +756.73 mm | Brings the beam behind the flint to focus.                |
 
-The two surfaces that face each other across the second air gap, R4 and R5, are only weakly curved. R1, R3 and R6 carry most of
-the power. Spherical aberration at the d line is small: rays across the opening come
-to focus within 0.11 mm of the paraxial focus.
+The two surfaces that face each other across the second air gap, R4 and R5, are only weakly curved. R1, R3 and R6 carry
+most of the power. Spherical aberration at the d line is small: rays across the opening come to focus within 0.11 mm of
+the paraxial focus.
 
 ## Two Radii Without Decimal Points
 
@@ -65,20 +63,25 @@ these surfaces, about half as long, and the curves drawn for the 1000 mm lens fi
 
 ## Glass Identification and Selection
 
-The sheet names the glasses BK7, F5 and BK7 without indices. The values used here come from Ohara's catalogue, and the
-printed focal length, back focus and front focus confirm them to the last digit.
+The sheet names the glasses BK7, F5 and BK7 without indices. The values used here come from the catalogs of Ohara for BK7
+and Schott for F5. With these indices the model gives the printed focal length, back focus and front focus to the last
+digit.
 
-| Element | Name on the sheet | Catalogue row |      nd |   νd |
+| Element | Name on the sheet | Catalog row |      nd |   νd |
 | ------- | ----------------- | ------------- | ------: | ---: |
 | L1, L3  | BK7               | Ohara S-BSL7  | 1.51633 | 64.1 |
-| L2      | F5                | Ohara S-TIM5  | 1.60342 | 38.0 |
+| L2      | F5                | Schott F5     | 1.60342 | 38.0 |
 
-The 1.5168 of Schott's BK7 gives a focal length of 997.71 mm. The sheet does not name the glass maker, and other catalogues
+The 1.5168 of Schott's BK7 gives a focal length of 997.71 mm. The sheet does not name the glass maker, and other catalogs
 hold rows with the same indices.
 
+Schott's F5 is a leaded flint, the kind of glass the name F5 stood for when Petri made this lens. Today's lead-free
+glasses with the same nd and νd, such as Ohara's S-TIM5, treat violet light differently, so the leaded glass gives the
+better picture of the color correction. The sheet prints no color curves that could test this choice.
+
 BK7 and F5 are ordinary, inexpensive glasses, and the color correction shows it at this focal length. Calculated with the
-Ohara rows, red light at the C line focuses 0.85 mm behind yellow light at the d line, blue light at the F line 0.37 mm in
-front of it, and violet light at the g line 0.73 mm behind it.
+two catalog glasses, red light at the C line focuses 0.84 mm behind yellow light at the d line, blue light at the F line
+0.38 mm in front of it, and violet light at the g line 0.57 mm behind it.
 
 ## Focus Mechanism
 
@@ -121,6 +124,5 @@ position and thickness are not known, and the model leaves it out.
   [page](https://w.atwiki.jp/petri/pages/308.html), [sheet](https://img.atwiki.jp/petri/attach/308/1709/img214.jpg).
 - [Petri accessory guide](https://cameramanuals.org/lenses/petri_accessories.pdf), p. 9, "Petri's Complete Lens System".
 - [Petri FT instruction book](https://www.pacificrimcamera.com/rl/03017/03017.pdf), p. 31, table of interchangeable lenses.
-- [Forum page with a Petri catalogue entry](https://yumarin7.sakura.ne.jp/joytalk/joyfulyy.cgi?page=85), post 10983.
 - [Petri 1000 mm f/8 page](https://w.atwiki.jp/petri/pages/196.html), petri @ wiki, photographs of the lens.
 - [Petri FT lens mount](https://japb.net/theory/lensmounts/petri-ft/), flange distance.

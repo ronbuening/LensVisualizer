@@ -25,7 +25,8 @@ The drawn curves agree. Their depths at the glass edge measure about 1.4 mm at R
 1.47 and 1.22 mm, and the radii without decimal points would give 0.15 and 0.12 mm.
 
 The section on the sheet fits the table with a residual of 0.38 mm RMS and 0.63 mm at worst over the six vertices. Its
-axial and radial scales agree within 2%.
+axial and radial scales agree within 2%. The three elements are drawn about 130, 113 and 117 mm high, against the printed
+127.5, 112.9 and 114.8 mm. The printed diameters are used. No chamfer, flat or step is drawn.
 
 ## First-Order Check
 
@@ -42,8 +43,11 @@ full f/8 beam. The corner ray at 21.65 mm image height passes.
 
 ## Values Not Printed in the Factory Sheet
 
-- **Glass values:** nd 1.51633 / νd 64.1 for BK7 and nd 1.60342 / νd 38.0 for F5, from Ohara's catalogue (S-BSL7 and S-TIM5).
-  Schott's 1.5168 for BK7 misses the printed focal length by 2.27 mm.
+- **Glass values:** nd 1.51633 / νd 64.1 for BK7, from Ohara's catalog (S-BSL7), and nd 1.60342 / νd 38.0 for F5, from
+  Schott's (F5). Schott's 1.5168 for BK7 misses the printed focal length by 2.27 mm.
+- **Dispersion of F5:** Schott's F5 is a leaded flint, as F5 was when the lens was made. Ohara's lead-free S-TIM5 has the
+  same nd and νd but a partial dispersion PgF of 0.5835 against 0.5795. The change leaves the C and F foci within 0.01 mm
+  and moves the g focus from 0.73 to 0.57 mm behind the d focus. The sheet prints no color curves to test it.
 - **Iris:** 300 mm in front of the film, an assumption. The photograph of the lens shows the aperture ring roughly 160 mm in
   front of the film, where an iris would cover only about 12 mm of image height. At least about 263 mm is needed to cover the
   frame. The corner transmission at f/8 is 48% here and 95% with the iris directly behind the third element. The real
@@ -60,9 +64,7 @@ full f/8 beam. The corner ray at 21.65 mm image height passes.
 The sheet names no product. Petri's accessory guide, p. 9, lists a 1000 mm f/8 with a manual diaphragm, stops down to f/32, a
 2°28′ field, a 100 ft minimum distance, three elements, a 44 mm filter, a size of 139 × 1048 mm and a weight of 8000 g
 ([accessory guide](https://cameramanuals.org/lenses/petri_accessories.pdf)). The Petri FT instruction book, p. 31, gives the
-same optical data ([instruction book](https://www.pacificrimcamera.com/rl/03017/03017.pdf)). A Petri catalogue entry copied on
-a Japanese forum gives a 125 mm opening, the clear diameter on the sheet
-([forum page](https://yumarin7.sakura.ne.jp/joytalk/joyfulyy.cgi?page=85), post 10983). The link is strong.
+same optical data ([instruction book](https://www.pacificrimcamera.com/rl/03017/03017.pdf)). The link is strong.
 
 The Petri FT EE instruction book calls the diaphragm "preset"
 ([instruction book](https://butkus.org/chinon/petri/petri_ftee/petri_ft_ee.pdf)), against "manual" in the two tables above.
@@ -79,10 +81,16 @@ glass, since the front element is 127.5 mm across. It is not modeled.
   saying so in the file.
 - The elements are drawn to the printed glass diameters, with the printed clear diameters as the light limit. The first
   version drew them only to the clear diameters.
-- The glass values are assigned to Ohara's catalogue rows. The indices are unchanged.
+- The glass values are assigned to catalog glasses. The indices are unchanged.
+- 2026-12-25 rim, glass and data review:
+  - F5 takes the dispersion of Schott's leaded F5 instead of Ohara's lead-free S-TIM5. nd and νd are unchanged.
+  - The changing gap is named "Stop to image". It was named "BF", although the back focus is 883.751 mm.
+  - A 125 mm opening quoted from a forum page was removed, because the page could not be opened to check it.
+  - All printed clear and glass diameters were read again. No diameter changed.
 
 ## Remaining Questions
 
 - The position and the full opening of the iris are not documented. The place of the aperture ring and the coverage of the
   frame do not agree for an iris directly under the ring.
 - The thickness and position of the rear filter are not documented.
+- The number of iris blades is not given in the Petri documents cited here.
