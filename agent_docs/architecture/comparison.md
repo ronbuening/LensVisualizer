@@ -135,7 +135,11 @@ in its own column while the other lens keeps its tab.
 
 A tab registered in `COMPARISON_TABS` lays out both lenses itself. MTF is the first: its settings render once in the
 frame's settings band, offering only what both lenses support (the zoom sweep when both are zooms, the comparison
-f-numbers both can reach). Its rows are lens state, chart, actions, details and assumptions. With Shared axes on
+f-numbers both can reach), with one diagnostic-estimates toggle that sets both lenses and one Copy MTF link. Its rows
+are lens state, chart, details and assumptions. What stays per lens (Copy CSV and the CSV, SVG and PNG exports) is a
+menu in that lens's column header, passed to the frame as `headerActions`; the stacked narrow layout has no column
+headers and keeps an actions row. A lens whose chart needs infinity focus offers a button that returns the shared
+focus there. With Shared axes on
 (the default), both charts use the union of the two lenses' x ranges, and a crosshair on one chart reads the nearest
 sample on the other. Column markers use `compareSeries` with a round marker for A and a square one for B.
 

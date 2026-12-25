@@ -1,0 +1,1 @@
+Comparing MTF, each lens has its own copy and export menu, with one link button and one diagnostics toggle for both

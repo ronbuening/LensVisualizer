@@ -1,0 +1,1 @@
+When an MTF chart needs infinity focus, a button under the note sets the focus there

@@ -271,6 +271,7 @@ export const mtf = {
   "mtf.exportPngFailed": "이 브라우저에서는 PNG로 내보낼 수 없습니다. SVG로 시도하세요.",
   "mtf.exportStale": "이전 설정의 결과이며, 값을 업데이트하는 중입니다. CSV 내보내기와 다운로드를 사용할 수 없습니다.",
   "mtf.noResult": "현재 MTF 결과가 없습니다.",
+  "mtf.focusInfinity": "∞에 초점 맞추기",
   "mtf.updating": "현재 설정에 맞게 값을 업데이트하는 중입니다.",
   "mtf.acknowledgeFirst": "값을 복사하거나 내보내려면 먼저 데이터 경고를 확인하세요.",
   "mtf.zoomLimitations": "줌 위치별 제한",

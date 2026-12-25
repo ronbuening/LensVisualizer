@@ -44,6 +44,11 @@ interface ComparisonTabFrameProps {
   cellStyle?: CSSProperties;
   /** Fade the rows while a slider drag holds both lenses' results; tabs that fade their own content leave it off. */
   dimWhenHeld?: boolean;
+  /**
+   * What stays per lens (copying or exporting one lens's result), at the end of that lens's column header. The
+   * stacked layout has no column headers: a tab that passes these keeps a row for them there.
+   */
+  headerActions?: Partial<Record<ComparisonLensColumn["side"], ReactNode>>;
 }
 
 const COLUMNS = "minmax(0, 1fr) minmax(0, 1fr)";
@@ -57,6 +62,7 @@ export default function ComparisonTabFrame({
   footer,
   cellStyle: tabCellStyle,
   dimWhenHeld = false,
+  headerActions,
 }: ComparisonTabFrameProps) {
   const layout = useContext(ComparisonFrameLayoutContext);
   const wide = layout === "columns";
@@ -128,6 +134,7 @@ export default function ComparisonTabFrame({
                 column={column}
                 t={t}
                 inset={inset}
+                actions={headerActions?.[column.side]}
                 style={index > 0 ? { borderLeft: divider } : undefined}
               />
             ))}
@@ -203,11 +210,13 @@ function ColumnHeader({
   column,
   t,
   inset,
+  actions,
   style,
 }: {
   column: ComparisonLensColumn;
   t: Theme;
   inset: string;
+  actions?: ReactNode;
   style?: CSSProperties;
 }) {
   const { side, feed } = column;
@@ -237,6 +246,7 @@ function ColumnHeader({
         >
           {feed.L.source.name}
         </span>
+        {actions ? <div style={{ flex: "0 0 auto", marginLeft: "auto" }}>{actions}</div> : null}
       </div>
       <CompactReadouts
         L={feed.L}
