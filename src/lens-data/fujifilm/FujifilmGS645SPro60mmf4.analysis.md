@@ -109,7 +109,7 @@ Between these states the calculated focus stays within 0.016 mm of the film.
 
 ## Conditional Expressions
 
-The patent sets six conditions and two narrower, preferred ones. The radius numbers are those of Table VI, which counts each cemented face twice.
+The patent sets six conditions and two further, preferred ones. The radius numbers are those of Table VI, which counts each cemented face twice.
 
 | Condition | Range | Printed for Example 6 | Recalculated | Met |
 | --------- | ----: | --------------------: | -----------: | --- |
