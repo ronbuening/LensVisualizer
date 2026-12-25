@@ -4,7 +4,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Petri C.C. 135mm f/2.8 Preset, telephoto lens for Petri single-lens reflex cameras.
  * Petri's optical data sheet headed "F No 2.8, f = 135 mm", undated, kept by a former Petri engineer. The same sheet
  * carries the 200mm f/3.5 Preset. Radii, spacings, clear diameters, glass diameters and glass names are the sheet's own,
- * in millimetres.
+ * in millimeters.
  * The sheet gives glass names without indices. The nd and νd values come from Ohara's catalog. They give a focal length
  * of 134.9383 mm, a back focus of 68.1642 mm and a front focus of 141.9333 mm, against the printed 134.9384, 68.1643 and
  * 141.9352 mm. The dispersion curves of the three flints are those of Ohara's discontinued leaded glasses PBL2, PBM28

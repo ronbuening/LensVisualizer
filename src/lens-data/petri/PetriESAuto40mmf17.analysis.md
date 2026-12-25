@@ -122,5 +122,5 @@ The corner of the frame is reached at 28.7° off the axis. At the widest apertur
   [sheet image](https://img.atwiki.jp/petri/attach/308/1706/img205.jpg).
 - Petri Camera Co., Inc., [_Petri ES Auto_ instruction book](https://www.cameramanuals.org/petri_pdf/petri_es_auto.pdf),
   specifications (p. 4), scales (p. 5), lens section (p. 12), hood (p. 28) and filters (p. 30).
-- Petri, plan for a 35 mm lens-shutter camera with coupled exposure meter (35ミリレンズシャッター付露出計連動カメラ性能表(案)), 25 January 1969.
+- Petri, plan for a 35 mm lens-shutter camera with coupled exposure meter (35ミリレンズシャッター付露出計連動カメラ性能表(案)), 25 January 1969, from the papers on the petri @ wiki archive.
 - [_Petri ES Auto, 1974_](https://www.collectorsweekly.com/stories/115688-petri-es-auto-1974), Collectors Weekly.

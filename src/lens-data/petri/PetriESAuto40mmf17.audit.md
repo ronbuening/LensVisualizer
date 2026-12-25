@@ -101,5 +101,5 @@ also describes a version of the camera with a 38 mm f/2.7 lens.
 
 The exact iris position and the number of iris blades are not documented in the sources consulted. The date of the calculation
 is unknown, and the instruction book does not say from which point the 0.8 m is measured.
-The 1969 plan describes a camera under development. It is evidence for the focusing movement of this lens type and not a
+A Petri camera plan of 25 January 1969, listed under the sources of the analysis, describes a camera under development. It is evidence for the focusing movement of this lens type and not a
 specification of the finished ES Auto.
