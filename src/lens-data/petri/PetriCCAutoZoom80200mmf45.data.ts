@@ -3,11 +3,15 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 /**
  * Petri C.C. Auto Zoom 80-200mm f/4.5, zoom lens for Petri single-lens reflex cameras.
  * Petri's optical data sheet headed "f = 80 ~ 200 mm", undated, kept by a former Petri engineer.
- * Radii, spacings, zoom gaps, back focus, clear diameters, glass diameters and glass names are the sheet's own, in millimetres.
+ * Radii, spacings, zoom gaps, back focus, clear diameters, glass diameters and glass names are the sheet's own, in
+ * millimetres.
  * The iris stands at the printed 137.147 mm from the image, 2.000 mm ahead of surface 15.
- * The sheet gives glass names without indices. The nd and νd values come from Ohara's catalogue, and from Sumita's for
+ * The sheet gives glass names without indices. The nd and νd values come from Ohara's catalog, and from Sumita's for
  * SSK9, SF15 and BaSF8. They return the three printed focal lengths and the printed back focus to 0.001 mm.
- * The design f-number, f/4.6, comes from patent JP S43-9276 B, which prints the same lens apart from two digits (r7 and d18).
+ * BaF8, SFS5, SF15 and BaSF8 use the dispersion curves of discontinued catalog glasses. The patent was filed in 1964,
+ * when flints contained lead. The g-line color coefficients in the patent fit these curves better than lead-free ones.
+ * The design f-number, f/4.6, comes from patent JP S43-9276 B, which prints the same lens apart from two digits (r7 and
+ * d18).
  * The sheet draws every curve out to the glass edge, so each surface ends at half the printed glass diameter. At the
  * air-facing surfaces the light passes only within half the printed clear diameter. The two cemented faces have no such
  * limit, because a glass-to-glass face cannot stop light.
@@ -235,6 +239,7 @@ const LENS_DATA = {
 
   gaps: {
     "5": {
+      label: "D5",
       values: [
         [2.588, 4.368, 6.162, 7.953, 9.764, 11.591, 13.432, 15.265, 17.121],
         [8.073, 9.853, 11.647, 13.438, 15.249, 17.076, 18.917, 20.75, 22.606],
@@ -260,6 +265,7 @@ const LENS_DATA = {
       ],
     },
     "11": {
+      label: "D11",
       values: [
         [62.441, 62.441, 62.441, 62.441, 62.441, 62.441, 62.441, 62.441, 62.441],
         [60.12, 60.12, 60.12, 60.12, 60.12, 60.12, 60.12, 60.12, 60.12],
@@ -285,6 +291,7 @@ const LENS_DATA = {
       ],
     },
     "14": {
+      label: "D14→STO",
       values: [
         [16, 16, 16, 16, 16, 16, 16, 16, 16],
         [12.836, 12.836, 12.836, 12.836, 12.836, 12.836, 12.836, 12.836, 12.836],

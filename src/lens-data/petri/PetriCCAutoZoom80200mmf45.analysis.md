@@ -20,8 +20,9 @@ same zoom range and the same 11 elements, so the identification is strong.
 the Petri V6, FT and FTE also list the lens
 ([V6, p. 18](https://www.cameramanuals.org/petri_pdf/petri_v6.pdf#page=20) ·
 [FT, section 9](https://www.cameramanuals.org/petri_pdf/petri_ft.pdf#page=11) ·
-[FTE, p. 32](https://www.cameramanuals.org/petri_pdf/petri_fte.pdf#page=35)). A photograph of a lens cut open on a
-Petri camera shows the same sequence of elements
+[FTE, p. 32](https://www.cameramanuals.org/petri_pdf/petri_fte.pdf#page=35)), and so does Petri's American price list of
+1971 ([p. 2](https://www.pacificrimcamera.com/rl/02972/02972.pdf#page=2)). A photograph of a lens cut open on a Petri
+camera shows the same sequence of elements
 ([photograph](https://img.atwiki.jp/petri/attach/162/627/cut.jpg)).
 
 Petri's patent JP S43-9276 B, filed on 30 December 1964 and published on 16 April 1968, prints the same design. Two of its
@@ -101,12 +102,12 @@ it. It works as an ordinary fixed lens for a parallel beam.
 
 ## Glass Identification and Selection
 
-The factory sheet names the glasses without indices. The values below come from Ohara's catalogue, and from Sumita's for
+The factory sheet names the glasses without indices. The values below come from Ohara's catalog, and from Sumita's for
 SSK9, SF15 and BaSF8. With them the model gives all three printed focal lengths and the printed back focus to within
 0.001 mm, which confirms the refractive indices. SSK9 is the most telling. At 1.62012 the image stays within 0.001 mm of the
 printed plane at all three positions, while 1.62015 would move it by up to 0.010 mm.
 
-| Element | Sheet name | Catalogue glass |      nd |   νd |
+| Element | Sheet name | Catalog glass   |      nd |   νd |
 | ------- | ---------- | --------------- | ------: | ---: |
 | L1, L8  | BaF8       | BAM8 (Ohara)    | 1.62374 | 47.1 |
 | L2, L6  | SFS5       | PBH25 (Ohara)   | 1.76180 | 27.1 |
@@ -119,6 +120,13 @@ printed plane at all three positions, while 1.62015 would move it by up to 0.010
 
 The patent prints indices to four decimals and Abbe numbers as whole numbers. They agree with the table
 once its last decimals are cut off, except that the patent gives 56 for SK10. The numbers do not show which company supplied the glass.
+
+BaF8, SFS5, SF15 and BaSF8 are matched to discontinued catalog glasses. The patent was filed in 1964, when flints contained
+lead. Today's lead-free SF15 and BaSF8 have the same index and Abbe number, but their index rises more steeply toward the
+violet. The patent allows a check, because it states its color coefficients for the g line against the d line. They
+correspond to focus shifts of −0.14, −0.17 and −0.05 mm at 80, 126.492 and 200 mm. The model gives −0.15, −0.12 and
+−0.06 mm with the leaded glasses, and −0.08, −0.05 and +0.02 mm with lead-free SF15 and BaSF8.
+[Patent, pp. 3–4](https://img.atwiki.jp/petri/attach/13/5/JPB_1968009276.pdf).
 
 Each of the first three parts corrects its own color by pairing glasses of different dispersion. In G1 and G3 the positive
 element has the higher Abbe number. In G2 the signs are reversed, and two dense crowns carry the negative power against a
@@ -177,5 +185,6 @@ the aperture and overcorrected at the edge.
 - Petri Camera Company, Inc., [_Petri Flex V6_ manual](https://www.cameramanuals.org/petri_pdf/petri_v6.pdf#page=20),
   p. 18; [_Petri FT_ instruction book](https://www.cameramanuals.org/petri_pdf/petri_ft.pdf#page=11), section 9;
   [_Petri FTE_ instruction book](https://www.cameramanuals.org/petri_pdf/petri_fte.pdf#page=35), p. 32.
+- Petri International Corp., [price list, 1971](https://www.pacificrimcamera.com/rl/02972/02972.pdf#page=2), p. 2.
 - Petri Camera, [JP S43-9276 B](https://img.atwiki.jp/petri/attach/13/5/JPB_1968009276.pdf), zoom lens, published 16 April 1968.
 - [Factory photograph of a lens cut open](https://img.atwiki.jp/petri/attach/162/627/cut.jpg), petri @ wiki archive.
