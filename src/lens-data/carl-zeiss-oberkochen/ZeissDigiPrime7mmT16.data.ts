@@ -1,32 +1,39 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * Carl Zeiss DigiPrime 7mm T1.6: US 2003/0189767 A1, Example 5 (Table 5, Fig. 8), printed in millimetres and used unscaled.
- * 18 elements in 14 groups, all spherical, for three-sensor cameras of the 2/3-inch format.
+ * Carl Zeiss DigiPrime 7mm T1.6: US 2003/0189767 A1, Example 5 (Table 5, Fig. 8), printed in millimeters and used
+ * unscaled. 18 elements in 14 groups, all spherical, for three-sensor cameras of the 2/3-inch format.
  *
- * Every radius, thickness, index and Abbe number is as printed. Surface numbers are the patent's. Its flat surfaces 1, 10,
- * 18, 19, 26, 39 and 43 have air on both sides and are neither glass nor stops, so their distances are added to the
- * adjacent air: 4.092 + 0 + 7 = 11.092 mm behind surface 17, 1.14 + 7.6 = 8.74 mm behind surface 38 and
+ * Every radius, thickness, index and Abbe number is as printed. Surface numbers are the patent's. Its flat surfaces
+ * 1, 10, 18, 19, 26, 39 and 43 have air on both sides and are neither glass nor stops, so their distances are added
+ * to the adjacent air: 4.092 + 0 + 7 = 11.092 mm behind surface 17, 1.14 + 7.6 = 8.74 mm behind surface 38 and
  * 0.86 + 1 = 1.86 mm ahead of the image.
  *
- * Camera glass: surfaces 40 to 42 are the camera's beam splitter prism, listed as straight blocks of 33 mm and 13.2 mm in
- * contact. They are rear plates here: traced, not drawn, and not counted as elements.
+ * Camera glass: surfaces 40 to 42 are the camera's beam splitter prism, listed as straight blocks of 33 mm and
+ * 13.2 mm in contact. They are rear plates here: traced, not drawn, and not counted as elements.
+ *
  * Image plane: as printed, 1.86 mm behind the prism. The paraxial d-line focus lies 0.015 mm farther back; the f/1.5
  * marginal ray crosses the axis on the printed plane.
  *
- * Aperture: the patent prints no f-number. f/1.5 is the geometric aperture in an early DigiPrime data table ("Distagon
- * 1.5"), and the axial beam drawn in Fig. 8 agrees with it. T1.6 is a transmission rating. The iris (surface 25) is as
- * printed; its radius is calculated for f/1.5.
+ * Aperture: the patent prints no f-number. f/1.5 is the geometric aperture in an early DigiPrime data table
+ * ("Distagon 1.5"), and the axial beam drawn in Fig. 8 agrees with it. T1.6 is a transmission rating. The iris
+ * (surface 25) is as printed; its radius is calculated for f/1.5.
  *
  * Focus: the patent names surfaces 10 to 17 as the focus group and 0.5 m as the close limit, and prints spacings for
- * infinity only. The two near rows are calculated so that the paraxial focus lies on the printed image plane: the group
- * moves toward the object by 0.627 mm at 0.833 m and by 1.183 mm at 0.5 m.
+ * infinity only. The two near rows are calculated so that the paraxial focus lies on the printed image plane: the
+ * group moves toward the object by 0.627 mm at 0.833 m and by 1.183 mm at 0.5 m.
  *
- * Clear radii are measured on Fig. 8, to about 0.2 mm. The figure ends the curves of surfaces 5, 7, 12 and 17 short of the
- * element's edge and continues them as flat lands (about 0.3 mm). Surface 17 is the least certain: 9.4 to 10.4 mm.
+ * Clear radii are measured on Fig. 8, to about 0.2 mm. The figure ends the curves of surfaces 5, 7, 12 and 17 short
+ * of the element's edge and continues them as flat lands, read to about 0.3 mm. Surface 17 is the least certain: its
+ * curve ends between 9.4 and 10.4 mm.
  *
- * Product: the patent describes a series of six lenses with the focal lengths of the first six DigiPrimes, and Zeiss's own
- * element and group counts, field angles and apertures agree with the example for each. No Zeiss document names the patent.
+ * Glass: the patent prints no glass names. Its indices are the catalog curves at 587.0 nm, not at the d line
+ * (587.56 nm), and its Abbe numbers match eleven of the twelve glasses to 0.01. The twelfth is L7: 1.51115 / 60.41 is
+ * Schott K7. No curve of it is available here, and Sumita K7 (60.50) stands in.
+ *
+ * Product: the patent describes a series of six lenses with the focal lengths of the first six DigiPrimes, and
+ * Zeiss's own element and group counts, field angles and apertures agree with the example for each. No Zeiss document
+ * names the patent.
  */
 const LENS_DATA = {
   schema: 2,
@@ -39,8 +46,14 @@ const LENS_DATA = {
   catalog: {
     lensMounts: ["b4"],
     imageFormat: "2-3-inch-type",
-    imageCircleMm: 11,
-    specs: ["18 ELEMENTS / 14 GROUPS", "ALL SPHERICAL", "DESIGN f = 7.05 mm", "GEOMETRIC f/1.5", "76.6° FIELD"],
+    specs: [
+      "18 ELEMENTS / 14 GROUPS",
+      "ALL SPHERICAL",
+      "7 ANOMALOUS-DISPERSION ELEMENTS",
+      "DESIGN f = 7.05 mm",
+      "GEOMETRIC f/1.5",
+      "76.6° FIELD",
+    ],
     elementCount: 18,
     groupCount: 14,
     focalLengthMm: { marketing: 7, design: 7.05 },

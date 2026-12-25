@@ -32,7 +32,7 @@ The patent describes a series of six lenses with these focal lengths, and Zeiss'
 
 A distortion-free lens of the same focal length would cover 75.9° on the diagonal, so the agreement includes the lens's own small barrel distortion. No Zeiss section drawing of the 7 mm was found. Only the 40 mm has one to compare. [Zeiss data sheet, September 2010](https://imagecraftproductions.com/wp-content/uploads/Carl_Zeiss_DigiPrime_and_DigiZoom.pdf) · [EBU Tech 3294, §2.2](https://tech.ebu.ch/docs/tech/tech3294.pdf)
 
-The data sheet also gives a 95 mm front diameter and a weight of 1,550 g, and names B4-mount cameras. [ProVideo Coalition's review of the series](https://www.provideocoalition.com/zeiss-digiprime-lenses-are-these-lenses-right-for-you/) lists a nine-blade iris. No filter size was found. Zeiss rates the lens by the light it transmits, and its marked range runs from T1.6 to T16, while this page uses the geometric f-number, f/1.5. That figure comes from an early DigiPrime data table, which lists the 7 mm as a "Distagon 1.5". The table was seen as a page of a 2006 PDF for which no public address was found. The patent prints no f-number, but the axial beam drawn in Fig. 8 has the width of an f/1.5 beam. [Zeiss data sheet, September 2010](https://imagecraftproductions.com/wp-content/uploads/Carl_Zeiss_DigiPrime_and_DigiZoom.pdf) · [Cine Lens Wiki, 7 mm](https://www.cinelenswiki.com/lens:zeissdigiprime_7mm_t1.6)
+The data sheet also gives a 95 mm front diameter and a weight of 1,550 g, and names B4-mount cameras. [ProVideo Coalition's review of the series](https://www.provideocoalition.com/zeiss-digiprime-lenses-are-these-lenses-right-for-you/) lists a nine-blade iris. No filter size was found. Zeiss rates the lens by the light it transmits, and its marked range runs from T1.6 to T16, while this page uses the geometric f-number, f/1.5. That figure comes from an early DigiPrime data table, which lists the 7 mm as a "Distagon 1.5". The table is reproduced, without the name of its publisher, on page 50 of a French student paper, beside a photograph of the lens whose iris ring is marked to 16. The patent prints no f-number, but the axial beam drawn in Fig. 8 has the width of an f/1.5 beam. [Zeiss data sheet, September 2010](https://imagecraftproductions.com/wp-content/uploads/Carl_Zeiss_DigiPrime_and_DigiZoom.pdf) · [Clément Melot, _L'optique_, p. 50](https://julie-allain.com/wp-content/uploads/2016/09/expose_optique.pdf) · [Cine Lens Wiki, 7 mm](https://www.cinelenswiki.com/lens:zeissdigiprime_7mm_t1.6)
 
 ## Optical Architecture
 
@@ -112,7 +112,7 @@ The pair has a focal length of −39.2 mm and nearly cancels L9. The three eleme
 
 ### L12 and L13 · Cemented Pair
 
-**L12.** nd = 1.83507, νd = 43.13. Glass: TAFD5 (HOYA equivalent). f = −27.10 mm.
+**L12.** nd = 1.83507, νd = 43.13. Glass: N-LASF41 (Schott equivalent). f = −27.10 mm.
 
 **L13.** nd = 1.75528, νd = 27.58. Glass: SF4 (Schott equivalent). f = +38.35 mm.
 
@@ -142,24 +142,24 @@ The patent ends every lens of the series with two single positive lenses and say
 
 ## Glass Identification and Selection
 
-The table prints nd and νd and names no glasses. The names below are catalog equivalents that supply dispersion curves. Their indices lie 0.00002 to 0.0001 below the printed ones, and their Abbe numbers agree within 0.15.
+The table prints nd and νd and names no glasses. The names below are catalog glasses identified from those numbers. The printed indices lie 0.00002 to 0.0001 above the catalog values, because they are the catalog curves evaluated at 587.0 nm, about 0.6 nm short of the d line. At that wavelength all twelve glasses agree with the printed index to within 0.000006, and eleven of them also give the printed Abbe number to 0.01.
 
-| Glass             |      nd |    νd | Used in                       | Purpose                              |
-| ----------------- | ------: | ----: | ----------------------------- | ------------------------------------ |
-| S-FPL51 (OHARA)   | 1.49702 | 81.54 | L2, L5, L6, L8, L16, L17, L18 | Fluor crown with abnormal dispersion |
-| N-LAK10 (Schott)  | 1.72007 | 50.62 | L1                            | Lanthanum crown front element        |
-| S-NPH1 (OHARA)    | 1.80819 | 22.76 | L3                            | Dense flint against L4               |
-| SF1 (Schott)      | 1.71743 | 29.51 | L4                            | Positive flint of the front group    |
-| K7 (Sumita)       | 1.51115 | 60.41 | L7                            | Positive crown of the focus group    |
-| SF2 (Schott)      | 1.64774 | 33.85 | L9                            | Positive flint ahead of the iris     |
-| N-LASF44 (Schott) | 1.80425 | 46.50 | L10                           | High-index negative element          |
-| F5 (Schott)       | 1.60347 | 38.03 | L11                           | Flint partner of L10                 |
-| TAFD5 (HOYA)      | 1.83507 | 43.13 | L12                           | High-index negative element          |
-| SF4 (Schott)      | 1.75528 | 27.58 | L13                           | Flint partner of L12                 |
-| N-FK5 (Schott)    | 1.48751 | 70.40 | L14                           | Low-dispersion crown                 |
-| S-LAM66 (OHARA)   | 1.80106 | 34.97 | L15                           | High-index negative partner of L16   |
+| Glass             | Printed nd | Printed νd | Used in                       | Purpose                              |
+| ----------------- | ---------: | ---------: | ----------------------------- | ------------------------------------ |
+| S-FPL51 (OHARA)   |    1.49702 |      81.54 | L2, L5, L6, L8, L16, L17, L18 | Fluor crown with abnormal dispersion |
+| N-LAK10 (Schott)  |    1.72007 |      50.62 | L1                            | Lanthanum crown front element        |
+| S-NPH1 (OHARA)    |    1.80819 |      22.76 | L3                            | Dense flint against L4               |
+| SF1 (Schott)      |    1.71743 |      29.51 | L4                            | Positive flint of the front group    |
+| K7 (Sumita)       |    1.51115 |      60.41 | L7                            | Positive crown of the focus group    |
+| SF2 (Schott)      |    1.64774 |      33.85 | L9                            | Positive flint ahead of the iris     |
+| N-LASF44 (Schott) |    1.80425 |      46.50 | L10                           | High-index negative element          |
+| F5 (Schott)       |    1.60347 |      38.03 | L11                           | Flint partner of L10                 |
+| N-LASF41 (Schott) |    1.83507 |      43.13 | L12                           | High-index negative element          |
+| SF4 (Schott)      |    1.75528 |      27.58 | L13                           | Flint partner of L12                 |
+| N-FK5 (Schott)    |    1.48751 |      70.40 | L14                           | Low-dispersion crown                 |
+| S-LAM66 (OHARA)   |    1.80106 |      34.97 | L15                           | High-index negative partner of L16   |
 
-The patent identifies the 1.49702 glass as a fluor crown with abnormal dispersion (¶0065), and seven of the 18 elements use it. In the focus group and L2 it is the glass of negative elements. In the rear group it is the glass of positive ones. L1 matches [N-LAK10](https://us.shop.schott.com/advanced-optics/en/Optical-Glass/N-LAK10/c/glass-N-LAK10) (1.72003 / 50.62). The glass data behind this page has no dispersion curve for it, so its color behavior is estimated from the printed Abbe number. The values of L12 are those of Schott's N-LASF41 (1.83501 / 43.13), for which HOYA's TAFD5 stands in.
+The patent identifies the 1.49702 glass as a fluor crown with abnormal dispersion (¶0065), and seven of the 18 elements use it. In the focus group and L2 it is the glass of negative elements. In the rear group it is the glass of positive ones. L1 is an exact match for [N-LAK10](https://us.shop.schott.com/advanced-optics/en/Optical-Glass/N-LAK10/c/glass-N-LAK10) (1.72003 / 50.62), and L12 for N-LASF41 (1.83501 / 43.13). The exception is L7: its values are those of Schott's K7 (1.51112 / 60.41), and Sumita's glass of the same name (60.50) supplies the dispersion curve here. For several of the flints, glasses of other makers fit equally well, so the names do not prove a supplier.
 
 ## Focus Mechanism
 
@@ -196,7 +196,7 @@ The printed 29.897 mm covers only the lenses behind the iris. The whole group, w
 
 The prescription is used at its printed size. The image plane is the printed one, 1.86 mm behind the prism. The calculated paraxial focus lies 0.015 mm farther back, and the wide-open marginal ray crosses the axis on the printed plane, so the plane is close to the best axial focus at full aperture.
 
-The patent gives no lens diameters. The clear radii are measured on Fig. 8, to about 0.2 mm. The concave rear faces of L2, L3, L5 and L8 end short of the element's edge in the figure and continue as flat rings, and the diagram follows it. With these radii the extreme corner receives 63% of the axial light at f/1.5, before the usual falloff with field angle.
+The patent gives no lens diameters. The clear radii are measured on Fig. 8, to about 0.2 mm. The concave rear faces of L2, L3, L5 and L8 end short of the element's edge in the figure and continue as flat rings, and the diagram follows it. With these radii the extreme corner receives 63% of the full f/1.5 beam for its field angle.
 
 ## Sources
 
@@ -205,4 +205,6 @@ The patent gives no lens diameters. The clear radii are measured on Fig. 8, to a
 - TV Technology, _Band Pro Presents DigiPrime Lenses_, 27 August 2002: first deliveries and focal lengths. [Article](https://www.tvtechnology.com/news/band-pro-presents-digiprime-lenses)
 - Vladan Blahnik, _About the irradiance and apertures of camera lenses_, Zeiss, p. 24: telecentric design and the section of the 40 mm. [Article](https://lenspire.zeiss.com/photo/app/uploads/2022/02/technical-article-about-the-irradiance-and-apertures-of-camera-lenses.pdf#page=24)
 - European Broadcasting Union, _Offsets in back focal distances for television cameras with CCD sensors_, Tech 3294, July 2002, §2.2: prism glass, thicknesses and flange distance. [Specification](https://tech.ebu.ch/docs/tech/tech3294.pdf)
+- Clément Melot, _L'optique_, student paper, PDF of March 2006, p. 50: period DigiPrime data table ("Distagon 1.5") and photographs. [PDF](https://julie-allain.com/wp-content/uploads/2016/09/expose_optique.pdf)
+- ProVideo Coalition, _Zeiss DigiPrime Lenses_: nine-blade iris of the series. [Review](https://www.provideocoalition.com/zeiss-digiprime-lenses-are-these-lenses-right-for-you/)
 - Cine Lens Wiki, _ZEISS DigiPrime 7mm T1.6_: smallest marked stop. [Page](https://www.cinelenswiki.com/lens:zeissdigiprime_7mm_t1.6)

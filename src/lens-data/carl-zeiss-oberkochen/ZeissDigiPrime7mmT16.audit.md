@@ -51,7 +51,7 @@ The paraxial d-line focus lies 0.015 mm behind the printed image plane. The marg
 
 **Iris.** Its place is printed. Its radius, 9.98 mm, is calculated from the paraxial f/1.5 beam. An exactly traced f/1.5 marginal ray crosses the iris plane at 10.39 mm, and Fig. 8 draws the inner ends of the iris marks at 10.3 mm. With 9.98 mm the exactly traced axial beam is f/1.56, 4% slower than the nominal value.
 
-**Aperture.** The patent prints no f-number. f/1.5 comes from an early DigiPrime data table that lists the lens type as "Distagon 1.5", and the axial beam in Fig. 8 is about 4.8 mm wide, against 4.70 mm for f/1.5. T1.6 is Zeiss's transmission rating and is used in the name only.
+**Aperture.** The patent prints no f-number. f/1.5 comes from an early DigiPrime data table that lists the lens type as "Distagon 1.5", and the axial beam in Fig. 8 is about 4.65 mm wide, against 4.70 mm for f/1.5. The table is reproduced on page 50 of https://julie-allain.com/wp-content/uploads/2016/09/expose_optique.pdf. T1.6 is Zeiss's transmission rating and is used in the name only.
 
 **Focus.** The patent prints spacings for infinity only. It names S10–S17 as the focus group (S10 is one of the flat air surfaces) and 0.5 m from object to image as the shortest distance for all six lenses (¶0045). The two near rows are calculated so that the paraxial image of an object at the stated distance lies on the printed image plane, with the sum of the two gaps held at 13.500 mm:
 
@@ -63,7 +63,7 @@ The paraxial d-line focus lies 0.015 mm behind the printed image plane. The marg
 
 The paraxial image lies 0.015 mm behind the plane at the printed infinity row and on the plane at both near rows. Between infinity and 0.833 m it approaches the plane, and between 0.833 m and 0.5 m it stays within 0.005 mm of it. Without the middle row it would lie up to 0.012 mm ahead of the plane near 0.8 m. About 0.10 mm of the 1.183 mm travel takes up the 0.015 mm offset of the infinity row. At a focal length of 7 mm that offset matters: rows that kept it would focus paraxially on the printed plane at about 0.53 m instead of 0.5 m. The calculated magnification at 0.5 m is 0.0223×. No Zeiss figure was found to compare. The near rows are not marked as published.
 
-**Image circle and field.** 11 mm is the diagonal of the 8.8 × 6.6 mm frame of 2/3-inch cameras. Zeiss gives the same diagonal angle, 76.6°, for the 4:3 and the 16:9 frame, so both share this circle. The principal ray at 38.3° reaches 5.50 mm, and every lens face passes it at infinity and at 0.5 m. At that angle the clear radii pass 63% of the axial beam's area. The surface geometry has no thin or crossing edges at any focus position.
+**Field.** No published image circle was found, so none is recorded. 11 mm is the diagonal of the 8.8 × 6.6 mm frame of 2/3-inch cameras. Zeiss gives the same diagonal angle, 76.6°, for the 4:3 and the 16:9 frame, so both share this diagonal. The principal ray at 38.3° reaches 5.50 mm, and every lens face passes it at infinity and at 0.5 m. At that angle the clear radii pass 63% of the full beam. The surface geometry has no thin or crossing edges at any focus position.
 
 ## Product Identification
 
@@ -82,11 +82,12 @@ No Zeiss section of the 7 mm was found. The only one known in the series shows t
 - **Flat air surfaces.** The seven flat surfaces with air on both sides were kept as separate surfaces. They are now merged into the adjacent air.
 - **Clear radii.** The earlier radii were estimates and disagreed with Fig. 8, for example 23.5 mm against 16.9 mm at S7 and 16 mm against 9.5 mm at S17. All are replaced by readings from the figure, with four flat rings.
 - **Focus.** The lens was modeled at infinity only. It now focuses to 0.5 m with the calculated rows above.
-- **Glass.** Eleven catalog names supply the dispersion curves of 17 elements. The printed indices and Abbe numbers are unchanged. The differences below are catalog minus patent. L1 and the first prism block use the printed Abbe number instead: L1 matches Schott N-LAK10 (1.72003 / 50.62), for which the glass data has no dispersion curve, and the prism block has no match within 0.0001 in nd and 0.15 in νd.
-- **Metadata.** The name, the B4 mount, the 2/3-inch format, the 11 mm image circle, the field, the closest distance and the patent parties are set.
+- **Glass.** Twelve catalog names supply the dispersion curves of all 18 elements, and two more those of the prism blocks. The printed indices and Abbe numbers are unchanged. The differences below are catalog minus patent, at the d line.
+- **Metadata.** The name, the B4 mount, the 2/3-inch format, the field, the closest distance and the patent parties are set.
 
 | Elements                      | Catalog glass     |      Δnd |   Δνd |
 | ----------------------------- | ----------------- | -------: | ----: |
+| L1                            | N-LAK10 (Schott)  | −0.00004 |  0.00 |
 | L2, L5, L6, L8, L16, L17, L18 | S-FPL51 (OHARA)   | −0.00002 | +0.01 |
 | L3                            | S-NPH1 (OHARA)    | −0.00010 |  0.00 |
 | L4                            | SF1 (Schott)      | −0.00007 |  0.00 |
@@ -94,16 +95,29 @@ No Zeiss section of the 7 mm was found. The only one known in the series shows t
 | L9                            | SF2 (Schott)      | −0.00005 |  0.00 |
 | L10                           | N-LASF44 (Schott) | −0.00005 |  0.00 |
 | L11                           | F5 (Schott)       | −0.00005 |  0.00 |
-| L12                           | TAFD5 (HOYA)      | −0.00007 | −0.15 |
+| L12                           | N-LASF41 (Schott) | −0.00006 |  0.00 |
 | L13                           | SF4 (Schott)      | −0.00008 |  0.00 |
 | L14                           | N-FK5 (Schott)    | −0.00002 | +0.01 |
 | L15                           | S-LAM66 (OHARA)   | −0.00006 |  0.00 |
+| First prism block             | BAF52 (Schott)    | −0.00004 |  0.00 |
 | Second prism block            | N-BK7 (Schott)    | −0.00002 |  0.00 |
+
+The d-line differences are not errors of the match. The printed indices are the catalog curves evaluated at 587.0 nm instead of 587.56 nm: at 587.0 nm all fourteen glasses agree with the printed index within 0.000006, and thirteen of them have the printed Abbe number to 0.01. This identifies the glasses by their numbers. It is not a statement of the patent, which names no glass, and it does not settle the maker where several catalogs hold the same glass (SF1, SF2, F5, N-LASF44, S-NPH1).
+
+The exception is L7, 1.51115 / 60.41. Its values are those of Schott K7 (1.51112 / 60.41). No dispersion curve of that glass is available here, so L7 uses Sumita K7 (60.50 in the catalog, 60.44 from its curve).
+
+2026-12-24 rim, glass and data review:
+
+- Rims: every edge and all four flat rings were measured again on Fig. 8. They agree with the file within 0.2 mm, and S17 within its stated range (the new reading of its curve end is 9.9 mm, to 0.4 mm). No rim was changed.
+- Glass: L1 is now N-LAK10 with its own curve (was traced on its Abbe number), L12 is N-LASF41 (was TAFD5, 0.15 off in Abbe number), and the first prism block is BAF52 (was traced on its Abbe number). The finding about 587.0 nm was added.
+- Aperture: the drawn axial beam was measured again at 4.65 mm (was given as 4.8 mm).
+- Sources: the public address of the period data table was found and added.
 
 ## Remaining Questions
 
-- The nine-blade iris is stated for the DigiPrime series as a whole and not for the 7 mm alone ([ProVideo Coalition](https://www.provideocoalition.com/zeiss-digiprime-lenses-are-these-lenses-right-for-you/)). The filter fitting of the 7 mm was not found in a readable source and is left out. The Cine Lens Wiki gives T16 as the smallest stop without naming its source.
-- The early data table with "Distagon 1.5" was seen as one page of a 2006 PDF. No public address for it is known.
+- The nine-blade iris is stated for the DigiPrime series as a whole and not for the 7 mm alone ([ProVideo Coalition](https://www.provideocoalition.com/zeiss-digiprime-lenses-are-these-lenses-right-for-you/)). The filter fitting of the 7 mm was not found in a readable source and is left out. The Cine Lens Wiki gives T16 as the smallest stop without naming its source, and a photograph beside the period data table shows the iris ring marked to 16.
+- The early data table with "Distagon 1.5" does not name its publisher.
 - EBU Tech 3294 describes the 13.2 mm of BK7 as filters and other elements, while the patent's numeral 5 covers both blocks as the prism arrangement. The patent's wording is used. The patent names no cover glass on the sensors.
 - The glass makers and melts are not known.
 - The clear radius of S17 could be up to 0.9 mm larger than the 9.5 mm used.
+- Fig. 8 draws the front edge of L13 as a step: its front face continues beyond L12, from 12.55 to 14.1 mm. A cemented face has one radius in the model, so the edge of L13 is drawn slanted there. No light depends on it.
