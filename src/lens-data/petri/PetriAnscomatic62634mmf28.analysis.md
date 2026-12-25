@@ -51,7 +51,7 @@ L1 has a steep front face of 12.94 mm radius and a nearly flat rear face. Its la
 longer than an ordinary crown would allow.
 
 L2 separates the two positive groups. Its rear face, with a radius of 11.66 mm, is the most strongly curved surface of
-the lens and does most of the correction of spherical aberration. In the model the ray at the edge of the f/2.9 beam
+the lens. Both faces correct spherical aberration, the front face somewhat more. In the model the ray at the edge of the f/2.9 beam
 crosses the axis 0.47 mm behind the paraxial focus, and the ray at 0.7 of the pupil radius crosses 0.02 mm in front of
 it. The edge of the beam is overcorrected, a common compromise in a lens of this type.
 
@@ -88,7 +88,7 @@ The heading of the factory sheet gives F No 2.8, and the last line below the tab
 L2 equal the width of an f/2.9 beam to within 0.01 mm. The model uses f/2.9. The f-numbers beyond it are the usual
 scale, because the sheet does not give the smallest stop.
 
-The section drawing shows no iris. A red dot in the margin of the table marks the gap between L2 and L3, the usual place
+The section drawing shows no iris. A small red mark at the left edge of the table shows the gap between L2 and L3, the usual place
 for the iris of a Tessar-type lens. The model puts it in the middle of that 2.8 mm gap, just behind the rear edge of L2.
 
 The sheet gives a clear diameter for every surface and a larger glass diameter for every element. The model stops light

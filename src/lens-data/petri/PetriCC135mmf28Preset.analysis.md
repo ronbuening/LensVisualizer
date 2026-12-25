@@ -22,6 +22,7 @@ prints the type of diaphragm. The Auto 135 mm f/3.8 is a third design, with thre
 [Petri V6 manual, p. 18](https://www.cameramanuals.org/petri_pdf/petri_v6.pdf#page=20) ·
 [Petri FT instruction book, section 9](https://www.cameramanuals.org/petri_pdf/petri_ft.pdf#page=11) ·
 [Second 135 mm f/2.8 sheet](https://img.atwiki.jp/petri/attach/308/1701/img210.jpg) ·
+[Petri FT manual, p. 31](https://www.pacificrimcamera.com/rl/03017/03017.pdf), for the 100 mm f/2.8 ·
 [Petri accessory guide, lens table](https://cameramanuals.org/lenses/petri_accessories.pdf#page=9).
 
 ## Optical Architecture
@@ -46,7 +47,7 @@ The focal lengths below describe each element in air.
 | L5      | Biconvex positive  |   +151.95 mm | Rear converging element that sets the final focal length.                 |
 
 L1 and L2 share the converging power. Both are menisci with the convex side towards the object. The front face of L2
-meets the converging beam almost at right angles, so it adds very little spherical aberration.
+is close to the aplanatic condition for the converging beam, so it adds very little spherical aberration.
 
 L3 and L4 form the cemented doublet. Their common surface has a radius of −260 mm and little power. The strongly
 curved rear face of L4, with a radius of 30.5 mm, does most of the diverging. All three surfaces of the doublet

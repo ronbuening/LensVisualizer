@@ -126,7 +126,7 @@ export const MOUNT_DETAILS: Record<LensMountId, MountDetails> = {
     formatNotes: "35 mm film SLR",
     summary: "Petri's own SLR fitting, in which a ring clamps the lens to the body.",
     description:
-      "Petri's first SLR, the Penta of 1959, took M42 screw lenses. The Penta V that followed introduced the company's own breech-lock fitting: the lens is set against the body and a ring at its base is turned to clamp it, so the lens itself does not rotate. The V6, the FT and the FTE kept the fitting, and Petri returned to the M42 screw with the FTX of 1974.\n\nThe C.C. Auto lenses for these cameras stop down automatically. The later EE lenses also pass their aperture setting to the automatic-exposure bodies. Petri sold some longer preset lenses with an M42 thread and an adapter for its own cameras.",
+      "Petri's first SLR, the Penta of 1959, took M42 screw lenses. The Penta V that followed introduced the company's own breech-lock fitting: the lens is set against the body and a ring at its base is turned to clamp it, so the lens itself does not rotate. The V6, the FT and the FTE kept the fitting, and Petri returned to the M42 screw with the FTX of 1974.\n\nThe C.C. Auto lenses for these cameras stop down automatically. The later EE lenses let the automatic-exposure bodies set the aperture.",
   },
   "praktica-b": {
     era: "Praktica B 35 mm SLR system",

@@ -49,7 +49,7 @@ the axial positions of the surfaces, with a largest difference of 0.12 mm. Its a
 
 - **Glass values.** The sheet prints names only. The nd and νd values are those of Ohara's catalogue, and of Sumita's
   for BaSF8 and SF15. The three printed focal values confirm the indices. They do not test the Abbe numbers.
-- **Iris position.** The iris stands 5.69 mm behind surface 5 and 4.86 mm ahead of surface 6. A red dot on the sheet
+- **Iris position.** The iris stands 5.69 mm behind surface 5 and 4.86 mm ahead of surface 6. A small red mark at the left edge of the table
   marks this 10.55 mm gap. The lens section in the instruction book, fitted to the table over nine axial positions, puts the
   iris 5.7 mm behind surface 5. The section is a sketch: the fit leaves 0.58 mm RMS and at most 1.0 mm. The centres of the
   oblique beams passed by the printed clear diameters cross the axis 4.5 to 5.2 mm behind surface 5.
@@ -62,7 +62,7 @@ the axial positions of the surfaces, with a largest difference of 0.12 mm. Its a
   sheet's section, where cones run out to the glass edge. The diagram joins those ends to the next edge with one
   straight line. The clear radii do not depend on these outlines.
 
-The printed clear diameters of surfaces 3 (20.4 mm) and 6 (13.4 mm) each pass an axial beam of f/1.74, which is 94% of the light
+The printed clear diameters of surfaces 3 (20.4 mm) and 6 (13.4 mm) each pass an axial beam of f/1.74, which is about 95% of the light
 of a full f/1.7 beam. The printed values are kept. The chief ray reaches 21.65 mm image height at 28.7°, and 16.5% of the f/1.7 beam
 passes there.
 

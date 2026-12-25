@@ -8,7 +8,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * for BaSF8 and SF15. They give a focal length of 40.0254 mm, a back focus of 22.5839 mm and a front focus of
  * 17.6203 mm, against the printed 40.025, 22.584 and 17.620 mm. LaK08 is nd 1.6935, not LaK8 with 1.713. The name of
  * the second glass runs into the table border. LaK10 gives the printed values and LaK12 does not.
- * The iris position is inferred. A red dot on the sheet marks the gap between surfaces 5 and 6. The small lens section
+ * The iris position is inferred. A small red mark on the sheet shows the gap between surfaces 5 and 6. The small lens section
  * in the ES Auto instruction book, page 12, puts the iris about 5.7 mm behind surface 5.
  * Clear semi-diameters at the air-facing surfaces are half the printed clear diameters. The curves are drawn out to the
  * printed glass diameters, as on the sheet. The concave faces beside the iris end at Ø17 and Ø14.2, measured on the
@@ -36,7 +36,7 @@ const LENS_DATA = {
     closeFocusM: { marketing: 0.8 },
   },
 
-  source: { issuer: "Petri Camera Co., Inc." },
+  source: { issuer: "Petri Camera Co., Inc.", sdSource: "source-table" },
 
   elements: [
     {

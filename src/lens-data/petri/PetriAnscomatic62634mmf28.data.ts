@@ -11,7 +11,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Ø10.18, measured on that section, where an edge bevel begins. Rays at the air-facing surfaces are limited to the printed
  * effective diameters (有効径). The cemented face opens to the edge of element 3 (Ø11.0), because a glass-to-glass face cannot
  * stop light.
- * The iris position is inferred. A red dot on the sheet marks the gap between surfaces 4 and 5. The iris stands in the middle
+ * The iris position is inferred. A small red mark on the sheet shows the gap between surfaces 4 and 5. The iris stands in the middle
  * of that 2.8 mm gap, just behind the rear edge of element 2.
  * The sheet gives the infinity setting only and does not say how the lens focuses.
  */
@@ -33,7 +33,7 @@ const LENS_DATA = {
     fNumber: { marketing: 2.8, design: 2.9 },
   },
 
-  source: { issuer: "Petri Camera Co., Inc." },
+  source: { issuer: "Petri Camera Co., Inc.", sdSource: "source-table" },
 
   elements: [
     {

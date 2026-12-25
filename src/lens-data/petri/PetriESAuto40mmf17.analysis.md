@@ -94,7 +94,7 @@ The two near settings are calculated. The magnification at 0.8 m is 0.055.
 
 ## Stop, Field and Clear Apertures
 
-The sheet prints no iris. A red dot in its margin marks the 10.55 mm gap between surfaces 5 and 6. The small lens section in the
+The sheet prints no iris. A small red mark at the left edge of the table shows the 10.55 mm gap between surfaces 5 and 6. The small lens section in the
 instruction book draws the iris in that gap, about 5.7 mm behind surface 5. The model uses 5.69 mm. This position is
 inferred from a sketch whose surfaces lie up to 1 mm from their true positions. Placing the iris anywhere from 5.0 to 6.2 mm
 behind surface 5 changes the share of light at the corner by no more than 0.3 percentage points.

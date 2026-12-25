@@ -29,7 +29,7 @@ diameters on the drawing agree with the printed ones within 2%.
 
 - **Indices and Abbe numbers.** The sheet has glass names only. The nd and νd values are those of Ohara's catalogue for
   LaK14, SF7, KF6 and LaK8. The three first-order values confirm the indices.
-- **Iris position.** A red dot marks the row boundary between surfaces 4 and 5. The iris is set at the middle of that gap,
+- **Iris position.** A small red mark shows the row boundary between surfaces 4 and 5. The iris is set at the middle of that gap,
   1.4 mm from each surface. The rear edge of element 2 reaches 1.17 mm into the gap. The oblique beams passed by the
   clear diameters are centered 0.4 to 0.7 mm behind surface 4, so the iris belongs as far forward as the glass allows.
 - **Working aperture.** The heading gives F No 2.8 and the last line F No 2.9. The clear diameters of surfaces 3 and 4 equal
