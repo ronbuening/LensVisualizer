@@ -24,11 +24,12 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * prints the infinity spacings only. The three near rows are calculated for a sharp image on the printed image plane.
  *
  * Semi-diameters: none are printed. All are measured on Zeiss's section drawing (V. Blahnik, "About the irradiance and
- * apertures of camera lenses", Fig. 33), to about 0.15 mm. The curve of surface 5 ends at 14.7 mm, where a flat land
- * begins that is drawn out to 19.15 mm.
+ * apertures of camera lenses", Fig. 33), to about 0.15 mm. The curves of surfaces 5, 7 and 17 end at 14.7, 13.2 and
+ * 14.85 mm, where flat lands begin that are drawn out to 19.15, 14.45 and 17 mm.
  *
- * Glass: the patent names none. Each printed index equals that of a catalog glass at 587.0 nm, 0.00002 to 0.0001 above
- * the catalog nd; the labels are those catalog equivalents.
+ * Glass: the patent names none. Each printed index equals that of a catalog glass at 587.0 nm within 0.000005, which
+ * puts it 0.00002 to 0.0001 above the catalog nd, and each Abbe number agrees within 0.01. The labels are those catalog
+ * equivalents. SF57 (element 2) is traced with the curve of S-TIH53, whose Abbe number is 0.05 lower.
  */
 const LENS_DATA = {
   schema: 2,
@@ -41,8 +42,14 @@ const LENS_DATA = {
   catalog: {
     lensMounts: ["b4"],
     imageFormat: "2-3-inch-type",
-    imageCircleMm: 11,
-    specs: ["14 ELEMENTS / 12 GROUPS", "ALL SPHERICAL", "DESIGN f = 39.84 mm", "GEOMETRIC f/1.5", "15.8° FIELD"],
+    specs: [
+      "14 ELEMENTS / 12 GROUPS",
+      "ALL SPHERICAL",
+      "4 ANOMALOUS-DISPERSION ELEMENTS",
+      "DESIGN f = 39.84 mm",
+      "GEOMETRIC f/1.5",
+      "15.8° FIELD",
+    ],
     elementCount: 14,
     groupCount: 12,
     focalLengthMm: { marketing: 40, design: 39.84 },
@@ -82,7 +89,7 @@ const LENS_DATA = {
       indexReference: "d",
       glass: "SF57 (Schott)",
       focalLengthMm: -201.0,
-      role: "Thick, weak dense-flint meniscus; its strongly curved rear face spreads the light toward L3",
+      role: "Thick, weak dense-flint meniscus; its strongly curved rear face undoes the convergence its front face adds",
     },
     {
       id: 3,
@@ -248,7 +255,7 @@ const LENS_DATA = {
     { label: "4", R: 27.982, d: 8.5, sd: 19.15, medium: 2 },
     { label: "5", R: 20.684, d: 5.36, sd: 14.7, rimExtensionSd: 19.15 },
     { label: "6", R: 74.989, d: 2.4, sd: 14.45, medium: 3 },
-    { label: "7", R: 29.427, d: 7.3, sd: 14.45 },
+    { label: "7", R: 29.427, d: 7.3, sd: 13.2, rimExtensionSd: 14.45 },
     { label: "8", R: -29.64, d: 2, sd: 13.3, medium: 4 },
     { label: "9", R: 62.643, sd: 13.3 },
     { label: "10", R: "flat", d: 5.5, sd: 14.55, medium: 5 },
@@ -258,7 +265,7 @@ const LENS_DATA = {
     { label: "14", R: 67.317, d: 8, sd: 17.6, medium: 7 },
     { label: "15", R: -58.715, d: 0.1, sd: 17.6 },
     { label: "16", R: 35.738, d: 10, sd: 17, medium: 8 },
-    { label: "17", R: 45.643, d: 9, sd: 17 },
+    { label: "17", R: 45.643, d: 9, sd: 14.85, rimExtensionSd: 17 },
     { label: "STO", R: "flat", d: 9.7 },
     { label: "19", R: -48.001, d: 3.8, sd: 12.9, medium: 9 },
     { label: "20", R: 38.404, d: 9, sd: 12.9, medium: 10 },

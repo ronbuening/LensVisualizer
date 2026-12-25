@@ -33,7 +33,7 @@ Zeiss's element and group counts, field angles and apertures agree with the matc
 
 ### Production Lens
 
-The first deliveries were planned for September 13, 2002, at the IBC trade show. Zeiss's 2010 flyer gives a length of 164 mm, a front diameter of 95 mm, a weight of 1,440 g and a focus rotation of 312°, for cameras with the B4 mount. [ProVideo Coalition's review of the series](https://www.provideocoalition.com/zeiss-digiprime-lenses-are-these-lenses-right-for-you/) lists a nine-blade iris. The sources consulted give no filter thread. The aperture ring runs to [T16](https://www.cinelenswiki.com/lens:zeissdigiprime_40mm_t1.6). (Zeiss DigiPrime flyer, 2010; period DigiPrime table) · [TV Technology](https://www.tvtechnology.com/equipment/zeiss-delivers-new-digiprime-lenses)
+The first deliveries were planned for September 13, 2002, at the IBC trade show. Zeiss's 2010 flyer gives a length of 164 mm, a front diameter of 95 mm, a weight of 1,440 g and a focus rotation of 312°, for cameras with the B4 mount. [ProVideo Coalition's review of the series](https://www.provideocoalition.com/zeiss-digiprime-lenses-are-these-lenses-right-for-you/) lists a nine-blade iris. The sources consulted give no filter thread. The aperture ring runs to [T16](https://www.cinelenswiki.com/lens:zeissdigiprime_40mm_t1.6), and the scale drawn in the patent's Fig. 2 for a lens of the series ends at the same mark. (Zeiss DigiPrime flyer, 2010; period DigiPrime table) · [TV Technology](https://www.tvtechnology.com/equipment/zeiss-delivers-new-digiprime-lenses)
 
 The T1.6 in the name is a transmission value. The page uses the geometric f/1.5, because the period table lists the lens as "Distagon 1.5".
 
@@ -58,6 +58,8 @@ The exit pupil lies about 960 mm from the image, so the principal rays reach the
 
 The patent's table continues past the lens with two touching blocks of glass, 33.0 and 13.2 mm thick, which it calls the prism arrangement of the camera. The model traces rays through both blocks but does not draw them, and they are not counted as lens elements. In the camera, the prism folds the light into three paths, one for each color sensor. The straight blocks replace those folded paths with a single path of the same glass thickness. (Patent ¶0030, ¶0050)
 
+The blocks agree with the camera interface that [EBU Tech 3294](https://tech.ebu.ch/docs/tech/tech3294.pdf) (July 2002) records for 2/3-inch HDTV cameras: 33 mm of BaF52 prism glass, and 13.2 mm of BK7 for filters and other elements.
+
 The prism belongs to the correction of the lens. A converging f/1.5 beam that crosses 46.2 mm of glass gains spherical aberration and color, and the lens is designed with the opposite amounts. Without the blocks the image would be neither sharp nor in the right place.
 
 ## Element-by-Element Analysis
@@ -78,13 +80,13 @@ L2 is a thick shell of dense flint with two strongly curved faces. Their effects
 
 nd = 1.62299, νd = 58.02. Glass: N-SK15 equivalent (Schott). f = −79.35 mm.
 
-This thin meniscus carries part of the front group's negative power.
+This thin meniscus carries part of the front group's negative power. In Zeiss's drawing the curve of its rear face ends at 13.2 mm, and a narrow flat ring continues to the edge.
 
 ### L4 — Biconcave Negative
 
 nd = 1.74402, νd = 44.85. Glass: N-LAF2 equivalent (Schott). f = −26.79 mm.
 
-L4 is the strongest element of the lens and the main source of the front group's negative power. It turns the converging beam into a diverging one. Its rear face makes the largest single correction of spherical aberration in the lens, and its negative power helps to flatten the field.
+L4 is the strongest element of the lens and the main source of the front group's negative power. The beam reaches it almost parallel to the axis and leaves it strongly diverging. Its rear face makes the largest single correction of spherical aberration in the lens, and its negative power helps to flatten the field.
 
 ### L5 — Plano-Convex Positive
 
@@ -108,7 +110,7 @@ The diverging beam has widened to about 29 mm at L7, which begins to converge it
 
 nd = 1.80819, νd = 22.76. Glass: S-NPH1 equivalent (Ohara). f = +140.41 mm.
 
-L8 is a second thick dense-flint meniscus, directly ahead of the iris. It is unusual as a positive element made of a very dispersive glass. The two cemented pairs behind the iris remove its color together with that of L13 and L14.
+L8 is a second thick dense-flint meniscus, directly ahead of the iris. It is unusual as a positive element made of a very dispersive glass. The two cemented pairs behind the iris remove its color together with that of L13 and L14. The drawing ends the curve of its rear face at 14.85 mm and continues it as a flat ring.
 
 ### L9 and L10 — First Cemented Pair
 
@@ -136,27 +138,27 @@ L13 and L14 are the two single positive elements that every example places ahead
 
 ## Glass Identification
 
-The patent prints an index and an Abbe number for each element but no glass names, apart from calling the 1.49702 glass fluor crown. Except for the 33 mm prism block, each printed index is 0.00002 to 0.00010 above the catalog nd of a known glass. It equals that glass's index at 587.0 nm, slightly short of the d line at 587.6 nm. The names below are catalog equivalents. Zeiss's actual suppliers are not documented.
+The patent prints an index and an Abbe number for each element but no glass names, apart from calling the 1.49702 glass fluor crown. Each printed index is 0.00002 to 0.00010 above the catalog nd of a known glass. It equals that glass's index at 587.0 nm, slightly short of the d line at 587.6 nm, to about 0.000005, and the printed Abbe number agrees with the catalog within 0.01. This holds for all 14 elements and for both blocks of the prism. The names below are catalog equivalents. Zeiss's actual suppliers are not documented.
 
-| Elements         | Printed nd | Printed νd | Catalog glass   | Catalog nd | Catalog νd |
-| ---------------- | ---------: | ---------: | --------------- | ---------: | ---------: |
-| L1               |    1.55235 |      63.46 | Schott N-PSK3   |    1.55232 |      63.46 |
-| L2               |    1.84676 |      23.83 | Schott SF57     |    1.84666 |      23.83 |
-| L3               |    1.62299 |      58.02 | Schott N-SK15   |    1.62296 |      58.02 |
-| L4               |    1.74402 |      44.85 | Schott N-LAF2   |    1.74397 |      44.85 |
-| L5, L7, L10, L12 |    1.49702 |      81.54 | Ohara S-FPL51   |    1.49700 |      81.55 |
-| L6               |    1.74956 |      34.82 | Schott N-LAF7   |    1.74950 |      34.82 |
-| L8               |    1.80819 |      22.76 | Ohara S-NPH1    |    1.80810 |      22.76 |
-| L9               |    1.74956 |      35.28 | Ohara S-LAM7    |    1.74950 |      35.28 |
-| L11              |    1.72053 |      34.71 | Ohara S-NBH8    |    1.72047 |      34.71 |
-| L13              |    1.60314 |      60.64 | Ohara S-BSM14   |    1.60311 |      60.64 |
-| L14              |    1.76206 |      40.10 | Ohara S-LAM55   |    1.76200 |      40.10 |
-| Prism, 13.2 mm   |    1.51682 |      64.17 | Schott N-BK7    |    1.51680 |      64.17 |
-| Prism, 33.0 mm   |    1.60863 |      46.44 | None identified |          — |          — |
+| Elements         | Printed nd | Printed νd | Catalog glass | Catalog nd | Catalog νd |
+| ---------------- | ---------: | ---------: | ------------- | ---------: | ---------: |
+| L1               |    1.55235 |      63.46 | Schott N-PSK3 |    1.55232 |      63.46 |
+| L2               |    1.84676 |      23.83 | Schott SF57   |    1.84666 |      23.83 |
+| L3               |    1.62299 |      58.02 | Schott N-SK15 |    1.62296 |      58.02 |
+| L4               |    1.74402 |      44.85 | Schott N-LAF2 |    1.74397 |      44.85 |
+| L5, L7, L10, L12 |    1.49702 |      81.54 | Ohara S-FPL51 |    1.49700 |      81.55 |
+| L6               |    1.74956 |      34.82 | Schott N-LAF7 |    1.74950 |      34.82 |
+| L8               |    1.80819 |      22.76 | Ohara S-NPH1  |    1.80810 |      22.76 |
+| L9               |    1.74956 |      35.28 | Ohara S-LAM7  |    1.74950 |      35.28 |
+| L11              |    1.72053 |      34.71 | Ohara S-NBH8  |    1.72047 |      34.71 |
+| L13              |    1.60314 |      60.64 | Ohara S-BSM14 |    1.60311 |      60.64 |
+| L14              |    1.76206 |      40.10 | Ohara S-LAM55 |    1.76200 |      40.10 |
+| Prism, 13.2 mm   |    1.51682 |      64.17 | Schott N-BK7  |    1.51680 |      64.17 |
+| Prism, 33.0 mm   |    1.60863 |      46.44 | Schott BAF52  |    1.60859 |      46.44 |
 
-Three color curves are taken from close relatives, because full data for the matching glass were not available: Ohara S-TIH53 for SF57, HOYA BACD15 for N-SK15 and Schott LAFN7 for N-LAF7. They agree with the printed values within 0.0001 in index and 0.13 in Abbe number. [Schott SF57](https://us.shop.schott.com/advanced-optics/en/Optical-Glass/SF57/c/glass-SF57) · [Schott N-LAF7](https://us.shop.schott.com/advanced-optics/en/Optical-Glass/N-LAF7/c/glass-N-LAF7) · [N-SK15](https://refractiveindex.info/?shelf=specs&book=SCHOTT-optical&page=N-SK15)
+One color curve is taken from a close relative. The model traces [SF57](https://us.shop.schott.com/advanced-optics/en/Optical-Glass/SF57/c/glass-SF57) with the curve of Ohara's S-TIH53, which has the same nd and an Abbe number 0.05 lower. The substitution moves the g-line focus by less than 0.001 mm.
 
-With these glasses, the axial focus moves by +0.011 mm at the C line, 0.000 mm at F and +0.015 mm at g, measured from the d line. These shifts are calculated, since the patent prints no color plots.
+With these glasses, the axial focus moves by +0.011 mm at the C line, +0.001 mm at F and +0.018 mm at g, measured from the d line. These shifts are calculated, since the patent prints no color plots.
 
 ## Focus Mechanism
 
@@ -190,7 +192,7 @@ One sentence of the patent asks for an exit pupil less than 500 mm away (¶0016)
 
 ## Model Scope
 
-The clear radii are measured on Zeiss's section drawing to about 0.15 mm, since the patent prints none. The patent's own Fig. 4 draws the front eight elements about 1 mm larger. Zeiss's drawing marks the iris 102.2 mm behind the first lens surface, and the patent's table puts it at 102.12 mm.
+The clear radii are measured on Zeiss's section drawing to about 0.15 mm, since the patent prints none. The patent's own Fig. 4 draws the first ten elements about 1 to 1.5 mm larger. Zeiss's drawing marks the iris 102.2 mm behind the first lens surface, and the patent's table puts it at 102.12 mm.
 
 The iris radius of 12.23 mm follows from f/1.5. Because of aberrations between the iris and the front of the lens, the axial beam is slightly narrower than that and passes at about f/1.55. In the corner of the sensor, the rims pass about 78% of the full beam for that field angle. This figure is geometric and does not include the natural falloff of light with field angle.
 
@@ -202,6 +204,7 @@ Blahnik's caption states that the glass blocks of the camera have an optical pat
 - US 7,016,120 B2, the granted member of the same family: assignment record and dates. [Publication](https://patents.google.com/patent/US7016120B2/en)
 - V. Blahnik, _About the Irradiance and Apertures of Camera Lenses_, Carl Zeiss, p. 24, Fig. 33: section drawing of the 40 mm lens and its camera prism. [PDF](https://lenspire.zeiss.com/photo/app/uploads/2022/02/technical-article-about-the-irradiance-and-apertures-of-camera-lenses.pdf)
 - Carl Zeiss AG, _DigiPrime & DigiZoom Lenses_, flyer dated 09/10, p. 2: construction, field angles, close focus, dimensions and weight. [PDF](https://imagecraftproductions.com/wp-content/uploads/Carl_Zeiss_DigiPrime_and_DigiZoom.pdf)
-- Period table of the DigiPrime lenses, reproduced in _Exposé optique_, p. 50: "Distagon 1.5", T1.6 and photographs. [PDF](https://julie-allain.com/wp-content/uploads/2016/09/expose_optique.pdf)
+- Period table of the DigiPrime lenses, reproduced in Clément Melot, _L'optique_, 2005–2006, p. 50: "Distagon 1.5", T1.6 and photographs. [PDF](https://julie-allain.com/wp-content/uploads/2016/09/expose_optique.pdf)
 - TV Technology, _Band Pro Presents DigiPrime Lenses_, August 27, 2002, and _Zeiss Delivers New DigiPrime Lenses_, August 29, 2002. [Announcement](https://www.tvtechnology.com/news/band-pro-presents-digiprime-lenses) · [Delivery](https://www.tvtechnology.com/equipment/zeiss-delivers-new-digiprime-lenses)
-- Schott optical glass data: SF57, N-LAF7 and LAFN7. [SF57](https://us.shop.schott.com/advanced-optics/en/Optical-Glass/SF57/c/glass-SF57) · [N-LAF7](https://us.shop.schott.com/advanced-optics/en/Optical-Glass/N-LAF7/c/glass-N-LAF7) · [LAFN7](https://us.shop.schott.com/advanced-optics/en/Optical-Glass/LAFN7/c/glass-LAFN7)
+- European Broadcasting Union, _Offsets in Back Focal Distances for Television Cameras with CCD Sensors_, Tech 3294, July 2002, section 2.2. [PDF](https://tech.ebu.ch/docs/tech/tech3294.pdf)
+- Schott optical glass data. [SF57](https://us.shop.schott.com/advanced-optics/en/Optical-Glass/SF57/c/glass-SF57) · [N-LAF7](https://refractiveindex.info/?shelf=specs&book=SCHOTT-optical&page=N-LAF7) · [N-SK15](https://refractiveindex.info/?shelf=specs&book=SCHOTT-optical&page=N-SK15)
