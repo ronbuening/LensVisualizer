@@ -9,7 +9,7 @@
 **Use:** Interchangeable lens for Petri 35 mm single-lens reflex cameras, 24 × 36 mm.
 
 The numbers come from an undated sheet kept by a former Petri engineer and published on the petri @ wiki archive. It
-prints radii, spacings, clear diameters, glass diameters and glass names beside a 1:1 section of the lens, and then a
+prints radii, spacings, clear diameters, glass diameters and glass names below a section of the lens drawn at about life size, and then a
 focal length of 134.687 mm, a back focus of 109.137 mm and a front focus of 98.420 mm.
 
 Petri's accessory guide lists a 135 mm f/3.8 with automatic diaphragm, three elements, an 18°12′ field, a smallest
@@ -28,8 +28,8 @@ spaces are nearly equal, 16.84 and 16.36 mm, and the glass measures 50.52 mm fro
 distance from the first surface to the film is 159.66 mm, or 1.19 times the focal length, so the lens is not a
 telephoto type. The last glass surface stands 109.14 mm from the film.
 
-The construction is much simpler than that of Petri's 135 mm f/2.8, which has five elements and is 32 mm shorter from
-the first surface to the film.
+The construction is much simpler than that of Petri's automatic 135 mm f/2.8, which has five elements and is 32 mm
+shorter from the first surface to the film.
 
 ## Element-by-Element Analysis
 
@@ -46,21 +46,22 @@ focus.
 
 ## Glass Identification and Selection
 
-The sheet names the glasses without giving indices. The values used here are those of Sumita's glass catalogue. The
+The sheet names the glasses without giving indices. The values used here are those of Ohara's glass catalogue. The
 printed focal length, back focus and front focus confirm the indices to 0.001 mm. They do not test the Abbe numbers.
 
 | Element | Glass on the sheet |      nd |   νd | Dispersion curve          |
 | ------- | ------------------ | ------: | ---: | ------------------------- |
 | L1      | SK16               | 1.62041 | 60.3 | S-BSM16, Ohara (νd 60.29) |
-| L2      | F1                 | 1.62588 | 35.6 | F1, Sumita                |
-| L3      | SK4                | 1.61272 | 58.6 | BSM4, Ohara (νd 58.75)    |
+| L2      | F1                 | 1.62588 | 35.7 | S-TIM1, Ohara             |
+| L3      | SK4                | 1.61272 | 58.7 | BSM4, Ohara (νd 58.75)    |
 
 The three indices are almost equal. The correction of color rests on the difference in Abbe number between the flint and
 the two crowns.
 
 ## Focus Mechanism
 
-The sheet gives the infinity setting only. The model assumes that all three elements move forward together. Petri
+The sheet gives the infinity setting only. The model moves all three elements forward together, as a former Petri
+engineer recalled on the [petri @ wiki archive](https://w.atwiki.jp/petri/pages/174.html). Petri
 states a minimum distance of 8 ft, about 2.5 m. The calculated movement to 2.5 m is 8.12 mm, and the magnification
 there is 0.06. These near settings are calculated and are not Petri's figures.
 

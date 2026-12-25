@@ -1,10 +1,10 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * Petri C.C. Auto 135mm f/3.8, triplet telephoto lens for Petri single-lens reflex cameras.
+ * Petri C.C. Auto 135mm f/3.8, triplet long-focus lens for Petri single-lens reflex cameras.
  * Petri's optical data sheet headed "F No 3.8, f = 135 mm", undated, kept by a former Petri engineer.
  * Radii, spacings, clear diameters, glass diameters and glass names are the sheet's own, in millimetres.
- * The sheet gives glass names without indices. The nd and νd values are those of Sumita's catalogue. They give a focal
+ * The sheet gives glass names without indices. The nd and νd values are those of Ohara's catalogue. They give a focal
  * length of 134.6874 mm, a back focus of 109.1371 mm and a front focus of 98.4206 mm, against the printed 134.687,
  * 109.137 and 98.420 mm.
  * The iris position is an assumption. The sheet gives none. A former Petri engineer recalled the iris behind the third
@@ -12,7 +12,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Every curve runs out to the glass edge, as the sheet draws it, at half the printed glass diameter.
  * Clear radii are half the printed clear diameters, which pass an axial beam of f/3.9. Surface 4 ends at Ø28.6, read
  * from the sheet's section, where a small bevel begins.
- * The sheet gives the infinity setting only. The model assumes that the whole lens moves to focus, and its travel to
+ * The sheet gives the infinity setting only. The same engineer recalled a helicoid that moves the whole lens. The travel to
  * 2.5 m, Petri's 8 ft minimum distance, is calculated.
  */
 const LENS_DATA = {
@@ -54,9 +54,9 @@ const LENS_DATA = {
       label: "Element 2",
       type: "Biconcave Negative",
       nd: 1.62588,
-      vd: 35.6,
+      vd: 35.7,
       focalLengthMm: -40.77,
-      glass: "F1 (catalog row F1, Sumita)",
+      glass: "F1 (catalog row S-TIM1, Ohara)",
       role: "The only negative element. Its flint glass corrects color, and its strong concave faces flatten the field.",
     },
     {
@@ -65,7 +65,7 @@ const LENS_DATA = {
       label: "Element 3",
       type: "Biconvex Positive",
       nd: 1.61272,
-      vd: 58.6,
+      vd: 58.7,
       focalLengthMm: 68.8,
       glass: "SK4 (catalog row BSM4, Ohara)",
       role: "Rear converging element, directly ahead of the iris in this model.",
@@ -86,7 +86,7 @@ const LENS_DATA = {
     closeFocusM: 2.5,
     keyframes: [0, 0.271, 0.527, 0.77, 1],
     description:
-      "The factory sheet gives only the infinity setting. The model assumes that the whole lens moves forward. Its travel to 2.5 m is calculated.",
+      "The factory sheet gives only the infinity setting. A former Petri engineer recalled that the whole lens moves forward. Its travel to 2.5 m is calculated.",
   },
 
   gaps: {

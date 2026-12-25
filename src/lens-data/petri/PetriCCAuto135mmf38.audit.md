@@ -11,7 +11,7 @@ Camera Co., Inc., the English name engraved on Petri lens rings.
 ## Transcription Check
 
 Six radii, five spacings, six clear diameters, three glass diameters and three glass names agree with the sheet. The
-glass diameter of the front element reads 36.5 mm, and the sheet's 1:1 section confirms it. No other reading of a
+glass diameter of the front element reads 36.5 mm, and the sheet's section confirms it against the two 30.5 mm elements. No other reading of a
 single digit in the radii and spacings comes within 0.003 mm of the three printed first-order values.
 
 ## First-Order Check
@@ -26,15 +26,14 @@ single digit in the radii and spacings comes within 0.003 mm of the three printe
 | Working aperture at infinity        |         f/3.8 |       f/3.9 |
 
 Petri's lens tables give a full field of 18°12′. The model reaches the corner of the 24 × 36 mm frame at 9.1°, a full
-field of 18.2°. The sheet's own section is drawn at 1:1. The surface positions measured on it agree with the table
+field of 18.2°. The sheet's own section is drawn at about life size. The surface positions measured on it agree with the table
 within 0.10 mm RMS, 0.15 mm at worst.
 
 ## Values Not Printed in the Factory Sheet
 
 - **Indices and Abbe numbers.** The sheet has glass names only. The nd and νd values of SK16, F1 and SK4 are those of
-  Sumita's catalogue. The three first-order values confirm the indices.
-- **Dispersion curves.** F1 uses Sumita's curve. SK16 and SK4 use Ohara's S-BSM16 and BSM4, whose Abbe numbers differ by
-  0.01 and 0.15.
+  Ohara's catalogue. The three first-order values confirm the indices.
+- **Dispersion curves.** SK16, F1 and SK4 use the curves of Ohara's S-BSM16, S-TIM1 and BSM4.
 - **Iris position.** The iris stands behind the third element according to a former Petri engineer's recollection on the
   [petri @ wiki archive](https://w.atwiki.jp/petri/pages/174.html). No other source was found. The distance of 1 mm behind S6
   is an assumption, and the printed back focus is split into 1 + 108.137 mm. Between 1 and 10 mm the field curves at the
@@ -44,7 +43,7 @@ within 0.10 mm RMS, 0.15 mm at worst.
 - **Glass edges.** Each curve runs to half the printed glass diameter, as the section draws it, and the clear radius is half
   the printed clear diameter. S4 is the exception. Its curve ends at a small bevel, measured at 28.6 mm across. The
   diagram joins that rim to the front rim of the element with one straight edge.
-- **Near settings.** Five focus settings to 2.5 m are calculated for a movement of the whole lens, which is an assumption.
+- **Near settings.** Five focus settings to 2.5 m are calculated for a movement of the whole lens, which the same recollection describes.
   The image stays within 0.015 mm of the film plane between them. The travel is 8.12 mm and the magnification at 2.5 m is
   0.060. Petri's 8 ft is 2.44 m.
 - **Protective glass.** The account cited for the iris also mentions a flat protective glass near the mount. The sheet has no

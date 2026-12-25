@@ -69,8 +69,8 @@ A report of the _Asahi Camera_ test of November 1968 gives 40.0 mm, f/2.84 and �
 ([report](https://www.usedcameracameracamera.com/camera/petri-color-35/)). The model gives −1.25% with 13.46 mm and −0.98% with
 13.49 mm, so the test does not decide the fourth radius.
 
-“C.C.” follows the lens name given in that report. The [photoethnography page](https://www.photoethnography.com/ClassicCameras/PetriColor35.html)
-says that some examples lack the mark.
+“C.C.” follows the captions on that website and the [photoethnography page](https://www.photoethnography.com/ClassicCameras/PetriColor35.html),
+whose author notes that their own example lacks the mark.
 
 ## Corrections, 2026-12-25
 
