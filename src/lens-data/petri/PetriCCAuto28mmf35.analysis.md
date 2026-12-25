@@ -9,8 +9,8 @@
 
 The prescription comes from the factory sheet, kept by a former Petri engineer and published on the petri @ wiki
 archive ([sheet index](https://w.atwiki.jp/petri/pages/308.html) · [this
-sheet](https://img.atwiki.jp/petri/attach/308/1708/img215.jpg)). It gives the radius, spacing, clear diameter, glass
-diameter and glass name of every surface, with the focal length, back focus and front focus. The sheet names no camera
+sheet](https://img.atwiki.jp/petri/attach/308/1708/img215.jpg)). It gives the radius, spacing and clear
+diameter of the surfaces and the glass diameter and name of each element, with the focal length, back and front focus. The sheet names no camera
 and no lens series.
 
 Petri's accessory guide lists the automatic 28 mm f/3.5 with seven elements, a smallest stop of f/16, a closest

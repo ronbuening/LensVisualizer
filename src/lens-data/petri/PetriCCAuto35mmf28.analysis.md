@@ -9,8 +9,8 @@
 
 The prescription comes from the factory sheet, kept by a former Petri engineer and published on the petri @ wiki
 archive ([sheet index](https://w.atwiki.jp/petri/pages/308.html) · [this
-sheet](https://img.atwiki.jp/petri/attach/308/1708/img215.jpg)). It gives the radius, spacing, clear diameter, glass
-diameter and glass name of every surface, with the focal length, back focus and front focus. The sheet covers a long
+sheet](https://img.atwiki.jp/petri/attach/308/1708/img215.jpg)). It gives the radius, spacing and clear
+diameter of the surfaces and the glass diameter and name of each element, with the focal length, back and front focus. The sheet covers a long
 35 mm f/2.8, a short 35 mm f/2.8 and a 28 mm f/3.5, and names no camera and no lens series.
 
 Petri's accessory guide lists two 35 mm f/2.8 lenses with six elements each. The automatic lens measures Ø58 × 70 mm
