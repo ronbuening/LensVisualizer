@@ -7,7 +7,7 @@
 **Assignee:** Olympus Optical Co., Ltd.\
 **Filed:** May 29, 1981, application 昭56-82153\
 **Published:** December 3, 1982\
-**Example details:** 実施例, the only worked example, on printed pages 41–42. Figure 2 shows the section and Figure 3 the aberrations. Printed millimetre scale.
+**Example details:** 実施例, the only worked example, on printed pages 41–42. Figure 2 shows the section and Figure 3 the aberrations. Printed millimeter scale.
 
 The patent starts from a problem of early autofocus SLRs. A focus detector that uses the picture-taking light needs a beam splitter between the lens and the film, usually a thick plane-parallel piece of glass with a small internal mirror or half-mirror. An ordinary lens loses quality behind such a block. Takase designs the zoom and the block together. [JP S57-197509 A](https://patents.google.com/patent/JPS57197509A/en)
 

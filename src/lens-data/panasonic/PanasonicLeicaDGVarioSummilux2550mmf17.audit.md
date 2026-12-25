@@ -62,11 +62,11 @@ At all twelve zoom settings the iris sets the axial aperture, the full frame dia
 | 19 | 15.8 | 15.8 | 16.5 |
 | 20, 21 | 15.2 | 15.2 | 15.6, 15.4 |
 | 22, 23 | 11.4 | 11.3 | 11.8, 12.0 |
-| 24 | 10.5, flat ring to 11.2 | 9.4, flat ring to 11.0 | 9.9 |
+| 24 | 10.2, flat ring to 11.2 | 9.4, flat ring to 11.0 | 9.9 |
 | 25, 26 | 12.0 | 11.9 | 12.0, 12.3 |
 | 27, 28 | 11.5 | 11.4 | 12.4, 11.5 |
 
-Two curves in the model reach farther out than Figure 3 draws them. At 14.4 mm, surface 4 would take 6 points of light from the wide-angle corner, so it ends at 14.9 mm as in Panasonic's section. At 9.4 mm, surface 24 would take 10 to 12 points from the outer field, and at Panasonic's 9.9 mm still 5 to 6. It stays at 10.5 mm. A point is one percent of the full beam at that field angle.
+Two curves in the model reach farther out than Figure 3 draws them. At 14.4 mm, surface 4 would take 6 points of light from the wide-angle corner, so it ends at 14.9 mm as in Panasonic's section. At 9.4 mm, surface 24 would take 10 to 12 points from the outer field, and at Panasonic's 9.9 mm still 5 to 6. It ends at 10.2 mm, within the reading error of that section, which takes at most 3 points at any zoom and focus setting. A point is one percent of the full beam at that field angle.
 
 The edges of the fourth group are larger in Panasonic's drawing, as a lens of f/1.7 needs. The model keeps the patent's figure together with the patent's f/2.
 
@@ -107,6 +107,7 @@ Panasonic's specifications list 16 elements in 11 groups, 1 aspherical, 3 ED and
 - 2026-12-25 rim, glass and data review:
   - The curve of surface 14 ends at 12.3 mm where it was 13.4 mm, as Figure 3 draws it. This costs no light.
   - The curve of surface 4 ends at 14.9 mm where it was 15.6 mm. The wide-angle corner has 62 % of the beam where it had 64 %.
+  - The curve of surface 24 ends at 10.2 mm where it was 10.5 mm. This costs at most 3 % of the beam, away from the corner.
   - The table of clear radii now lists the readings of both drawings. The earlier readings of the curves beside flat rings were about 1 mm too high in Figure 3 and 0.5 mm too high in Panasonic's section.
   - The glass names were tested against the C and g curves of Figure 9 and kept.
 

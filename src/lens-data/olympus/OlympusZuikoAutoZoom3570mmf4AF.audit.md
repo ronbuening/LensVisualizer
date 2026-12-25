@@ -6,7 +6,7 @@ Hiroshi Takase (高瀬弘), 広角ズームレンズ (*Wide-angle zoom lens*), J
 
 ## Transcription Check
 
-The page images agree with the model on all 16 radii, the 13 fixed thicknesses, both zoom spaces at the three printed focal lengths, and all eight pairs of index and Abbe number. All lengths are in millimetres at the printed scale. There are no aspheres and no cemented surfaces.
+The page images agree with the model on all 16 radii, the 13 fixed thicknesses, both zoom spaces at the three printed focal lengths, and all eight pairs of index and Abbe number. All lengths are in millimeters at the printed scale. There are no aspheres and no cemented surfaces.
 
 The table labels the 2.21 mm thickness of L2 "d2", the same label as the air space before it. Its place in the sequence makes it d3. The value is not affected.
 

@@ -193,7 +193,7 @@ Here ft is the focal length at the long end.
 
 ## Model Scope and Limitations
 
-The lens diameters are read from Figure 3, because the patent prints none. Two concave rear faces, on L2a and L5b, are left 0.5 mm and 1.1 mm larger in radius than the figure draws them, because the drawn curves would cut noticeably more light away from the axis. With these diameters the full Four Thirds frame is covered at every zoom setting. Corner illumination at f/2, before the natural falloff with angle, is 62 % at the wide end, 76 % at the middle setting and 66 % at the long end.
+The lens diameters are read from Figure 3, because the patent prints none. Two concave rear faces, on L2a and L5b, are left 0.5 mm and 0.8 mm larger in radius than the figure draws them, because the drawn curves would cut noticeably more light away from the axis. With these diameters the full Four Thirds frame is covered at every zoom setting. Corner illumination at f/2, before the natural falloff with angle, is 62 % at the wide end, 76 % at the middle setting and 66 % at the long end.
 
 The distortion curves of Figure 9 reach about −3 % at the wide end and +1 % at the long end. The model gives −3.0 % and +1.0 % at the frame corner.
 

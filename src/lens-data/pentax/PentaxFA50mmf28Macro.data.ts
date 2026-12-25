@@ -1,7 +1,7 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * US 4,923,292 A, Example 2. Hirofumi Matsuo for Asahi Kogaku Kogyo. Printed millimetre scale, no scale factor.
+ * US 4,923,292 A, Example 2. Hirofumi Matsuo for Asahi Kogaku Kogyo. Printed millimeter scale, no scale factor.
  * A 50 mm f/2.8 macro lens of eight spherical elements in seven groups that focuses from infinity to life size.
  * Pentax's section of the smc PENTAX-FA Macro 50mm f/2.8 agrees with the spacings to 0.17 mm RMS.
  * Printed: radii, thicknesses, d-line indices and Abbe numbers; the space d11 and the back focus at infinity

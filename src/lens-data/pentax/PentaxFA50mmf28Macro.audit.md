@@ -6,7 +6,7 @@ Hirofumi Matsuo, *Macro Lens System*, US 4,923,292 A, assigned to Asahi Kogaku K
 
 ## Transcription Check
 
-The page images agree with the model on all 15 radii, the 13 fixed spacings, both printed values of d11 and of the back focus, and all eight pairs of index and Abbe number. The two printings of the table are identical. Lengths are in millimetres at the printed scale. There are no aspheres. L4 and L5 share the cemented surface r8.
+The page images agree with the model on all 15 radii, the 13 fixed spacings, both printed values of d11 and of the back focus, and all eight pairs of index and Abbe number. The two printings of the table are identical. Lengths are in millimeters at the printed scale. There are no aspheres. L4 and L5 share the cemented surface r8.
 
 The summary in column 1 calls the first lens positive. The abstract, the claims, Figure 4 and the table all make it a negative meniscus, and the model follows them.
 

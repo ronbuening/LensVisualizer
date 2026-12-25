@@ -14,7 +14,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Clear radii are not printed. They are read from Fig. 3 (scale from the first vertex to the image plane) to about
  * 0.15 mm. The flat rings drawn outside the curves on surfaces 4, 14 and 24 are rimExtensionSd.
  * Two curves reach farther out than Fig. 3 draws them, because its ends would cut 6 to 12 points of off-axis light:
- * surface 4 (drawn 14.4 mm) ends at 14.9 mm as in Panasonic's section, and surface 24 (drawn 9.4 mm) stays at 10.5 mm.
+ * surface 4 (drawn 14.4 mm) ends at 14.9 mm as in Panasonic's section, and surface 24 (drawn 9.4 mm) at 10.2 mm, within
+ * the reading error of that section.
  * The stop is the printed surface 13. The back focus is an air-equivalent length (paragraph 0142).
  * Paragraph 0102 says G1 moves during zooming, but the printed total length is constant, so G1 stays in place here.
  * Table 1 prints 1.69893 for the index of L2b. The surface table's 1.68893 is used; it agrees with formula (4).
@@ -281,7 +282,7 @@ const LENS_DATA = {
     { label: "21", R: -82.145886, sd: 15.2 },
     { label: "22", R: 395.895576, d: 2.082546, sd: 11.4, medium: 13 },
     { label: "23", R: -100.046028, d: 0.91059, sd: 11.4, medium: 14 },
-    { label: "24", R: 19.76247, sd: 10.5, rimExtensionSd: 11.2 },
+    { label: "24", R: 19.76247, sd: 10.2, rimExtensionSd: 11.2 },
     { label: "25", R: 33.963102, d: 5.300472, sd: 12.0, medium: 15 },
     { label: "26", R: -39.419022, d: 1.57353, sd: 12.0 },
     { label: "27", R: -36.829746, d: 1.100328, sd: 11.5, medium: 16 },

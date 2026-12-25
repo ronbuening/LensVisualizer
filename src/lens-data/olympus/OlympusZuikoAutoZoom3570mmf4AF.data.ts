@@ -2,7 +2,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
  * JP S57-197509 A, sole example. Hiroshi Takase for Olympus Optical Co., Ltd.
- * Printed millimetre scale, no scale factor.
+ * Printed millimeter scale, no scale factor.
  * A 36-67.9 mm f/4 zoom of seven spherical singlets in two moving groups, followed by a fixed 11.5 mm glass block. The
  * block stands for the beam splitter of a through-the-lens autofocus system and belongs to the lens, so it is drawn.
  * Olympus's own section of the Zuiko Auto-Zoom 35-70mm f/4 AF agrees with the spacings at the long end to 0.19 mm RMS.

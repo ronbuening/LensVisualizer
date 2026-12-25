@@ -8,7 +8,7 @@
 **Priority:** February 23, 1988, JP 63-40303\
 **Filed:** February 23, 1989, application 314,005\
 **Published:** May 8, 1990\
-**Example details:** column 4, repeated in claim 3. Fig. 4 shows the section, and Figs. 5 and 6 the aberrations at infinity and at life size. Printed millimetre scale.
+**Example details:** column 4, repeated in claim 3. Fig. 4 shows the section, and Figs. 5 and 6 the aberrations at infinity and at life size. Printed millimeter scale.
 
 The patent describes a 50 mm f/2.8 macro lens that focuses from infinity to life size (1:1) without an accessory. It divides the lens into two groups that move by different amounts, a floating system. The patent faults earlier designs on two counts: floating lenses had to be divided into three groups, and lenses with a retrofocus front group still showed large changes of astigmatism with distance. [US 4,923,292 A](https://patents.google.com/patent/US4923292A/en)
 
