@@ -1,132 +1,132 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * ╔══════════════════════════════════════════════════════════════════════╗
- * ║ LENS DATA — Petri C.C. Auto 200mm f/4 — factory reference            ║
- * ╠══════════════════════════════════════════════════════════════════════╣
- * ║ Exported from Build your own lens. Verify data and provenance.       ║
- * ╚══════════════════════════════════════════════════════════════════════╝
+ * Petri C.C. Auto 200mm f/4, telephoto for Petri's 35 mm single-lens reflex cameras.
+ * Petri's optical data sheet headed "F No 4, f = 200 mm", an undated sheet kept by a former Petri engineer and published
+ * on the petri @ wiki archive. Dimensions are in millimetres at the sheet's own scale.
+ * The sheet prints glass names, not indices. The nd and νd values are Ohara catalogue values for BK7, BaSF1 and K3.
+ * They reproduce the printed focal length (195.083), back focus (50.791) and front focus (320.026) within 0.001 mm.
+ * The second radius is faint on the sheet. The same three printed values confirm it as -93.566 mm.
+ * Rims: every face is drawn to its printed glass diameter, as on the sheet's section. Rays at the air-facing surfaces
+ * are limited to the printed effective diameters (有効径). The cemented face carries no such limit, because a
+ * glass-to-glass face cannot stop light.
+ * The sheet marks no iris. Its position 2 mm behind element 4 is inferred.
+ * The infinity image gap is the printed back focus. The closer focus settings are calculated for movement of the whole
+ * lens, which is an assumption.
  */
-
 const LENS_DATA = {
   schema: 2,
-  key: "petri-cc-auto200-f4-factory",
+  key: "petri-cc-auto-200mm-f4",
   maker: "Petri",
-  name: "Petri C.C. Auto 200mm f/4 — factory reference",
-  subtitle: "Original automatic5/4 factory optics; distinct from Sun preset and unproven later aliases",
-  visible: false,
+  name: "PETRI C.C. AUTO 200mm f/4",
+  subtitle: "Petri factory data sheet, F No 4, f = 200 mm; f 195.083 mm, back focus 50.791 mm",
+  visible: true,
 
   catalog: {
+    lensMounts: ["petri-breech-lock"],
     imageFormat: "135-full-frame",
-    imageCircleMm: 43.2666,
-    specs: [
-      "Actual signed factory img212left spherical prescription, not a preset-lens reconstruction",
-      "Source radii/gaps/effective clear diameters retained separately from physical glass phi",
-      "Iris assumed at midpoint of70.4mm long air gap after L3;53.2mm from first vertex. Not a measured or signed stop",
-      "Signed50.791mm image interval and139.75mm optical track retained without refocus",
-      "Nominal Sumita d-line infinity only; no finite travel, generic stack or photopic identity claim",
-      "Computed reference performance only, no measured production MTF or exact spectral parity",
-      "Opening inferred from nominalf4, admitted axial cone independently checked against every source cap; no enlargement",
-    ],
+    specs: ["5 ELEMENTS / 4 GROUPS", "DESIGN f = 195.08 mm", "ALL SPHERICAL"],
     elementCount: 5,
     groupCount: 4,
     focalLengthMm: { marketing: 200, design: 195.083 },
-    fNumber: { marketing: 4, design: 4.088185965815274 },
+    fNumber: { marketing: 4, design: 4 },
+    closeFocusM: { marketing: 3 },
   },
 
-  source: { sdSource: "source-table", issuer: "Petri Camera Co." },
+  source: {
+    issuer: "Petri Camera Co., Inc.",
+    sdSource: "source-table",
+  },
 
   elements: [
     {
       id: 1,
       name: "L1",
-      label: "Factory glass 1",
-      type: "Factory named spherical glass",
+      label: "Element 1",
+      type: "Biconvex Positive",
       nd: 1.51633,
       vd: 64.1,
-      indexReference: "d",
-      glass: "BK7 — supplied nominal Sumita d-line, no measured historic melt/partial dispersion identity claim",
+      focalLengthMm: 90.64,
+      glass: "BK7 (catalog row S-BSL7, Ohara)",
+      role: "Crown half of the front doublet and the strongest converging element.",
       cemented: "C1",
     },
     {
       id: 2,
       name: "L2",
-      label: "Factory glass 2",
-      type: "Factory named spherical glass",
+      label: "Element 2",
+      type: "Biconcave Negative",
       nd: 1.62606,
-      vd: 39.1,
-      indexReference: "d",
-      glass: "BASF1 — supplied nominal Sumita d-line, no measured historic melt/partial dispersion identity claim",
+      vd: 39.2,
+      focalLengthMm: -115.21,
+      glass: "BaSF1 (catalog row BAM21, Ohara)",
+      role: "Barium-flint half of the front doublet and the only flint in the lens.",
       cemented: "C1",
     },
     {
       id: 3,
       name: "L3",
-      label: "Factory glass 3",
-      type: "Factory named spherical glass",
+      label: "Element 3",
+      type: "Positive Meniscus",
       nd: 1.51823,
-      vd: 59,
-      indexReference: "d",
-      glass: "K3 — supplied nominal Sumita d-line, no measured historic melt/partial dispersion identity claim",
+      vd: 58.9,
+      focalLengthMm: 585.41,
+      glass: "K3 (catalog row S-NSL3, Ohara)",
+      role: "Weak converging meniscus that relieves the front doublet.",
     },
     {
       id: 4,
       name: "L4",
-      label: "Factory glass 4",
-      type: "Factory named spherical glass",
+      label: "Element 4",
+      type: "Biconvex Positive",
       nd: 1.51633,
       vd: 64.1,
-      indexReference: "d",
-      glass: "BK7 — supplied nominal Sumita d-line, no measured historic melt/partial dispersion identity claim",
+      focalLengthMm: 172.31,
+      glass: "BK7 (catalog row S-BSL7, Ohara)",
+      role: "Second main converging element, 70.4 mm behind the front group, where the beam is already narrow.",
     },
     {
       id: 5,
       name: "L5",
-      label: "Factory glass 5",
-      type: "Factory named spherical glass",
+      label: "Element 5",
+      type: "Negative Meniscus",
       nd: 1.51633,
       vd: 64.1,
-      indexReference: "d",
-      glass: "BK7 — supplied nominal Sumita d-line, no measured historic melt/partial dispersion identity claim",
+      focalLengthMm: -96.99,
+      glass: "BK7 (catalog row S-BSL7, Ohara)",
+      role: "Rear negative element that lengthens the focal length and offsets the field curvature of the positive elements.",
     },
   ],
+
   surfaces: [
-    { label: "S1", R: 90.23, d: 10, sd: 25, medium: 1 },
-    { label: "S2", R: -93.555, d: 2.5, sd: 24.7, medium: 2 },
-    { label: "S3", R: 318, d: 0.5, sd: 24.75 },
-    { label: "S4", R: 94.45, d: 5, sd: 24, medium: 3 },
-    { label: "S5", R: 134.67, d: 35.2, sd: 23.75 },
-    { label: "STO", R: "flat", d: 35.2 },
-    { label: "S6", R: 126.4, d: 10, sd: 15, medium: 4 },
-    { label: "S7", R: -292.35, d: 38.35, sd: 14.5 },
-    { label: "S8", R: -47.18, d: 3, sd: 12.25, medium: 5 },
-    { label: "S9", R: -833.24, d: 50.791, sd: 12.5 },
+    { label: "1", R: 90.23, d: 10, sd: 26, clearSd: 25, medium: 1 },
+    { label: "2", R: -93.566, d: 2.5, sd: 25.975, medium: 2 },
+    { label: "3", R: 318, d: 0.5, sd: 25.975, clearSd: 24.25 },
+    { label: "4", R: 94.45, d: 5, sd: 25, clearSd: 24, medium: 3 },
+    { label: "5", R: 134.67, d: 70.4, sd: 25, clearSd: 23.75 },
+    { label: "6", R: 126.4, d: 10, sd: 16, clearSd: 15, medium: 4 },
+    { label: "7", R: -292.35, d: 2, sd: 16, clearSd: 14 },
+    { label: "STO", R: "flat", d: 36.35 },
+    { label: "8", R: -47.18, d: 3, sd: 13.5, clearSd: 12.25, medium: 5 },
+    { label: "9", R: -833.24, sd: 13.5, clearSd: 12.5 },
   ],
 
   focus: {
-    closeFocusM: 1000000000,
-    description: "Factory infinity reference only; no numerical finite focus travel supplied.",
+    closeFocusM: 3,
+    keyframes: [0, 0.164, 0.321, 0.47, 0.612, 0.748, 0.877, 1],
+    description:
+      "Whole-lens focusing, calculated to 3 m, the closest distance in Petri's accessory guide (10 ft). The factory sheet gives only the infinity setting, and movement of the whole lens is an assumption.",
   },
-  gaps: {},
-
-  aperture: {
-    nominalFNumber: 3.913720736666229,
-    fStops: [
-      3.913720736666229,
-      5.47920903133272,
-      7.827441473332458,
-      10.762732025832129,
-      15.654882946664916,
-      21.525464051664258,
-    ],
-    maxFNumber: 21.525464051664258,
+  gaps: {
+    "9": { label: "BF", values: [[50.791, 52.9315, 55.1006, 57.2789, 59.4746, 61.6982, 63.9277, 66.1737]] },
   },
 
-  projection: { kind: "rectilinear" },
+  aperture: { nominalFNumber: 4, fStops: [4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
-  sensorStack: { source: "unresolved", note: "No signed cover or generic camera stack introduced", profile: null },
+  doublets: [{ text: "C1", fromSurface: "1", toSurface: "3" }],
 
-  layout: { scFill: 0.6, yScFill: 0.45 },
+  projection: { kind: "rectilinear", fullFieldDeg: 12.65 },
+  layout: { yScFill: 0.45 },
 } satisfies LensDataV2Input;
 
 export default LENS_DATA;
