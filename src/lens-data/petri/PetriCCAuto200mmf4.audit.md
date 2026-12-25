@@ -32,7 +32,7 @@ The effective diameters at S3 and S7 read 48.5 and 28.0 mm.
 | First to last glass surface |     139.75 mm |  139.75 mm |
 | Aperture                    |           f/4 |        f/4 |
 
-The glass values are the d-line figures of Ohara's catalogue for the printed names. With Schott's index of 1.5168 for BK7,
+The glass values are the d-line figures of Ohara's catalog for the printed names. With Schott's index of 1.5168 for BK7,
 the focal length would be 194.39 mm and the back focus 50.38 mm.
 
 The sheet's own section agrees with the table. After scaling, the drawn surface positions on the axis differ by 0.25 mm RMS
@@ -43,14 +43,15 @@ The surfaces clear one another and keep positive edge thickness. The field cover
 
 ## Values Not Printed in the Factory Sheet
 
-- **Indices and Abbe numbers.** Catalogue values: BK7 (Ohara S-BSL7), BaSF1 (BAM21) and K3 (S-NSL3).
+- **Indices and Abbe numbers.** Catalog values: BK7 (Ohara S-BSL7), BaSF1 (BAM21) and K3 (S-NSL3). BAM21 is a discontinued glass
+  and is used because flints of the period contained lead. The sheet has no aberration curves that could test the choice.
 - **Iris position.** Inferred, 2 mm behind S7. At f/4 the beam from the center of the picture measures 30.7 mm at S6 and
   28.7 mm at S7, against printed effective diameters of 30.0 and 28.0 mm. At S8 and S9 the printed diameters exceed that beam
   by 11 to 12 mm. The iris therefore lies close to L4. Positions 2 mm ahead of S6 and halfway along the 70.4 mm space were also
   calculated. The light at the frame corner is 50% to 51% in all three cases, so it does not decide between them.
 - **Iris size.** Derived from the design aperture. The paraxial radius at f/4 is 13.61 mm.
-- **Focus settings.** Eight calculated settings from infinity to 3 m for movement of the whole lens. The image stays within
-  0.02 mm of the film at and between them. The calculated magnification at 3 m is −0.079.
+- **Focus settings.** Infinity is the printed setting. The seven nearer ones, to 3 m, are calculated for movement of the whole
+  lens. The image stays within 0.02 mm of the film at and between them. The calculated magnification at 3 m is −0.079.
 - **Element focal lengths.** Calculated for each element in air.
 
 Rims: each face is drawn to its printed glass diameter, 52.0 mm (L1), 51.95 mm (L2), 50.0 mm (L3), 32.0 mm (L4) and 27.0 mm
@@ -87,6 +88,11 @@ The 200 mm f/3.5 with preset diaphragm is a different lens.
 - The Abbe numbers of BaSF1 and K3 changed from 39.1 and 59.0 to Ohara's 39.2 and 58.9.
 - Calculated focus settings to 3 m were added. The first version had the infinity setting only.
 - Name, issuer, lens mount, element descriptions and focal lengths were completed.
+- 2026-12-25 rim, glass and data review:
+  - The data file declared a full field of 12.65°. That was a calculated angle in a place meant for a published one, so it was removed.
+    The light at the frame corner is unchanged.
+  - The use of the discontinued BAM21 for BaSF1 is now explained. No glass was changed.
+  - The focus settings were described as eight calculated ones. The infinity setting is printed, and seven are calculated.
 
 ## Remaining Questions
 

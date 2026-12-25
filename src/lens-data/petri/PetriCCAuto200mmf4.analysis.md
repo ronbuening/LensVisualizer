@@ -58,7 +58,7 @@ field curvature more than it changes the sharpness at the center of the picture.
 ## Glass Identification and Selection
 
 The sheet prints glass names only. The refractive indices and Abbe numbers here are the d-line values of Ohara's
-catalogue. With them the prescription gives a focal length of 195.083 mm, a back focus of 50.791 mm and a front focus of
+catalog. With them the prescription gives a focal length of 195.083 mm, a back focus of 50.791 mm and a front focus of
 320.026 mm. All three equal the printed values to the last digit.
 
 | Sheet name | Elements   | Ohara glass |      nd |   νd |
@@ -69,8 +69,11 @@ catalogue. With them the prescription gives a focal length of 195.083 mm, a back
 
 The agreement settles the index of BK7. Ohara and Sumita list this glass at 1.51633, while Schott's BK7 has 1.5168. The
 Schott value would give a focal length of 194.39 mm. The agreement does not show which maker supplied the glass. The Abbe
-numbers are catalogue values as well, so the color behavior shown for this lens is that of the named glass types and not of
+numbers are catalog values as well, so the color behavior shown for this lens is that of the named glass types and not of
 the melts Petri used.
+
+BAM21 is no longer made. It is used here because it has the index and Abbe number of BaSF1 and belongs to the older
+flints that contained lead, like the glass the sheet names. Ohara still publishes its dispersion data.
 
 Three of the five elements are plain BK7, and the barium flint L2 is the only element of high index.
 
