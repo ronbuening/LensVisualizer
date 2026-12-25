@@ -222,18 +222,17 @@ imported by `src/pages/HomePage.tsx`, `src/pages/ArticlesPage.tsx`, `src/pages/A
 
 #### B2c. MountPage chunk
 
-- [ ] Effort: ~half a day · Risk: medium (SSR parity for mount pages) · Impact: medium on mount pages
+- [ ] Effort: ~30 min investigation · Risk: low · Impact: low unless the mount catalog grows
 
-Current state (measured 2026-12-25 with 40 spec files): `src/pages/MountPage.tsx` imports `MOUNT_SPECS` from
-`src/mounts/index.ts`, pulling every mount spec plus the `src/optics/mount/` engine into the page chunk, which every
-mount page downloads: 647 KB raw, 145 KB gzip, against 300 KB raw on 2026-07-07. The growth is in the specs, which
-became more detailed without becoming more numerous: 39 files of 379 KB source then, 40 files of 843 KB now, beside
-about 100 KB of source for the engine and its components.
+Current state (verified 2026-09-09): `src/pages/MountPage.tsx` imports `MOUNT_SPECS` from
+`src/mounts/index.ts`, pulling every mount spec plus the `src/optics/mount/` engine into the
+page chunk (300 KB raw on 2026-07-07).
 
-- **Steps** — load specs per mount id via a non-eager import keyed by the ids in `src/mounts/index.ts`
+- **Steps** — (1) re-measure the MountPage chunk in `npm run build`; (2) if it has grown
+  materially, load specs per mount id via a non-eager import keyed by the ids in `src/mounts/index.ts`
   with SSR preload in `src/entry-server.tsx`, as the lens catalog loads prescriptions
-  (`agent_docs/architecture/routing-and-content.md`, Prescription Loading). Prerendering, tests and the mount SVG
-  report keep reading every spec synchronously.
+  (`agent_docs/architecture/routing-and-content.md`, Prescription Loading); otherwise record the measurement here
+  and close the item as `[-] not worth it at current size`.
 - **Verification** — chunk size before/after recorded in the PR; `npm run generate:mount-svgs` then
   `npm run reports:diff` shows no changes; `npm run seo:audit` reports 0 errors; gate passes.
 - **Out of scope** — the mount renderer or spec format. **Rollback** — revert the branch.
