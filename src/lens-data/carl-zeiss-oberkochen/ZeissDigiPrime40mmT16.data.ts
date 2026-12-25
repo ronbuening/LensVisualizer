@@ -8,6 +8,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * longest. Zeiss has published a section drawing of the DigiPrime Distagon T1.6/40mm, and its 26 lens vertices fit
  * Table 1 to 0.093 mm RMS. No Zeiss document consulted names the patent.
  *
+ * Assignee: the front page names none. An assignment of this application to Carl-Zeiss-Stiftung was recorded on
+ * 9 June 2003, before publication.
+ *
  * Every R, d, nd and vd is the printed value, unscaled, with the patent's surface numbers. The computed focal length is
  * 39.843 mm (printed 39.84). Surfaces 1, 29 and 33 are flat reference planes in air and are merged into the
  * neighboring gaps: 2.138 + 7.600 = 9.738 mm ahead of the camera glass and 0.860 + 1.000 = 1.860 mm behind it.

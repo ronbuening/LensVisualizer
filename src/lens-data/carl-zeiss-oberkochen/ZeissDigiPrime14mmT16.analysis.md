@@ -213,7 +213,7 @@ The patent sets no numbered conditions. Its text and claims give limits for the 
 - [Band Pro Presents DigiPrime Lenses, TV Technology](https://www.tvtechnology.com/news/band-pro-presents-digiprime-lenses), 27 August 2002: the first six focal lengths, T-stops, first deliveries.
 - [DigiPrime & DigiZoom Lenses, Carl Zeiss AG](https://imagecraftproductions.com/wp-content/uploads/Carl_Zeiss_DigiPrime_and_DigiZoom.pdf), 09/10: T-stop, closest focus, elements and groups, field angles, dimensions, focus rotation, B4 mount.
 - DigiPrime table of the period, reproduced on page 50 of [this student paper](https://julie-allain.com/wp-content/uploads/2016/09/expose_optique.pdf): "Distagon 1.5" for the 14 mm.
-- V. Blahnik, "About the irradiance and apertures of camera lenses", Zeiss, page 24: image-side telecentricity of the DigiPrimes; Fig. 33, section of the 40 mm.
+- V. Blahnik, ["About the irradiance and apertures of camera lenses"](https://lenspire.zeiss.com/photo/app/uploads/2022/02/technical-article-about-the-irradiance-and-apertures-of-camera-lenses.pdf), Zeiss, page 24: image-side telecentricity of the DigiPrimes; Fig. 33, section of the 40 mm.
 - H. H. Nasse, [Distagon, Biogon, Hologon](https://lenspire.zeiss.com/photo/app/uploads/2018/02/en_CLB41_Nasse_LensNames_Distagon.pdf), Carl Zeiss AG, 2011, page 5: the prism space and the name Distagon.
 - [Zeiss DigiPrime Lenses, ProVideo Coalition](https://www.provideocoalition.com/zeiss-digiprime-lenses-are-these-lenses-right-for-you/), 18 November 2019: nine-blade iris.
 - [DigiPrime 14mm T1.6, CineLensWiki](https://www.cinelenswiki.com/lens:zeissdigiprime_14mm_t1.6): smallest aperture T16.

@@ -50,7 +50,7 @@ This is a retrofocus lens of 14 elements in 12 groups, with spherical surfaces t
 
 The patent's Fig. 4 draws L7 to L14 as one rear group around the iris. Table 7 prints 36.380 mm for that group, which is the power of the elements behind the iris alone. All eight together have a focal length of +71.98 mm.
 
-The rear part follows a pattern shared by the series: two cemented pairs behind the iris, then two single positive elements ahead of the prism. The iris stands 109.70 mm from the image in Example 1 and in Example 2. The patent makes this a rule for the whole series, so that all six lenses can use the same iris and the same barrel length. (Patent ¶0012–0014, ¶0031, ¶0048)
+The rear part follows a pattern shared by the series: two cemented pairs behind the iris, then two single positive elements ahead of the prism. The iris stands 109.70 mm from the image in Example 1 and in Example 2. The patent makes this a rule for the whole series, so that all six lenses can use the same iris. It credits their equal barrel length to the internal focusing. (Patent ¶0012–0014, ¶0030–0031, ¶0048)
 
 The exit pupil lies about 960 mm from the image, so the principal rays reach the prism almost parallel to the axis. Blahnik's paper explains that a three-sensor camera requires this, because slanted beams would shift the three color images against each other. (Blahnik, p. 24)
 
@@ -192,7 +192,7 @@ One sentence of the patent asks for an exit pupil less than 500 mm away (¶0016)
 
 ## Model Scope
 
-The clear radii are measured on Zeiss's section drawing to about 0.15 mm, since the patent prints none. The patent's own Fig. 4 draws the first ten elements about 1 to 1.5 mm larger. Zeiss's drawing marks the iris 102.2 mm behind the first lens surface, and the patent's table puts it at 102.12 mm.
+The clear radii are measured on Zeiss's section drawing to about 0.15 mm, since the patent prints none. The patent's own Fig. 4 draws all fourteen elements about 1 mm larger. Zeiss's drawing marks the iris 102.2 mm behind the first lens surface, and the patent's table puts it at 102.12 mm.
 
 The iris radius of 12.23 mm follows from f/1.5. Because of aberrations between the iris and the front of the lens, the axial beam is slightly narrower than that and passes at about f/1.55. In the corner of the sensor, the rims pass about 78% of the full beam for that field angle. This figure is geometric and does not include the natural falloff of light with field angle.
 

@@ -10,6 +10,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Product: the patent describes a series of six lenses, and Zeiss's own data for the DigiPrimes agree with the example
  * for each focal length. Only Example 3 is a 14 mm lens. No Zeiss document names the patent.
  *
+ * Assignee: the front page names none. An assignment of this application to Carl-Zeiss-Stiftung was recorded on
+ * 9 June 2003, before publication.
+ *
  * Image plane: the printed one, 218.880 mm behind the first lens vertex; the paraxial focus lies 0.008 mm behind it.
  *
  * Camera glass: surfaces 31 to 33 are two flat blocks in contact (33 mm and 13.2 mm) that stand for the beam-splitter

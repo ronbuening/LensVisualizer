@@ -5,7 +5,7 @@
 - US 2003/0189767 A1, "Objective and Family of Objectives", application 10/406,210, filed 4 April 2003, published 9 October 2003. Priority DE 102 15 434.1 of 8 April 2002. Granted as US 7,016,120 B2 on 21 March 2006.
 - Example 3: Table 3 (pages 3 and 4), Fig. 6 (sheet 4), group focal lengths in Table 7 (page 5). The table is in millimetres at the scale of the lens; no scale factor is used.
 - Inventors: Bertram Achtner, Jürgen Noffke, Dietmar Gängler, Elke Schmidt, Bo Möller. The US front page prints the names without umlauts; the spelling here follows the record of the grant on Google Patents.
-- The front page names no assignee. Google Patents records an assignment by all five inventors to Carl-Zeiss-Stiftung on 9 June 2003, four months before publication.
+- The front page names no assignee. Google Patents records an assignment by all five inventors to Carl-Zeiss-Stiftung on 9 June 2003, four months before publication. [US 7,016,120 B2](https://patents.google.com/patent/US7016120B2/en)
 
 ## Transcription Check
 
