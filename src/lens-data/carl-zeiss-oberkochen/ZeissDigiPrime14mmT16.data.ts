@@ -306,6 +306,7 @@ const LENS_DATA = {
       nd: 1.60863,
       vd: 46.44,
       indexReference: "d",
+      glass: "BAF52 (Schott)",
       gapAfterMm: 0,
       source: "US 2003/0189767 A1, Example 3, Table 3, surfaces 31-32",
       identity: {
