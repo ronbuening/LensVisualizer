@@ -1,118 +1,125 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * ╔══════════════════════════════════════════════════════════════════════╗
- * ║ LENS DATA — Petri Color 35 40mm f/2.8 — provisional factory          ║
- * ║ reference                                                            ║
- * ╠══════════════════════════════════════════════════════════════════════╣
- * ║ Exported from Build your own lens. Verify data and provenance.       ║
- * ╚══════════════════════════════════════════════════════════════════════╝
+ * Petri C.C. 40mm f/2.8, probably the fixed lens of the Petri Color 35 (1968).
+ * Petri's optical data sheet headed "F No 2.8, f = 40 mm", an undated sheet kept by a former Petri engineer and published on
+ * the petri @ wiki archive. Dimensions are in millimetres at the sheet's own scale. This is the version with d2 = 2.48 mm.
+ * The sheet prints glass names, not indices. The nd and νd values are Ohara catalogue values for LaK14, SF7, LLF2 and LaK09.
+ * The fourth radius is printed as 13.46 mm and kept. With it the table gives a focal length of 40.113 mm, a back focus of
+ * 31.436 mm and a front focus of 33.978 mm, each about 0.10 mm longer than the printed 40.011, 31.337 and 33.873 mm. A radius
+ * of 13.49 mm would give all three. The film plane is the printed back focus, 0.10 mm ahead of the calculated focus.
+ * Rims: the faces are drawn to the printed glass diameters, as on the sheet's section. The two faces beside the iris stop at
+ * Ø11.66 and Ø12.16, measured on that section, where edge bevels begin. Rays at the air-facing surfaces are limited to the
+ * printed effective diameters (有効径). The cemented face opens to the glass edge (Ø13.25), because a glass-to-glass face
+ * cannot stop light.
+ * The iris position is inferred. A red dot on the sheet marks the gap between surfaces 4 and 5. The iris stands in the middle
+ * of that 3.21 mm gap, just behind the rear edge of element 2.
+ * The sheet gives the infinity setting only. The travel of the whole lens is calculated for sharp focus on that film plane
+ * at 1.9 m and 1 m.
  */
-
 const LENS_DATA = {
   schema: 2,
-  key: "petri-color35-40mm-f28-factory",
+  key: "petri-color-35-40mm-f28",
   maker: "Petri",
-  name: "Petri Color 35 40mm f/2.8 — provisional factory reference",
-  subtitle: "Original unit-focus fixed-camera4/3; explicit R4 source-typo hypothesis, d-line infinity only",
-  visible: false,
+  name: "PETRI C.C. 40mm f/2.8 (Petri Color 35)",
+  subtitle: "Petri factory data sheet, F No 2.8, f = 40 mm; f 40.011 mm, back focus 31.337 mm",
+  visible: true,
 
   catalog: {
+    lensMounts: ["fixed-lens-camera"],
     imageFormat: "135-full-frame",
-    imageCircleMm: 43.2666,
-    specs: [
-      "Original factory img208 middle, D2=2.48 unit-focus Color35; not the front-cell Color35E",
-      "Source literally prints R4+13.46; modeled+13.49 is an explicit probable numerical-typo hypothesis, not a misreading or verified manufactured radius",
-      "All other original radii/gaps/clear apertures and signed31.337mm image interval unchanged",
-      "Physical blank diameters retained separately from optical clear caps; no invented bevel or land",
-      "Iris midpoint inferred in3.21mm gap; position and aperture conventions evaluated by controls",
-      "Source headerf2.8 and footerf2.9 ambiguity retained; no fitting to measuredf2.84",
-      "Nominal d-line infinity only, no signed finite travel, historical spectrum or measured MTF parity",
-    ],
+    specs: ["4 ELEMENTS / 3 GROUPS", "ALL SPHERICAL", "DESIGN F/2.9"],
     elementCount: 4,
     groupCount: 3,
     focalLengthMm: { marketing: 40, design: 40.011 },
-    fNumber: { marketing: 2.8, design: 2.8638366977357257 },
+    fNumber: { marketing: 2.8, design: 2.9 },
+    closeFocusM: { marketing: 1 },
   },
 
-  source: { sdSource: "source-table", issuer: "Petri Camera Co." },
+  source: {
+    issuer: "Petri Camera Co., Inc.",
+    errata: [
+      {
+        status: "unresolved",
+        note: "The sheet prints R = 13.46 mm for surface 4. The table then gives f 40.113, back focus 31.436 and front focus 33.978 mm against the printed 40.011, 31.337 and 33.873 mm. A radius of 13.49 mm would reproduce all three. The sheet prints this radius only once, so the printed value stands.",
+      },
+    ],
+  },
 
   elements: [
     {
       id: 1,
       name: "L1",
-      label: "Factory glass 1",
-      type: "Factory spherical glass",
+      label: "Element 1",
+      type: "Positive Meniscus",
       nd: 1.6968,
-      vd: 55.6,
-      indexReference: "d",
-      glass: "LaK14 — nominal source d index, no exact historical melt or broadband identity claim",
+      vd: 55.5,
+      focalLengthMm: 23.23,
+      glass: "LaK14 (catalog row S-LAL14, Ohara)",
+      role: "Front element that does most of the converging.",
     },
     {
       id: 2,
       name: "L2",
-      label: "Factory glass 2",
-      type: "Factory spherical glass",
+      label: "Element 2",
+      type: "Biconcave Negative",
       nd: 1.6398,
-      vd: 34.6,
-      indexReference: "d",
-      glass: "SF7 — nominal source d index, no exact historical melt or broadband identity claim",
+      vd: 34.5,
+      focalLengthMm: -15.29,
+      glass: "SF7 (catalog row S-TIM27, Ohara)",
+      role: "The only strong negative element. It balances the color and field curvature of the positive elements.",
     },
     {
       id: 3,
       name: "L3",
-      label: "Factory glass 3",
-      type: "Factory spherical glass",
+      label: "Element 3",
+      type: "Negative Meniscus",
       nd: 1.54072,
       vd: 47.2,
-      indexReference: "d",
-      glass: "LLF2 — nominal source d index, no exact historical melt or broadband identity claim",
+      focalLengthMm: -42.19,
+      glass: "LLF2 (catalog row S-TIL2, Ohara)",
+      role: "Weak light flint at the front of the rear doublet.",
       cemented: "C1",
     },
     {
       id: 4,
       name: "L4",
-      label: "Factory glass 4",
-      type: "Factory spherical glass",
+      label: "Element 4",
+      type: "Biconvex Positive",
       nd: 1.734,
       vd: 51.5,
-      indexReference: "d",
-      glass: "Historical Ohara LaK09 (leading zero) — nominal source d index, no exact historical melt or broadband identity claim",
+      focalLengthMm: 16.13,
+      glass: "LaK09 (catalog row S-LAL59, Ohara)",
+      role: "High-index crown that supplies the converging power of the rear doublet.",
       cemented: "C1",
     },
   ],
+
   surfaces: [
-    { label: "S1", R: 14.8, d: 3.94, sd: 7.15, clearSd: 7.15, medium: 1 },
-    { label: "S2", R: 154, d: 2.48, sd: 6.5, clearSd: 6.5 },
-    { label: "S3", R: -36.96, d: 1.07, sd: 5.85, clearSd: 5.85, medium: 2 },
-    { label: "S4", R: 13.49, d: 1.605, sd: 5.5, clearSd: 5.5 },
+    { label: "1", R: 14.8, d: 3.94, sd: 7.75, clearSd: 7.15, medium: 1 },
+    { label: "2", R: 154, d: 2.48, sd: 7.75, clearSd: 6.5 },
+    { label: "3", R: -36.96, d: 1.07, sd: 6.6, clearSd: 5.85, medium: 2 },
+    { label: "4", R: 13.46, d: 1.605, sd: 5.83, clearSd: 5.5 },
     { label: "STO", R: "flat", d: 1.605 },
-    { label: "S5", R: 198.76, d: 1, sd: 5.65, clearSd: 5.65, medium: 3 },
-    { label: "S6", R: 20.43, d: 3.84, sd: 5.7, clearSd: 5.7, medium: 4 },
-    { label: "S7", R: -25.93, d: 31.337, sd: 6, clearSd: 6 },
+    { label: "5", R: 198.76, d: 1, sd: 6.08, clearSd: 5.65, medium: 3 },
+    { label: "6", R: 20.43, d: 3.84, sd: 6.625, medium: 4 },
+    { label: "7", R: -25.93, sd: 6.65, clearSd: 6 },
   ],
 
+  gaps: { "7": { label: "BF", values: [[31.337, 32.3102, 33.1904]] } },
+
   focus: {
-    closeFocusM: 1000000000000000,
-    description: "Infinity reference only; no signed finite focus travel; unit-focus mechanism not extrapolated.",
+    closeFocusM: 1,
+    keyframes: [0, 0.52, 1],
+    description:
+      "The whole lens moves forward. The factory sheet gives the infinity spacings only. The travel to the camera's 1 m minimum distance is calculated.",
   },
 
-  aperture: {
-    nominalFNumber: 2.744054742979886,
-    fStops: [
-      2.744054742979886,
-      3.92007820425698,
-      5.488109485959772,
-      7.84015640851396,
-      10.780215061706695,
-      15.68031281702792,
-      21.56043012341339,
-    ],
-    maxFNumber: 21.56043012341339,
-  },
+  aperture: { nominalFNumber: 2.9, fStops: [2.9, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+
+  doublets: [{ text: "C1", fromSurface: "5", toSurface: "7" }],
 
   projection: { kind: "rectilinear" },
-
   layout: { scFill: 0.6, yScFill: 0.5 },
 } satisfies LensDataV2Input;
 
