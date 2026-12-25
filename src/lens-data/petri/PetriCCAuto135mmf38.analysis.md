@@ -19,7 +19,8 @@ length, aperture and number of elements, so the identification is strong.
 
 The guide also lists a 135 mm f/3.5 with four elements. That is a separate lens with its own table on the same sheet. A
 second version of the f/3.8 was made for the automatic exposure of the FT EE camera. The sheet does not say whether
-that version shares this design.
+that version shares this design. Petri's 1971 price list offers the two at $79.95 and $89.95.
+[Petri price list, p. 2](https://www.pacificrimcamera.com/rl/02972/02972.pdf).
 
 ## Optical Architecture
 
@@ -52,11 +53,15 @@ printed focal length, back focus and front focus confirm the indices to 0.001 mm
 | Element | Glass on the sheet |      nd |   νd | Dispersion curve          |
 | ------- | ------------------ | ------: | ---: | ------------------------- |
 | L1      | SK16               | 1.62041 | 60.3 | S-BSM16, Ohara (νd 60.29) |
-| L2      | F1                 | 1.62588 | 35.7 | S-TIM1, Ohara             |
+| L2      | F1                 | 1.62588 | 35.7 | F1, Sumita (νd 35.65)     |
 | L3      | SK4                | 1.61272 | 58.7 | BSM4, Ohara (νd 58.75)    |
 
 The three indices are almost equal. The correction of color rests on the difference in Abbe number between the flint and
 the two crowns.
+
+Flint glasses of the 1960s contained lead. Their lead-free successors have the same index and Abbe number but refract
+violet light slightly more strongly. L2 therefore uses the dispersion curve of a leaded F1, from Sumita's catalogue. No
+color curves are published for this lens.
 
 ## Focus Mechanism
 
@@ -77,8 +82,8 @@ contain it and Petri counts three elements.
 
 The clear diameters printed on the sheet follow an axial beam of f/3.9 at all six surfaces. The model uses f/3.9, less
 than a tenth of a stop below the f/3.8 marked on the lens. The curves continue beyond the clear openings to the glass
-edge, as the sheet draws them. At f/3.9 about 61% of the axial beam reaches the corner of the 24 × 36 mm frame, 9.1°
-off-axis. Distortion there is about +0.3%.
+edge, as the sheet draws them. At f/3.9 about 61% of the full beam at that angle reaches the corner of the
+24 × 36 mm frame, 9.1° off-axis. Distortion there is about +0.3%.
 
 ## Sources
 
@@ -86,4 +91,5 @@ off-axis. Distortion there is about +0.3%.
   ([petri @ wiki archive](https://w.atwiki.jp/petri/pages/308.html), [sheet](https://img.atwiki.jp/petri/attach/308/1700/img211.jpg)).
 - Petri, [accessory guide](https://cameramanuals.org/lenses/petri_accessories.pdf), p. 9.
 - Petri, [_Petri FT_ instruction book](https://www.pacificrimcamera.com/rl/03017/03017.pdf), p. 31.
+- Petri, [price list, 1971](https://www.pacificrimcamera.com/rl/02972/02972.pdf), p. 2.
 - petri @ wiki, [C.C Auto 135 mm f/3.8](https://w.atwiki.jp/petri/pages/174.html), account of a former Petri engineer.

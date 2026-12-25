@@ -7,13 +7,14 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * The sheet gives glass names without indices. The nd and νd values are those of Ohara's catalogue. They give a focal
  * length of 134.6874 mm, a back focus of 109.1371 mm and a front focus of 98.4206 mm, against the printed 134.687,
  * 109.137 and 98.420 mm.
+ * F1 takes its dispersion curve from a leaded glass, Sumita's F1, because the flints of the period contained lead.
  * The iris position is an assumption. The sheet gives none. A former Petri engineer recalled the iris behind the third
  * element, and the model places it 1 mm behind the last surface. The back focus is therefore split into 1 + 108.137 mm.
  * Every curve runs out to the glass edge, as the sheet draws it, at half the printed glass diameter.
  * Clear radii are half the printed clear diameters, which pass an axial beam of f/3.9. Surface 4 ends at Ø28.6, read
  * from the sheet's section, where a small bevel begins.
- * The sheet gives the infinity setting only. The same engineer recalled a helicoid that moves the whole lens. The travel to
- * 2.5 m, Petri's 8 ft minimum distance, is calculated.
+ * The sheet gives the infinity setting only. The same engineer recalled a helicoid that moves the whole lens. The
+ * travel to 2.5 m, Petri's 8 ft minimum distance, is calculated.
  */
 const LENS_DATA = {
   schema: 2,
@@ -56,7 +57,7 @@ const LENS_DATA = {
       nd: 1.62588,
       vd: 35.7,
       focalLengthMm: -40.77,
-      glass: "F1 (catalog row S-TIM1, Ohara)",
+      glass: "F1 (catalog row F1, Sumita)",
       role: "The only negative element. Its flint glass corrects color, and its strong concave faces flatten the field.",
     },
     {
@@ -90,7 +91,7 @@ const LENS_DATA = {
   },
 
   gaps: {
-    STO: { label: "BF", values: [[108.137, 110.1605, 112.1847, 114.2192, 116.258]] },
+    STO: { label: "Stop to image", values: [[108.137, 110.1605, 112.1847, 114.2192, 116.258]] },
   },
 
   aperture: { nominalFNumber: 3.9, fStops: [3.9, 5.6, 8, 11, 16], maxFNumber: 16 },
