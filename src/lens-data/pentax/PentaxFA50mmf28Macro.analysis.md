@@ -63,7 +63,7 @@ This element is the center of the patent's argument. A classic double-Gauss lens
 
 ### L4 + L5 — Cemented Doublet
 
-**L4, Biconcave Negative:** nd = 1.69895, νd = 30.1. Glass: S-TIM35 (OHARA catalog equivalent). f = −16.78 mm.
+**L4, Biconcave Negative:** nd = 1.69895, νd = 30.1. Glass: PBM35 (OHARA catalog equivalent). f = −16.78 mm.
 
 **L5, Biconvex Positive:** nd = 1.69680, νd = 55.5. Glass: S-LAL14 (OHARA catalog equivalent). f = +22.81 mm.
 
@@ -71,7 +71,7 @@ The front face of L4 (r7 = −12.95 mm) is the steepest surface of the lens and 
 
 ### L6 — Biconvex Positive
 
-nd = 1.79952, νd = 42.2. Glass: S-LAH52 (OHARA catalog equivalent). f = +40.11 mm.
+nd = 1.79952, νd = 42.2. Glass: LAH52 (OHARA catalog equivalent). f = +40.11 mm.
 
 L6 follows L5 at a distance of only 0.05 mm. It is the second-strongest positive element of the lens, and its high index keeps both radii long.
 
@@ -96,12 +96,14 @@ The patent prints index and Abbe number for the d line and names no glasses. The
 | L1 | 1.62012 / 49.6 | Sumita K-SSK9, νd 49.8 | Dense barium crown |
 | L2, L5 | 1.69680 / 55.5 | Ohara S-LAL14 | Lanthanum crown |
 | L3 | 1.59270 / 35.3 | Ohara S-FTM16 | Flint |
-| L4 | 1.69895 / 30.1 | Ohara S-TIM35 | Dense flint |
-| L6 | 1.79952 / 42.2 | Ohara S-LAH52 | Lanthanum flint |
+| L4 | 1.69895 / 30.1 | Ohara PBM35 (discontinued) | Dense flint |
+| L6 | 1.79952 / 42.2 | Ohara LAH52 (discontinued) | Lanthanum flint |
 | L7 | 1.69350 / 53.2 | Ohara S-LAL13 | Lanthanum crown |
 | L8 | 1.60323 / 42.3 | Ohara BAM25 (discontinued) | Barium flint |
 
-The color curves of Fig. 5 support these choices. On the axis at infinity they put the C and g lines about 0.06 and 0.10 mm behind the d-line focus, and the catalog glasses give the same two values.
+L4 and L6 take glasses that Ohara has since discontinued, because the patent dates from 1988. Their current successors, S-TIM35 and S-LAH52, have almost the same index and Abbe number but bend blue light a little differently.
+
+The color curves of Figs. 5 and 6 support the older pair. On the axis they put the C and g lines about 0.06 and 0.10 mm behind the d-line focus at infinity, and 0.23 and 0.19 mm behind it at life size. The model gives 0.06 and 0.10 mm, then 0.23 and 0.18 mm. With the current glasses the g line at life size would lie 0.21 mm behind.
 
 ## Focus Mechanism
 

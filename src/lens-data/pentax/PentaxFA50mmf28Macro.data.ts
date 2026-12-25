@@ -15,7 +15,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Clear radii: not printed. They are read from Fig. 4, where the rear faces of L1 and L3 and the front face of L4 end
  * in flat lands. S5 and S6 are 0.2 and 0.3 mm larger than drawn, so that the f/2.8 beam on the axis passes.
  * Glass: no names are printed. The dispersion curves are those of catalog glasses with the printed values; the one used
- * for L1 has an Abbe number 0.2 higher than printed.
+ * for L1 has an Abbe number 0.2 higher than printed. L4, L6 and L8 use glasses that Ohara has discontinued; for L4 and
+ * L6 they follow the color curves of Figs. 5 and 6 better than the current ones.
  * Image circle: twice the image height of 21.64 mm printed in Fig. 6.
  */
 const LENS_DATA = {
@@ -89,7 +90,7 @@ const LENS_DATA = {
       vd: 30.1,
       indexReference: "d",
       focalLengthMm: -16.78,
-      glass: "S-TIM35 (OHARA catalog equivalent; production supplier unspecified)",
+      glass: "PBM35 (OHARA catalog equivalent; production supplier unspecified)",
       cemented: "D1",
       role: "Dense-flint half of the cemented doublet behind the iris; the strongest negative element.",
     },
@@ -115,7 +116,7 @@ const LENS_DATA = {
       vd: 42.2,
       indexReference: "d",
       focalLengthMm: 40.11,
-      glass: "S-LAH52 (OHARA catalog equivalent; production supplier unspecified)",
+      glass: "LAH52 (OHARA catalog equivalent; production supplier unspecified)",
       role: "High-index positive element that closes the front group.",
     },
     {

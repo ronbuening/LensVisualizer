@@ -54,8 +54,8 @@ The f/2.8 beam from infinity needs 8.8 mm at S5 and 7.7 mm at S6, slightly more 
 | L1 | Sumita K-SSK9 | 0.00000 | +0.20 |
 | L2, L5 | Ohara S-LAL14 | 0.00000 | +0.03 |
 | L3 | Ohara S-FTM16 | 0.00000 | +0.01 |
-| L4 | Ohara S-TIM35 | 0.00000 | +0.03 |
-| L6 | Ohara S-LAH52 | 0.00000 | +0.03 |
+| L4 | Ohara PBM35 (discontinued) | 0.00000 | +0.02 |
+| L6 | Ohara LAH52 (discontinued) | 0.00000 | +0.04 |
 | L7 | Ohara S-LAL13 | 0.00000 | +0.01 |
 | L8 | Ohara BAM25 (discontinued) | 0.00000 | +0.02 |
 
@@ -64,10 +64,10 @@ The paraxial C and g foci were compared with the color curves of Figures 5 and 6
 | Glasses | C, infinity | g, infinity | C, life size | g, life size |
 | --- | ---: | ---: | ---: | ---: |
 | Figures 5 and 6 (mm) | 0.059 | 0.098 | 0.229 | 0.185 |
-| The glasses above (mm) | 0.057 | 0.105 | 0.226 | 0.211 |
-| The same with Sumita SF15 in L4 (mm) | 0.055 | 0.104 | 0.217 | 0.207 |
+| The glasses above (mm) | 0.058 | 0.097 | 0.229 | 0.183 |
+| The same with S-TIM35 in L4 and S-LAH52 in L6 (mm) | 0.057 | 0.105 | 0.226 | 0.211 |
 
-SF15 is a discontinued lead flint with nearly the same index and Abbe number as S-TIM35. It brings g a little closer to the figures and moves C further away, so S-TIM35 stays. Two older Ohara glasses with the printed values, PBM35 in L4 and LAH52 in L6, would give 0.058, 0.097, 0.229 and 0.183 mm, closer than either set. This page does not use them, because the site's glass catalog does not hold their dispersion curves.
+PBM35 and LAH52 are older Ohara glasses, and S-TIM35 and S-LAH52 are their current successors. The older pair agrees with the figures to 0.002 mm at all four points, so it is used.
 
 ## Product Identification
 
@@ -102,6 +102,7 @@ The spacings of the D FA section differ from the FA section by 0.29 mm RMS, most
 2026-12-25 rim, glass and data review:
 
 - L1 now uses the dispersion curve of Sumita K-SSK9, whose Abbe number is 0.2 higher than printed. It had no catalog glass before. The g line at infinity moves from 0.108 to 0.105 mm, closer to Figure 5.
+- L4 and L6 now use the discontinued Ohara glasses PBM35 and LAH52 in place of S-TIM35 and S-LAH52. The g line moves from 0.105 to 0.097 mm at infinity and from 0.211 to 0.183 mm at life size, where the figures show 0.098 and 0.185 mm.
 - The image circle of 43.28 mm has been added from the image height printed in Figure 6.
 - The clear radii were read again from Figure 4 and stay as they are.
 - The corner light is stated as a share of the full beam at that field angle, not of the axial beam.
@@ -112,4 +113,4 @@ The spacings of the D FA section differ from the FA section by 0.29 mm RMS, most
 - The factory clear diameters and the exact iris position are unknown. The iris position that fits Figure 5 best lies about 2 mm ahead of the drawn one.
 - No source found states whether the smc PENTAX-F Macro 50mm f/2.8 has the same optics.
 - The number of diaphragm blades and the release date of the FA lens were not found in a maker document.
-- The glasses that Pentax used are unknown. The color curves in the patent point to Ohara's older PBM35 and LAH52 for L4 and L6.
+- The glasses that Pentax used are unknown. The color curves in the patent agree with the catalog glasses named here but do not prove them.
