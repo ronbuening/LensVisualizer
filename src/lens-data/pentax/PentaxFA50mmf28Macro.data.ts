@@ -12,8 +12,11 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Iris: no position is printed. The patent places it about halfway along d6. Pentax's section of the later D FA Macro
  * 50mm f/2.8, whose front group has the same spacings, draws it 5.67 mm behind S6, and that position is used.
  * Its radius follows from f/2.8 at infinity and stays the same at every distance.
- * Clear radii: not printed. They are read from Fig. 4, where the rear face of L1, the rear face of L3 and the front face
- * of L4 end in flat lands. S5 and S6 are 0.2 and 0.3 mm larger than drawn, so that the f/2.8 beam on the axis passes.
+ * Clear radii: not printed. They are read from Fig. 4, where the rear faces of L1 and L3 and the front face of L4 end
+ * in flat lands. S5 and S6 are 0.2 and 0.3 mm larger than drawn, so that the f/2.8 beam on the axis passes.
+ * Glass: no names are printed. The dispersion curves are those of catalog glasses with the printed values; the one used
+ * for L1 has an Abbe number 0.2 higher than printed.
+ * Image circle: twice the image height of 21.64 mm printed in Fig. 6.
  */
 const LENS_DATA = {
   schema: 2,
@@ -25,6 +28,7 @@ const LENS_DATA = {
   catalog: {
     lensMounts: ["pentax-k"],
     imageFormat: "135-full-frame",
+    imageCircleMm: 43.28,
     specs: ["8 ELEMENTS / 7 GROUPS", "ALL SPHERICAL", "FLOATING FOCUS TO 1:1"],
     elementCount: 8,
     groupCount: 7,
@@ -49,7 +53,7 @@ const LENS_DATA = {
       vd: 49.6,
       indexReference: "d",
       focalLengthMm: -87.47,
-      glass: "Unmatched (1.62012/49.6; Sumita K-SSK9 is close at 1.62012/49.8)",
+      glass: "K-SSK9 (SUMITA catalog equivalent; patent νd 49.6, catalog 49.8; production supplier unspecified)",
       role: "Weak front meniscus that lengthens the back focus.",
     },
     {

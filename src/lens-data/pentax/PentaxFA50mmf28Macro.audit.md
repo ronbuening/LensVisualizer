@@ -43,21 +43,31 @@ The surfaces have positive edge thicknesses and do not touch at any focus positi
 | Figure 4 (mm) | 17.0 | 15.3 | 12.8 | 8.7 | 7.4 | 7.2 | 9.8 | 12.0 | 13.2 | 13.5 |
 | Model (mm) | 17.0 | 15.3, land to 17.0 | 12.8 | 8.9 | 7.7, land to 8.9 | 7.2, land to 9.8 | 9.8 | 12.0 | 13.2 | 13.5 |
 
-The f/2.8 beam from infinity needs 8.8 mm at S5 and 7.7 mm at S6, slightly more than the figure shows, so these two are larger. At life size the full iris would need 7.6 mm at S7. The rim stays at the drawn 7.2 mm there and takes about 11 % of the light on the axis at 1:1. The D FA section draws the same face to about 7.6 mm.
+The f/2.8 beam from infinity needs 8.8 mm at S5 and 7.7 mm at S6, slightly more than the figure shows, so these two are larger. At life size the full iris would need 7.6 mm at S7. The rim stays at the drawn 7.2 mm there and takes about 11 % of the light on the axis at 1:1. Figure 6 is drawn for a numerical aperture of 0.1, which is f/5. That beam needs 7.1 mm at S7 and passes the drawn rim whole. The D FA section draws the same face to about 7.6 mm.
 
-**Glass names.** The patent names no glasses. Differences are catalog minus patent.
+**Image circle.** Figure 6 prints an image height of 21.64 mm, and the image circle of 43.28 mm is twice that.
+
+**Glass names.** The patent names no glasses. The dispersion curves are those of the catalog glasses, and the index and Abbe number stay as printed. Differences are catalog minus patent.
 
 | Element | Catalog equivalent | Δnd | Δνd |
 | --- | --- | ---: | ---: |
-| L1 | None exact; nearest Sumita K-SSK9 | 0.00000 | +0.20 |
+| L1 | Sumita K-SSK9 | 0.00000 | +0.20 |
 | L2, L5 | Ohara S-LAL14 | 0.00000 | +0.03 |
 | L3 | Ohara S-FTM16 | 0.00000 | +0.01 |
 | L4 | Ohara S-TIM35 | 0.00000 | +0.03 |
 | L6 | Ohara S-LAH52 | 0.00000 | +0.03 |
 | L7 | Ohara S-LAL13 | 0.00000 | +0.01 |
-| L8 | Ohara BAM25 | 0.00000 | +0.02 |
+| L8 | Ohara BAM25 (discontinued) | 0.00000 | +0.02 |
 
-With these glasses, and K-SSK9 in L1, the paraxial C and g foci at infinity lie 0.06 and 0.11 mm behind the d-line focus. Figure 5 shows about 0.06 and 0.10 mm. At life size the values are 0.23 and 0.21 mm, against about 0.23 and 0.19 mm in Figure 6.
+The paraxial C and g foci were compared with the color curves of Figures 5 and 6. Distances are from the d-line focus, away from the lens.
+
+| Glasses | C, infinity | g, infinity | C, life size | g, life size |
+| --- | ---: | ---: | ---: | ---: |
+| Figures 5 and 6 (mm) | 0.059 | 0.098 | 0.229 | 0.185 |
+| The glasses above (mm) | 0.057 | 0.105 | 0.226 | 0.211 |
+| The same with Sumita SF15 in L4 (mm) | 0.055 | 0.104 | 0.217 | 0.207 |
+
+SF15 is a discontinued lead flint with nearly the same index and Abbe number as S-TIM35. It brings g a little closer to the figures and moves C further away, so S-TIM35 stays. Two older Ohara glasses with the printed values, PBM35 in L4 and LAH52 in L6, would give 0.058, 0.097, 0.229 and 0.183 mm, closer than either set. This page does not use them, because the site's glass catalog does not hold their dispersion curves.
 
 ## Product Identification
 
@@ -89,10 +99,17 @@ The spacings of the D FA section differ from the FA section by 0.29 mm RMS, most
 - The clear radii follow Figure 4. Before, they were 17.8 mm for L1, 13.5 for L2, 9 for L3, 10.3 for L4 and L5, 12.5 for L6, 13.5 for L7 and 14 for L8, without lands.
 - Each element has a focal length and a plain description, and all but L1 have a catalog glass equivalent.
 
+2026-12-25 rim, glass and data review:
+
+- L1 now uses the dispersion curve of Sumita K-SSK9, whose Abbe number is 0.2 higher than printed. It had no catalog glass before. The g line at infinity moves from 0.108 to 0.105 mm, closer to Figure 5.
+- The image circle of 43.28 mm has been added from the image height printed in Figure 6.
+- The clear radii were read again from Figure 4 and stay as they are.
+- The corner light is stated as a share of the full beam at that field angle, not of the axial beam.
+
 ## Remaining Questions
 
 - The path of the two groups between infinity and life size is not published.
 - The factory clear diameters and the exact iris position are unknown. The iris position that fits Figure 5 best lies about 2 mm ahead of the drawn one.
 - No source found states whether the smc PENTAX-F Macro 50mm f/2.8 has the same optics.
 - The number of diaphragm blades and the release date of the FA lens were not found in a maker document.
-- L1 has no exact match among the catalog glasses compared. K-SSK9 has the same index and an Abbe number 0.2 higher.
+- The glasses that Pentax used are unknown. The color curves in the patent point to Ohara's older PBM35 and LAH52 for L4 and L6.

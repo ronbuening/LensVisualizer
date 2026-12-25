@@ -37,7 +37,7 @@ The front group resembles a double-Gauss lens. The menisci L2 and L3 stand ahead
 
 The steep surfaces nearest the iris are nearly mirror images of each other. The patent recommends that r7 and r9 behind the iris be close in size to r6 and r5 ahead of it. In Example 2 the pairs are 12.95 against 13.55 mm and 17.83 against 18.43 mm. This symmetry suits a lens that works near 1:1.
 
-The weak negative rear group makes the front group shorter in focal length than the whole lens, 41.46 against 50.01 mm. The lens therefore needs less travel to focus. Because the rear group is so weak, a small decentring caused by the floating movement does little harm.
+The weak negative rear group makes the front group shorter in focal length than the whole lens, 41.46 against 50.01 mm. The lens therefore needs less travel to focus. Because the rear group is so weak, a small decentering caused by the floating movement does little harm.
 
 ## Element-by-Element Analysis
 
@@ -45,7 +45,7 @@ Focal lengths are for each element alone in air.
 
 ### L1 — Negative Meniscus, convex to the object
 
-nd = 1.62012, νd = 49.6. Glass: Unmatched; Sumita K-SSK9 is close. f = −87.47 mm.
+nd = 1.62012, νd = 49.6. Glass: K-SSK9 (SUMITA catalog equivalent, νd 49.8). f = −87.47 mm.
 
 The front element stands 14.34 mm ahead of L2. It is weak and thin, and it spreads the beam before the positive power begins, which lengthens the back focus. Fig. 4 ends its rear face in a flat ring.
 
@@ -59,7 +59,7 @@ L2 carries the positive power ahead of the iris. Its rear radius of 197.7 mm is 
 
 nd = 1.59270, νd = 35.3. Glass: S-FTM16 (OHARA catalog equivalent). f = −121.58 mm.
 
-This element is the centre of the patent's argument. A classic double-Gauss lens has a strong negative element here. Matsuo keeps it weak and bends it around the iris, so that rays from every part of the field meet its surfaces at small angles. The patent says that this reduces astigmatism and helps to correct coma and distortion.
+This element is the center of the patent's argument. A classic double-Gauss lens has a strong negative element here. Matsuo keeps it weak and bends it around the iris, so that rays from every part of the field meet its surfaces at small angles. The patent says that this reduces astigmatism and helps to correct coma and distortion.
 
 ### L4 + L5 — Cemented Doublet
 
@@ -67,13 +67,13 @@ This element is the centre of the patent's argument. A classic double-Gauss lens
 
 **L5, Biconvex Positive:** nd = 1.69680, νd = 55.5. Glass: S-LAL14 (OHARA catalog equivalent). f = +22.81 mm.
 
-The front face of L4 (r7 = −12.95 mm) is the steepest surface of the lens and supplies most of its negative power. The two glasses have almost the same index, so the cemented surface hardly bends d-line light. It corrects colour. The pair together has a focal length of −142.5 mm.
+The front face of L4 (r7 = −12.95 mm) is the steepest surface of the lens and supplies most of its negative power. The two glasses have almost the same index, so the cemented surface hardly bends d-line light. It corrects color. The pair together has a focal length of −142.5 mm.
 
 ### L6 — Biconvex Positive
 
 nd = 1.79952, νd = 42.2. Glass: S-LAH52 (OHARA catalog equivalent). f = +40.11 mm.
 
-L6 follows L5 at a distance of only 0.05 mm. It is the second strong positive element of the lens, and its high index keeps both radii long.
+L6 follows L5 at a distance of only 0.05 mm. It is the second-strongest positive element of the lens, and its high index keeps both radii long.
 
 ### L7 — Negative Meniscus, convex to the object
 
@@ -85,23 +85,23 @@ L7 opens the rear group. The space in front of it grows from 0.65 to 12.75 mm be
 
 nd = 1.60323, νd = 42.3. Glass: BAM25 (OHARA catalog equivalent). f = +98.26 mm.
 
-L8 offsets most of the power of L7 and leaves the rear group with a focal length of −278.4 mm.
+L8 offsets most of the power of L7 and leaves the rear group with a focal length of −278.4 mm. Ohara has discontinued BAM25. It is named here because it has the printed index and Abbe number. The nearest current glass, Sumita K-BaSF5, has an Abbe number 0.2 higher.
 
 ## Glass Identification
 
-The patent prints index and Abbe number for the d line and names no glasses. The names below are catalog glasses with the same values, not a record of what Pentax melted or bought.
+The patent prints index and Abbe number for the d line and names no glasses. The names below are catalog glasses with the same values, except that the Abbe number of K-SSK9 is 0.2 higher. They are not a record of what Pentax melted or bought. The dispersion curves are those of the catalog glasses.
 
 | Elements | nd / νd | Catalog equivalent | Type |
 | --- | --- | --- | --- |
-| L1 | 1.62012 / 49.6 | None exact; Sumita K-SSK9 has νd 49.8 | Dense barium crown |
+| L1 | 1.62012 / 49.6 | Sumita K-SSK9, νd 49.8 | Dense barium crown |
 | L2, L5 | 1.69680 / 55.5 | Ohara S-LAL14 | Lanthanum crown |
 | L3 | 1.59270 / 35.3 | Ohara S-FTM16 | Flint |
 | L4 | 1.69895 / 30.1 | Ohara S-TIM35 | Dense flint |
 | L6 | 1.79952 / 42.2 | Ohara S-LAH52 | Lanthanum flint |
 | L7 | 1.69350 / 53.2 | Ohara S-LAL13 | Lanthanum crown |
-| L8 | 1.60323 / 42.3 | Ohara BAM25 | Barium flint |
+| L8 | 1.60323 / 42.3 | Ohara BAM25 (discontinued) | Barium flint |
 
-The colour curves of Fig. 5 support these choices. On the axis at infinity they put the C and g lines about 0.06 and 0.10 mm behind the d-line focus. The catalog glasses, with K-SSK9 in L1, give 0.06 and 0.11 mm.
+The color curves of Fig. 5 support these choices. On the axis at infinity they put the C and g lines about 0.06 and 0.10 mm behind the d-line focus, and the catalog glasses give the same two values.
 
 ## Focus Mechanism
 
@@ -116,7 +116,7 @@ Both groups move toward the object, the front group faster than the rear one, so
 | 211 mm | 0.61× | 8.07 mm | 56.92 mm | calculated |
 | 194.6 mm | 1.00× | 12.75 mm | 68.82 mm | printed |
 
-At life size the subject is 50.7 mm in front of the first surface, and the lens has extended by 42.90 mm. The focal length falls slightly on the way, from 50.01 to 47.52 mm. The iris would give an effective aperture of about f/4.7 at 1:1. The drawn rim of L4 narrows the beam a little further, to about f/5.
+At life size the subject is 50.7 mm in front of the first surface, and the lens has extended by 42.90 mm. The focal length falls slightly on the way, from 50.01 to 47.52 mm. The iris would give an effective aperture of about f/4.7 at 1:1. The drawn rim of L4 narrows the beam a little further, to about f/5. Fig. 6 is drawn for the same aperture, a numerical aperture of 0.1.
 
 The patent does not print the object distance for life size. It follows from the printed spacings and the magnification.
 
@@ -138,7 +138,7 @@ Condition (1) keeps the rear group weakly negative. A weaker group would need mo
 
 The patent does not print where the iris sits. Its conditions use the middle of the space between L3 and L4 as an approximate position. The model places it 5.67 mm behind L3, slightly ahead of the middle, as the D FA drawing shows it. The FA drawing agrees within its reading accuracy.
 
-The clear diameters are not printed either and are read from Fig. 4. With them the corner of the 35 mm frame receives about 38 % of the axial beam at f/2.8 and infinity, before the natural falloff toward the edge of the field. At life size about 75 % of the iris is open to the corner.
+The clear diameters are not printed either and are read from Fig. 4. With them about 38 % of the full beam at that field angle reaches the corner of the 35 mm frame at f/2.8 and infinity, before the natural falloff toward the edge of the field. At life size the share is about 75 %.
 
 Ricoh gives f/32 as the smallest aperture and a 52 mm filter. The lens measures 68 × 70 mm and weighs 385 g.
 
