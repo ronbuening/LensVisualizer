@@ -1,0 +1,1 @@
+Keyboard focus is now visible on the lens picker, sliders and top-bar buttons
