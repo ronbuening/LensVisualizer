@@ -126,7 +126,6 @@ const LENS_DATA = {
 
   doublets: [{ text: "C1", fromSurface: "1", toSurface: "3" }],
 
-  projection: { kind: "rectilinear" },
   layout: { yScFill: 0.45 },
 } satisfies LensDataV2Input;
 
