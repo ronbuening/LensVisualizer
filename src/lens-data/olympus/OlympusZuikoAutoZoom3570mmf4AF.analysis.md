@@ -60,13 +60,13 @@ The front lens is convex to the object, with a deep rear face (r2 = 25.41 mm). I
 
 nd = 1.69100, νd = 54.8. Glass: S-LAL9 (OHARA catalog equivalent). f = −54.34 mm.
 
-L2 is the strongest element of the front group, almost flat in front and concave at the rear. It stands 10.76 mm behind L1. The patent sets limits on this space (condition 10): too little leaves spherical aberration undercorrected and adds coma flare, and too much makes the lens long.
+L2 is the strongest element of the front group, almost flat in front and concave at the rear. It stands 10.76 mm behind L1. The patent sets limits on this space (condition 10): too little leaves spherical aberration undercorrected and adds coma flare, and too much makes the lens long. The drawing shows L2 cut to a cylinder, so the model closes its rear edge with a narrow flat.
 
 ### L3 — Positive Meniscus
 
 nd = 1.74950, νd = 35.3. Glass: S-LAM7 (OHARA catalog equivalent). f = +66.27 mm.
 
-This positive meniscus closes the front group. Its lower Abbe number offsets the colour error of L1 and L2. Its high index is the subject of condition (2), because a lower one would pull the Petzval surface too far toward the object.
+This positive meniscus closes the front group. Its lower Abbe number offsets the color error of L1 and L2. Its high index is the subject of condition (2), because a lower one would pull the Petzval surface too far toward the object.
 
 ### L4 — Biconvex Positive
 
@@ -84,7 +84,7 @@ A strongly curved meniscus just ahead of the iris. Its front radius of 23.33 mm 
 
 nd = 1.80518, νd = 25.4. Glass: PBH6 (OHARA catalog equivalent), a lead dense flint. f = −21.46 mm.
 
-The only negative lens in the rear group. It corrects the colour of L4, L5 and L7 and, through its strong rear face, the spherical aberration of the group (condition 8).
+The only negative lens in the rear group. It corrects the color of L4, L5 and L7 and, through its strong rear face, the spherical aberration of the group (condition 8).
 
 ### L7 — Biconvex Positive
 
@@ -133,29 +133,29 @@ The patent gives an index and an Abbe number for each glass and no names. All ei
 | --- | ---: | ---: | --- | --- |
 | S-LAL13 (OHARA) | 1.69350 | 53.2 | L1 | High-index negative crown |
 | S-LAL9 (OHARA) | 1.69100 | 54.8 | L2, L4 | High-index crown in both groups |
-| S-LAM7 (OHARA) | 1.74950 | 35.3 | L3 | Colour correction of the front group |
+| S-LAM7 (OHARA) | 1.74950 | 35.3 | L3 | Color correction of the front group |
 | S-LAL7 (OHARA) | 1.65160 | 58.7 | L5 | Positive crown of the rear group |
 | PBH6 (OHARA) | 1.80518 | 25.4 | L6 | Dense flint of the rear group |
 | F3 (SUMITA) | 1.61293 | 37.0 | L7 | Rear positive flint |
 | S-BSL7 (OHARA) | 1.51633 | 64.2 | P | Beam splitter |
 
-L6 and L7 take lead flints of the period. For L6 this choice fits Figure 3 better than the modern lead-free equivalent. The blue g-line focus then lies within 0.03 mm of the plotted curve on the axis at all three settings.
+L6 and L7 take discontinued lead flints, because the flints of the early 1980s contained lead. The lead-free glasses of today have the same index and Abbe number but bend blue light a little more. Figure 3 confirms the choice for L6. The blue g-line focus then lies within 0.03 mm of the plotted curve on the axis at all three settings.
 
 ## Focus Mechanism
 
 Only infinity focus is modeled. The patent prints no close-up spacings and does not say which group focuses. Olympus gives a minimum distance of 0.75 m, and the OM eSIF page describes a rotating helicoid that can be turned by hand or by the built-in motor. Moving the front group alone by about 6 mm would reach 0.75 m at every zoom setting, which is the usual method in this type of zoom, but no source confirms it here.
 
-The autofocus unit sits under the barrel and runs on three AAA batteries. The lens focuses by itself at the press of a button on its side. On the OM-30 (OM-F) the shutter release can also start it. [OM eSIF](https://esif.world-traveller.org/om-sif/lensgroup/35-70mmf4af.htm) · [Olympus OM-F manual, pp. 25–27](https://www.cameramanuals.org/olympus_pdf/olympus_om_f.pdf)
+The autofocus unit sits under the barrel and runs on three AAA batteries. The lens focuses by itself at the press of a button on its side. On the OM-30 (OM-F) the shutter release can also start it. [OM eSIF](https://esif.world-traveller.org/om-sif/lensgroup/35-70mmf4af.htm) · [Olympus OM-F manual, pp. 25–28](https://www.cameramanuals.org/olympus_pdf/olympus_om_f.pdf)
 
 ## Model Scope and Limitations
 
 The patent prints neither the distance from the block to the film, nor the iris, nor any lens diameter. The film distance of 39.003 mm is the calculated focus, which is the same within 0.003 mm at the three printed settings. The iris sits midway between L5 and L6, inside the diaphragm slot of Olympus's drawing, and its radius grows from 6.87 mm to 9.28 mm to hold f/4 through the zoom.
 
-Lens diameters are read from Olympus's drawing. With them the full 35 mm frame is covered at every setting. Corner illumination at f/4, before the natural falloff with angle, is 87 % at 36 mm, 99 % at 52 mm and 95 % at 67.9 mm.
+Lens diameters are read from Olympus's drawing. With them the full 35 mm frame is covered at every setting. At f/4 the corner receives 87 % of the full beam at that field angle at 36 mm, 99 % at 52 mm and 95 % at 67.9 mm, before the natural falloff with angle.
 
 ## Sources
 
 - [JP S57-197509 A](https://patents.google.com/patent/JPS57197509A/en), *Wide-angle zoom lens*, Hiroshi Takase, Olympus Optical Co., Ltd., published December 3, 1982.
 - [Zuiko Zoom 35-70mm f/4 Auto Focus, OM eSIF](https://esif.world-traveller.org/om-sif/lensgroup/35-70mmf4af.htm), specifications and section drawing.
-- [Olympus OM-F instruction manual](https://www.cameramanuals.org/olympus_pdf/olympus_om_f.pdf), pp. 24–27.
+- [Olympus OM-F instruction manual](https://www.cameramanuals.org/olympus_pdf/olympus_om_f.pdf), pp. 24–28.
 - Olympus OM10 instruction manual, "Table of Interchangeable Lenses", p. 41.

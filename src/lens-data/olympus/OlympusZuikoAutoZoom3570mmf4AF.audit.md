@@ -27,7 +27,7 @@ The front group has a focal length of −63.995 mm and the rear group one of +43
 
 The d-line spherical aberration follows the three curves of Figure 3 within about 0.03 mm out to 0.85 of the aperture radius. At the extreme edge at 52 mm the plot shows about −0.1 mm and the model −0.01 mm.
 
-At all 16 zoom positions the iris sets the axial aperture, the chief ray reaches the corner of the 35 mm frame, and neighbouring glass edges clear one another. Corner illumination at f/4, without the natural falloff, is 87 %, 99 % and 95 % at the three printed settings.
+At all 16 zoom positions the iris sets the axial aperture, the chief ray reaches the corner of the 35 mm frame, and neighboring glass edges clear one another. Corner illumination at f/4, without the natural falloff, is 87 %, 99 % and 95 % at the three printed settings.
 
 ## Values Not Printed in the Patent
 
@@ -35,15 +35,17 @@ At all 16 zoom positions the iris sets the axial aperture, the chief ray reaches
 
 **Image distance.** The last space is 39.003 mm at every position. The calculated focus at the three printed settings lies within 0.002 mm of it.
 
-**Iris.** It sits midway in the 5.4806 mm space between L5 and L6. The diaphragm slot in Olympus's drawing is centred about 0.2 mm behind that point. The iris radius follows from f/4 and runs from 6.87 to 9.28 mm.
+**Iris.** It sits midway in the 5.4806 mm space between L5 and L6. The diaphragm slot in Olympus's drawing is centered about 0.2 mm behind that point. The iris radius follows from f/4 and runs from 6.87 to 9.28 mm.
 
-**Clear radii.** Figure 2 is not drawn to scale along the axis, so the radii come from Olympus's section drawing. Its scale follows from the L1 to L7 vertices, and the curves of r1 and r5 show the same scale across the axis. The reading uncertainty is about 0.2 mm.
+**Clear radii.** Figure 2 is not drawn to scale along the axis, so the radii come from Olympus's section drawing. Its scale follows from the L1 to L7 vertices, and the curves of r1 and r5 show the same scale across the axis. The reading uncertainty is about 0.2 mm for the small lenses and 0.4 mm for L1 to L3, where a second reading gave edges 0.2 to 0.4 mm larger.
 
 | Surfaces | 1 | 2 | 3 | 4 | 5–6 | 7–8 | 9–10 | 11–14 | 15–16 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Clear radius (mm) | 21.9 | 19.5, land to 21.9 | 18.1 | 17.8 | 17.0 | 12.9 | 11.1 | 10.1 | 17.0 |
+| Clear radius (mm) | 21.9 | 19.5, land to 21.9 | 18.1 | 17.8, land to 18.1 | 17.0 | 12.9 | 11.1 | 10.1 | 17.0 |
 
-The prism in the drawing is not centred on the axis. It reaches 12 mm on one side and 22 mm on the side of the autofocus unit. The model uses half its full height, 17 mm, on both sides. The frame corner needs 15.9 mm.
+L2 is drawn as a cylinder with one outer edge for both faces. The upper half of the drawing shows a narrow flat where the rear curve ends.
+
+The prism in the drawing is not centered on the axis. It reaches 12 mm on one side and 22 mm on the side of the autofocus unit. The model uses half its full height, 17 mm, on both sides. The frame corner needs 15.9 mm.
 
 **Glass names.** The nearest catalog glasses supply the dispersion curves. The index and Abbe number stay as printed. Differences are catalog minus patent.
 
@@ -57,7 +59,7 @@ The prism in the drawing is not centred on the axis. It reaches 12 mm on one sid
 | L7 | Sumita F3 | 0.000000 | −0.10 |
 | P | Ohara S-BSL7 | 0.000000 | −0.06 |
 
-L6 and L7 use lead flints of the period. The g-line curves in Figure 3 support this for L6. On the axis they lie about −0.06, −0.04 and +0.03 mm from the d-line focus at the three settings. The model gives −0.08, −0.04 and +0.03 mm. With the lead-free S-TIH6 in L6 the values would be −0.05, 0.00 and +0.08 mm.
+L6 and L7 use lead flints of the period. The g-line curves in Figure 3 support this for L6. On the axis they lie about −0.06, −0.04 and +0.03 mm from the d-line focus at the three settings. The model gives −0.08, −0.04 and +0.03 mm. With the lead-free S-TIH6 in L6 the values would be −0.05, 0.00 and +0.08 mm. With the lead-free S-TIM3 in L7 they would be −0.09, −0.05 and +0.02 mm, also a little further from the figure.
 
 ## Product Identification
 
@@ -78,9 +80,17 @@ This lens is not the S Zuiko MC Auto-Zoom 35-70mm f/4 (seven elements in seven g
 - The inventor, missing before, is recorded from the front page.
 - Each element has a catalog glass equivalent, a focal length and a plain description.
 
+2026-12-25 rim, glass and data review:
+
+- The rear face of L2 now ends in a narrow flat from 17.8 to 18.1 mm, so that the lens has the square edge of the drawing. No light is lost at any zoom position.
+- The other clear radii were read again from Olympus's section and stay as they are.
+- The glass names were tested again on Figure 3 and stay as they are.
+- The pages of the OM-F manual that show the autofocus controls are 25 to 28.
+
 ## Remaining Questions
 
 - The dimensions and glass of the production prism are not published. The block thickness is the patent's.
 - No source says which group moves for focusing. Olympus's 0.75 m minimum distance is not modeled.
 - The factory clear diameters and the exact iris position are unknown.
 - The patent does not print the distance from the block to the film.
+- The number of diaphragm blades was not found in a maker document.

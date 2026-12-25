@@ -1,7 +1,8 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * JP S57-197509 A, sole example. Hiroshi Takase for Olympus Optical Co., Ltd. Printed millimetre scale, no scale factor.
+ * JP S57-197509 A, sole example. Hiroshi Takase for Olympus Optical Co., Ltd.
+ * Printed millimetre scale, no scale factor.
  * A 36-67.9 mm f/4 zoom of seven spherical singlets in two moving groups, followed by a fixed 11.5 mm glass block. The
  * block stands for the beam splitter of a through-the-lens autofocus system and belongs to the lens, so it is drawn.
  * Olympus's own section of the Zuiko Auto-Zoom 35-70mm f/4 AF agrees with the spacings at the long end to 0.19 mm RMS.
@@ -10,12 +11,12 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * labels the thickness of the second lens d2 a second time; its place in the sequence makes it d3.
  * Zoom: the 13 other positions are calculated (paraxial, d line) so that the image stays on one plane; between
  * positions it moves by at most 0.017 mm.
- * Image plane: not printed. The three printed positions put the paraxial focus 39.004, 39.003 and 39.001 mm behind the
- * block, so the last space is 39.003 mm at every position.
+ * Image plane: not printed. The three printed positions put the paraxial focus 39.004, 39.003 and 39.001 mm behind
+ * the block, so the last space is 39.003 mm at every position.
  * Iris: not printed. It lies in the middle of d10, inside the diaphragm slot of Olympus's section, and moves with the
  * rear group. Its radius follows from f/4 at each position.
- * Clear radii: not printed. They are the glass edges in Olympus's section; the rear face of L1 ends in a flat land.
- * The block takes half the drawn height of the prism.
+ * Clear radii: not printed. They are the glass edges in Olympus's section; the rear faces of L1 and L2 end in flat
+ * lands. The block takes half the drawn height of the prism.
  * Focus: the patent prints the infinity state only and names no focusing group.
  */
 const LENS_DATA = {
@@ -78,7 +79,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 66.27,
       glass: "S-LAM7 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "Closes the negative front group and corrects the colour of L1 and L2.",
+      role: "Closes the negative front group and corrects the color of L1 and L2.",
     },
     {
       id: 4,
@@ -144,7 +145,7 @@ const LENS_DATA = {
     { label: "1", R: 50.1111, d: 2.2, sd: 21.9, medium: 1 },
     { label: "2", R: 25.4129, d: 10.7647, sd: 19.5, rimExtensionSd: 21.9 },
     { label: "3", R: 1593.433, d: 2.21, sd: 18.1, medium: 2 },
-    { label: "4", R: 36.6635, d: 3.2536, sd: 17.8 },
+    { label: "4", R: 36.6635, d: 3.2536, sd: 17.8, rimExtensionSd: 18.1 },
     { label: "5", R: 35.0653, d: 4.2319, sd: 17, medium: 3 },
     { label: "6", R: 113.1003, sd: 17 },
     { label: "7", R: 63.1339, d: 4.3721, sd: 12.9, medium: 4 },
