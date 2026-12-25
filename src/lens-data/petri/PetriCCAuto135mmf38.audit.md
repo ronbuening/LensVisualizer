@@ -61,7 +61,7 @@ with the sheet. The identification is strong.
 Both documents also list the 135 mm f/3.5 with four elements, which is the middle table on the same sheet. The
 accessory guide and the [FTE instruction book](https://www.cameramanuals.org/petri_pdf/petri_fte.pdf), p. 32, list a
 separate EE version of the f/3.8. No source consulted says whether its optics are the same. Petri's 1971 [price
-list](https://www.pacificrimcamera.com/rl/02972/02972.pdf), p. 2, offers the lens at $79.95 and the EE version at $89.95.
+list](https://www.pacificrimcamera.com/rl/02972/02972.pdf), p. 2, offers the lens at \$79.95 and the EE version at \$89.95.
 
 ## Corrections, 2026-12-25
 
