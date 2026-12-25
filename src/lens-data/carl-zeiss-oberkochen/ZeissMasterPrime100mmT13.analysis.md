@@ -125,7 +125,7 @@ Every printed index is 0.00001 to 0.00009 above the catalog value, and the exces
 
 The printed Abbe numbers agree with the catalogs to 0.01, with one exception: L3 has the index of S-FPL53 but 94.99 instead of 94.95. This precision separates near relatives. OHARA's S-NBM51 and S-NBH5 have almost the same indices as KZFSN4 and KZFSN5, but their Abbe numbers are 44.27 and 39.68. The names remain identifications from numbers. A few glasses have equally close equivalents from other makers, so the names supply dispersion curves and do not prove who made the glass.
 
-ARRI's brochure says that the Master Primes use fluor crown and barium dense flint, glasses with anomalous partial dispersion, against color fringes. It does not say in which elements. L3 and L12 are the two fluorophosphate crowns in this example. With the catalog curves, the paraxial focus stays within 0.08 mm of the d-line focus from 436 to 656 nm.
+ARRI's brochure says that the Master Primes use fluor crown and barium dense flint, glasses with anomalous partial dispersion, against color fringes. It does not say in which elements. L3 and L12 are the two fluorophosphate crowns in this example. With the catalog curves, the paraxial focus stays within about 0.07 mm of the d-line focus from 436 to 656 nm.
 
 ## Focus Mechanism
 
