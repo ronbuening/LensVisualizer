@@ -23,7 +23,7 @@ Two values in Table 16 differ from the prescription tables, and the prescription
 | Aperture                   | f/3.59 / f/4.59 / f/5.75            | f/3.59 / f/4.59 / f/5.75    |
 | Paraxial back focus (mm)   | 38.5029 / not printed / not printed | 38.5030 / 52.7650 / 76.8418 |
 | Front vertex to image (mm) | not printed                         | 121.76 / 111.33 / 121.00    |
-| Distortion at 14.20 mm     | Figs. 2–4: about −4.2% / −0.7% / 0% | −4.4% / −0.7% / 0.0%        |
+| Distortion, ideal height 14.20 mm | Figs. 2–4: about −4.2% / −0.7% / 0% | −4.4% / −0.7% / 0.0%        |
 
 | Focal length (mm) |   Patent |   Model |
 | ----------------- | -------: | ------: |
@@ -62,7 +62,7 @@ Strong match for the Sony DT 18-55mm F3.5-5.6 SAM (SAL1855). The axial positions
 
 The third example is the closest alternative with eight lenses. Two dimensions separate it from the first on the SAL1855 diagram: the gap between L1 and L2 (drawn about 0.8 mm; 0.57 mm in the first example, 1.54 mm in the third) and the thickness of L7 (drawn about 1.45 mm; 1.46 and 2.00 mm). Sony marks L2 and L7 as aspherical and L5 as ED, as in the first example. [SAL1855 diagram](https://www.sony.jp/products/picture/y_SAL1855_002.jpg) · [SAL18552 diagram](https://www.sony.jp/products/picture/y_SAL18552_001.jpg)
 
-The page carries the first version. The patent has a May 2008 priority date and was filed in May 2009, the month the SAL1855 was announced; the SAL18552 followed in August 2013. The two diagrams agree within 0.18 mm RMS, about the error of reading them. Sony's texts about the later lens differ: the Japanese announcement names a revised rear light-shield window, and the English text quoted by Imaging Resource names new rear elements. [Sony announcement](https://www.sony.jp/CorporateCruise/Press/201307/13-0725/) · [Imaging Resource](https://old.imaging-resource.com/lenses/sony/18-55mm-f3.5-5.6-dt-sam-ii-sal18552/description)
+The page carries the first version. The patent has a May 2008 priority date and was filed in May 2009, the month the SAL1855 was announced; the SAL18552 followed in August 2013. The two diagrams agree within 0.18 mm RMS, about the error of reading them. Sony's texts about the later lens differ: the [Japanese product page](https://www.sony.jp/ichigan/products/SAL18552/feature_1.html) names a revised rear light-shield window, and the English text quoted by Imaging Resource names new rear elements. [Sony announcement](https://www.sony.jp/CorporateCruise/Press/201307/13-0725/) · [Imaging Resource](https://old.imaging-resource.com/lenses/sony/18-55mm-f3.5-5.6-dt-sam-ii-sal18552/description)
 
 | Product data      | Value                | Source                                                                                                                                                                      |
 | ----------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -75,12 +75,12 @@ The page carries the first version. The patent has a May 2008 priority date and 
 
 ## Corrections, 2026-12-24
 
-The prescription tables are reproduced as printed. These parts of the first draft were changed:
+The prescription tables are reproduced as printed. These parts of the earlier file were changed:
 
-- **Name.** The draft was named for the SAM II of 2013. The page now carries the first version, SAL1855.
-- **Zoom positions.** The draft had 201 closely spaced positions, 198 of them calculated. The model has the three printed positions and 21 calculated ones.
-- **Close focus.** The draft was focused at infinity only. The front-group travel to 0.25 m is now calculated.
-- **Clear radii.** The draft's rims were estimates. S1 was 18 mm, where Fig. 1 draws 20.65 mm, and the rims of L4 to L6 were 1.0 to 1.4 mm larger than drawn. They are replaced as described above.
+- **Name.** The earlier file was named for the SAM II of 2013. The page now carries the first version, SAL1855.
+- **Zoom positions.** The earlier file had 201 closely spaced positions, 198 of them calculated. The model has the three printed positions and 21 calculated ones.
+- **Close focus.** The earlier file was focused at infinity only. The front-group travel to 0.25 m is now calculated.
+- **Clear radii.** The earlier file's rims were estimates. S1 was 18 mm, where Fig. 1 draws 20.65 mm, and the rims of L4 to L6 were 1.0 to 1.4 mm larger than drawn. They are replaced as described above.
 - **Light-shielding member C.** Table 1 puts it 1.5 mm ahead of S8, Fig. 1 draws it about 7.5 mm ahead with an opening of about 8.9 mm radius, and no diameter is printed. At the table's place that opening changes the corner light by less than half a point. At the drawn place it would take up to about 6 points near the edge of the field toward the wide end, and at tele it would run into L3 if it moved with the rear group. The member is left out, and its 1.5 mm interval is added to D6.
 - **Glass.** The lenses had no glass names. Six now have catalog equivalents, and L5 is marked as ED by inference from Sony's diagram.
 - **Aperture range.** The smallest apertures are Sony's f/22 at wide and f/36 at tele.

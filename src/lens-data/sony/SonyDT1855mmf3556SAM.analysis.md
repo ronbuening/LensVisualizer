@@ -25,7 +25,7 @@ The patent has five numerical examples, and the third is the closest alternative
 
 Sony replaced the lens with the DT 18-55mm F3.5-5.6 SAM II (SAL18552), on sale in Japan from August 9, 2013. Its published optical figures are the same: 8 elements in 7 groups, two aspherical elements, one ED element, 0.25 m minimum focus and 0.34× magnification. [Sony announcement](https://www.sony.jp/CorporateCruise/Press/201307/13-0725/) · [SAM II specifications](https://www.sony.jp/ichigan/products/SAL18552/spec.html) · [SAM II features](https://www.sony.jp/ichigan/products/SAL18552/feature_1.html)
 
-The example fits the [SAM II diagram](https://www.sony.jp/products/picture/y_SAL18552_001.jpg) at 0.21 mm RMS. The vertices of the two diagrams agree with each other within 0.18 mm RMS, about the error of reading them, so they show no optical change. Sony's own texts differ on this point. The Japanese announcement credits lower flare and ghosting to a revised shape of the light-shield window at the rear. Sony's English text, as quoted by Imaging Resource, speaks of "newly-designed rear lens elements". This page therefore carries the first version, which the patent's 2008 priority date fits, and leaves open whether the SAM II has the same prescription. [Imaging Resource](https://old.imaging-resource.com/lenses/sony/18-55mm-f3.5-5.6-dt-sam-ii-sal18552/description)
+The example fits the [SAM II diagram](https://www.sony.jp/products/picture/y_SAL18552_001.jpg) at 0.21 mm RMS. The vertices of the two diagrams agree with each other within 0.18 mm RMS, about the error of reading them, so they show no optical change. Sony's own texts differ on this point. [Sony's Japanese product page](https://www.sony.jp/ichigan/products/SAL18552/feature_1.html) credits lower flare and ghosting to a revised shape of the light-shield window at the rear. Sony's English text, as quoted by Imaging Resource, speaks of "newly-designed rear lens elements". This page therefore carries the first version, which the patent's 2008 priority date fits, and leaves open whether the SAM II has the same prescription. [Imaging Resource](https://old.imaging-resource.com/lenses/sony/18-55mm-f3.5-5.6-dt-sam-ii-sal18552/description)
 
 ## Optical Architecture
 
@@ -172,7 +172,7 @@ Condition (7) is printed as Δν > 25 in ¶0017 and as Δν < 25 in ¶0085 and C
 - Table 16 prints effective radii for surfaces 3, 4 and 15. The other clear radii are read from Fig. 1. Surface 6 is the exception: its curve ends at 12.8 mm in the figure but is open to 14.3 mm here, because the wide-angle corner light that passes the printed radii of L2 needs that height.
 - At full aperture, about 79% of the light reaches the corner at wide, 96% at 31.52 mm and 93% at tele, from lens edges alone.
 - The light-shielding member C ahead of L4 is left out. The patent gives it no diameter, and Table 1 and Fig. 1 put it at different places.
-- The traced distortion at 14.20 mm is −4.4%, −0.7% and 0.0% at the three positions, in line with Figs. 2–4.
+- The traced distortion at the three positions is −4.4%, −0.7% and 0.0% where the ideal image height is 14.20 mm (75.0° full field at wide), in line with Figs. 2–4. At a real image height of 14.20 mm the wide-end value is −4.8%.
 - The patent lists no filter or cover glass behind the lens, and none is modeled.
 
 ## Sources
