@@ -20,6 +20,9 @@ photograph reads “petri 1:2.8 f=40mm”.
 [Petri Color 35E manual, p. 2](https://www.cameramanuals.org/petri_pdf/petri_color_35e.pdf#page=4) ·
 [photograph, p. 4](https://www.cameramanuals.org/petri_pdf/petri_color_35e.pdf#page=6).
 
+The manual's lens diagram on p. 13, drawn with the front element at the right, shows the same form, with the same bevels
+at the rear of L2 and the front of L3. Its proportions are schematic, so it does not confirm the dimensions.
+
 The main version on the sheet has a second spacing of 2.48 mm and a shorter back focus. It probably belongs to the
 earlier Petri Color 35, which focuses with the whole lens and has its own page. All radii, glasses and diameters are the
 same in both. Only the second spacing, the focusing and the resulting focal length and back focus differ.
