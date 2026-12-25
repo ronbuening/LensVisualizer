@@ -107,7 +107,7 @@ The 35E sets both aperture and shutter speed automatically. Published camera dat
 The heading of the factory sheet gives F No 2.8, and the last line below this version gives F No 2.9. The clear diameters
 of the four surfaces from L2 to the cemented face equal the width of an f/2.9 beam to within 0.02 mm. The model uses f/2.9.
 
-The section drawing shows no iris. A red dot in the margin of the table marks the gap between L2 and L3, the usual place
+The section drawing shows no iris. A small red mark at the left edge of the table shows the gap between L2 and L3, the usual place
 for the iris of a Tessar-type lens. The model puts it in the middle of that 3.21 mm gap, just behind the rear edge of L2.
 
 The sheet gives a clear diameter for every surface and a larger glass diameter for every element. The model stops light
