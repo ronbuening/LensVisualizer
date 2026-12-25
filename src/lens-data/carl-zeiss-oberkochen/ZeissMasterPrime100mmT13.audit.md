@@ -1,41 +1,86 @@
-# ARRI/ZEISS Sonnar Master Prime 100mm T1.3 — E4 representative
+# CARL ZEISS MASTER PRIME 100mm T1.3 — Audit Log
 
-Disposition: **provisionally qualified, d-line infinity only**, pending independent parent custody review. One canonical JSON/TS pair. No public integration or delivery. This supersedes the source-receipt HOLD solely because a genuinely new compact source packet was received and fully verified; the earlier HOLD ZIP remains unchanged.
+## Source
 
-## Source and association
+[US 2007/0236805 A1](https://patents.google.com/patent/US20070236805A1/en), "Objective Lens", Juergen Klein, Juergen Noffke and Dietmar Gaengler (printed without umlauts), published October 11, 2007. It continues PCT/EP2005/009484 of September 3, 2005. Priority: DE 10 2004 043 611.8 and DE 20 2004 020 515.7 of September 7, 2004 and DE 10 2005 025 204.4 of May 25, 2005. The lens is Example 4: ¶0048 to ¶0054 and ¶0060, Figs. 4A and 4B, Claims 10 and 11. No scaling.
 
-Original US20070236805A1 E4, PDF13 (printed4) and Fig4A/B, was inspected in original pixels. Every radius, following interval, Nd/Vd and S12 A–F coefficient agrees with the authored rows. Standard spherical base plus even powers A4–A14 is the CodeV polynomial interpretation; no conic value was substituted to optimize performance. Source S1 is a zero-distance nonphysical reference and S25 the image plane; canonical powered/stop rows are S2–24. Twelve elements/ten components, cemented S16/S21 and physical S14 iris are retained. No source glass plate or generic camera stack was added.
+The German publication [DE 10 2005 025 204 A1](https://patents.google.com/patent/DE102005025204A1/en) gives the inventors as Jürgen Klein, Jürgen Noffke and Dietmar Gängler and names Carl Zeiss AG.
 
-The independent ZEISS designer paper V.Blahnik2014, original English page23 and native Fig31, explicitly identifies the Master Prime100. Replayed endpoint-only registration gives **17 held-out axes0.491853px RMS**, max0.926202px; separately held-out image plane0.075529px. Worker source-assisted off-axis stroke replay gives90samples0.348909px RMS/max0.903468px, fixed endpoints and ±3px local search, not blind statistics. This independently corroborates the optical shape; it is not a certification of exact production melt, clear apertures or manufactured spacing.
+The U.S. front page names no assignee. The assignment of this application from the three inventors to Carl Zeiss AG is dated June 5 to 18, 2007 and was recorded on June 28, 2007 (reel 019491, frame 0593), before publication. [Assignment record under US 7,446,944 B2](https://patents.google.com/patent/US7446944B2/en).
 
-Source and primary ARRI product data give native ANSI S35 diagonal31.14mm and100/T1.3. Parent's original German designer-page review explicitly establishes **geometric f/1.2**, not T=f. The compact packet contains English page23, not that separate German page; this distinction is preserved. Native Fig31 entrance-cone diameter also broadly supports f1.2. Aperture controls are geometric comparison values, not calibrated T-stop transmission positions.
+## Transcription Check
 
-Compact packet `1myNLT_Br396IpxASIbiK2drPVlgeN2Gg`:932336B, SHA2563bcfd60c1547bb543aa3e7ec0f1ef5779ce83f23211ef7d6f0f77b0b94bb1e75,10members/9payload hashes. Actual worker raw byte count/SHA/CRC/all payload hashes pass. All original packet members are included unchanged. Earlier11MB transport failure and public403 route were not retried or bypassed.
+The table is printed four times: in Fig. 4B, after ¶0054 and in Claims 10 and 11. All 23 radii (the iris plane included), 23 distances, 12 index and Abbe-number pairs and 6 aspheric constants agree with the page images, and the four copies agree with each other. Surface 1, a plane at zero distance in front of the lens, is left out, and surface 25 is the image.
 
-## Signed baseline and estimates
+## First-Order Check
 
-Literal matrix EFL**99.794936489mm**, signed nominal99.797/99.80; BFL**40.122133248mm** against retained signed**40.123mm**, residual**−0.866752µm**. Front-to-image201.373mm. Entrance pupil144.097675mm from first glass, hence**57.275325mm ahead of image**, independent ARRI57.2mm. No sensor shift, focal scaling or powered edit.
+| Quantity | Patent | Model |
+| -------- | -----: | ----: |
+| Focal length, infinity | 99.80 mm (table), 99.797 mm (¶0060) | 99.795 mm |
+| Last surface to the image | 40.123 mm | 40.123 mm used, 40.122 mm paraxial |
+| First surface to the image | 201.373 mm (sum) | 201.373 mm |
+| Focal length at 0.019× | 98.880 mm | 98.880 mm |
+| Focal length at 0.062× | 97.122 mm | 97.122 mm |
+| Focal length at 0.114× | 95.399 mm | 95.399 mm |
+| f-number | Not printed | f/1.24 |
 
-Main stop station S14 is signed; SD**21.525996mm** is inferred from independently documented geometric f1.2. Clear rims are estimated from native Fig31, not source-signed or measured factory pupils. Initial coarse estimates under-read several common/unequal face caps. Reinspection and achromatic rim measurements support the recorded revision; all affected geometry/rays/MTF/Builder checks were rerun. No attempt was made to eliminate all vignetting. No global or local sag override, trim, overlap, aperture alteration or powered change was used. Frozen caps and source pixels are supplied.
+Spherical aberration of the f/1.24 edge ray is +0.004 mm along the axis. It stays within 0.02 mm at smaller apertures and grows to +0.11 mm at f/1.20. Without the aspheric terms it would be +9.2 mm at f/1.24, which confirms that the constants A to F belong to h⁴ to h¹⁴ on a spherical base.
 
-Independent axial acceptance radius**41.268233mm** corresponds to actual admitted geometrical f/**1.209101**, consistent with f1.2 at one-decimal precision. Nominal paraxial f1.2 and the finite physical clipping are both reported. At f1.2,186/198 sampled axial stop-grid paths pass; at actual source/native edge88/198 pass. These discrete pupil-path counts are not area illumination, photographic EV or a T-number. All chiefs pass; f2.8/f8 comparison paths pass across the native field.
+A check of the surface geometry finds no edge-thickness or overlap error. The ray-traced f/1.24 axial beam passes every surface. The principal ray reaches the 15.57 mm corner of the image circle at 8.89° without obstruction. At that height 37% of the beam passes, by geometry alone.
 
-## Engineering receipts
+## Values Not Printed in the Patent
 
-Fresh main snapshot**1082aa0b5e9cd1a4f2db30aa8472819fe853d997**. Positive native geometry and independent10015-radius whole-solid checks: no trim, invalid body or overlap; minimum noncontact air0.100000mm; minimum sampled glass1.349536mm; maximum slope60.474063degrees. One fixed infinity pose; there is no zoom/focus interpolation to certify.
+- **Near focus:** the rows for 5.33, 1.71 and 0.99 m are calculated. For each printed pair of magnification and focal length, the movements of groups III and IV are solved with L12 and the image plane fixed: 2.340 / 3.511, 7.577 / 10.994 and 13.951 / 19.377 mm toward the subject. The row for 1.25 m (10.631 / 15.128 mm) uses a focal length interpolated between the printed ones. The image stays within 0.012 mm of its infinity position at and between the rows. The object distances are calculated as well, so no row is marked as published.
+- **Fixed last element:** the table ends the rear focusing group at surface 22, and Zeiss's drawing leaves L12 in place. ¶0049, ¶0052 and Fig. 4A count L12 as part of group IV. The model follows the table and the drawing.
+- **Iris motion:** the iris moves with the rear group, as drawn. ¶0048 allows this or a fixed iris.
+- **f-number:** 1.24, from the beam and iris drawn in Zeiss's section. Zeiss's paper gives 1.2 for the series (p. 24), which is the same value rounded. The beam in the patent's Fig. 4A is about f/1.30. The first-order iris radius for f/1.24 is 20.83 mm and the ray-traced one 20.52 mm; the drawn iris measures 20.6 to 20.7 mm. The model opens to 20.83 mm, so the rims take about 3% of the widest axial beam.
+- **Clear heights:** measured on the infinity section of Fig. 31 in Zeiss's paper, with a reading error of about 0.2 mm. In order from S2: 44.7, 43.9, 43.6, 43.6, 40.4, 40.4, 38.4, 36.5, 32.5, 32.5, 26.2, 21.2, iris, 19.7, 24.5, 24.5, 24.9, 24.9, 22.6, 22.6, 21.5, 19.4 and 19.4 mm. S3, S9, S13 and S15 carry the flat rims of the drawing, out to 44.7, 38.4, 26.2 and 23.4 mm. Fig. 4A of the patent agrees within about 1 mm.
+- **Glass names:** all ten pairs match OHARA glasses within 0.00009 in index and 0.06 in Abbe number. The printed indices equal the catalog curves at 587.0 nm; the patent names the d line at 587.56 nm (¶0033).
+- **Partial dispersion of L3 and L12:** 0.0503 and 0.0308 above the Schott normal line, from the catalog curves of S-FPL53 and S-FPL51.
+- **Field:** the diagonal angle of 17.79° and the image circle of 31.14 mm are ARRI's figures. The brochure states that the lenses are designed for this image diameter.
+- **Sensor glass:** no filter or cover plate is printed, and the lens comes to focus on its own image plane.
 
-Eighteen field/aperture cases cover axis,0.3/0.5/0.7/native radius15.57mm and source8.895degree edge, at f1.2/2.8/8. **3187 accepted rays**,377physical cap rejections, zero unaimed chiefs. Independent analytic sphere/asphere intersections, normals and vector Snell replay: zero mismatch, max position7.78045e−13mm/direction5.3291e−15, all377rejections independently explained by first cap.
+## Product Identification
 
-Reference MTF converges through40lp/mm for**15/15** field/aperture combinations within the engine's256grid ceiling. At retained plane, f1.2 center10/20/40lp/mm≈.96937/.92511/.87813; S35edge S≈.76476/.49752/.04821 and T≈.88822/.64679/.21319. **Weak high-frequency field performance is retained**, not refocused or tuned away. The received source patent provides geometry/focusing data, not a numerical field-MTF target. No measured factory MTF parity is asserted. Photopic requests return unsupported because high-Abbe glass lacks independent partial dispersion; no supplier identity or spectral data were invented.
+The link is strong. Fig. 31 of [Zeiss's 2014 paper](https://lenspire.zeiss.com/photo/app/uploads/2022/02/technical-article-about-the-irradiance-and-apertures-of-camera-lenses.pdf) is labeled as the ARRI/ZEISS Master Prime 100 and shows it at magnifications of 0 and −0.112. The axial positions of the glass surfaces of each example were fitted to the infinity section with only scale and position free:
 
-Strict isolated TypeScript and exact exported TS/JSON object parity pass. Six current scoped regression suites,355tests pass. Full project suite and production build not run. A source-tarball metadata-generation attempt correctly failed its publication-date-diversity guard because git history is absent. For actual Builder testing only, five existing generated lookup metadata files from independently verified1ed main were reused; all1388lens-data files are byte-identical to fresh1082. No code guard was modified, no new catalog entry was registered. See runtime-proof.json. Actual desktop1440 and compact390 import, aperture control, disabled focus, exact JSON export and persisted reload are recorded in final Builder receipt. A transient closed browser context during an earlier compact reload is retained separately, not counted as a pass.
+| Example | Focal length | rms | Largest |
+| ------- | -----------: | --: | ------: |
+| 1 | 49.99 mm | 3.67 mm | 9.95 mm |
+| 2 | 65.00 mm | 3.81 mm | 11.92 mm |
+| 3 | 74.98 mm | 3.53 mm | 12.06 mm |
+| 4 | 99.80 mm | 0.16 mm | 0.51 mm |
 
-## Finite exclusion and custody
+The drawing can be read to 0.1 to 0.2 mm. The largest differences of Example 4 come from pairs of lines that nearly touch.
 
-Source beta/EFL anchors .019/98.880,.062/97.122,.114/95.399 have no signed numerical focus gaps. Replayed inferred two-group travel with fixed final element solves those matrix anchors and near989.547mm, but its paraxial pupil ratio1.131 differs from independent designer1.27 at beta−.112. Moving the last element gives another inconsistent hypothesis. None is an authored focus station. Retail1m is context only; Builder focus is disabled. No extrapolation, nominal100mm forcing or fabricated near performance.
+On the near section the front group has moved 14.12 mm and the rear group 19.24 mm, each with a scatter of about 0.1 mm. The calculation gives 13.70 and 19.07 mm at that magnification. The calculated near section fits the drawn one to 0.20 mm rms. Table 4 of the paper gives the f-number ratio at seven magnifications from 0.010 to 0.112, ending at 1.28. The calculated ratios agree within 0.01 up to 0.071 and give 1.26 at 0.112. These seven magnifications fall at 10.1, 5.1, 4.1, 3.0, 2.0, 1.5 and 1.0 m in the model.
 
-Fresh latest tree7420entries,29openPR heads/all1153changed filenames and281available archives76007members were screened. No exact MasterPrime100/patent or literal22-nonflat-radius sequence match found. Broad Sonnar100 hits are other Vario-Sonnar/SonyRX100 families; detailed receipts retained. Thirty-two dynamic-radius files, nested compressed assets and unreceived remote history are not exhaustively covered. One damaged historical ZIP is recorded. No absolute exhaustive-history claim.
+| Quantity | ARRI | Model |
+| -------- | ---: | ----: |
+| Image height at half of 15.56° | 13.60 mm | 13.60 mm |
+| Image height at half of 17.14° | 15.00 mm | 15.00 mm |
+| Image height at half of 17.79° | 15.57 mm | 15.57 mm |
+| Entrance pupil before the image | 57.2 mm | 57.28 mm |
+| Object distance at 1:8.9 | 1.00 m | 1.00 m |
 
-The final ZIP is an owner-only Checkpoints staging artifact. Full remote byte equality, CRC and all member/source/replay hashes are verified separately after upload. Parent owns review and any later grouping or delivery. No public commits, PRs, merges, deployment or user delivery.
+The angles come from [ARRI's brochure K5.40462.0](https://www.afcinema.com/IMG/pdf/c/2/5/brochure-arri-zeiss-master-prime-lenses.pdf) of April 2011, the entrance pupil from [ARRI's data page](https://www.arri.com/en/cine-lenses/arri-zeiss-fujinon-lenses/master-primes/master-primes/arri-master-prime-technical-data). The brochure prints 109.3 mm for the entrance pupil. For most lenses of the series it gives values about 52 mm larger than the data page, so it appears to count from another plane. The data page repeats the Normal 35 angles in its DIN Super 35 column for this lens; the brochure has 17.14° there.
 
-The unchanged parent SOURCE_matrix.py prints a legacy f1.3 iris diagnostic. That print is not used for the canonical aperture: preflight.py and the actual runtime derive f1.2 independently. No raw source/helper byte is corrected silently.
+[ARRI](https://www.arri.com/en/camera-systems/cine-lenses/master-prime-lenses) says that ARRI and Zeiss developed the lenses together, that Zeiss makes them and that ARRI alone sells them. ARRI's [awards page](https://www.arri.com/en/company/the-arri-philosophy/history/awards) credits Jürgen Noffke, one of the inventors, with the optical design. Neither company publishes an element count.
+
+## Corrections, 2026-12-24
+
+- **Focus.** The earlier model had infinity focus only. The four calculated near rows were added.
+- **Clear heights and iris.** The earlier heights were estimates for an f/1.2 iris of 21.53 mm radius. They were replaced by the readings above and the measured f/1.24.
+- **Glass names.** The twelve elements were listed as unidentified. Each now has its catalog name, and L3 and L12 are marked as glasses with anomalous partial dispersion.
+- **Name.** The word "Sonnar" was removed. Neither ARRI's pages nor Zeiss's paper use it for this lens.
+- **Text.** The key, subtitle, specification lines, element roles and group labels were rewritten.
+
+No printed value of the prescription was changed.
+
+## Remaining Questions
+
+- The patent does not print the exit-pupil distance used in its condition (¶0055). Its table gives deviations of 0.231, 0.950 and 2.238%; the model gives 0.15, 0.46 and 0.73% with the iris moving as drawn. The reason for the difference is not known. All values are far below the 10% limit.
+- ARRI's brochure says that each iris has at least nine leaves. No source gives the exact number for this lens, so no blade count is recorded.
+- The year 2005 is that of the series, from two secondary sources. No maker document with a release date for the 100 mm was found.
+- Zeiss's section shows a thin rectangle that ends at the image plane, for the Master Prime and the Ultra Prime alike. The paper does not explain it, and the patent lists no plate.
+- The table under ¶0060 heads its first column "Lens Group" and numbers the rows I to IV. The rows are four focus settings, not groups.

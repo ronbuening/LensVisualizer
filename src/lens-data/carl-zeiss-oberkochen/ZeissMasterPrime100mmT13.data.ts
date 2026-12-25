@@ -1,39 +1,47 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * CARL ZEISS MASTER PRIME 100mm T1.3 (ARRI/ZEISS Master Prime, PL mount).
+ * LENS DATA: ARRI/ZEISS Master Prime 100mm T1.3
  *
- * Source prescription: US 2007/0236805 A1, Example 4 (paragraphs 0048-0054 and 0060, FIGS. 4A and 4B; the table is
- * printed four times and all copies agree). Unscaled. Surface labels are the patent's; its zero-thickness reference
- * plane 1 is left out. Surface 12 is a sphere plus even powers h^4 to h^14; no conic constant is printed.
+ * Source: US 2007/0236805 A1, Example 4 (paragraphs 0048 to 0054 and 0060, Figs. 4A and 4B). The table is printed four
+ * times and all copies agree. No scaling. Surface labels are the patent's numbers; its surface 1, a zero-thickness
+ * reference plane, is left out, and 14 is the iris. Surface 12 is a sphere with the terms h^4 to h^14 added; no conic
+ * constant is printed.
  *
- * Image plane: the printed 40.123 mm back focus is kept; the paraxial focus lies at 40.122 mm.
+ * Assignee: the front page of this publication names none. The inventors' assignment to Carl Zeiss AG for the same
+ * application is dated 5 to 18 June 2007 and was recorded on 28 June 2007 (reel 019491, frame 0593), before
+ * publication on 11 October 2007.
  *
- * Focus: the patent prints magnification and focal length for three finite distances (0.019 / 98.880 mm,
- * 0.062 / 97.122 mm, 0.114 / 95.399 mm) and names the moving groups (surfaces 10-13 and 14-22), but prints no spacings.
- * The two group travels are calculated from those two printed numbers with the last element and the image plane fixed:
- * -2.340 / -3.511, -7.577 / -10.994 and -13.951 / -19.377 mm. They put the object 5.328, 1.705 and 0.990 m from the image.
- * A fourth row at 1.25 m uses a focal length interpolated between the printed ones, to keep the image within 0.012 mm.
- * Fig. 31 of V. Blahnik, "About the irradiance and apertures of camera lenses" (Zeiss, 2014), draws this lens at
- * magnification 0 and -0.112; its groups move -14.1 and -19.2 mm, against -13.7 and -19.1 mm here.
+ * Product link: the patent names no camera lens. V. Blahnik of Zeiss draws the Master Prime 100 by name in Fig. 31 of
+ * "About the irradiance and apertures of camera lenses" (2014), and Example 4 follows that section to 0.16 mm rms. The
+ * other three examples miss it by more than 3.5 mm.
  *
- * Aperture: the patent prints no f-number. Zeiss states 1.2 for the Master Primes; the beam and iris drawn in Fig. 31
- * are f/1.24, which this file uses. T1.3 is the transmission rating.
+ * Image plane: the printed 40.123 mm back focus. The computed paraxial focus is 40.122 mm.
  *
- * NOTE ON SEMI-DIAMETERS: measured on Zeiss's Fig. 31 (1.7125 px per mm along the axis, 1.70 across it, reading
- * uncertainty about 0.2 mm). The drawing shows flat lands outside surfaces 3, 9, 13 and 15. Patent FIG. 4A, a hand
- * tracing, agrees within about 1 mm. The iris moves with the rear focusing group, as drawn.
+ * Focus: only the infinity spacings are printed. For three finite distances the patent prints a magnification and a
+ * focal length (0.019 / 98.880 mm, 0.062 / 97.122 mm, 0.114 / 95.399 mm) and names the two moving groups, surfaces 10 to
+ * 13 and 14 to 22. The spacings for those three rows are calculated from the two printed numbers with the last element
+ * and the image plane fixed. The row for 1.25 m is also calculated, from a focal length interpolated between the printed
+ * ones. Fig. 31 draws the same movements at a magnification of -0.112.
  *
- * Glass: names are the OHARA types whose catalog nd and vd match the printed pairs; the printed indices run 0.00001 to
- * 0.00009 above the catalog in step with dispersion. The patent names no glass.
+ * Aperture: the patent prints no f-number. Zeiss's paper states a geometric f/1.2 for the Master Primes. The beam and
+ * the iris drawn in Fig. 31 for this lens measure f/1.24, which rounds to f/1.2, so f/1.24 is used. T1.3 is the
+ * transmission rating.
+ *
+ * Clear semi-diameters: measured on Fig. 31, reading error about 0.2 mm. The drawing shows flat lands outside surfaces 3,
+ * 9, 13 and 15. Fig. 4A of the patent, traced by hand, agrees within about 1 mm. The iris moves with the rear focusing
+ * group, as Fig. 31 draws it.
+ *
+ * Glass: the patent names none. All ten printed pairs match OHARA catalog glasses; the names supply dispersion data.
  */
 
 const LENS_DATA = {
   schema: 2,
-  key: "zeiss-master-prime-100mm-t13",
+  key: "arri-zeiss-master-prime-100mm-t13",
   maker: "Carl Zeiss Oberkochen",
   name: "CARL ZEISS MASTER PRIME 100mm T1.3",
-  subtitle: "US 2007/0236805 A1 — Example 4; matches Zeiss's published section of the lens",
+  subtitle: "US 2007/0236805 A1, Example 4 — Carl Zeiss / Klein, Noffke & Gängler",
+  visible: true,
 
   catalog: {
     lensMounts: ["arri-pl"],
@@ -41,10 +49,10 @@ const LENS_DATA = {
     imageCircleMm: 31.14,
     specs: [
       "12 ELEMENTS / 10 GROUPS",
-      "f = 99.8 mm",
-      "f/1.24 GEOMETRIC, T1.3 MARKED",
-      "2ω ≈ 17.8° (31.14 mm IMAGE CIRCLE)",
-      "1 ASPHERICAL SURFACE",
+      "1 ASPHERICAL ELEMENT",
+      "DESIGN f = 99.80 mm",
+      "DESIGN F/1.24",
+      "TWO FLOATING FOCUS GROUPS",
     ],
     elementCount: 12,
     groupCount: 10,
@@ -73,7 +81,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: -177.87,
       glass: "S-TIL2 (OHARA)",
-      role: "Front negative element; fixed. The front face is almost flat.",
+      role: "Fixed front negative element. Its front face is almost flat; the rear face supplies nearly all the power.",
     },
     {
       id: 2,
@@ -85,7 +93,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 144.32,
       glass: "S-PHM52 (OHARA)",
-      role: "Fixed front positive element.",
+      role: "Strongest positive element ahead of the focusing groups; with L1 it forms the weakly positive group I.",
     },
     {
       id: 3,
@@ -98,8 +106,10 @@ const LENS_DATA = {
       focalLengthMm: 217.77,
       glass: "S-FPL53 (OHARA)",
       apd: "inferred",
-      apdNote: "Catalog partial dispersion of S-FPL53; the patent does not discuss it.",
-      role: "Fixed positive meniscus in very low dispersion glass, convex to the object.",
+      apdNote:
+        "Fluorophosphate crown by its printed nd and νd. dPgF is the catalog value of S-FPL53; the patent prints no partial dispersion.",
+      dPgF: 0.0503,
+      role: "Fixed very-low-dispersion positive element, placed where the axial beam is near its widest.",
     },
     {
       id: 4,
@@ -111,7 +121,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: -558.9,
       glass: "S-TIH6 (OHARA)",
-      role: "Fixed high-dispersion meniscus behind L3.",
+      role: "Weak dense-flint meniscus that helps L1 offset the axial color of L2 and L3.",
     },
     {
       id: 5,
@@ -123,7 +133,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 78.66,
       glass: "S-LAM54 (OHARA)",
-      role: "Front element of the first focusing group.",
+      role: "Positive element of the front focusing group; narrows the beam toward the iris.",
     },
     {
       id: 6,
@@ -135,7 +145,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: -42.63,
       glass: "S-NBM51 (OHARA)",
-      role: "Rear element of the first focusing group; aspheric front surface ahead of the iris.",
+      role: "Strong negative element that makes the front focusing group negative. Its aspherical front face controls spherical aberration.",
     },
     {
       id: 7,
@@ -147,8 +157,8 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: -40.86,
       glass: "S-NBM51 (OHARA)",
-      role: "Front member of the first cemented doublet, facing the iris.",
-      cemented: "D1",
+      cemented: "C1",
+      role: "Front member of doublet C1. Its deeply concave front face stands behind the iris and faces the hollow rear face of L6.",
     },
     {
       id: 8,
@@ -160,8 +170,8 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 53.69,
       glass: "S-LAL9 (OHARA)",
-      role: "Rear member of the first cemented doublet.",
-      cemented: "D1",
+      cemented: "C1",
+      role: "Rear member of doublet C1; the strongest positive element, which starts the convergence behind the iris.",
     },
     {
       id: 9,
@@ -173,7 +183,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 79.42,
       glass: "S-LAL9 (OHARA)",
-      role: "Positive element of the rear focusing group.",
+      role: "Positive singlet of the rear focusing group, set where the beam behind the iris is widest.",
     },
     {
       id: 10,
@@ -185,8 +195,8 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 55.55,
       glass: "S-PHM53 (OHARA)",
-      role: "Front member of the second cemented doublet.",
-      cemented: "D2",
+      cemented: "C2",
+      role: "Low-dispersion positive member of doublet C2.",
     },
     {
       id: 11,
@@ -198,8 +208,8 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: -54.12,
       glass: "S-NBH5 (OHARA)",
-      role: "Rear member of the second cemented doublet; last element that moves.",
-      cemented: "D2",
+      cemented: "C2",
+      role: "Negative member of doublet C2, which corrects color with almost no net power; the last moving element.",
     },
     {
       id: 12,
@@ -212,8 +222,10 @@ const LENS_DATA = {
       focalLengthMm: 274.17,
       glass: "S-FPL51 (OHARA)",
       apd: "inferred",
-      apdNote: "Catalog partial dispersion of S-FPL51; the patent does not discuss it.",
-      role: "Fixed rear element in low-dispersion glass.",
+      apdNote:
+        "Fluorophosphate crown by its printed nd and νd. dPgF is the catalog value of S-FPL51; the patent prints no partial dispersion.",
+      dPgF: 0.0308,
+      role: "Weak low-dispersion positive element that stays fixed while the group ahead of it moves.",
     },
   ],
 
@@ -254,7 +266,7 @@ const LENS_DATA = {
     closeFocusM: 0.98955,
     keyframes: [0, 0.18572, 0.58035, 0.79164, 1],
     description:
-      "Two groups move toward the object at different rates while the front four elements and the last element stay fixed. The travels are calculated from the magnifications (0.019, 0.062 and 0.114) and focal lengths the patent prints.",
+      "Internal focus with two moving groups: L5 and L6, and L7 to L11 with the iris, move toward the subject at different rates while L1 to L4 and L12 stay fixed. At 0.99 m they have moved 13.95 mm and 19.38 mm. The near positions are calculated from the magnification and focal length the patent prints for three finite distances; it prints no near spacings.",
   },
 
   gaps: {
@@ -263,22 +275,21 @@ const LENS_DATA = {
     "22": { label: "D22", values: [[1.0, 4.511, 11.995, 16.128, 20.377]] },
   },
 
-  aperture: { nominalFNumber: 1.24, fStops: [1.4, 2, 2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { nominalFNumber: 1.24, fStops: [1.24, 1.4, 2, 2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, bladeRoundedness: 1 },
 
   projection: { kind: "rectilinear", fullFieldDeg: 17.79, maxTraceFieldDeg: 8.895 },
 
   sensorStack: { source: "air", note: "The patent lists no filter or cover glass behind the lens." },
 
   groups: [
-    { text: "I (fixed)", fromSurface: "2", toSurface: "5" },
-    { text: "II (fixed)", fromSurface: "6", toSurface: "9" },
-    { text: "III (focus)", fromSurface: "10", toSurface: "13" },
-    { text: "IV (focus)", fromSurface: "STO", toSurface: "22" },
-    { text: "L12 (fixed)", fromSurface: "23", toSurface: "24" },
+    { text: "I", fromSurface: "2", toSurface: "5" },
+    { text: "II", fromSurface: "6", toSurface: "9" },
+    { text: "III", fromSurface: "10", toSurface: "13" },
+    { text: "IV", fromSurface: "STO", toSurface: "22" },
   ],
   doublets: [
-    { text: "D1", fromSurface: "15", toSurface: "17" },
-    { text: "D2", fromSurface: "20", toSurface: "22" },
+    { text: "C1", fromSurface: "15", toSurface: "17" },
+    { text: "C2", fromSurface: "20", toSurface: "22" },
   ],
 
   layout: { yScFill: 0.5 },
