@@ -27,8 +27,11 @@ diameters on the drawing agree with the printed ones within 2%.
 
 ## Values Not Printed in the Factory Sheet
 
-- **Indices and Abbe numbers.** The sheet has glass names only. The nd and νd values are those of Ohara's catalogue for
+- **Indices and Abbe numbers.** The sheet has glass names only. The nd and νd values are those of Ohara's catalog for
   LaK14, SF7, KF6 and LaK8. The three first-order values confirm the indices.
+  SF7 and KF6 follow the dispersion curves of Ohara's discontinued glasses PBM27 and NSL36, made before lead was
+  removed from these types. With them the violet g line (435.8 nm) focuses 0.030 mm in front of the d line near the
+  axis. With today's S-TIM27 and S-NSL36 it would be 0.021 mm. The sheet has no color curve to compare.
 - **Iris position.** A small red mark shows the row boundary between surfaces 4 and 5. The iris is set at the middle of that gap,
   1.4 mm from each surface. The rear edge of element 2 reaches 1.17 mm into the gap. The oblique beams passed by the
   clear diameters are centered 0.4 to 0.7 mm behind surface 4, so the iris belongs as far forward as the glass allows.
@@ -64,6 +67,14 @@ memorandum also mentions a recalculated design. It is not used as evidence for t
 - The name gives the 626 only.
 - The Abbe numbers of LaK14, SF7 and KF6 are Ohara's 55.5, 34.5 and 52.4.
 - The issuer is given as Petri Camera Co., Inc.
+
+2026-12-25 rim, glass and data review:
+
+- SF7 and KF6 take the dispersion of Ohara's discontinued glasses PBM27 and NSL36 in place of today's S-TIM27 and
+  S-NSL36. The indices and Abbe numbers are unchanged.
+- The share of the front face of element 2 in correcting spherical aberration is given as a figure.
+- The analysis no longer says that the cemented face helps to flatten the field. Its contributions to field curvature and
+  astigmatism have the opposite sign.
 
 ## Remaining Questions
 

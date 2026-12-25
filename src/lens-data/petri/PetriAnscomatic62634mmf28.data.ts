@@ -2,17 +2,19 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
  * Petri 34mm f/2.8 for a 26.5 × 26.5 mm frame on 126 film, probably the fixed lens of the GAF Anscomatic 626.
- * Petri's optical data sheet headed "F No 2.8, f = 34 mm", an undated sheet kept by a former Petri engineer and published on
- * the petri @ wiki archive. Dimensions are in millimetres at the sheet's own scale. The foot of the table gives F No 2.9.
- * The sheet prints glass names, not indices. The nd and νd values are Ohara catalogue values for LaK14, SF7, KF6 and LaK8.
- * They give a focal length of 35.1398 mm, a back focus of 27.7954 mm and a front focus of 29.6699 mm, against the printed
- * 35.1406, 27.796 and 29.6701 mm.
- * Rims: the faces are drawn to the printed glass diameters, as on the sheet's section. The rear face of element 2 stops at
- * Ø10.18, measured on that section, where an edge bevel begins. Rays at the air-facing surfaces are limited to the printed
- * effective diameters (有効径). The cemented face opens to the edge of element 3 (Ø11.0), because a glass-to-glass face cannot
- * stop light.
- * The iris position is inferred. A small red mark on the sheet shows the gap between surfaces 4 and 5. The iris stands in the middle
- * of that 2.8 mm gap, just behind the rear edge of element 2.
+ * Petri's optical data sheet headed "F No 2.8, f = 34 mm", an undated sheet kept by a former Petri engineer and
+ * published on the petri @ wiki archive. Dimensions are in millimeters at the sheet's own scale. The foot of the table
+ * gives F No 2.9.
+ * The sheet prints glass names, not indices. The nd and νd values are Ohara catalog values for LaK14, SF7, KF6 and
+ * LaK8. SF7 and KF6 take their dispersion from Ohara's discontinued glasses PBM27 and NSL36.
+ * The indices give a focal length of 35.1398 mm, a back focus of 27.7954 mm and a front focus of 29.6699 mm, against
+ * the printed 35.1406, 27.796 and 29.6701 mm.
+ * Rims: the faces are drawn to the printed glass diameters, as on the sheet's section. The rear face of element 2 stops
+ * at Ø10.18, measured on that section, where an edge bevel begins. Rays at the air-facing surfaces are limited to the
+ * printed effective diameters (有効径). The cemented face opens to the edge of element 3 (Ø11.0), because a glass-to-glass
+ * face cannot stop light.
+ * The iris position is inferred. A small red mark on the sheet shows the gap between surfaces 4 and 5. The iris stands
+ * in the middle of that 2.8 mm gap, just behind the rear edge of element 2.
  * The sheet gives the infinity setting only and does not say how the lens focuses.
  */
 const LENS_DATA = {
@@ -55,7 +57,7 @@ const LENS_DATA = {
       nd: 1.6398,
       vd: 34.5,
       focalLengthMm: -13.3,
-      glass: "SF7 (catalog row S-TIM27, Ohara)",
+      glass: "SF7 (catalog row PBM27, Ohara)",
       role: "The only strong negative element. It balances the color and field curvature of the positive elements.",
     },
     {
@@ -66,7 +68,7 @@ const LENS_DATA = {
       nd: 1.51742,
       vd: 52.4,
       focalLengthMm: -38.83,
-      glass: "KF6 (catalog row S-NSL36, Ohara)",
+      glass: "KF6 (catalog row NSL36, Ohara)",
       role: "Weak, low-index front member of the rear doublet.",
       cemented: "C1",
     },

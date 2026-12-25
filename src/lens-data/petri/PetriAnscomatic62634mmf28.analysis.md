@@ -51,27 +51,31 @@ L1 has a steep front face of 12.94 mm radius and a nearly flat rear face. Its la
 longer than an ordinary crown would allow.
 
 L2 separates the two positive groups. Its rear face, with a radius of 11.66 mm, is the most strongly curved surface of
-the lens. Both faces correct spherical aberration, the front face somewhat more. In the model the ray at the edge of the f/2.9 beam
-crosses the axis 0.47 mm behind the paraxial focus, and the ray at 0.7 of the pupil radius crosses 0.02 mm in front of
-it. The edge of the beam is overcorrected, a common compromise in a lens of this type.
+the lens. Both faces correct spherical aberration, the front face about 1.7 times as much as the rear in third-order
+terms. In the model the ray at the edge of the f/2.9 beam crosses the axis 0.47 mm behind the paraxial focus, and the ray
+at 0.7 of the pupil radius crosses 0.02 mm in front of it. The edge of the beam is overcorrected, a common compromise in
+a lens of this type.
 
 L3 and L4 are cemented along a surface of 17.24 mm radius. The index rises by 0.20 across it, while the two Abbe numbers
-are nearly equal. The surface therefore adds converging power and helps to flatten the field, and it does little for
-color. L4 is 1.5 mm wider than L3, as the section drawing shows. The model shows −1.8% distortion in the corner of the
-frame.
+are nearly equal. The surface therefore adds converging power and leaves the correction of color to L2. L4 is 1.5 mm
+wider than L3, as the section drawing shows. The model shows −1.8% distortion in the corner of the frame.
 
 ## Glass Identification and Selection
 
-The factory sheet names the glasses without indices. The values below come from Ohara's catalogue. With them the model
+The factory sheet names the glasses without indices. The values below come from Ohara's catalog. With them the model
 gives the three printed distances to within 0.001 mm, which confirms the refractive indices. The sheet has no figure that
 tests the Abbe numbers.
 
 | Element | Sheet name | Ohara glass |      nd |   νd |
 | ------- | ---------- | ----------- | ------: | ---: |
 | L1      | LaK14      | S-LAL14     | 1.69680 | 55.5 |
-| L2      | SF7        | S-TIM27     | 1.63980 | 34.5 |
-| L3      | KF6        | S-NSL36     | 1.51742 | 52.4 |
+| L2      | SF7        | PBM27       | 1.63980 | 34.5 |
+| L3      | KF6        | NSL36       | 1.51742 | 52.4 |
 | L4      | LaK8       | S-LAL8      | 1.71300 | 53.9 |
+
+For SF7 and KF6 the model uses Ohara's discontinued glasses, made before lead was removed from these types, as a lens of
+this period would have used. Today's versions, S-TIM27 and S-NSL36, have the same index and Abbe number but refract
+violet light slightly more.
 
 Two lanthanum crowns carry the positive power, and one dense flint corrects the color for the whole lens.
 The 40 mm lens on the same sheet uses the same glasses for L1 and L2 and another pair in the doublet.
