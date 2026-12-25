@@ -1,116 +1,127 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * ╔══════════════════════════════════════════════════════════════════════╗
- * ║ LENS DATA — Petri C.C. 200mm f/3.5 Preset — wide-open factory        ║
- * ║ reference                                                            ║
- * ╠══════════════════════════════════════════════════════════════════════╣
- * ║ Exported from Build your own lens. Verify data and provenance.       ║
- * ╚══════════════════════════════════════════════════════════════════════╝
+ * Petri C.C. 200mm f/3.5 Preset, telephoto lens for Petri single-lens reflex cameras.
+ * Petri's optical data sheet headed "F No 3.5, f = 200 mm", undated, kept by a former Petri engineer. The same sheet
+ * carries the 135mm f/2.8 Preset. Radii, spacings, clear diameters, glass diameters and glass names are the sheet's own,
+ * in millimetres.
+ * The sheet gives glass names without indices. The nd and νd values come from Ohara's catalogue. They give a focal length
+ * of 200.3442 mm, a back focus of 99.3033 mm and a front focus of 210.3191 mm, against the printed 200.3443, 99.3033 and
+ * 210.3208 mm.
+ * The sheet's section draws surface 9 convex towards the image. The table prints +340.69, and only that sign gives the
+ * printed focal length.
+ * The sheet draws no iris. It is placed 8 mm behind surface 6, at the front of the 45.954 mm air space and just behind the
+ * rim of element 3, because photographs of the lens show its aperture rings beside the front elements.
+ * At the air-facing surfaces clearSd is half the printed clear diameter and sd is half the printed glass diameter, where
+ * the sheet's section ends each curve. Surface 6 ends at Ø40, measured on that section, where a 45° chamfer begins. The
+ * cemented face opens to the glass edge (Ø31.95), because a glass-to-glass face cannot stop light.
+ * The printed clear diameter of surface 1, 55.6 mm, passes f/3.60 on the axis.
+ * The sheet gives the infinity setting only.
  */
-
 const LENS_DATA = {
   schema: 2,
-  key: "petri-cc200mm-f35-preset-factory",
+  key: "petri-cc-200mm-f35-preset",
   maker: "Petri",
-  name: "Petri C.C. 200mm f/3.5 Preset — wide-open factory reference",
-  subtitle: "Earlier preset5/4, not200/4Auto; d-line infinity, circular wide-open reference only",
-  visible: false,
+  name: "PETRI C.C. 200mm f/3.5 PRESET",
+  subtitle: "Petri factory data sheet, F No 3.5, f = 200 mm; f 200.3443 mm, back focus 99.3033 mm",
+  visible: true,
 
   catalog: {
+    lensMounts: ["petri-breech-lock"],
     imageFormat: "135-full-frame",
-    imageCircleMm: 43.2666,
-    specs: [
-      "Original factory img213 right, earlier200/3.5preset5/4; independently listed in V6 manual, distinct from200/4Auto",
-      "All source radii, spacings, effective clear caps and99.3033mm image interval retained; physical blanks separate",
-      "Actual iris shape and coordinate unmeasured; circular/native wide-open mathematical reference only, no stopped-down states",
-      "Iris reference is midpoint of45.954mm long air gap after S6; upstream12.188mm-gap and long-gap controls quantify uncertainty, not measured placement",
-      "No actual measured pupil, throughput or production MTF parity; nominal3.5 cone is constrained by original caps without enlargement",
-      "Nominal Sumita d-line only; no exact historical melt/broadband identity or unsupported plate/sensor stack",
-      "Infinity only; no signed finite travel or extrapolated2.5m pose, no presumed equivalence to later OEM200/3.5",
-    ],
+    specs: ["5 ELEMENTS / 4 GROUPS", "DESIGN f = 200.34 mm", "ALL SPHERICAL"],
     elementCount: 5,
     groupCount: 4,
     focalLengthMm: { marketing: 200, design: 200.3443 },
-    fNumber: { marketing: 3.5, design: 3.603312170465302 },
+    fNumber: { marketing: 3.5, design: 3.5 },
   },
 
-  source: { sdSource: "source-table", issuer: "Petri Camera Co." },
+  source: { issuer: "Petri Camera Co., Inc." },
 
   elements: [
     {
       id: 1,
       name: "L1",
-      label: "Factory glass 1",
-      type: "Factory spherical glass",
+      label: "Element 1",
+      type: "Positive Meniscus",
       nd: 1.58913,
-      vd: 61.2,
-      indexReference: "d",
-      glass: "SK5 — nominal Sumita d-line reference, no exact historical melt or broadband identity",
+      vd: 61.1,
+      focalLengthMm: 148.85,
+      glass: "SK5 (catalog row S-BAL35, Ohara)",
+      role: "Dense-crown front element that starts converging the beam.",
     },
     {
       id: 2,
       name: "L2",
-      label: "Factory glass 2",
-      type: "Factory spherical glass",
+      label: "Element 2",
+      type: "Positive Meniscus",
       nd: 1.58913,
-      vd: 61.2,
-      indexReference: "d",
-      glass: "SK5 — nominal Sumita d-line reference, no exact historical melt or broadband identity",
+      vd: 61.1,
+      focalLengthMm: 162.58,
+      glass: "SK5 (catalog row S-BAL35, Ohara)",
+      role: "Second dense-crown meniscus; it shares the converging power with element 1.",
     },
     {
       id: 3,
       name: "L3",
-      label: "Factory glass 3",
-      type: "Factory spherical glass",
+      label: "Element 3",
+      type: "Negative Meniscus",
       nd: 1.71736,
       vd: 29.5,
-      indexReference: "d",
-      glass: "SF1 — nominal Sumita d-line reference, no exact historical melt or broadband identity",
+      focalLengthMm: -64.94,
+      glass: "SF1 (catalog row PBH1, Ohara)",
+      role: "Dense flint with all the negative power of the lens; it offsets the dispersion of the front crowns.",
     },
     {
       id: 4,
       name: "L4",
-      label: "Factory glass 4",
-      type: "Factory spherical glass",
+      label: "Element 4",
+      type: "Positive Meniscus",
       nd: 1.70154,
-      vd: 41.1,
-      indexReference: "d",
-      glass: "BaSF7 — nominal Sumita d-line reference, no exact historical melt or broadband identity",
+      vd: 41.2,
+      focalLengthMm: 1244.01,
+      glass: "BaSF7 (catalog row S-BAH27, Ohara)",
+      role: "Thin meniscus with almost no power of its own, cemented to the front of element 5.",
       cemented: "C1",
     },
     {
       id: 5,
       name: "L5",
-      label: "Factory glass 5",
-      type: "Factory spherical glass",
+      label: "Element 5",
+      type: "Positive Meniscus",
       nd: 1.7552,
       vd: 27.5,
-      indexReference: "d",
-      glass: "SF4 — nominal Sumita d-line reference, no exact historical melt or broadband identity",
+      focalLengthMm: 292.14,
+      glass: "SF4 (catalog row S-TIH4, Ohara)",
+      role: "Dense flint that carries most of the converging power of the rear doublet.",
       cemented: "C1",
     },
   ],
+
   surfaces: [
-    { label: "S1", R: 72.927, d: 10.75, sd: 27.8, clearSd: 27.8, medium: 1 },
-    { label: "S2", R: 409.46, d: 0.4, sd: 27.1, clearSd: 27.1 },
-    { label: "S3", R: 52.38, d: 9.59, sd: 26.05, clearSd: 26.05, medium: 2 },
-    { label: "S4", R: 107.75, d: 12.188, sd: 25.2, clearSd: 25.2 },
-    { label: "S5", R: 212.48, d: 4, sd: 20.5, clearSd: 20.5, medium: 3 },
-    { label: "S6", R: 37.908, d: 22.977, sd: 19.5, clearSd: 19.5 },
-    { label: "STO", R: "flat", d: 22.977 },
-    { label: "S7", R: 117.56, d: 2.5, sd: 15, clearSd: 15, medium: 4 },
-    { label: "S8", R: 134.67, d: 4.5, sd: 14.6, clearSd: 14.6, medium: 5 },
-    { label: "S9", R: 340.69, d: 99.3033, sd: 14.2, clearSd: 14.2 },
+    { label: "1", R: 72.927, d: 10.75, sd: 29.25, clearSd: 27.8, medium: 1 },
+    { label: "2", R: 409.46, d: 0.4, sd: 29.25, clearSd: 27.1 },
+    { label: "3", R: 52.38, d: 9.59, sd: 26.75, clearSd: 26.05, medium: 2 },
+    { label: "4", R: 107.75, d: 12.188, sd: 26.75, clearSd: 25.2 },
+    { label: "5", R: 212.48, d: 4, sd: 21.5, clearSd: 20.5, medium: 3 },
+    { label: "6", R: 37.908, d: 8, sd: 20, clearSd: 19.5 },
+    { label: "STO", R: "flat", d: 37.954 },
+    { label: "7", R: 117.56, d: 2.5, sd: 15.975, clearSd: 15, medium: 4 },
+    { label: "8", R: 134.67, d: 4.5, sd: 15.975, medium: 5 },
+    { label: "9", R: 340.69, d: 99.3033, sd: 16, clearSd: 14.2 },
   ],
 
-  focus: { closeFocusM: 1000000000000000, description: "Infinity reference only; no signed finite distance/travel." },
+  focus: {
+    closeFocusM: 1e15,
+    description:
+      "The factory sheet gives only the infinity prescription and no focusing travel, so the model holds all four groups at infinity.",
+  },
 
-  aperture: { nominalFNumber: 3.4713318433584917, fStops: [3.4713318433584917], maxFNumber: 3.4713318433584917 },
+  aperture: { nominalFNumber: 3.5, fStops: [3.5, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
-  projection: { kind: "rectilinear" },
+  doublets: [{ text: "C1", fromSurface: "7", toSurface: "9" }],
 
-  layout: { scFill: 0.6, yScFill: 0.5 },
+  layout: { yScFill: 0.5 },
 } satisfies LensDataV2Input;
 
 export default LENS_DATA;
