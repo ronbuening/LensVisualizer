@@ -25,7 +25,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * the printed image plane: 0.469 mm toward the object at 0.909 m and 1.023 mm at 0.5 m.
  *
  * APERTURE: the patent prints no f-number. Zeiss's T1.9 is a transmission value; a period DigiPrime data table names
- * the 5 mm "Distagon 1.7", and the axial ray drawn in Fig. 9 meets the iris at 9.41 mm against 9.45 mm for f/1.7.
+ * the 5 mm "Distagon 1.7", which the model uses. The iris radius is the paraxial 9.45 mm, so exactly traced rays give
+ * a beam of about f/1.76. The axial ray drawn in Fig. 9 (9.41 mm at the iris) agrees with that beam.
  *
  * CLEAR RADII: measured on Fig. 9, to about 0.15 mm. The figure ends the curves of surfaces 3, 9 and 20 at 18.4, 9.1
  * and 8.7 mm and continues them as flat lands.

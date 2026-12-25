@@ -18,7 +18,7 @@ The link to the DigiPrime 5mm T1.9 is strong but not documented:
 
 1. **The series.** The patent describes a series of six lenses with these focal lengths, and Zeiss's own data (element and group counts, field angles, apertures) agree with the example for each. TV Technology's report of August 27, 2002 lists the first six DigiPrimes as 5, 7, 10, 14, 20 and 40 mm.
 2. **Construction.** Zeiss lists the 5 mm with 19 elements in 13 groups. Example 6 has 19 elements in 13 groups. No other DigiPrime has that count.
-3. **Field.** The angles traced through Example 6 match all five angles Zeiss states to within 0.2° (see Aperture, Field and Distortion below).
+3. **Field.** The angles traced through Example 6 match all five angles Zeiss states to within 0.3° (see Aperture, Field and Distortion below).
 4. **Close limit and length.** Both the patent and Zeiss give 0.5 m. The front vertex of Example 6 lies 161.1 mm ahead of a B4 mounting flange, which fits the 164 mm length Zeiss gives.
 
 No Zeiss document found names the patent. Only the 40 mm has a Zeiss section drawing to compare, so the 5 mm design cannot be checked against one.
@@ -184,7 +184,7 @@ The patent prints no numbered conditional expressions. Its text and claims set l
 | Focal lengths of the series, 5 to 50 mm                 | Claim 6         | 5.20 mm                |
 | Change of image angle with focus below 2%               | ¶0045           | 0.2%                   |
 
-The first line counts only the lenses behind the iris, as Table 7 does. The TV distortion figures are magnitudes from the patent's own formula. Paragraph 0016 asks for an exit pupil "less than 500 mm" from the image. That contradicts paragraph 0046 and the claims and appears to be a slip.
+The first line counts only the lenses behind the iris, as Table 7 does. The whole rear group, L11 to L19, has a focal length of 49.47 mm, which would lie outside that range. The TV distortion figures are magnitudes from the patent's own formula. Paragraph 0016 asks for an exit pupil "less than 500 mm" from the image. That contradicts paragraph 0046 and the claims and appears to be a slip.
 
 ## Camera Prism
 
@@ -194,7 +194,7 @@ EBU Tech 3294 (July 2002) gives the same two thicknesses for 2/3-inch HDTV camer
 
 ## Aperture, Field and Distortion
 
-**Aperture.** T1.9 in the product name also counts the light lost in the glass, while the geometric f-number in the model is f/1.7. The patent prints no f-number. The period data table gives 1.7, and the axial ray drawn in Fig. 9 meets the iris at 9.41 mm, against 9.45 mm calculated for f/1.7.
+**Aperture.** T1.9 in the product name also counts the light lost in the glass, while the geometric f-number in the model is f/1.7. The patent prints no f-number. The period data table gives 1.7, which sets the iris radius to 9.45 mm by first-order calculation. Rays traced exactly through that iris form a beam of about f/1.76, and the axial ray drawn in Fig. 9, 9.41 mm high at the iris, agrees with it. An exact f/1.7 beam would need a radius of 9.78 mm.
 
 **Field.** Zeiss's angles include distortion. The traced ones do too:
 

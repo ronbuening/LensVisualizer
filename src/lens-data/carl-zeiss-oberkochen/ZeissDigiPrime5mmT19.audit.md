@@ -37,7 +37,7 @@ Table 6 was compared with the page image: 38 rows of radius and distance and 21 
 ## Values Not Printed in the Patent
 
 - **Asphere equation.** The patent prints constants A, B and C without an equation or a conic. They are read as h⁴, h⁶ and h⁸ terms on a sphere. Fig. 9 fits that profile to 0.18 mm RMS out to a height of 24 mm. The terms add 2.87 mm of depth there. K = 1 in place of K = 0 would add 0.013 mm, which the figure cannot show.
-- **Aperture.** The geometric f/1.7 comes from the period DigiPrime data table ("Distagon 1.7"). The upper and lower axial rays in Fig. 9 meet the iris at 9.38 and 9.44 mm. The calculated iris radius is 9.45 mm.
+- **Aperture.** The geometric f/1.7 comes from the period DigiPrime data table ("Distagon 1.7"). The upper and lower axial rays in Fig. 9 meet the iris at 9.38 and 9.44 mm. The iris radius in the file is the first-order 9.45 mm, which passes a beam of about f/1.76 by exact tracing, in agreement with the drawing. An exact f/1.7 ray meets the iris plane at 9.78 mm.
 - **Clear radii.** All are measured on Fig. 9, to about 0.15 mm. The table fits the figure to 0.075 mm RMS, with 0.11 mm for the worst surface (surface 2), and the two scales of the drawing agree within 0.4%. Surfaces 3, 9 and 20 end at 18.4, 9.1 and 8.7 mm in the figure and continue as flat lands to 25.8, 9.7 and 10.0 mm.
 - **Near focus.** The patent names surfaces 10 to 17 as the focusing group and gives 0.5 m from object to image as the limit. It prints no near spacings. The two near rows are calculated so that each distance focuses paraxially on the printed image plane:
 
