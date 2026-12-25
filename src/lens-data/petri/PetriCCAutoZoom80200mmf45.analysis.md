@@ -184,9 +184,9 @@ the aperture and overcorrected at the edge.
   [petri @ wiki archive](https://w.atwiki.jp/petri/pages/308.html) ·
   [sheet](https://img.atwiki.jp/petri/attach/308/1707/img204.jpg).
 - Petri, [accessory guide](https://cameramanuals.org/lenses/petri_accessories.pdf#page=9), lens table, p. 9.
-- Petri Camera Company, Inc., [_Petri Flex V6_ manual](https://www.cameramanuals.org/petri_pdf/petri_v6.pdf#page=20),
+- Petri Camera Company, Inc., [_Petri V6_ instruction book](https://www.cameramanuals.org/petri_pdf/petri_v6.pdf#page=20),
   p. 18; [_Petri FT_ instruction book](https://www.cameramanuals.org/petri_pdf/petri_ft.pdf#page=11), section 9;
   [_Petri FTE_ instruction book](https://www.cameramanuals.org/petri_pdf/petri_fte.pdf#page=35), p. 32.
 - Petri International Corp., [price list, 1971](https://www.pacificrimcamera.com/rl/02972/02972.pdf#page=2), p. 2.
 - Petri Camera, [JP S43-9276 B](https://img.atwiki.jp/petri/attach/13/5/JPB_1968009276.pdf), zoom lens, published 16 April 1968.
-- [Factory photograph of a lens cut open](https://img.atwiki.jp/petri/attach/162/627/cut.jpg), petri @ wiki archive.
+- [Photograph of a lens cut open](https://img.atwiki.jp/petri/attach/162/627/cut.jpg), petri @ wiki archive.
