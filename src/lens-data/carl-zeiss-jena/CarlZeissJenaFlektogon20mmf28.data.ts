@@ -186,7 +186,7 @@ const LENS_DATA = {
     closeFocusM: 0.2,
     keyframes: [0, 0.275, 0.506, 0.699, 0.862, 1],
     description:
-      "The whole lens moves forward to focus. The patent prints the infinity setting only, so the near positions are calculated, down to the maker's minimum distance of 0.20 m.",
+      "The model assumes that the whole lens moves forward to focus. The patent prints the infinity setting only, so the near positions are calculated, down to the maker's minimum distance of 0.20 m.",
   },
   gaps: { "17": { values: [[38.4744, 39.1469, 39.8519, 40.5811, 41.338, 42.1214]] } },
 
