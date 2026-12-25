@@ -11,16 +11,29 @@ import { comaTailLabel } from "../comaTailLabel.js";
 interface ComaPreviewSectionProps {
   result: ComaPointCloudPreviewResult | null;
   annular?: boolean;
+  /**
+   * Whether to print the enclosed-energy radii. Off on folded paths and obstructed stops, where they have no fixture
+   * behind them yet (`FEATURE_ADDITION_PLAN.md`, How To Use This Plan).
+   */
+  encircledEnergy?: boolean;
   expanded: boolean;
   onToggle: () => void;
   theme: Theme;
 }
 
-export default function ComaPreviewSection({ result, annular, expanded, onToggle, theme }: ComaPreviewSectionProps) {
+export default function ComaPreviewSection({
+  result,
+  annular,
+  encircledEnergy = true,
+  expanded,
+  onToggle,
+  theme,
+}: ComaPreviewSectionProps) {
   const outerField =
     result?.fields
       .filter((field) => field.usable && field.fieldFraction > 0)
       .sort((left, right) => right.fieldFraction - left.fieldFraction)[0] ?? null;
+  const radii = encircledEnergy && outerField && outerField.ee50RadiusUm !== null ? outerField : null;
 
   return (
     <div
@@ -115,6 +128,24 @@ export default function ComaPreviewSection({ result, annular, expanded, onToggle
                     />
                   </div>
                 ) : null}
+                {radii?.ee50RadiusUm != null ? (
+                  <div title={msg("coma.spots.ee50Title")}>
+                    <AberrationValueDisplay
+                      label={msg("coma.spots.ee50")}
+                      value={formatComaSpanUm(radii.ee50RadiusUm)}
+                      t={theme}
+                    />
+                  </div>
+                ) : null}
+                {radii?.ee80RadiusUm != null ? (
+                  <div title={msg("coma.spots.ee80Title")}>
+                    <AberrationValueDisplay
+                      label={msg("coma.spots.ee80")}
+                      value={formatComaSpanUm(radii.ee80RadiusUm)}
+                      t={theme}
+                    />
+                  </div>
+                ) : null}
                 {outerField ? (
                   <div title={annular ? msg("coma.spots.tTitleAnnulus") : msg("coma.spots.tTitle")}>
                     <AberrationValueDisplay
@@ -162,6 +193,11 @@ export default function ComaPreviewSection({ result, annular, expanded, onToggle
                   </div>
                 ) : null}
               </div>
+              {radii ? (
+                <span style={{ fontSize: 8.5, color: theme.muted, lineHeight: 1.4, transition: "color 0.3s" }}>
+                  {msg("coma.spots.geometric")}
+                </span>
+              ) : null}
             </>
           ) : (
             <div style={{ color: theme.muted, fontSize: 10, lineHeight: 1.5, transition: "color 0.3s" }}>
