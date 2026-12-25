@@ -60,7 +60,7 @@ the diverging power of the front part with L3.
 
 nd = 1.72000, νd = 43.9. Glass: LAFL5 (HOYA catalog equivalent). f = +52.7 mm.
 
-The patent asks for the stronger curve to face the object and for the rear radius r4 to be positive. A flat or concave
+The patent asks for the stronger curve to face the object and for the rear radius r4 to be positive. A flat or convex
 rear surface would correct the negative distortion too strongly. Distortion and lateral color would then turn back near
 a half-field of 25° and grow quickly toward the corner.
 
@@ -113,7 +113,7 @@ helium d-line rows of glass catalogs.
 
 These are equivalents by index and dispersion. They do not show whose glass Ricoh used.
 
-SF55 and LAFL5 are no longer made. They are used because they match the printed values and suit a design filed in 1979. SF55
+SF55 and LAFL5 are no longer made, and HOYA has discontinued LACL60. They are used because they match the printed values and suit a design filed in 1979. SF55
 is a lead flint, and today's lead-free flints spread blue light differently from the glasses of that time.
 
 Fig. 2 includes a lateral color curve for the g-line. With these glasses the calculated curve is −0.045 at a half-field of

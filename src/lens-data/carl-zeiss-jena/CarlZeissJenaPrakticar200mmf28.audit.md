@@ -69,7 +69,7 @@ The link to the production lens is strong. The vertices of Table 1 fit the facto
 with a root-mean-square difference of 0.21 mm and a largest difference of 0.45 mm. The six glasses agree, and Kröger
 writes that 002.25 is the only version that was produced. The other two calculations miss Table 1 by 6.9 and 18.8 mm.
 
-A 1983 brochure quoted in a forum gives six elements in four groups. The patent and the factory section both show five
+A 1983 brochure quoted in a forum gives six elements in four groups, and so does Camera-wiki's table. The patent and the factory section both show five
 groups. [Forum thread](https://www.systemkamera-forum.de/topic/117208-carl-zeiss-jena-prakticar-28200-mc/).
 
 ## Corrections, 2026-12-25
