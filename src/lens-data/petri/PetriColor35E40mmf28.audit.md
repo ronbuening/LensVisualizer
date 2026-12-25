@@ -63,10 +63,9 @@ The sheet has one section for both versions. The surface positions measured on i
 The sheet names no camera. The specification in Petri's Color 35E manual, p. 2, lists a 40 mm f/2.8 lens of four elements in
 three groups with a “Front lens ring rotating system”, a 40.5 mm filter and a weight of 390 g
 ([manual](https://www.cameramanuals.org/petri_pdf/petri_color_35e.pdf#page=4)). Page 13 gives an angle of view of 56°49′ and a
-schematic lens diagram of the same form, and
-page 19 a closest distance of 3.5 ft (1.0 m) reached by turning the lens rim. The sheet's front-element version agrees in
-focal length, aperture, construction, field and focusing. The identification rests on that agreement and is between
-probable and strong.
+schematic lens diagram of the same form, and page 19 a closest distance of 3.5 ft (1.0 m) reached by turning the lens rim.
+The sheet's front-element version agrees in focal length, aperture, construction, field and focusing. The identification
+rests on that agreement and is between probable and strong.
 
 The lens ring in the manual's photograph (p. 4) reads “petri 1:2.8 f=40mm” and “PETRI CAMERA CO., INC.”, without the
 C.C. mark. The lens name follows it.
