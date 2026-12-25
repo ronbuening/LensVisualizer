@@ -757,9 +757,11 @@ export function computeLensConstants(lens: CompiledPrescription): LensConstants 
    *
    * Phase data is skipped on purpose: only the refraction at the surface that carries
    * it counts. In the Sweatt model [1] a phase surface is a thin lens with n → ∞, so
-   * its term φ/n → 0. Buralli and Morris [2] also give a diffractive lens zero Petzval sum.
+   * its term φ/n → 0. Buralli and Morris give a diffractive lens, flat or bent, S_IV = 0
+   * (patent [2], Eq. 18d; their paper on the same lens is [3]).
    *   [1] W. C. Sweatt, J. Opt. Soc. Am. 67(6), 803–808 (1977), doi:10.1364/JOSA.67.000803
-   *   [2] D. A. Buralli and G. M. Morris, Appl. Opt. 28(18), 3950–3959 (1989),
+   *   [2] D. A. Buralli and G. M. Morris, US 5,013,133 (1991)
+   *   [3] D. A. Buralli and G. M. Morris, Appl. Opt. 28(18), 3950–3959 (1989),
    *       doi:10.1364/AO.28.003950 */
   let petzvalSum = 0;
   let nPetz = 1.0;

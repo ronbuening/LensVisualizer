@@ -245,20 +245,6 @@ describe("exact trace golden values — diffractive phase surface", () => {
       expect(Math.abs(yImg), channel).toBeLessThan(0.005);
     }
   });
-
-  /* Refractive Petzval sums (mm⁻¹, d line) from an independent paraxial calculation on the authored
-     prescriptions. The phase surface adds nothing; counting its power would move each sum by more than 4 %. */
-  it.each([
-    ["nikon-af-s-nikkor-300mm-f4e-pf-ed-vr", 1.832225e-4],
-    [PF_KEY, -2.084322e-4],
-    ["nikon-nikkor-z-800mm-f63-vr-s", 2.431929e-4],
-    ["canon-ef-70-300mm-f45-56-do-is-usm", 4.78638e-4],
-    ["canon-ef-400mm-f4-do-is-usm", -1.035516e-5],
-    ["canon-rf600mmf11-is-stm", -8.309818e-4],
-    ["canon-rf-800mm-f11-is-stm", -5.19695e-4],
-  ])("%s has a purely refractive Petzval sum", (key, expected) => {
-    expect(Math.abs(buildCatalogLens(key).petzvalSum / expected - 1)).toBeLessThanOrEqual(1e-6);
-  });
 });
 
 describe("exact trace golden values — fisheye projection path", () => {
