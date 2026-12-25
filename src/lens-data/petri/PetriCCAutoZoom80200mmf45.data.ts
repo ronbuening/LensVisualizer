@@ -4,7 +4,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Petri C.C. Auto Zoom 80-200mm f/4.5, zoom lens for Petri single-lens reflex cameras.
  * Petri's optical data sheet headed "f = 80 ~ 200 mm", undated, kept by a former Petri engineer.
  * Radii, spacings, zoom gaps, back focus, clear diameters, glass diameters and glass names are the sheet's own, in
- * millimetres.
+ * millimeters.
  * The iris stands at the printed 137.147 mm from the image, 2.000 mm ahead of surface 15.
  * The sheet gives glass names without indices. The nd and νd values come from Ohara's catalog, and from Sumita's for
  * SSK9, SF15 and BaSF8. They return the three printed focal lengths and the printed back focus to 0.001 mm.

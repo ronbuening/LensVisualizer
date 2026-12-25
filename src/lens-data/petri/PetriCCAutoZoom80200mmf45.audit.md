@@ -5,7 +5,7 @@
 Petri's optical data sheet headed “f = 80 ~ 200 mm”. It is an undated sheet kept by a former Petri engineer and published on
 the petri @ wiki archive ([page 308](https://w.atwiki.jp/petri/pages/308.html),
 [sheet image](https://img.atwiki.jp/petri/attach/308/1707/img204.jpg)). Its columns are R, d, 有効径 (clear diameter),
-外径 (glass diameter), 材質 (glass) and 備考 (remarks, with the zoom spacings). Dimensions are in millimetres and are used
+外径 (glass diameter), 材質 (glass) and 備考 (remarks, with the zoom spacings). Dimensions are in millimeters and are used
 unscaled. The issuer is recorded as Petri Camera Co., Inc., the English name engraved on Petri lens rings.
 
 ## Transcription Check

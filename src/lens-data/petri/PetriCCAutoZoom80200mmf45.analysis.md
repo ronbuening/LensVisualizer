@@ -123,9 +123,11 @@ once its last decimals are cut off, except that the patent gives 56 for SK10. Th
 
 BaF8, SFS5, SF15 and BaSF8 are matched to discontinued catalog glasses. The patent was filed in 1964, when flints contained
 lead. Today's lead-free SF15 and BaSF8 have the same index and Abbe number, but their index rises more steeply toward the
-violet. The patent allows a check, because it states its color coefficients for the g line against the d line. They
-correspond to focus shifts of −0.14, −0.17 and −0.05 mm at 80, 126.492 and 200 mm. The model gives −0.15, −0.12 and
-−0.06 mm with the leaded glasses, and −0.08, −0.05 and +0.02 mm with lead-free SF15 and BaSF8.
+violet. The patent allows a check, because it states its color coefficients for the g line against the d line. Times
+the focal length, they correspond to −0.14, −0.17 and −0.05 mm at 80, 126.492 and 200 mm. The same coefficients
+calculated for the model correspond to −0.15, −0.12 and −0.06 mm with the leaded glasses, and to −0.08, −0.05 and
++0.02 mm with lead-free SF15 and BaSF8. The traced g-line focus of the model lies 0.20, 0.17 and 0.12 mm ahead of the
+d-line focus.
 [Patent, pp. 3–4](https://img.atwiki.jp/petri/attach/13/5/JPB_1968009276.pdf).
 
 Each of the first three parts corrects its own color by pairing glasses of different dispersion. In G1 and G3 the positive

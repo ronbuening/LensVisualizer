@@ -4,7 +4,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Petri C.C. Auto 35mm f/2.8, the long 35 mm wide angle with automatic diaphragm.
  * Petri's optical data sheet for three wide angles, left table headed "F No 2.8, f = 35 mm", undated, kept by a former
  * Petri engineer. Radii, spacings, clear diameters, glass diameters and glass names are the sheet's own, in
- * millimetres.
+ * millimeters.
  * The sheet gives glass names without indices. The nd and νd values come from Ohara's catalog. They give a focal length
  * of 35.8600 mm, a back focus of 38.1427 mm and a front focus of -7.3318 mm, against the printed 35.8632, 38.1484 and
  * -7.3318 mm. The differences lie within the rounding of the printed values. The image gap at infinity is

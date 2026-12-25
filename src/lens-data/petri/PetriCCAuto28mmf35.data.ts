@@ -4,7 +4,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Petri C.C. Auto 28mm f/3.5, wide-angle lens of seven single elements for Petri single-lens reflex cameras.
  * Petri's optical data sheet for three wide angles, right table headed "F No 3.5, f = 28 mm", undated, kept by a former
  * Petri engineer. Radii, spacings, clear diameters, glass diameters and glass names are the sheet's own, in
- * millimetres.
+ * millimeters.
  * The sheet gives glass names without indices. The nd and νd values come from Ohara's catalog. They give a focal length
  * of 28.7908 mm, a back focus of 38.3273 mm and a front focus of -10.5168 mm, against the printed 28.8, 38.3396 and
  * -10.5098 mm. R14 = -78.68 in place of the printed -78.58 would close all three to 0.0001 mm. Nothing else shows that
