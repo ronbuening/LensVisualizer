@@ -50,7 +50,7 @@ The iris sits between L4 and L5 and moves with GR2 (¶0115). Placing it inside t
 
 ## Element-by-Element Analysis
 
-Focal lengths are for each lens in air. Glass names are HOYA equivalents matched on index and Abbe number; the patent names no supplier.
+Focal lengths are for each lens in air. The patent names no glass and no supplier. The HOYA names come from its printed indices and Abbe numbers, as the next section explains.
 
 ### L1 — Negative Meniscus
 
@@ -60,7 +60,7 @@ The strongest lens of GR1, with a strongly curved rear face (¶0111). Its power 
 
 ### L2 — Negative Meniscus, Two Aspherical Faces
 
-nd = 1.529962, νd = 55.8. Material: optical plastic, not named. f = −75.0 mm.
+nd = 1.529962, νd = 55.8. Material: optical plastic, not named (E48R stands in for its dispersion). f = −75.0 mm.
 
 A plastic lens with both faces aspherical. The patent ties its shape to distortion and field curvature at the wide end, and to a smaller front lens (¶0065). Plastic also saves weight (¶0057). Because plastic changes with temperature, the patent limits the power of this lens and the variation of its thickness (¶0064, ¶0078).
 
@@ -80,7 +80,7 @@ The front lens of GR2, ahead of the iris. Its rear face is almost flat (R = −5
 
 nd = 1.496997, νd = 81.6. Glass: FCD1 (HOYA) equivalent, ED class. f = +25.4 mm.
 
-The strongest positive lens of the design and the one Sony marks as ED. It is cemented to L6. The patent prints no partial dispersion, so the anomalous dispersion is inferred from the glass class.
+The strongest positive lens of the design and the one Sony marks as ED. It is cemented to L6. The patent prints no partial dispersion, so the anomalous dispersion is inferred from the match with FCD1.
 
 ### L6 — Biconcave Negative
 
@@ -90,7 +90,7 @@ The negative half of the doublet and the strongest lens of the design. The paten
 
 ### L7 — Positive Meniscus, One Aspherical Face
 
-nd = 1.529962, νd = 55.8. Material: optical plastic, not named. f = +253.0 mm.
+nd = 1.529962, νd = 55.8. Material: optical plastic, not named (E48R stands in for its dispersion). f = +253.0 mm.
 
 A very weak plastic lens with an aspherical rear face. The patent links its power to the correction of spherical aberration, and keeps that power low so that decentering and temperature have little effect (¶0091–¶0092).
 
@@ -112,7 +112,9 @@ The rear lens, convex to the image. It supplies positive power behind the negati
 | FC5 (HOYA)      |   1.487489 |       70.4 | L8     | Low-dispersion crown          |
 | Unnamed plastic |   1.529962 |       55.8 | L2, L7 | Aspherical lenses             |
 
-The six-decimal indices of L3, L6 and L8 equal HOYA's catalog values. The patent also prints the difference in Abbe number of the doublet as 44.2633. HOYA FCD1 and NBFD10 differ by 44.27, while the nearest OHARA pair differs by 44.39. This supports the choice of catalog names but does not prove who supplied the glass. The plastic has no matching catalog curve here, so L2 and L7 are traced from their Abbe number.
+The numbers in the patent are those of HOYA's catalog. HOYA's current formulas give all six printed glass indices to 0.000001. Table 16 also prints the difference in Abbe number of the doublet: 44.2633 in this example, and 33.0961 in the fourth and fifth, which pair a 1.487489/70.4 glass with the same negative lens. FCD1 and NBFD10 give 44.2633, and FC5 and NBFD10 give 33.0961. The nearest OHARA glasses give 44.385 and 33.076. This identifies the glass data behind the patent, not the supplier of the glass in the finished lens.
+
+The plastic is not identified. No catalog material used here has its exact index and Abbe number. L2 and L7 keep the printed index and borrow the dispersion of E48R, a ZEON optical plastic with nearly the same values (1.5312/56.0). With it the calculated g-line curves follow Figs. 2–4 within 0.006 mm RMS. From the Abbe number alone the difference is 0.014 mm. E48R therefore stands in for the real plastic, which may be another one.
 
 ## Focus Mechanism
 

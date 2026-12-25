@@ -25,8 +25,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * corner ray that meets the printed radii of S3 and S4 crosses it. The figure ends that curve at 12.8 mm.
  * Light shield: Table 1 lists the flare-cutting member C as flat surface 7, 1.5 mm ahead of S8, without a diameter.
  * It is left out, so the gap after S6 is the printed D6 plus 1.5 mm.
- * Glass: HOYA equivalents matched to the printed nd/νd; the patent names no supplier. L2 and L7 are plastic, and the
- * patent names no resin.
+ * Glass: the patent names no supplier, but its six glass indices and the Abbe-number differences in Table 16 are those
+ * of HOYA's catalog formulas. L2 and L7 are plastic, and the patent names no resin. They keep the printed nd and borrow
+ * the dispersion of E48R (νd 56.0), with which the calculated g line follows Figs. 2-4 best.
  */
 const LENS_DATA = {
   schema: 2,
@@ -83,7 +84,7 @@ const LENS_DATA = {
       nd: 1.529962,
       vd: 55.8,
       focalLengthMm: -75,
-      glass: "Unmatched (optical plastic, nd = 1.52996, νd = 55.8; the patent names no resin)",
+      glass: "E48R (qualified spectral proxy for the plastic; the patent names no resin)",
       role: "Plastic negative meniscus with two aspherical faces; corrects distortion and field curvature at the wide end",
       diagramLabel: "L2",
     },
@@ -122,7 +123,7 @@ const LENS_DATA = {
       glass: "FCD1 (HOYA catalog equivalent; production supplier unspecified)",
       apd: "inferred",
       apdNote:
-        "Sony's construction diagram marks this lens as the single ED element, and nd 1.49700 / νd 81.6 is an ED glass of the FCD1 class.",
+        "Sony's construction diagram marks this lens as the single ED element, and the printed nd and νd are those of HOYA FCD1, an ED glass.",
       role: "Low-dispersion positive half of the cemented doublet behind the iris",
       diagramLabel: "L5",
       cemented: "C1",
@@ -148,7 +149,7 @@ const LENS_DATA = {
       nd: 1.529962,
       vd: 55.8,
       focalLengthMm: 252.98,
-      glass: "Unmatched (optical plastic, nd = 1.52996, νd = 55.8; the patent names no resin)",
+      glass: "E48R (qualified spectral proxy for the plastic; the patent names no resin)",
       role: "Weak positive plastic lens with an aspherical rear face; corrects the spherical aberration of the rear group",
       diagramLabel: "L7",
     },
