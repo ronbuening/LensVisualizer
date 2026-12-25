@@ -81,8 +81,7 @@ export default function InventorAffiliationMap({
     (record) => record.inventor.id === selectedNodeId && !recordsById.has(record.inventor.id),
   );
   const buttonStyle = {
-    ...toggleBtn(t, false, { flex: 0, hasRightBorder: false }),
-    border: `1px solid ${t.toggleBorder}`,
+    ...toggleBtn(t, false, { flex: 0, standalone: true }),
     borderRadius: 4,
     minHeight: 44,
     padding: "8px 12px",

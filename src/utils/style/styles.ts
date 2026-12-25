@@ -153,6 +153,23 @@ export function searchInput(t: Theme): CSSProperties {
 }
 
 /**
+ * The four borders of an element that draws only some of its sides, each as its own property.
+ *
+ * `border: "none"` beside one side's border mixes a shorthand with a longhand. React then warns on every rerender
+ * that changes the side's color, as a theme switch does, because it cannot order the two updates.
+ *
+ * @param sides - CSS border value per drawn side; a side left out has no border
+ */
+export function sideBorders(sides: { top?: string; right?: string; bottom?: string; left?: string }): CSSProperties {
+  return {
+    borderTop: sides.top ?? "none",
+    borderRight: sides.right ?? "none",
+    borderBottom: sides.bottom ?? "none",
+    borderLeft: sides.left ?? "none",
+  };
+}
+
+/**
  * Toggle button group container (rounded pill wrapping multiple buttons).
  */
 export function toggleGroup(t: Theme, opts?: { width?: number | string }): CSSProperties {
@@ -169,18 +186,23 @@ export function toggleGroup(t: Theme, opts?: { width?: number | string }): CSSPr
 
 /**
  * Individual toggle button within a toggle group.
+ *
+ * The group draws the outer border, so a button draws only the divider on its right (`hasRightBorder`). A button
+ * used outside a group passes `standalone` and gets the border on all four sides.
  */
 export function toggleBtn(
   t: Theme,
   active: boolean,
-  opts?: { hasRightBorder?: boolean; flex?: number; padding?: string; gap?: number },
+  opts?: { hasRightBorder?: boolean; standalone?: boolean; flex?: number; padding?: string; gap?: number },
 ): CSSProperties {
-  const { hasRightBorder = true, flex = 1, padding = "5px 8px", gap = 5 } = opts || {};
+  const { hasRightBorder = true, standalone = false, flex = 1, padding = "5px 8px", gap = 5 } = opts || {};
+  const line = `1px solid ${t.toggleBorder}`;
   return {
     flex,
     background: active ? t.toggleActiveBg : t.toggleBg,
-    border: "none",
-    borderRight: hasRightBorder ? `1px solid ${t.toggleBorder}` : "none",
+    ...sideBorders(
+      standalone ? { top: line, right: line, bottom: line, left: line } : { right: hasRightBorder ? line : "none" },
+    ),
     padding,
     cursor: "pointer",
     fontSize: 9,
@@ -204,8 +226,7 @@ export function chromChannelBtn(t: Theme, active: boolean, hasRightBorder: boole
   return {
     flex: 0.6,
     background: active ? t.toggleActiveBg : t.toggleBg,
-    border: "none",
-    borderRight: hasRightBorder ? `1px solid ${t.toggleBorder}` : "none",
+    ...sideBorders({ right: hasRightBorder ? `1px solid ${t.toggleBorder}` : "none" }),
     padding: "5px 6px",
     cursor: "pointer",
     fontSize: 9,
@@ -344,8 +365,7 @@ export function headerSearchBtn(t: Theme): CSSProperties {
 /** Header button that opens the language menu. Its display type also removes the triangle of a `<summary>`. */
 export function languageMenuButton(t: Theme): CSSProperties {
   return {
-    ...toggleBtn(t, false, { hasRightBorder: false }),
-    border: `1px solid ${t.toggleBorder}`,
+    ...toggleBtn(t, false, { standalone: true }),
     borderRadius: 5,
     userSelect: "none",
   };
