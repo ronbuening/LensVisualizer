@@ -80,6 +80,7 @@ No printed value of the prescription was changed.
 ## Remaining Questions
 
 - The patent does not print the exit-pupil distance used in its condition (¶0055). Its table gives deviations of 0.231, 0.950 and 2.238%; the model gives 0.15, 0.46 and 0.73% with the iris moving as drawn. The reason for the difference is not known. All values are far below the 10% limit.
+- Zeiss's paper plots a pupil magnification of about 1.85 for the 100 mm lens at infinity (Fig. 30), and its Table 4 implies a value between 1.72 and 2.04. The model gives 1.68. The reason is not known.
 - ARRI's brochure says that each iris has at least nine leaves. No source gives the exact number for this lens, so no blade count is recorded.
 - The year 2005 is that of the series, from two secondary sources. No maker document with a release date for the 100 mm was found.
 - Zeiss's section shows a thin rectangle that ends at the image plane, for the Master Prime and the Ultra Prime alike. The paper does not explain it, and the patent lists no plate.

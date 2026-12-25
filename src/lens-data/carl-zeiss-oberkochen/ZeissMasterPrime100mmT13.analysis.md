@@ -214,7 +214,7 @@ With these heights, about 37% of the f/1.24 beam reaches the corner of the 31.14
 | Front diameter | 114 mm, for a matte box; no filter thread is listed | 3, 4 |
 | Weight | 2.9 kg | 3, 4 |
 
-ARRI and Zeiss publish no element count for this lens. The figure of 12 elements in 10 groups comes from the patent and from Zeiss's drawing. The page for the Master Prime 50mm T1.3 uses Example 1 of the same patent.
+ARRI and Zeiss publish no element count for this lens. The figure of 12 elements in 10 groups comes from the patent and from Zeiss's drawing. The page for the [Master Prime 50mm T1.3](/lens/arri-zeiss-master-prime-50mm-t13) uses Example 1 of the same patent.
 
 ## Sources
 

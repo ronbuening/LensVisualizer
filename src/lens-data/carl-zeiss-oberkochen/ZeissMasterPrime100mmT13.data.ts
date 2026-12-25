@@ -51,7 +51,7 @@ const LENS_DATA = {
       "12 ELEMENTS / 10 GROUPS",
       "1 ASPHERICAL ELEMENT",
       "DESIGN f = 99.80 mm",
-      "DESIGN F/1.24",
+      "GEOMETRIC f/1.24",
       "TWO FLOATING FOCUS GROUPS",
     ],
     elementCount: 12,
