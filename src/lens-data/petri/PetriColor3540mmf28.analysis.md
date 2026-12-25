@@ -26,7 +26,7 @@ the Petri Color 35E.
 ## Optical Architecture
 
 Four spherical elements in three groups form a Tessar-type lens. A positive meniscus of +23.23 mm converges the beam, a
-biconcave element of −15.29 mm follows, and a cemented positive doublet of +25.22 mm completes the lens. The iris stands
+biconcave element of −15.32 mm follows, and a cemented positive doublet of +25.22 mm completes the lens. The iris stands
 between the negative element and the doublet.
 
 The glass is 15.54 mm long. From the front vertex to the film the lens measures 46.88 mm, 1.17 times its focal length.
@@ -38,21 +38,21 @@ The focal lengths below describe each element in air.
 | Element | Form               | Focal length | Optical role                                                                    |
 | ------- | ------------------ | -----------: | ------------------------------------------------------------------------------- |
 | L1      | Positive meniscus  |    +23.23 mm | Does most of the converging.                                                    |
-| L2      | Biconcave negative |    −15.29 mm | The only strong negative element. It balances the color and field curvature.    |
+| L2      | Biconcave negative |    −15.32 mm | The only strong negative element. It balances the color and field curvature.    |
 | L3      | Negative meniscus  |    −42.19 mm | Weak light flint at the front of the doublet.                                   |
 | L4      | Biconvex positive  |    +16.13 mm | High-index crown that supplies the converging power of the doublet.             |
 
 L1 has a steep front face of 14.8 mm radius and a nearly flat rear face. Its lanthanum glass keeps that front radius
 longer than an ordinary crown would allow.
 
-L2 separates the two positive groups. Its rear face, with a radius of 13.46 mm, is the most strongly curved surface of
+L2 separates the two positive groups. Its rear face, with a radius of 13.49 mm, is the most strongly curved surface of
 the lens and does most of the correction of spherical aberration. In the model the ray at the edge of the f/2.9 beam
-crosses the axis 0.18 mm behind the paraxial focus, and the ray at 0.7 of the pupil radius crosses 0.15 mm in front of
+crosses the axis 0.13 mm behind the paraxial focus, and the ray at 0.7 of the pupil radius crosses 0.17 mm in front of
 it.
 
 L3 and L4 are cemented along a surface of 20.43 mm radius. The index rises by 0.19 across it, and the difference in Abbe
 number is small. The surface therefore adds converging power and helps to flatten the field more than it corrects color.
-The model shows −1.3% distortion in the corner of the frame.
+The model shows −1.0% distortion in the corner of the frame.
 
 ## Glass Identification and Selection
 
@@ -71,19 +71,9 @@ focal lengths to within 0.001 mm. The sheet has no figure that tests the Abbe nu
 
 ## The Fourth Radius
 
-The sheet prints 13.46 mm for the fourth radius, and the digits are clear. With that value the table does not quite give
-the focal length printed below it.
-
-| Quantity     | Printed on the sheet | With 13.46 mm | With 13.49 mm |
-| ------------ | -------------------: | ------------: | ------------: |
-| Focal length |            40.011 mm |     40.113 mm |     40.011 mm |
-| Back focus   |            31.337 mm |     31.436 mm |     31.337 mm |
-| Front focus  |            33.873 mm |     33.978 mm |     33.873 mm |
-
-A radius of 13.49 mm would also give the printed values of the front-focusing version, so a slip of the pen between 6
-and 9 is likely. The sheet prints the radius only once, however, and nothing else on it confirms the other digit. The
-model keeps the printed 13.46 mm. Its focal length is therefore 0.10 mm longer than the printed one, and the film plane,
-set at the printed back focus, lies 0.10 mm in front of the calculated paraxial focus.
+The sheet prints 13.46 mm for the fourth radius. This page uses 13.49 mm, because the printed figure appears to be a slip.
+With 13.46 mm the focal length, back focus and front focus all come out 0.10 mm longer than the sheet says. With 13.49 mm
+they match, and so do the three values printed for the front-focusing version. All six agree to within 0.0004 mm.
 
 ## Focus Mechanism
 
@@ -92,9 +82,8 @@ distance is 1 m. [Focusing wheel](https://www.collection-appareils.fr/x/html/cam
 [distance range](https://www.photoethnography.com/ClassicCameras/PetriColor35.html).
 
 The factory sheet gives the infinity setting only. The model moves the whole lens, which is what the wheel does, and the
-travel is calculated. From infinity to 1 m, counted from the film, the lens moves 1.85 mm forward. The magnification at
-1 m is 0.044. The near settings are calculated for exact focus on the film plane, so the 0.10 mm difference at infinity
-fades out by 1.9 m.
+travel is calculated. From infinity to 1 m, counted from the film, the lens moves 1.74 mm forward. The magnification at
+1 m is 0.044.
 
 ## Stop, Field and Clear Apertures
 
@@ -113,7 +102,7 @@ The corner of the 24 × 36 mm frame lies 28.6° off-axis, a full field of 57.3°
 reaches it.
 
 A Japanese camera site reports a test of the Color 35 in _Asahi Camera_ for November 1968. The magazine measured a focal
-length of 40.0 mm, an aperture of f/2.84 and −1.1% distortion in the corner. The model gives 40.1 mm, f/2.9 and −1.3%.
+length of 40.0 mm, an aperture of f/2.84 and −1.1% distortion in the corner. The model gives 40.0 mm, f/2.9 and −1.0%.
 [Report of the test](https://www.usedcameracameracamera.com/camera/petri-color-35/).
 
 ## Sources

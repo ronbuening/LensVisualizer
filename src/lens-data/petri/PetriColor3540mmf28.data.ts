@@ -5,17 +5,18 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Petri's optical data sheet headed "F No 2.8, f = 40 mm", an undated sheet kept by a former Petri engineer and published on
  * the petri @ wiki archive. Dimensions are in millimetres at the sheet's own scale. This is the version with d2 = 2.48 mm.
  * The sheet prints glass names, not indices. The nd and νd values are Ohara catalogue values for LaK14, SF7, LLF2 and LaK09.
- * The fourth radius is printed as 13.46 mm and kept. With it the table gives a focal length of 40.113 mm, a back focus of
- * 31.436 mm and a front focus of 33.978 mm, each about 0.10 mm longer than the printed 40.011, 31.337 and 33.873 mm. A radius
- * of 13.49 mm would give all three. The film plane is the printed back focus, 0.10 mm ahead of the calculated focus.
+ * The sheet prints the fourth radius as 13.46 mm. The file uses 13.49 mm, a corrected misprint. With 13.46 mm the table gives a
+ * focal length of 40.113 mm, a back focus of 31.436 mm and a front focus of 33.978 mm, each about 0.10 mm longer than the printed
+ * 40.011, 31.337 and 33.873 mm. With 13.49 mm all three agree to 0.0004 mm, and so do the three printed for the sheet's other
+ * version of the lens.
  * Rims: the faces are drawn to the printed glass diameters, as on the sheet's section. The two faces beside the iris stop at
  * Ø11.66 and Ø12.16, measured on that section, where edge bevels begin. Rays at the air-facing surfaces are limited to the
  * printed effective diameters (有効径). The cemented face opens to the glass edge (Ø13.25), because a glass-to-glass face
  * cannot stop light.
  * The iris position is inferred. A small red mark on the sheet shows the gap between surfaces 4 and 5. The iris stands in the middle
  * of that 3.21 mm gap, just behind the rear edge of element 2.
- * The sheet gives the infinity setting only. The travel of the whole lens is calculated for sharp focus on that film plane
- * at 1.9 m and 1 m.
+ * The sheet gives the infinity setting only. The travel of the whole lens is calculated for sharp focus on the film plane at
+ * 1.9 m and 1 m.
  */
 const LENS_DATA = {
   schema: 2,
@@ -41,8 +42,13 @@ const LENS_DATA = {
     sdSource: "source-table",
     errata: [
       {
-        status: "unresolved",
-        note: "The sheet prints R = 13.46 mm for surface 4. The table then gives f 40.113, back focus 31.436 and front focus 33.978 mm against the printed 40.011, 31.337 and 33.873 mm. A radius of 13.49 mm would reproduce all three. The sheet prints this radius only once, so the printed value stands.",
+        status: "corrected",
+        surface: "4",
+        field: "R",
+        printed: 13.46,
+        applied: 13.49,
+        evidence: ["source-summary", "sibling-example"],
+        note: "With 13.46 mm the table gives f 40.113, back focus 31.436 and front focus 33.978 mm against the printed 40.011, 31.337 and 33.873 mm. 13.49 mm gives all three within 0.0004 mm. The sheet's other version of the lens (d2 = 2.34 mm) has its own printed values, 40.119, 31.754 and 33.901 mm. They also need 13.49 mm; 13.46 mm gives 40.222, 31.855 and 34.006 mm.",
       },
     ],
   },
@@ -66,7 +72,7 @@ const LENS_DATA = {
       type: "Biconcave Negative",
       nd: 1.6398,
       vd: 34.5,
-      focalLengthMm: -15.29,
+      focalLengthMm: -15.32,
       glass: "SF7 (catalog row S-TIM27, Ohara)",
       role: "The only strong negative element. It balances the color and field curvature of the positive elements.",
     },
@@ -100,14 +106,14 @@ const LENS_DATA = {
     { label: "1", R: 14.8, d: 3.94, sd: 7.75, clearSd: 7.15, medium: 1 },
     { label: "2", R: 154, d: 2.48, sd: 7.75, clearSd: 6.5 },
     { label: "3", R: -36.96, d: 1.07, sd: 6.6, clearSd: 5.85, medium: 2 },
-    { label: "4", R: 13.46, d: 1.605, sd: 5.83, clearSd: 5.5 },
+    { label: "4", R: 13.49, d: 1.605, sd: 5.83, clearSd: 5.5 },
     { label: "STO", R: "flat", d: 1.605 },
     { label: "5", R: 198.76, d: 1, sd: 6.08, clearSd: 5.65, medium: 3 },
     { label: "6", R: 20.43, d: 3.84, sd: 6.625, medium: 4 },
     { label: "7", R: -25.93, sd: 6.65, clearSd: 6 },
   ],
 
-  gaps: { "7": { label: "BF", values: [[31.337, 32.3102, 33.1904]] } },
+  gaps: { "7": { label: "BF", values: [[31.337, 32.2065, 33.0819]] } },
 
   focus: {
     closeFocusM: 1,
