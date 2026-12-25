@@ -12,9 +12,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Iris: the patent places it in the air space l4 without a distance. It stands at the middle of that space here,
  * close to where the factory section marks it. Its radius follows from f/2.8.
  *
- * Clear radii: the patent prints none. They are read from the factory's mechanical section of the production lens, at
- * the seats and retaining rings that limit each face. Face 4 is held 0.1 mm inside its drawn end. The flat rear rims
- * of elements 2 and 3 follow the same drawing.
+ * Rims: the patent prints none. They are read from the factory's mechanical section of the production lens. `sd` is
+ * the edge of the glass, and `clearSd` the opening left by the seat or retaining ring in front of or behind that face.
+ * Faces 4, 6 and 13 end before the glass edge, and a flat land continues to it. Face 4 is held 0.16 mm inside its
+ * drawn end.
  *
  * Focus: the patent prints the infinity setting only. The near positions are calculated for the whole lens moving
  * forward, down to the maker's 0.20 m.
@@ -162,24 +163,24 @@ const LENS_DATA = {
   ],
 
   surfaces: [
-    { label: "1", R: 60.8481, d: 6.078537, sd: 26.9, medium: 1 },
-    { label: "2", R: 163.16073, d: 0.100368, sd: 26.45 },
-    { label: "3", R: 23.427564, d: 2.042907, sd: 16.3, medium: 2 },
-    { label: "4", R: 12.999747, d: 6.028353, sd: 11.69, rimExtensionSd: 16.3 },
-    { label: "5", R: 29.209179, d: 1.844262, sd: 12.3, medium: 3 },
-    { label: "6", R: 10.774923, d: 5.610153, sd: 8.4, rimExtensionSd: 12.3 },
-    { label: "7", R: 100.74438, d: 3.38742, sd: 7.55, medium: 4 },
+    { label: "1", R: 60.8481, d: 6.078537, sd: 27.8, clearSd: 26.9, medium: 1 },
+    { label: "2", R: 163.16073, d: 0.100368, sd: 27.8, clearSd: 26.45 },
+    { label: "3", R: 23.427564, d: 2.042907, sd: 17.15, clearSd: 16.3, medium: 2 },
+    { label: "4", R: 12.999747, d: 6.028353, sd: 11.69, rimExtensionSd: 17.15 },
+    { label: "5", R: 29.209179, d: 1.844262, sd: 13.4, clearSd: 12.3, medium: 3 },
+    { label: "6", R: 10.774923, d: 5.610153, sd: 8.4, rimExtensionSd: 13.4 },
+    { label: "7", R: 100.74438, d: 3.38742, sd: 8.2, clearSd: 7.55, medium: 4 },
     { label: "8", R: 8.600283, d: 7.801521, sd: 6.95, medium: 5 },
-    { label: "9", R: -61.32903, d: 0.9315405, sd: 6.4 },
+    { label: "9", R: -61.32903, d: 0.9315405, sd: 6.95, clearSd: 6.4 },
     { label: "STO", R: "flat", d: 0.9315405 },
-    { label: "10", R: 23.496567, d: 5.162679, sd: 7.2, medium: 6 },
-    { label: "11", R: -17.432667, d: 1.156323, sd: 6.8 },
-    { label: "12", R: -20.217879, d: 2.601204, sd: 6.8, medium: 7 },
-    { label: "13", R: 31.710015, d: 2.222733, sd: 6.75 },
-    { label: "14", R: -48.90849, d: 2.839578, sd: 8.2, medium: 8 },
-    { label: "15", R: -15.485946, d: 0.100368, sd: 8 },
-    { label: "16", R: 71.32401, d: 3.588156, sd: 9.95, medium: 9 },
-    { label: "17", R: -32.26413, sd: 10.1 },
+    { label: "10", R: 23.496567, d: 5.162679, sd: 7.7, clearSd: 7.2, medium: 6 },
+    { label: "11", R: -17.432667, d: 1.156323, sd: 7.7, clearSd: 6.8 },
+    { label: "12", R: -20.217879, d: 2.601204, sd: 7.7, clearSd: 6.8, medium: 7 },
+    { label: "13", R: 31.710015, d: 2.222733, sd: 6.75, rimExtensionSd: 7.7 },
+    { label: "14", R: -48.90849, d: 2.839578, sd: 8.8, clearSd: 8.2, medium: 8 },
+    { label: "15", R: -15.485946, d: 0.100368, sd: 8.8, clearSd: 8 },
+    { label: "16", R: 71.32401, d: 3.588156, sd: 10.65, clearSd: 9.95, medium: 9 },
+    { label: "17", R: -32.26413, sd: 10.65, clearSd: 10.1 },
   ],
 
   focus: {
@@ -190,7 +191,13 @@ const LENS_DATA = {
   },
   gaps: { "17": { values: [[38.4744, 39.1469, 39.8519, 40.5811, 41.338, 42.1214]] } },
 
-  aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 6 },
+  aperture: {
+    nominalFNumber: 2.8,
+    fStops: [2.8, 4, 5.6, 8, 11, 16, 22],
+    maxFNumber: 22,
+    blades: 6,
+    bladeRoundedness: 0,
+  },
 
   projection: { kind: "rectilinear", fullFieldDeg: 93, maxTraceFieldDeg: 46.5 },
 

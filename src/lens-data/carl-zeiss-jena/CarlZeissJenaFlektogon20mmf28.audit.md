@@ -59,25 +59,27 @@ axis, and the corner of the 24 × 36 mm frame is reached at a 46.5° half-angle.
 model uses the middle. The paraxial iris radius at f/2.8 is 6.15 mm. The real entrance pupil is 7.17 mm, against 7.38
 mm in the factory data.
 
-**Clear radii.** The mechanical section was measured at the seats and retaining rings, with an uncertainty of about
-0.1 mm. The glass edge is read from the same section and the ray diagram.
+**Rims.** The mechanical section was measured at the seats and retaining rings, with an uncertainty of about 0.1 mm. The
+glass edge is the mean of the same section, the ray diagram and the V461 section, which agree to about 0.1 mm.
 
 | Face | Clear radius | Glass edge |
 | ---- | -----------: | ---------: |
-| 1, 2 | 26.90, 26.45 mm | 27.8 mm |
-| 3, 4 | 16.30, 11.69 mm | 17.1 mm |
-| 5, 6 | 12.30, 8.40 mm | 13.4 mm |
-| 7 | 7.55 mm | 8.1 mm |
+| 1, 2 | 26.90, 26.45 mm | 27.80 mm |
+| 3, 4 | 16.30, 11.69 mm | 17.15 mm |
+| 5, 6 | 12.30, 8.40 mm | 13.40 mm |
+| 7 | 7.55 mm | 8.20 mm |
 | 8, 9 | 6.95, 6.40 mm | 6.95 mm |
-| 10, 11 | 7.20, 6.80 mm | 7.7 mm |
-| 12, 13 | 6.80, 6.75 mm | 7.7 mm |
-| 14, 15 | 8.20, 8.00 mm | 8.8 mm |
-| 16, 17 | 9.95, 10.10 mm | 10.6 mm |
+| 10, 11 | 7.20, 6.80 mm | 7.70 mm |
+| 12, 13 | 6.80, 6.75 mm | 7.70 mm |
+| 14, 15 | 8.20, 8.00 mm | 8.80 mm |
+| 16, 17 | 9.95, 10.10 mm | 10.65 mm |
 
-The curve of face 4 ends at 11.78 mm in the drawing. It is held at 11.69 mm, where the surface slope reaches 64°. The
-drawn end would raise corner light from 36.7% to 39.6%. Faces 4 and 6 end in flat rims, drawn out to the clear radius
-of the opposite face. The diagram joins the clear radii of each element with straight edges, so the outlines are up to
-1.4 mm lower than the glass in the factory drawing.
+The curve of face 4 ends at 11.85 mm in the ray diagram and the V461 section, and at about 12.0 mm in the mechanical
+section. It is held at 11.69 mm, where the surface slope reaches 64°. The end at 11.85 mm would raise corner light from
+36.7% to 40.5%. The curves of faces 4, 6 and 13 stop before the glass edge, and a flat land runs from there to the edge.
+The drawings show a flat rim behind faces 4 and 6 and a 45° bevel behind face 13. The cemented face ends at the edge of
+element 5. The rear bevel of element 4 is drawn as one straight line from its front edge to the cemented face, and the
+groove around element 5 is left out.
 
 The outermost full-field rays of the published ray diagram support these limits. They meet faces 1, 4, 6, 7 and 17 at
 about 26.7, 11.8, 8.4, 7.4 and 10.0 mm. Transmission at f/2.8 is 91.8% at 20°, 82.6% at 32°, 65.9% at 41° and 36.7% in
@@ -112,7 +114,7 @@ page](https://zeissikonveb.de/start/objektive/wechselobjektive-1970er/carl-zeiss
 The [Jena brochure 54-362a-2](https://prakticar-user.de/wp-content/uploads/2024/11/88140.pdf) lists the Prakticar
 2.8/20 with f/22, 93°, M67 × 0.75, 0.20 m, 48 mm length and 310 g. A [collector's data
 sheet](https://japb.net/gear/gear-review-index/ds_carlzeissjena-prakticar-20f28/) gives nine elements in eight groups,
-six blades and optics identical to the M42 version. The Flektogon 20mm f/4 (GB 978,797) is a separate design.
+six straight blades and optics identical to the M42 version. The Flektogon 20mm f/4 (GB 978,797) is a separate design.
 
 ## Corrections, 2026-12-25
 
@@ -125,6 +127,14 @@ six blades and optics identical to the M42 version. The Flektogon 20mm f/4 (GB 9
 - The image-circle entry was removed because the patent prints none. The frame diagonal applies.
 - L2, L3, L4 and L9 use catalog dispersion curves. The names SK18, SK22, SSK10 and PSK3 alone led to none.
 - The product name, element descriptions and notes use plain wording.
+
+2026-12-25 rim, glass and data review:
+
+- The elements are drawn out to their glass edges. They had ended at the clear radii, up to 1.4 mm too low. The clear
+  radii and the light at every field angle stay the same.
+- Face 13 has the land that its drawn bevel calls for, and the lands of faces 4 and 6 reach the glass edge.
+- The drawn end of face 4 is 11.85 mm. It had been given as 11.78 mm.
+- The iris blades are entered as straight, from the collector's data sheet.
 
 ## Remaining Questions
 

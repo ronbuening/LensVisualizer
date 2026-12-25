@@ -115,6 +115,10 @@ The patent prints indices and Abbe numbers for the e line (546.1 nm) and names n
 diagram of V461 in Kröger's archive. Every element keeps the patent's index. The catalog curves supply only the change
 of index with wavelength.
 
+For the flints F7 and SF4 the model uses discontinued glasses that contain lead, as the Jena flints of the 1970s did.
+Today's lead-free version of SF4 has nearly the same index and Abbe number but bends violet light a little more. It
+would shift the violet focus of this lens by about 0.03 mm.
+
 | Element | $n_e$ | $\nu_e$ | Jena glass | Dispersion curve |
 | ------- | -----: | ------: | ---------- | ---------------- |
 | L1 | 1.6229 | 60.0 | SK16 | Schott N-SK16 |
@@ -137,9 +141,8 @@ magnifications. Kröger describes this as a small amount of coma introduced on p
 rejected separately moving elements on cost grounds. [Flektogon
 2,8/20](https://zeissikonveb.de/start/objektive/wechselobjektive-1970er/carl-zeiss-jena/flektogon-2-8-20.html).
 
-The archive gives an extension for focusing and no separately moving elements, so the model moves the whole lens, which is
-an assumption. The patent prints no near setting, so the near positions
-here are calculated for that movement.
+The archive gives an extension for focusing and no separately moving elements, so the model moves the whole lens, which
+is an assumption. The patent prints no near setting, so the near positions here are calculated for that movement.
 
 | Setting | Object to film | Last glass to film | Magnification |
 | ------- | -------------: | -----------------: | ------------: |
@@ -161,17 +164,19 @@ near the middle, and the model uses the exact middle. The iris is sized for f/2.
 rays pass the front part a little differently, so the entrance pupil measures 7.17 mm, against 7.38 mm in the factory
 data. Both are smaller than the 7.47 mm that f/2.8 implies.
 
-The patent prints no clear apertures. The model reads them from the mechanical section, at the seats and rings that
-hold each element. At f/2.8 about 92% of the light passes at 20° off-axis, 66% at 41° and 37% in the corner of the 24
-× 36 mm frame. The outermost full-field rays of the published ray diagram graze the same faces: the first element, the
-rear rims of L2 and L3, the front of the cemented pair and the last face.
+The patent prints no diameters. The mechanical section shows both the glass and the seats and rings that hold it. The
+model draws each element out to its glass edge and lets light through only inside the seat or ring. At f/2.8 about 92%
+of the light passes at 20° off-axis, 66% at 41° and 37% in the corner of the 24 × 36 mm frame. The outermost full-field
+rays of the published ray diagram graze the same faces: the first element, the rear rims of L2 and L3, the front of the
+cemented pair and the last face.
 
 The film plane stands at the patent's printed back focus, 1.84 f or 38.47 mm. The paraxial focus is at 38.43 mm. For
 the production lens the archive gives a paraxial focus of 38.50 mm and an infinity setting of 38.30 mm, which it calls
 the best focusing plane. The model behaves the same way: rays at 70% of the pupil height focus 0.22 mm ahead of the
 paraxial focus. At f/2.8 the image at the printed plane is therefore softer than it would be 0.2 mm farther forward.
 
-The brochure lists a smallest aperture of f/22 and a 67 mm filter thread. The data sheet counts six iris blades.
+The brochure lists a smallest aperture of f/22 and a 67 mm filter thread. The data sheet counts six straight iris
+blades.
 
 ## Conditional Expressions
 
