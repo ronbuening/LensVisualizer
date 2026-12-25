@@ -157,6 +157,17 @@ describe("theme-token wiring", () => {
     expect(inactive.borderRight).toContain(mockTheme.toggleBorder);
   });
 
+  it("toggle buttons set each border side on its own, never the shorthand React cannot order", () => {
+    const sides = ["borderTop", "borderRight", "borderBottom", "borderLeft"] as const;
+    const standalone = toggleBtn(mockTheme, false, { standalone: true });
+    for (const style of [toggleBtn(mockTheme, false), standalone, chromChannelBtn(mockTheme, false, true)]) {
+      expect(style).not.toHaveProperty("border");
+    }
+    for (const side of sides) expect(standalone[side]).toContain(mockTheme.toggleBorder);
+    const last = toggleBtn(mockTheme, false, { hasRightBorder: false });
+    for (const side of sides) expect(last[side]).toBe("none");
+  });
+
   it("chromChannelBtn switches between the active and inactive toggle tokens", () => {
     const active = chromChannelBtn(mockTheme, true, true);
     expect(active.background).toBe(mockTheme.toggleActiveBg);
