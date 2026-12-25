@@ -5,10 +5,11 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Petri's optical data sheet headed "F No 3.5, f = 200 mm", undated, kept by a former Petri engineer. The same sheet
  * carries the 135mm f/2.8 Preset. Radii, spacings, clear diameters, glass diameters and glass names are the sheet's own,
  * in millimetres.
- * The sheet gives glass names without indices. The nd and νd values come from Ohara's catalogue. They give a focal length
+ * The sheet gives glass names without indices. The nd and νd values come from Ohara's catalog. They give a focal length
  * of 200.3442 mm, a back focus of 99.3033 mm and a front focus of 210.3191 mm, against the printed 200.3443, 99.3033 and
- * 210.3208 mm.
- * The sheet's section draws surface 9 convex towards the image. The table prints +340.69, and only that sign gives the
+ * 210.3208 mm. The dispersion curves of SF1, BaSF7 and SF4 are those of three discontinued glasses (Ohara PBH1, Sumita
+ * BASF7 and Ohara PBH4), because flints of that time contained lead.
+ * The sheet's section draws surface 9 convex toward the image. The table prints +340.69, and only that sign gives the
  * printed focal length.
  * The sheet draws no iris. It is placed 8 mm behind surface 6, at the front of the 45.954 mm air space and just behind the
  * rim of element 3, because photographs of the lens show its aperture rings beside the front elements.
@@ -80,7 +81,7 @@ const LENS_DATA = {
       nd: 1.70154,
       vd: 41.2,
       focalLengthMm: 1244.01,
-      glass: "BaSF7 (catalog row S-BAH27, Ohara)",
+      glass: "BaSF7 (catalog row BASF7, Sumita)",
       role: "Thin meniscus with almost no power of its own, cemented to the front of element 5.",
       cemented: "C1",
     },
@@ -92,7 +93,7 @@ const LENS_DATA = {
       nd: 1.7552,
       vd: 27.5,
       focalLengthMm: 292.14,
-      glass: "SF4 (catalog row S-TIH4, Ohara)",
+      glass: "SF4 (catalog row PBH4, Ohara)",
       role: "Dense flint that carries most of the converging power of the rear doublet.",
       cemented: "C1",
     },

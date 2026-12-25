@@ -13,7 +13,7 @@ length f, the back focus fB and the front focus fF.
 All nine radii, eight spacings, nine clear diameters, five glass diameters and five glass names agree with the sheet.
 Every digit is legible, and no radius carries a minus sign.
 
-The sheet's section draws S9 convex towards the image, but the table prints 340.69 without a sign. The positive value
+The sheet's section draws S9 convex toward the image, but the table prints 340.69 without a sign. The positive value
 gives the printed focal length, back focus and front focus. A negative one gives a focal length of 139.10 mm, so the
 drawing is a slip and the model follows the table.
 
@@ -46,11 +46,14 @@ the axis, 76.1% at 3.1° and 53.8% at the corner.
 ## Values Not Printed in the Factory Sheet
 
 - **Indices and Abbe numbers.** The sheet gives glass names only. The nd and νd values are those of Ohara's glasses
-  of the same types (S-BAL35, PBH1, S-BAH27 and S-TIH4). The printed focal length and back focus confirm the indices.
-  Sumita's catalogue has the same indices, so the supplier stays open. The Abbe numbers are not tested by the sheet.
+  of the same types (S-BAL35, PBH1, S-BAH27 and PBH4). The printed focal length and back focus confirm the indices.
+  Sumita's catalog has the same indices, so the supplier stays open. The Abbe numbers are not tested by the sheet.
+- **Dispersion curves.** SF1, BaSF7 and SF4 use the discontinued glasses PBH1 (Ohara), BASF7 (Sumita, νd 41.1) and PBH4
+  (Ohara), because flints of that time contained lead. The g-line focus of the model lies 0.157 mm ahead of the d-line
+  focus. With Ohara's lead-free S-TIH1, S-BAH27 and S-TIH4 it would lie 0.108 mm ahead.
 - **Iris position.** The sheet draws no iris. It stands 8 mm behind S6 and 37.954 mm ahead of S7. The rim of element 3
   reaches 5.7 mm behind the vertex of S6, so the iris is clear of the glass. The photographs in Petri's FT book show the
-  aperture rings beside the front elements, which favours the front of the 45.954 mm air space. With the iris in the
+  aperture rings beside the front elements, which favors the front of the 45.954 mm air space. With the iris in the
   middle or 3 mm ahead of S7, the corner transmission is 54.0% or 54.3%.
 - **Iris radius.** 17.90 mm at f/3.5, derived from the f-number.
 - **Rims.** The air-facing surfaces stop light at half the printed clear diameters and are drawn to half the printed
@@ -88,8 +91,14 @@ Company, Inc.”
   holding one stop.
 - The air-facing surfaces are drawn to the glass diameters with the printed clear diameters as light limits. The
   cemented face opens to the glass edge.
-- The glass values and names refer to Ohara's catalogue. νd is 61.1 for SK5 instead of 61.2, and 41.2 for BaSF7
+- The glass values and names refer to Ohara's catalog. νd is 61.1 for SK5 instead of 61.2, and 41.2 for BaSF7
   instead of 41.1. The indices are unchanged.
+- 2026-12-25 rim, glass and data review:
+  - SF4 takes the dispersion of Ohara's leaded PBH4 instead of the lead-free S-TIH4, and BaSF7 that of Sumita's
+    discontinued BASF7 instead of Ohara's S-BAH27. nd and νd are unchanged, and the g-line focus moves by 0.009 mm.
+  - The front face of element 2 is described as nearly aplanatic. The axial beam meets it at up to 18.5°, not almost at
+    right angles.
+  - All printed clear and glass diameters were read again. No diameter changed.
 
 ## Remaining Questions
 

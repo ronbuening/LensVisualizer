@@ -48,8 +48,8 @@ The focal lengths below describe each element in air.
 | L4      | Positive meniscus |  +1244.01 mm | Thin front member of the rear doublet, with almost no power.              |
 | L5      | Positive meniscus |   +292.14 mm | Carries most of the converging power of the rear doublet.                 |
 
-L1 and L2 have nearly equal power. Both are menisci with the convex side towards the object. The front face of L2 meets
-the converging beam almost at right angles, so it adds very little spherical aberration.
+L1 and L2 have nearly equal power. Both are menisci with the convex side toward the object. The front face of L2 is
+close to the aplanatic condition for the converging beam, so it adds very little spherical aberration.
 
 L3 is a dense flint with a strongly curved rear face, 37.908 mm in radius. That face does most of the diverging. Both
 faces of L3 counteract the spherical aberration of the front menisci, and the front face supplies about 60% of that
@@ -58,23 +58,29 @@ behind the paraxial focus, and the ray at 0.7 of the pupil radius crosses 0.18 m
 
 L4 and L5 are cemented along a surface of 134.67 mm radius. Their indices differ by only 0.054, so that surface bends
 light very little at the d-line. Their Abbe numbers, 41.2 and 27.5, differ more, so its effect is mainly on
-colour. On the axis that effect is small. The model shows +0.2% distortion in the corner of the frame.
+color. On the axis that effect is small. The model shows +0.2% distortion in the corner of the frame.
 
 ## Glass Identification and Selection
 
-The factory sheet names the glasses without indices. The values below come from Ohara's catalogue. With them
+The factory sheet names the glasses without indices. The values below come from Ohara's catalog. With them
 the model gives the printed focal length and back focus to within 0.0002 mm, which confirms the refractive indices.
 The sheet has no figure that tests the Abbe numbers.
 
-| Element | Sheet name | Ohara glass |      nd |   νd |
-| ------- | ---------- | ----------- | ------: | ---: |
-| L1, L2  | SK5        | S-BAL35     | 1.58913 | 61.1 |
-| L3      | SF1        | PBH1        | 1.71736 | 29.5 |
-| L4      | BaSF7      | S-BAH27     | 1.70154 | 41.2 |
-| L5      | SF4        | S-TIH4      | 1.75520 | 27.5 |
+| Element | Sheet name |      nd |   νd | Dispersion curve |
+| ------- | ---------- | ------: | ---: | ---------------- |
+| L1, L2  | SK5        | 1.58913 | 61.1 | Ohara S-BAL35    |
+| L3      | SF1        | 1.71736 | 29.5 | Ohara PBH1       |
+| L4      | BaSF7      | 1.70154 | 41.2 | Sumita BASF7     |
+| L5      | SF4        | 1.75520 | 27.5 | Ohara PBH4       |
 
-Sumita's catalogue gives the same four indices, so the numbers do not show which company supplied the glass.
-The colour correction follows the usual telephoto pattern. Dense crowns carry the positive power in front, and a dense
+SF1, BaSF7 and SF4 are flints, and flints of that time contained lead. Their dispersion curves are therefore those of
+three older glasses that are no longer made, PBH1 and PBH4 from Ohara and BASF7 from Sumita. Ohara's later lead-free
+S-TIH1 and S-TIH4 have the same index and Abbe number but refract violet light slightly more strongly. In the model the
+violet focus (g line, 435.8 nm) lies 0.16 mm ahead of the d-line focus. With the lead-free glasses it would lie 0.11 mm
+ahead.
+
+Sumita's catalog gives the same four indices, so the numbers do not show which company supplied the glass.
+The color correction follows the usual telephoto pattern. Dense crowns carry the positive power in front, and a dense
 flint carries the negative power behind them.
 
 ## Focus Mechanism
