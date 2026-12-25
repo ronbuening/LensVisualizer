@@ -37,7 +37,7 @@ const LENS_DATA = {
     closeFocusM: { marketing: 0.6 },
   },
 
-  source: { issuer: "Petri Camera Co., Inc." },
+  source: { issuer: "Petri Camera Co., Inc.", sdSource: "source-table" },
 
   elements: [
     {

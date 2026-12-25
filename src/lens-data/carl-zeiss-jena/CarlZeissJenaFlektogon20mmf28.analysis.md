@@ -26,7 +26,7 @@ Table 2 corresponds to the production form, and the evidence is strong:
    within 0.6 mm. Table 1 gives 142.7 mm for the cemented pair, against a printed 106.8 mm.
 3. **Glass.** The archive's glass diagram names nine Jena glasses for V461. The nine index and Abbe pairs of Table 2
    agree with those glasses. Kröger notes that six of the nine glasses changed between V400 and V461. The same six
-   differ between Tables 1 and 2.
+   differ clearly between Tables 1 and 2. L3 keeps its glass name and changes only slightly.
 4. **Distortion.** The archive describes a maximum of about −3% near a 39° half-angle and −1.6% in the corners. Table
    2 gives −3.0% at 39° and −1.7% at 46.4°.
 
@@ -137,7 +137,8 @@ magnifications. Kröger describes this as a small amount of coma introduced on p
 rejected separately moving elements on cost grounds. [Flektogon
 2,8/20](https://zeissikonveb.de/start/objektive/wechselobjektive-1970er/carl-zeiss-jena/flektogon-2-8-20.html).
 
-The production lens focuses by moving forward as a whole. The patent prints no near setting, so the near positions
+The archive gives an extension for focusing and no separately moving elements, so the model moves the whole lens, which is
+an assumption. The patent prints no near setting, so the near positions
 here are calculated for that movement.
 
 | Setting | Object to film | Last glass to film | Magnification |

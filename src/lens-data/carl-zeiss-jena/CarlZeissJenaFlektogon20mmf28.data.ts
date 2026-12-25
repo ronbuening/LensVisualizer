@@ -10,7 +10,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Index line: the patent prints n_e and an Abbe number for the e line. Both are kept as printed.
  *
  * Iris: the patent places it in the air space l4 without a distance. It stands at the middle of that space here,
- * which is where the factory section marks it. Its radius follows from f/2.8.
+ * close to where the factory section marks it. Its radius follows from f/2.8.
  *
  * Clear radii: the patent prints none. They are read from the factory's mechanical section of the production lens, at
  * the seats and retaining rings that limit each face. Face 4 is held 0.1 mm inside its drawn end. The flat rear rims

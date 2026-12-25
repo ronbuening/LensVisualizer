@@ -64,7 +64,7 @@ difference of 0.37 mm. Its axial and vertical scales agree within about 1%.
 - **Glass values.** The sheet prints names only. The nd and νd values are those of Ohara's catalogue, with νd 30.0 from
   Sumita's for SF15. The three printed focal values confirm the indices. They do not test the Abbe numbers. The index of SF8
   has little effect on them, and a change of 0.0005 would still agree within 0.002 mm.
-- **Iris position.** The iris stands 1.5 mm behind surface 10 and 1.8 mm ahead of surface 11. A red dot on the sheet
+- **Iris position.** The iris stands 1.5 mm behind surface 10 and 1.8 mm ahead of surface 11. A small red mark at the left edge of the table
   marks this 3.3 mm gap. The centres of the oblique beams passed by the printed clear diameters cross the axis 1.1 to
   1.9 mm behind surface 10. The redrawing named above draws the iris 1.0 mm behind it.
 - **Iris radius.** The paraxial radius at f/4 is 4.048 mm. A real marginal ray for f/4 crosses the iris at 4.130 mm.

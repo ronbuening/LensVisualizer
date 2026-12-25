@@ -9,7 +9,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * against the printed 21.60, 37.099 and -19.388 mm. BK7 takes the Japanese index 1.51633. The usual 1.5168 misses the
  * printed values.
  * The last digit of R9, 14.6, could be read as an 8. Only 14.6 gives the printed focal length and focus distances.
- * The iris position is inferred. A red dot on the sheet marks the gap between surfaces 10 and 11, and the beams passed
+ * The iris position is inferred. A small red mark on the sheet shows the gap between surfaces 10 and 11, and the beams passed
  * by the printed clear diameters are centred 1.1 to 1.9 mm behind surface 10. The iris stands 1.5 mm behind it.
  * Clear semi-diameters at the air-facing surfaces are half the printed clear diameters. The curves are drawn out to the
  * printed glass diameters, as on the sheet. Surfaces 3, 7, 10 and 11 end at Ø58.2, Ø18.2, Ø13 and Ø12, measured on the
@@ -37,7 +37,7 @@ const LENS_DATA = {
     fNumber: { marketing: 4, design: 4 },
   },
 
-  source: { issuer: "Petri Camera Co., Inc." },
+  source: { issuer: "Petri Camera Co., Inc.", sdSource: "source-table" },
 
   elements: [
     {

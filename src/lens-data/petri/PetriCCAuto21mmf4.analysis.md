@@ -16,6 +16,8 @@ lists a "21mm f/4.0 wide angle with automatic diaphragm" and describes the range
 21 mm to 400 mm. It lists no other 21 mm lens. The link between the sheet and that product is strong, although the book
 gives no element count that could confirm the construction.
 [FTE instruction book, pp. 31–32](https://www.cameramanuals.org/petri_pdf/petri_fte.pdf).
+A [development schedule](https://img.atwiki.jp/petri/attach/296/1633/img172.jpg) of Petri's design
+department, dated 21 December 1967, enters a “21A F=4” with its design finished on 20 November.
 
 ## Optical Architecture
 
@@ -60,7 +62,7 @@ printed for L4. The edge of L4 therefore rests on the concave face of L3.
 
 ## Glass Identification and Selection
 
-The sheet gives glass names without indices. The values below come from Ohara's catalogue, with Sumita's for SF15. The
+The sheet gives glass names without indices. The values below come from Ohara's catalogue, with Sumita's for SF15, a leaded glass like those of the period. The
 printed focal length and back focus confirm them. BK7 takes the Japanese index 1.51633. With 1.5168, the value of the German
 glass, the back focus would be 37.072 mm in place of the printed 37.099 mm.
 
@@ -85,7 +87,7 @@ the closest distance of the 21 mm lens or which parts move, so the model holds a
 
 ## Stop, Field and Clear Apertures
 
-The sheet prints no iris. A red dot in its margin marks the 3.3 mm gap between surfaces 10 and 11, between the two inner
+The sheet prints no iris. A small red mark at the left edge of the table shows the 3.3 mm gap between surfaces 10 and 11, between the two inner
 doublets. The printed clear diameters support that reading. The oblique beams that they pass are centred 1.1 to 1.9 mm
 behind surface 10. The model places the iris 1.5 mm behind it. This position is inferred. Moving the iris forward
 by half a millimetre changes the share of light at the corner by 0.2 percentage points.

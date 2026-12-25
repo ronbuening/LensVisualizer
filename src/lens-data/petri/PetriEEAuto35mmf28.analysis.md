@@ -31,6 +31,8 @@ Electric Eye lens and the long table the C.C. Auto 35mm f/2.8.
 The guide says that the Electric Eye lenses were designed specially for the FT EE and cannot be used on the FT II and
 Flex V6 II. The instruction book of the FTE lists a “35mm f/2.8 EE wide angle with automatic diaphragm” for that
 camera. [Petri FTE instruction book, p. 32](https://www.cameramanuals.org/petri_pdf/petri_fte.pdf).
+A [development schedule](https://img.atwiki.jp/petri/attach/296/1633/img172.jpg) of Petri's design
+department, dated 21 December 1967, has a “35AE F=2.8” whose design was due that month.
 
 ## Optical Architecture
 
