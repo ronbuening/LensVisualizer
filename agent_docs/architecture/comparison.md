@@ -44,6 +44,14 @@ Single-lens mode keeps the fallback path where `useLensComputation` builds from 
 Both panes' prescriptions are fetched before the comparison view names them: the compare route preloads the pair, and
 a pane switch or entering comparison waits in `useAfterLensLoad` (`routing-and-content.md`, Prescription Loading).
 
+## Pane B On Entry
+
+`compareEntryLensB` (`comparisonReducer.ts`) decides the lens pane B opens with, for both the reducer and the toggle
+that has to load it first. A mounted converter or simulated camera is compared against its own bare lens. Otherwise,
+until the reader or the URL has named a lens for pane B (`LensSlice.lensBChosen`), it is the lens
+`suggestComparisonPartner` (`src/utils/catalog/comparisonPartner.ts`) picks from the lens summaries: same image
+format and kind, then nearest focal length, aperture and patent year.
+
 ## Shared Slider Flow
 
 Shared sliders represent a normalized comparison control surface. `comparisonSliders.ts` maps shared positions into each

@@ -18,10 +18,12 @@ import {
   SET_SHARED_TILT_DEG,
   ENTER_COMPARE,
   EXIT_COMPARE,
+  compareEntryLensB,
 } from "./comparisonReducer.js";
 import type { FocusPairResult, AperturePairResult, ZoomPairResult, MovementPairResult } from "./comparisonSliders.js";
 import type { LensState, LensAction } from "../types/state.js";
 import useAfterLensLoad from "../components/hooks/useAfterLensLoad.js";
+import { suggestComparisonPartner } from "../utils/catalog/comparisonPartner.js";
 import { buildLensViewQuery } from "../utils/state/lensViewUrlState.js";
 import { buildLensNavigationUrl } from "../utils/state/mtfUrlState.js";
 
@@ -126,16 +128,12 @@ export default function useComparisonOrchestration({
   const toggleCompare = useCallback(() => {
     if (!comparing) {
       const comparisonKeyA = lens.selectedConfigurationKey;
-      /* Mirrors ENTER_COMPARE: a mounted converter is compared against its own bare host, and a simulated camera
-         against the lens's source prescription. */
-      const autoB =
-        teleconverterKeyA !== null || sensorStackA !== null
-          ? comparisonKeyA
-          : comparisonKeyA === lensKeyB && catalogKeys.length > 1
-            ? catalogKeys[(catalogKeys.indexOf(comparisonKeyA) + 1) % catalogKeys.length]
-            : lensKeyB;
+      /* Pane B has no lens of the reader's choosing on a single-lens page, so it opens on the catalog lens nearest
+         to pane A, not on whichever lens the catalog happens to list first. */
+      const partnerKey = lens.lensBChosen ? null : suggestComparisonPartner(comparisonKeyA, catalogKeys);
+      const autoB = compareEntryLensB(lens, catalogKeys, partnerKey);
       afterLensLoad([comparisonKeyA, autoB], () => {
-        dispatch({ type: ENTER_COMPARE, catalogKeys });
+        dispatch({ type: ENTER_COMPARE, catalogKeys, partnerKey });
         resetSticky();
         justEnteredCompare.current = true;
         /* The compare route mounts a fresh viewer that initializes from the URL, so a mounted converter has to
@@ -163,11 +161,10 @@ export default function useComparisonOrchestration({
     }
   }, [
     comparing,
+    lens,
     lensKeyA,
-    lensKeyB,
     teleconverterKeyA,
     sensorStackA,
-    lens.selectedConfigurationKey,
     focusPair,
     aperturePair,
     movementPair,
