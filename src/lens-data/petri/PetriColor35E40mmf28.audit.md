@@ -71,7 +71,7 @@ The lens ring in the manual's photograph (p. 4) reads “petri 1:2.8 f=40mm” a
 C.C. mark. The lens name follows it.
 
 The lens of the Petri Color 35 has the same radii, glasses and diameters, and has its own page. Only the second spacing, the
-back focus and the focusing differ.
+focusing and the resulting focal length and back focus differ.
 
 ## Corrections, 2026-12-25
 

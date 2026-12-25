@@ -11,7 +11,7 @@ the front focus fF.
 ## Transcription Check
 
 Four radii, five spacings, six clear diameters, three glass diameters, three glass names and three focal distances agree with
-the sheet. The fourth spacing reads 65.05 mm.
+the sheet. The fourth spacing reads 65.05 mm. The third is written 18 37, without its point, where the first and fifth read 18.37.
 
 R4 and R5 read 10858 and 13541 on the sheet, without a decimal point. The file uses 1085.8 and 1354.1 mm and records both as
 corrected errata. Two kinds of evidence support this:

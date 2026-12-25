@@ -22,7 +22,7 @@ photograph reads “petri 1:2.8 f=40mm”.
 
 The main version on the sheet has a second spacing of 2.48 mm and a shorter back focus. It probably belongs to the
 earlier Petri Color 35, which focuses with the whole lens and has its own page. All radii, glasses and diameters are the
-same in both. Only the second spacing, the back focus and the focusing differ.
+same in both. Only the second spacing, the focusing and the resulting focal length and back focus differ.
 
 ## Optical Architecture
 
@@ -68,7 +68,7 @@ The factory sheet names the glasses without indices. The values below come from 
 | L3      | LLF2       | S-TIL2      | 1.54072 | 47.2 |
 | L4      | LaK09      | S-LAL59     | 1.73400 | 51.5 |
 
-LaK09 is a different glass from LaK9, whose index is 1.691. With LaK9 the focal length would be about 45 mm, so only the
+LaK09 is a different glass from LaK9, whose index is 1.691. With LaK9 the focal length would be about 45.5 mm, so only the
 higher index suits the sheet. The sheet has no figure that tests the Abbe numbers.
 
 ## The Fourth Radius

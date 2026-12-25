@@ -40,6 +40,7 @@ const LENS_DATA = {
 
   source: {
     issuer: "Petri Camera Co., Inc.",
+    sdSource: "source-table",
     errata: [
       {
         status: "unresolved",

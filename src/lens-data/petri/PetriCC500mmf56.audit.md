@@ -30,7 +30,7 @@ The 0.021 mm difference in the front focus is rounding: small changes of R2, R3 
 printed precision, bring the three distances within 0.007 mm.
 
 The surfaces clear one another and every element keeps positive edge thickness. The corner ray at 21.65 mm image height
-passes. The printed clear diameters limit the axial beam to f/5.66, so 98.8% of the f/5.6 beam gets through. They are kept.
+passes. The printed clear diameters limit the axial beam to f/5.66, so 98.0% of the f/5.6 beam gets through. They are kept.
 
 ## Values Not Printed in the Factory Sheet
 
