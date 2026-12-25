@@ -7,7 +7,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * millimetres.
  * The sheet gives glass names without indices. The nd and νd values come from Ohara's catalog. They give a focal length
  * of 35.8600 mm, a back focus of 38.1427 mm and a front focus of -7.3318 mm, against the printed 35.8632, 38.1484 and
- * -7.3318 mm. The differences lie within the rounding of the printed three-decimal values. The image gap at infinity is
+ * -7.3318 mm. The differences lie within the rounding of the printed values. The image gap at infinity is
  * the printed back focus.
  * The iris position is inferred. The sheet does not mark it. A section of this lens redrawn from the sheet on Marco
  * Kröger's site puts it 2.13 mm behind surface 6.
@@ -36,7 +36,7 @@ const LENS_DATA = {
     closeFocusM: { marketing: 0.6 },
   },
 
-  source: { issuer: "Petri Camera Co., Inc." },
+  source: { issuer: "Petri Camera Co., Inc.", sdSource: "source-table" },
 
   elements: [
     {

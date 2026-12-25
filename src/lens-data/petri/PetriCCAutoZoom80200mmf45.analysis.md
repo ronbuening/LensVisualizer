@@ -20,7 +20,7 @@ same zoom range and the same 11 elements, so the identification is strong.
 the Petri V6, FT and FTE also list the lens
 ([V6, p. 18](https://www.cameramanuals.org/petri_pdf/petri_v6.pdf#page=20) ·
 [FT, section 9](https://www.cameramanuals.org/petri_pdf/petri_ft.pdf#page=11) ·
-[FTE, p. 32](https://www.cameramanuals.org/petri_pdf/petri_fte.pdf#page=35)). A factory photograph of a lens cut open on a
+[FTE, p. 32](https://www.cameramanuals.org/petri_pdf/petri_fte.pdf#page=35)). A photograph of a lens cut open on a
 Petri camera shows the same sequence of elements
 ([photograph](https://img.atwiki.jp/petri/attach/162/627/cut.jpg)).
 

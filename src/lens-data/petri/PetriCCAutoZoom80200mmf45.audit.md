@@ -98,7 +98,7 @@ identification is strong.
 The [V6 manual](https://www.cameramanuals.org/petri_pdf/petri_v6.pdf#page=20), p. 18, the
 [FT instruction book](https://www.cameramanuals.org/petri_pdf/petri_ft.pdf#page=11), section 9, and the
 [FTE instruction book](https://www.cameramanuals.org/petri_pdf/petri_fte.pdf#page=35), p. 32, list the lens too. A
-[factory photograph](https://img.atwiki.jp/petri/attach/162/627/cut.jpg) of a lens cut open on a Petri camera shows the same sequence of
+[photograph](https://img.atwiki.jp/petri/attach/162/627/cut.jpg) of a lens cut open on a Petri camera shows the same sequence of
 elements.
 
 JP S43-9276 B names 島田邦夫 as inventor and ペトリカメラ株式会社 as applicant. It was filed on 30 December 1964 and published on

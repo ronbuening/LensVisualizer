@@ -35,6 +35,8 @@ difference of 0.41 mm.
 
 The model reaches the 24 × 36 mm corner (21.63 mm) at 31.5°. The iris admits a beam that passes in full on the axis,
 63% at 20° and 9% at the corner. Distortion at the corner is −1.4%.
+The iris radius follows from the paraxial f/2.8, and the traced beam on the axis is about f/2.88. The printed diameters
+would pass about f/2.83.
 
 ## Values Not Printed in the Factory Sheet
 

@@ -23,8 +23,9 @@ from the sheet and agree with the file. The last radius is clearly written −78
 | First to last glass vertex     |   not printed |    53.38 mm |
 | Aperture                       |         f/3.5 |       f/3.5 |
 
-The printed table and the printed results do not quite agree, and `source.errata` records this as unresolved. With
-R14 = −78.68 mm the table gives 28.8000, 38.3396 and −10.5098 mm. No other single-digit change comes as close. This is
+The printed table and the printed results do not quite agree, and `source.errata` records this as unresolved. The
+differences of about 0.01 mm lie within the rounding of the printed radii and spacings, so they prove nothing alone. With
+R14 = −78.68 mm, however, the table gives 28.8000, 38.3396 and −10.5098 mm. No other single-digit change comes as close. This is
 the only evidence for the change. JP S44-23393 B, a sibling design, has a last radius of −2.664 at unit focal length,
 about −76.7 mm at this scale, and supports neither value. The printed −78.58 mm is kept.
 

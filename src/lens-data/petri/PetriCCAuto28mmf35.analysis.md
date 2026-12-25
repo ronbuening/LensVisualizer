@@ -81,7 +81,7 @@ The patent prints the same indices to four decimals for the same seven positions
 better-known 1.5168. The sheet does not say who supplied the glass.
 
 With these values the table gives a focal length of 28.791 mm, a back focus of 38.327 mm and a front focus of −10.517
-mm. The sheet prints 28.8, 38.3396 and −10.5098 mm. The differences are about 0.01 mm. A last radius of −78.68 mm in
+mm. The sheet prints 28.8, 38.3396 and −10.5098 mm. The differences are about 0.01 mm and lie within the rounding of the printed values. A last radius of −78.68 mm in
 place of the printed −78.58 mm would close all three to 0.0001 mm, which suggests a slip in copying one digit. The
 digit itself is clear on the sheet and no other source shows the value, so the model keeps −78.58 mm.
 
