@@ -24,13 +24,13 @@ The U.S. front page names no assignee. The inventors assigned this application t
 
 The lens has 12 elements in 10 groups with one aspherical surface. The patent divides it into four lens groups:
 
-| Group | Elements | Focal length | Focusing |
-| ----- | -------- | -----------: | -------- |
-| I | L1, L2 | +643 mm | Fixed |
-| II | L3, L4 | +329 mm | Fixed |
-| III | L5, L6 | −189 mm | Moves toward the subject |
-| IV | Iris, L7 to L11 | +70.8 mm | Moves toward the subject |
-| Last element | L12 | +274 mm | Fixed |
+| Group        | Elements        | Focal length | Focusing                 |
+| ------------ | --------------- | -----------: | ------------------------ |
+| I            | L1, L2          |      +643 mm | Fixed                    |
+| II           | L3, L4          |      +329 mm | Fixed                    |
+| III          | L5, L6          |      −189 mm | Moves toward the subject |
+| IV           | Iris, L7 to L11 |     +70.8 mm | Moves toward the subject |
+| Last element | L12             |      +274 mm | Fixed                    |
 
 The patent's text and Fig. 4A count L12 as part of group IV. Its table, however, ends the moving group at surface 22, the rear of L11, and Zeiss's drawing also leaves L12 behind. The group brackets on the diagram follow the table.
 
@@ -74,13 +74,13 @@ L5 opens the front focusing group. Its high index keeps the front curve moderate
 
 ### L6 — Biconcave Negative, aspherical front face
 
-nd = 1.61344, νd = 44.29. Glass: S-NBM51 (OHARA). f = −42.63 mm.
+nd = 1.61344, νd = 44.29. Glass: KZFSN4 (Schott), a special short flint. f = −42.63 mm.
 
 L6 is stronger than L5 and makes group III negative. Its front face is the one aspherical surface, placed where the axial beam is still wide and just ahead of the iris. That position gives it strong control of spherical aberration and little effect on distortion.
 
 ### L7 and L8 — Cemented Doublet C1
 
-L7 is biconcave: nd = 1.61344, νd = 44.29. Glass: S-NBM51 (OHARA). f = −40.86 mm.\
+L7 is biconcave: nd = 1.61344, νd = 44.29. Glass: KZFSN4 (Schott). f = −40.86 mm.\
 L8 is biconvex: nd = 1.69104, νd = 54.82. Glass: S-LAL9 (OHARA). f = +53.69 mm.
 
 L7 has the strongest single curve in the lens on its front face and the same glass as L6. L8 is the strongest positive element. Together the pair is weakly negative (f = −478 mm). The cemented face is almost flat, and the positive member has the higher index, which reduces the pair's contribution to field curvature.
@@ -94,7 +94,7 @@ L9 stands where the beam behind the iris is widest and shares the convergence wi
 ### L10 and L11 — Cemented Doublet C2
 
 L10 is biconvex: nd = 1.60303, νd = 65.44. Glass: S-PHM53 (OHARA). f = +55.55 mm.\
-L11 is biconcave: nd = 1.65416, νd = 39.63. Glass: S-NBH5 (OHARA). f = −54.12 mm.
+L11 is biconcave: nd = 1.65416, νd = 39.63. Glass: KZFSN5 (Schott), a special short flint. f = −54.12 mm.
 
 The two powers almost cancel (f = +3,065 mm), so the doublet's main work is color correction. L11 is the last moving element.
 
@@ -106,24 +106,26 @@ L12 is a weak element in low-dispersion glass. It stays in place while the rear 
 
 ## Glass Identification
 
-The patent prints an index and an Abbe number for each element and names no glass. All ten pairs match OHARA catalog glasses, two of which are used twice.
+The patent prints an index and an Abbe number for each element and names no glass. Its ten different pairs match eight OHARA and two Schott catalog glasses. S-LAL9 and KZFSN4 are used twice.
 
-| Glass (OHARA) | Printed nd / νd | Catalog nd / νd | Elements | Type |
-| ------------- | --------------: | --------------: | -------- | ---- |
-| S-TIL2 | 1.54075 / 47.23 | 1.54072 / 47.23 | L1 | Extra light flint |
-| S-PHM52 | 1.61803 / 63.33 | 1.61800 / 63.33 | L2 | Dense phosphate crown |
-| S-FPL53 | 1.43876 / 94.99 | 1.43875 / 94.95 | L3 | Fluorophosphate crown |
-| S-TIH6 | 1.80527 / 25.42 | 1.80518 / 25.43 | L4 | Dense flint |
-| S-LAM54 | 1.75704 / 47.82 | 1.75700 / 47.82 | L5 | Lanthanum flint |
-| S-NBM51 | 1.61344 / 44.29 | 1.61340 / 44.27 | L6, L7 | Short flint |
-| S-LAL9 | 1.69104 / 54.82 | 1.69100 / 54.82 | L8, L9 | Lanthanum crown |
-| S-PHM53 | 1.60303 / 65.44 | 1.60300 / 65.44 | L10 | Dense phosphate crown |
-| S-NBH5 | 1.65416 / 39.63 | 1.65412 / 39.68 | L11 | Short flint |
-| S-FPL51 | 1.49702 / 81.54 | 1.49700 / 81.55 | L12 | Fluorophosphate crown |
+| Glass   | Maker  | Printed nd / νd | Catalog nd / νd | Elements | Type                  |
+| ------- | ------ | --------------: | --------------: | -------- | --------------------- |
+| S-TIL2  | OHARA  | 1.54075 / 47.23 | 1.54072 / 47.23 | L1       | Extra light flint     |
+| S-PHM52 | OHARA  | 1.61803 / 63.33 | 1.61800 / 63.33 | L2       | Dense phosphate crown |
+| S-FPL53 | OHARA  | 1.43876 / 94.99 | 1.43875 / 94.95 | L3       | Fluorophosphate crown |
+| S-TIH6  | OHARA  | 1.80527 / 25.42 | 1.80518 / 25.43 | L4       | Dense flint           |
+| S-LAM54 | OHARA  | 1.75704 / 47.82 | 1.75700 / 47.82 | L5       | Lanthanum flint       |
+| KZFSN4  | Schott | 1.61344 / 44.29 | 1.61340 / 44.29 | L6, L7   | Special short flint   |
+| S-LAL9  | OHARA  | 1.69104 / 54.82 | 1.69100 / 54.82 | L8, L9   | Lanthanum crown       |
+| S-PHM53 | OHARA  | 1.60303 / 65.44 | 1.60300 / 65.44 | L10      | Dense phosphate crown |
+| KZFSN5  | Schott | 1.65416 / 39.63 | 1.65412 / 39.63 | L11      | Special short flint   |
+| S-FPL51 | OHARA  | 1.49702 / 81.54 | 1.49700 / 81.55 | L12      | Fluorophosphate crown |
 
-Every printed index is 0.00001 to 0.00009 above the catalog value, and the excess grows with the dispersion of the glass. The catalog curves give the printed figures at 587.0 nm instead of the d line at 587.56 nm, which the patent names as its reference. This regular pattern supports the matches. Some of the glasses have close equivalents from other makers, so the names supply dispersion curves and do not prove who made the glass.
+Every printed index is 0.00001 to 0.00009 above the catalog value, and the excess grows with the dispersion of the glass. The reason is the wavelength. The patent names the d line at 587.56 nm as its reference, but its indices are the catalog curves evaluated at 587.0 nm, to 0.000005.
 
-ARRI's brochure says that the Master Primes use fluor crown and barium dense flint, glasses with anomalous partial dispersion, against color fringes. It does not say in which elements. L3 and L12 are the two fluorophosphate crowns in this example. With the catalog curves, the paraxial focus stays within 0.09 mm of the d-line focus from 436 to 656 nm.
+The printed Abbe numbers agree with the catalogs to 0.01, with one exception: L3 has the index of S-FPL53 but 94.99 instead of 94.95. This precision separates near relatives. OHARA's S-NBM51 and S-NBH5 have almost the same indices as KZFSN4 and KZFSN5, but their Abbe numbers are 44.27 and 39.68. The names remain identifications from numbers. A few glasses have equally close equivalents from other makers, so the names supply dispersion curves and do not prove who made the glass.
+
+ARRI's brochure says that the Master Primes use fluor crown and barium dense flint, glasses with anomalous partial dispersion, against color fringes. It does not say in which elements. L3 and L12 are the two fluorophosphate crowns in this example. With the catalog curves, the paraxial focus stays within 0.08 mm of the d-line focus from 436 to 656 nm.
 
 ## Focus Mechanism
 
@@ -131,27 +133,27 @@ The lens focuses internally. Groups III and IV move toward the subject at differ
 
 The patent prints a magnification and a focal length for three finite distances. It prints no near spacings. **The spacings below are calculated, not published.** With the last element and the image plane fixed, each printed pair of values determines the two group movements. The row for 1.25 m uses a focal length interpolated between the printed ones; it keeps the image within 0.012 mm of its plane over the whole range.
 
-| Object to image | Magnification | Focal length | Group III moves | Group IV moves | L4–L5 | L6–iris | L11–L12 |
-| --------------- | ------------: | -----------: | --------------: | -------------: | ----: | ------: | ------: |
-| Infinity | 0 | 99.80 mm | 0 | 0 | 14.959 mm | 16.343 mm | 1.000 mm |
-| 5.33 m | 0.019× | 98.88 mm | 2.34 mm | 3.51 mm | 12.619 mm | 15.172 mm | 4.511 mm |
-| 1.71 m | 0.062× | 97.12 mm | 7.58 mm | 10.99 mm | 7.382 mm | 12.925 mm | 11.995 mm |
-| 1.25 m | 0.087× | 96.25 mm | 10.63 mm | 15.13 mm | 4.328 mm | 11.846 mm | 16.128 mm |
-| 0.99 m | 0.114× | 95.40 mm | 13.95 mm | 19.38 mm | 1.008 mm | 10.917 mm | 20.377 mm |
+| Object to image | Magnification | Focal length | Group III moves | Group IV moves |     L4–L5 |   L6–iris |   L11–L12 |
+| --------------- | ------------: | -----------: | --------------: | -------------: | --------: | --------: | --------: |
+| Infinity        |             0 |     99.80 mm |               0 |              0 | 14.959 mm | 16.343 mm |  1.000 mm |
+| 5.33 m          |        0.019× |     98.88 mm |         2.34 mm |        3.51 mm | 12.619 mm | 15.172 mm |  4.511 mm |
+| 1.71 m          |        0.062× |     97.12 mm |         7.58 mm |       10.99 mm |  7.382 mm | 12.925 mm | 11.995 mm |
+| 1.25 m          |        0.087× |     96.25 mm |        10.63 mm |       15.13 mm |  4.328 mm | 11.846 mm | 16.128 mm |
+| 0.99 m          |        0.114× |     95.40 mm |        13.95 mm |       19.38 mm |  1.008 mm | 10.917 mm | 20.377 mm |
 
 Two Zeiss and ARRI sources support this result. The close-focus section in Zeiss's paper is drawn at a magnification of 0.112×. Measured on it, the groups have moved 14.1 and 19.2 mm, against 13.7 and 19.1 mm calculated for that magnification. ARRI gives 1.00 m and 1:8.9 for closest focus, and the calculated lens reaches 1:8.9 at 1.00 m.
 
-Zeiss's paper explains the purpose of the movement. The negative group approaches the fixed positive front, which weakens the part of the lens ahead of the iris. In the model its focal length rises from 422 to 496 mm. The entrance pupil becomes smaller, and the field angle stays almost constant. At 0.99 m the calculated field angle is 0.7% narrower than at infinity. A simple lens of this focal length, focused by moving it as a whole, would lose about 10% at the same magnification. ARRI's brochure calls the principle Dual Floating Elements, a Zeiss patent, and says that the Master Primes show virtually no breathing.
+Zeiss's paper explains the purpose of the movement. The negative group approaches the fixed positive front, which weakens the part of the lens ahead of the iris. In the model its focal length rises from 422 to 496 mm. The entrance pupil becomes smaller, and the field angle stays almost constant. At 0.99 m the field angle, in the paraxial approximation, is 0.7% narrower than at infinity. A simple lens of this focal length, focused by moving it as a whole, would lose about 10% at the same magnification. ARRI's brochure calls the principle Dual Floating Elements, a Zeiss patent, and says that the Master Primes show virtually no breathing.
 
 The smaller entrance pupil costs some light up close. Zeiss's Table 4 gives the change in f-number for the 100 mm lens, and the calculated movements with the clear diameters read from the drawing follow it:
 
 | Magnification | Calculated distance | f-number ratio, Zeiss | f-number ratio, calculated |
 | ------------: | ------------------: | --------------------: | -------------------------: |
-| 0.010× | 10.05 m | 1.02 | 1.02 |
-| 0.025× | 4.07 m | 1.05 | 1.05 |
-| 0.052× | 2.01 m | 1.12 | 1.12 |
-| 0.071× | 1.51 m | 1.17 | 1.16 |
-| 0.112× | 1.00 m | 1.28 | 1.26 |
+|        0.010× |             10.05 m |                  1.02 |                       1.02 |
+|        0.025× |              4.07 m |                  1.05 |                       1.05 |
+|        0.052× |              2.01 m |                  1.12 |                       1.12 |
+|        0.071× |              1.51 m |                  1.17 |                       1.16 |
+|        0.112× |              1.00 m |                  1.28 |                       1.26 |
 
 ## Aspherical Surfaces
 
@@ -163,12 +165,12 @@ $$
 
 | Constant | Power | Value (mm units) |
 | -------- | ----- | ---------------: |
-| A | h⁴ | 8.669 × 10⁻⁷ |
-| B | h⁶ | 9.230 × 10⁻¹¹ |
-| C | h⁸ | 2.783 × 10⁻¹⁴ |
-| D | h¹⁰ | −9.209 × 10⁻¹⁶ |
-| E | h¹² | 1.576 × 10⁻¹⁸ |
-| F | h¹⁴ | −8.587 × 10⁻²² |
+| A        | h⁴    |     8.669 × 10⁻⁷ |
+| B        | h⁶    |    9.230 × 10⁻¹¹ |
+| C        | h⁸    |    2.783 × 10⁻¹⁴ |
+| D        | h¹⁰   |   −9.209 × 10⁻¹⁶ |
+| E        | h¹²   |    1.576 × 10⁻¹⁸ |
+| F        | h¹⁴   |   −8.587 × 10⁻²² |
 
 The base radius is −230.02 mm. The added terms flatten the concave face toward its rim, by 0.41 mm at a height of 26.2 mm. This weakens its diverging effect on the outer rays.
 
@@ -184,35 +186,35 @@ $$
 
 Here f′(e) is the focal length and β(e) the magnification at the object distance e, and APF is the distance from the exit pupil to the focal point. β is negative for the inverted image; the patent's table prints its size only. If the equation holds exactly, a given image height corresponds to the same angle in front of the lens at every distance. The deviation Δ therefore measures focus breathing. The patent prints these values for Example 4:
 
-| β(e) | f′(e) | Right-hand side | Δ | Below 10% |
-| ---: | ----: | --------------: | --: | --------- |
-| 0 | 99.797 mm | 99.797 mm | 0% | Yes |
-| 0.019 | 98.880 mm | 98.652 mm | 0.231% | Yes |
-| 0.062 | 97.122 mm | 96.209 mm | 0.950% | Yes |
-| 0.114 | 95.399 mm | 93.311 mm | 2.238% | Yes |
+|  β(e) |     f′(e) | Right-hand side |      Δ | Below 10% |
+| ----: | --------: | --------------: | -----: | --------- |
+|     0 | 99.797 mm |       99.797 mm |     0% | Yes       |
+| 0.019 | 98.880 mm |       98.652 mm | 0.231% | Yes       |
+| 0.062 | 97.122 mm |       96.209 mm | 0.950% | Yes       |
+| 0.114 | 95.399 mm |       93.311 mm | 2.238% | Yes       |
 
 It does not print APF. With the iris moving as drawn, the calculated deviations are smaller: 0.15%, 0.46% and 0.73%.
 
 ## Aperture, Clear Diameters and Corner Light
 
-T1.3 is a transmission rating, which includes the light lost in the glass; the diagram and its calculations use the geometric f-number. The patent prints none. Zeiss's paper gives a rounded f/1.2 for the Master Prime series. The beam and iris drawn there for the 100 mm lens measure f/1.24, and that value is used here. The design itself points to the same limit: spherical aberration returns to zero close to f/1.24 and then grows quickly, to 0.11 mm at f/1.20.
+T1.3 is a transmission rating, which includes the light lost in the glass; the diagram and its calculations use the geometric f-number. The patent prints none. Zeiss's paper gives a rounded f/1.2 for the Master Prime series. The beam and iris drawn there for the 100 mm lens measure f/1.24, and that value is used here. The design itself points to the same limit: spherical aberration returns to zero close to f/1.24 and then grows quickly, to 0.10 mm at f/1.20.
 
 The patent lists no diameters. The clear heights come from Zeiss's section, with a reading error of about 0.2 mm. Surfaces 3, 9, 13 and 15 end in flat rims there, and the diagram draws them. Fig. 4A of the patent looks traced by hand and agrees within about 1 mm.
 
-With these heights, about 37% of the f/1.24 beam reaches the corner of the 31.14 mm image circle by geometry alone. This is a calculation from the drawn outlines, not a measurement. Distortion at the corner is −0.3%.
+With these heights, about 37% of the full f/1.24 beam at that field angle reaches the corner of the 31.14 mm image circle, by geometry alone. This is a calculation from the drawn outlines, not a measurement. Distortion at the corner is −0.3%.
 
 ## Production Data
 
-| Item | Value | Source |
-| ---- | ----- | ------ |
-| Introduced | 2005 (the series; no source found dates the 100 mm by itself) | 8, 9 |
-| Aperture range | T1.3 to T22 | 3, 4 |
-| Closest focus | 1.00 m from the image plane, 1:8.9 | 3, 4 |
-| Iris | At least nine leaves, by the maker's own wording; the opening stays round at every stop | 3 |
-| Mount | PL with lens data contacts | 3, 4 |
-| Image circle | 31.14 mm (ANSI Super 35) | 3 |
-| Front diameter | 114 mm, for a matte box; no filter thread is listed | 3, 4 |
-| Weight | 2.9 kg | 3, 4 |
+| Item           | Value                                                                                   | Source |
+| -------------- | --------------------------------------------------------------------------------------- | ------ |
+| Introduced     | 2005 (the series; no source found dates the 100 mm by itself)                           | 8, 9   |
+| Aperture range | T1.3 to T22                                                                             | 3, 4   |
+| Closest focus  | 1.00 m from the image plane, 1:8.9                                                      | 3, 4   |
+| Iris           | At least nine leaves, by the maker's own wording; the opening stays round at every stop | 3      |
+| Mount          | PL with lens data contacts                                                              | 3, 4   |
+| Image circle   | 31.14 mm (ANSI Super 35)                                                                | 3      |
+| Front diameter | 114 mm, for a matte box; no filter thread is listed                                     | 3, 4   |
+| Weight         | 2.9 kg                                                                                  | 3, 4   |
 
 ARRI and Zeiss publish no element count for this lens. The figure of 12 elements in 10 groups comes from the patent and from Zeiss's drawing. The page for the [Master Prime 50mm T1.3](/lens/arri-zeiss-master-prime-50mm-t13) uses Example 1 of the same patent.
 

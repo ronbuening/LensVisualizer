@@ -5,8 +5,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  *
  * Source: US 2007/0236805 A1, Example 4 (paragraphs 0048 to 0054 and 0060, Figs. 4A and 4B). The table is printed four
  * times and all copies agree. No scaling. Surface labels are the patent's numbers; its surface 1, a zero-thickness
- * reference plane, is left out, and 14 is the iris. Surface 12 is a sphere with the terms h^4 to h^14 added; no conic
- * constant is printed.
+ * reference plane, is left out, and 14 is the iris. Surface 12 is read as a sphere with the terms h^4 to h^14 added;
+ * the patent prints neither an equation nor a conic constant. See source.omissions.
  *
  * Assignee: the front page of this publication names none. The inventors' assignment to Carl Zeiss AG for the same
  * application is dated 5 to 18 June 2007 and was recorded on 28 June 2007 (reel 019491, frame 0593), before
@@ -19,20 +19,22 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Image plane: the printed 40.123 mm back focus. The computed paraxial focus is 40.122 mm.
  *
  * Focus: only the infinity spacings are printed. For three finite distances the patent prints a magnification and a
- * focal length (0.019 / 98.880 mm, 0.062 / 97.122 mm, 0.114 / 95.399 mm) and names the two moving groups, surfaces 10 to
- * 13 and 14 to 22. The spacings for those three rows are calculated from the two printed numbers with the last element
- * and the image plane fixed. The row for 1.25 m is also calculated, from a focal length interpolated between the printed
- * ones. Fig. 31 draws the same movements at a magnification of -0.112.
+ * focal length (0.019 / 98.880 mm, 0.062 / 97.122 mm, 0.114 / 95.399 mm) and names the two moving groups, surfaces 10
+ * to 13 and 14 to 22. The spacings for those three rows are calculated from the two printed numbers with the last
+ * element and the image plane fixed. The row for 1.25 m is also calculated, from a focal length interpolated between
+ * the printed ones. Fig. 31 draws the same movements at a magnification of -0.112.
  *
  * Aperture: the patent prints no f-number. Zeiss's paper states a geometric f/1.2 for the Master Primes. The beam and
  * the iris drawn in Fig. 31 for this lens measure f/1.24, which rounds to f/1.2, so f/1.24 is used. T1.3 is the
  * transmission rating.
  *
- * Clear semi-diameters: measured on Fig. 31, reading error about 0.2 mm. The drawing shows flat lands outside surfaces 3,
- * 9, 13 and 15. Fig. 4A of the patent, traced by hand, agrees within about 1 mm. The iris moves with the rear focusing
- * group, as Fig. 31 draws it.
+ * Clear semi-diameters: measured on Fig. 31, reading error about 0.2 mm. The drawing shows flat lands outside surfaces
+ * 3, 9, 13 and 15. Fig. 4A of the patent, traced by hand, agrees within about 1 mm. The iris moves with the rear
+ * focusing group, as Fig. 31 draws it.
  *
- * Glass: the patent names none. All ten printed pairs match OHARA catalog glasses; the names supply dispersion data.
+ * Glass: the patent names none; the labels are identified from the printed numbers and supply the dispersion data. The
+ * patent says helium d, but its indices are the catalog curves at 587.0 nm, to 0.000005. Its Abbe numbers agree with
+ * the catalogs to 0.01, except for L3 (94.99 printed, 94.95 for S-FPL53).
  */
 
 const LENS_DATA = {
@@ -67,6 +69,13 @@ const LENS_DATA = {
     patentYear: 2007,
     authors: ["Jürgen Klein", "Jürgen Noffke", "Dietmar Gängler"],
     assignees: ["Carl Zeiss AG"],
+    omissions: [
+      {
+        kind: "asphere-equation",
+        surfaces: ["12A"],
+        note: "The patent prints six series constants A to F in Code V notation, without an equation or a conic constant. The model reads them as the h^4 to h^14 terms added to a sphere. Read this way, the edge ray of the f/1.24 beam crosses the axis 0.004 mm from the paraxial focus; with the sphere alone it would cross 9.2 mm behind it.",
+      },
+    ],
     sdSource: "figure-measured",
   },
 
@@ -275,7 +284,12 @@ const LENS_DATA = {
     "22": { label: "D22", values: [[1.0, 4.511, 11.995, 16.128, 20.377]] },
   },
 
-  aperture: { nominalFNumber: 1.24, fStops: [1.24, 1.4, 2, 2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, bladeRoundedness: 1 },
+  aperture: {
+    nominalFNumber: 1.24,
+    fStops: [1.24, 1.4, 2, 2.8, 4, 5.6, 8, 11, 16, 22],
+    maxFNumber: 22,
+    bladeRoundedness: 1,
+  },
 
   projection: { kind: "rectilinear", fullFieldDeg: 17.79, maxTraceFieldDeg: 8.895 },
 
