@@ -84,7 +84,7 @@ const LENS_DATA = {
       nd: 1.54817,
       vd: 45.85,
       focalLengthMm: -83.31,
-      glass: "LLF1 (Schott)",
+      glass: "S-TIL1 (OHARA)",
       role: "First negative element of the front group; its steep rear face starts to widen the axial beam.",
     },
     {
