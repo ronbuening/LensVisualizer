@@ -108,7 +108,7 @@ const LENS_DATA = {
       nd: 1.65416,
       vd: 39.63,
       focalLengthMm: -87.8,
-      glass: "S-NBH5 (OHARA)",
+      glass: "KZFSN5 (Schott)",
       role: "Second strong negative of group I, concave to the object; completes the divergence of the axial beam.",
     },
     {
@@ -157,7 +157,7 @@ const LENS_DATA = {
       nd: 1.65416,
       vd: 39.63,
       focalLengthMm: -91.4,
-      glass: "S-NBH5 (OHARA)",
+      glass: "KZFSN5 (Schott)",
       cemented: "C1",
       role: "Negative member of the cemented pair; its rear face follows the front face of L8.",
     },
