@@ -1,128 +1,128 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * ╔══════════════════════════════════════════════════════════════════════╗
- * ║ LENS DATA — Petri C.C. Auto 100mm f/2.8 — rare factory reference     ║
- * ╠══════════════════════════════════════════════════════════════════════╣
- * ║ Exported from Build your own lens. Verify data and provenance.       ║
- * ╚══════════════════════════════════════════════════════════════════════╝
+ * Petri C.C. Auto 100mm f/2.8, short telephoto lens for Petri single-lens reflex cameras.
+ * Petri's optical data sheet headed "F No 2.8, f = 100 mm", undated, kept by a former Petri engineer.
+ * Radii, spacings, clear diameters, glass diameters and glass names are the sheet's own, in millimetres.
+ * The sheet gives glass names without indices. The nd and νd values are those of Sumita's catalogue, and JP S46-6144 B
+ * prints the same ones for Example 2, this design at a focal length of 1. They give a focal length of 99.9527 mm, a back
+ * focus of 52.1755 mm and a front focus of 105.5820 mm, against the printed 99.953, 52.176 and 105.582 mm.
+ * The iris position is inferred. The entrance pupil printed for Example 1 of the patent places the stop 0.0332 of the
+ * focal length behind surface 8, and the aberration sums printed for Example 2 agree. That is 3.32 mm here.
+ * Every curve runs out to the glass edge, as the sheet draws it, at half the printed glass diameter.
+ * Clear radii are half the printed clear diameters, which pass an axial beam of f/2.9. Surface 8 ends at Ø21.9, read
+ * from the sheet's section, where a bevel begins.
+ * The sheet gives the infinity setting only. The model assumes that the whole lens moves to focus, and its travel to
+ * Petri's 4 ft minimum distance is calculated.
  */
-
 const LENS_DATA = {
   schema: 2,
-  key: "petri-cc-auto100-f28-factory",
+  key: "petri-cc-auto-100mm-f28",
   maker: "Petri",
-  name: "Petri C.C. Auto 100mm f/2.8 — rare factory reference",
-  subtitle: "Actual internal sheet img210 middle and photographed specimen; limited-production scope",
-  visible: false,
+  name: "PETRI C.C. AUTO 100mm f/2.8",
+  subtitle: "Petri factory data sheet, F No 2.8, f = 100 mm; f 99.953 mm, back focus 52.176 mm",
+  visible: true,
 
   catalog: {
+    lensMounts: ["petri-breech-lock"],
     imageFormat: "135-full-frame",
-    imageCircleMm: 43.2666,
-    specs: [
-      "Actual factory five-element/five-group modified Ernostar; mass retail launch not established",
-      "All signed effective caps retained; physical glass diameters recorded separately",
-      "Iris z22.37594 after L4 inferred from original patent curves; not a measured or signed iris",
-      "Literal source52.176mm image interval and42.3mm track retained without refocus",
-      "Native d-line infinity only; no finite schedule, generic plate or historical melt/broadband parity claim",
-      "Full original photographed specimen/advertisement evidence remains private; no source illustrations for republication",
-      "Ideal inferred iris targets nominal f2.8; signed caps limit admitted axial opening to approximately f2.901, no enlargement",
-    ],
+    specs: ["5 ELEMENTS / 5 GROUPS", "DESIGN f = 99.95 mm", "DESIGN F/2.9", "ALL SPHERICAL"],
     elementCount: 5,
     groupCount: 5,
     focalLengthMm: { marketing: 100, design: 99.953 },
-    fNumber: { marketing: 2.8, design: 2.901058540301396 },
+    fNumber: { marketing: 2.8, design: 2.9 },
+    closeFocusM: { marketing: 1.2 },
   },
 
-  source: { sdSource: "source-table", issuer: "Petri Camera Co." },
+  source: { issuer: "Petri Camera Co., Inc.", sdSource: "source-table" },
 
   elements: [
     {
       id: 1,
       name: "L1",
-      label: "Factory glass 1",
-      type: "Factory named spherical glass",
+      label: "Element 1",
+      type: "Positive Meniscus",
       nd: 1.58913,
       vd: 61.2,
-      indexReference: "d",
-      glass: "SK5 — original patentE2 d-line Nd/V, no historic melt/partial dispersion claim",
+      focalLengthMm: 75.39,
+      glass: "SK5 (catalog row SK5, Sumita)",
+      role: "Collects the axial beam and begins to converge it.",
     },
     {
       id: 2,
       name: "L2",
-      label: "Factory glass 2",
-      type: "Factory named spherical glass",
+      label: "Element 2",
+      type: "Positive Meniscus",
       nd: 1.58913,
       vd: 61.2,
-      indexReference: "d",
-      glass: "SK5 — original patentE2 d-line Nd/V, no historic melt/partial dispersion claim",
+      focalLengthMm: 151.21,
+      glass: "SK5 (catalog row SK5, Sumita)",
+      role: "First of two identical crown menisci that share the work of one more strongly curved lens.",
     },
     {
       id: 3,
       name: "L3",
-      label: "Factory glass 3",
-      type: "Factory named spherical glass",
+      label: "Element 3",
+      type: "Positive Meniscus",
       nd: 1.58913,
       vd: 61.2,
-      indexReference: "d",
-      glass: "SK5 — original patentE2 d-line Nd/V, no historic melt/partial dispersion claim",
+      focalLengthMm: 151.21,
+      glass: "SK5 (catalog row SK5, Sumita)",
+      role: "Second of the two identical crown menisci.",
     },
     {
       id: 4,
       name: "L4",
-      label: "Factory glass 4",
-      type: "Factory named spherical glass",
+      label: "Element 4",
+      type: "Negative Meniscus",
       nd: 1.72151,
       vd: 29.3,
-      indexReference: "d",
-      glass: "SF18 — original patentE2 d-line Nd/V, no historic melt/partial dispersion claim",
+      focalLengthMm: -29.15,
+      glass: "SF18 (catalog row S-TIH18, Ohara)",
+      role: "Dense flint with a deep concave rear face, the only negative element. It corrects color and field curvature and shortens the lens.",
     },
     {
       id: 5,
       name: "L5",
-      label: "Factory glass 5",
-      type: "Factory named spherical glass",
+      label: "Element 5",
+      type: "Positive Meniscus",
       nd: 1.74,
       vd: 28.2,
-      indexReference: "d",
-      glass: "SF3 — original patentE2 d-line Nd/V, no historic melt/partial dispersion claim",
+      focalLengthMm: 97.7,
+      glass: "SF3 (catalog row S-TIH3, Ohara)",
+      role: "Weak flint positive far behind the iris. The long air space ahead of it serves to correct distortion.",
     },
   ],
+
   surfaces: [
-    { label: "S1", R: 32.23, d: 5.55, sd: 17.25, medium: 1 },
-    { label: "S2", R: 110, d: 0.07, sd: 16.85 },
-    { label: "S3", R: 36.65, d: 3.57, sd: 16.2, medium: 2 },
-    { label: "S4", R: 60.02, d: 0.07, sd: 15.5 },
-    { label: "S5", R: 36.65, d: 3.57, sd: 15.05, medium: 3 },
-    { label: "S6", R: 60.02, d: 5.42, sd: 14.15 },
-    { label: "S7", R: 369.45, d: 1.78, sd: 12.1, medium: 4 },
-    { label: "S8", R: 19.86, d: 2.34594, sd: 10.7 },
-    { label: "STO", R: "flat", d: 16.81406 },
-    { label: "S9", R: 71.02, d: 3.11, sd: 11, medium: 5 },
-    { label: "S10", R: 3953.5, d: 52.176, sd: 11 },
+    { label: "1", R: 32.23, d: 5.55, sd: 17.85, clearSd: 17.25, medium: 1 },
+    { label: "2", R: 110, d: 0.07, sd: 17.85, clearSd: 16.85 },
+    { label: "3", R: 36.65, d: 3.57, sd: 17, clearSd: 16.2, medium: 2 },
+    { label: "4", R: 60.02, d: 0.07, sd: 17, clearSd: 15.5 },
+    { label: "5", R: 36.65, d: 3.57, sd: 17, clearSd: 15.05, medium: 3 },
+    { label: "6", R: 60.02, d: 5.42, sd: 17, clearSd: 14.15 },
+    { label: "7", R: 369.45, d: 1.78, sd: 13, clearSd: 12.1, medium: 4 },
+    { label: "8", R: 19.86, d: 3.32, sd: 10.95, clearSd: 10.7 },
+    { label: "STO", R: "flat", d: 15.84 },
+    { label: "9", R: 71.02, d: 3.11, sd: 12, clearSd: 11, medium: 5 },
+    { label: "10", R: 3953.5, sd: 12, clearSd: 11 },
   ],
 
-  focus: { closeFocusM: 1000000000, description: "Factory infinity reference only; no signed finite pose." },
-  gaps: {},
-
-  aperture: {
-    nominalFNumber: 2.762510085874154,
-    fStops: [
-      2.762510085874154,
-      3.94644297982022,
-      5.525020171748308,
-      7.89288595964044,
-      10.852718194505604,
-      15.78577191928088,
-    ],
-    maxFNumber: 15.78577191928088,
+  focus: {
+    closeFocusM: 1.2,
+    keyframes: [0, 0.193, 0.375, 0.546, 0.707, 0.858, 1],
+    description:
+      "The factory sheet gives only the infinity setting. The model assumes that the whole lens moves forward. Its travel to 1.2 m is calculated.",
   },
 
+  gaps: {
+    "10": { label: "BF", values: [[52.176, 53.8367, 55.51, 57.1895, 58.8786, 60.5704, 62.269]] },
+  },
+
+  aperture: { nominalFNumber: 2.9, fStops: [2.9, 4, 5.6, 8, 11, 16], maxFNumber: 16 },
+
   projection: { kind: "rectilinear" },
-
-  sensorStack: { source: "unresolved", note: "No signed plate or generic stack added", profile: null },
-
-  layout: { scFill: 0.6, yScFill: 0.5 },
+  layout: { yScFill: 0.5 },
 } satisfies LensDataV2Input;
 
 export default LENS_DATA;
