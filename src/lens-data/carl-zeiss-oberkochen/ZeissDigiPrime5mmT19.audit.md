@@ -50,9 +50,9 @@ Table 6 was compared with the page image: 38 rows of radius and distance and 21 
 - Over the whole range the image stays within 0.008 mm of the plane. The largest value is the printed table's own 0.007 mm at infinity. The near rows do not carry that offset: at this focal length it would move the 0.5 m focus to about 0.53 m. The near rows are not marked as published and carry no certified conjugate.
 - **Image circle.** Not recorded: the patent prints no image height, and no published image circle was found. The 11 mm diagonal of the 2/3-inch format is reached.
 - **Glass names.** The patent names no glass. Its indices are not d-line values: they are the catalog curves evaluated at 587.0 nm. There all thirteen agree with the named glass within 0.000006, while at the d line (587.56 nm) they are 0.00001 to 0.00014 higher. The printed Abbe numbers equal the catalog values to 0.01 for ten glasses: N-LAF2, S-LAH58, S-FTM16, S-NPH2, S-TIM27, KZFSN5, S-LAH51, S-TIH4, N-LASF40 and S-LAM66. This identifies them by their numbers, not by a statement of the patent.
-- **Glasses without an exact match.** Three printed pairs fit in index but not in Abbe number:
+- **Glasses whose Abbe number differs from the label's.** Three printed pairs fit their label in index but not in Abbe number. For the second an exact glass exists and the label is kept by choice:
   - 1.54817 / 45.85 (L3, L4): S-TIL1 has 45.78. HOYA E-FEL1 has 45.82. The other DigiPrime that prints this pair uses the same name, S-TIL1.
-  - 1.49702 / 81.63 (L5, L17): S-FPL51 has 81.55. HIKARI J-FK01A has 81.64 and HOYA FCD1 81.61. The name S-FPL51 is kept, because it is exact for the 1.49702 / 81.54 glass of the other lenses in the patent.
+  - 1.49702 / 81.63 (L5, L17): S-FPL51 has 81.55. HIKARI J-FK01A (81.64) matches it exactly, and HOYA FCD1 has 81.61. The name S-FPL51 is kept, because it is exact for the 1.49702 / 81.54 glass of the other lenses in the patent.
   - 1.45601 / 90.34 (L15, L18, L19): S-FPL52 has 90.29. OHARA's earlier FPL52 has 90.32, still not the printed value.
 - **Prism glass.** The first block, 1.60863 / 46.44, is Schott BAF52 (1.60859 / 46.44), and the second, 1.51682 / 64.17, is N-BK7. Both agree at 587.0 nm within 0.000004. EBU Tech 3294 names BaF52 for the prism of 2/3-inch HDTV cameras and BK7 for the filters.
 
@@ -83,7 +83,7 @@ Sources for the product data: Zeiss data sheet of 09/10 (construction, close foc
 2026-12-24 rim, glass and data review:
 
 - Rims: the curve ends of surfaces 3, 9 and 20 were read again on Fig. 9 and lowered from 18.4, 9.1 and 8.7 mm to 18.3, 8.5 and 8.2 mm. The light changes by at most 0.7 points at any field and focus position (from 62.1% to 61.8% at 44°, corner unchanged at 43.9%). All other rims agree with the figure within 0.1 mm.
-- Glass: L11 is now KZFSN5 (was S-NBH5, 39.68), L14 is N-LASF40 with its own curve (was traced on NBFD10), and the first prism block is BAF52 (was traced on its Abbe number). The finding that the patent's indices belong to 587.0 nm is now stated for every glass, with the three pairs that have no exact match.
+- Glass: L11 is now KZFSN5 (was S-NBH5, 39.68), L14 is N-LASF40 with its own curve (was traced on NBFD10), and the first prism block is BAF52 (was traced on its Abbe number). The finding that the patent's indices belong to 587.0 nm is now stated for every glass, with the three pairs whose Abbe number differs from the label's.
 - Fit of the figure: the earlier statement of 0.075 mm RMS could not be reproduced. The value is about 0.2 mm.
 - C2: the analysis called its glass order the reverse of an ordinary negative achromat. It is the ordinary order, and the sentence was corrected.
 - Sources: the public address of the period data table was added.
