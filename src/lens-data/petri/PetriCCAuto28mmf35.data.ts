@@ -10,6 +10,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * -10.5098 mm. R14 = -78.68 in place of the printed -78.58 would close all three to 0.0001 mm. Nothing else shows that
  * the printed radius is wrong, so it stands, and the difference is recorded as an unresolved erratum. The image gap at
  * infinity is the printed back focus.
+ * Flints of that time contained lead, so SF5 uses the dispersion curve of Ohara's discontinued leaded PBM25.
  * The iris position is inferred. The sheet does not mark it. JP S44-23393 B, Petri's patent for a close sibling of this
  * design, places the iris between elements 2 and 3, and its Figure 2 draws it 0.95 mm ahead of element 3.
  * The sheet draws every curve out to the glass edge, so each semi-diameter is half the printed glass diameter, and the

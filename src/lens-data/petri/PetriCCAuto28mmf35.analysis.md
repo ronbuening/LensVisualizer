@@ -33,11 +33,11 @@ The rear group is a triplet of positive, negative and positive in which each pos
 stand in front of the flint negative L5, and L6 and L7 behind it.
 
 The iris stands ahead of the whole rear group. Petri described the idea in a Japanese patent for a close sibling of
-this lens, JP S44-23393 B, filed on 29 July 1966 and published on 4 October 1969 (inventor Kunio Shimada, 島田邦夫). In retrofocus lenses
-of the time the iris usually stood inside the rear group. The patent moves it forward for two reasons. The front
-elements can be smaller for the same corner light, and the diaphragm sits farther from the camera body, which eases
-the design of its automatic mechanism. The forward iris makes coma harder to correct. The patent answers with the two
-inner meniscus elements, L4 and L6, whose steeper faces point in opposite directions.
+this lens, JP S44-23393 B, filed on 29 July 1966 and published on 4 October 1969 (inventor Kunio Shimada, 島田邦夫).
+In retrofocus lenses of the time the iris usually stood inside the rear group. The patent moves it forward for two
+reasons. The front elements can be smaller for the same corner light, and the diaphragm sits farther from the camera
+body, which eases the design of its automatic mechanism. The forward iris makes coma harder to correct. The patent
+answers with the two inner meniscus elements, L4 and L6, whose steeper faces point in opposite directions.
 
 The sheet is not the patent's example. Most radii agree with the patent's to within half a percent after
 scaling, but the fifth, sixth and fourteenth differ.
@@ -78,12 +78,19 @@ catalog.
 | L7      | BK7               | S-BSL7    | 1.51633 | 64.1 |
 
 The patent prints the same indices to four decimals for the same seven positions, including 1.5163 for BK7 and not the
-better-known 1.5168. The sheet does not say who supplied the glass.
+better-known 1.5168. Its Abbe numbers, printed as whole numbers, also agree with the table. The sheet does not say who
+supplied the glass.
+
+The dispersion curves are those of the Ohara rows in the table. SF5 is a flint, and flints of that time contained lead.
+Its curve is therefore that of the leaded PBM25, which Ohara no longer makes. The later lead-free S-TIM25 has the same
+index and Abbe number but a slightly different curve in the violet. It would move the focus of the violet g line by
+0.015 mm.
 
 With these values the table gives a focal length of 28.791 mm, a back focus of 38.327 mm and a front focus of −10.517
-mm. The sheet prints 28.8, 38.3396 and −10.5098 mm. The differences are about 0.01 mm and lie within the rounding of the printed values. A last radius of −78.68 mm in
-place of the printed −78.58 mm would close all three to 0.0001 mm, which suggests a slip in copying one digit. The
-digit itself is clear on the sheet and no other source shows the value, so the model keeps −78.58 mm.
+mm. The sheet prints 28.8, 38.3396 and −10.5098 mm. The differences are about 0.01 mm and lie within the rounding of
+the printed values. A last radius of −78.68 mm in place of the printed −78.58 mm would close all three to 0.0001 mm,
+which suggests a slip in copying one digit. The digit itself is clear on the sheet and no other source shows the value,
+so the model keeps −78.58 mm.
 
 The weak flint L1 stands in front of the crown meniscus L2. The pair is far from the iris, where lateral color grows
 quickly, and the dispersion of the flint works against that of the meniscus.
@@ -107,7 +114,7 @@ ahead of L3. The spacings in that figure agree with the factory sheet to about 0
 position, which is therefore inferred for the production lens.
 
 At the 24 × 36 mm corner the principal ray enters at 36.7° from the axis, a full angle of 73.3°. The guide's 75°23′ is
-the angle of a distortion-free lens of exactly 28 mm. Distortion is about +1.0% at the corner.
+the angle of a distortion-free lens of exactly 28 mm. Distortion is about −1.0% near 26° and +1.0% at the corner.
 
 The printed clear diameters pass the full f/3.5 beam on the axis. About 80% of it passes at 20°, 65% at 31° and 22%
 at the corner. The front surface cuts one side of the corner beam and the front of L6 the other.

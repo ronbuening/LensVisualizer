@@ -33,13 +33,16 @@ The image gap at infinity is the printed 38.3396 mm, 0.012 mm behind the calcula
 above the table agrees with the spacings, with an RMS difference of 0.17 mm and a largest difference of 0.34 mm.
 
 The model reaches the 24 × 36 mm corner (21.63 mm) at 36.7°. The full f/3.5 beam passes on the axis, 80% at 20°, 65%
-at 31° and 22% at the corner. Distortion at the corner is about +1.0%.
+at 31° and 22% at the corner. Distortion is about −1.0% near 26° and +1.0% at the corner.
 
 ## Values Not Printed in the Factory Sheet
 
 - **Glass constants:** nd and νd are Ohara's catalog values for the printed names, rounded to five and one decimals.
-  The patent prints the same indices to four decimals. The Abbe numbers on the sheet's lens are not tested by its
-  printed results.
+  The patent prints the same indices to four decimals and the same Abbe numbers as whole numbers. The sheet's printed
+  results do not test the Abbe numbers.
+- **Dispersion:** the curves are those of the Ohara rows named in the data file. SF5 uses the discontinued leaded PBM25,
+  because flints of that time contained lead. In the model the g-line focus lies 0.096 mm ahead of the d-line focus.
+  With the lead-free S-TIM25 it would lie 0.081 mm ahead.
 - **Iris position:** 27.79 mm behind surface 4 and 0.95 mm ahead of surface 5, from Figure 2 of JP S44-23393 B. The
   spacings of that figure agree with the factory sheet to 0.12 mm RMS. The iris radius at f/3.5 is 5.95 mm, from the
   f-number.
@@ -69,6 +72,9 @@ about 0.125 does.
 - Glass constants now follow Ohara's catalog. The indices are unchanged, and the Abbe numbers of three glasses move by
   0.1.
 - Calculated focusing to 0.6 m was added. The first version stayed at infinity.
+- 2026-12-25 rim, glass and data review:
+  - The text now gives the distortion inside the field as well as at the corner, and the reason for the leaded SF5 curve.
+  - All printed clear and glass diameters were read again. No diameter changed.
 
 ## Remaining Questions
 
