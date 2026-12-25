@@ -47,7 +47,7 @@ The paraxial d-line focus lies 0.015 mm behind the printed image plane. The marg
 
 ## Values Not Printed in the Patent
 
-**Clear radii.** All are measured on Fig. 8, scaled by the printed 225.61 mm from S2 to the image, to about 0.2 mm. The figure ends the concave faces of S5, S7, S12 and S17 at 20.6, 16.9, 12.9 and 9.5 mm and continues them square to the axis up to the element's edge at 30.0, 20.75, 15.8 and 12.1 mm. These flat rings are read to about 0.3 mm. S17 is the least certain: its curve can be read as ending anywhere from 9.4 to 10.4 mm. The 30 lens vertices in Fig. 8 lie within 0.22 mm RMS of the table, with the largest difference, 0.47 mm, at S2.
+**Clear radii.** All are measured on Fig. 8, scaled by the printed 225.61 mm from S2 to the image, to about 0.2 mm. The figure ends the concave faces of S5, S7, S12 and S17 at 20.6, 16.9, 12.9 and 9.5 mm and continues them square to the axis up to the element's edge at 30.0, 20.75, 15.8 and 12.1 mm. These flat rings are read to about 0.3 mm. S17 is the least certain: its curve can be read as ending anywhere from 9.4 to 10.4 mm. Thirty of the 32 lens vertices in Fig. 8 lie within 0.22 mm RMS of the table, with the largest difference, 0.47 mm, at S2.
 
 **Iris.** Its place is printed. Its radius, 9.98 mm, is calculated from the paraxial f/1.5 beam. An exactly traced f/1.5 marginal ray crosses the iris plane at 10.39 mm, and Fig. 8 draws the inner ends of the iris marks at 10.3 mm. With 9.98 mm the exactly traced axial beam is f/1.56, 4% slower than the nominal value.
 
@@ -82,7 +82,7 @@ No Zeiss section of the 7 mm was found. The only one known in the series shows t
 - **Flat air surfaces.** The seven flat surfaces with air on both sides were kept as separate surfaces. They are now merged into the adjacent air.
 - **Clear radii.** The earlier radii were estimates and disagreed with Fig. 8, for example 23.5 mm against 16.9 mm at S7 and 16 mm against 9.5 mm at S17. All are replaced by readings from the figure, with four flat rings.
 - **Focus.** The lens was modeled at infinity only. It now focuses to 0.5 m with the calculated rows above.
-- **Glass.** Eleven catalog names supply the dispersion curves of 17 elements. The printed indices and Abbe numbers are unchanged. The differences below are catalog minus patent. L1 and the first prism block have no catalog match within 0.0001 in nd and 0.15 in νd and use the printed Abbe number instead.
+- **Glass.** Eleven catalog names supply the dispersion curves of 17 elements. The printed indices and Abbe numbers are unchanged. The differences below are catalog minus patent. L1 and the first prism block use the printed Abbe number instead: L1 matches Schott N-LAK10 (1.72003 / 50.62), for which the glass data has no dispersion curve, and the prism block has no match within 0.0001 in nd and 0.15 in νd.
 - **Metadata.** The name, the B4 mount, the 2/3-inch format, the 11 mm image circle, the field, the closest distance and the patent parties are set.
 
 | Elements                      | Catalog glass     |      Δnd |   Δνd |

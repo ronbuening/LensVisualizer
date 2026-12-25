@@ -14,7 +14,7 @@
 
 The DigiPrimes are prime lenses for cameras with three 2/3-inch sensors behind a color-separation prism. The first six focal lengths were 5, 7, 10, 14, 20 and 40 mm, and their first deliveries were announced for the IBC 2002 show. [TV Technology, 27 August 2002](https://www.tvtechnology.com/news/band-pro-presents-digiprime-lenses)
 
-The patent describes a series of six lenses with these focal lengths, and Zeiss's own data (element and group counts, field angles, apertures) agree with the example for each. No Zeiss document names the patent. Example 5 is the 7 mm lens:
+The patent describes a series of six lenses with these focal lengths, and Zeiss's own data (element and group counts, field angles, apertures) agree with the example for each. No Zeiss document found names the patent. Example 5 agrees with the 7 mm on these points:
 
 1. **Focal length.** The patent prints 7.05 mm, and the printed table calculates to 7.053 mm.
 2. **Construction.** Table 5 has 18 lenses in 14 air-separated groups. Zeiss lists 18 / 14 for the 7 mm, and no other lens of the series has that count.
@@ -32,7 +32,7 @@ The patent describes a series of six lenses with these focal lengths, and Zeiss'
 
 A distortion-free lens of the same focal length would cover 75.9° on the diagonal, so the agreement includes the lens's own small barrel distortion. No Zeiss section drawing of the 7 mm was found. Only the 40 mm has one to compare. [Zeiss data sheet, September 2010](https://imagecraftproductions.com/wp-content/uploads/Carl_Zeiss_DigiPrime_and_DigiZoom.pdf) · [EBU Tech 3294, §2.2](https://tech.ebu.ch/docs/tech/tech3294.pdf)
 
-The data sheet also gives a 95 mm front diameter and a weight of 1,550 g, and names B4-mount cameras. Zeiss rates the lens by the light it transmits, and its marked range runs from T1.6 to T16, while this page uses the geometric f-number, f/1.5. That figure comes from an early DigiPrime data table, which lists the 7 mm as a "Distagon 1.5". The table was seen as a page of a 2006 PDF for which no public address was found. The patent prints no f-number, but the axial beam drawn in Fig. 8 has the width of an f/1.5 beam. [Zeiss data sheet, September 2010](https://imagecraftproductions.com/wp-content/uploads/Carl_Zeiss_DigiPrime_and_DigiZoom.pdf) · [Cine Lens Wiki, 7 mm](https://www.cinelenswiki.com/lens:zeissdigiprime_7mm_t1.6)
+The data sheet also gives a 95 mm front diameter and a weight of 1,550 g, and names B4-mount cameras. [ProVideo Coalition's review of the series](https://www.provideocoalition.com/zeiss-digiprime-lenses-are-these-lenses-right-for-you/) lists a nine-blade iris. No filter size was found. Zeiss rates the lens by the light it transmits, and its marked range runs from T1.6 to T16, while this page uses the geometric f-number, f/1.5. That figure comes from an early DigiPrime data table, which lists the 7 mm as a "Distagon 1.5". The table was seen as a page of a 2006 PDF for which no public address was found. The patent prints no f-number, but the axial beam drawn in Fig. 8 has the width of an f/1.5 beam. [Zeiss data sheet, September 2010](https://imagecraftproductions.com/wp-content/uploads/Carl_Zeiss_DigiPrime_and_DigiZoom.pdf) · [Cine Lens Wiki, 7 mm](https://www.cinelenswiki.com/lens:zeissdigiprime_7mm_t1.6)
 
 ## Optical Architecture
 
@@ -54,7 +54,7 @@ The roles below are read from the prescription, except where a paragraph of the 
 
 ### L1 · Positive Meniscus
 
-nd = 1.72007, νd = 50.62. Glass: no exact catalog match. f = +299.24 mm.
+nd = 1.72007, νd = 50.62. Glass: N-LAK10 (Schott equivalent). f = +299.24 mm.
 
 The front element is by far the widest, 77 mm across its clear faces, and nearly flat behind. Its weak positive power ahead of the negative menisci works against their barrel distortion.
 
@@ -147,7 +147,7 @@ The table prints nd and νd and names no glasses. The names below are catalog eq
 | Glass             |      nd |    νd | Used in                       | Purpose                              |
 | ----------------- | ------: | ----: | ----------------------------- | ------------------------------------ |
 | S-FPL51 (OHARA)   | 1.49702 | 81.54 | L2, L5, L6, L8, L16, L17, L18 | Fluor crown with abnormal dispersion |
-| No exact match    | 1.72007 | 50.62 | L1                            | Lanthanum crown front element        |
+| N-LAK10 (Schott)  | 1.72007 | 50.62 | L1                            | Lanthanum crown front element        |
 | S-NPH1 (OHARA)    | 1.80819 | 22.76 | L3                            | Dense flint against L4               |
 | SF1 (Schott)      | 1.71743 | 29.51 | L4                            | Positive flint of the front group    |
 | K7 (Sumita)       | 1.51115 | 60.41 | L7                            | Positive crown of the focus group    |
@@ -159,7 +159,7 @@ The table prints nd and νd and names no glasses. The names below are catalog eq
 | N-FK5 (Schott)    | 1.48751 | 70.40 | L14                           | Low-dispersion crown                 |
 | S-LAM66 (OHARA)   | 1.80106 | 34.97 | L15                           | High-index negative partner of L16   |
 
-The patent identifies the 1.49702 glass as a fluor crown with abnormal dispersion (¶0065), and seven of the 18 elements use it. In the focus group and L2 it is the glass of negative elements. In the rear group it is the glass of positive ones. For L1 the nearest catalog glasses, LAC10 (HOYA) and K-LaK10 (Sumita), agree in index but are about 0.3 lower in νd, so its color behavior is estimated from the printed Abbe number.
+The patent identifies the 1.49702 glass as a fluor crown with abnormal dispersion (¶0065), and seven of the 18 elements use it. In the focus group and L2 it is the glass of negative elements. In the rear group it is the glass of positive ones. L1 matches [N-LAK10](https://us.shop.schott.com/advanced-optics/en/Optical-Glass/N-LAK10/c/glass-N-LAK10) (1.72003 / 50.62). The glass data behind this page has no dispersion curve for it, so its color behavior is estimated from the printed Abbe number. The values of L12 are those of Schott's N-LASF41 (1.83501 / 43.13), for which HOYA's TAFD5 stands in.
 
 ## Focus Mechanism
 
