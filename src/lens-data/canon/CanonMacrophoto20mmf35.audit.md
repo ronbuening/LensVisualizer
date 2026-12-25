@@ -18,10 +18,10 @@ The patent does not name the spectral line. All four glass pairs agree with d-li
 | ------- | ------------------ | ---: | ---: |
 | L1 | Ohara S-LAH66 | −0.000001 | 0.00 |
 | L2 | Ohara S-FTM16 | +0.000001 | +0.01 |
-| L3 | Ohara S-TIM8 | −0.000001 | +0.04 |
+| L3 | Ohara PBM8 | −0.000002 | +0.01 |
 | L4 | Ohara S-LAL14 | −0.000003 | +0.03 |
 
-S-TIM8 is a lead-free glass. Ohara's discontinued leaded PBM8 (1.59551 / 39.21) fits the printed pair equally well, with a partial dispersion θgF of 0.5770 instead of 0.5804. With PBM8 the g-line focus at 5× would lie 0.20 mm ahead of the d-line focus at the film, instead of 0.13 mm.
+PBM8 (1.59551 / 39.21) is a discontinued lead flint, chosen to suit a design of 1978. Its lead-free successor S-TIM8 fits the printed pair as well but has a partial dispersion θgF of 0.5804 instead of 0.5770. With PBM8 the g-line focus at 5× lies 0.20 mm ahead of the d-line focus at the film. With S-TIM8 it would be 0.13 mm.
 
 ## First-Order Check
 
@@ -73,7 +73,7 @@ The seven surface positions agree to 0.14 mm RMS and 0.24 mm at worst. The drawi
 
 - Figure 1 and all 18 ray-fan ends were measured again. The outlines came out at 4.06, 3.32 and 4.05 mm, the end of the curve on the front of L3 at 2.56 mm, and the clear openings at 2.42 and 2.27 mm. No rim changed.
 - The image circle is now recorded from the patent's plotted image height.
-- The effect of the lead-free glass used for L3 is stated.
+- L3 now uses the dispersion curve of Ohara PBM8, a lead flint of the period, in place of the lead-free S-TIM8.
 
 ## Remaining Questions
 

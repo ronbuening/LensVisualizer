@@ -76,7 +76,7 @@ const LENS_DATA = {
       nd: 1.59551,
       vd: 39.2,
       focalLengthMm: -6.58,
-      glass: "S-TIM8 (OHARA catalog equivalent; production supplier unspecified)",
+      glass: "PBM8 (OHARA catalog equivalent; production supplier unspecified)",
       role: "Thick negative element behind the iris that flattens the field and balances spherical aberration.",
     },
     {

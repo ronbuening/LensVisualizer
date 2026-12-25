@@ -41,7 +41,7 @@ The positive element has the higher index, so the index falls by 0.18 across the
 
 ### L3 — Biconcave Negative
 
-L3 has nd = 1.59551, νd = 39.2 and f = −6.58 mm (Ohara S-TIM8). It is the only strong negative element and is 3.03 mm thick. Its two faces contribute −0.0895 mm⁻¹ to the Petzval sum, against +0.0974 mm⁻¹ from the other surfaces. The remainder is only +0.0079 mm⁻¹, a Petzval radius of 127 mm.
+L3 has nd = 1.59551, νd = 39.2 and f = −6.58 mm (Ohara PBM8). It is the only strong negative element and is 3.03 mm thick. Its two faces contribute −0.0895 mm⁻¹ to the Petzval sum, against +0.0974 mm⁻¹ from the other surfaces. The remainder is only +0.0079 mm⁻¹, a Petzval radius of 127 mm.
 
 ### L4 — Biconvex Positive
 
@@ -49,9 +49,9 @@ L4 has nd = 1.69680, νd = 55.5 and f = +11.74 mm (Ohara S-LAL14). Its film-side
 
 ## Glass Selection
 
-The two positive elements use high-index lanthanum glasses, and the two negative elements use flints of lower index. This pairing keeps the Petzval sum small. The patent prints an index and an Abbe number for each glass without naming the spectral line. All four pairs agree with d-line catalog values to within 0.04 in Abbe number, so they are read as d-line data. The catalog equivalents supply estimated dispersion curves; the patent has no color plots to compare them with.
+The two positive elements use high-index lanthanum glasses, and the two negative elements use flints of lower index. This pairing keeps the Petzval sum small. The patent prints an index and an Abbe number for each glass without naming the spectral line. All four pairs agree with d-line catalog values to within 0.03 in Abbe number, so they are read as d-line data. The catalog equivalents supply estimated dispersion curves; the patent has no color plots to compare them with.
 
-S-TIM8 is a present-day lead-free glass. The leaded flints of 1978 with the same index and Abbe number had a slightly lower blue partial dispersion. At 5× that difference moves the violet g-line focus by about 0.07 mm at the film, which is negligible in an f/21 light cone.
+PBM8 is a discontinued lead flint. It is used for L3 because the patent dates from 1978, when flints of this kind contained lead. Today's lead-free glass with the same index and Abbe number, Ohara S-TIM8, disperses blue light slightly differently. At 5× the choice moves the violet g-line focus by about 0.07 mm at the film, which is negligible in an f/21 light cone.
 
 ## Focus Mechanism
 
