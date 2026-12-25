@@ -10,7 +10,7 @@
 
 The sheet names the lens directly, so the link between prescription and product is strong. It is the second of two optical
 designs sold as Prakticar 1.4/50. Marco Kröger, who published the sheet from Benedix's papers, states that variant 23 went
-into the second version in exactly this form. The factory's section drawing of the lens, headed "Ausführung ab 9/84"
+into the second version in exactly this form. The factory's section drawing of the lens, marked "Ausführung ab 9/84"
 (version from September 1984), confirms it independently. With one common scale, its thirteen drawn lens vertices agree with
 the sheet to 0.10 mm RMS, and its drawn radii are within about 6% of the sheet's. The patent example that represents the
 first version on this site misses the same drawing by 0.20 mm RMS.

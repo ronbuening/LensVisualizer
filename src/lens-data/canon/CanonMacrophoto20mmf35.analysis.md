@@ -37,7 +37,7 @@ The focal lengths below are for the individual elements in air. The glass names 
 
 L1 is biconvex with nd = 1.77250, νd = 49.6 and f = +6.11 mm (Ohara S-LAH66). At 3.91 mm it is the thickest element. L2 is biconcave with nd = 1.59270, νd = 35.3 and f = −11.21 mm (Ohara S-FTM16). Together they form a doublet of +11.18 mm.
 
-The positive element has the higher index, so the index falls by 0.18 across the cemented face. That face therefore adds a little converging power while the difference in dispersion offsets part of the axial color. The rear face of L2 is almost flat, with a radius of 96.4 mm.
+The positive element has the higher index, so the index falls by 0.18 across the cemented face. That face therefore adds converging power, about a third as much as the front face, while the difference in dispersion offsets part of the axial color. The rear face of L2 is almost flat, with a radius of 96.4 mm.
 
 ### L3 — Biconcave Negative
 
@@ -71,7 +71,7 @@ The slider runs opposite to an ordinary lens. The longest distance from subject 
 
 ## Diaphragm and Vignetting
 
-The patent's figure and table omit the iris, but its aberration plots locate it. With the iris between the doublet and L3, the calculated spherical aberration at the film reaches −0.69, −0.97 and −5.3 mm at 4×, 5× and 15×. The plots read about −0.7, −1.0 and −5.3 mm. An iris between L3 and L4 cannot reproduce the 15× curve. Canon's section also draws the blades between the doublet and L3. The model uses the middle of that space.
+The patent's figure and table omit the iris, but its aberration plots locate it. With the iris between the doublet and L3, the calculated spherical aberration at the film reaches −0.70, −0.98 and −5.3 mm at 4×, 5× and 15×. The plots read about −0.7, −1.0 and −5.3 mm. An iris between L3 and L4 cannot reproduce the 15× curve. Canon's section also draws the blades between the doublet and L3. The model uses the middle of that space.
 
 The patent's ray-fan plots stop where the beam is cut off. Traced back through the lens, their ends give clear openings of 2.42 mm radius on the front face and 2.27 mm on the rear face of L3. Both are well inside the drawn glass. Wide open, the extreme corner receives about 56% of the full beam at 4×, 65% at 5× and 86% at 10.72×. Stopping down reduces the difference.
 

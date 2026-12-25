@@ -32,9 +32,9 @@ PBM8 (1.59551 / 39.21) is a discontinued lead flint, chosen to suit a design of 
 | Largest plotted image height    |                  21.64 mm |   21.64 mm reached |
 | Reference magnification         |                        5× |                 5× |
 | First to last vertex            |                12.6576 mm |         12.6576 mm |
-| Spherical aberration, 4×        |        About −0.7 at peak | −0.69 mm at peak |
-| Spherical aberration, 5×        |        About −1.0 at peak | −0.97 mm at peak |
-| Spherical aberration, 15×       |        About −5.3 at peak | −5.26 mm at peak |
+| Spherical aberration, 4×        |        About −0.7 at peak | −0.70 mm at peak |
+| Spherical aberration, 5×        |        About −1.0 at peak | −0.98 mm at peak |
+| Spherical aberration, 15×       |        About −5.3 at peak | −5.30 mm at peak |
 
 The aberrations are measured along the axis at the film. They also confirm two readings of the patent. With the lens reversed, the 5× value at full aperture would be near +6.8 mm, where the plot returns to about zero. With f/3.5 taken as the value for a distant subject, all three plotted curves are reproduced.
 
