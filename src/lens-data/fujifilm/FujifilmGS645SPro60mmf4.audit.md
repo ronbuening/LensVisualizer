@@ -1,47 +1,80 @@
-# Fujifilm GS645S Professional Wide60 — US5548447A E6 / Claim 8
+# FUJIFILM EBC FUJINON W 60mm f/4 (Fujifilm GS645S Professional Wide60) — Audit Log
 
-PROVISIONALLY QUALIFIED: source-associated, reference d-line, infinity only. This version closes the prior source-review gate using the genuinely new parent independent Figure 12 addendum and its worker-verified receipt/replay. It does not establish an exact production prescription, supplier glass or photopic parity. No optical alteration was made on promotion.
+## Source
 
-## Canonical pair and frozen identity
+[US 5,548,447](https://patents.google.com/patent/US5548447A/en), "Photographic Lens System", Nobuaki Toyama, Fuji Photo Optical Co., Ltd. Priority JP 6-059060 of March 29, 1994, filed March 28, 1995, granted August 20, 1996. The lens is Example 6: Table VI (columns 9 and 10), Figs. 11 and 12 (sheet 6), and Claim 8 (column 14), which prints the table a second time. The Japanese members are JP H07-270681 A (October 20, 1995) and [JP 3045634 B2](https://patents.google.com/patent/JP3045634B2/en) (May 29, 2000).
 
-The only canonical integration pair in this archive is GS645S_E6.data.ts and GS645S_E6.import.json. The TS and JSON are semantically identical; hashes are in QUALIFICATION_SUMMARY.json and SHA256SUMS. The original frozen diagnostic exactly matches the addendum's diagnostic. Canonical elements, surfaces, aperture, focus, projection and sensor-stack declarations are identical to that frozen diagnostic; key, title, subtitle and catalog disclosures/mount metadata alone changed. Runtime z, image plane, stop and zero-trim result are unchanged. The previous immutable HOLD checkpoint 1ULkj1iM8RMGvedcKrB8LUX6h4pQdrM3f remains intact and is superseded in disposition, not overwritten.
+The patent prints f = 100.00, F = 4.00 and L = 109.63. Every length is multiplied by 0.6. Radii are rounded to four decimals.
 
-## Source gate and attribution
+## Transcription Check
 
-Exact numbered attribution is parent-reported Photons to Photos E6. Claim 8 provides the direct same-original correction witness to three body Table VI signs: normalized R3=-461.081, R11=-22.676, R13=+1580.834. The parent verified the original complete facsimile. Worker independently read indexed Claim 8 text in the first pass and received/inspected this addendum's original Figure 11/12 page render, not the full original PDF.
+The 14 radii, 13 spacings (two of them the zero spacings of the cemented faces), seven indices and seven Abbe numbers were compared with the page images of Table VI and Claim 8. After the scale factor, all agree with Claim 8. Table VI differs from Claim 8 only in the signs of R3, R11 and R13.
 
-The 1984 brochure is primary production evidence for 7/5, 60mm f/4, native 56x42.5mm frame, about60-degree field and fixed-camera identity. Parent measured ten held-out axial landmarks with endpoint-only registration: RMS1.338 pixels (~0.106mm), maximum2.556 pixels (~0.202mm), with same-scale twelve-surface contour agreement. That OEM measurement and full original brochure inspection are PARENT checks, not worker remeasurements. The patent's March1994 priority postdates the December1984 camera brochure by approximately ten years. These support a provisional comparative geometry association, not a claim of exact factory glass, dimensions or historical identity. Existing main GA645 Example1 is distinct 7/6 and was not changed.
+The file counts each cemented face once, as Fig. 11 does. Surface 2 is R2/R3 of the table, surfaces 3 to 10 are R4 to R11, surface 11 is R12/R13 and surface 12 is R14.
 
-New Figure12 addendum supplies original plot pixels, independent 3D sphere/Snell source_compare.py, an overlay and frozen diagnostic. Worker verified all91,205 bytes, CRC and all six payload hashes; visually inspected the supplied original page and overplot, then ran the parent script and obtained byte-identical numerical output. The script is parent-authored independent numerical evidence; worker's separate independent.py/independent-qualified.py ray verifier was developed from the earlier independent analytic sphere/normal/Snell replay.
+## First-Order Check
 
-At pupil0.01/.25/.5/.75/1, source LSA was approximately0/-.04/-.20/-.30/+.20 normalized vs modeled+.0412/-.0312/-.1943/-.2470/+.3201. Model source sign/shape agrees; marginal discrepancy about+.12 normalized, or+.072mm native, remains. Source wavelength and pupil-normalization conventions are not stated. This is approximate trend corroboration, not numerical equivalence or a discrepancy removed by refocus. At30.4-degree field source T/S about-.60/+.89 normalized vs model-.5957/+.9448; distortion roughly-.63% vs model-.709%, with approximately0.1 percentage-point mid-field difference. The source's gross T/S reversal and distortion trend agree. No radius, index, spacing, aperture or plane was fitted to the curves or overlay.
+| Quantity | Patent, f = 100 | Calculated, f = 100 | At 60 mm |
+| -------- | --------------: | ------------------: | -------: |
+| Focal length | 100.00 | 100.049 | 60.030 mm |
+| Overall length to the image | 109.63 | 109.671 | 65.778 mm (printed length × 0.6) |
+| Last surface to the image | 62.24 (length less spacings) | 62.281 | 37.344 mm used, 37.369 mm calculated |
+| f-number | 4.00 | 4.00 | 4.00 |
+| f/f4 | 2.32 | 2.318 | — |
+| f/f5 | 0.96 | 0.963 | — |
+| f/f67 | −0.93 | −0.932 | — |
+| (R6 − R7)/(R6 + R7) | −0.20 | −0.205 | — |
+| (R10 − R11)/(R10 + R11) | 0.16 | 0.161 | — |
+| (R11 − R14)/(R11 + R14) | −0.35 | −0.351 | — |
 
-## Signed optical scope
+The image plane follows the printed length. It lies 0.025 mm in front of the calculated paraxial focus, which is table rounding and about 1.3 depths of focus (2λN²) at f/4.
 
-Uniform scale0.6, seven spherical elements in five components. Both cemented contacts are consolidated without reconstructing an air gap. Signed Nd/Vd retained with no named-glass or melt substitutions. Powered span28.434mm; signed image distance37.344mm after last surface; first vertex to film65.778mm equals109.63x0.6.
+Fig. 12 is reproduced at 30.4° and f = 100: sagittal focus +0.95 against about +0.9 plotted, tangential −0.60 against about −0.6, distortion −0.71% against about −0.63%. On the axis the traced curve reaches −0.26 near 0.7 of the aperture and +0.37 at its edge; the plot shows about −0.3 and +0.2.
 
-Independent reference matrix EFL60.0296324516mm, paraxial BFL37.3688172667mm, residual+24.8172667micron against the retained signed plane. No image-plane correction or paraxial best-focus registration. Source Figure12 labels30.4-degree half-field while body/claim header prints68.8-degree full field. The discrepancy remains explicit; no forced68.8-degree or marketing-field reinterpretation.
+A check of the surface geometry finds no edge-thickness or overlap error. All clear heights pass the f/4 axial beam, and the principal ray reaches the 34.85 mm half-diagonal of the 6 × 4.5 cm format at 30.3° without obstruction, at infinity and at 1 m. At that angle 49.5% of the on-axis beam passes at f/4.
 
-Iris location is qualitative in the source D8 space. Numerical midpoint split3.24+3.24mm and estimated radius5.564701474mm give paraxialf/4. Rim radii11.93/6.56/9.08/12.18/9.58mm are conservative geometry-derived clear-radius hypotheses, not production measurements. Circular iris approximation and smaller simulated aperture settings do not establish factory blade shape or minimum aperture. Native marginal image sine f-number4.05144 differs from paraxial4, separately reported. No finite focus law, OEM1m travel, extra sensor stack or calibrated chromatic scope is enabled or claimed.
+## Values Not Printed in the Patent
 
-## Current main and numerical gates
+- **Iris:** 3.24 mm behind surface 7, midway in the 6.48 mm space. Fig. 11 draws the diaphragm at the middle of d8. Its radius, 5.565 mm, follows from f/4.
+- **Clear heights:** read from the section in Fuji's brochure OP1-293E (December 1984), p. 2, with a reading error of about 0.05 mm. S1 and S2 10.2, S3 8.4, S4 6.8, S5 7.5, S6 and S7 7.1, S8 to S10 7.45, S11 and S12 11.0 mm.
+- **Cemented faces:** each takes the taller edge of its pair. The brochure draws L2 at 9.0 mm and L6 at 9.25 mm, lower than L1 (10.2) and L7 (11.0).
+- **Lands:** S3 carries a flat land from 8.4 to 9.0 mm and S10 one from 7.45 to 8.1 mm. The rounded or bevelled corners beyond them are not drawn.
+- **S3 and S4:** the brochure draws L2 and L3 touching at a height of 6.9 to 7.0 mm. S4 stops at 6.8 mm, a small trim for clearance. The two curves then use 96.8% of the 1.374 mm axial gap, so `gapSagFrac` is 0.97; 0.96 fails the geometry check.
+- **Fig. 11 as a cross-check:** it is drawn by hand, with elements 0.3 to 0.8 mm lower than the brochure's (L1 and L2 9.6, L3 6.9, L4 6.3, L5 6.7, L6 9.0, L7 10.3 mm).
+- **Near focus:** the patent prints infinity only and names no focusing group. The rows for 2.76, 1.44 and 1.00 m are calculated on the assumption that the whole lens moves. The last gap is 37.344, 38.7101, 40.0887 and 41.4732 mm. Each row keeps the 0.025 mm offset of the infinity row. The largest focus error between rows is 0.016 mm, and the magnification at 1 m is −0.069. No row is marked as published.
+- **Glass names:** the patent names none. All seven printed pairs match a d-line catalogue glass within 0.00002 in index and 0.15 in Abbe number, and none matches an e-line pair within that window. LAC14, E-FD15, E-FEL2, BAFD1, E-FL5 and BAF10 are HOYA glasses; N-SK10 (1.62278 / 56.98) is Schott's. They supply dispersion curves and do not identify the glass maker.
 
-Main758e4accb84ddb378d077e3e4ec0a1eadf0d9717 and all27 open-PR heads are freshly unchanged. Complete cached479 PR filenames remain current. Earlier check covered1,388 main lens modules and298 available archives/76,933 members; no E6 radius fingerprint or prior GS645S delivery found. Coverage limits for dynamic/nested remote history and one malformed old ZIP remain. The worker's own prior diagnostic is not a prior integration/delivery or a second slot.
+## Product Identification
 
-Current canonical draft and native geometry pass at unchanged default90% gap-sag guard. No increased allowance, overlap or render trim. Independent1,001-point radial clearance: minimum air0.138026422mm, glass0.050816043mm; maximum slope48.7852degrees. Canonical runtime geometry exactly equals the frozen checked geometry.
+The link is strong by geometry. The axial positions of the 12 glass surfaces of each example were fitted to the brochure section with only scale and position free. Differences at 60 mm scale:
 
-Canonical native trace rerun:13 image heights across the full56x42.5mm frame atf/4 andf/11; all26 chiefs pass. True corner requires30.5341degrees, slightly beyond the rounded source30.4-degree label, and was independently traced. All4,486 accepted rays agree with independent sphere/plane Snell replay (max position error3.55e-14mm; direction1.11e-15), and all662 rejected samples are physically outside inferred caps. No aiming failures remain among the checked fields. Pupil counts are conditional geometric diagnostics, not photographic illumination. Cornerf/4 admits67/198 sampled rays;f/11 admits173/198. No crop or optical tuning was used to improve those counts.
+| Example | rms | Largest | Elements / groups |
+| ------- | --: | ------: | ----------------- |
+| 1 | 0.77 mm | 1.83 mm | 7 / 6 |
+| 2 | 0.79 mm | 2.00 mm | 7 / 6 |
+| 3 | 0.63 mm | 1.25 mm | 7 / 6 |
+| 4 | 0.79 mm | 2.07 mm | 7 / 6 |
+| 5 | 1.12 mm | 2.16 mm | 7 / 6 |
+| 6 | 0.043 mm | 0.075 mm | 7 / 5 |
 
-Nine current canonical reference-d-line diffraction MTF cases at apertures4/8/11 and image fractions0/.5/1 converge at grids32–128, max256, at the signed design plane. The result is for inferred circular aperture/rims, unit-amplitude scalar diffraction and reference wavelength, not measured production MTF or calibrated photopic quality. No comparison benchmark was used to fit it.
+With the full curves included, Example 6 agrees to 0.047 mm rms and the others to 0.57 to 1.00 mm. The drawing's vertical scale is 1.1% smaller than its axial scale.
 
-Strict TypeScript passes. Current unchanged-main scoped regression receipt:150 tests in four files pass (Builder model and element model, buildLens, diffraction MTF). After promotion the exact canonical pair passes native validation/runtime identity, independent trace and MTF reruns. Both actual Desktop1440 and Compact390 Builder canonical import, aperture operation, disabled finite focus, exact JSON export and reload pass. Saved new canonical screenshots and exported receipts are included. Prior receipts are identified where reused; no all-repository test claim.
+No document connects the two by name. The patent mentions no camera, and its priority date is ten years after the camera: the patent was filed ten years after the camera and matches the section in Fuji's 1984 brochure. It is not evidence for the origin of the lens. A limited search found no earlier Fuji publication of this prescription.
 
-## Private source custody and parent aggregation
+The brochure and the owner's manual give EBC Fujinon W 60 mm f/4, seven elements in five components, 60°, 49 mm filters and focusing from 1 m; the brochure gives a 56 × 42.5 mm picture. The manual's depth-of-field table (p. 18) runs from f/4 to f/22. The page for the Fujifilm GA645 Professional 60mm f/4 uses Example 1 of the same patent, a different lens with seven elements in six groups.
 
-The complete original source packet is NOT embedded in this worker archive. Its provider metadata matches parent verification; full bytes/member hashes remain parent custody:
-- Original packet1HIRY2nVLRinICpJNYRRSCagN32lmgiyo;18,118,903bytes;18members/17payloads;SHA256388951a17512aad2a7a0e7023520825854909ebb4cabdb8abb14fd8cb3badbb3.
-- New addendum1EoFmamH4uBucmW8siZ0yt8fWZZhN6Zmh;91,205bytes;7members/6payloads;SHA256ec89db80bd82969cdbc06fafdd41bbdd858c17bf54b0798c088cb30cf06b5347. All seven addendum members are included here flattened with SOURCE_ prefixes, plus its intact ZIP hash receipt.
+## Corrections, 2026-12-24
 
-Final parent aggregation must retain the original verified source packet, this addendum, and the qualified checkpoint together. The original receipt-processing error and publicPDF403s are historical, not a renewed action or an optical failure; those routes were not retried. The new independently received addendum supplies the missing plot review and parent-certified OEM comparison without claiming the absent full packet is embedded here.
+- **Signs of three radii (`source.errata`).** Table VI prints R3 = +461.081, R11 = +22.676 and R13 = −1580.834. The file uses −461.081, −22.676 and +1580.834 (surfaces 2, 10 and 11, × 0.6). Evidence: Claim 8 prints these values; the text calls L2 and L6 biconcave and L7 biconvex and both pairs cemented; the stated focal length of 100.00 is reproduced (100.05). One wrong sign alone gives 81.68 (R3), 25.23 (R11) or 105.30 (R13); all three as printed give 25.90.
+- **Full field.** Printed 68.8° in Table VI and Claim 8, applied 60.8°. Evidence: Fig. 12 is labelled 30.4°, and its astigmatism and distortion are reproduced at that angle; the description gives 59° to 60° and the Japanese patent 59° to 61° for all six examples; 60 mm × tan 30.4° is 35.2 mm, the half-diagonal of the 56 × 42.5 mm picture. The errata record covers surface values only, so this correction is recorded here, in the file header and in the analysis.
+- **Clear heights.** The earlier values (11.93, 6.56, 9.08, 12.18 and 9.58 mm) were estimates, up to 4.7 mm from the brochure's section. They were replaced by the readings above.
+- **Focus.** The earlier model had infinity focus only. The calculated near rows to 1 m were added.
+- **Glass names and description.** Catalogue names were added for all seven elements, together with element roles and focal lengths, and the name, subtitle and specification lines were rewritten.
 
-Standing hold: no public edit, commit, PR, merge, deployment, package delivery or sharing/ACL change. Owner-only private staging only. Exactly one provisional source-associated infinity design is qualified; no finite, factory-equivalence, full-spectrum or photometric calibration is implied.
+## Remaining Questions
+
+- Whether the whole lens of the GS645S moves in focusing is not confirmed by any source read.
+- The number of diaphragm blades was not found.
+- Sources disagree on the month of introduction in 1984: March (Photo Thinking) or October (Wikipedia).
+- The patent does not say why Example 6 is included. It is the only example for which the patent does not claim conditions (7) and (8). Claim 1 also asks for a first element with a concave rear face, which its biconvex L1 does not have.
+- Claim 1 prints the upper limit of condition (3) as 0.065; the front page and the description print 0.65. Example 6 (−0.93) meets either.
