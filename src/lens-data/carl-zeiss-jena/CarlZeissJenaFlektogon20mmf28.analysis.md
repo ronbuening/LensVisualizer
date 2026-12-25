@@ -35,8 +35,8 @@ has not been published in the sources cited here, and the glass length on the ra
 than the table's 52.43 mm. The prescription is therefore a very close relative of the factory calculation, not a copy
 of it.
 
-The lens was made in series from September 1976 to 1991, about 64,000 with the M42 thread and about 8,800 with the
-Praktica B bayonet. The bayonet version was sold as the Prakticar 2.8/20. [Production
+Series production began in September 1976. Kröger estimates that about 64,000 lenses with the M42 thread and about 8,800
+with the Praktica B bayonet were made by 1991. The bayonet version was sold as the Prakticar 2.8/20. [Production
 history](https://zeissikonveb.de/start/objektive/wechselobjektive-1970er/carl-zeiss-jena/flektogon-2-8-20.html). The
 older Flektogon 20mm f/4 is a different design with ten elements in six groups.
 
