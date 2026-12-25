@@ -36,7 +36,7 @@ const LENS_DATA = {
     fNumber: { marketing: 3.5, design: 3.5 },
   },
 
-  source: { issuer: "Petri Camera Co., Inc." },
+  source: { issuer: "Petri Camera Co., Inc.", sdSource: "source-table" },
 
   elements: [
     {

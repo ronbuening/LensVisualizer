@@ -63,7 +63,7 @@ corner.
   the scale along it. In millimetres, surfaces 1 to 14: 15.33, 12.64, 12.17, 12.17, 10.97, 8.53, 7.33, 7.33, 6.80, 6.80, 7.15, 7.15, 8.33
   and 8.33. Surfaces 2 and 6 end in flats that reach 15.33 and 10.97 mm.
 - **Focus rows.** The back focus values 38.4561, 39.352, 40.2672 and 41.2091 mm are calculated for whole-lens movement to 0.3 m.
-  They hold the image within 0.019 mm of the film at and between the rows. Magnification at 0.3 m is −0.130.
+  They hold the image within 0.019 mm of the film at and between the rows. Magnification at 0.3 m is −0.129.
 - **Glass names and element focal lengths.** The names are catalog equivalents chosen by index and Abbe number (Abbe numbers
   within 0.05). L2 has none: Ohara S-LAM52 matches the index but differs by 0.21 in Abbe number. Focal lengths are calculated for
   each element in air.

@@ -140,7 +140,7 @@ measured from the object to the film.
 | 0.98 m   |   38.46 mm |        −0.031 |
 | 0.525 m  |   39.35 mm |        −0.063 |
 | 0.375 m  |   40.27 mm |        −0.096 |
-| 0.30 m   |   41.21 mm |        −0.130 |
+| 0.30 m   |   41.21 mm |        −0.129 |
 
 The lens moves 3.62 mm in all. The spacings and magnifications are calculated, not published, and the production lens may
 focus in another way.

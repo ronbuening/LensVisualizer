@@ -44,10 +44,11 @@ transmission at full aperture is 96 % at 1.0°, 81 % at 3.1° and 44 % at the co
 - **Clear radii.** 35.45 mm at S1 and S2, 32.5 mm at S3 and S4, 30.4 mm at S5, 14.0 mm at S7 and S8, 14.25 mm at S9 and
   12.5 mm at S10 and S11 are the glass edges on the factory section of 002.25. S6 ends at 28.95 mm, where the drawn
   facet begins, and a land runs to 30.4 mm. The f/2.8 axial beam needs 34.90 mm at S1. Real clear radii about 0.7 mm
-  smaller would lower the corner light from 44 % to 42 %.
+  smaller would lower the corner light from 44 % to about 37 %.
 - **Focus.** The twelve focus rows move the whole lens and are calculated for a film-to-object distance of 2 m, with the
   image held within 0.016 mm of the film plane. The travel is 25.55 mm and the magnification −0.131. That the whole lens
-  moves is an assumption.
+  moves is an assumption. The 2 m and the smallest aperture of f/22 are in Jenoptik's
+  [data sheet](https://prakticar-user.de/wp-content/uploads/2024/11/88140.pdf) for the Prakticar lenses, no. 54-362a-2.
 - **Dispersion.** SK16, FK3, F8 and LLF7 have catalog rows within 0.1 in νe. FK5 uses the Sumita curve, 0.45 higher in
   νe. The catalog SF9 rows differ from the patent by 0.0006 in ne and 0.3 to 0.5 in νe, so the dispersion of element 2
   is estimated from the printed values. This also agrees best with Fig. 5.

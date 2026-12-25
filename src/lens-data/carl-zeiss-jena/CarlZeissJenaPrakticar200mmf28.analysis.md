@@ -35,7 +35,7 @@ of the first Prakticar 4/300.
 
 The lens has six spherical elements in five groups. The patent describes them from the front as a biconvex lens, a
 biconcave lens, a converging member, the iris, a converging cemented member and a diverging lens. All surfaces behind
-the iris are bent toward the object, which the patent credits with a favorable correction of the image errors.
+the iris are concave toward the object, which the patent credits with a favorable correction of the image errors.
 
 The first three elements form a converging front part of +159.8 mm. The three elements behind the iris together have
 −236.3 mm. This makes the lens a mild telephoto: it measures 182.1 mm from the first glass surface to the film at a
@@ -51,9 +51,9 @@ The focal lengths are calculated for each element in air. The cemented pair C1 h
 
 | Element | Form               | Focal length | Optical role                                                              |
 | ------- | ------------------ | -----------: | ------------------------------------------------------------------------- |
-| L1      | Biconvex positive  |   +108.76 mm | Collects the full f/2.8 beam and carries most of the converging power.     |
+| L1      | Biconvex positive  |   +108.77 mm | Collects the full f/2.8 beam and carries most of the converging power.     |
 | L2      | Biconcave negative |   −106.24 mm | Flint that corrects color and spherical aberration of L1 and L3.          |
-| L3      | Positive meniscus  |   +167.36 mm | Low-index meniscus; makes the beam converge again behind L2.              |
+| L3      | Positive meniscus  |   +167.37 mm | Low-index meniscus; makes the beam converge again behind L2.              |
 | L4      | Positive meniscus  |    +63.93 mm | Front half of C1, with a steeply curved cemented face.                    |
 | L5      | Negative meniscus  |    −78.55 mm | Rear half of C1; leaves the pair weakly positive.                         |
 | L6      | Negative meniscus  |   −140.79 mm | Shortens the lens and helps to flatten the field.                         |
@@ -76,8 +76,8 @@ overview.
 | L6      | FK5        | 1.48915 | 69.78 | Sumita FK5 curve (0.45 higher in νe)              |
 
 The patent's Fig. 5 shows how much the choice matters for L2. It places the red C′ focus about 0.24 mm and the violet
-g focus about 0.09 mm behind the e focus. The estimate for SF9 gives 0.26 and 0.08 mm. The nearest catalog SF9 has an
-Abbe number 0.46 higher and would move the g focus to the other side of e.
+g focus about 0.09 mm behind the e focus. The estimate for SF9 gives 0.26 and 0.08 mm. The catalog glasses of this type
+have Abbe numbers 0.3 to 0.5 higher and would move the g focus onto the e focus or past it.
 
 ## Focus Mechanism
 
@@ -112,5 +112,5 @@ The patent sets no conditional expressions. Its claims consist of the lens form 
   8 July 1981.
 - Marco Kröger, [_Prakticar 2,8/200_](https://zeissikonveb.de/start/objektive/wechselobjektive-1980er/carl_zeiss_jena/prakticar-2-8-200.html):
   history, and the factory's overview of the three calculations from the archive of Günther Benedix.
-- Jenoptik Jena, _Essential technical data of the PRAKTICAR lenses from JENA_, publication no. 54-362a-2: smallest
+- Jenoptik Jena, [_Essential technical data of the PRAKTICAR lenses from JENA_](https://prakticar-user.de/wp-content/uploads/2024/11/88140.pdf), publication no. 54-362a-2: smallest
   aperture f/22 and nearest distance 2.00 m for the Prakticar 2.8/200.
