@@ -34,6 +34,7 @@ while the catalog is being backfilled, but when present it must be a non-empty a
 | `miranda-bayonet` | Miranda Bayonet | The external Miranda SLR bayonet used by Auto Miranda and Auto EC lenses. |
 | `pentacon-six` | Pentacon Six / Praktisix | The medium-format bayonet shared by Praktisix and Pentacon six lenses. |
 | `pentina` | Pentina | Plug-in bayonet of the Dresden Pentina leaf-shutter SLRs, sold from 1961; usually pairs with `135-full-frame`. |
+| `petri-breech-lock` | Petri Breech-lock | Petri's own fitting for the 35 mm SLRs from the Penta V to the FT and FTE series; usually pairs with `135-full-frame`. |
 | `praktica-b` | Praktica B | The Praktica B bayonet used by PRAKTICAR lenses. |
 | `voigtlander-prominent` | Voigtländer Prominent | Voigtländer’s interchangeable lens system for the postwar Prominent rangefinder. |
 | `werra` | Werra | Carl Zeiss Jena Werra rangefinder bayonet, from the Werra III of 1958; usually pairs with `135-full-frame`. |
@@ -142,6 +143,7 @@ in distortion, vignetting, bokeh, and aberration analysis.
 | `aps-c` | APS-C | 23.6 x 15.7 | 28.35 | about 3:2 |
 | `aps-film` | APS film | 30.2 x 16.7 | 34.51 | about 16:9 |
 | `half-frame-135` | Half-frame 135 | 24 x 18 | 30 | 4:3 |
+| `126` | 126 | 26.5 x 26.5 | 37.5 | 1:1 |
 | `135-full-frame` | 135 / Full-frame | 36 x 24 | 43.3 | 3:2 |
 | `135-panoramic` | 135 panoramic | 65 x 24 | 69.3 | about 2.7:1 |
 | `44x33` | 44x33 digital medium format | 43.8 x 32.9 | 54.78 | about 4:3 |
