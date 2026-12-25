@@ -163,7 +163,6 @@ function TopBar({
             fontSize: 14,
             lineHeight: 1,
             flexShrink: 0,
-            outline: "none",
           }}
         >
           ⇄
@@ -215,7 +214,6 @@ function TopBar({
             color: comparing ? t.toggleActiveText : t.selectorText,
             fontFamily: "inherit",
             letterSpacing: "0.08em",
-            outline: "none",
             flexShrink: 0,
             boxShadow: `0 0 6px ${t.sliderAccent}18`,
             transition: "all 0.3s",

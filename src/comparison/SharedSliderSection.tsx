@@ -139,6 +139,7 @@ export default function SharedSliderSection({
           <input
             type="range"
             aria-label={label}
+            aria-valuetext={valueLabel || undefined}
             disabled={disabled}
             min={sliderMin}
             max={sliderMax}
