@@ -3,10 +3,11 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 /**
  * Carl Zeiss Jena Prakticar 300mm f/4, second production version, for the Praktica B bayonet.
  * VEB Carl Zeiss Jena factory optical data sheet, Sach-Nr. 55 05 31:003.25, calculated 13 August 1981.
- * Dimensions are in millimetres at the sheet's original scale. Radius signs follow its curvature symbols.
+ * Dimensions are in millimeters at the sheet's original scale. Radius signs follow its curvature symbols.
  * Indices and Abbe numbers are the sheet's catalog values at the e line (ne / νe).
- * F2 and BaSF2 use catalog curves that match the sheet. SK14, FK5 and BK7 borrow the curves of N-SK14, Sumita FK5
- * and N-BK7. No catalog glass is close enough to LaSK3, so its dispersion is estimated from the sheet's two values.
+ * F2 and BaSF2 use catalog curves that match the sheet; F2 is a lead glass, as Jena's was.
+ * SK14, FK5 and BK7 borrow the curves of N-SK14, Sumita FK5 and N-BK7.
+ * No catalog glass is close enough to LaSK3, so its dispersion is estimated from the sheet's two values.
  * The iris is at the printed 59.98 + 8.23 mm. Its radius is derived from the design f-number, f/4.14: the printed focal
  * length of 288.03 mm divided by the printed entrance pupil of 69.60 mm.
  * Clear semi-diameters at the air-facing surfaces are half the printed free diameters. The cemented interface opens to
@@ -36,6 +37,7 @@ const LENS_DATA = {
 
   source: {
     issuer: "VEB Carl Zeiss Jena",
+    sdSource: "source-table",
   },
 
   elements: [
@@ -144,7 +146,7 @@ const LENS_DATA = {
       "The whole lens moves forward as one unit, 25.4 mm from infinity to 4 m. The factory sheet gives only the infinity setting, so this travel is calculated.",
   },
 
-  aperture: { nominalFNumber: 4.14, fStops: [4.14, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32 },
+  aperture: { nominalFNumber: 4.14, fStops: [4.14, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32, blades: 6 },
 
   doublets: [{ text: "C1", fromSurface: "3", toSurface: "5" }],
 

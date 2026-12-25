@@ -69,7 +69,10 @@ The indices and Abbe numbers on the sheet are catalog values at the e line (546.
 
 Every element keeps the sheet's index. No public catalog glass is close enough to LaSK3 to lend it a curve. With these
 glasses the red C′ focus lies 0.45 mm behind the e focus and the violet g focus 0.14 mm behind it. The color curves of
-DD 206 240, scaled to this lens, show about 0.43 and 0.13 mm.
+DD 206 240, scaled to this lens, show about 0.42 and 0.13 mm.
+
+F2 matters most here. Jena's F2 was a lead glass, and so is the Schott F2 used in the model. The lead-free F2 made today has
+the same index and Abbe number but spreads violet light more, which would put the g focus 0.24 mm behind the e focus.
 
 Kröger notes that LaSK3 took the place of the SSK11 used in the first version, a glass that turns yellow with age.
 [Prakticar 4/300 history](https://zeissikonveb.de/start/objektive/wechselobjektive-1980er/carl_zeiss_jena/prakticar-4-300.html).
@@ -92,14 +95,16 @@ No source says in so many words that all six elements move together. The japb.ne
 ## Stop, Field and Clear Apertures
 
 The sheet places the iris 59.98 mm behind element 4 and 8.23 mm ahead of element 5. It lists iris diameters from
-27.42 mm at f/4 down to 2.49 mm at f/45. The scale on the lens ends at f/32.
+27.42 mm at f/4 down to 2.49 mm at f/45. The scale on the lens ends at f/32, as Kröger's photograph of the two versions
+shows. The diaphragm has six blades according to [Camera-wiki](https://camera-wiki.org/wiki/Prakticar), which lists the lens
+with six elements in five groups, and to japb.net.
 
 The printed entrance pupil is 69.60 mm wide, which gives f/4.14 for the 288.03 mm focal length. The model opens to that
-value. At f/4.14 the traced axial beam repeats all eleven beam diameters on the sheet to about 0.03 mm.
+value. A ray at the edge of the printed pupil repeats all eleven beam diameters on the sheet to 0.01 mm.
 
 The clear radii are half the printed free diameters. The cemented face opens to the glass edge, since a glass-to-glass
 face cannot stop light. The sheet states a full field of 7.9°, and the corner of the 24 × 36 mm frame lies at 4.2° from
-the axis. About 61 % of the full beam reaches that corner at full aperture.
+the axis. About 61% of the full beam reaches that corner at full aperture.
 
 The film plane stands at the printed paraxial back focus of 97.19 mm. The sheet also prints a mean setting of 97.09 mm,
 which is closer to the best focus at full aperture.
@@ -111,6 +116,7 @@ which is closer to the best focus at full aperture.
   [_Prakticar 4/300_](https://zeissikonveb.de/start/objektive/wechselobjektive-1980er/carl_zeiss_jena/prakticar-4-300.html).
 - DD 206 240, Günther Benedix and Volker Tautz, table and aberration curves reproduced on the same page.
 - Jenoptik Jena, _Essential technical data of the PRAKTICAR lenses from JENA_, publication no. 54-362a-2: smallest
-  aperture f/32 and nearest distance 4.00 m for the Prakticar 4/300. The leaflet was printed in 1979, before the second
-  version. Kröger gives 4 m for both versions.
+  aperture f/32, nearest distance 4.00 m, filter thread M72 × 0.75 and weight 900 g for the Prakticar 4/300. The leaflet was
+  printed in 1979, before the second version. Kröger gives 4 m for the Prakticar 4/300 without separating the versions.
 - [Data sheet: Carl Zeiss Jena Prakticar 300 mm f/4](https://japb.net/gear/gear-review-index/ds_carlzeissjena-prakticar-300f4/), japb.net.
+- Camera-wiki, [_Prakticar_](https://camera-wiki.org/wiki/Prakticar), table of the Carl Zeiss Jena lenses (iris blades).

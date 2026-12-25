@@ -16,7 +16,7 @@ agree with the sheet. The spaces add up to the printed 132.85 mm.
 - The first digit of S4, 969.10, is overwritten in black. Only a 9 gives the printed focal length: 869.10 would give
   289.83 mm instead of 288.03 mm.
 - The Abbe number of element 6 is 35.62 on the sheet. DD 206 240 prints 72.33 in its place, which is the focal length of
-  that element in millimetres.
+  that element in millimeters.
 
 ## First-Order Check
 
@@ -32,13 +32,13 @@ agree with the sheet. The spaces add up to the printed 132.85 mm.
 | Iris diameter for the 69.60 mm entrance pupil | 27.42 mm |   27.42 mm |
 
 The six element focal lengths agree with the printed ones to 0.01 mm. The axial beam diameters at all 11 surfaces agree
-to about 0.03 mm.
+to 0.01 mm for the printed 69.60 mm entrance pupil.
 
 The sheet prints ΔS′A′ = 1.14 without a definition. Read as the focus shift at the infrared A′ line (768 nm), it agrees
 with 1.1 to 1.2 mm calculated from the glasses, depending on the curve taken for LaSK3.
 
 The lens clears its neighbors at every surface and covers the full 24 × 36 mm frame, with the corner at 4.2°. Geometric
-transmission at full aperture is 95 % at 0.7°, 82 % at 2.1° and 61 % at the corner.
+transmission at full aperture is 95% at 0.7°, 82% at 2.1° and 61% at the corner.
 
 ## Values Not Printed in the Factory Sheet
 
@@ -48,13 +48,21 @@ transmission at full aperture is 95 % at 0.7°, 82 % at 2.1° and 61 % at the co
   element 3. Transmission is the same with either value.
 - **Outer lands.** They run to the printed lens diameters, 71, 68, 65, 60, 26.5 and 30.8 mm. At S7 the land ends on the
   printed facet, 54 mm at 45°. The diagram joins the rims of element 4 with a straight edge, so its 60 mm cylinder
-  appears as a taper from 60 to 54 mm.
+  appears as a taper from 60 to 54 mm. The sheet's 1:1 section draws the curves on to the edge of the glass; the model
+  ends each curve at the clear radius and draws the rest flat. At S5 the flat stands about 1.5 mm ahead of the drawn edge.
 - **Focus.** The sheet gives the infinity setting only. The ten focus rows move the whole lens and are calculated for a
   film-to-object distance of 4 m, with the image held within 0.017 mm of the film plane. The travel is 25.39 mm and the
   magnification −0.088.
 - **Dispersion.** SK14, FK5 and BK7 use the curves of N-SK14, Sumita FK5 and N-BK7, whose νe differs from the sheet by
   −0.37, +0.45 and +0.09. F2 and J-BASF2 agree within 0.02. LaSK3 has no close counterpart, and its dispersion is
   estimated from ne and νe.
+- **Color check.** From the e focus the paraxial focus moves by +0.452 mm at C′, −0.081 mm at F′ and +0.141 mm at g.
+  Fig. 3 of DD 206 240, scaled to 288.03 mm, reads +0.42 mm at C′ and +0.13 mm at g. The lead-free E-F2 (Hoya) in place of
+  the leaded F2 (Schott) would move g to +0.237 mm. For element 6 the older leaded glasses BASF2 (Sumita) and BAFD2 (Hoya)
+  would move g to +0.154 and +0.158 mm, farther from the figure, so J-BASF2 stays.
+- **Diaphragm blades.** Six, from two collectors' sites:
+  [Camera-wiki](https://camera-wiki.org/wiki/Prakticar), whose entry has six elements in five groups, and
+  [japb.net](https://japb.net/gear/gear-review-index/ds_carlzeissjena-prakticar-300f4/).
 
 ## Product Identification
 
@@ -73,8 +81,18 @@ The published drawing of the first version shows a different lens with seven ele
 - The cemented face was closed to its axial beam diameter. It now opens to the glass edge, and the outer lands were added.
 - The lens stood at infinity only. It now focuses to 4 m by calculation.
 
+2026-12-25 rim, glass and data review:
+
+- All clear and lens diameters were read again from the sheet and stand. The clear radii are now declared as values from the
+  source table.
+- The six diaphragm blades were added.
+- The nearest distance of 4 m was credited to Kröger for both versions. His sentence names the Prakticar 4/300 and a Nikkor
+  4.5/300, not the two versions.
+- The axial beam agrees with the sheet to 0.01 mm, not 0.03 mm. The C′ reading of the patent figure is 0.42 mm, not 0.43 mm.
+- The comparison with lead-free F2 and with the leaded forms of BaSF2 was added.
+
 ## Remaining Questions
 
 - No source states directly that the whole lens moves when it is focused.
-- The number of diaphragm blades of the second version is not known from a source for that version.
+- No document of the maker was found for the number of diaphragm blades.
 - Kröger's account leaves the last serial numbers and the exact total open.
