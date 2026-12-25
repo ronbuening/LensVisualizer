@@ -17,7 +17,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * about 0.01 mm. The fit allows about 1.5 mm either way. Its radius is calculated for f/1.4.
  *
  * Clear radii: the lens edges drawn in Fig. 1, and in Fig. 3 for L7, to about 0.1 mm. They are not printed. The f/1.4
- * axial beam clears them all, with 0.04 mm to spare at surface 4.
+ * axial beam clears them all, with 0.04 mm to spare at surface 4. Surface 7 has a flat land from 16.7 mm out to the
+ * 18.1 mm edge of L4. Fig. 1 draws that edge level almost to surface 7 and ends it in a small bevel.
+ *
+ * Glass: catalog names matched to the printed d-line index and Abbe number. The patent names no glass and no supplier.
  *
  * Focus (calculated): the patent moves L1 to L6 together, leaves L7 out, and prints the infinity spacing only. The six
  * near rows, down to 0.85 m, are calculated with L7 and the film plane fixed. At 0.1x they give a space of 11.75 mm
@@ -61,7 +64,7 @@ const LENS_DATA = {
       vd: 54.7,
       indexReference: "d",
       focalLengthMm: 84.03,
-      glass: "S-LAL18 (OHARA coordinate equivalent; supplier unconfirmed)",
+      glass: "TAC8 (HOYA coordinate equivalent; supplier unconfirmed)",
       role: "Front positive element, with all of its converging power on the front face. Its focal length is close to that of the whole lens.",
     },
     {
@@ -73,7 +76,7 @@ const LENS_DATA = {
       vd: 54.7,
       indexReference: "d",
       focalLengthMm: 106.93,
-      glass: "S-LAL18 (OHARA coordinate equivalent; supplier unconfirmed)",
+      glass: "TAC8 (HOYA coordinate equivalent; supplier unconfirmed)",
       role: "Second positive element, which shares the converging power with L1 and narrows the beam ahead of L3.",
     },
     {
@@ -97,7 +100,7 @@ const LENS_DATA = {
       vd: 39.2,
       indexReference: "d",
       focalLengthMm: -47.01,
-      glass: "S-TIM8 (OHARA coordinate equivalent; supplier unconfirmed)",
+      glass: "E-F8 (HOYA coordinate equivalent; supplier unconfirmed)",
       cemented: "C1",
       role: "Negative front member of the cemented pair behind the iris, with its stronger power on the face toward the iris.",
     },
@@ -110,7 +113,7 @@ const LENS_DATA = {
       vd: 49.6,
       indexReference: "d",
       focalLengthMm: 44.77,
-      glass: "S-LAH66 (OHARA coordinate equivalent; supplier unconfirmed)",
+      glass: "TAF1 (HOYA coordinate equivalent; supplier unconfirmed)",
       cemented: "C1",
       role: "High-index positive rear member of the cemented pair. Its rear face holds spherical aberration in balance.",
     },
@@ -123,7 +126,7 @@ const LENS_DATA = {
       vd: 49.6,
       indexReference: "d",
       focalLengthMm: 123.25,
-      glass: "S-LAH66 (OHARA coordinate equivalent; supplier unconfirmed)",
+      glass: "TAF1 (HOYA coordinate equivalent; supplier unconfirmed)",
       role: "Last element of the moving group, and the strongest converging component behind the iris.",
     },
     {
@@ -135,7 +138,7 @@ const LENS_DATA = {
       vd: 54.7,
       indexReference: "d",
       focalLengthMm: 423.83,
-      glass: "S-LAL18 (OHARA coordinate equivalent; supplier unconfirmed)",
+      glass: "TAC8 (HOYA coordinate equivalent; supplier unconfirmed)",
       role: "Weak positive element that stays fixed while the rest of the lens moves for focusing.",
     },
   ],
@@ -148,7 +151,7 @@ const LENS_DATA = {
     { label: "5", R: 226.05, d: 5.93, sd: 23.25, medium: 3 },
     { label: "6", R: 25.294, d: 13, sd: 18.2 },
     { label: "STO", R: "flat", d: 8.42 },
-    { label: "7", R: -31.3, d: 2.76, sd: 16.7, medium: 4 },
+    { label: "7", R: -31.3, d: 2.76, sd: 16.7, rimExtensionSd: 18.1, medium: 4 },
     { label: "8", R: 273.8, d: 7.81, sd: 18.1, medium: 5 },
     { label: "9", R: -39.091, d: 0.15, sd: 18.1 },
     { label: "10", R: 87.61, d: 3.26, sd: 17.3, medium: 6 },
