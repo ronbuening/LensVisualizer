@@ -158,8 +158,8 @@ agrees with the paraxial focus to 0.001 mm.
 ## Glass Identification
 
 The patent names no glass types; the names below are identified from the printed numbers. It states that nd and νd refer to
-the helium d line, 587.56 nm (¶0033), but the printed indices are the catalog curves evaluated at 587.0 nm. They agree with
-those curves to 0.000005, and the Abbe numbers agree with the catalogs to 0.01.
+the helium d line, 587.56 nm (¶0033), but the printed indices are the catalog curves evaluated at 587.0 nm. Apart from the
+misprinted index of L4, they agree with those curves to 0.000005, and the Abbe numbers agree with the catalogs to 0.01.
 
 | Element | nd / νd printed                           | Catalog match   | Role                                      |
 | ------- | ----------------------------------------- | --------------- | ----------------------------------------- |

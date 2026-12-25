@@ -14,7 +14,7 @@
 
 ## Transcription Check
 
-All 24 surface rows (S2 to S25) and the four asphere constants, 100 values in all, were compared with the page images. One
+All 24 surface rows (S2 to S25) and the four asphere constants, 76 values in all, were compared with the page images. One
 differs on purpose: nd after S8, printed 1.52875 and corrected to 1.52857 (see below). The zero-thickness reference plane S1
 and the image plane S26 are not surfaces and are left out. S17 is the iris: the patent's "Aperture Stop Area: 17" is its
 surface number. ¶0033 states the helium d line (587.56 nm) for nd and νd. The patent prints neither an equation nor a conic

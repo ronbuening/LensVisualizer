@@ -28,8 +28,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * edges.
  *
  * Glass: the patent names none; the labels are identified from the printed numbers. The patent says helium d, but its
- * indices are the catalog curves at 587.0 nm, to 0.000005, and its Abbe numbers agree with the catalogs to 0.01. L8 is
- * SCHOTT N-SF1 by the same test; its nearest available dispersion curve is HIKARI J-SF1.
+ * indices are the catalog curves at 587.0 nm, to 0.000005 (L4 as corrected), and its Abbe numbers agree with the catalogs
+ * to 0.01. L8 is SCHOTT N-SF1 by the same test; its nearest available dispersion curve is HIKARI J-SF1.
  *
  * Assignee: the front page names none. The inventors' assignment to Carl Zeiss AG, dated June 2007 and recorded on 28
  * June 2007 (reel/frame 019491/0593), predates the publication: https://patents.google.com/patent/US20070236805A1/en
