@@ -57,7 +57,7 @@ Focal lengths are for each element alone in air, at the size of this model. The 
 
 nd = 1.58913, νd = 61.25. Glass: BACD5 (HOYA catalog equivalent). f = +122.15 mm.
 
-L1a is the whole first group. The patent prefers a single positive lens here to save weight, because the front of such a zoom has the largest diameter (¶0081–0082). Its rear face is almost flat.
+L1a is the whole first group. The patent prefers a single positive lens here to save weight, a point it makes for wide-angle zooms with large front lenses (¶0081–0082). Its rear face is almost flat.
 
 ### L2a — Negative Meniscus
 

@@ -53,13 +53,13 @@ L4 turns the diverging axial beam back toward the axis just ahead of the iris. T
 L5 (plano-convex): nd = 1.4707, νd = 67.2. Glass: Unmatched. f = +21.7 mm.\
 L6 (plano-concave): nd = 1.8069, νd = 25.5. Glass: Unmatched. f = −12.9 mm.
 
-The cemented face is flat. The index step of 0.3362 is the largest in the lens. The patent connects a step above 0.25 at this face with a flatter pair of astigmatic image surfaces. The pair has a combined focal length of −41.8 mm.
+The cemented face is flat. The index step of 0.3362 is the larger of the two cemented steps. The patent connects a step above 0.25 at this face with a flatter pair of astigmatic image surfaces. The pair has a combined focal length of −41.8 mm.
 
 ### L7: Negative Meniscus, concave to the object
 
 nd = 1.7603, νd = 26.5. Glass: Unmatched. f = −69.0 mm.
 
-L7 is thin, strongly curved and weak. Its hollow front faces the hollow rear of L6 across an air space of biconvex form. The two faces come within a few hundredths of a millimeter of each other at the rim, so this air space sets the largest aperture the design can pass.
+L7 is thin, strongly curved and weak. Its hollow front faces the hollow rear of L6 across an air space of biconvex form. The two faces come within about 0.15 mm of each other at the rim, so this air space sets the largest aperture the design can pass.
 
 ### L8: Positive Meniscus, concave to the object
 

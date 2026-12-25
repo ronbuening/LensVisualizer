@@ -10,7 +10,7 @@ Two publications of the same family were read beside it: CH 352160 (published 30
 
 All 14 radii, 13 spacings, 8 index and Abbe pairs and the back focus were read on the page image and agree with the model at the scale below. The Swiss table and both US tables print the same numbers, digit for digit.
 
-The US text gives an aperture ratio of 1:3 for this table, where the German and Swiss texts give 1:4. The table supports 1:4: surfaces 10 and 11 meet 4.10 mm from the axis at the model's scale, and an f/3 axial beam would need about 5.3 and 5.7 mm there.
+The US text gives an aperture ratio of 1:3 for this table, where the German and Swiss texts give 1:4. The table supports 1:4: surfaces 10 and 11 meet 4.10 mm from the axis at the model's scale, and an f/3 axial beam would need about 5.3 mm at both.
 
 The claims call the second meniscus L3, L4. The table, the text and the drawing call it L2, L3, and the model follows them.
 
@@ -27,7 +27,7 @@ The table is normalized to f′ = 100. Every length is multiplied by 0.24 to giv
 | Aperture                   |    1:4 |           f/4 |     f/4.0 |
 | Full field                 |  > 80° |             — |     84.2° |
 
-The differences in focal length and back focus are no larger than the rounding of the printed table can cause: within that rounding f′ ranges from 99.9 to 100.2 and s′ from 152.2 to 152.7. No misprint is indicated, and the printed back focus is kept. The film plane lies 0.041 mm ahead of the paraxial focus.
+The differences in focal length and back focus are no larger than the rounding of the printed table can cause: within that rounding f′ can range from 99.8 to 100.3 and s′ from 152.0 to 152.9. No misprint is indicated, and the printed back focus is kept. The film plane lies 0.041 mm ahead of the paraxial focus.
 
 The spacings drawn in the German and Swiss figures agree with the table to 0.08 mm rms at the model's scale. Those in the US figure agree to 0.12 mm rms.
 
@@ -52,7 +52,7 @@ The surfaces clear one another and keep positive edge thickness. The rims admit 
 | 12      |              4.2 |                 4.1 |        5.0 |
 | 13, 14  |              6.3 |                 6.1 |        6.8 |
 
-- **Surfaces 12 to 14** are wider than drawn. At surface 12 the f/4 axial beam needs 4.34 mm and the center of the corner beam 4.79 mm. At surface 14 the center of the corner beam needs 6.25 mm.
+- **Surfaces 12 to 14** are wider than drawn. At surface 12 the f/4 axial beam needs 4.34 mm. The radius is set to 5.0 mm because the colored section named under Product Identification draws this element at about 6 mm, almost as large as the last lens. With 4.35 mm the corner light would fall from 11% to 6%. The center of the corner beam needs 4.79 mm at surface 13 and 6.25 mm at surface 14.
 - **Surfaces 10 and 11** almost touch at the rim, as in all three drawings. The two curves use 94% of their air space at a height of 3.98 mm, so `checks.gapSagFrac` is 0.94.
 - **Element focal lengths** are calculated for each element in air.
 - **Focus.** The patent gives the infinity setting only. `focus.closeFocusM` is 10¹⁵ m, which stands for infinity.
