@@ -2392,36 +2392,6 @@ export const OHARA_GLASS_ENTRIES: readonly GlassEntry[] = [
       "OHARA all-products Zemax catalog 2026-07-01 (OHARA_260701.AGF); vendor coefficients for discontinued PBM28. It shares a six-digit code with a current row, so code6 is omitted.",
   },
   {
-    name: "PBM8",
-    vendor: "Ohara",
-    polynomial: [2.4842899, -0.0082629825, 0.020412922, 0.00059654654, -4.9991757e-6, 2.8060192e-6],
-    nd: 1.595508,
-    vd: 39.213424,
-    PgF: 0.577,
-    source:
-      "OHARA all-products Zemax catalog 2026-07-01 (OHARA_260701.AGF); vendor coefficients for discontinued PBM8. It shares a six-digit code with a current row, so code6 is omitted.",
-  },
-  {
-    name: "PBM35",
-    vendor: "Ohara",
-    polynomial: [2.7934634, -0.011916323, 0.027252732, 0.0026477261, -0.00022721609, 2.0411942e-5],
-    nd: 1.698947,
-    vd: 30.121211,
-    PgF: 0.599,
-    source:
-      "OHARA all-products Zemax catalog 2026-07-01 (OHARA_260701.AGF); vendor coefficients for discontinued PBM35. It shares a six-digit code with a current row, so code6 is omitted.",
-  },
-  {
-    name: "LAH52",
-    vendor: "Ohara",
-    polynomial: [3.153652, -0.015630638, 0.028741717, 0.00080868084, -1.0164635e-5, 2.9615511e-6],
-    nd: 1.799516,
-    vd: 42.241337,
-    PgF: 0.5661,
-    source:
-      "OHARA all-products Zemax catalog 2026-07-01 (OHARA_260701.AGF); vendor coefficients for discontinued LAH52. It shares a six-digit code with a current row, so code6 is omitted.",
-  },
-  {
     name: "PBM39",
     vendor: "Ohara",
     polynomial: [2.6957457, -0.010264221, 0.025940795, 0.0014263975, -0.000068645974, 0.000008204894],
@@ -2450,6 +2420,36 @@ export const OHARA_GLASS_ENTRIES: readonly GlassEntry[] = [
     PgF: 0.5697,
     source:
       "OHARA all-products Zemax catalog 2026-07-01 (OHARA_260701.AGF); vendor coefficients for discontinued LAH53. It shares a six-digit code with a current row, so code6 is omitted.",
+  },
+  {
+    name: "PBM8",
+    vendor: "Ohara",
+    polynomial: [2.4842899, -0.0082629825, 0.020412922, 0.00059654654, -4.9991757e-6, 2.8060192e-6],
+    nd: 1.595508,
+    vd: 39.213424,
+    PgF: 0.577,
+    source:
+      "OHARA all-products Zemax catalog 2026-07-01 (OHARA_260701.AGF); vendor coefficients for discontinued PBM8. It shares a six-digit code with a current row, so code6 is omitted.",
+  },
+  {
+    name: "PBM35",
+    vendor: "Ohara",
+    polynomial: [2.7934634, -0.011916323, 0.027252732, 0.0026477261, -0.00022721609, 2.0411942e-5],
+    nd: 1.698947,
+    vd: 30.121211,
+    PgF: 0.599,
+    source:
+      "OHARA all-products Zemax catalog 2026-07-01 (OHARA_260701.AGF); vendor coefficients for discontinued PBM35. It shares a six-digit code with a current row, so code6 is omitted.",
+  },
+  {
+    name: "LAH52",
+    vendor: "Ohara",
+    polynomial: [3.153652, -0.015630638, 0.028741717, 0.00080868084, -1.0164635e-5, 2.9615511e-6],
+    nd: 1.799516,
+    vd: 42.241337,
+    PgF: 0.5661,
+    source:
+      "OHARA all-products Zemax catalog 2026-07-01 (OHARA_260701.AGF); vendor coefficients for discontinued LAH52. It shares a six-digit code with a current row, so code6 is omitted.",
   },
   {
     name: "S-NBH57",
