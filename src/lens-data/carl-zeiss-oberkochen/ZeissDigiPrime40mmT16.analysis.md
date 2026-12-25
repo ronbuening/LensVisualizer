@@ -33,7 +33,7 @@ Zeiss's element and group counts, field angles and apertures agree with the matc
 
 ### Production Lens
 
-The first deliveries were planned for September 13, 2002, at the IBC trade show. Zeiss's 2010 flyer gives a length of 164 mm, a front diameter of 95 mm, a weight of 1,440 g and a focus rotation of 312°, for cameras with the B4 mount. [ProVideo Coalition's review of the series](https://www.provideocoalition.com/zeiss-digiprime-lenses-are-these-lenses-right-for-you/) lists a nine-blade iris. The sources consulted give no filter thread. They do not state the smallest aperture of the 40 mm either. Photographs of the 7 and 10 mm lenses beside the period table show scales that end at 16. (Zeiss DigiPrime flyer, 2010; period DigiPrime table) · [TV Technology](https://www.tvtechnology.com/equipment/zeiss-delivers-new-digiprime-lenses)
+The first deliveries were planned for September 13, 2002, at the IBC trade show. Zeiss's 2010 flyer gives a length of 164 mm, a front diameter of 95 mm, a weight of 1,440 g and a focus rotation of 312°, for cameras with the B4 mount. [ProVideo Coalition's review of the series](https://www.provideocoalition.com/zeiss-digiprime-lenses-are-these-lenses-right-for-you/) lists a nine-blade iris. The sources consulted give no filter thread. The aperture ring runs to [T16](https://www.cinelenswiki.com/lens:zeissdigiprime_40mm_t1.6). (Zeiss DigiPrime flyer, 2010; period DigiPrime table) · [TV Technology](https://www.tvtechnology.com/equipment/zeiss-delivers-new-digiprime-lenses)
 
 The T1.6 in the name is a transmission value. The page uses the geometric f/1.5, because the period table lists the lens as "Distagon 1.5".
 
@@ -146,7 +146,7 @@ The patent prints an index and an Abbe number for each element but no glass name
 | L4               |    1.74402 |      44.85 | Schott N-LAF2   |    1.74397 |      44.85 |
 | L5, L7, L10, L12 |    1.49702 |      81.54 | Ohara S-FPL51   |    1.49700 |      81.55 |
 | L6               |    1.74956 |      34.82 | Schott N-LAF7   |    1.74950 |      34.82 |
-| L8               |    1.80819 |      22.76 | Ohara S-NPH1    |    1.80809 |      22.76 |
+| L8               |    1.80819 |      22.76 | Ohara S-NPH1    |    1.80810 |      22.76 |
 | L9               |    1.74956 |      35.28 | Ohara S-LAM7    |    1.74950 |      35.28 |
 | L11              |    1.72053 |      34.71 | Ohara S-NBH8    |    1.72047 |      34.71 |
 | L13              |    1.60314 |      60.64 | Ohara S-BSM14   |    1.60311 |      60.64 |
@@ -192,7 +192,7 @@ One sentence of the patent asks for an exit pupil less than 500 mm away (¶0016)
 
 The clear radii are measured on Zeiss's section drawing to about 0.15 mm, since the patent prints none. The patent's own Fig. 4 draws the front eight elements about 1 mm larger. Zeiss's drawing marks the iris 102.2 mm behind the first lens surface, and the patent's table puts it at 102.12 mm.
 
-The iris radius of 12.23 mm follows from f/1.5. Because of aberrations between the iris and the front of the lens, the axial beam is slightly narrower than that and passes at about f/1.55. In the corner of the sensor, about 78% of the axial beam passes the rims. This figure is geometric and does not include the natural falloff of light with field angle.
+The iris radius of 12.23 mm follows from f/1.5. Because of aberrations between the iris and the front of the lens, the axial beam is slightly narrower than that and passes at about f/1.55. In the corner of the sensor, the rims pass about 78% of the full beam for that field angle. This figure is geometric and does not include the natural falloff of light with field angle.
 
 Blahnik's caption states that the glass blocks of the camera have an optical path of more than 82 mm. The two blocks in Table 1 give 73.1 mm, or 84.7 mm with the air around them. The caption also puts the last lens element more than 55 mm from the sensors, which agrees with the model's 57.80 mm. (Blahnik, p. 24)
 

@@ -9,7 +9,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Table 1 to 0.093 mm RMS. No Zeiss document consulted names the patent.
  *
  * Every R, d, nd and vd is the printed value, unscaled, with the patent's surface numbers. The computed focal length is
- * 39.843 mm (printed 39.84). Surfaces 1, 29, 32 and 33 are flat reference planes in air and are merged into the
+ * 39.843 mm (printed 39.84). Surfaces 1, 29 and 33 are flat reference planes in air and are merged into the
  * neighboring gaps: 2.138 + 7.600 = 9.738 mm ahead of the camera glass and 0.860 + 1.000 = 1.860 mm behind it.
  *
  * Image plane: the printed one. The paraxial focus lies 0.0003 mm from it.

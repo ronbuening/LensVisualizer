@@ -12,7 +12,7 @@ The product data come from V. Blahnik's Zeiss paper _About the Irradiance and Ap
 
 All 34 rows of Table 1 agree with the page image: every radius, distance, index and Abbe number. No scale is applied, and no value is corrected.
 
-- Surfaces 1, 29, 32 and 33 are flat reference planes in air and are not drawn. Surface 29 is merged into the gap ahead of the prism (2.138 + 7.600 = 9.738 mm), and surfaces 32 and 33 into the gap behind it (0.860 + 1.000 = 1.860 mm). Surface 1 has zero distance.
+- Surfaces 1, 29 and 33 are flat reference planes in air and are not drawn. Surface 29 is merged into the gap ahead of the prism (2.138 + 7.600 = 9.738 mm). Surface 33 is merged into the gap behind the prism, which joins the 0.860 mm after surface 32, the rear face of the second glass block, to the 1.000 mm after surface 33 (1.860 mm). Surface 1 has zero distance.
 - Surface 18 is the iris, as the table heading states.
 - The table heads its columns nd and vd. The indices of the 14 elements and of the 13.2 mm prism block equal catalog glasses at 587.0 nm and lie 0.00002 to 0.00010 above their catalog nd. The values are kept as printed and treated as d-line data.
 - Paragraph 0016 asks for an exit pupil less than 500 mm from the image. Paragraph 0046 and claims 5, 13 and 21 require more than 500 mm, and the example agrees with them.
@@ -35,7 +35,7 @@ All 34 rows of Table 1 agree with the page image: every radius, distance, index 
 - Table 7 gives 36.380 mm for the group with the diaphragm. Surfaces 18 to 28 reproduce it. Fig. 4 draws the same group from surface 14 to surface 28, whose focal length is 71.98 mm. The page shows the group as drawn and explains the difference.
 - Traced field angles against Zeiss's flyer: 4:3 horizontal 12.62° (12.6°), 4:3 vertical 9.48° (9.6°), 16:9 horizontal 13.75° (13.8°), 16:9 vertical 7.75° (7.8°), diagonal 15.75° (15.8°).
 - Spherical aberration of the axial beam at f/1.5 stays within 0.004 mm.
-- The surface geometry shows no edge-thickness, slope or overlap error. The full sensor diagonal is reached at 7.9°, and the corner beam keeps about 78% of the axial beam.
+- The surface geometry shows no edge-thickness, slope or overlap error. The full sensor diagonal is reached at 7.9°, and the rims pass about 78% of the full beam at the corner.
 
 ## Values Not Printed in the Patent
 
@@ -63,6 +63,6 @@ Zeiss's flyer gives T1.6, 14 elements in 12 groups, 0.5 m and the field angles a
 ## Remaining Questions
 
 - Zeiss's caption gives the optical path through the glass blocks as more than 82 mm. The blocks of Table 1 give 73.1 mm, or 84.7 mm with the surrounding air. The caption may include the air, or it may describe a different camera prism.
-- The nine-blade iris is stated for the DigiPrime series as a whole and not for the 40 mm alone ([ProVideo Coalition](https://www.provideocoalition.com/zeiss-digiprime-lenses-are-these-lenses-right-for-you/)). The filter thread and smallest aperture of the 40 mm were not found. The aperture scale ends at f/16 because the photographs in the period table show scales ending at 16 on the 7 and 10 mm lenses.
+- The nine-blade iris is stated for the DigiPrime series as a whole and not for the 40 mm alone ([ProVideo Coalition](https://www.provideocoalition.com/zeiss-digiprime-lenses-are-these-lenses-right-for-you/)). The filter thread of the 40 mm was not found. The aperture scale ends at f/16 after the T16 that [CineLensWiki](https://www.cinelenswiki.com/lens:zeissdigiprime_40mm_t1.6) lists without naming its source.
 - No maker's figure for the magnification at 0.5 m was found to compare with the calculated 0.098×.
 - The production glass suppliers are not documented.
