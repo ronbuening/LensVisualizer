@@ -13,6 +13,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * where the plotted spherical aberration and Canon's own section place it.
  * The glass outlines follow Figure 1. The clear openings on surfaces 1 and 5 come
  * from the patent's ray-fan plots, which end where the beam is cut off.
+ * The image circle is twice the largest image height in the patent's plots,
+ * 108.2 at f = 100.
  */
 
 const LENS_DATA = {
@@ -25,6 +27,7 @@ const LENS_DATA = {
 
   catalog: {
     imageFormat: "135-full-frame",
+    imageCircleMm: 43.28,
     specs: ["4 ELEMENTS / 3 GROUPS", "ALL SPHERICAL", "3.92× TO 10.72× ON A BELLOWS"],
     elementCount: 4,
     groupCount: 3,

@@ -5,11 +5,12 @@
 **Patent:** JP S54-94327 A, _Lens for Macro-Photography_ (拡大撮影用レンズ)\
 **Inventor:** Nozomu Kitagishi (北岸望)\
 **Applicant:** Canon Inc. (キヤノン株式会社)\
+**Application Number:** 特願昭53-1031\
 **Filed:** January 9, 1978\
 **Published:** July 26, 1979\
 **Example details:** 実施例, the only numerical example, printed at f = 100 on the second page and repeated in the claim. Figure 1 shows the section. Figures 2, 3 and 4 plot the aberrations at 4×, 5× and 15×. All lengths are multiplied by 0.2 here.
 
-Canon's Camera Museum lists the Macro Photo Lens 20mm f/3.5 from April 1978, with four elements in three groups and six diaphragm blades. It measures 32 × 20 mm and weighs 35 g. The patent application was filed three months earlier. [Canon Camera Museum](https://global.canon/en/c-museum/product/sp8.html)
+Canon's Camera Museum lists the Macro Photo Lens 20mm f/3.5 from April 1978, with four elements in three groups and six diaphragm blades. It measures 32 × 20 mm and weighs 35 g. The patent application was filed three months earlier. [Canon Camera Museum](https://global.canon/en/c-museum/product/sp8.html) Canon's Lens Work page adds a Spectra Coating (S.C.) and a manually set diaphragm.
 
 The match with the patent example is strong, for four reasons:
 
@@ -49,6 +50,8 @@ L4 has nd = 1.69680, νd = 55.5 and f = +11.74 mm (Ohara S-LAL14). Its film-side
 ## Glass Selection
 
 The two positive elements use high-index lanthanum glasses, and the two negative elements use flints of lower index. This pairing keeps the Petzval sum small. The patent prints an index and an Abbe number for each glass without naming the spectral line. All four pairs agree with d-line catalog values to within 0.04 in Abbe number, so they are read as d-line data. The catalog equivalents supply estimated dispersion curves; the patent has no color plots to compare them with.
+
+S-TIM8 is a present-day lead-free glass. The leaded flints of 1978 with the same index and Abbe number had a slightly lower blue partial dispersion. At 5× that difference moves the violet g-line focus by about 0.07 mm at the film, which is negligible in an f/21 light cone.
 
 ## Focus Mechanism
 

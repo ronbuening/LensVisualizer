@@ -21,13 +21,15 @@ The patent does not name the spectral line. All four glass pairs agree with d-li
 | L3 | Ohara S-TIM8 | −0.000001 | +0.04 |
 | L4 | Ohara S-LAL14 | −0.000003 | +0.03 |
 
+S-TIM8 is a lead-free glass. Ohara's discontinued leaded PBM8 (1.59551 / 39.21) fits the printed pair equally well, with a partial dispersion θgF of 0.5770 instead of 0.5804. With PBM8 the g-line focus at 5× would lie 0.20 mm ahead of the d-line focus at the film, instead of 0.13 mm.
+
 ## First-Order Check
 
 | Quantity                        | Patent at the 20 mm scale |              Model |
 | ------------------------------- | ------------------------: | -----------------: |
 | Effective focal length          |                     20 mm |         19.9995 mm |
 | Aperture for a distant subject  |                     f/3.5 |             f/3.50 |
-| Largest plotted image height    |                  21.64 mm |   21.65 mm reached |
+| Largest plotted image height    |                  21.64 mm |   21.64 mm reached |
 | Reference magnification         |                        5× |                 5× |
 | First to last vertex            |                12.6576 mm |         12.6576 mm |
 | Spherical aberration, 4×        |        About −0.7 at peak | −0.69 mm at peak |
@@ -40,6 +42,7 @@ The aberrations are measured along the axis at the film. They also confirm two r
 
 - **Distances.** The patent prints magnifications but no object or image distances. All are calculated from the scaled prescription. At 5× the subject is 19.38 mm ahead of R1 and the film 111.735 mm behind R7. At 4× the values are 20.38 mm and 91.736 mm.
 - **Slider range.** The ends are Canon's 10.72× and 3.92×. The positions at 6.5× and 8.5× are also calculated and keep the distance reading within about 1% of the exact value between positions. The 15× setting lies outside the range. It would need 311.73 mm from R7 to the film.
+- **Image circle.** 43.28 mm is twice the largest image height in the plots, 108.2 at f = 100. It is almost exactly the 43.27 mm diagonal of the 24 × 36 mm frame.
 - **Iris.** The model divides d3 equally, 0.7231 + 0.7231 mm. The plotted aberrations together fit an iris at 0.6 ± 0.15 of d3 from R3. Canon's section shows it at about 0.3 of d3, with an uncertainty of about 0.2. The iris cannot lie in d5: the 15× curve ends near +3.5 mm, and an iris there gives about −5 mm. The radius of 2.058 mm follows from f/3.5.
 - **Glass outlines.** The span from first to last vertex sets the scale of Figure 1. The outline radii are 4.05 mm for the doublet and L4 and 3.32 mm for L3. The drawn vertices agree with the table to 0.05 mm RMS.
 - **Front face of L3.** Figure 1 ends this curve at 2.56 mm and continues with a sloping bevel out to 3.32 mm. The model draws the bevel as a flat ring.
@@ -65,6 +68,12 @@ The seven surface positions agree to 0.14 mm RMS and 0.24 mm at worst. The drawi
 - The curve on the front of L3 was drawn out to 3.3 mm. Figure 1 ends it at 2.56 mm.
 - The outlines of the doublet and L4 are 4.05 mm radius, from 4.1 and 4.0 mm. The clear openings on R1 and R5 were added from the ray-fan plots.
 - The aperture scale now runs to f/22, with Canon's marked stops and six blades.
+
+2026-12-25 rim, glass and data review:
+
+- Figure 1 and all 18 ray-fan ends were measured again. The outlines came out at 4.06, 3.32 and 4.05 mm, the end of the curve on the front of L3 at 2.56 mm, and the clear openings at 2.42 and 2.27 mm. No rim changed.
+- The image circle is now recorded from the patent's plotted image height.
+- The effect of the lead-free glass used for L3 is stated.
 
 ## Remaining Questions
 
