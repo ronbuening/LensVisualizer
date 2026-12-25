@@ -70,14 +70,14 @@ This strong negative lens opens the second group. Its front is almost flat and i
 L2b: nd = 1.68893, νd = 31.16. Glass: E-FD8 (HOYA catalog equivalent). f = −34.15 mm.\
 L2c: nd = 2.00100, νd = 29.13. Glass: TAFD55 (HOYA catalog equivalent). f = +38.87 mm.
 
-The two glasses have similar dispersion but differ by 0.31 in index. The step at the cemented face is there for aberration control and not mainly for colour. According to ¶0059 it corrects coma at the wide end and spherical aberration at the long end. L2c is the lens that Panasonic marks as UHR.
+The two glasses have similar dispersion but differ by 0.31 in index. The step at the cemented face is there for aberration control and not mainly for color. According to ¶0059 it corrects coma at the wide end and spherical aberration at the long end. L2c is the lens that Panasonic marks as UHR.
 
 ### L3a + L3b — Cemented Pair
 
 L3a: nd = 1.48749, νd = 70.44. Glass: FC5 (HOYA catalog equivalent). f = −86.43 mm.\
 L3b: nd = 1.84666, νd = 23.78. Glass: FDS90 (HOYA catalog equivalent). f = +46.90 mm.
 
-This weak positive pair is the third group. The low-dispersion glass is in the negative part and the dense flint in the positive part, the reverse of an ordinary positive achromat. The pair can offset colour errors of the opposite sign from G2.
+This weak positive pair is the third group. The low-dispersion glass is in the negative part and the dense flint in the positive part, the reverse of an ordinary positive achromat. The pair can offset color errors of the opposite sign from G2.
 
 ### L4a — Biconvex Positive (2× Asph)
 
@@ -96,21 +96,21 @@ The pair follows the iris with a deep concave front face (R = −34.2 mm). L4c h
 
 nd = 1.59282, νd = 68.62. Glass: FCD515 (HOYA catalog equivalent). f = +56.37 mm. ED element.
 
-A single positive lens between the two cemented pairs. It takes part of the convergence of the group and adds little colour error.
+A single positive lens between the two cemented pairs. It takes part of the convergence of the group and adds little color error.
 
 ### L4e + L4f — Cemented Pair
 
 L4e: nd = 1.71736, νd = 29.50. Glass: E-FD1L (HOYA catalog equivalent). f = −51.36 mm.\
 L4f: nd = 1.59282, νd = 68.62. Glass: FCD515 (HOYA catalog equivalent). f = +31.92 mm. ED element.
 
-L4f is the strongest positive element of the fourth group and, at 9.0 mm, the thickest element in the lens. The flint L4e corrects its colour across a strongly curved joint (R = 23.6 mm).
+L4f is the strongest positive element of the fourth group and, at 9.0 mm, the thickest element in the lens. The flint L4e corrects its color across a strongly curved joint (R = 23.6 mm).
 
 ### L5a + L5b — Cemented Pair
 
 L5a: nd = 1.84666, νd = 23.78. Glass: FDS90 (HOYA catalog equivalent). f = +94.51 mm.\
 L5b: nd = 1.58144, νd = 40.89. Glass: E-FL5 (HOYA catalog equivalent). f = −28.30 mm.
 
-This thin negative pair is the fifth group and the focusing group. The flint L5a offsets about half of the colour error of L5b, which helps to keep colour steady as the pair moves.
+This thin negative pair is the fifth group and the focusing group. The flint L5a offsets about half of the color error of L5b, which helps to keep color steady as the pair moves.
 
 ### L6a — Biconvex Positive
 
@@ -144,7 +144,7 @@ The patent prints an index and an Abbe number for each element and names no glas
 | E-FL5 | 1.58144 | 40.89 | L5b | |
 | BACED5 | 1.65844 | 50.85 | L6b | |
 
-The patent requires at least one positive lens in the fourth group with an Abbe number of 65 or more, because this group moves during zooming and would otherwise change the axial colour error. Example 3 uses three such lenses. The partial dispersions are not printed. The model takes them from the catalog glasses.
+The patent requires at least one positive lens in the fourth group with an Abbe number of 65 or more, because this group moves during zooming and would otherwise change the axial color error. Example 3 uses three such lenses. The partial dispersions are not printed. The model takes them from the catalog glasses. With these the axial focus of the C and g lines agrees with Figure 9 to about 0.01 mm at the three printed settings.
 
 ## Focus Mechanism
 
@@ -193,7 +193,7 @@ Here ft is the focal length at the long end.
 
 ## Model Scope and Limitations
 
-The lens diameters are read from Figure 3, because the patent prints none. With them the full Four Thirds frame is covered at every zoom setting. Corner illumination at f/2, before the natural falloff with angle, is 64 % at the wide end, 76 % at the middle setting and 66 % at the long end.
+The lens diameters are read from Figure 3, because the patent prints none. Two concave rear faces, on L2a and L5b, are left 0.5 mm and 1.1 mm larger in radius than the figure draws them, because the drawn curves would cut noticeably more light away from the axis. With these diameters the full Four Thirds frame is covered at every zoom setting. Corner illumination at f/2, before the natural falloff with angle, is 62 % at the wide end, 76 % at the middle setting and 66 % at the long end.
 
 The distortion curves of Figure 9 reach about −3 % at the wide end and +1 % at the long end. The model gives −3.0 % and +1.0 % at the frame corner.
 
@@ -203,4 +203,4 @@ The nine intermediate zoom settings and all near focus positions are calculated 
 
 - [US 2022/0365327 A1](https://patents.google.com/patent/US20220365327A1/en), *Zoom lens, imaging optical device, and digital apparatus*, Hiroaki Tanaka, Konica Minolta, Inc., published November 17, 2022. The Japanese publication is [JP 2022-174852 A](https://patents.google.com/patent/JP2022174852A/ja), and the U.S. grant is [US 11,846,764 B2](https://patents.google.com/patent/US11846764B2/en).
 - [Panasonic H-X2550 product page](https://panasonic.jp/dc/products/H-X2550.html) (Japanese): section drawing with marked special lenses, sale date, dimensions and focusing system.
-- [Panasonic H-X2550 specifications](https://help.na.panasonic.com/answers/features-and-specifications-lumix-lens-model-h-x2550): construction, angle of view, closest distances, magnification, f/16 smallest aperture, nine diaphragm blades and dimensions.
+- [Panasonic H-X2550 specifications](https://help.na.panasonic.com/answers/features-and-specifications-lumix-lens-model-h-x2550): construction, angle of view, closest distances, magnification, f/16 smallest aperture, nine diaphragm blades, dimensions, weight (about 654 g) and filter size (77 mm).

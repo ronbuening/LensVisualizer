@@ -4,7 +4,7 @@
 
 Hiroaki Tanaka (田中 宏明), *Zoom lens, imaging optical device, and digital apparatus*, US 2022/0365327 A1, Konica Minolta, Inc. Application 17/658,591, filed April 8, 2022, published November 17, 2022. Priority JP 2021-080854, May 12, 2021. Example 3 is in ¶0148 on printed pages 9 and 10. Figure 3 shows the section at three zoom settings and Figure 9 the aberrations. [US 2022/0365327 A1](https://patents.google.com/patent/US20220365327A1/en)
 
-Other publications of the application are US 11,846,764 B2 (December 19, 2023), JP 2022-174852 A and JP 7635631 B2. The radii of surfaces 1 and 2, the first thickness and the f-number of Example 3 were also seen in JP 2022-174852 A and agree. [JP 2022-174852 A](https://patents.google.com/patent/JP2022174852A/ja)
+Other publications of the application are US 11,846,764 B2 (December 19, 2023), JP 2022-174852 A and JP 7635631 B2. The first four surfaces and the f-number of Example 3 were also read in JP 2022-174852 A and agree. [JP 2022-174852 A](https://patents.google.com/patent/JP2022174852A/ja)
 
 ## Transcription Check
 
@@ -35,7 +35,7 @@ The patent values in this table are at the printed size, and the model values ar
 
 At the size of the model the focal lengths are 25.61, 35.01 and 48.82 mm.
 
-At all twelve zoom settings the iris sets the axial aperture, the full frame diagonal is covered, and neighbouring glass edges clear one another. Corner illumination at f/2, without the natural falloff, is 64 %, 76 % and 66 % at the three printed settings.
+At all twelve zoom settings the iris sets the axial aperture, the full frame diagonal is covered, and neighboring glass edges clear one another. Corner illumination at f/2, without the natural falloff, is 62 %, 76 % and 66 % at the three printed settings.
 
 ## Values Not Printed in the Patent
 
@@ -45,30 +45,34 @@ At all twelve zoom settings the iris sets the axial aperture, the full frame dia
 
 **Iris.** Surface 13 is the printed stop. Its radius follows from f/2 and runs from 10.72 to 11.48 mm.
 
-**Clear radii.** They are the ends of the curves drawn in Figure 3, which is scaled from the first surface to the image plane. The reading uncertainty is about 0.15 mm.
+**Clear radii.** They are read from Figure 3, which is scaled from the first surface to the image plane. The height scale was checked on arcs of known radius and is 1.5 % smaller than the axial scale. The three zoom settings were averaged. The reading uncertainty is about 0.15 mm in Figure 3 and 0.3 mm in Panasonic's section.
 
-| Surfaces | Clear radius (mm) | Panasonic's drawing (mm) |
-| --- | ---: | ---: |
-| 1, 2 | 27.6 | 28.0 |
-| 3 | 17.3 | 17.6 |
-| 4 | 15.6, flat ring to 17.3 | 15.4 |
-| 5, 6 | 15.0 | 15.8, 14.8 |
-| 7 | 14.7 | 14.5 |
-| 8, 9, 10 | 13.8 | 14.8, 15.0, 14.1 |
-| 11, 12 | 13.5 | 14.8 |
-| 14 | 13.4, flat ring to 14.3 | 14.9 |
-| 15, 16 | 15.2 | 16.9 |
-| 17, 18 | 16.2 | 17.4 |
-| 19 | 15.8 | 16.7 |
-| 20, 21 | 15.2 | 15.8, 15.6 |
-| 22, 23 | 11.4 | 11.9, 12.3 |
-| 24 | 10.5, flat ring to 11.2 | 10.3 |
-| 25, 26 | 12.0 | 12.4 |
-| 27, 28 | 11.5 | 12.7, 11.6 |
+| Surfaces | Model (mm) | Curve end in Figure 3 (mm) | Curve end in Panasonic's section (mm) |
+| --- | ---: | ---: | ---: |
+| 1, 2 | 27.6 | 27.7 | 27.5, 28.0 |
+| 3 | 17.3 | 17.3 | 17.5 |
+| 4 | 14.9, flat ring to 17.3 | 14.4, flat ring to 17.3 | 14.9 |
+| 5, 6 | 15.0 | 15.0 | 15.7, 14.4 |
+| 7 | 14.7 | 14.6 | 14.1 |
+| 8, 9, 10 | 13.8 | 13.7 | 14.6, 14.1, 13.8 |
+| 11, 12 | 13.5 | 13.4 | 14.6, 14.4 |
+| 14 | 12.3, flat ring to 14.3 | 12.3, flat ring to 14.3 | 14.5 |
+| 15, 16 | 15.2 | 15.2 | 16.7, 16.5 |
+| 17, 18 | 16.2 | 16.2 | 17.2, 17.0 |
+| 19 | 15.8 | 15.8 | 16.5 |
+| 20, 21 | 15.2 | 15.2 | 15.6, 15.4 |
+| 22, 23 | 11.4 | 11.3 | 11.8, 12.0 |
+| 24 | 10.5, flat ring to 11.2 | 9.4, flat ring to 11.0 | 9.9 |
+| 25, 26 | 12.0 | 11.9 | 12.0, 12.3 |
+| 27, 28 | 11.5 | 11.4 | 12.4, 11.5 |
+
+Two curves in the model reach farther out than Figure 3 draws them. At 14.4 mm, surface 4 would take 6 points of light from the wide-angle corner, so it ends at 14.9 mm as in Panasonic's section. At 9.4 mm, surface 24 would take 10 to 12 points from the outer field, and at Panasonic's 9.9 mm still 5 to 6. It stays at 10.5 mm. A point is one percent of the full beam at that field angle.
 
 The edges of the fourth group are larger in Panasonic's drawing, as a lens of f/1.7 needs. The model keeps the patent's figure together with the patent's f/2.
 
 **Glass names.** The patent names no glass. Each element carries the matching HOYA catalog glass for its dispersion curve. All agree with the printed index within 0.00001 and the Abbe number within 0.01. FCD505 has the same nominal values as FCD515, the name used for L4d and L4f.
+
+Figure 9 plots the C and g lines beside the d line, which tests these curves. On the axis, at the printed size, the model focuses C at +0.021, +0.018 and +0.018 mm from d at the wide, middle and tele settings, and g at −0.003, +0.021 and +0.016 mm. The figure shows about +0.02 mm for C, and about 0.00, +0.02 and +0.02 mm for g. At the pupil edge the lines also agree within 0.01 mm. Older leaded flints with the same index and Abbe number for L2b, L4b and L4e would put g at −0.025, −0.005 and −0.015 mm, which the figure does not show.
 
 **Sensor glass.** The patent defines back focus as an air-equivalent length (¶0142) and lists no cover glass.
 
@@ -87,9 +91,9 @@ The link to the LEICA DG VARIO-SUMMILUX 25-50mm f/1.7 ASPH. (H-X2550) is strong.
 
 Examples 1, 2, 4 and 5 also have a second aspherical element, and Example 6 has a second element of index 2.001. Panasonic marks one of each.
 
-On the scale of the drawing, the image plane of the model lies 19.27 mm behind the mount face. The Micro Four Thirds flange distance is 19.25 mm. The patent counts this length in air, so cover glass would move the plane back by about a millimetre. The agreement supports the scale to about 1 %.
+On the scale of the drawing, the image plane of the model lies 19.27 mm behind the mount face. The Micro Four Thirds flange distance is 19.25 mm. The patent counts this length in air, so cover glass would move the plane back by about a millimeter. The agreement supports the scale to about 1 %.
 
-Panasonic's specifications list 16 elements in 11 groups, 1 aspherical, 3 ED and 1 UHR lens, 47° to 24°, f/1.7 to f/16, nine diaphragm blades, 0.28 m at 25 mm, 0.31 m at 50 mm, 0.21×, 87.6 × 127.6 mm and a 77 mm filter. The model reaches 0.20× at 0.31 m. The product page gives the sale date, August 26, 2021, and an internal focusing system. [Panasonic specifications](https://help.na.panasonic.com/answers/features-and-specifications-lumix-lens-model-h-x2550)
+Panasonic's specifications list 16 elements in 11 groups, 1 aspherical, 3 ED and 1 UHR lens, 47° to 24°, f/1.7 to f/16, nine diaphragm blades, 0.28 m at 25 mm, 0.31 m at 50 mm, 0.21×, 87.6 × 127.6 mm, about 654 g and a 77 mm filter. The model reaches 0.20× at 0.31 m. The product page gives the sale date, August 26, 2021, and an internal focusing system. [Panasonic specifications](https://help.na.panasonic.com/answers/features-and-specifications-lumix-lens-model-h-x2550)
 
 ## Corrections, 2026-12-25
 
@@ -100,6 +104,11 @@ Panasonic's specifications list 16 elements in 11 groups, 1 aspherical, 3 ED and
 - The back focus is recorded as an air-equivalent length.
 - Each element has a catalog glass equivalent, a focal length and a plain description. The ED elements are marked.
 - The name is that of the product, and the aperture blades and closest distances are recorded.
+- 2026-12-25 rim, glass and data review:
+  - The curve of surface 14 ends at 12.3 mm where it was 13.4 mm, as Figure 3 draws it. This costs no light.
+  - The curve of surface 4 ends at 14.9 mm where it was 15.6 mm. The wide-angle corner has 62 % of the beam where it had 64 %.
+  - The table of clear radii now lists the readings of both drawings. The earlier readings of the curves beside flat rings were about 1 mm too high in Figure 3 and 0.5 mm too high in Panasonic's section.
+  - The glass names were tested against the C and g curves of Figure 9 and kept.
 
 ## Remaining Questions
 

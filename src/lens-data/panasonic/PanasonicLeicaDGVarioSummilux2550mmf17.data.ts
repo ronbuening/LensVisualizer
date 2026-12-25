@@ -11,8 +11,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * D21 follow smooth curves through the printed values, and D10 and D24 are solved for focus.
  * Focus: the patent moves G5 toward the image (paragraph 0102) and prints infinity spacings only. All near rows are
  * calculated, for Panasonic's closest distances of 0.28 m at 25 mm and 0.31 m at 50 mm, linear in focal length between.
- * Clear radii are not printed. Each sd is the end of the curve drawn in Fig. 3 (scale from the first vertex to the image
- * plane). The flat rings drawn outside the curves on surfaces 4, 14 and 24 are rimExtensionSd.
+ * Clear radii are not printed. They are read from Fig. 3 (scale from the first vertex to the image plane) to about
+ * 0.15 mm. The flat rings drawn outside the curves on surfaces 4, 14 and 24 are rimExtensionSd.
+ * Two curves reach farther out than Fig. 3 draws them, because its ends would cut 6 to 12 points of off-axis light:
+ * surface 4 (drawn 14.4 mm) ends at 14.9 mm as in Panasonic's section, and surface 24 (drawn 9.4 mm) stays at 10.5 mm.
  * The stop is the printed surface 13. The back focus is an air-equivalent length (paragraph 0142).
  * Paragraph 0102 says G1 moves during zooming, but the printed total length is constant, so G1 stays in place here.
  * Table 1 prints 1.69893 for the index of L2b. The surface table's 1.68893 is used; it agrees with formula (4).
@@ -252,7 +254,7 @@ const LENS_DATA = {
     { label: "1", R: 77.576934, d: 6.96849, sd: 27.6, medium: 1 },
     { label: "2", R: -961.400922, sd: 27.6 },
     { label: "3", R: 728.099382, d: 1.600962, sd: 17.3, medium: 2 },
-    { label: "4", R: 27.227784, d: 7.043928, sd: 15.6, rimExtensionSd: 17.3 },
+    { label: "4", R: 27.227784, d: 7.043928, sd: 14.9, rimExtensionSd: 17.3 },
     { label: "5", R: -218.029536, d: 1.410462, sd: 15.0, medium: 3 },
     { label: "6", R: 26.444448, d: 4.196334, sd: 15.0, medium: 4 },
     { label: "7", R: 76.008738, sd: 14.7 },
@@ -269,7 +271,7 @@ const LENS_DATA = {
     },
     { label: "12A", R: -63.820548, d: 2.401062, sd: 13.5, asphere: { K: 0, A4: 5.1976409e-6, A6: 1.81984595e-8 } },
     { label: "STO", R: "flat", d: 5.297424 },
-    { label: "14", R: -34.218372, d: 1.500378, sd: 13.4, rimExtensionSd: 14.3, medium: 8 },
+    { label: "14", R: -34.218372, d: 1.500378, sd: 12.3, rimExtensionSd: 14.3, medium: 8 },
     { label: "15", R: 94.856046, d: 6.69036, sd: 15.2, medium: 9 },
     { label: "16", R: -37.891974, d: 0.150114, sd: 15.2 },
     { label: "17", R: 195.409566, d: 6.181344, sd: 16.2, medium: 10 },
