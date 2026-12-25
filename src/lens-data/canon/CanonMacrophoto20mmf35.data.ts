@@ -1,126 +1,143 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * ╔══════════════════════════════════════════════════════════════════════╗
- * ║ LENS DATA — Canon Macrophoto20mm f/3.5 — fixed5× scalar-index        ║
- * ║ reference                                                            ║
- * ╠══════════════════════════════════════════════════════════════════════╣
- * ║ Exported from Build your own lens. Verify data and provenance.       ║
- * ╚══════════════════════════════════════════════════════════════════════╝
+ * JP S54-94327 A, the sole example. The prescription is printed at f = 100 and
+ * every length is multiplied by 0.2 for the 20 mm lens. Surface 1 faces the
+ * subject and surface 7 faces the film.
+ * The lens has no focusing mechanism: it moves as a whole on a bellows. The
+ * slider covers Canon's bellows range, from 10.72x (far end) to 3.92x. The patent
+ * plots the lens at 4x, 5x and 15x without printing any distance, so all
+ * distances are calculated from the prescription. The 4x and 5x positions are the
+ * patent's; the others are calculated for this model.
+ * The patent does not print the iris. It sits at the middle of the d3 air space,
+ * where the plotted spherical aberration and Canon's own section place it.
+ * The glass outlines follow Figure 1. The clear openings on surfaces 1 and 5 come
+ * from the patent's ray-fan plots, which end where the beam is cut off.
  */
 
 const LENS_DATA = {
   schema: 2,
-  key: "canon-macrophoto20-jps5494327-fixed5x-reference",
+  key: "canon-macrophoto-20mm-f35",
   maker: "Canon",
-  name: "Canon Macrophoto20mm f/3.5 — fixed5× scalar-index reference",
-  visible: false,
+  name: "CANON MACROPHOTO 20mm f/3.5",
+  subtitle: "JP S54-94327 A, sole example — Canon / Kitagishi",
+  visible: true,
 
   catalog: {
     imageFormat: "135-full-frame",
-    imageCircleMm: 43.28,
-    specs: [
-      "Provisional patent-family association, not exact manufactured prescription",
-      "Uniform scale0.2 of literal normalizedf100 prescription, no forced focal power or finite motion",
-      "Only published reference magnification magnitude5×; real-image inversion−5 and conjugates derived, not printed distances",
-      "No infinity or inferred finite law; source4×/15× drawings not implemented",
-      "Iris inferred at midpoint ofD3 from bounded source-curve controls; clear radii estimated from original Figure1",
-      "Source n spectral line unspecified. Native d coordinate is explicitly assumed for scalar reference calculations, not borrowed from Macrophoto35",
-      "No dispersion model, photopic/factory MTF or historical glass identity. Any diffraction result is conditional at587.5618nm",
-      "Source max image height108.2 scaled to21.64mm. No unprescribed plate or sensor glass",
-    ],
+    specs: ["4 ELEMENTS / 3 GROUPS", "ALL SPHERICAL", "3.92× TO 10.72× ON A BELLOWS"],
     elementCount: 4,
     groupCount: 3,
-    focalLengthMm: { marketing: 20, design: 19.99954453382357 },
+    focalLengthMm: { marketing: 20, design: 20 },
     fNumber: { marketing: 3.5, design: 3.5 },
   },
 
   source: {
-    patentNumber: "JP S54-094327 A",
+    patentNumber: "JP S54-94327 A",
     example: { label: "Sole example", id: null },
     patentYear: 1979,
-    authors: ["Nozomi Kitagishi"],
-    assignees: ["Canon"],
-    sdSource: "figure-measured",
+    authors: ["Nozomu Kitagishi"],
+    assignees: ["Canon Inc."],
   },
 
   elements: [
     {
       id: 1,
       name: "L1",
-      label: "Literal scalar source index 1",
-      type: "Unmatched source glass",
+      label: "Element 1",
+      type: "Biconvex Positive",
       nd: 1.7725,
-      indexReference: "d",
-      indexReferenceNote: "The original defines n/v without naming the spectral line. d here is an explicit computational coordinate assumption at587.5618nm, not a declaration about the historical source, material or melt. No vd/partial-dispersion curve is attached. Printed v retained separately in audit; use reference spectrum only. Diffraction wavelength is conditional, not factory/source MTF.",
-      glass: "Unmatched (source scalar n; reference spectral line unspecified)",
-      cemented: "C1",
+      vd: 49.6,
+      focalLengthMm: 6.11,
+      glass: "S-LAH66 (OHARA catalog equivalent; production supplier unspecified)",
+      role: "Thick high-index element that supplies most of the converging power on the subject side.",
+      cemented: "D1",
     },
     {
       id: 2,
       name: "L2",
-      label: "Literal scalar source index 2",
-      type: "Unmatched source glass",
+      label: "Element 2",
+      type: "Biconcave Negative",
       nd: 1.5927,
-      indexReference: "d",
-      indexReferenceNote: "The original defines n/v without naming the spectral line. d here is an explicit computational coordinate assumption at587.5618nm, not a declaration about the historical source, material or melt. No vd/partial-dispersion curve is attached. Printed v retained separately in audit; use reference spectrum only. Diffraction wavelength is conditional, not factory/source MTF.",
-      glass: "Unmatched (source scalar n; reference spectral line unspecified)",
-      cemented: "C1",
+      vd: 35.3,
+      focalLengthMm: -11.21,
+      glass: "S-FTM16 (OHARA catalog equivalent; production supplier unspecified)",
+      role: "Thin flint cemented to L1 that offsets part of its axial color.",
+      cemented: "D1",
     },
     {
       id: 3,
       name: "L3",
-      label: "Literal scalar source index 3",
-      type: "Unmatched source glass",
+      label: "Element 3",
+      type: "Biconcave Negative",
       nd: 1.59551,
-      indexReference: "d",
-      indexReferenceNote: "The original defines n/v without naming the spectral line. d here is an explicit computational coordinate assumption at587.5618nm, not a declaration about the historical source, material or melt. No vd/partial-dispersion curve is attached. Printed v retained separately in audit; use reference spectrum only. Diffraction wavelength is conditional, not factory/source MTF.",
-      glass: "Unmatched (source scalar n; reference spectral line unspecified)",
+      vd: 39.2,
+      focalLengthMm: -6.58,
+      glass: "S-TIM8 (OHARA catalog equivalent; production supplier unspecified)",
+      role: "Thick negative element behind the iris that flattens the field and balances spherical aberration.",
     },
     {
       id: 4,
       name: "L4",
-      label: "Literal scalar source index 4",
-      type: "Unmatched source glass",
+      label: "Element 4",
+      type: "Biconvex Positive",
       nd: 1.6968,
-      indexReference: "d",
-      indexReferenceNote: "The original defines n/v without naming the spectral line. d here is an explicit computational coordinate assumption at587.5618nm, not a declaration about the historical source, material or melt. No vd/partial-dispersion curve is attached. Printed v retained separately in audit; use reference spectrum only. Diffraction wavelength is conditional, not factory/source MTF.",
-      glass: "Unmatched (source scalar n; reference spectral line unspecified)",
+      vd: 55.5,
+      focalLengthMm: 11.74,
+      glass: "S-LAL14 (OHARA catalog equivalent; production supplier unspecified)",
+      role: "Rear positive element that converges the beam toward the film.",
     },
   ],
+
   surfaces: [
-    { label: "S1", R: 10.5484, d: 3.9124000000000003, sd: 4.1, medium: 1 },
-    { label: "S2", R: -7.1614, d: 0.9, sd: 4.1, medium: 2 },
-    { label: "S3", R: 96.411, d: 0.7231000000000001, sd: 4.1 },
-    { label: "STO", R: "flat", d: 0.7231000000000001 },
-    { label: "S4", R: -6.6530000000000005, d: 3.0342000000000002, sd: 3.3, medium: 3 },
-    { label: "S5", R: 11.1674, d: 1.6966, sd: 3.3 },
-    { label: "S6", R: 31.0638, d: 1.6682, sd: 4, medium: 4 },
-    { label: "S7", R: -10.8628, d: 111.73527271969006, sd: 4 },
+    { label: "1", R: 10.5484, d: 3.9124, sd: 4.05, clearSd: 2.42, medium: 1 },
+    { label: "2", R: -7.1614, d: 0.9, sd: 4.05, medium: 2 },
+    { label: "3", R: 96.411, d: 0.7231, sd: 4.05 },
+    { label: "STO", R: "flat", d: 0.7231 },
+    { label: "4", R: -6.653, d: 3.0342, sd: 2.56, rimExtensionSd: 3.32, medium: 3 },
+    { label: "5", R: 11.1674, d: 1.6966, sd: 3.32, clearSd: 2.27 },
+    { label: "6", R: 31.0638, d: 1.6682, sd: 4.05, medium: 4 },
+    { label: "7", R: -10.8628, sd: 4.05 },
   ],
 
   focus: {
-    closeFocusM: 0.1437737513574412,
-    range: { kind: "fixed" },
-    description: "Fixed published5× reference only. Real image orientation−5 is derived. Object/image distances derived from literal matrix and source magnification. No infinity, motion law or factory MFD claim.",
+    closeFocusM: 0.12328,
+    range: { kind: "finite", farFocusM: 0.25604 },
+    keyframes: [0, 0.1922, 0.4469, 0.725, 0.9768, 1],
+    description:
+      "The whole lens moves on a bellows; it has no focusing ring. Travel follows Canon's Auto Bellows range, from 10.72× with 25.6 cm between subject and film to 3.92× with 12.3 cm, so the longer distance gives the higher magnification. The distances are calculated. The patent plots the 5× and 4× positions.",
     conjugates: [
       {
         zoomStation: 0,
-        keyframe: 0,
+        keyframe: 3,
         objectDistanceMm: 19.38,
         distanceReference: "first-surface",
         sourceMagnification: "5:1",
-        source: "Original JP S54-094327 A p2 explicitly identifies5× reference magnification. For the real inverted image the derived signed beta is−5, not a separately printed source sign. Literal powered matrix determines object19.38087864mm and rear image111.73527272mm under disclosed scale0.2; object rounded19.38mm per native sourceMagnification protocol. Registration frozen before source performance. These distances are derived, not printed or borrowed from OEM working distance.",
+        source:
+          "JP S54-94327 A, second page: 5× is the example's reference magnification, and Figure 3 plots its aberrations there. No distance is printed; it is solved from the prescription at the 0.2 scale.",
+      },
+      {
+        zoomStation: 0,
+        keyframe: 4,
+        objectDistanceMm: 20.38,
+        distanceReference: "first-surface",
+        sourceMagnification: "4:1",
+        source:
+          "JP S54-94327 A, second page: Figure 2 plots the example's aberrations at 4×. No distance is printed; it is solved from the prescription at the 0.2 scale.",
       },
     ],
   },
-  gaps: {},
 
-  aperture: { nominalFNumber: 3.5, fStops: [3.5], maxFNumber: 3.5 },
+  gaps: {
+    "7": { label: "BF", values: [[226.1327, 181.7337, 141.7346, 111.7353, 91.7357, 90.1358]] },
+  },
 
-  sensorStack: { source: "unresolved", note: "No plate prescribed; no generic glass added" },
+  aperture: { nominalFNumber: 3.5, fStops: [3.5, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 6 },
 
-  layout: { scFill: 0.6, yScFill: 0.5 },
+  doublets: [{ text: "D1", fromSurface: "1", toSurface: "3" }],
+
+  rays: { offAxisFieldFrac: 0.18 },
+  layout: { scFill: 0.8, yScFill: 0.5, lensShiftFrac: 0.03 },
 } satisfies LensDataV2Input;
 
 export default LENS_DATA;
