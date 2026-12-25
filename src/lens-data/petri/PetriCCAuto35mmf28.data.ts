@@ -9,6 +9,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * of 35.8600 mm, a back focus of 38.1427 mm and a front focus of -7.3318 mm, against the printed 35.8632, 38.1484 and
  * -7.3318 mm. The differences lie within the rounding of the printed values. The image gap at infinity is
  * the printed back focus.
+ * Flints of that time contained lead, so F5 and SF2 use the dispersion curves of leaded glasses, Schott's F5 and Ohara's
+ * discontinued PBM22. BaF10 uses the curve of Hoya's discontinued BAF10.
  * The iris position is inferred. The sheet does not mark it. A section of this lens redrawn from the sheet on Marco
  * Kröger's site puts it 2.13 mm behind surface 6.
  * The sheet draws every curve out to the glass edge, so each semi-diameter is half the printed glass diameter, and the
@@ -58,7 +60,7 @@ const LENS_DATA = {
       nd: 1.67003,
       vd: 47.2,
       focalLengthMm: 57.58,
-      glass: "BaF10 (catalog row S-BAH10, Ohara)",
+      glass: "BaF10 (catalog row BAF10, Hoya)",
       role: "First of two positives that converge the beam ahead of the iris.",
     },
     {
@@ -80,7 +82,7 @@ const LENS_DATA = {
       nd: 1.60342,
       vd: 38.0,
       focalLengthMm: -19.92,
-      glass: "F5 (catalog row S-TIM5, Ohara)",
+      glass: "F5 (catalog row F5, Schott)",
       role: "Flint negative behind the iris that corrects color and flattens the field.",
     },
     {

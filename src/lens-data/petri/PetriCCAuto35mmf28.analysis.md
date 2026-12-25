@@ -22,7 +22,7 @@ f/2.8, a different design.
 
 The guide gives the automatic lens a smallest stop of f/22, a closest distance of 2 ft and a 52 mm filter. The Petri
 FT instruction book also lists a 35 mm f/2.8 wide angle with automatic diaphragm ([FT book, section
-9](https://www.cameramanuals.org/petri_pdf/petri_ft.pdf)). A lens catalogued as “Petri CC Auto lens F35mm f2.8” is in the
+9](https://www.cameramanuals.org/petri_pdf/petri_ft.pdf)). A lens cataloged as “Petri CC Auto lens F35mm f2.8” is in the
 Kodak Collection of the Science Museum Group, which describes its mount as a breech-lock bayonet ([museum
 record](https://collection.sciencemuseumgroup.org.uk/objects/co8208136/petri-cc-auto-lens-f35mm-f2-8)). The
 identification covers the 70 mm long version in the guide. Later 35 mm lenses with the C.C. name may use other optics.
@@ -68,14 +68,19 @@ catalog. With them the prescription gives a focal length of 35.8600 mm, a back f
 of −7.3318 mm. The sheet prints 35.8632, 38.1484 and −7.3318 mm. The remaining differences, 0.003 and 0.006 mm, are no
 larger than rounding of the printed values can produce.
 
-| Element | Name on the sheet | Ohara row |      nd |   νd |
-| ------- | ----------------- | --------- | ------: | ---: |
-| L1      | SK16              | S-BSM16   | 1.62041 | 60.3 |
-| L2      | BaF10             | S-BAH10   | 1.67003 | 47.2 |
-| L3      | SSK5              | S-BSM25   | 1.65844 | 50.9 |
-| L4      | F5                | S-TIM5    | 1.60342 | 38.0 |
-| L5      | SF2               | PBM22     | 1.64769 | 33.8 |
-| L6      | LaK13             | S-LAL13   | 1.69350 | 53.2 |
+| Element | Name on the sheet | Dispersion curve |      nd |   νd |
+| ------- | ----------------- | ---------------- | ------: | ---: |
+| L1      | SK16              | S-BSM16 (Ohara)  | 1.62041 | 60.3 |
+| L2      | BaF10             | BAF10 (Hoya)     | 1.67003 | 47.2 |
+| L3      | SSK5              | S-BSM25 (Ohara)  | 1.65844 | 50.9 |
+| L4      | F5                | F5 (Schott)      | 1.60342 | 38.0 |
+| L5      | SF2               | PBM22 (Ohara)    | 1.64769 | 33.8 |
+| L6      | LaK13             | S-LAL13 (Ohara)  | 1.69350 | 53.2 |
+
+F5 and SF2 are flints, and flints of that time contained lead. Their dispersion curves are therefore those of two
+leaded glasses, Schott's F5 and Ohara's PBM22. BaF10 takes the curve of Hoya's BAF10. PBM22 and BAF10 are no longer
+made. Ohara's later S-TIM5, S-TIM22 and S-BAH10 have the same index and Abbe number but a slightly different curve in
+the violet. They would move the focus of the violet g line by 0.019 mm.
 
 The Abbe numbers cannot be checked, because the sheet prints no color data. The sheet does not say who supplied the
 glass. The negative front meniscus is a crown of low dispersion, which limits the lateral color it introduces so far
@@ -103,10 +108,10 @@ dimension. [Kröger, retrofocus lenses, section
 At the 24 × 36 mm corner the principal ray enters at 31.5° from the axis, a full angle of 62.9°. The guide's 63°26′ is
 the angle of a distortion-free lens of exactly 35 mm. Distortion is −1.4% at the corner.
 
-The printed clear diameters let the beam of the model's iris through in full on the axis and darken the corners strongly wide open. About 63%
-of the beam passes at 20° and about 9% at the corner. The rear surface of the front meniscus cuts one side of the
-corner beam and the last surface cuts the other. The corner's principal ray clears the opening of the meniscus by 0.5
-mm.
+The printed clear diameters let the beam of the model's iris through in full on the axis and darken the corners
+strongly wide open. About 63% of the beam passes at 20° and about 9% at the corner. The rear surface of the front
+meniscus cuts one side of the corner beam and the last surface cuts the other. The corner's principal ray clears the
+opening of the meniscus by 0.5 mm.
 
 The sheet draws each curve out to the edge of the glass. The diagram does the same and stops rays at the smaller
 printed clear diameters. L1 and L3 have beveled rear edges on the sheet. The diagram joins the two rims of each with a

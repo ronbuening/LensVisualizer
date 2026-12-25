@@ -42,6 +42,10 @@ would pass about f/2.83.
 
 - **Glass constants:** nd and νd are Ohara's catalog values for the printed names, rounded to five and one decimals.
   The printed focal length, back focus and front focus support the indices. They do not test the Abbe numbers.
+- **Dispersion:** the curves are those of the catalog rows named in the data file. F5 and SF2 use the leaded F5 of Schott
+  and the discontinued leaded PBM22 of Ohara, because flints of that time contained lead. BaF10 uses Hoya's
+  discontinued BAF10. In the model the g-line focus lies 0.154 mm ahead of the d-line focus. With Ohara's later S-TIM5,
+  S-TIM22 and S-BAH10 it would lie 0.135 mm ahead.
 - **Iris position:** 2.13 mm behind surface 6 and 2.03 mm ahead of surface 7, inferred from the section redrawn from
   this sheet on [Marco Kröger's site](https://zeissikonveb.de/start/objektive/sonstige_objektive/retrofokus.html),
   section 2.18. The iris radius at f/2.8 is 7.13 mm, from the f-number.
@@ -72,6 +76,10 @@ mount of its example as a breech-lock bayonet.
 - Glass constants now follow Ohara's catalog. The indices are unchanged, and three Abbe numbers move by 0.1 to 0.2.
 - Calculated focusing to 0.6 m was added. The first version stayed at infinity.
 - The cemented face now opens to the glass edge.
+- 2026-12-25 rim, glass and data review:
+  - F5 takes the dispersion of Schott's leaded F5 instead of Ohara's lead-free S-TIM5, and BaF10 that of Hoya's
+    discontinued BAF10 instead of Ohara's S-BAH10. nd and νd are unchanged, and the g-line focus moves by 0.010 mm.
+  - All printed clear and glass diameters were read again. No diameter changed.
 
 ## Remaining Questions
 
