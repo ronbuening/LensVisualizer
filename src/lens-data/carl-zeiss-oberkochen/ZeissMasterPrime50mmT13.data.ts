@@ -3,33 +3,36 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 /**
  * CARL ZEISS MASTER PRIME 50mm T1.3 (ARRI/ZEISS Master Prime 50/T1.3, PL mount).
  *
- * Source: US 2007/0236805 A1, Example 1 (Figs. 1A and 1B; table under paragraph 0032, repeated in claims 4 and 5; focus
- * values under paragraph 0057). Unscaled. Surface labels are the patent's; its zero-thickness reference plane 1 is
- * left out and its plane 17 is the iris. Surface 15 is a sphere plus even powers h^4 to h^10; no conic is printed.
+ * Source: US 2007/0236805 A1, Example 1 (Figs. 1A and 1B; table under paragraph 0032, repeated in claims 4 and 5;
+ * focus values under paragraph 0057). Unscaled. Surface labels are the patent's; its zero-thickness reference plane 1
+ * is left out and its plane 17 is the iris. Surface 15 is read as a sphere plus even powers h^4 to h^10; the patent
+ * prints neither an equation nor a conic constant. See source.omissions.
  *
- * Index after surface 8, CORRECTED: every copy of the table prints 1.52875; this file uses 1.52857. The printed index gives
- * f = 49.9926 mm and a paraxial back focus of 35.982 mm, against the printed 49.989 and 36.004 mm. The value 1.52857,
- * printed at surface 22 with the same Abbe number (76.97), gives 49.9886 and 36.003 mm, so two digits are transposed. The
- * printed 36.004 mm last gap is kept and agrees with the paraxial focus. See source.errata.
+ * Index after surface 8, CORRECTED: every copy of the table prints 1.52875; this file uses 1.52857. The printed index
+ * gives f = 49.9926 mm and a paraxial back focus of 35.982 mm, against the printed 49.989 and 36.004 mm. The value
+ * 1.52857, printed at surface 22 with the same Abbe number (76.97), gives 49.9886 and 36.003 mm, so two digits are
+ * transposed. The printed 36.004 mm last gap is kept and agrees with the paraxial focus. See source.errata.
  *
- * Focus: the patent prints magnification and focal length at three close settings (0.027 / 49.615 mm, 0.059 / 49.147 mm,
- * 0.142 / 47.834 mm) and names the two moving groups, but prints no spacings. All seven near rows are CALCULATED. Three
- * reproduce the printed pairs; the other four lie between them and hold the image within 0.02 mm of the image plane over
- * the whole travel. The iris moves with the rear group, one of the two mountings the patent allows.
+ * Focus: the patent prints magnification and focal length at three close settings (0.027 / 49.615 mm, 0.059 / 49.147
+ * mm, 0.142 / 47.834 mm) and names the two moving groups, but prints no spacings. All seven near rows are CALCULATED.
+ * Three reproduce the printed pairs; the other four lie between them and hold the image within 0.02 mm of the image
+ * plane over the whole travel. The iris moves with the rear group, one of the two mountings the patent allows.
  *
- * Aperture: the patent prints no f-number. The geometric f/1.2 is Zeiss's figure for the Master Prime series (V. Blahnik,
- * "About the irradiance and apertures of camera lenses", 2014, p. 24); T1.3 is the transmission rating. The iris radius
- * follows from f/1.2.
+ * Aperture: the patent prints no f-number. The geometric f/1.2 is Zeiss's figure for the Master Prime series (V.
+ * Blahnik, "About the irradiance and apertures of camera lenses", 2014, p. 24); T1.3 is the transmission rating. The
+ * iris radius follows from f/1.2.
  *
  * NOTE ON SEMI-DIAMETERS: the patent prints none. They are measured on Fig. 1A, with flat lands where the figure draws
- * them (surfaces 3, 4, 6, 14, 16 and 18). Fig. 1A is drawn for a beam of about f/1.29 and ends the curves of surfaces 14,
- * 16 and 18 on that beam; these three are opened by 1.4 to 1.6 mm to pass the f/1.2 beam, inside the drawn element edges.
+ * them (surfaces 3, 4, 6, 14, 16 and 18). Fig. 1A is drawn for a beam of about f/1.29 and ends the curves of surfaces
+ * 14, 16 and 18 on that beam; these three are opened by 1.4 to 1.6 mm to pass the f/1.2 beam, inside the drawn element
+ * edges.
  *
- * Glass: the patent names none. Labels are catalog types within 0.0001 in nd and 0.1 in vd. The printed
- * 1.71743 / 29.62 pair is SCHOTT N-SF1; its nearest available dispersion curve is HIKARI J-SF1.
+ * Glass: the patent names none; the labels are identified from the printed numbers. The patent says helium d, but its
+ * indices are the catalog curves at 587.0 nm, to 0.000005, and its Abbe numbers agree with the catalogs to 0.01. L8 is
+ * SCHOTT N-SF1 by the same test; its nearest available dispersion curve is HIKARI J-SF1.
  *
- * Assignee: the front page names none. The inventors' assignment to Carl Zeiss AG, dated June 2007 and recorded on
- * 28 June 2007 (reel/frame 019491/0593), predates the publication: https://patents.google.com/patent/US20070236805A1/en
+ * Assignee: the front page names none. The inventors' assignment to Carl Zeiss AG, dated June 2007 and recorded on 28
+ * June 2007 (reel/frame 019491/0593), predates the publication: https://patents.google.com/patent/US20070236805A1/en
  */
 
 const LENS_DATA = {
@@ -73,6 +76,13 @@ const LENS_DATA = {
         applied: 1.52857,
         evidence: ["source-summary", "claims"],
         note: "Two digits are transposed. The printed index gives f = 49.9926 mm and a paraxial back focus of 35.982 mm; 1.52857 gives 49.9886 and 36.003 mm. The table states a back focus of 36.004 mm, and claim 5 states f = 49.989 mm. Surface 22 prints 1.52857 with the same Abbe number, 76.97.",
+      },
+    ],
+    omissions: [
+      {
+        kind: "asphere-equation",
+        surfaces: ["15A"],
+        note: "The patent prints four series constants A to D in Code V notation, without an equation or a conic constant. The model reads them as the h^4, h^6, h^8 and h^10 terms added to a sphere. Read this way, the edge ray of the f/1.2 beam crosses the axis 0.013 mm from the paraxial focus; with the sphere alone it would cross 2.5 mm in front of it.",
       },
     ],
   },
@@ -121,7 +131,8 @@ const LENS_DATA = {
       focalLengthMm: 101.6,
       glass: "PK51A (Schott)",
       apd: "inferred",
-      apdNote: "Catalog partial dispersion of PK51A; the patent prints only nd and νd.",
+      apdNote: "dPgF is the catalog value of PK51A; the patent prints only nd and νd.",
+      dPgF: 0.0258,
       role: "Largest element; low-dispersion positive that starts to converge the beam.",
     },
     {
@@ -134,7 +145,8 @@ const LENS_DATA = {
       focalLengthMm: 115.4,
       glass: "S-FPL51 (OHARA)",
       apd: "inferred",
-      apdNote: "Catalog partial dispersion of S-FPL51; the patent prints only nd and νd.",
+      apdNote: "dPgF is the catalog value of S-FPL51; the patent prints only nd and νd.",
+      dPgF: 0.0308,
       role: "Second low-dispersion positive of the fixed group II; shares its power with L4.",
     },
     {
@@ -169,7 +181,7 @@ const LENS_DATA = {
       nd: 1.71743,
       vd: 29.62,
       focalLengthMm: -68.9,
-      glass: "N-SF1 class (traced with the J-SF1 HIKARI curve)",
+      glass: "N-SF1 (Schott; traced with the J-SF1 HIKARI curve)",
       role: "Front element of the rear focusing group, ahead of the iris; its front face is the only asphere.",
     },
     {
@@ -204,7 +216,8 @@ const LENS_DATA = {
       focalLengthMm: 104,
       glass: "PK51A (Schott)",
       apd: "inferred",
-      apdNote: "Catalog partial dispersion of PK51A; the patent prints only nd and νd.",
+      apdNote: "dPgF is the catalog value of PK51A; the patent prints only nd and νd.",
+      dPgF: 0.0258,
       role: "Second rear positive, in low-dispersion glass.",
     },
     {
@@ -217,7 +230,8 @@ const LENS_DATA = {
       focalLengthMm: 78,
       glass: "S-FPL51 (OHARA)",
       apd: "inferred",
-      apdNote: "Catalog partial dispersion of S-FPL51; the patent prints only nd and νd.",
+      apdNote: "dPgF is the catalog value of S-FPL51; the patent prints only nd and νd.",
+      dPgF: 0.0308,
       role: "Last positive, in low-dispersion glass; sends the f/1.2 beam to the image across the back focus.",
     },
   ],
@@ -269,7 +283,12 @@ const LENS_DATA = {
     "25": { label: "BF", values: [[36.004, 36.721, 37.445, 38.312, 39.189, 40.656, 42.199, 43.84]] },
   },
 
-  aperture: { nominalFNumber: 1.2, fStops: [1.2, 1.4, 2, 2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, bladeRoundedness: 1 },
+  aperture: {
+    nominalFNumber: 1.2,
+    fStops: [1.2, 1.4, 2, 2.8, 4, 5.6, 8, 11, 16, 22],
+    maxFNumber: 22,
+    bladeRoundedness: 1,
+  },
 
   projection: { kind: "rectilinear", fullFieldDeg: 35.13, maxTraceFieldDeg: 17.565 },
 
