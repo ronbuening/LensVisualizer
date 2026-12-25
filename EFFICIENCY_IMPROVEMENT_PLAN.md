@@ -220,23 +220,6 @@ imported by `src/pages/HomePage.tsx`, `src/pages/ArticlesPage.tsx`, `src/pages/A
 - **Out of scope** — article metadata generation in `scripts/generate-build-metadata.mjs`.
   **Rollback** — revert the branch.
 
-#### B2c. MountPage chunk
-
-- [ ] Effort: ~30 min investigation · Risk: low · Impact: low unless the mount catalog grows
-
-Current state (verified 2026-09-09): `src/pages/MountPage.tsx` imports `MOUNT_SPECS` from
-`src/mounts/index.ts`, pulling every mount spec plus the `src/optics/mount/` engine into the
-page chunk (300 KB raw on 2026-07-07).
-
-- **Steps** — (1) re-measure the MountPage chunk in `npm run build`; (2) if it has grown
-  materially, load specs per mount id via a non-eager import keyed by the ids in `src/mounts/index.ts`
-  with SSR preload in `src/entry-server.tsx`, as the lens catalog loads prescriptions
-  (`agent_docs/architecture/routing-and-content.md`, Prescription Loading); otherwise record the measurement here
-  and close the item as `[-] not worth it at current size`.
-- **Verification** — chunk size before/after recorded in the PR; `npm run generate:mount-svgs` then
-  `npm run reports:diff` shows no changes; `npm run seo:audit` reports 0 errors; gate passes.
-- **Out of scope** — the mount renderer or spec format. **Rollback** — revert the branch.
-
 ---
 
 ## Measurement Appendix
