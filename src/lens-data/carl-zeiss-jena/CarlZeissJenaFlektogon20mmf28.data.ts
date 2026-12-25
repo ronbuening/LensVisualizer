@@ -1,173 +1,204 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * ╔══════════════════════════════════════════════════════════════════════╗
- * ║ LENS DATA — Carl Zeiss Jena Flektogon 20mm f/2.8 — V461-associated   ║
- * ║ reconstruction                                                       ║
- * ╠══════════════════════════════════════════════════════════════════════╣
- * ║ Exported from Build your own lens. Verify data and provenance.       ║
- * ╚══════════════════════════════════════════════════════════════════════╝
+ * Carl Zeiss Jena Flektogon 20mm f/2.8, sold with the Praktica B bayonet as the Prakticar 20mm f/2.8.
+ * DD 129 582 (published 25 January 1978), Table 2: nine spherical elements in eight groups.
+ *
+ * Scale: the patent prints the lens for f = 1. Every radius, spacing and the back focus (1.84 f) is multiplied by
+ * 20.91 mm, the focal length printed on the published ray diagram of the production lens.
+ *
+ * Index line: the patent prints n_e and an Abbe number for the e line. Both are kept as printed.
+ *
+ * Iris: the patent places it in the air space l4 without a distance. It stands at the middle of that space here,
+ * which is where the factory section marks it. Its radius follows from f/2.8.
+ *
+ * Clear radii: the patent prints none. They are read from the factory's mechanical section of the production lens, at
+ * the seats and retaining rings that limit each face. Face 4 is held 0.1 mm inside its drawn end. The flat rear rims
+ * of elements 2 and 3 follow the same drawing.
+ *
+ * Focus: the patent prints the infinity setting only. The near positions are calculated for the whole lens moving
+ * forward, down to the maker's 0.20 m.
  */
 
 const LENS_DATA = {
   schema: 2,
-  key: "carl-zeiss-jena-flektogon20-f28-v461-dd129582e2",
+  key: "carl-zeiss-jena-flektogon-20mm-f28",
   maker: "Carl Zeiss Jena",
-  name: "Carl Zeiss Jena Flektogon 20mm f/2.8 — V461-associated reconstruction",
-  subtitle: "Provisional DD129582A Table2, scale20.91mm; not an exact production sheet",
-  visible: false,
+  name: "CARL ZEISS JENA FLEKTOGON 20mm f/2.8",
+  subtitle: "DD 129 582, Table 2 — Dietzsch & Schneider; also sold as the Prakticar 20mm f/2.8",
+  visible: true,
 
   catalog: {
     lensMounts: ["m42", "praktica-b"],
     imageFormat: "135-full-frame",
-    imageCircleMm: 43.2666,
-    specs: [
-      "Provisional production-associated Table2; original V461 contour and historical glass ordering support association, not exact factory glass geometry",
-      "Literal patent radii, spacings and e-line indices at explicit20.91mm inferred scale",
-      "Signed patent image interval1.84f retained; factory38.30/38.50mm are diagnostic comparisons only",
-      "Iris midpoint after L5 and all clear rims are inferred from original section, not signed values",
-      "Intentional asymmetric coma and wave distortion retained without correction",
-      "Infinity e-line only; no finite motion, invented dispersion or generic camera stack",
-      "Inferred source-f2.8 paraxial iris yields actual real EP7.168mm/f2.917; archival EP7.38 is a comparison, not forced",
-    ],
+    specs: ["9 ELEMENTS / 8 GROUPS", "DESIGN f = 20.91 mm", "93° FIELD", "ALL SPHERICAL"],
     elementCount: 9,
     groupCount: 8,
-    focalLengthMm: { marketing: 20, design: 20.910545498663502 },
-    fNumber: { marketing: 2.8, design: 2.9171424766171428 },
+    focalLengthMm: { marketing: 20, design: 20.91 },
+    fNumber: { marketing: 2.8, design: 2.8 },
+    closeFocusM: { marketing: 0.2 },
   },
 
   source: {
-    patentNumber: "DD 129582 A",
+    patentNumber: "DD 129 582",
     example: { label: "Table 2", id: "2" },
-    patentYear: 1977,
+    patentYear: 1978,
     authors: ["Eberhard Dietzsch", "Gudrun Schneider"],
-    assignees: ["VEB Carl Zeiss Jena"],
-    sdSource: "heuristic",
+    assignees: [],
+    sdSource: "figure-measured",
   },
 
   elements: [
     {
       id: 1,
       name: "L1",
-      label: "Table2 historical glass 1",
-      type: "Patent historical e-line glass",
+      label: "Element 1",
+      type: "Positive Meniscus",
       nd: 1.6229,
       vd: 60,
       indexReference: "e",
-      glass: "SK16 — historical family corroboration; literal patent ne/Ve only",
+      focalLengthMm: 152.31,
+      glass: "N-SK16 (Schott; dispersion curve for the Jena glass SK16)",
+      role: "Weak positive meniscus at the front of the diverging part.",
     },
     {
       id: 2,
       name: "L2",
-      label: "Table2 historical glass 2",
-      type: "Patent historical e-line glass",
+      label: "Element 2",
+      type: "Negative Meniscus",
       nd: 1.6413,
       vd: 55.3,
       indexReference: "e",
-      glass: "SK18 — historical family corroboration; literal patent ne/Ve only",
+      focalLengthMm: -49.32,
+      glass: "K-SK18 (Sumita; dispersion curve for the Jena glass SK18)",
+      role: "First negative meniscus. It bends the steep off-axis light toward the axis.",
     },
     {
       id: 3,
       name: "L3",
-      label: "Table2 historical glass 3",
-      type: "Patent historical e-line glass",
+      label: "Element 3",
+      type: "Negative Meniscus",
       nd: 1.681,
       vd: 54.7,
       indexReference: "e",
-      glass: "SK22 — historical family corroboration; literal patent ne/Ve only",
+      focalLengthMm: -26.13,
+      glass: "LAKL12 (Schott; dispersion curve for the Jena glass SK22)",
+      role: "Second and stronger negative meniscus of the diverging part.",
     },
     {
       id: 4,
       name: "L4",
-      label: "Table2 historical glass 4",
-      type: "Patent historical e-line glass",
+      label: "Element 4",
+      type: "Negative Meniscus",
       nd: 1.6965,
       vd: 53.3,
       indexReference: "e",
-      glass: "SSK10 — historical family corroboration; literal patent ne/Ve only",
-      cemented: "C1",
+      focalLengthMm: -13.71,
+      glass: "LAC13 (Hoya; dispersion curve for the Jena glass SSK10)",
+      role: "Negative front member of the cemented pair ahead of the iris.",
+      cemented: "D1",
     },
     {
       id: 5,
       name: "L5",
-      label: "Table2 historical glass 5",
-      type: "Patent historical e-line glass",
+      label: "Element 5",
+      type: "Biconvex Positive",
       nd: 1.6295,
       vd: 35.3,
       indexReference: "e",
-      glass: "F7 — historical family corroboration; literal patent ne/Ve only",
-      cemented: "C1",
+      focalLengthMm: 12.52,
+      glass: "F7 (Hoya; dispersion curve for the Jena glass F7)",
+      role: "Positive rear member of the cemented pair. The steep cemented face, hollow toward the iris, is a main feature of the patent.",
+      cemented: "D1",
     },
     {
       id: 6,
       name: "L6",
-      label: "Table2 historical glass 6",
-      type: "Patent historical e-line glass",
+      label: "Element 6",
+      type: "Biconvex Positive",
       nd: 1.5186,
       vd: 64.1,
       indexReference: "e",
-      glass: "BK7 — historical family corroboration; literal patent ne/Ve only",
+      focalLengthMm: 20.17,
+      glass: "N-BK7 (Schott; dispersion curve for the Jena glass BK7)",
+      role: "Positive element directly behind the iris, kept thinner than 0.3 f so that the air space behind it stays close to the iris.",
     },
     {
       id: 7,
       name: "L7",
-      label: "Table2 historical glass 7",
-      type: "Patent historical e-line glass",
+      label: "Element 7",
+      type: "Biconcave Negative",
       nd: 1.7617,
       vd: 27.3,
       indexReference: "e",
-      glass: "SF4 — historical family corroboration; literal patent ne/Ve only",
+      focalLengthMm: -15.87,
+      glass: "SF4 (Schott; dispersion curve for the Jena glass SF4)",
+      role: "The only negative element behind the iris. Its dense flint balances the color error of the positive elements around it.",
     },
     {
       id: 8,
       name: "L8",
-      label: "Table2 historical glass 8",
-      type: "Patent historical e-line glass",
+      label: "Element 8",
+      type: "Positive Meniscus",
       nd: 1.6059,
       vd: 60.7,
       indexReference: "e",
-      glass: "SK14 — historical family corroboration; literal patent ne/Ve only",
+      focalLengthMm: 36.24,
+      glass: "N-SK14 (Schott; dispersion curve for the Jena glass SK14)",
+      role: "Positive meniscus, hollow toward the subject.",
     },
     {
       id: 9,
       name: "L9",
-      label: "Table2 historical glass 9",
-      type: "Patent historical e-line glass",
+      label: "Element 9",
+      type: "Biconvex Positive",
       nd: 1.5544,
       vd: 63.3,
       indexReference: "e",
-      glass: "PSK3 — historical family corroboration; literal patent ne/Ve only",
+      focalLengthMm: 40.57,
+      glass: "N-PSK3 (Schott; dispersion curve for the Jena glass PSK3)",
+      role: "Rear positive element.",
     },
   ],
+
   surfaces: [
-    { label: "S1", R: 60.8481, d: 6.078537000000001, sd: 27.7, medium: 1 },
-    { label: "S2", R: 163.16073, d: 0.10036799999999999, sd: 27.7 },
-    { label: "S3", R: 23.427564, d: 2.042907, sd: 17, medium: 2 },
-    { label: "S4", R: 12.999747000000001, d: 6.028353, sd: 11.69 },
-    { label: "S5", R: 29.209179000000002, d: 1.844262, sd: 13, medium: 3 },
-    { label: "S6", R: 10.774923, d: 5.6101529999999995, sd: 9.69 },
-    { label: "S7", R: 100.74437999999999, d: 3.38742, sd: 7.8, medium: 4 },
-    { label: "S8", R: 8.600283, d: 7.801521, sd: 7.7, medium: 5 },
-    { label: "S9", R: -61.329029999999996, d: 0.9315405, sd: 7.1 },
+    { label: "1", R: 60.8481, d: 6.078537, sd: 26.9, medium: 1 },
+    { label: "2", R: 163.16073, d: 0.100368, sd: 26.45 },
+    { label: "3", R: 23.427564, d: 2.042907, sd: 16.3, medium: 2 },
+    { label: "4", R: 12.999747, d: 6.028353, sd: 11.69, rimExtensionSd: 16.3 },
+    { label: "5", R: 29.209179, d: 1.844262, sd: 12.3, medium: 3 },
+    { label: "6", R: 10.774923, d: 5.610153, sd: 8.4, rimExtensionSd: 12.3 },
+    { label: "7", R: 100.74438, d: 3.38742, sd: 7.55, medium: 4 },
+    { label: "8", R: 8.600283, d: 7.801521, sd: 6.95, medium: 5 },
+    { label: "9", R: -61.32903, d: 0.9315405, sd: 6.4 },
     { label: "STO", R: "flat", d: 0.9315405 },
-    { label: "S10", R: 23.496567, d: 5.162679, sd: 7.7, medium: 6 },
-    { label: "S11", R: -17.432667, d: 1.156323, sd: 7.7 },
-    { label: "S12", R: -20.217879, d: 2.601204, sd: 7.8, medium: 7 },
-    { label: "S13", R: 31.710015, d: 2.2227330000000003, sd: 7.8 },
-    { label: "S14", R: -48.90849, d: 2.839578, sd: 8.5, medium: 8 },
-    { label: "S15", R: -15.485946, d: 0.10036799999999999, sd: 8.5 },
-    { label: "S16", R: 71.32401, d: 3.588156, sd: 10.1, medium: 9 },
-    { label: "S17", R: -32.26413, d: 38.4744, sd: 10.1 },
+    { label: "10", R: 23.496567, d: 5.162679, sd: 7.2, medium: 6 },
+    { label: "11", R: -17.432667, d: 1.156323, sd: 6.8 },
+    { label: "12", R: -20.217879, d: 2.601204, sd: 6.8, medium: 7 },
+    { label: "13", R: 31.710015, d: 2.222733, sd: 6.75 },
+    { label: "14", R: -48.90849, d: 2.839578, sd: 8.2, medium: 8 },
+    { label: "15", R: -15.485946, d: 0.100368, sd: 8 },
+    { label: "16", R: 71.32401, d: 3.588156, sd: 9.95, medium: 9 },
+    { label: "17", R: -32.26413, sd: 10.1 },
   ],
 
-  focus: { closeFocusM: 1000000000, description: "Provisional infinity only; no source-supported finite motion." },
-  gaps: {},
+  focus: {
+    closeFocusM: 0.2,
+    keyframes: [0, 0.275, 0.506, 0.699, 0.862, 1],
+    description:
+      "The whole lens moves forward to focus. The patent prints the infinity setting only, so the near positions are calculated, down to the maker's minimum distance of 0.20 m.",
+  },
+  gaps: { "17": { values: [[38.4744, 39.1469, 39.8519, 40.5811, 41.338, 42.1214]] } },
 
-  aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 6 },
 
   projection: { kind: "rectilinear", fullFieldDeg: 93, maxTraceFieldDeg: 46.5 },
 
-  sensorStack: { source: "unresolved", note: "No signed camera plate; no generic stack added", profile: null },
+  groups: [
+    { text: "Diverging part", fromSurface: "1", toSurface: "6" },
+    { text: "Converging part", fromSurface: "7", toSurface: "17" },
+  ],
+  doublets: [{ text: "D1", fromSurface: "7", toSurface: "9" }],
 
   layout: { scFill: 0.6, yScFill: 0.5 },
 } satisfies LensDataV2Input;
