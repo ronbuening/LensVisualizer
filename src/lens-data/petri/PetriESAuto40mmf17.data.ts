@@ -142,7 +142,6 @@ const LENS_DATA = {
     { text: "C2", fromSurface: "6", toSurface: "8" },
   ],
 
-  projection: { kind: "rectilinear" },
   layout: { scFill: 0.6, yScFill: 0.5 },
 } satisfies LensDataV2Input;
 
