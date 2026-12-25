@@ -47,7 +47,7 @@ const LENS_DATA = {
     specs: [
       "17 ELEMENTS / 13 GROUPS",
       "ALL SPHERICAL",
-      "3 ANOMALOUS-DISPERSION ELEMENTS",
+      "4 ANOMALOUS-DISPERSION ELEMENTS",
       "DESIGN f = 10.01 mm",
       "GEOMETRIC f/1.5",
       "58.0° FIELD",
@@ -110,6 +110,8 @@ const LENS_DATA = {
       vd: 71.22,
       focalLengthMm: -43.94,
       glass: "K-GFK70 (Sumita)",
+      apd: "inferred",
+      apdNote: "The index and Abbe number are those of a fluorophosphate crown with abnormal dispersion.",
       role: "First negative element of the focusing group; its rear face opens a 13 mm air space.",
     },
     {

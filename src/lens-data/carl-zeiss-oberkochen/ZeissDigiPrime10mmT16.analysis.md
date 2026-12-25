@@ -118,7 +118,7 @@ Every example in the patent ends in two single positive elements (¶0031). They 
 
 ## Glass Identification
 
-The patent prints index and Abbe number and names no glass or supplier. It says only that index 1.49702 is a fluor crown with abnormal dispersion (¶0065). That glass is used for L15, L16 and L17.
+The patent prints index and Abbe number and names no glass or supplier. It says only that index 1.49702 is a fluor crown with abnormal dispersion (¶0065). That glass is used for L15, L16 and L17. The values of L4 are also those of a crown with abnormal dispersion, which is inferred from the catalog and not stated in the patent.
 
 | Elements       | Printed nd / νd | Catalog equivalent | Catalog nd / νd |
 | -------------- | --------------- | ------------------ | --------------- |
