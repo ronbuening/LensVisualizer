@@ -9,7 +9,8 @@ import type { MtfExportInfo } from "./mtfExportContext.js";
 import { mtfSweepCsv, mtfAllSamplesCsv, mtfViewCsv } from "./mtfExportCsv.js";
 import { buildMtfSvg } from "./mtfExportImage.js";
 import { downloadBlob } from "../../../../utils/downloadBlob.js";
-import { mtfPngBlob, snapshotMtfChart } from "./mtfDownload.js";
+import { svgPngBlob } from "../../../../utils/svgExport.js";
+import { snapshotMtfChart } from "./mtfDownload.js";
 
 interface MtfActionsProps {
   result: MtfResult | null;
@@ -131,7 +132,7 @@ export default function MtfActions({
         if (!chartRef?.current) throw new Error("Chart unavailable");
         const image = buildMtfSvg(snapshotMtfChart(chartRef.current), info, t);
         const blob =
-          kind === "png" ? await mtfPngBlob(image) : new Blob([image.svg], { type: "image/svg+xml;charset=utf-8" });
+          kind === "png" ? await svgPngBlob(image) : new Blob([image.svg], { type: "image/svg+xml;charset=utf-8" });
         downloadBlob(blob, `${stem}.${kind}`);
       }
     } catch {
