@@ -22,8 +22,8 @@ prints the type of diaphragm. The Auto 135 mm f/3.8 is a third design, with thre
 [Petri V6 manual, p. 18](https://www.cameramanuals.org/petri_pdf/petri_v6.pdf#page=20) ·
 [Petri FT instruction book, section 9](https://www.cameramanuals.org/petri_pdf/petri_ft.pdf#page=11) ·
 [Second 135 mm f/2.8 sheet](https://img.atwiki.jp/petri/attach/308/1701/img210.jpg) ·
-[Petri FT manual, p. 31](https://www.pacificrimcamera.com/rl/03017/03017.pdf), for the 100 mm f/2.8 ·
-[Petri accessory guide, lens table](https://cameramanuals.org/lenses/petri_accessories.pdf#page=9).
+[Petri accessory guide](https://cameramanuals.org/lenses/petri_accessories.pdf#page=2), PDF p. 2 for the 100 mm f/2.8 and
+[PDF p. 9](https://cameramanuals.org/lenses/petri_accessories.pdf#page=9) for the 135 mm f/3.8.
 
 ## Optical Architecture
 
@@ -46,7 +46,7 @@ The focal lengths below describe each element in air.
 | L4      | Biconcave negative |    −39.40 mm | Supplies all the negative power and offsets the dispersion of the crowns. |
 | L5      | Biconvex positive  |   +151.95 mm | Rear converging element that sets the final focal length.                 |
 
-L1 and L2 share the converging power. Both are menisci with the convex side towards the object. The front face of L2
+L1 and L2 share the converging power. Both are menisci with the convex side toward the object. The front face of L2
 is close to the aplanatic condition for the converging beam, so it adds very little spherical aberration.
 
 L3 and L4 form the cemented doublet. Their common surface has a radius of −260 mm and little power. The strongly
@@ -55,24 +55,29 @@ counteract the spherical aberration of the front menisci, and the front face of 
 correction in third-order theory. In the model the ray at the edge of the f/2.8 beam crosses the axis 0.22 mm behind
 the paraxial focus, and the ray at 0.7 of the pupil radius crosses 0.15 mm in front of it.
 
-L5 stands well behind the iris. Oblique beams pass it off-centre, so it also influences distortion and
-lateral colour. The model shows +1.0% distortion in the corner of the frame.
+L5 stands well behind the iris. Oblique beams pass it off-center, so it also influences distortion and
+lateral color. The model shows +1.0% distortion in the corner of the frame.
 
 ## Glass Identification and Selection
 
-The factory sheet names the glasses without indices. The values below come from Ohara's catalogue. With them
+The factory sheet names the glasses without indices. The values below come from Ohara's catalog. With them
 the model gives the printed focal length and back focus to within 0.0001 mm, which confirms the refractive indices.
 The sheet has no figure that tests the Abbe numbers.
 
 | Element | Sheet name | Ohara glass |      nd |   νd |
 | ------- | ---------- | ----------- | ------: | ---: |
 | L1, L2  | SK16       | S-BSM16     | 1.62041 | 60.3 |
-| L3      | LLF2       | S-TIL2      | 1.54072 | 47.2 |
+| L3      | LLF2       | PBL2        | 1.54072 | 47.2 |
 | L4      | SF8        | PBM28       | 1.68893 | 31.1 |
 | L5      | SF1        | PBH1        | 1.71736 | 29.5 |
 
-Sumita's catalogue gives the same four indices, so the numbers do not show which company supplied the glass.
-The colour correction follows the usual telephoto pattern. Dense crowns carry the positive power in front, and a dense
+LLF2, SF8 and SF1 are flints, and flints of that time contained lead. Their dispersion curves are therefore those of
+Ohara's leaded PBL2, PBM28 and PBH1, which are no longer made. The later lead-free versions have the same index and Abbe
+number but refract violet light slightly more strongly. In the model the violet focus (g line, 435.8 nm) lies 0.17 mm
+ahead of the d-line focus. With the lead-free glasses it would lie 0.13 mm ahead.
+
+Sumita's catalog gives the same four indices, so the numbers do not show which company supplied the glass.
+The color correction follows the usual telephoto pattern. Dense crowns carry the positive power in front, and a dense
 flint carries the negative power behind them.
 
 ## Focus Mechanism

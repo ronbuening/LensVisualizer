@@ -5,9 +5,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Petri's optical data sheet headed "F No 2.8, f = 135 mm", undated, kept by a former Petri engineer. The same sheet
  * carries the 200mm f/3.5 Preset. Radii, spacings, clear diameters, glass diameters and glass names are the sheet's own,
  * in millimetres.
- * The sheet gives glass names without indices. The nd and νd values come from Ohara's catalogue. They give a focal length
+ * The sheet gives glass names without indices. The nd and νd values come from Ohara's catalog. They give a focal length
  * of 134.9383 mm, a back focus of 68.1642 mm and a front focus of 141.9333 mm, against the printed 134.9384, 68.1643 and
- * 141.9352 mm.
+ * 141.9352 mm. The dispersion curves of the three flints are those of Ohara's discontinued leaded glasses PBL2, PBM28
+ * and PBH1, because flints of that time contained lead.
  * The sheet draws no iris. It is placed 7 mm behind surface 7, at the front of the 26 mm air space and just behind the
  * rim of element 4, because photographs of the lens show its aperture rings beside the front elements.
  * At the air-facing surfaces clearSd is half the printed clear diameter and sd is half the printed glass diameter, where
@@ -67,7 +68,7 @@ const LENS_DATA = {
       nd: 1.54072,
       vd: 47.2,
       focalLengthMm: 291.46,
-      glass: "LLF2 (catalog row S-TIL2, Ohara)",
+      glass: "LLF2 (catalog row PBL2, Ohara)",
       role: "Weak positive light flint at the front of the cemented negative doublet.",
       cemented: "C1",
     },

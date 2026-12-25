@@ -42,11 +42,14 @@ corner of the 24 × 36 mm frame is reached at 9.0° with a clear chief ray. Geom
 ## Values Not Printed in the Factory Sheet
 
 - **Indices and Abbe numbers.** The sheet gives glass names only. The nd and νd values are those of Ohara's glasses
-  of the same types (S-BSM16, S-TIL2, PBM28 and PBH1). The printed focal length and back focus confirm the indices.
-  Sumita's catalogue has the same indices, so the supplier stays open. The Abbe numbers are not tested by the sheet.
+  of the same types (S-BSM16, PBL2, PBM28 and PBH1). The printed focal length and back focus confirm the indices.
+  Sumita's catalog has the same indices, so the supplier stays open. The Abbe numbers are not tested by the sheet.
+- **Dispersion curves.** The three flints use Ohara's discontinued leaded glasses, because flints of that time contained
+  lead. The g-line focus of the model lies 0.170 mm ahead of the d-line focus. With the lead-free S-TIL2, S-TIM28 and
+  S-TIH1 it would lie 0.135 mm ahead.
 - **Iris position.** The sheet draws no iris. It stands 7 mm behind S7 and 19 mm ahead of S8. The rim of element 4 reaches
   4.7 mm behind the vertex of S7, so the iris is clear of the glass. Photographs of the lens show the two aperture rings
-  beside the front elements, which favours the front of the 26 mm air space. With the iris in the middle or 3 mm ahead
+  beside the front elements, which favors the front of the 26 mm air space. With the iris in the middle or 3 mm ahead
   of S8, the corner transmission is 54.3% or 54.8%.
 - **Iris radius.** 14.54 mm at f/2.8, derived from the f-number.
 - **Rims.** The air-facing surfaces stop light at half the printed clear diameters and are drawn to half the printed
@@ -79,7 +82,12 @@ The aperture scale to f/22 and the twelve iris blades are read from photographs 
   holding one stop.
 - The air-facing surfaces are drawn to the glass diameters with the printed clear diameters as light limits. The
   cemented face opens to the glass edge.
-- The glass values and names refer to Ohara's catalogue. νd of SF8 is 31.1 instead of 31.2. The indices are unchanged.
+- The glass values and names refer to Ohara's catalog. νd of SF8 is 31.1 instead of 31.2. The indices are unchanged.
+- 2026-12-25 rim, glass and data review:
+  - LLF2 takes the dispersion of Ohara's leaded PBL2 instead of the lead-free S-TIL2. nd and νd are unchanged, and the
+    g-line focus moves by 0.001 mm.
+  - Petri's accessory guide replaces a camera manual as the source for the automatic diaphragm of the 100 mm f/2.8.
+  - All printed clear and glass diameters were read again. No diameter changed.
 
 ## Remaining Questions
 
