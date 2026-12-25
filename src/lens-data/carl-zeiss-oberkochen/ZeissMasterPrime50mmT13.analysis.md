@@ -16,14 +16,14 @@ published [1].
 
 The patent describes lenses whose angle of view stays nearly constant while they focus. Its four examples have focal
 lengths of 49.99, 65.00, 74.98 and 99.80 mm. Example 1 has twelve elements in eleven air-spaced groups, one cemented pair
-and one aspherical surface. The data file uses it at the printed scale.
+and one aspherical surface. The data file uses it at the printed scale, with one misprinted index corrected.
 
 ARRI sells this lens as the ARRI/ZEISS Master Prime 50/T1.3; Zeiss developed it with ARRI and builds it [2]. No Zeiss
 section drawing of the 50 mm was found, so the link rests on numbers, and those are strong:
 
 1. **Entrance pupil.** Example 1 places it 136.2 mm in front of the image. ARRI's data page gives 136.1 mm [3].
-2. **Field.** At ARRI's three diagonal field angles, 30.81°, 33.88° and 35.13°, the traced image diameters are 27.22, 30.01
-   and 31.15 mm. ARRI prints 27.20, 30.00 and 31.14 mm [3].
+2. **Field.** At ARRI's three diagonal field angles, 30.81°, 33.88° and 35.13°, the traced image diameters are 27.21, 30.00
+   and 31.14 mm. ARRI prints 27.20, 30.00 and 31.14 mm [3].
 3. **Close focus.** The patent's closest state has a magnification of 0.142, which this prescription reaches at 0.50 m. ARRI
    gives 0.50 m and 1:7.0 [3]. The 50 mm curve in Zeiss's own paper also ends near a magnification of 0.142 [4].
 4. **Focusing.** Zeiss writes that the Master Primes from 40 mm up focus with two moving lens groups to suppress
@@ -44,7 +44,7 @@ The patent divides the lens into four groups:
 | Group | Surfaces | Elements | Focal length | Motion in focusing |
 | --- | --- | --- | --- | --- |
 | I | 2–7 | L1, L2, L3 | −49.0 mm | fixed |
-| II | 8–11 | L4, L5 | +55.2 mm | fixed |
+| II | 8–11 | L4, L5 | +55.3 mm | fixed |
 | III | 12–14 | L6/L7, cemented | +93.4 mm | toward the subject |
 | IV | 15–25 | L8–L12 and the iris | +72.2 mm | toward the subject, at a different rate |
 
@@ -87,10 +87,10 @@ which helps balance the positives behind it.
 
 ### L4: Biconvex positive
 
-nd = 1.52875, νd = 76.97. Glass: PK51A class (Schott). f = +101.6 mm.
+nd = 1.52857, νd = 76.97. Glass: PK51A (Schott). f = +101.6 mm.
 
 This is the largest element, 77 mm across and 18 mm thick. Its rear surface (R = −60.43 mm) does nearly all of its work. The
-printed index is probably a slip for 1.52857, as the Source Discrepancy section below explains.
+patent prints its index as 1.52875, a misprint explained below.
 
 ### L5: Biconvex positive
 
@@ -143,19 +143,16 @@ nd = 1.49702, νd = 81.54. Glass: S-FPL51 (OHARA). f = +78.0 mm.
 
 L12 is the last element. It sends the beam across the 36.0 mm space to the image.
 
-## Source Discrepancy: The Index of L4
+## Source Correction: The Index of L4
 
-The table does not quite agree with itself. With the printed index of L4, 1.52875, the prescription has a focal length of
-49.9926 mm and comes to a focus 35.982 mm behind the last surface. The patent prints 49.989 and 36.004 mm.
+The patent prints the index of L4 as 1.52875. The data file uses 1.52857. With the printed value the prescription has a focal
+length of 49.9926 mm and focuses 35.982 mm behind the last surface. The corrected value gives 49.9886 and 36.003 mm. The
+patent itself states 49.989 mm (¶0057 and claim 5) and 36.004 mm (the last gap of the table).
 
-L11 has the same Abbe number, 76.97, and an index of 1.52857, the same digits with the last two exchanged. Using that
-value for L4 as well gives 49.9886 and 36.003 mm. The other printed indices are 0.00002 to 0.00008 above their catalog
-values; 1.52857 fits that pattern and 1.52875 does not, at 0.0002 above. A transposed pair of digits is therefore likely.
-
-No copy of the table confirms it. The granted US 7,446,944 B2 [7] and the German original DE 10 2005 025 204 A1 print
-1.52875 too. The data file therefore keeps the printed index and the printed 36.004 mm. Its image plane lies 0.022 mm behind
-the paraxial focus. That is about 13 diffraction depths of focus at f/1.2, so it lowers the calculated MTF at the design
-image plane.
+The two values differ only in the order of their last two digits, and L11 is printed with 1.52857 and the same Abbe number,
+76.97. The corrected index also matches the catalog glass PK51A as closely as the other indices match theirs. The granted
+US 7,446,944 B2 [7] and the German original DE 10 2005 025 204 A1 repeat 1.52875, so the slip was in the application from the
+start. With the correction, the printed image plane agrees with the paraxial focus to 0.001 mm.
 
 ## Glass Identification
 
@@ -166,7 +163,7 @@ The patent states that nd and νd refer to the helium d line, 587.56 nm (¶0033)
 | L1 | 1.48751 / 70.40 | N-FK5 (Schott) | low-dispersion front negative |
 | L2 | 1.75528 / 27.58 | SF4 (Schott) | dispersive positive in the negative group |
 | L3, L7 | 1.65416 / 39.63 | S-NBH5 (OHARA) | short-flint negatives |
-| L4 | 1.52875 / 76.97 | PK51A class (Schott), +0.0002 in nd | low-dispersion positive |
+| L4 | 1.52875 / 76.97 (nd corrected to 1.52857) | PK51A (Schott) | low-dispersion positive |
 | L5, L12 | 1.49702 / 81.54 | S-FPL51 (OHARA) | low-dispersion positives |
 | L6 | 1.72005 / 43.69 | S-LAM52 (OHARA) | high-index positive |
 | L8 | 1.71743 / 29.62 | N-SF1 class (Schott) | dispersive negative ahead of the iris |
@@ -195,13 +192,13 @@ to calculate the two travels, because the total length is fixed. **All the near 
 | Printed magnification | Printed focal length | Calculated object distance | D11 | D14 | Last gap |
 | --- | --- | --- | --- | --- | --- |
 | 0 | 49.989 mm | infinity (printed gaps) | 10.361 mm | 1.000 mm | 36.004 mm |
-| 0.027 | 49.615 mm | 2.00 m | 8.751 mm | 1.162 mm | 37.452 mm |
-| 0.059 | 49.147 mm | 0.99 m | 6.852 mm | 1.318 mm | 39.195 mm |
-| 0.142 | 47.834 mm | 0.50 m | 1.994 mm | 1.526 mm | 43.845 mm |
+| 0.027 | 49.615 mm | 2.00 m | 8.755 mm | 1.165 mm | 37.445 mm |
+| 0.059 | 49.147 mm | 0.99 m | 6.856 mm | 1.320 mm | 39.189 mm |
+| 0.142 | 47.834 mm | 0.50 m | 1.998 mm | 1.527 mm | 43.840 mm |
 
 Distances are from the object to the image plane. Rounding in the printed values leaves about ±0.025 mm in each spacing. Four
-more calculated positions, at 3.85, 1.31, 0.73 and 0.59 m, keep the image within 0.02 mm of its infinity position between the
-printed settings. At 0.5 m the pair has moved 8.37 mm and the rear group 7.84 mm.
+more calculated positions, at 3.85, 1.31, 0.73 and 0.59 m, keep the image within 0.02 mm of the image plane between the
+printed settings. At 0.5 m the pair has moved 8.36 mm and the rear group 7.84 mm.
 
 The closest setting matches the lens as sold: ARRI and Zeiss both give 0.50 m, measured from the image plane [3, 9]. There
 the rear of L11, not the iris, limits the axial beam, and the model's aperture falls to about f/1.35. That is a
@@ -242,9 +239,9 @@ distance. The table prints β without its negative sign.
 
 | β | Printed f′ | Printed right-hand side | Printed deviation | Model f′ | Model deviation |
 | --- | --- | --- | --- | --- | --- |
-| 0 | 49.989 mm | 49.989 mm | 0 % | 49.993 mm | 0 % |
+| 0 | 49.989 mm | 49.989 mm | 0 % | 49.989 mm | 0 % |
 | 0.027 | 49.615 mm | 49.366 mm | 0.503 % | 49.615 mm | 0.50 % |
-| 0.059 | 49.147 mm | 48.671 mm | 0.978 % | 49.147 mm | 0.99 % |
+| 0.059 | 49.147 mm | 48.671 mm | 0.978 % | 49.147 mm | 1.00 % |
 | 0.142 | 47.834 mm | 47.010 mm | 1.753 % | 47.834 mm | 1.75 % |
 
 The focal lengths agree because the spacings were calculated from them. The deviations are an independent check: they depend
@@ -263,7 +260,7 @@ on where the exit pupil lies at each setting, which was not used in the calculat
 
 ## Model Scope and Limitations
 
-The patent prints no clear diameters. They were measured on Fig. 1A, which follows the printed table with an rms
+The patent prints no clear diameters. They were measured on Fig. 1A, which follows the table with an rms
 error of 0.4 mm along the axis and includes the flat outer lands of L1, L2, L3, L7, L8 and L9. The figure shows a beam of about f/1.29. Three
 curves (surfaces 14, 16 and 18) stop exactly at that beam, so they were opened by 1.4 to 1.6 mm to pass f/1.2; they
 remain inside the drawn element edges. The iris diameter follows from f/1.2. With these diameters the lens covers the full

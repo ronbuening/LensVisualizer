@@ -7,17 +7,15 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * values under paragraph 0057). Unscaled. Surface labels are the patent's; its zero-thickness reference plane 1 is
  * left out and its plane 17 is the iris. Surface 15 is a sphere plus even powers h^4 to h^10; no conic is printed.
  *
- * Index after surface 8: every copy of the table prints 1.52875 and this file keeps it. With it the prescription gives
+ * Index after surface 8, CORRECTED: every copy of the table prints 1.52875; this file uses 1.52857. The printed index gives
  * f = 49.9926 mm and a paraxial back focus of 35.982 mm, against the printed 49.989 and 36.004 mm. The value 1.52857,
- * printed at surface 22 with the same Abbe number (76.97), would give 49.9886 and 36.003 mm, so two digits may be
- * transposed. Nothing else in the patent confirms it, so the entry in source.errata is unresolved. The printed 36.004 mm
- * last gap is kept: the image plane lies 0.022 mm behind the paraxial focus.
+ * printed at surface 22 with the same Abbe number (76.97), gives 49.9886 and 36.003 mm, so two digits are transposed. The
+ * printed 36.004 mm last gap is kept and agrees with the paraxial focus. See source.errata.
  *
  * Focus: the patent prints magnification and focal length at three close settings (0.027 / 49.615 mm, 0.059 / 49.147 mm,
  * 0.142 / 47.834 mm) and names the two moving groups, but prints no spacings. All seven near rows are CALCULATED. Three
- * reproduce the printed pairs; the other four lie between them. The rows keep the 0.022 mm offset of the infinity row and
- * hold the image within 0.02 mm of it over the whole travel. The iris moves with the rear group, one of the two mountings
- * the patent allows.
+ * reproduce the printed pairs; the other four lie between them and hold the image within 0.02 mm of the image plane over
+ * the whole travel. The iris moves with the rear group, one of the two mountings the patent allows.
  *
  * Aperture: the patent prints no f-number. The geometric f/1.2 is Zeiss's figure for the Master Prime series (V. Blahnik,
  * "About the irradiance and apertures of camera lenses", 2014, p. 24); T1.3 is the transmission rating. The iris radius
@@ -27,9 +25,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * them (surfaces 3, 4, 6, 14, 16 and 18). Fig. 1A is drawn for a beam of about f/1.29 and ends the curves of surfaces 14,
  * 16 and 18 on that beam; these three are opened by 1.4 to 1.6 mm to pass the f/1.2 beam, inside the drawn element edges.
  *
- * Glass: the patent names none. Labels are catalog types within 0.0001 in nd and 0.1 in vd, except surface 8, whose
- * printed index is 0.0002 above the only near type, PK51A. The printed 1.71743 / 29.62 pair is SCHOTT N-SF1; its nearest
- * available dispersion curve is HIKARI J-SF1.
+ * Glass: the patent names none. Labels are catalog types within 0.0001 in nd and 0.1 in vd. The printed
+ * 1.71743 / 29.62 pair is SCHOTT N-SF1; its nearest available dispersion curve is HIKARI J-SF1.
  *
  * Assignee: the front page names none. The inventors' assignment to Carl Zeiss AG, dated June 2007 and recorded on
  * 28 June 2007 (reel/frame 019491/0593), predates the publication: https://patents.google.com/patent/US20070236805A1/en
@@ -69,8 +66,13 @@ const LENS_DATA = {
     assignees: ["Carl Zeiss AG"],
     errata: [
       {
-        status: "unresolved",
-        note: "The index after surface 8 is printed as 1.52875, which gives f = 49.9926 mm and a paraxial back focus of 35.982 mm against the printed 49.989 and 36.004 mm. The value 1.52857, printed at surface 22 with the same Abbe number (76.97), would give 49.9886 and 36.003 mm. Only the stated focal length and back focus point to it, and the German original also prints 1.52875, so the printed value is kept.",
+        status: "corrected",
+        surface: "8",
+        field: "nd",
+        printed: 1.52875,
+        applied: 1.52857,
+        evidence: ["source-summary", "claims"],
+        note: "Two digits are transposed. The printed index gives f = 49.9926 mm and a paraxial back focus of 35.982 mm; 1.52857 gives 49.9886 and 36.003 mm. The table states a back focus of 36.004 mm, and claim 5 states f = 49.989 mm. Surface 22 prints 1.52857 with the same Abbe number, 76.97.",
       },
     ],
   },
@@ -114,10 +116,10 @@ const LENS_DATA = {
       name: "L4",
       label: "Element 4",
       type: "Biconvex Positive",
-      nd: 1.52875,
+      nd: 1.52857,
       vd: 76.97,
       focalLengthMm: 101.6,
-      glass: "PK51A class (Schott; printed nd is 0.0002 above the catalog value)",
+      glass: "PK51A (Schott)",
       apd: "inferred",
       apdNote: "Catalog partial dispersion of PK51A; the patent prints only nd and νd.",
       role: "Largest element; low-dispersion positive that starts to converge the beam.",
@@ -256,15 +258,15 @@ const LENS_DATA = {
 
   focus: {
     closeFocusM: 0.4999,
-    keyframes: [0, 0.1299, 0.2501, 0.3818, 0.5029, 0.683, 0.8474, 1],
+    keyframes: [0, 0.1299, 0.2502, 0.3818, 0.5029, 0.6831, 0.8475, 1],
     description:
-      "Two groups move toward the subject at different rates: the cemented pair L6/L7, and the rear group L8 to L12 with the iris. The front five elements stay fixed. The patent prints magnification and focal length at three close settings but no spacings, so the travel is calculated from them: 8.37 mm for the pair and 7.84 mm for the rear group at 0.5 m.",
+      "Two groups move toward the subject at different rates: the cemented pair L6/L7, and the rear group L8 to L12 with the iris. The front five elements stay fixed. The patent prints magnification and focal length at three close settings but no spacings, so the travel is calculated from them: 8.36 mm for the pair and 7.84 mm for the rear group at 0.5 m.",
   },
 
   gaps: {
-    "11": { label: "D11", values: [[10.361, 9.555, 8.751, 7.8, 6.852, 5.29, 3.679, 1.994]] },
-    "14": { label: "D14", values: [[1, 1.085, 1.162, 1.245, 1.318, 1.415, 1.486, 1.526]] },
-    "25": { label: "BF", values: [[36.004, 36.725, 37.452, 38.32, 39.195, 40.66, 42.2, 43.845]] },
+    "11": { label: "D11", values: [[10.361, 9.558, 8.755, 7.805, 6.856, 5.293, 3.681, 1.998]] },
+    "14": { label: "D14", values: [[1, 1.086, 1.165, 1.248, 1.32, 1.416, 1.485, 1.527]] },
+    "25": { label: "BF", values: [[36.004, 36.721, 37.445, 38.312, 39.189, 40.656, 42.199, 43.84]] },
   },
 
   aperture: { nominalFNumber: 1.2, fStops: [1.2, 1.4, 2, 2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, bladeRoundedness: 1 },

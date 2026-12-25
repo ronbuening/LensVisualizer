@@ -14,8 +14,8 @@
 
 ## Transcription Check
 
-All 24 surface rows (S2 to S25) and the four asphere constants, 100 values in all, agree with the page images. The
-zero-thickness reference plane S1 and the image plane S26 are not surfaces and are left out. S17 is the iris: the patent's
+All 24 surface rows (S2 to S25) and the four asphere constants, 100 values in all, were compared with the page images.
+One differs on purpose: nd after S8, printed 1.52875 and corrected to 1.52857 (see below). The zero-thickness reference plane S1 and the image plane S26 are not surfaces and are left out. S17 is the iris: the patent's
 "Aperture Stop Area: 17" is its surface number. ¶0033 states the helium d line (587.56 nm) for nd and νd. No conic constant is
 printed for S15, so K = 0.
 
@@ -23,24 +23,27 @@ printed for S15, so K = 0.
 
 | Quantity | Patent | Model |
 | --- | --- | --- |
-| Focal length | 49.99 / 49.989 mm | 49.993 mm |
-| Paraxial back focus | 36.004 mm (last gap) | 35.982 mm |
+| Focal length | 49.99 / 49.989 mm | 49.989 mm |
+| Paraxial back focus | 36.004 mm (last gap) | 36.003 mm |
 | First surface to image | 200.045 mm (sum) | 200.045 mm |
 | Focal length at β = 0.027 / 0.059 / 0.142 | 49.615 / 49.147 / 47.834 mm | 49.615 / 49.147 / 47.834 mm (solved for) |
-| Deviation from the patent's condition at the same settings | 0.503 / 0.978 / 1.753 % | 0.50 / 0.99 / 1.75 % |
+| Deviation from the patent's condition at the same settings | 0.503 / 0.978 / 1.753 % | 0.50 / 1.00 / 1.75 % |
 | f-number | not printed | f/1.200 |
 
-The image plane stays at the printed 36.004 mm, 0.022 mm behind the paraxial focus. That is 12.7 depths of focus (2λN²) at
-f/1.2, beyond the 10 the site treats as consistent. The real-ray axial best focus lies at the same place as the paraxial one
-(0.023 mm ahead of the plane), so the offset is not a deliberate best-focus setting. See the next paragraph for its likely cause.
+The image plane is the printed 36.004 mm last gap. It agrees with the paraxial focus to 0.001 mm.
 
-**Index after S8 (unresolved).** All copies of the table print 1.52875. That value gives f = 49.9926 mm and a back focus of
-35.982 mm, against 49.989 and 36.004 mm printed. The value 1.52857, printed at S22 with the same Abbe number (76.97), would give
-49.9886 and 36.003 mm. It would also sit 0.00002 above the catalog index of PK51A, in line with the other printed indices, which
-are 0.00002 to 0.00008 above their catalog values; 1.52875 is 0.0002 above. The site's rule for a correction asks for two
-independent kinds of evidence inside the source or its family. Here only the stated focal length and back focus qualify, and
-US 7,446,944 B2 and DE 10 2005 025 204 A1 repeat 1.52875. The printed value therefore stays, with an `unresolved` entry in
-`source.errata`.
+**Index after S8 (corrected).** All copies of the table print 1.52875; the file carries 1.52857.
+
+| nd after S8 | Focal length | Paraxial back focus |
+| --- | --- | --- |
+| 1.52875 (printed) | 49.9926 mm | 35.982 mm |
+| 1.52857 (applied) | 49.9886 mm | 36.003 mm |
+| stated by the patent | 49.989 mm (¶0057, claim 5) | 36.004 mm (table) |
+
+The two values differ by a swap of the last two digits. S22 prints 1.52857 with the same Abbe number, 76.97. The applied value is
+0.00002 above the catalog index of PK51A, in line with the other printed indices (0.00002 to 0.00008 above their catalog
+values); the printed one is 0.0002 above. US 7,446,944 B2 and DE 10 2005 025 204 A1 repeat 1.52875. The entry in
+`source.errata` is `corrected`.
 
 ## Values Not Printed in the Patent
 
@@ -50,20 +53,18 @@ magnification and focal length, but no spacings. With the total length fixed, ea
 | Slider | Magnification | Object to image | D11 | D14 | Last gap | Basis |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 | infinity | 10.361 | 1.000 | 36.004 | printed |
-| 0.1299 | 0.0135 | 3848 mm | 9.555 | 1.085 | 36.725 | between printed pairs |
-| 0.2501 | 0.0270 | 1999 mm | 8.751 | 1.162 | 37.452 | printed pair 0.027 / 49.615 |
-| 0.3818 | 0.0430 | 1309 mm | 7.800 | 1.245 | 38.320 | between printed pairs |
-| 0.5029 | 0.0590 | 994 mm | 6.852 | 1.318 | 39.195 | printed pair 0.059 / 49.147 |
-| 0.6830 | 0.0855 | 732 mm | 5.290 | 1.415 | 40.660 | between printed pairs |
-| 0.8474 | 0.1130 | 590 mm | 3.679 | 1.486 | 42.200 | between printed pairs |
-| 1 | 0.1420 | 499.9 mm | 1.994 | 1.526 | 43.845 | printed pair 0.142 / 47.834 |
+| 0.1299 | 0.0135 | 3851 mm | 9.558 | 1.086 | 36.721 | between printed pairs |
+| 0.2502 | 0.0270 | 1998 mm | 8.755 | 1.165 | 37.445 | printed pair 0.027 / 49.615 |
+| 0.3818 | 0.0430 | 1309 mm | 7.805 | 1.248 | 38.312 | between printed pairs |
+| 0.5029 | 0.0590 | 994 mm | 6.856 | 1.320 | 39.189 | printed pair 0.059 / 49.147 |
+| 0.6831 | 0.0855 | 732 mm | 5.293 | 1.416 | 40.656 | between printed pairs |
+| 0.8475 | 0.1130 | 590 mm | 3.681 | 1.485 | 42.199 | between printed pairs |
+| 1 | 0.1420 | 499.9 mm | 1.998 | 1.527 | 43.840 | printed pair 0.142 / 47.834 |
 
 - The three gaps add up to 47.365 mm in every row, and no gap reverses.
-- Every near row carries the infinity row's 0.022 mm offset. The worst image shift relative to it is 0.0195 mm, anywhere between
-  two rows. With fewer rows it exceeds 0.02 mm (0.023, 0.029 and 0.169 mm in the three intervals between the printed pairs).
+- Every row focuses on the image plane within 0.001 mm at its own distance. Between rows the worst image shift is 0.0194 mm.
+  With fewer rows it exceeds 0.02 mm: 0.023 mm between infinity and the first printed pair alone.
 - The focal lengths of the four rows between printed pairs lie on a cubic through the four printed settings.
-- Because of the offset, the distance shown beside the focus slider is slightly shorter than the table's: 3.73, 1.97, 0.988 and
-  0.499 m at magnifications 0.0135, 0.027, 0.059 and 0.142.
 - Rounding of the printed magnification and focal length leaves about ±0.025 mm in each gap.
 - No row is marked as published and none carries a certified object distance.
 
@@ -110,15 +111,13 @@ the axial beam to about f/1.35. No rim was enlarged for it.
 | L1 | N-FK5 (Schott) | +0.00002 | −0.01 |
 | L2 | SF4 (Schott) | +0.00008 | 0.00 |
 | L3, L7 | S-NBH5 (OHARA) | +0.00005 | −0.05 |
-| L4 | PK51A class (Schott) | +0.00020 | −0.01 |
 | L5, L12 | S-FPL51 (OHARA) | +0.00002 | −0.01 |
 | L6 | S-LAM52 (OHARA) | +0.00005 | 0.00 |
 | L8 | N-SF1 class, traced with J-SF1 (Hikari) | +0.00007 | +0.05 |
 | L9 | SF5 (Schott) | +0.00006 | 0.00 |
 | L10 | S-LAL61 (OHARA) | +0.00004 | 0.00 |
-| L11 | PK51A (Schott) | +0.00002 | −0.01 |
+| L4, L11 | PK51A (Schott) | +0.00002 (L4 after correction) | −0.01 |
 
-- L4 is a class label because the printed index misses the only near row by 0.0002.
 - L8: Schott's data sheet gives N-SF1 as 1.71736 / 29.62, with a relative partial dispersion Pg,F of 0.6037. The site has no
   separate N-SF1 row and would substitute the older SF1 (29.51, 0.598). Hikari's J-SF1 (29.57, 0.604) is the closer curve.
 - L3 and L7: Schott's N-KZFS5 (39.70) is nearly as close as S-NBH5 (39.68).
@@ -132,7 +131,7 @@ Strong, by data. The lens is the ARRI/ZEISS Master Prime 50/T1.3.
   are 107.4 and 57.3 mm, against ARRI's 107.3 mm (65 mm lens) and 57.2 mm (100 mm lens).
 - ARRI's April 2011 brochure prints 188.2, 159.4 and 109.3 mm for the same three lenses. Each is 52 mm more than the later data
   page, which is the flange distance of the PL mount, so the brochure appears to use another reference plane.
-- Image diameters at ARRI's diagonal angles 30.81°, 33.88° and 35.13°: 27.22, 30.01 and 31.15 mm, against 27.20, 30.00 and
+- Image diameters at ARRI's diagonal angles 30.81°, 33.88° and 35.13°: 27.21, 30.00 and 31.14 mm, against 27.20, 30.00 and
   31.14 mm.
 - Closest state: magnification 0.142 at 0.50 m, against ARRI's 1:7.0 at 0.50 m. The 50 mm curve in Zeiss's Fig. 28 ends at about
   the same magnification and shows a loss of about 0.31 stop there; the model gives 0.35.
@@ -146,13 +145,14 @@ in Example 4 (−189 mm) and positive in Example 1 (+93 mm). Fig. 30 of the pape
 
 ## Corrections, 2026-12-24
 
-Changes from the first version of this file. No printed optical value differed from the patent.
+Changes from the first version of this file. All its optical values were the printed ones.
 
 - **Name and key.** "ARRI/ZEISS Planar …" became "CARL ZEISS MASTER PRIME 50mm T1.3"; no Zeiss or ARRI page uses the word Planar.
 - **Source fields.** Publication number written as US 2007/0236805 A1; the inventors' names carry their umlauts; the evidence for
   the assignee was added.
-- **Index after S8.** Kept as printed; the contradiction with the printed focal length and back focus is now recorded.
-- **Image plane.** Kept at the printed 36.004 mm.
+- **Index after S8.** 1.52875 became 1.52857. Maintainer ruling, 2026-12-24: apply 1.52857. Only the printed focal length and back
+  focus speak for it inside the source; the ruling covers this lens only.
+- **Image plane.** Kept at the printed 36.004 mm, which now agrees with the paraxial focus.
 - **Clear radii.** Estimated radii, mostly equal on both faces of an element, were replaced by readings of Fig. 1A, with the flat lands
   the figure draws. The largest changes are S3 (35.5 to 30.6 mm), S6 (37 to 30.8 mm), S14 (28.5 to 23.2 mm) and S16 (23 to
   18.9 mm).
@@ -163,8 +163,6 @@ Changes from the first version of this file. No printed optical value differed f
 
 ## Remaining Questions
 
-- Is 1.52875 at S8 a transposition of 1.52857? A second kind of evidence, such as another publication of the application with
-  the corrected value, would settle it and move the paraxial focus onto the image plane.
 - Was the production lens built to Example 1 exactly? A Zeiss section of the 50 mm would show it.
 - Iris leaves: ARRI's brochure says "at least nine" (p. 7). No exact number was found, so none is given.
 - Release date: a rental catalog says 2005; no maker source with a date was found.
