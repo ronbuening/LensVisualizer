@@ -1,96 +1,125 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * ╔══════════════════════════════════════════════════════════════════════╗
- * ║ LENS DATA — Petri C.C. 1000mm f/8 — final triplet reference          ║
- * ╠══════════════════════════════════════════════════════════════════════╣
- * ║ Exported from Build your own lens. Verify data and provenance.       ║
- * ╚══════════════════════════════════════════════════════════════════════╝
+ * Petri C.C. 1000mm f/8, long-focus lens for Petri single-lens reflex cameras.
+ * Petri's optical data sheet headed "F No 8, f = 1000 mm", undated, kept by a former Petri engineer.
+ * Radii, spacings, clear diameters, glass diameters and glass names are the sheet's own, in millimetres.
+ * The decimal points of R4 and R5 are missing on the sheet, which reads 10858 and 13541. Read as 1085.8 and 1354.1,
+ * they give a focal length of 999.982 mm, a back focus of 883.751 mm and a front focus of 917.053 mm, exactly as
+ * printed. Without the points the focal length is 905.8 mm. The 500 mm lens on the same sheet has 549.28 and 689.49 mm
+ * at these surfaces, about half as long, and the curves drawn on the sheet fit the restored values.
+ * The sheet gives glass names without indices. The nd and νd values come from Ohara's catalogue. BK7 takes the Japanese
+ * index 1.51633. The usual 1.5168 misses the printed values by about 2.3 mm.
+ * The sheet draws the curves out to the glass edge, so sd is half the printed glass diameter and clearSd is half the
+ * printed clear diameter.
+ * The sheet shows no iris. Its position 300 mm in front of the film is an assumption: a photograph of the lens shows
+ * the aperture ring far back on the barrel, and an iris nearer the film than about 263 mm would not cover the frame.
+ * The whole lens moves to focus. Its travel to the instruction book's 100 ft minimum distance is calculated.
  */
-
 const LENS_DATA = {
   schema: 2,
-  key: "petri-cc1000-f8-factory",
+  key: "petri-cc-1000mm-f8",
   maker: "Petri",
-  name: "Petri C.C. 1000mm f/8 — final triplet reference",
-  subtitle: "Factory3/3 associated with rare made-to-order production; powered-only reference",
-  visible: false,
+  name: "PETRI C.C. 1000mm f/8",
+  subtitle: "Petri factory data sheet, F No 8, f = 1000 mm; f 999.982 mm, back focus 883.751 mm",
+  visible: true,
 
   catalog: {
+    lensMounts: ["petri-breech-lock"],
     imageFormat: "135-full-frame",
-    imageCircleMm: 43.2666,
-    specs: [
-      "Original factory img214 right; D4 reads65.05, not65.95; rare made-to-order reference",
-      "OEM records indicate manual aperture; rare made-to-order production, no independently confirmed production count or exact historical melt",
-      "Behind-L3 reference iris inferred and tested with broad rear-station controls; no source-signed or measured stop coordinate",
-      "Powered-only; no unsigned protective cover or generic sensor stack added; no plane compensation",
-      "All source radii/gaps/effective clear diameters and883.751mm image interval retained; physical blank phi separate",
-      "Nominal Sumita d-line infinity only; no finite law, spectral identity, photopic or actual measured production MTF claim",
-      "Ideal nominalf8.0 iris inferred; original clear caps govern admitted cone, no enlargement",
-    ],
+    specs: ["3 ELEMENTS / 3 GROUPS", "ALL SPHERICAL"],
     elementCount: 3,
     groupCount: 3,
     focalLengthMm: { marketing: 1000, design: 999.982 },
-    fNumber: { marketing: 8, design: 8.00033304976547 },
+    fNumber: { marketing: 8, design: 8 },
+    closeFocusM: { marketing: 30.48 },
   },
 
-  source: { sdSource: "source-table", issuer: "Petri Camera Co." },
+  source: {
+    issuer: "Petri Camera Co., Inc.",
+    sdSource: "source-table",
+    errata: [
+      {
+        status: "corrected",
+        surface: "4",
+        field: "R",
+        printed: 10858,
+        applied: 1085.8,
+        evidence: ["source-summary", "sibling-example"],
+        note: "The decimal point is missing on the sheet. With R5 = 1354.1, the value 1085.8 gives the printed focal length, back focus and front focus to the last digit. The 500 mm lens on the same sheet has 549.28 mm here, about half as long.",
+      },
+      {
+        status: "corrected",
+        surface: "5",
+        field: "R",
+        printed: 13541,
+        applied: 1354.1,
+        evidence: ["source-summary", "sibling-example"],
+        note: "The decimal point is missing on the sheet. With R4 = 1085.8, the value 1354.1 gives the printed focal length, back focus and front focus to the last digit. The 500 mm lens on the same sheet has 689.49 mm here, about half as long.",
+      },
+    ],
+  },
 
   elements: [
     {
       id: 1,
       name: "L1",
-      label: "Factory glass 1",
-      type: "Factory spherical glass",
+      label: "Element 1",
+      type: "Biconvex Positive",
       nd: 1.51633,
       vd: 64.1,
-      indexReference: "d",
-      glass: "BK7 — supplied nominal Sumita d-line, not an exact historical melt or full spectral identification",
+      focalLengthMm: 689.2,
+      glass: "BK7 (catalog row S-BSL7, Ohara)",
+      role: "Front crown; its 125 mm opening sets the f/8 beam.",
     },
     {
       id: 2,
       name: "L2",
-      label: "Factory glass 2",
-      type: "Factory spherical glass",
+      label: "Element 2",
+      type: "Biconcave Negative",
       nd: 1.60342,
-      vd: 38,
-      indexReference: "d",
-      glass: "F5 — supplied nominal Sumita d-line, not an exact historical melt or full spectral identification",
+      vd: 38.0,
+      focalLengthMm: -537.85,
+      glass: "F5 (catalog row S-TIM5, Ohara)",
+      role: "Flint that offsets the color and spherical aberration of the two crowns.",
     },
     {
       id: 3,
       name: "L3",
-      label: "Factory glass 3",
-      type: "Factory spherical glass",
+      label: "Element 3",
+      type: "Biconvex Positive",
       nd: 1.51633,
       vd: 64.1,
-      indexReference: "d",
-      glass: "BK7 — supplied nominal Sumita d-line, not an exact historical melt or full spectral identification",
+      focalLengthMm: 756.73,
+      glass: "BK7 (catalog row S-BSL7, Ohara)",
+      role: "Rear crown; it brings the beam behind the flint to focus.",
     },
   ],
+
   surfaces: [
-    { label: "S1", R: 558.06, d: 18.37, sd: 62.5, clearSd: 62.5, medium: 1 },
-    { label: "S2", R: -971.11, d: 76.26, sd: 62.005, clearSd: 62.005 },
-    { label: "S3", R: -465.87, d: 18.37, sd: 55.13, clearSd: 55.13, medium: 2 },
-    { label: "S4", R: 1085.8, d: 65.05, sd: 54.86, clearSd: 54.86 },
-    { label: "S5", R: 1354.1, d: 18.37, sd: 55.615, clearSd: 55.615, medium: 3 },
-    { label: "S6", R: -546.65, d: 1, sd: 55.525, clearSd: 55.525 },
-    { label: "STO", R: "flat", d: 882.751 },
+    { label: "1", R: 558.06, d: 18.37, sd: 63.75, clearSd: 62.5, medium: 1 },
+    { label: "2", R: -971.11, d: 76.26, sd: 63.75, clearSd: 62.005 },
+    { label: "3", R: -465.87, d: 18.37, sd: 56.45, clearSd: 55.13, medium: 2 },
+    { label: "4", R: 1085.8, d: 65.05, sd: 56.45, clearSd: 54.86 },
+    { label: "5", R: 1354.1, d: 18.37, sd: 57.4, clearSd: 55.615, medium: 3 },
+    { label: "6", R: -546.65, d: 583.751, sd: 57.4, clearSd: 55.525 },
+    { label: "STO", R: "flat" },
   ],
 
-  focus: {
-    closeFocusM: 1000000000000000,
-    description: "Infinity reference only; no signed finite travel, no extrapolated advertised near focus.",
+  gaps: {
+    STO: { label: "BF", values: [[300, 305.8416, 311.6849, 317.5263, 323.398, 329.2618, 335.1511]] },
   },
 
-  aperture: {
-    nominalFNumber: 7.983838076992441,
-    fStops: [7.983838076992441, 10.977777355864607, 15.967676153984883, 21.955554711729214, 31.935352307969765],
-    maxFNumber: 31.935352307969765,
+  focus: {
+    closeFocusM: 30.48,
+    keyframes: [0, 0.176, 0.348, 0.516, 0.681, 0.842, 1],
+    description:
+      "The whole lens moves toward the subject. The factory sheet gives only the infinity setting; the 35.2 mm travel to 30.5 m (100 ft) is calculated.",
   },
+
+  aperture: { nominalFNumber: 8, fStops: [8, 11, 16, 22, 32], maxFNumber: 32 },
 
   projection: { kind: "rectilinear" },
-
   layout: { scFill: 0.6, yScFill: 0.5 },
 } satisfies LensDataV2Input;
 
