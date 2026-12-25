@@ -29,9 +29,10 @@ air are shared between elements 1 to 5.
 
 The patent's lengths are scaled by 0.28, which gives a focal length of 28.000 mm.
 
-Ricoh's lens table lists the 28 mm f/2.8 with stops from f/2.8 to f/16, a 0.3 m minimum distance, a 52 mm filter, a weight
-of 190 g and a size of 63 × 42 mm. The table heads its list "XR Rikenon Lenses for XR/KR Series", Ricoh's K-mount cameras.
-[Ricoh SLR Systems booklet](https://www.butkus.org/chinon/ricoh/ricoh_slr_systems/ricoh_slr_systems.htm).
+Ricoh's lens table lists the 28 mm f/2.8 as multi-coated, with stops from f/2.8 to f/16, a 0.3 m minimum distance, a 52 mm
+filter, a weight of 190 g and a size of 63 × 42 mm. The table heads its list "XR Rikenon Lenses for XR/KR Series", Ricoh's
+K-mount cameras. [Ricoh SLR Systems booklet, PDF p. 17](https://butkus.org/chinon/ricoh/ricoh_slr_systems/ricoh_slr_systems.pdf)
+· [Ricoh camera booklet, p. 8](https://www.butkus.org/chinon/ricoh/ricoh_cameras/page09.jpg)
 
 ## Optical Architecture
 
@@ -57,10 +58,10 @@ the diverging power of the front part with L3.
 
 ### L2: Positive Meniscus
 
-nd = 1.72000, νd = 43.9. Glass: unmatched. f = +52.7 mm.
+nd = 1.72000, νd = 43.9. Glass: LAFL5 (HOYA catalog equivalent). f = +52.7 mm.
 
 The patent asks for the stronger curve to face the object and for the rear radius r4 to be positive. A flat or concave
-rear surface would correct the negative distortion too strongly. Distortion and lateral colour would then turn back near
+rear surface would correct the negative distortion too strongly. Distortion and lateral color would then turn back near
 a half-field of 25° and grow quickly toward the corner.
 
 ### L3: Negative Meniscus
@@ -81,8 +82,8 @@ long, correct coma and flatten the field.
 
 nd = 1.76180, νd = 26.9. Glass: SF55 (SCHOTT catalog equivalent). f = −19.3 mm.
 
-L5 is the only dense flint and the strongest element. It sits just behind the iris, where it corrects axial colour and
-spherical aberration for the four positive elements with little effect on lateral colour.
+L5 is the only dense flint and the strongest element. It sits just behind the iris, where it corrects axial color and
+spherical aberration for the four positive elements with little effect on lateral color.
 
 ### L6: Positive Meniscus
 
@@ -104,17 +105,19 @@ helium d-line rows of glass catalogs.
 | Element | Printed nd / νd | Catalog glass  | Catalog νd |
 | ------- | --------------- | -------------- | ---------: |
 | L1, L3  | 1.58913 / 61.3  | BACD5 (HOYA)   |      61.25 |
-| L2      | 1.72000 / 43.9  | no close match |          – |
+| L2      | 1.72000 / 43.9  | LAFL5 (HOYA)   |      43.90 |
 | L4      | 1.74330 / 49.2  | NBF1 (HOYA)    |      49.22 |
 | L5      | 1.76180 / 26.9  | SF55 (SCHOTT)  |      26.95 |
 | L6      | 1.71300 / 53.9  | LAC8 (HOYA)    |      53.94 |
 | L7      | 1.64000 / 60.2  | LACL60 (HOYA)  |      60.20 |
 
-The nearest catalog glass to L2, Ohara S-LAM52, has the printed index but an Abbe number of 43.69, so L2 keeps the printed
-pair alone. These are equivalents by index and dispersion. They do not show whose glass Ricoh used.
+These are equivalents by index and dispersion. They do not show whose glass Ricoh used.
 
-Fig. 2 includes a lateral colour curve for the g-line. With these glasses the calculated curve is −0.04 at a half-field of
-20° and +0.04 at 38° (f = 100), close to the plotted −0.045 and +0.045.
+SF55 and LAFL5 are no longer made. They are used because they match the printed values and suit a design filed in 1979. SF55
+is a lead flint, and today's lead-free flints spread blue light differently from the glasses of that time.
+
+Fig. 2 includes a lateral color curve for the g-line. With these glasses the calculated curve is −0.045 at a half-field of
+22° and +0.035 at 38° (f = 100). The plotted values are −0.046 and +0.043.
 
 ## Conditional Expressions
 
@@ -122,7 +125,7 @@ The patent sets five conditions. Example 1 meets all of them.
 
 | Condition             | Example 1        | Reason given in the patent                                                                                                          |
 | --------------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| r4 > 0                | 515.507          | Keeps distortion and lateral colour from turning back beyond the middle of the field                                                |
+| r4 > 0                | 515.507          | Keeps distortion and lateral color from turning back beyond the middle of the field                                                 |
 | r7 > \|r8\|, r8 < 0   | 106.380 > 89.250 | Long back focus, coma correction and a flat field                                                                                   |
 | 0.6f < d6 + d7 < 0.8f | 0.725f           | Below the range the image surface bends toward the lens; above it the lens grows long and must be enlarged to hold its corner light |
 | 0.5 < d6/d7 < 0.9     | 0.686            | Below the range spherical aberration is overcorrected; above it, undercorrected                                                     |
@@ -165,5 +168,7 @@ stops run to f/16.
   [JP S62-32764 B2](https://patents.google.com/patent/JPS6232764B2/en).
 - [US 4,488,788](https://patents.google.com/patent/US4488788A/en), a later Ricoh wide-angle patent that spells the inventor's
   name Yoshisato Fujioka.
-- Ricoh, [_Ricoh SLR Systems_](https://www.butkus.org/chinon/ricoh/ricoh_slr_systems/ricoh_slr_systems.htm), product booklet,
+- Ricoh, [_Ricoh SLR Systems_](https://butkus.org/chinon/ricoh/ricoh_slr_systems/ricoh_slr_systems.pdf), product booklet,
   28 mm f/2.8 description (PDF p. 13) and lens table (PDF p. 17).
+- Ricoh, camera booklet, [lens table on p. 8](https://www.butkus.org/chinon/ricoh/ricoh_cameras/page09.jpg), with the same
+  values for the 28 mm f/2.8.

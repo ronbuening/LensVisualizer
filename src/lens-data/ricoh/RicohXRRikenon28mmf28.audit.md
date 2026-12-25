@@ -45,7 +45,8 @@ The aberration curves of Fig. 2 agree with the model (f = 100, iris as modeled):
 | Sagittal focus, largest value, near 28.5° |  −0.84 |  −0.84 |
 | Meridional focus at 38°                   |  −1.43 |  −1.51 |
 | Distortion at 38°                         | −2.1 % | −2.1 % |
-| Lateral colour of the g-line at 38°       | +0.045 | +0.041 |
+| Lateral color of the g-line at 22°        | −0.046 | −0.045 |
+| Lateral color of the g-line at 38°        | +0.043 | +0.035 |
 
 The surfaces clear one another and every element keeps a positive edge thickness. The rims admit f/2.8, and the corner of the
 24 × 36 mm frame (21.65 mm) is reached at 38.3°. Geometric transmission at f/2.8 is 88 % at 14.7°, 67 % at 26.5° and 37 % at the
@@ -60,19 +61,23 @@ corner.
 - **Iris radius.** 6.597 mm, calculated from f/2.8.
 - **Clear semi-diameters.** They are the element heights in Fig. 1. The scale comes from the 14 surface positions, which fit
   Example 1 to 0.13 mm RMS and 0.23 mm at worst. The strongly curved surfaces give a scale across the axis within about 5 % of
-  the scale along it. In millimetres, surfaces 1 to 14: 15.33, 12.64, 12.17, 12.17, 10.97, 8.53, 7.33, 7.33, 6.80, 6.80, 7.15, 7.15, 8.33
+  the scale along it. In millimeters, surfaces 1 to 14: 15.33, 12.64, 12.17, 12.17, 10.97, 8.53, 7.33, 7.33, 6.80, 6.80, 7.15, 7.15, 8.33
   and 8.33. Surfaces 2 and 6 end in flats that reach 15.33 and 10.97 mm.
 - **Focus rows.** The back focus values 38.4561, 39.352, 40.2672 and 41.2091 mm are calculated for whole-lens movement to 0.3 m.
   They hold the image within 0.019 mm of the film at and between the rows. Magnification at 0.3 m is −0.129.
-- **Glass names and element focal lengths.** The names are catalog equivalents chosen by index and Abbe number (Abbe numbers
-  within 0.05). L2 has none: Ohara S-LAM52 matches the index but differs by 0.21 in Abbe number. Focal lengths are calculated for
-  each element in air.
+- **Glass names.** They are catalog equivalents chosen by index and Abbe number (Abbe numbers within 0.05). L2 is HOYA LAFL5
+  (1.72000 / 43.90), a discontinued glass. Ohara S-LAM52 has the same index but an Abbe number 0.21 lower. Along the whole
+  g-line curve of Fig. 2 the model differs by 0.0033 RMS with LAFL5 and by 0.0053 with S-LAM52 (f = 100). L5 is SCHOTT SF55, a
+  discontinued lead flint.
+- **Element focal lengths.** Calculated for each element in air.
 
 ## Product Identification
 
 The link to the XR Rikenon 28mm f/2.8 is probable. Ricoh is the applicant, and the inventor's address is Ricoh's. Seven single
-elements, f/2.8 and 76° agree with Ricoh's lens table, which also gives f/16, 0.3 m, a 52 mm filter, 190 g and 63 × 42 mm.
-[Ricoh SLR Systems booklet, PDF p. 17](https://www.butkus.org/chinon/ricoh/ricoh_slr_systems/ricoh_slr_systems.htm).
+elements, f/2.8 and 76° agree with Ricoh's lens table, which also gives multi-coating, f/16, 0.3 m, a 52 mm filter, 190 g and
+63 × 42 mm. A second Ricoh booklet prints the same values.
+[Ricoh SLR Systems booklet, PDF p. 17](https://butkus.org/chinon/ricoh/ricoh_slr_systems/ricoh_slr_systems.pdf) ·
+[Ricoh camera booklet, p. 8](https://www.butkus.org/chinon/ricoh/ricoh_cameras/page09.jpg)
 
 No Ricoh section drawing of the lens was found, so the production lens cannot be compared with the three examples. Example 1 is
 the one drawn in Fig. 1. The surface positions of Examples 2 and 3 miss the drawing by 0.44 and 0.47 mm RMS.
@@ -81,12 +86,19 @@ the one drawn in Fig. 1. The surface positions of Examples 2 and 3 miss the draw
 
 - The aperture is f/2.8, as the patent prints it, with the marked stops to f/16. The first version used f/2.72 and one stop.
 - The clear heights follow Fig. 1. The first version had wider estimates, for example 17.4 mm at surface 1 and 10.2 mm at
-  surface 7, and needed a closer limit between neighbouring surfaces.
+  surface 7, and needed a closer limit between neighboring surfaces.
 - The field is no longer limited to 38°, so the frame corner is covered.
 - The lens focuses to 0.3 m by calculation. The first version stayed at infinity.
 - Patent number, example, inventor, applicant, glass equivalents, element forms and focal lengths are filled in.
 
 The radii, spacings, indices, Abbe numbers, back focus and iris position are the same as in the first version.
+
+2026-12-25 rim, glass and data review:
+
+- Every element edge and both rear flats were measured again on Fig. 1. The readings agree with the stored values to 0.11 mm,
+  within the reading error, so no clear height changed.
+- L2 now uses the dispersion curve of HOYA LAFL5. It had no catalog glass before. The g-line figures are recalculated.
+- The booklet links open the pages that print the lens table, and a second Ricoh table is cited.
 
 ## Remaining Questions
 

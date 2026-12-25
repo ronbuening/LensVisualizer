@@ -60,8 +60,8 @@ const LENS_DATA = {
       vd: 43.9,
       indexReference: "d",
       focalLengthMm: 52.74,
-      glass: "Unmatched (nd 1.72000 / νd 43.9)",
-      role: "Balances the distortion and lateral colour of the two negative menisci around it.",
+      glass: "LAFL5 (HOYA catalog equivalent; production supplier unspecified)",
+      role: "Balances the distortion and lateral color of the two negative menisci around it.",
     },
     {
       id: 3,
@@ -97,7 +97,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: -19.28,
       glass: "SF55 (SCHOTT catalog equivalent; production supplier unspecified)",
-      role: "The only dense flint; it corrects the colour and spherical aberration of the positive elements.",
+      role: "The only dense flint; it corrects the color and spherical aberration of the positive elements.",
     },
     {
       id: 6,
