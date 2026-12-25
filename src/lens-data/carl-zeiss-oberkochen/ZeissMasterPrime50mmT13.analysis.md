@@ -1,84 +1,282 @@
+# CARL ZEISS MASTER PRIME 50mm T1.3
+
 ## Patent Reference and Design Identification
 
-**Patent:** US20070236805A1, Objective lens  
-**Filed:** March6,2007; priority September7,2004  
-**Published:** October11,2007  
-**Inventors:** Juergen Klein, Juergen Noffke, Dietmar Gaengler  
-**Assignee:** Carl Zeiss AG  
-**Example details:** ¶0026–0033, Fig1A/B; numerical table on printed page2 and finite beta/f table on printed page4. The external numbered assignment is DE102005025204 Example1 of the same family.
+**Patent:** [US 2007/0236805 A1](https://patents.google.com/patent/US20070236805A1/en)\
+**Application Number:** 11/714,524\
+**Filed:** March 6, 2007 (priority September 7, 2004; international filing PCT/EP2005/009484, September 3, 2005)\
+**Published:** October 11, 2007\
+**Inventors:** Jürgen Klein, Jürgen Noffke, Dietmar Gängler\
+**Assignee:** Carl Zeiss AG\
+**Title:** Objective Lens\
+**Example details:** Example 1: Fig. 1A (section), Fig. 1B and ¶0032 (table), ¶0057 (focus values), claims 4 and 5
 
-This is a provisional source-associated representation of the ARRI/ZEISS Planar Master Prime50mm T1.3. The source has twelve elements in eleven components and one aspheric surface. Its independently reproduced entrance-pupil position is136.1904mm ahead of the image, close to ARRI's136.1mm. ZEISS designer V.Blahnik's2014 paper, page24, explicitly states geometric f/1.2 for the Master Prime family. T1.3 is a transmission rating and is not modeled as f/1.3.
+The front page names no assignee. The inventors assigned the application to Carl Zeiss AG in June 2007, before it was
+published [1].
 
-No independent production cross-section for the50mm lens was recovered. The numbered assignment, pupil correspondence, focal length, family aperture and native Super35 field support a representative association, not exact manufacturing identity. The patent drawing is internal source evidence and is not presented as an independent factory section.
+The patent describes lenses whose angle of view stays nearly constant while they focus. Its four examples have focal
+lengths of 49.99, 65.00, 74.98 and 99.80 mm. Example 1 has twelve elements in eleven air-spaced groups, one cemented pair
+and one aspherical surface. The data file uses it at the printed scale.
 
-## Overall Optical Architecture
+ARRI sells this lens as the ARRI/ZEISS Master Prime 50/T1.3; Zeiss developed it with ARRI and builds it [2]. No Zeiss
+section drawing of the 50 mm was found, so the link rests on numbers, and those are strong:
 
-GroupI comprises L1–L3 and groupII L4–L5. The source describes these two groups as fixed. GroupIII is the cemented L6/L7 pair. GroupIV contains L8–L12, with the main iris at S17 inside it. Differential movement of groupsIII/IV reduces focusing-induced field-angle change. Only their signed infinity position is enabled here.
+1. **Entrance pupil.** Example 1 places it 136.2 mm in front of the image. ARRI's data page gives 136.1 mm [3].
+2. **Field.** At ARRI's three diagonal field angles, 30.81°, 33.88° and 35.13°, the traced image diameters are 27.22, 30.01
+   and 31.15 mm. ARRI prints 27.20, 30.00 and 31.14 mm [3].
+3. **Close focus.** The patent's closest state has a magnification of 0.142, which this prescription reaches at 0.50 m. ARRI
+   gives 0.50 m and 1:7.0 [3]. The 50 mm curve in Zeiss's own paper also ends near a magnification of 0.142 [4].
+4. **Focusing.** Zeiss writes that the Master Primes from 40 mm up focus with two moving lens groups to suppress
+   breathing [4]. That is the subject of the patent.
+5. **Designer.** The 2012 Scientific and Engineering Award for the Master Primes credits Jürgen Noffke, the second
+   inventor, with the optical design [5].
 
-The numerical prescription and36.004mm back focus remain unchanged. Literal matrix EFL is49.99258mm against the signed49.989/49.99mm. At the signed image plane the paraxial residual is−21.573µm. It is retained, not removed by changing a glass or an image distance. No rear filter or generic camera stack is added.
+Three points stay open. No maker source gives an element count, so the 12/11 count is the patent's. Zeiss's paper describes
+the front moving group as negative. That fits its 100 mm example, but the moving pair here is positive. The same paper plots a
+pupil magnification of about 2.3 for the 50 mm lens, where Example 1 gives 2.1.
+
+The [Master Prime 100mm T1.3](/lens/arri-zeiss-master-prime-100mm-t13) comes from Example 4 of the same patent.
+
+## Optical Architecture
+
+The patent divides the lens into four groups:
+
+| Group | Surfaces | Elements | Focal length | Motion in focusing |
+| --- | --- | --- | --- | --- |
+| I | 2–7 | L1, L2, L3 | −49.0 mm | fixed |
+| II | 8–11 | L4, L5 | +55.2 mm | fixed |
+| III | 12–14 | L6/L7, cemented | +93.4 mm | toward the subject |
+| IV | 15–25 | L8–L12 and the iris | +72.2 mm | toward the subject, at a different rate |
+
+Groups I and II form a reversed-telephoto front. The negative group spreads the axial beam from 41.7 mm in diameter at the
+first surface to about 71 mm at L5, and the two large positives of group II turn it back. Behind them, groups III and IV
+resemble a double-Gauss lens: a cemented positive pair and a negative meniscus ahead of the iris, a biconcave negative right
+behind it, then three separate positives.
+
+The elements behind the iris place the exit pupil 106 mm from the image, so chief rays reach the frame corner at about 8°. The
+total length is 200.0 mm from the first surface to the image. ARRI's 153 mm barrel length and the 52 mm flange distance of the
+PL mount add up to 205 mm [3, 6], which leaves room for the front ring.
+
+Zeiss gives the geometric aperture of the whole series as f/1.2 [4]. The T1.3 in the name is a transmission rating, which
+also counts the light lost in the glass and coatings; the model uses the geometric f/1.2.
 
 ## Element-by-Element Analysis
 
-### L1 — Negative front lens
+Focal lengths are for each element alone in air. The patent names no glass; the types given are catalog matches.
 
-nd=1.48751, νd=70.40. Glass: unidentified source medium. S2/S3 provide the front negative component; no supplier or melt identity is inferred.
+### L1: Biconcave negative
 
-### L2 — Positive meniscus
+nd = 1.48751, νd = 70.40. Glass: N-FK5 (Schott). f = −87.3 mm.
 
-nd=1.75528, νd=27.58. Glass: unidentified high-dispersion source medium. S4/S5 provide opposite-sign power within the first functional group.
+L1 is fixed and does the first half of the beam expansion. Its strong rear surface (R = 50.119 mm) faces a 16.2 mm air space,
+and its low dispersion limits the lateral colour that a front negative adds.
 
-### L3 — Negative meniscus
+### L2: Positive meniscus, concave to the object
 
-nd=1.65416, νd=39.63. Glass: unidentified source medium. S6/S7 complete groupI.
+nd = 1.75528, νd = 27.58. Glass: SF4 (Schott). f = +209.4 mm.
 
-### L4 — Positive biconvex lens
+L2 is a weak lens of very dispersive glass. A dispersive positive between two negatives compensates part of their colour while
+costing little of their power.
 
-nd=1.52875, νd=76.97. Glass: unidentified low-dispersion source medium. The literal S8 index is retained, separately from L11's1.52857 despite their equal printed Abbe numbers.
+### L3: Negative meniscus, concave to the object
 
-### L5 — Positive biconvex lens
+nd = 1.65416, νd = 39.63. Glass: S-NBH5 (OHARA). f = −87.8 mm.
 
-nd=1.49702, νd=81.54. Glass: unidentified low-dispersion source medium. S10/S11 complete the stationary second group.
+L3 is as strong as L1 and completes group I. Its concave front (R = −52.708 mm) produces overcorrected spherical aberration,
+which helps balance the positives behind it.
 
-### L6/L7 — Cemented positive/negative pair
+### L4: Biconvex positive
 
-L6:nd=1.72005, νd=43.69. L7:nd=1.65416, νd=39.63. Glasses: unidentified source media. The shared S13 interface and both thicknesses are retained. This pair constitutes the front movable group in the patent's focusing mechanism.
+nd = 1.52875, νd = 76.97. Glass: PK51A class (Schott). f = +101.6 mm.
 
-### L8 — Aspheric negative meniscus
+This is the largest element, 77 mm across and 18 mm thick. Its rear surface (R = −60.43 mm) does nearly all of its work. The
+printed index is probably a slip for 1.52857, as the Source Discrepancy section below explains.
 
-nd=1.71743, νd=29.62. Glass: unidentified source medium. S15 carries the signed even polynomial; S16 precedes the main iris.
+### L5: Biconvex positive
 
-### L9 — Negative biconcave lens
+nd = 1.49702, νd = 81.54. Glass: S-FPL51 (OHARA). f = +115.4 mm.
 
-nd=1.67276, νd=32.21. Glass: unidentified source medium. S18/S19 are immediately after the iris.
+L5 sits 0.3 mm behind L4 and shares the job of converging the beam at its widest point. Both elements use very low-dispersion
+glass because the axial beam is tallest here, where axial colour is most sensitive.
 
-### L10 — Positive meniscus
+### L6 / L7: Cemented focusing pair
 
-nd=1.74104, νd=52.64. Glass: unidentified source medium. S20/S21 begin the positive rear sequence.
+L6, biconvex positive: nd = 1.72005, νd = 43.69. Glass: S-LAM52 (OHARA). f = +50.7 mm.
 
-### L11 — Positive biconvex lens
+L7, biconcave negative: nd = 1.65416, νd = 39.63. Glass: S-NBH5 (OHARA). f = −91.4 mm.
 
-nd=1.52857, νd=76.97. Glass: unidentified low-dispersion source medium. Both the original text table and Fig1B distinguish its index from S8; homogenization would be an unsupported change.
+The only cemented pair in the lens is the whole of group III, and it moves as a unit. L6 carries the most positive power of any
+element. The two glasses have nearly the same dispersion, so the joint (surface 13) does little for colour. With an index step of
+only 0.066 it is also a weak surface, more likely there for fine correction of spherical aberration and coma.
 
-### L12 — Positive biconvex lens
+### L8: Negative meniscus with the aspherical surface
 
-nd=1.49702, νd=81.54. Glass: unidentified low-dispersion source medium. S24/S25 terminate the optical train before the signed image gap.
+nd = 1.71743, νd = 29.62. Glass: N-SF1 class (Schott). f = −68.9 mm.
 
-## Glass Identification and Selection
+L8 leads group IV, and its front face is the lens's only asphere. Surfaces 14 and 15 are nearly parallel (R = 103.66 and
+92.49 mm) and stand 1 mm apart at infinity. The strong rear surface (R = 31.623 mm) opens toward the iris.
 
-The source supplies helium-d-line Nd and νd only. Low-dispersion positive components and higher-dispersion partners are visible in the numerical palette, but exact glass catalogs, melts and partial dispersions are not established. Equal νd does not establish equal refractive index. Reference-wavelength analysis is supported; no broadband photopic MTF or factory chromatic parity is asserted.
+### L9: Biconcave negative
+
+nd = 1.67276, νd = 32.21. Glass: SF5 (Schott). f = −36.6 mm.
+
+L9 is the strongest element. It stands 7 mm behind the iris, with a deeply hollow front (R = −31.851 mm). Together with the rear
+of L8 it forms the pair of concave surfaces around the iris that flattens the field in a double-Gauss lens. Its dispersive
+glass balances the colour of the positives that follow.
+
+### L10: Positive meniscus, concave to the object
+
+nd = 1.74104, νd = 52.64. Glass: S-LAL61 (OHARA). f = +86.2 mm.
+
+This is the first of three rear positives. High index at moderate dispersion keeps its curves shallow.
+
+### L11: Biconvex positive
+
+nd = 1.52857, νd = 76.97. Glass: PK51A (Schott). f = +104.0 mm.
+
+L11 and L12 stand 0.2 mm from their neighbours and split the remaining power, so that no single surface bends the f/1.2 beam
+sharply.
+
+### L12: Biconvex positive
+
+nd = 1.49702, νd = 81.54. Glass: S-FPL51 (OHARA). f = +78.0 mm.
+
+L12 is the last element. It sends the beam across the 36.0 mm space to the image.
+
+## Source Discrepancy: The Index of L4
+
+The table does not quite agree with itself. With the printed index of L4, 1.52875, the prescription has a focal length of
+49.9926 mm and comes to a focus 35.982 mm behind the last surface. The patent prints 49.989 and 36.004 mm.
+
+L11 has the same Abbe number, 76.97, and an index of 1.52857, the same digits with the last two exchanged. Using that
+value for L4 as well gives 49.9886 and 36.003 mm. The other printed indices are 0.00002 to 0.00008 above their catalog
+values; 1.52857 fits that pattern and 1.52875 does not, at 0.0002 above. A transposed pair of digits is therefore likely.
+
+No copy of the table confirms it. The granted US 7,446,944 B2 [7] and the German original DE 10 2005 025 204 A1 print
+1.52875 too. The data file therefore keeps the printed index and the printed 36.004 mm. Its image plane lies 0.022 mm behind
+the paraxial focus. That is about 13 diffraction depths of focus at f/1.2, so it lowers the calculated MTF at the design
+image plane.
+
+## Glass Identification
+
+The patent states that nd and νd refer to the helium d line, 587.56 nm (¶0033), and names no glass types.
+
+| Element | nd / νd printed | Catalog match | Role |
+| --- | --- | --- | --- |
+| L1 | 1.48751 / 70.40 | N-FK5 (Schott) | low-dispersion front negative |
+| L2 | 1.75528 / 27.58 | SF4 (Schott) | dispersive positive in the negative group |
+| L3, L7 | 1.65416 / 39.63 | S-NBH5 (OHARA) | short-flint negatives |
+| L4 | 1.52875 / 76.97 | PK51A class (Schott), +0.0002 in nd | low-dispersion positive |
+| L5, L12 | 1.49702 / 81.54 | S-FPL51 (OHARA) | low-dispersion positives |
+| L6 | 1.72005 / 43.69 | S-LAM52 (OHARA) | high-index positive |
+| L8 | 1.71743 / 29.62 | N-SF1 class (Schott) | dispersive negative ahead of the iris |
+| L9 | 1.67276 / 32.21 | SF5 (Schott) | dispersive negative behind the iris |
+| L10 | 1.74104 / 52.64 | S-LAL61 (OHARA) | high-index crown |
+| L11 | 1.52857 / 76.97 | PK51A (Schott) | low-dispersion positive |
+
+Schott's N-KZFS5 is almost as close to L3 and L7 as S-NBH5. The Abbe number of L8 is that of the lead-free N-SF1; Example 3
+prints the same index with 29.51, the value of the older SF1. The model traces L8 with the Hikari J-SF1 curve, the nearest one
+available.
+
+Four of the seven positive elements (L4, L5, L11 and L12) are fluor- or phosphate-crown types, and their partial dispersion
+departs from the normal line. ARRI's brochure says that the Master Primes use glasses with anomalous partial
+dispersion, "like fluor crown" [8]. The patent does not discuss colour, so the pairing with the dispersive L2, L8 and L9 is
+read from the glass values.
 
 ## Focus Mechanism
 
-The patent signs beta magnitudes0.027/0.059/0.142 and focal lengths49.615/49.147/47.834mm, but no numerical focus spacings. A two-group paraxial reconstruction at the fixed image plane reaches an object-to-image distance about499.9mm at the last anchor, broadly consistent with ARRI's0.5m/1:7. Those inferred spacings have not received independent near pupil, real-ray, geometry and Builder qualification. They are diagnostic only; focus remains disabled.
+The cemented pair (group III) and the rear group (group IV) both move toward the subject, in separate guide grooves driven by one
+common actuator (¶0028). Groups I and II stay fixed. The iris may move with group IV or stay with the housing (¶0026); in this model it
+moves with group IV.
+
+The patent prints a magnification and a focal length for three close settings, but no spacings. Those two numbers are enough
+to calculate the two travels, because the total length is fixed. **All the near spacings in this model are calculated:**
+
+| Printed magnification | Printed focal length | Calculated object distance | D11 | D14 | Last gap |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 49.989 mm | infinity (printed gaps) | 10.361 mm | 1.000 mm | 36.004 mm |
+| 0.027 | 49.615 mm | 2.00 m | 8.751 mm | 1.162 mm | 37.452 mm |
+| 0.059 | 49.147 mm | 0.99 m | 6.852 mm | 1.318 mm | 39.195 mm |
+| 0.142 | 47.834 mm | 0.50 m | 1.994 mm | 1.526 mm | 43.845 mm |
+
+Distances are from the object to the image plane. Rounding in the printed values leaves about ±0.025 mm in each spacing. Four
+more calculated positions, at 3.85, 1.31, 0.73 and 0.59 m, keep the image within 0.02 mm of its infinity position between the
+printed settings. At 0.5 m the pair has moved 8.37 mm and the rear group 7.84 mm.
+
+The closest setting matches the lens as sold: ARRI and Zeiss both give 0.50 m, measured from the image plane [3, 9]. There
+the rear of L11, not the iris, limits the axial beam, and the model's aperture falls to about f/1.35. That is a
+loss of 0.35 stop; the curve in Zeiss's paper shows about 0.3 stop [4].
 
 ## Aspherical Surfaces
 
-Source S15 has a spherical base plus an even radial polynomial, represented by K=0,A4=−1.132e−6,A6=4.950e−10,A8=−1.325e−13,A10=6.213e−16 in millimetre units. All signed orders are retained. No conic or coefficient was tuned.
+Surface 15, the front of L8, is the only aspherical surface. The patent prints four constants, A to D, and no conic constant.
+They are read as the coefficients of an even power series added to a sphere (K = 0):
 
-## Reconstruction and Performance Limits
+$$
+z(h) = \frac{h^2/R}{1 + \sqrt{1 - h^2/R^2}} + A_4 h^4 + A_6 h^6 + A_8 h^8 + A_{10} h^{10}
+$$
 
-The iris station is signed; its radius is inferred from geometric f/1.2. Clear rims are estimates from the schematic patent drawing, not measured production pupils. The scale bar and signed-curvature registration differ; this uncertainty and the local physical rim constraint are retained in the audit. No guard override, powered change, field crop or runtime trimming is applied.
+| Constant | Value |
+| --- | --- |
+| R | 92.48961 mm |
+| A₄ (A) | −1.132 × 10⁻⁶ |
+| A₆ (B) | 4.950 × 10⁻¹⁰ |
+| A₈ (C) | −1.325 × 10⁻¹³ |
+| A₁₀ (D) | 6.213 × 10⁻¹⁶ |
 
-The signed-plane residual is material to current MTF behavior. Explicit design-plane results retain it with zero shift. Current main's automatic focus mode separately flags the offset and may apply its best-axis diagnostic; that optional analysis refocus does not alter this prescription. Design-plane and refocused MTF must not be mixed or labeled measured ARRI results.
+The surface is convex to the object and becomes flatter toward its edge: at the 22.5 mm rim it lies 0.21 mm ahead of the base
+sphere. A flatter margin converges the outer rays less, which counters the undercorrected spherical aberration of the strong
+positives in front of it. The surface is close to the iris, where the whole f/1.2 beam covers it at every field angle.
 
-Sources: [original patent](https://patents.google.com/patent/US20070236805A1/en), [ZEISS designer paper](https://lenspire.zeiss.com/photo/app/uploads/2022/02/technical-article-about-the-irradiance-and-apertures-of-camera-lenses.pdf), [ARRI technical data](https://www.arri.com/en/cine-lenses/arri-zeiss-fujinon-lenses/master-primes/master-primes/arri-master-prime-technical-data).
+## Conditional Expressions
+
+The patent gives one condition (¶0055–0056, claim 2), with a permitted deviation of less than 10 %:
+
+$$
+f'(e) = \frac{f(\infty)}{1 - f'(e)\,\beta(e)/A_{PF}}
+$$
+
+Here $f'(e)$ and $\beta(e)$ are the focal length and magnification at the object distance e, and $A_{PF}$ is the distance
+from the exit pupil to the focal point. A lens that meets it exactly keeps the same object-side angle for a given image height at every
+distance. The table prints β without its negative sign.
+
+| β | Printed f′ | Printed right-hand side | Printed deviation | Model f′ | Model deviation |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 49.989 mm | 49.989 mm | 0 % | 49.993 mm | 0 % |
+| 0.027 | 49.615 mm | 49.366 mm | 0.503 % | 49.615 mm | 0.50 % |
+| 0.059 | 49.147 mm | 48.671 mm | 0.978 % | 49.147 mm | 0.99 % |
+| 0.142 | 47.834 mm | 47.010 mm | 1.753 % | 47.834 mm | 1.75 % |
+
+The focal lengths agree because the spacings were calculated from them. The deviations are an independent check: they depend
+on where the exit pupil lies at each setting, which was not used in the calculation.
+
+## Production Lens Data
+
+- **Release:** a rental catalog dates the set to 2005 [10]; no maker source with a date was found.
+- **Aperture range:** T1.3 to T22 [3].
+- **Iris:** ARRI says only that each lens has "at least nine" leaves [8], so the model states no blade count.
+- **Closest focus:** 0.50 m, magnification 1:7.0 [3].
+- **Filter:** ARRI gives a 114 mm front diameter for the matte box and no filter thread [3].
+- **Image circle:** 31.14 mm, the diagonal of the ANSI Super 35 frame [3].
+- **Mount:** PL [3].
+
+## Model Scope and Limitations
+
+The patent prints no clear diameters. They were measured on Fig. 1A, which follows the printed table with an rms
+error of 0.4 mm along the axis and includes the flat outer lands of L1, L2, L3, L7, L8 and L9. The figure shows a beam of about f/1.29. Three
+curves (surfaces 14, 16 and 18) stop exactly at that beam, so they were opened by 1.4 to 1.6 mm to pass f/1.2; they
+remain inside the drawn element edges. The iris diameter follows from f/1.2. With these diameters the lens covers the full
+31.14 mm circle, and 46.5 % of the axial beam reaches the corner at full aperture.
+
+## Sources
+
+1. US 2007/0236805 A1, *Objective Lens*, with assignment record: https://patents.google.com/patent/US20070236805A1/en
+2. ARRI, "Master Prime Lenses": https://arri.com/en/camera-systems/cine-lenses/master-prime-lenses
+3. ARRI, "ARRI Master Prime Technical Data": https://www.arri.com/en/cine-lenses/arri-zeiss-fujinon-lenses/master-primes/master-primes/arri-master-prime-technical-data
+4. V. Blahnik, "About the irradiance and apertures of camera lenses," Carl Zeiss, 2014, pp. 21–24 (Figs. 28 and 30): https://lenspire.zeiss.com/photo/app/uploads/2022/02/technical-article-about-the-irradiance-and-apertures-of-camera-lenses.pdf
+5. ARRI, "Awards": https://www.arri.com/en/company/the-arri-philosophy/history/awards
+6. ARRI, "Lens Mounts": https://www.arri.com/en/learn-help/arri-camera-technology/lens-mounts-and-lds-2
+7. US 7,446,944 B2, *Objective Lens*: https://patents.google.com/patent/US7446944B2/en
+8. ARRI, *Master Primes* brochure, April 2011, p. 7: https://www.afcinema.com/IMG/pdf/c/2/5/brochure-arri-zeiss-master-prime-lenses.pdf
+9. Zeiss, "ARRI/ZEISS Master Prime Lenses": https://www.zeiss.com/consumer-products/int/cinematography/master-prime-lenses.html
+10. ShareGrid, "ARRI/Zeiss Master Prime": https://www.sharegrid.com/lens-sets/arri-zeiss-master-prime
