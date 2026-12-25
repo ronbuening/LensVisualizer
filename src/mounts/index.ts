@@ -1,100 +1,119 @@
 /**
  * Registry of authored mount specifications.
  *
- * Each `*.mount.ts` file is imported explicitly (rather than glob-discovered) so the React bundle's
- * import graph stays predictable, and normalized once here. Mounts without a spec are simply absent
- * from `MOUNT_SPECS`, so the mount page renders a diagram panel only when one exists — graceful and
- * incremental as more mounts are authored.
+ * Each `*.mount.ts` file is listed explicitly (rather than glob-discovered) so the React bundle's import graph stays
+ * predictable. Mounts without an entry are simply absent from `MOUNT_SPECS`, so the mount page renders a diagram
+ * panel only when one exists — graceful and incremental as more mounts are authored.
+ *
+ * The browser fetches one spec per mount page. `MOUNT_SPECS[id]` is defined there only once `loadMountSpec(id)` has
+ * resolved, which the `/mounts/:mountId` route does as its preload. Prerendering, tests and reports read every spec
+ * synchronously instead: they import `allSpecs.ts`, which this module must never import. The spec files call
+ * authoring helpers as they load, so a bundler cannot drop an unused import of one, and a single static import
+ * here would put all of them back into the mount page's chunk.
  */
 
 import type { LensMountId } from "../utils/catalog/lensTaxonomy.js";
-import type { MountSpec } from "../types/mount.js";
+import type { MountSpec, MountSpecInput } from "../types/mount.js";
 import { normalizeMountSpec } from "../optics/mount/defaults.js";
-import CANON_EF_MOUNT from "./canon-ef.mount.js";
-import CANON_EF_M_MOUNT from "./canon-ef-m.mount.js";
-import CANON_EF_S_MOUNT from "./canon-ef-s.mount.js";
-import CANON_FD_MOUNT from "./canon-fd.mount.js";
-import CANON_FL_MOUNT from "./canon-fl.mount.js";
-import CANON_RF_MOUNT from "./canon-rf.mount.js";
-import BRONICA_ETR_MOUNT from "./bronica-etr.mount.js";
-import BRONICA_GS_MOUNT from "./bronica-gs.mount.js";
-import BRONICA_SQ_MOUNT from "./bronica-sq.mount.js";
-import CONTAX_RF_MOUNT from "./contax-rf.mount.js";
-import CONTAX_YASHICA_MOUNT from "./contax-yashica.mount.js";
-import EXAKTA_MOUNT from "./exakta.mount.js";
-import FIXED_LENS_CAMERA_MOUNT from "./fixed-lens-camera.mount.js";
-import FOUR_THIRDS_MOUNT from "./four-thirds.mount.js";
-import FUJIFILM_G_MOUNT from "./fujifilm-g.mount.js";
-import FUJIFILM_X_MOUNT from "./fujifilm-x.mount.js";
-import HASSELBLAD_H_MOUNT from "./hasselblad-h.mount.js";
-import HASSELBLAD_V_MOUNT from "./hasselblad-v.mount.js";
-import HASSELBLAD_XCD_MOUNT from "./hasselblad-xcd.mount.js";
-import L_MOUNT from "./l-mount.mount.js";
-import LEICA_LTM_MOUNT from "./leica-ltm.mount.js";
-import LEICA_M_MOUNT from "./leica-m.mount.js";
-import LEICA_R_MOUNT from "./leica-r.mount.js";
-import M42_MOUNT from "./m42.mount.js";
-import MICRO_FOUR_THIRDS_MOUNT from "./micro-four-thirds.mount.js";
-import MINOLTA_SR_MOUNT from "./minolta-sr.mount.js";
-import NIKON_1_MOUNT from "./nikon-1.mount.js";
-import NIKON_F_MOUNT from "./nikon-f.mount.js";
-import NIKON_S_MOUNT from "./nikon-s.mount.js";
-import NIKON_Z_MOUNT from "./nikon-z.mount.js";
-import OLYMPUS_OM_MOUNT from "./olympus-om.mount.js";
-import PENTAX_110_MOUNT from "./pentax-110.mount.js";
-import PENTAX_645_MOUNT from "./pentax-645.mount.js";
-import PENTAX_67_MOUNT from "./pentax-67.mount.js";
-import PENTAX_K_MOUNT from "./pentax-k.mount.js";
-import SAMSUNG_NX_MOUNT from "./samsung-nx.mount.js";
-import SIGMA_SA_MOUNT from "./sigma-sa.mount.js";
-import SONY_A_MOUNT from "./sony-a.mount.js";
-import SONY_E_MOUNT from "./sony-fe.mount.js";
-import ZEISS_CONTAREX_MOUNT from "./zeiss-contarex.mount.js";
 
-export const MOUNT_SPECS: Partial<Record<LensMountId, MountSpec>> = {
-  "bronica-etr": normalizeMountSpec(BRONICA_ETR_MOUNT),
-  "bronica-gs": normalizeMountSpec(BRONICA_GS_MOUNT),
-  "bronica-sq": normalizeMountSpec(BRONICA_SQ_MOUNT),
-  "canon-ef": normalizeMountSpec(CANON_EF_MOUNT),
-  "canon-ef-m": normalizeMountSpec(CANON_EF_M_MOUNT),
-  "canon-ef-s": normalizeMountSpec(CANON_EF_S_MOUNT),
-  "canon-fd": normalizeMountSpec(CANON_FD_MOUNT),
-  "canon-fl": normalizeMountSpec(CANON_FL_MOUNT),
-  "canon-rf": normalizeMountSpec(CANON_RF_MOUNT),
-  "contax-rf": normalizeMountSpec(CONTAX_RF_MOUNT),
-  "contax-yashica": normalizeMountSpec(CONTAX_YASHICA_MOUNT),
-  exakta: normalizeMountSpec(EXAKTA_MOUNT),
-  "fixed-lens-camera": normalizeMountSpec(FIXED_LENS_CAMERA_MOUNT),
-  "four-thirds": normalizeMountSpec(FOUR_THIRDS_MOUNT),
-  "fujifilm-g": normalizeMountSpec(FUJIFILM_G_MOUNT),
-  "fujifilm-x": normalizeMountSpec(FUJIFILM_X_MOUNT),
-  "hasselblad-h": normalizeMountSpec(HASSELBLAD_H_MOUNT),
-  "hasselblad-v": normalizeMountSpec(HASSELBLAD_V_MOUNT),
-  "hasselblad-xcd": normalizeMountSpec(HASSELBLAD_XCD_MOUNT),
-  "l-mount": normalizeMountSpec(L_MOUNT),
-  "leica-ltm": normalizeMountSpec(LEICA_LTM_MOUNT),
-  "leica-m": normalizeMountSpec(LEICA_M_MOUNT),
-  "leica-r": normalizeMountSpec(LEICA_R_MOUNT),
-  m42: normalizeMountSpec(M42_MOUNT),
-  "micro-four-thirds": normalizeMountSpec(MICRO_FOUR_THIRDS_MOUNT),
-  "minolta-sr": normalizeMountSpec(MINOLTA_SR_MOUNT),
-  "nikon-1": normalizeMountSpec(NIKON_1_MOUNT),
-  "nikon-f": normalizeMountSpec(NIKON_F_MOUNT),
-  "nikon-s": normalizeMountSpec(NIKON_S_MOUNT),
-  "nikon-z": normalizeMountSpec(NIKON_Z_MOUNT),
-  "olympus-om": normalizeMountSpec(OLYMPUS_OM_MOUNT),
-  "pentax-110": normalizeMountSpec(PENTAX_110_MOUNT),
-  "pentax-645": normalizeMountSpec(PENTAX_645_MOUNT),
-  "pentax-67": normalizeMountSpec(PENTAX_67_MOUNT),
-  "pentax-k": normalizeMountSpec(PENTAX_K_MOUNT),
-  "samsung-nx": normalizeMountSpec(SAMSUNG_NX_MOUNT),
-  "sigma-sa": normalizeMountSpec(SIGMA_SA_MOUNT),
-  "sony-a": normalizeMountSpec(SONY_A_MOUNT),
-  "sony-fe": normalizeMountSpec(SONY_E_MOUNT),
-  "zeiss-contarex": normalizeMountSpec(ZEISS_CONTAREX_MOUNT),
+export type MountSpecModule = { default: MountSpecInput };
+
+/* One entry per authored mount, keyed by the `mountId` its file declares. The browser build turns each import into a
+ * chunk of its own. */
+const LOADERS: Partial<Record<LensMountId, () => Promise<MountSpecModule>>> = {
+  "bronica-etr": () => import("./bronica-etr.mount.js"),
+  "bronica-gs": () => import("./bronica-gs.mount.js"),
+  "bronica-sq": () => import("./bronica-sq.mount.js"),
+  "canon-ef": () => import("./canon-ef.mount.js"),
+  "canon-ef-m": () => import("./canon-ef-m.mount.js"),
+  "canon-ef-s": () => import("./canon-ef-s.mount.js"),
+  "canon-fd": () => import("./canon-fd.mount.js"),
+  "canon-fl": () => import("./canon-fl.mount.js"),
+  "canon-rf": () => import("./canon-rf.mount.js"),
+  "contax-rf": () => import("./contax-rf.mount.js"),
+  "contax-yashica": () => import("./contax-yashica.mount.js"),
+  exakta: () => import("./exakta.mount.js"),
+  "fixed-lens-camera": () => import("./fixed-lens-camera.mount.js"),
+  "four-thirds": () => import("./four-thirds.mount.js"),
+  "fujifilm-g": () => import("./fujifilm-g.mount.js"),
+  "fujifilm-x": () => import("./fujifilm-x.mount.js"),
+  "hasselblad-h": () => import("./hasselblad-h.mount.js"),
+  "hasselblad-v": () => import("./hasselblad-v.mount.js"),
+  "hasselblad-xcd": () => import("./hasselblad-xcd.mount.js"),
+  "l-mount": () => import("./l-mount.mount.js"),
+  "leica-ltm": () => import("./leica-ltm.mount.js"),
+  "leica-m": () => import("./leica-m.mount.js"),
+  "leica-r": () => import("./leica-r.mount.js"),
+  m42: () => import("./m42.mount.js"),
+  "micro-four-thirds": () => import("./micro-four-thirds.mount.js"),
+  "minolta-sr": () => import("./minolta-sr.mount.js"),
+  "nikon-1": () => import("./nikon-1.mount.js"),
+  "nikon-f": () => import("./nikon-f.mount.js"),
+  "nikon-s": () => import("./nikon-s.mount.js"),
+  "nikon-z": () => import("./nikon-z.mount.js"),
+  "olympus-om": () => import("./olympus-om.mount.js"),
+  "pentax-110": () => import("./pentax-110.mount.js"),
+  "pentax-645": () => import("./pentax-645.mount.js"),
+  "pentax-67": () => import("./pentax-67.mount.js"),
+  "pentax-k": () => import("./pentax-k.mount.js"),
+  "samsung-nx": () => import("./samsung-nx.mount.js"),
+  "sigma-sa": () => import("./sigma-sa.mount.js"),
+  "sony-a": () => import("./sony-a.mount.js"),
+  "sony-fe": () => import("./sony-fe.mount.js"),
+  "zeiss-contarex": () => import("./zeiss-contarex.mount.js"),
 };
 
-/** True when a mount has an authored SVG specification. */
+/** Ids of the mounts with an authored specification, in registry order. */
+export const MOUNT_SPEC_IDS = Object.keys(LOADERS) as readonly LensMountId[];
+
+/**
+ * Normalized specs by mount id: the fetched ones in the browser, and every registered mount once `allSpecs.ts` has
+ * been imported, as the server entry, tests and reports do.
+ */
+export const MOUNT_SPECS: Partial<Record<LensMountId, MountSpec>> = {};
+
+/**
+ * Put an authored spec into `MOUNT_SPECS` under the id it declares.
+ *
+ * @param input - the default export of a `*.mount.ts` file
+ */
+export function registerMountSpec(input: MountSpecInput): void {
+  const spec = normalizeMountSpec(input);
+  MOUNT_SPECS[spec.mountId] ??= spec;
+}
+
+/** True when a mount has an authored SVG specification, fetched or not. */
 export function hasMountSpec(mountId: LensMountId): boolean {
-  return MOUNT_SPECS[mountId] !== undefined;
+  return Object.hasOwn(LOADERS, mountId);
+}
+
+const LOADING = new Map<LensMountId, Promise<void>>();
+
+/**
+ * Fetch a mount's specification so `MOUNT_SPECS` holds it.
+ *
+ * @param mountId - mount id from a URL; an id without a spec is skipped, since a hand-typed URL can name anything
+ * @returns undefined when nothing has to be fetched, so a caller can go on synchronously; otherwise a promise that
+ *   resolves once `MOUNT_SPECS[mountId]` reads the spec, and rejects when its file cannot be fetched
+ */
+export function loadMountSpec(mountId: string | undefined): Promise<void> | undefined {
+  if (mountId === undefined || !Object.hasOwn(LOADERS, mountId)) return undefined;
+  const id = mountId as LensMountId;
+  if (MOUNT_SPECS[id]) return undefined;
+  let loading = LOADING.get(id);
+  if (!loading) {
+    loading = LOADERS[id]!().then(
+      (mod) => {
+        LOADING.delete(id);
+        registerMountSpec(mod.default);
+      },
+      (error: unknown) => {
+        /* Forget the failure so the next request fetches again. */
+        LOADING.delete(id);
+        throw error;
+      },
+    );
+    LOADING.set(id, loading);
+  }
+  return loading;
 }

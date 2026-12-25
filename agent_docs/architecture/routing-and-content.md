@@ -180,6 +180,9 @@ never name an unloaded lens:
 - A new place that puts a lens key into state or reads `LENS_CATALOG` for a key the route did not name has to load it
   first. `__tests__/src/utils/catalog/lensCatalogBrowser.test.ts` evaluates the browser branch.
 
+Mount diagram specs load the same way, one per `/mounts/:mountId` page ([`mount-diagrams.md`](mount-diagrams.md),
+Generator + serving).
+
 `npm run seo:audit` fails when a script or stylesheet in `dist/assets/` exceeds 2 MB uncompressed, the size a crawler
 reads of each file, and warns when a prerendered page does.
 
