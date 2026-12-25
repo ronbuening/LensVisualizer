@@ -111,5 +111,6 @@ which is closer to the best focus at full aperture.
   [_Prakticar 4/300_](https://zeissikonveb.de/start/objektive/wechselobjektive-1980er/carl_zeiss_jena/prakticar-4-300.html).
 - DD 206 240, Günther Benedix and Volker Tautz, table and aberration curves reproduced on the same page.
 - Jenoptik Jena, _Essential technical data of the PRAKTICAR lenses from JENA_, publication no. 54-362a-2: smallest
-  aperture f/32 and nearest distance 4.00 m for the Prakticar 4/300.
+  aperture f/32 and nearest distance 4.00 m for the Prakticar 4/300. The leaflet was printed in 1979, before the second
+  version. Kröger gives 4 m for both versions.
 - [Data sheet: Carl Zeiss Jena Prakticar 300 mm f/4](https://japb.net/gear/gear-review-index/ds_carlzeissjena-prakticar-300f4/), japb.net.

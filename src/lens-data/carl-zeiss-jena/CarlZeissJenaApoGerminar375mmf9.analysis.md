@@ -114,7 +114,7 @@ circle, which corresponds to a half-field of 22.5°.
 [Cröll, table 6a, p. 15](https://www.arnecroell.com/czj.pdf)
 
 No clear diameters are printed. The model takes them from the glass edges in the factory section. With those rims,
-half of the beam reaches the edge of the 621 mm circle at f/9, 72 % at f/11 and all of it from f/16. Kröger reports
+just over half of the beam (53 %) reaches the edge of the 621 mm circle at f/9, 75 % at f/11 and all of it from f/16. Kröger reports
 that the factory's tests found vignetting gone from f/22. The real openings were therefore probably a little smaller
 than the glass edges, most likely at the two outer faces.
 

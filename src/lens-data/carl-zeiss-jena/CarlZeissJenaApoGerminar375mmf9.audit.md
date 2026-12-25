@@ -51,8 +51,8 @@ back focus. The calculated back focus at infinity is 348.28 mm at the 375 mm sca
   [Cavina, _Special and Interesting Lenses_](https://www.marcocavina.com/articoli_fotografici/Zeiss_cute_DFR_DDR_lenses/00_pag_English.htm)
 - **Lens mount.** The barrel has a 72 mm screw thread. The large-format lens board entry stands for that use.
 
-At the edge of the 621 mm circle the model passes 50 % of the beam at f/9, 72 % at f/11 and all of it from f/16.
-Halfway to the edge it passes 79 % at f/9. Kröger reports vignetting gone from f/22, which suggests that the two outer
+At the edge of the 621 mm circle the model passes 53 % of the beam at f/9, 75 % at f/11 and all of it from f/16.
+Halfway to the edge it passes 82 % at f/9. Kröger reports vignetting gone from f/22, which suggests that the two outer
 openings of the real lens were nearer 21 mm than 22 mm.
 
 ## Product Identification
