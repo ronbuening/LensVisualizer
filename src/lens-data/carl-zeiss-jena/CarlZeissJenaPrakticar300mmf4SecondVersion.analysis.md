@@ -89,15 +89,15 @@ The sheet gives only the infinity setting. The model moves the whole lens forwar
 | Infinity |                   97.19 mm |             0 |
 | 4 m      |                  122.58 mm |        −0.088 |
 
-No source says in so many words that all six elements move together. The japb.net description of the lens as one that
-"lengthens considerably" fits the calculated 25.4 mm. Moving only the front four elements would lengthen it by about 8 mm.
+No source says in so many words that all six elements move together. The japb.net data sheet, which lists the
+seven elements of the first version, describes the lens as one that "lengthens considerably". That fits the calculated 25.4 mm. Moving only the front four elements would lengthen it by about 8 mm.
 
 ## Stop, Field and Clear Apertures
 
 The sheet places the iris 59.98 mm behind element 4 and 8.23 mm ahead of element 5. It lists iris diameters from
 27.42 mm at f/4 down to 2.49 mm at f/45. The scale on the lens ends at f/32, as Kröger's photograph of the two versions
 shows. The diaphragm has six blades according to [Camera-wiki](https://camera-wiki.org/wiki/Prakticar), which lists the lens
-with six elements in five groups, and to japb.net.
+with six elements in five groups.
 
 The printed entrance pupil is 69.60 mm wide, which gives f/4.14 for the 288.03 mm focal length. The model opens to that
 value. A ray at the edge of the printed pupil repeats all eleven beam diameters on the sheet to 0.01 mm.

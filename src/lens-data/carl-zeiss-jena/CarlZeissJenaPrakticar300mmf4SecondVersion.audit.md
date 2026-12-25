@@ -60,9 +60,9 @@ transmission at full aperture is 95% at 0.7°, 82% at 2.1° and 61% at the corne
   Fig. 3 of DD 206 240, scaled to 288.03 mm, reads +0.42 mm at C′ and +0.13 mm at g. The lead-free E-F2 (Hoya) in place of
   the leaded F2 (Schott) would move g to +0.237 mm. For element 6 the older leaded glasses BASF2 (Sumita) and BAFD2 (Hoya)
   would move g to +0.154 and +0.158 mm, farther from the figure, so J-BASF2 stays.
-- **Diaphragm blades.** Six, from two collectors' sites:
-  [Camera-wiki](https://camera-wiki.org/wiki/Prakticar), whose entry has six elements in five groups, and
-  [japb.net](https://japb.net/gear/gear-review-index/ds_carlzeissjena-prakticar-300f4/).
+- **Diaphragm blades.** Six, from a collectors' site, [Camera-wiki](https://camera-wiki.org/wiki/Prakticar), whose entry
+  has six elements in five groups. The [japb.net](https://japb.net/gear/gear-review-index/ds_carlzeissjena-prakticar-300f4/)
+  data sheet also gives six blades, but it lists the seven elements of the first version.
 
 ## Product Identification
 
