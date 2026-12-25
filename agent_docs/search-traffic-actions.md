@@ -27,16 +27,15 @@ Checked 2026-11-17. Do not reopen these without new evidence.
 
 ## Actions
 
-### 1. Lens page snippet
+### 1. Lens page title
 
 Every lens page shares this pattern, so one change reaches the whole catalog.
 
 - The title prints the catalog name in capitals ("MAMIYA SEKOR AF 55mm f/2.8 — Optical Cross-Section & Ray Tracing").
-  Print it in the same case the page heading uses.
-- The description prints raw design values ("7 ELEMENTS / 6 GROUPS, f = 54.99997 mm (DESIGN)"). Round the focal
-  length to one decimal and use sentence case.
-- Searchers say "diagram", "optical design", "elements groups" and "patent" far more often than "ray tracing".
-  Lead the description with elements and groups, the patent number and the word "diagram".
+  The page headings print the same capitals, so there is no other case to copy: decide first what the name should read
+  as ("Mamiya SEKOR AF", "Mamiya Sekor AF"), since series names need a rule per maker.
+- Searchers say "diagram", "optical design", "elements groups" and "patent" far more often than "ray tracing". The
+  description now leads with them (`lensPageDescription`); the title's own wording is unchanged.
 
 ### 2. Answer-first openings on existing articles
 

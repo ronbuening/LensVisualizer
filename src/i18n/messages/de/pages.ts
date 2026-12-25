@@ -152,12 +152,12 @@ export const pages = {
   "pages.notFound.home": "Zu Surface & Stop",
   "pages.notFound.lenses": "Alle Objektive ansehen",
   "pages.lens.title": "{lens} – Objektivschnitt und Strahlengang",
-  "pages.lens.descriptionPatent":
-    "{lens}: optische Analyse nach {source}, interaktiver Strahlengang und Auswertung der Abbildungsfehler.",
-  "pages.lens.descriptionLiterature":
-    "{lens}: optische Analyse der Konstruktionsdaten aus {source}, interaktiver Strahlengang und Auswertung der Abbildungsfehler.",
+  "pages.lens.descriptionFacts":
+    "Linsenschnitt des {lens}: {facts}. Interaktiver Schnitt durch die optische Konstruktion mit Strahlengang.",
   "pages.lens.description":
-    "{lens}: optische Analyse nach Patentdaten, interaktiver Strahlengang und Auswertung der Abbildungsfehler.",
+    "Linsenschnitt des {lens}. Interaktiver Schnitt durch die optische Konstruktion mit Strahlengang.",
+  "pages.lens.factPatent": "Patent {source}",
+  "pages.lens.factLiterature": "Konstruktionsdaten aus {source}",
   "pages.lens.analysis": "Analyse",
   "pages.lens.analysisNote": "Die ausführliche Analyse steht oben im interaktiven Viewer.",
   "pages.lens.focusMechanism": "Fokussierung",

@@ -11,6 +11,8 @@ import makerPrefixes from "../../generated/maker-prefixes.json";
 import { canonicalPageUrl, SITE_URL } from "../seo/siteUrls.js";
 import { lensLiteratureSource, lensPatentReference, literatureShortCitation } from "./lensPatentMetadata.js";
 import { msg } from "../../i18n/msg.js";
+import { displayList } from "../../i18n/lists.js";
+import { specTerm } from "../../i18n/lensTerms.js";
 
 const SITE_NAME = "Surface & Stop";
 const SOCIAL_IMAGE_PATH = "/branding/social-dark.png";
@@ -76,8 +78,14 @@ function truncateAtWord(value: string, maxLength = META_DESCRIPTION_MAX_LENGTH):
   return `${cut.replace(/[,\s.;:]+$/u, "")}...`;
 }
 
-function lensSpecSummary(lens: CanonicalLens, maxSpecs = 3): string {
-  return lens.catalog.specs?.slice(0, maxSpecs).join(", ") || "";
+/* The construction spec line in its plain form, e.g. "7 ELEMENTS / 6 GROUPS". A line that qualifies the count
+ * ("10 POWERED ELEMENTS / 8 GROUPS (PATENT CORE)") is left out, not shortened into a claim the file does not make. */
+const CONSTRUCTION_SPEC = /^\d+ elements? \/ \d+ groups?$/i;
+
+/** Elements and groups in sentence case, in the page's language, or null when the specs do not state them plainly. */
+function lensConstruction(lens: CanonicalLens): string | null {
+  const spec = lens.catalog.specs?.find((line) => CONSTRUCTION_SPEC.test(line.trim()));
+  return spec ? specTerm(spec.trim().toLowerCase()).text : null;
 }
 
 /** Title-case a lens name (e.g., "NIKON NIKKOR Z 50mm f/1.8 S" stays as-is since it's already styled). */
@@ -85,20 +93,23 @@ export function lensPageTitle(lens: CanonicalLens): string {
   return `${msg("pages.lens.title", { lens: lens.name })} | ${SITE_NAME}`;
 }
 
-/** Generate a meta description from lens specs and patent or literature metadata. */
+/**
+ * The meta description of a lens page. It leads with what searchers ask for: the word "diagram", the elements and
+ * groups, and the patent number. Raw design values from the spec lines stay out of it; the name carries the marketed
+ * focal length and aperture.
+ */
 export function lensPageDescription(lens: CanonicalLens): string {
-  const specStr = lensSpecSummary(lens);
-  const name = specStr ? `${lens.name} (${specStr})` : lens.name;
   const literature = lensLiteratureSource(lens);
-  if (literature) {
-    const source = literatureShortCitation(literature);
-    return truncateAtWord(msg("pages.lens.descriptionLiterature", { lens: name, source }));
-  }
-  const source = lensPatentReference(lens);
+  const patent = literature ? null : lensPatentReference(lens);
+  const source = literature
+    ? msg("pages.lens.factLiterature", { source: literatureShortCitation(literature) })
+    : /* A reference read from a subtitle may already say "Patent". */
+      patent && (/patent/i.test(patent) ? patent : msg("pages.lens.factPatent", { source: patent }));
+  const facts = [lensConstruction(lens), source].filter((fact): fact is string => Boolean(fact));
   return truncateAtWord(
-    source
-      ? msg("pages.lens.descriptionPatent", { lens: name, source })
-      : msg("pages.lens.description", { lens: name }),
+    facts.length > 0
+      ? msg("pages.lens.descriptionFacts", { lens: lens.name, facts: displayList(facts) })
+      : msg("pages.lens.description", { lens: lens.name }),
   );
 }
 

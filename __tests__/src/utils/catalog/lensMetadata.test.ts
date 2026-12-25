@@ -364,39 +364,38 @@ describe("literature citations", () => {
 /* ── lensPageDescription ── */
 
 describe("lensPageDescription", () => {
-  it("includes specs and subtitle", () => {
-    const lens = makeLens();
-    const desc = lensPageDescription(lens);
-    expect(desc).toContain("NIKON NIKKOR Z 50mm f/1.8 S");
-    expect(desc).toContain("50mm, f/1.8, 9 elements");
-    expect(desc).toContain("US Patent 2019/0234567");
-    expect(desc).toContain("patent-derived optical analysis");
+  it("leads with the diagram, the plain construction line in sentence case, and the patent", () => {
+    const lens = makeLens({
+      specs: ["7 ELEMENTS / 6 GROUPS", "f = 54.99997 mm (DESIGN)", "F/2.8"],
+      patentNumber: "JP 1997-297263 A",
+    });
+    expect(lensPageDescription(lens)).toBe(
+      "NIKON NIKKOR Z 50mm f/1.8 S lens diagram: 7 elements / 6 groups, patent JP 1997-297263 A. " +
+        "Interactive cross-section of the optical design with ray tracing.",
+    );
   });
 
-  it("handles missing specs gracefully", () => {
-    const lens = makeLens({ specs: undefined });
-    const desc = lensPageDescription(lens);
-    expect(desc).toContain("NIKON NIKKOR Z 50mm f/1.8 S");
-    expect(desc).toContain("patent-derived optical analysis");
-    expect(desc).not.toContain("Explore the  lens");
-  });
-
-  it("handles missing subtitle", () => {
-    const lens = makeLens({ subtitle: undefined });
-    const desc = lensPageDescription(lens);
-    expect(desc).not.toContain("from US Patent");
+  it("leaves out a qualified construction line and a missing source, and does not repeat the word patent", () => {
+    const qualified = makeLens({ specs: ["10 POWERED ELEMENTS / 8 GROUPS (PATENT CORE)", "f = 99.996 mm design"] });
+    expect(lensPageDescription(qualified)).toBe(
+      "NIKON NIKKOR Z 50mm f/1.8 S lens diagram: US Patent 2019/0234567. " +
+        "Interactive cross-section of the optical design with ray tracing.",
+    );
+    const bare = lensPageDescription(makeLens({ specs: undefined, subtitle: undefined }));
+    expect(bare).toBe(
+      "NIKON NIKKOR Z 50mm f/1.8 S lens diagram. Interactive cross-section of the optical design with ray tracing.",
+    );
   });
 
   it("truncates to 160 characters with ellipsis", () => {
     const lens = makeLens({
-      specs: ["very long spec one that goes on and on", "another very long spec", "and a third one too"],
+      name: "A VERY LONG LENS NAME THAT GOES ON AND ON 100-400mm f/4.5-5.6 WITH EVERY SUFFIX ITS MAKER EVER PRINTED",
+      specs: ["21 ELEMENTS / 15 GROUPS"],
       subtitle: "A Very Long Patent Title That Makes The Description Exceed The Limit",
     });
     const desc = lensPageDescription(lens);
     expect(desc.length).toBeLessThanOrEqual(160);
-    if (desc.length >= 158) {
-      expect(desc).toMatch(/\.\.\.$/);
-    }
+    expect(desc).toMatch(/\.\.\.$/);
   });
 });
 

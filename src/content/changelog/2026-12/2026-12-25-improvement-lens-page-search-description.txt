@@ -1,0 +1,1 @@
+Lens pages now tell search engines their elements, groups and patent number first

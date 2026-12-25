@@ -124,11 +124,10 @@ export const pages = {
   "pages.notFound.home": "Surface & Stop 홈으로 이동",
   "pages.notFound.lenses": "모든 렌즈 보기",
   "pages.lens.title": "{lens} — 광학 단면도와 광선 추적",
-  "pages.lens.descriptionPatent":
-    "{lens}: {source} 특허 데이터에 기반한 광학 분석, 인터랙티브 광선 추적, 수차 분석 도구.",
-  "pages.lens.descriptionLiterature":
-    "{lens}: {source}에 실린 렌즈 데이터에 기반한 광학 분석, 인터랙티브 광선 추적, 수차 분석 도구.",
-  "pages.lens.description": "{lens}: 특허 데이터에 기반한 광학 분석, 인터랙티브 광선 추적, 수차 분석 도구.",
+  "pages.lens.descriptionFacts": "{lens} 렌즈 구성도: {facts}. 광선 추적을 갖춘 인터랙티브 광학 단면도.",
+  "pages.lens.description": "{lens} 렌즈 구성도. 광선 추적을 갖춘 인터랙티브 광학 단면도.",
+  "pages.lens.factPatent": "특허 {source}",
+  "pages.lens.factLiterature": "{source}에 실린 렌즈 데이터",
   "pages.lens.analysis": "해설",
   "pages.lens.analysisNote": "자세한 해설은 위의 인터랙티브 뷰어에서 볼 수 있습니다.",
   "pages.lens.focusMechanism": "초점 조절 방식",
