@@ -1,0 +1,1 @@
+The search page is ready to type in on arrival, and the arrow keys move through homepage suggestions
