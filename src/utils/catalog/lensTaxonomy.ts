@@ -326,6 +326,16 @@ export const IMAGE_FORMATS = [
     sortOrder: 250,
   },
   {
+    // Nominal frame 26.5 × 26.5 mm, the size printed on Petri's optical data sheet for the Anscomatic lens.
+    id: "126",
+    label: "126",
+    widthMm: 26.5,
+    heightMm: 26.5,
+    diagonalMm: Math.hypot(26.5, 26.5),
+    aspectRatio: 1,
+    sortOrder: 280,
+  },
+  {
     id: "135-full-frame",
     label: "135 / Full-frame",
     widthMm: 36,

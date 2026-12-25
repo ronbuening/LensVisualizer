@@ -99,6 +99,13 @@ export const IMAGE_FORMAT_DETAILS: Record<ImageFormatId, ImageFormatDetails> = {
     description:
       "The 110 format was introduced for pocket cameras, using cartridge film to make loading simple and camera bodies extremely compact. The exposed image is only 17 x 13 mm in this catalog's reference geometry, so even a lens that covers the whole frame can use a much smaller image circle than a 35 mm still-camera lens. That is why 110 cameras and systems such as Pentax Auto 110 could put interchangeable optics into bodies that feel closer to compact cameras than conventional SLRs.\n\nOptically, 110 designs operate in a very different scale from 35 mm systems. Focal lengths are short, entrance pupils are small for a given f-number, and depth of field is naturally deep at equivalent angles of view. Designers can keep lenses physically tiny, but the small negative also asks a lot from film grain, manufacturing tolerances, and alignment. In this catalog, 110-format lenses are useful for seeing how familiar optical formulas shrink when the capture area becomes much smaller than full-frame.",
   },
+  "126": {
+    commonUses: "Kodak Instamatic cameras and other cartridge-loading snapshot cameras",
+    coverageNotes: "Square 26.5 x 26.5 mm frame with a 37.5 mm diagonal",
+    summary: "The square drop-in cartridge format that Kodak introduced with the Instamatic in 1963.",
+    description:
+      "A 126 cartridge holds 35 mm wide film with a paper backing and a single registration hole for each picture. It drops into the camera without threading or rewinding, which made the format popular in simple snapshot cameras. The nominal picture is 28 x 28 mm. Cameras and printers use a little less, and this catalog's reference frame is 26.5 x 26.5 mm.\n\nMost 126 cameras had simple fixed-focus lenses. A few makers offered better ones, among them four-element lenses of about 34 to 38 mm, a normal focal length for the 37.5 mm diagonal. The cartridge sets the film position, so the flatness of the film depends on the plastic shell and limits how much a fast lens can gain.",
+  },
   "1-2.55-inch-type": {
     commonUses: "Smartphone main cameras, including the Samsung Galaxy S9",
     coverageNotes: "Nominal 5.6448 x 4.2336 mm capture area with a 7.056 mm diagonal and 4:3 aspect ratio",
