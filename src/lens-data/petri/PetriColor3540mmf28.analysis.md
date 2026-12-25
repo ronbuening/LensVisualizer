@@ -19,7 +19,7 @@ therefore probable, but no factory document found so far connects the two direct
 [Petri Color 35 data](https://www.photoethnography.com/ClassicCameras/PetriColor35.html).
 
 The sheet gives this 40 mm lens in two versions. They share every radius, glass and diameter, and differ in the
-second spacing, the back focus and the way the lens focuses. The main table has a second spacing of 2.48 mm and is used
+second spacing, the way the lens focuses and the resulting focal length and back focus. The main table has a second spacing of 2.48 mm and is used
 here. A second set of values, with 2.34 mm, is marked for focusing with the front element. That version has its own page,
 the Petri Color 35E.
 
