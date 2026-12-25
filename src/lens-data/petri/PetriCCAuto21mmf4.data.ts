@@ -1,174 +1,188 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * ╔══════════════════════════════════════════════════════════════════════╗
- * ║ LENS DATA — Petri C.C. Auto 21mm f/4 — factory reference             ║
- * ╠══════════════════════════════════════════════════════════════════════╣
- * ║ Exported from Build your own lens. Verify data and provenance.       ║
- * ╚══════════════════════════════════════════════════════════════════════╝
+ * Petri C.C. Auto 21mm f/4, wide-angle lens for Petri single-lens reflex cameras.
+ * Petri's optical data sheet headed "F No 4.0, f = 21 mm", undated, kept by a former Petri engineer.
+ * Radii, spacings, clear diameters, glass diameters and glass names are the sheet's own, in millimetres.
+ * The sheet gives glass names without indices. The nd and νd values come from Ohara's catalogue, and from Sumita's
+ * for SF15. They give a focal length of 21.6007 mm, a back focus of 37.0994 mm and a front focus of -19.3875 mm,
+ * against the printed 21.60, 37.099 and -19.388 mm. BK7 takes the Japanese index 1.51633. The usual 1.5168 misses the
+ * printed values.
+ * The last digit of R9, 14.6, could be read as an 8. Only 14.6 gives the printed focal length and focus distances.
+ * The iris position is inferred. A red dot on the sheet marks the gap between surfaces 10 and 11, and the beams passed
+ * by the printed clear diameters are centred 1.1 to 1.9 mm behind surface 10. The iris stands 1.5 mm behind it.
+ * Clear semi-diameters at the air-facing surfaces are half the printed clear diameters. The curves are drawn out to the
+ * printed glass diameters, as on the sheet. Surfaces 3, 7, 10 and 11 end at Ø58.2, Ø18.2, Ø13 and Ø12, measured on the
+ * sheet's section, where a chamfer or cone begins. The three cemented faces open to the glass edge (Ø59.95, Ø14.95 and
+ * Ø13.95), because a glass-to-glass face cannot stop light.
+ * Surfaces 5 and 6 touch at the 24.13 mm edge of element 4. Surface 5 therefore ends at its printed clear diameter,
+ * with the flat land that the sheet draws out to Ø34, and the clearance limit is raised to 0.92.
+ * The sheet gives the infinity setting only.
  */
-
 const LENS_DATA = {
   schema: 2,
-  key: "petri-cc-auto21-f4-factory1973",
+  key: "petri-cc-auto-21mm-f4",
   maker: "Petri",
-  name: "Petri C.C. Auto 21mm f/4 — factory reference",
-  subtitle: "1973 production-associated original internal sheet img205, left table; native d-line infinity",
-  visible: false,
+  name: "PETRI C.C. AUTO 21mm f/4",
+  subtitle: "Petri factory data sheet, F No 4.0, f = 21 mm; f 21.60 mm, back focus 37.099 mm",
+  visible: true,
 
   catalog: {
+    lensMounts: ["petri-breech-lock"],
     imageFormat: "135-full-frame",
-    imageCircleMm: 43.2666,
-    specs: [
-      "Original Petri factory prescription with9elements/6groups and three signed cemented contacts",
-      "Signed effective clear diameters preserved; physical glass diameters recorded separately, not substituted as clear openings",
-      "Literal56.69mm thickness sum retained; archival55.69mm track legend is not an optical correction",
-      "Inferred iris1.5mm afterL6,1.8mm beforeL7; source has no signed iris radius or position row",
-      "Nominal supplied Sumita d-line indices reproduce factory f21.60/BF37.099 without fitting",
-      "Native d-line infinity only; no finite motion, generic camera stack, historical melt or broadband parity claim",
-      "Exact spherical cap clearance verified positive; smallest staged gap-sag allowance0.919 preserves every signed aperture",
-      "Inferred physical iris calibrated to real source f4 pupil; signed S12clear8.5mm limits actual admitted axial opening to f4.0399 without cap enlargement",
-    ],
+    specs: ["9 ELEMENTS / 6 GROUPS", "DESIGN f = 21.60 mm", "ALL SPHERICAL"],
     elementCount: 9,
     groupCount: 6,
     focalLengthMm: { marketing: 21, design: 21.6 },
-    fNumber: { marketing: 4, design: 4.0399010988363475 },
+    fNumber: { marketing: 4, design: 4 },
   },
 
-  source: { sdSource: "source-table", issuer: "Petri Camera Co." },
+  source: { issuer: "Petri Camera Co., Inc." },
 
   elements: [
     {
       id: 1,
       name: "L1",
-      label: "Factory glass 1",
-      type: "Factory named spherical glass",
+      label: "Element 1",
+      type: "Plano-Convex Positive",
       nd: 1.63854,
-      vd: 55.5,
-      indexReference: "d",
-      glass: "SK18 — supplied Sumita nominal d-line, historic melt unknown",
+      vd: 55.4,
+      focalLengthMm: 82.52,
+      glass: "SK18 (catalog row S-BSM18, Ohara)",
+      role: "Large positive element ahead of the two diverging menisci.",
       cemented: "C1",
     },
     {
       id: 2,
       name: "L2",
-      label: "Factory glass 2",
-      type: "Factory named spherical glass",
+      label: "Element 2",
+      type: "Plano-Concave Negative",
       nd: 1.68893,
-      vd: 31.2,
-      indexReference: "d",
-      glass: "SF8 — supplied Sumita nominal d-line, historic melt unknown",
+      vd: 31.1,
+      focalLengthMm: -232.97,
+      glass: "SF8 (catalog row PBM28, Ohara)",
+      role: "Weak flint cemented to the flat rear of the front element.",
       cemented: "C1",
     },
     {
       id: 3,
       name: "L3",
-      label: "Factory glass 3",
-      type: "Factory named spherical glass",
+      label: "Element 3",
+      type: "Negative Meniscus",
       nd: 1.63854,
-      vd: 55.5,
-      indexReference: "d",
-      glass: "SK18 — supplied Sumita nominal d-line, historic melt unknown",
+      vd: 55.4,
+      focalLengthMm: -52.21,
+      glass: "SK18 (catalog row S-BSM18, Ohara)",
+      role: "First diverging meniscus of the retrofocus front.",
     },
     {
       id: 4,
       name: "L4",
-      label: "Factory glass 4",
-      type: "Factory named spherical glass",
+      label: "Element 4",
+      type: "Negative Meniscus",
       nd: 1.63854,
-      vd: 55.5,
-      indexReference: "d",
-      glass: "SK18 — supplied Sumita nominal d-line, historic melt unknown",
+      vd: 55.4,
+      focalLengthMm: -21.66,
+      glass: "SK18 (catalog row S-BSM18, Ohara)",
+      role: "Stronger of the two diverging menisci that give the long back focus.",
     },
     {
       id: 5,
       name: "L5",
-      label: "Factory glass 5",
-      type: "Factory named spherical glass",
+      label: "Element 5",
+      type: "Negative Meniscus",
       nd: 1.63854,
-      vd: 55.5,
-      indexReference: "d",
-      glass: "SK18 — supplied Sumita nominal d-line, historic melt unknown",
+      vd: 55.4,
+      focalLengthMm: -36.78,
+      glass: "SK18 (catalog row S-BSM18, Ohara)",
+      role: "Front member of the thick doublet ahead of the iris.",
       cemented: "C2",
     },
     {
       id: 6,
       name: "L6",
-      label: "Factory glass 6",
-      type: "Factory named spherical glass",
+      label: "Element 6",
+      type: "Biconvex Positive",
       nd: 1.69895,
-      vd: 30,
-      indexReference: "d",
-      glass: "SF15 — supplied Sumita nominal d-line, historic melt unknown",
+      vd: 30.0,
+      focalLengthMm: 17.07,
+      glass: "SF15 (catalog row SF15, Sumita)",
+      role: "Thick converging flint directly ahead of the iris.",
       cemented: "C2",
     },
     {
       id: 7,
       name: "L7",
-      label: "Factory glass 7",
-      type: "Factory named spherical glass",
+      label: "Element 7",
+      type: "Biconcave Negative",
       nd: 1.71736,
       vd: 29.5,
-      indexReference: "d",
-      glass: "SF1 — supplied Sumita nominal d-line, historic melt unknown",
+      focalLengthMm: -11.57,
+      glass: "SF1 (catalog row PBH1, Ohara)",
+      role: "Dense flint behind the iris; its low Abbe number offsets the dispersion of the crown cemented to it.",
       cemented: "C3",
     },
     {
       id: 8,
       name: "L8",
-      label: "Factory glass 8",
-      type: "Factory named spherical glass",
+      label: "Element 8",
+      type: "Biconvex Positive",
       nd: 1.6228,
-      vd: 56.9,
-      indexReference: "d",
-      glass: "SK10 — supplied Sumita nominal d-line, historic melt unknown",
+      vd: 57.0,
+      focalLengthMm: 11.97,
+      glass: "SK10 (catalog row S-BSM10, Ohara)",
+      role: "Strong crown of the rear doublet.",
       cemented: "C3",
     },
     {
       id: 9,
       name: "L9",
-      label: "Factory glass 9",
-      type: "Factory named spherical glass",
+      label: "Element 9",
+      type: "Positive Meniscus",
       nd: 1.51633,
       vd: 64.1,
-      indexReference: "d",
-      glass: "BK7 — supplied Sumita nominal d-line, historic melt unknown",
+      focalLengthMm: 45.97,
+      glass: "BK7 (catalog row S-BSL7, Ohara)",
+      role: "Rear converging element.",
     },
   ],
+
   surfaces: [
-    { label: "S1", R: 52.69, d: 11, sd: 29.25, medium: 1 },
-    { label: "S2", R: "flat", d: 1.5, sd: 28, medium: 2 },
-    { label: "S3", R: 160.5, d: 0.1, sd: 25.5 },
-    { label: "S4", R: 25.57, d: 2, sd: 16, medium: 3 },
-    { label: "S5", R: 14.03, d: 5, sd: 11.75 },
-    { label: "S6", R: 39.92, d: 1.5, sd: 11.75, medium: 4 },
-    { label: "S7", R: 10.12, d: 6.9, sd: 8.25 },
-    { label: "S8", R: 43.732, d: 5, sd: 7, medium: 5 },
-    { label: "S9", R: 14.6, d: 7.9, sd: 5.5, medium: 6 },
-    { label: "S10", R: -50.76, d: 1.5, sd: 4.1 },
+    { label: "1", R: 52.69, d: 11, sd: 30, clearSd: 29.25, medium: 1 },
+    { label: "2", R: "flat", d: 1.5, sd: 29.975, medium: 2 },
+    { label: "3", R: 160.5, d: 0.1, sd: 29.1, clearSd: 25.5 },
+    { label: "4", R: 25.57, d: 2, sd: 17, clearSd: 16, medium: 3 },
+    { label: "5", R: 14.03, d: 5, sd: 11.75, rimExtensionSd: 17 },
+    { label: "6", R: 39.92, d: 1.5, sd: 12.065, clearSd: 11.75, medium: 4 },
+    { label: "7", R: 10.12, d: 6.9, sd: 9.1, clearSd: 8.25 },
+    { label: "8", R: 43.732, d: 5, sd: 7.5, clearSd: 7, medium: 5 },
+    { label: "9", R: 14.6, d: 7.9, sd: 7.475, medium: 6 },
+    { label: "10", R: -50.76, d: 1.5, sd: 6.5, clearSd: 4.1 },
     { label: "STO", R: "flat", d: 1.8 },
-    { label: "S11", R: -49.15, d: 1.5, sd: 4.25, medium: 7 },
-    { label: "S12", R: 10.11, d: 7.27, sd: 4.25, medium: 8 },
-    { label: "S13", R: -20.54, d: 0.6, sd: 6.4 },
-    { label: "S14", R: -155.8, d: 3.12, sd: 7.3, medium: 9 },
-    { label: "S15", R: -20.737, d: 37.099, sd: 7.9 },
+    { label: "11", R: -49.15, d: 1.5, sd: 6, clearSd: 4.25, medium: 7 },
+    { label: "12", R: 10.11, d: 7.27, sd: 6.975, medium: 8 },
+    { label: "13", R: -20.54, d: 0.6, sd: 7, clearSd: 6.4 },
+    { label: "14", R: -155.8, d: 3.12, sd: 8.5, clearSd: 7.3, medium: 9 },
+    { label: "15", R: -20.737, d: 37.099, sd: 8.5, clearSd: 7.9 },
   ],
 
-  focus: { closeFocusM: 1000000000, description: "Factory infinity reference only; no finite prescription supplied." },
-  gaps: {},
-
-  aperture: {
-    nominalFNumber: 3.920524441222647,
-    fStops: [3.920524441222647, 5.4887342177117056, 7.841048882445294, 10.78144221336228, 15.682097764890589],
-    maxFNumber: 15.682097764890589,
+  focus: {
+    closeFocusM: 1e15,
+    description:
+      "The factory sheet gives only the infinity prescription and no focusing travel, so the model holds all six groups at infinity.",
   },
 
+  aperture: { nominalFNumber: 4, fStops: [4, 5.6, 8, 11, 16], maxFNumber: 16 },
+
+  doublets: [
+    { text: "C1", fromSurface: "1", toSurface: "3" },
+    { text: "C2", fromSurface: "8", toSurface: "10" },
+    { text: "C3", fromSurface: "11", toSurface: "13" },
+  ],
+
   projection: { kind: "rectilinear" },
-
-  sensorStack: { source: "unresolved", note: "No signed camera plate; no generic stack added", profile: null },
-
+  checks: { gapSagFrac: 0.92 },
   layout: { scFill: 0.6, yScFill: 0.5 },
-  checks: { gapSagFrac: 0.919 },
 } satisfies LensDataV2Input;
 
 export default LENS_DATA;
