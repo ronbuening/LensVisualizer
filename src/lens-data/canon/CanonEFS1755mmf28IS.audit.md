@@ -116,3 +116,10 @@ transfer the adjacent glass radius to SSP.
 
 [JP 2007-108398 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP002007108398A), Fig. 1 (printed p. 19), draws SSP as a line on the nearly flat front face of S17, because D16 = 0. The face hides
 both inner tips. The aberration sheets plot no ray curves. The opening cannot be read from this source.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2007108398A.pdf`, Numerical Example 1, PDF page 11.
+- The source tabulates all three infinity states. The focal lengths match (17.5 / 28.7 / 53.44 mm).
+- The zoom gaps after S5, S15, S22, S28 and S35 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

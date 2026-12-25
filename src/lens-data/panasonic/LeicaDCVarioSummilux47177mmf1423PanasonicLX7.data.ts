@@ -381,9 +381,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 4.8862, nominalFNumber: 1.46326, label: "Wide" },
-      { focalLengthMm: 9.1227, nominalFNumber: 1.79811 },
-      { focalLengthMm: 17.1948, nominalFNumber: 2.37854, label: "Tele" },
+      { focalLengthMm: 4.8862, nominalFNumber: 1.46326, published: true, label: "Wide" },
+      { focalLengthMm: 9.1227, nominalFNumber: 1.79811, published: true },
+      { focalLengthMm: 17.1948, nominalFNumber: 2.37854, published: true, label: "Tele" },
     ],
   },
 
@@ -447,8 +447,16 @@ const LENS_DATA = {
       glass: "N-BK7",
       gapAfterMm: 0.62702,
       source: "US 2015/0124127 A1, Numerical Example 1 Table 1 surfaces 24–25; Table 3 wide BF",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent provides a plane-parallel plate P equivalent to an optical low-pass filter or the faceplate of the image sensor.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1 (+)", fromSurface: "1", toSurface: "2" },

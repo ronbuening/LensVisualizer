@@ -74,3 +74,11 @@ Canon schedules the flare stop of the RF 15–35mm f/2.8 L with zoom, so the wid
 As sensitivity only, a 13.2 mm FP at wide changes the all-field error on the held baseline plane from 0.037 to 0.034
 against Canon, from 0.021 to 0.018 against corrected LABORI and from 0.019 to 0.023 against raw LABORI. A tele section, a
 stated diameter or a measured part would settle the opening.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20210033835A1.pdf`, Numerical Example 1, PDF page 17.
+- The source tabulates all three infinity states. The focal lengths match (72.27 / 135.02 / 193.89 mm).
+- The zoom gaps after S11, S14, S17, S22, S25 and S29 match the print at every station.
+- The gap after S5 is the printed spacing plus a constant 1.550 mm.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

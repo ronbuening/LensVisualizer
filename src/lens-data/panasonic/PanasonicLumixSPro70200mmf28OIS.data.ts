@@ -399,9 +399,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 72.4497, nominalFNumber: 2.832625, label: "Wide" },
-      { focalLengthMm: 120.0003, nominalFNumber: 2.89443376 },
-      { focalLengthMm: 193.0002, nominalFNumber: 2.928545591, label: "Tele" },
+      { focalLengthMm: 72.4497, nominalFNumber: 2.832625, published: true, label: "Wide" },
+      { focalLengthMm: 120.0003, nominalFNumber: 2.89443376, published: true },
+      { focalLengthMm: 193.0002, nominalFNumber: 2.928545591, published: true, label: "Tele" },
     ],
     apertureModel: "fixed-iris",
   },
@@ -477,8 +477,16 @@ const LENS_DATA = {
       glass: "N-BK7",
       gapAfterMm: 1.09,
       source: "US 2021/0132345 A1, Third Example Table 7 surfaces 46–47; BF from Table 9A",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes the plate ahead of the image plane as a low-pass filter, cover glass or similar camera glass.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1 (+) FIXED", fromSurface: "1", toSurface: "6" },

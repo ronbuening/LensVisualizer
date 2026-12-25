@@ -134,3 +134,11 @@ from .394 to .315. The [Canon
 chart](https://personal.canon.jp/-/media/Project/Canon/CanonJP/Personal/product/camera/rf/rf15-35-f28l/spec/image/spec-mtf.png)
 gives a weaker-direction tele 30 lp/mm MAE of about .043 before and after across 11 fields. The existing S17
 tele rim limit is unchanged.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20200257181A1.pdf`, Numerical Example 1, PDF page 15.
+- The source tabulates all three infinity states. The focal lengths match (15.45 / 24 / 33.95 mm).
+- The zoom gaps after S8, S13, the stop, S17 and S30 match the print at every station.
+- The gap after S20 is the printed spacing plus a constant 3.520 mm.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

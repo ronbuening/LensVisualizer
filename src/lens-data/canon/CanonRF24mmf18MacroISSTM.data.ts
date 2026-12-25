@@ -384,6 +384,11 @@ const LENS_DATA = {
     "fullFieldDeg": 82.4,
     "maxTraceFieldDeg": 41.2
   },
+  "sensorStack": {
+    "source": "air",
+    "note": "The source table lists no cover glass or filter behind the last lens surface.",
+  },
+
   "layout": {
     "yScFill": 0.4
   },

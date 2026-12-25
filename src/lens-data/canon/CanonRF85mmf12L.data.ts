@@ -356,6 +356,8 @@ const LENS_DATA = {
     maxFNumber: 16, // production minimum aperture f/16
   },
 
+  sensorStack: { source: "air", note: "The source table lists no cover glass or filter behind the last lens surface." },
+
   /* ── Group and doublet annotations ── */
   groups: [
     { text: "L1 (FIXED)", fromSurface: "1", toSurface: "3" },

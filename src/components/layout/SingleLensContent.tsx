@@ -21,11 +21,14 @@ interface SingleLensContentProps {
   mobileView: MobileView;
   lensKey: string;
   teleconverterKey?: string | null;
+  sensorStack?: string | null;
   markdown: string | null | undefined;
   sidePanel?: ReactNode;
   runtimeLens?: RuntimeLens;
   /** Passed to the diagram header; false hides the Flickr search link. */
   showPhotoSearch?: boolean;
+  /** False hides the prescription export, for a private draft (the lens builder). */
+  showExport?: boolean;
   /** Element to highlight as if hovered, for a side panel that points at elements (the lens builder). */
   highlightElementId?: number | null;
   /** Constant id error reports use in place of `lensKey`, for a private draft (the lens builder). */
@@ -39,10 +42,12 @@ export default function SingleLensContent({
   mobileView,
   lensKey,
   teleconverterKey = null,
+  sensorStack = null,
   markdown,
   sidePanel,
   runtimeLens,
   showPhotoSearch,
+  showExport,
   highlightElementId,
   telemetryId,
 }: SingleLensContentProps) {
@@ -52,6 +57,7 @@ export default function SingleLensContent({
       lensKey={lensKey}
       runtimeLens={runtimeLens}
       teleconverterKey={teleconverterKey}
+      sensorStack={sensorStack}
       scaleRatio={null}
       panelId="main"
       compact={false}
@@ -59,6 +65,7 @@ export default function SingleLensContent({
       sideLayoutEnabled={isWide && resolvedDesktopView === "diagram"}
       fillAvailableHeight={isWide}
       showPhotoSearch={showPhotoSearch}
+      showExport={showExport}
       highlightElementId={highlightElementId}
       telemetryId={telemetryId}
     />

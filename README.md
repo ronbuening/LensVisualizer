@@ -44,6 +44,7 @@ plain-language optics primers.
 | Ray tracing | Exact spherical and aspheric surface intersections for on-axis, off-axis, and chromatic ray bundles |
 | Optical analysis | First-order summaries plus spherical aberration, field curvature, coma, bokeh, distortion, focus breathing, vignetting, pupil, and chromatic diagnostics |
 | Simulated MTF | Diffraction-corrected (default) and geometric estimates; photopic, C/d/F or reference-wavelength spectra; image height to the format corner in 1–10 % steps at 10–50 lp/mm, a spatial-frequency view, and explicit availability/convergence status |
+| Prescription export | Downloads of each lens's published positions for Zemax, CODE V and OSLO, and a spreadsheet table |
 | Design comparison | Side-by-side lenses with shared controls and shareable comparison URLs |
 | Catalog research | Browsing and filtering by maker, focal length, patent year, inventor, assignee, mount, and image format |
 | Specialized systems | Projection-aware fisheyes, perspective-control movement, aspheric comparison, and reference models for folded or obstructed optical paths |
@@ -51,7 +52,7 @@ plain-language optics primers.
 
 ## Catalog scope
 
-- `1361` visible lens pages are currently published from [`src/lens-data/`](src/lens-data/).
+- `1368` visible lens pages are currently published from [`src/lens-data/`](src/lens-data/).
 - Lens and article content is auto-discovered; generated metadata keeps routes, search data, sitemap entries, and the
   catalog count in sync.
 - The site is prerendered so lens, maker, inventor, patent, mount, format, comparison, and article pages remain

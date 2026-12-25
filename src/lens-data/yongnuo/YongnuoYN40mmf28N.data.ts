@@ -259,9 +259,17 @@ const LENS_DATA = {
       "glass": "H-K9L (CDGM catalog equivalent; production supplier unspecified)",
       "indexReference": "d",
       "gapAfterMm": 1.8214,
-      "source": "CN 207216120 U, Embodiment 2, Table 1, surfaces 12/13. The derived 1.8214 mm plate-to-image gap places the image at paraxial infinity focus; the printed 1 mm gap leaves 0.821 mm of defocus. No single-row misprint has been established. The clear plate diameter is unprinted; its aperture is assumed nonclipping."
+      "source": "CN 207216120 U, Embodiment 2, Table 1, surfaces 12/13. The derived 1.8214 mm plate-to-image gap places the image at paraxial infinity focus; the printed 1 mm gap leaves 0.821 mm of defocus. No single-row misprint has been established. The clear plate diameter is unprinted; its aperture is assumed nonclipping.",
+      "identity": {
+        "role": "opticalFilter",
+        "owner": "camera",
+        "basis": "inferred",
+        "evidence":
+          "The patent places a parallel glass plate acting as a filter between the last lens and the image plane without saying whose it is; it stands within 2 mm of the image, inside the camera body.",
+      },
     }
   ],
+  "sensorStack": { "source": "assembly", "plates": 1 },
   "groups": [
     { "text": "GR1", "fromSurface": "1", "toSurface": "5" },
     { "text": "GR2", "fromSurface": "7", "toSurface": "11A" }

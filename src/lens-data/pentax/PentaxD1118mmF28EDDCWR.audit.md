@@ -27,3 +27,10 @@ Patent: US 2018/0164556 A1, Numerical Example 1
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20180164556A1.pdf`, Numerical Example 1, PDF page 32.
+- The source tabulates all three infinity states. The focal lengths match (11.25 / 14 / 17.7 mm).
+- The zoom gaps after S10, S17, S21 and S28A match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

@@ -263,8 +263,17 @@ const LENS_DATA = {
    *    the source values; never fold t/n into the last gap by hand. A drop-in filter in the lens's own holder is a
    *    drawn Plane-Parallel Plate element instead. See LENS_DATA_SPEC.md § Rear Plates. */
   // rearPlates: [
-  //   { label: "CG", thicknessMm: 0.0, nd: 1.5168, vd: 64.2, glass: "N-BK7", gapAfterMm: 0.0, source: "..." },
+  //   {
+  //     label: "CG", thicknessMm: 0.0, nd: 1.5168, vd: 64.2, glass: "N-BK7", gapAfterMm: 0.0, source: "...",
+  //     // What the plate is and whose; evidence in the source's own terms. See § Rear-plate identity.
+  //     identity: { role: "coverGlass", owner: "camera", basis: "stated", evidence: "..." },
+  //   },
   // ],
+
+  /* ── Sensor glass ── how the source relates to the glass ahead of a camera's sensor, once checked against it. With
+   *    plates: how many trailing ones are the camera's whole assembly. Without: "air", "airEquivalent", "unresolved" or
+   *    "none", with a note. Left out means not reviewed. See LENS_DATA_SPEC.md § Sensor Stack. */
+  // sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Image surface ── only when the source gives the image surface a radius (curved sensor, curved film gate,
    *    Schmidt focal sphere). Shape only; the last gap still places it. See LENS_DATA_SPEC.md § Image Surface. */

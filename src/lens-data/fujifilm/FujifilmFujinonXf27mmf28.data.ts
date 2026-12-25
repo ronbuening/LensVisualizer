@@ -261,8 +261,16 @@ const LENS_DATA = {
       gapAfterMm: 3.424008, // derived, not printed: BF 11.27 − 6.00 − 2.80/1.51680
       source:
         "US 2016/0011404 A1, Example 5 Table 9 surfaces 14–15; gap after PP derived, not printed (air-equivalent BF 11.27 − 6.00 − 2.80/1.51680)",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes PP, a plane-parallel optical member between the lens and the image plane, as standing for camera-side cover glass and filters.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1 (+)", fromSurface: "1", toSurface: "3" },

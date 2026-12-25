@@ -366,9 +366,9 @@ const LENS_DATA = {
     // (moved from zoomPositions) ─── Zoom ───────────────────────────────────────────────────────────────────
     // (moved from zoomStopSemiDiameters) ─── Rendering & layout ────────────────────────────────────────────────────
     stations: [
-      { focalLengthMm: 15.45, stopSemiDiameter: 8.26, label: "15.45 mm" },
-      { focalLengthMm: 24.0, stopSemiDiameter: 10.465 },
-      { focalLengthMm: 33.95, stopSemiDiameter: 13.325, label: "33.95 mm" },
+      { focalLengthMm: 15.45, stopSemiDiameter: 8.26, published: true, label: "15.45 mm" },
+      { focalLengthMm: 24.0, stopSemiDiameter: 10.465, published: true },
+      { focalLengthMm: 33.95, stopSemiDiameter: 13.325, published: true, label: "33.95 mm" },
     ],
   },
 
@@ -433,6 +433,8 @@ const LENS_DATA = {
   },
 
   aperture: { nominalFNumber: 2.91, fStops: [2.91, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+
+  sensorStack: { source: "air", note: "The source table lists no cover glass or filter behind the last lens surface." },
 
   // ─── Group & doublet annotations ───────────────────────────────────────────
   groups: [

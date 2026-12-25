@@ -65,3 +65,12 @@ borrowed curves change νd by at most 0.1.
 - Labels and movement: G3f, G3a, G3b and G3c read cleanly with no parent G3 bracket, and no bracket text repeats a D5–D32 gap label; at tele G3a drops a row beside G3f and STO sits beside 18A's marker, both legible. Inspector types, focal lengths, aspheric lines and the C1, T1, C2 and C3 badges match the prescription. All seven brackets move toward the object (G1 by 64.63 mm); at tele only G3a moves for focus, 6.82 mm toward the image. The sliders end at 18.5 / 194.15 mm and ∞ / 50 cm.
 - Glass: the EP text says nothing about glass types or moulding. The trace keeps the printed nd of L9, L13 and L15 and takes only the HOYA curves; at tele the paraxial C and g foci sit +0.101 and +0.110 mm from e against about +0.095 and +0.125 mm in FIG. 20A, and the middle-station marginal g sits +0.369 against +0.38 mm.
 - Open: the interpolation item and the 88.4 % on-axis pass at zoom fractions 0.75 and 0.875 (re-measured) stay open.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/EP2469319A2.pdf`, Example 2, PDF page 17.
+- The source tabulates all three infinity states. The focal lengths match (18.5 / 68.5 / 194.15 mm).
+- The zoom gaps after S5, S13, the stop, S18A, S25 and S32 match the print at every station.
+- The close row of each station (`publishedFocus: [1]`) is supported by PDF page 18, which prints the focus travel for
+  0.5 m as 0.691 / 1.750 / 6.822 mm; the file's rows are the infinity rows moved by exactly that.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

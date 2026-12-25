@@ -252,3 +252,10 @@ Resolved-glass labels now name the selected spectral proxies and explicitly disc
 The full generated assignee set contains 64 canonical names and passes the existing validity guard. No further alias consolidation is justified. Carl Zeiss AG, Carl-Zeiss-Stiftung, VEB Carl Zeiss Jena and Jenoptik are distinct entities, as are the historically bounded Sony Corporation and Sony Group Corporation entries; preserving them avoids changing patent attribution.
 
 Follow-up validation: typecheck, formatting, lint and all 2,717 tests in 276 files passed; the production build prerendered 1,397 pages. Glass reports retain 63/67 resolved batch elements and zero catalog mismatches. All six surface audits pass, the five applicable image-circle audits report no undersized surfaces, and renderer diagnostics report zero SD trim at five zoom positions and both focus-control endpoints. No additional changelog entry was added.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20140354857A1.pdf`, Example 7, PDF page 51.
+- The source tabulates all three infinity states. The focal lengths match (9.193 / 24.376 / 64.678 mm).
+- The zoom gaps after S5, S12A, S20A and S22A match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

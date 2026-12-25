@@ -120,3 +120,11 @@ The three printed infinity stations retain 49/49 axial passage. Illustrative int
 | 1      | Infinity / unchanged focus | 49 / 41 / 22                                 |
 
 The 65-zoom × 21-focus census evaluates 1,365 states and 200,655 pupil launches. Every sample is aimed and all 4,095 chiefs clear. Element paths remain finite, closed and connected, with zero hidden renderer trimming. Source-station shapes, inferred cuts (none), material evidence, all source R/d, image planes, aperture schedule, controls and existing guards are unchanged. These are sampled runtime results, separate from source fidelity and production correlation.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US7158320.pdf`, Numerical Embodiment 3, PDF page 24.
+- The source tabulates all three infinity states. The focal lengths match (103.35 / 173.68 / 291.85 mm).
+- The zoom gaps after S6, S10, S15 and S20 match the print at every station.
+- The gap after S25 is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

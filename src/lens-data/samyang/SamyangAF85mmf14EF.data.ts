@@ -337,9 +337,17 @@ const LENS_DATA = {
       "glass": "BSC7 (HOYA)",
       "gapAfterMm": 0.507836,
       "sd": 24,
-      "source": "KR 10-2213072 B1, Example 2, surfaces 19–20"
+      "source": "KR 10-2213072 B1, Example 2, surfaces 19–20",
+      "identity": {
+        "role": "opticalFilter",
+        "owner": "camera",
+        "basis": "inferred",
+        "evidence":
+          "The patent's drawing and table label the plate OD, an optical device ahead of the image plane. It stands 0.508 mm ahead of the image, inside the camera body.",
+      },
     }
   ],
+  "sensorStack": { "source": "assembly", "plates": 1 },
   "layout": {
     "yScFill": 0.7
   },

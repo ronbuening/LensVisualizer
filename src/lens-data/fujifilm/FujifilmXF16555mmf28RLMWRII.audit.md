@@ -96,3 +96,11 @@ image-circle floor reports nothing undersized. The analysis departure table now 
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US_20250234079_A1.pdf`, Example 1, PDF page 35.
+- The source tabulates all three infinity states. The table prints 16.50 / 33.99 / 53.40 mm; the file stores the
+  traced focal lengths.
+- The zoom gaps after S5, S12, S23A and S26 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

@@ -310,9 +310,9 @@ const LENS_DATA = {
      * aperture control only as a possible modification (¶0093).
      */
     stations: [
-      { focalLengthMm: 18.58, nominalFNumber: 3.6, label: "Wide" },
-      { focalLengthMm: 27.82, nominalFNumber: 4.27 },
-      { focalLengthMm: 53.36, nominalFNumber: 5.69, label: "Tele" },
+      { focalLengthMm: 18.58, nominalFNumber: 3.6, published: true, label: "Wide" },
+      { focalLengthMm: 27.82, nominalFNumber: 4.27, published: true },
+      { focalLengthMm: 53.36, nominalFNumber: 5.69, published: true, label: "Tele" },
     ],
     apertureModel: "fixed-iris",
     step: 0.004,
@@ -393,6 +393,11 @@ const LENS_DATA = {
   },
 
   aperture: { fStops: [3.5, 4, 4.5, 5, 5.6, 6.3, 8, 11, 16, 22], maxFNumber: 22, blades: 7 },
+
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source lists plates behind the lens; the last gap holds them as air (t/n).",
+  },
 
   groups: [
     { text: "L1 (+)", fromSurface: "1", toSurface: "3" },

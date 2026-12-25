@@ -31,6 +31,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  NOTE ON EFL: the printed prescription computes 16.52 / 22.96 /      ║
  * ║    34.02 mm (+0.22 to +0.24% vs Table 16) with paraxial image        ║
  * ║    residuals of +0.11 / +0.09 / +0.01 mm. Values are not edited.     ║
+ * ║  Image plane kept as a best-focus plane (LENS_DATA_SPEC Image-Plane  ║
+ * ║    Consistency): paraxial offset +0.108 / +0.086 / +0.005 mm (11.1 / ║
+ * ║    8.8 / 0.5 depths at f/2.88); real-ray axial best focus +0.085 /   ║
+ * ║    +0.052 / +0.087 mm (8.7 / 5.3 / 8.9 depths).                      ║
  * ║  NOTE ON ASPHERES: printed numerator y²c² read as standard y²c;      ║
  * ║    (1+K) conic form, K used directly; A4–A12 as published.           ║
  * ║  NOTE ON SCALING: none (patent scale).                               ║
@@ -388,9 +392,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 16.5, label: "16 mm" },
-      { focalLengthMm: 22.91 },
-      { focalLengthMm: 33.95, label: "35 mm" },
+      { focalLengthMm: 16.5, published: true, label: "16 mm" },
+      { focalLengthMm: 22.91, published: true },
+      { focalLengthMm: 33.95, published: true, label: "35 mm" },
     ],
     apertureModel: "from-nominal-fno",
     step: 0.004,
@@ -456,8 +460,16 @@ const LENS_DATA = {
       glass: "S-BSL7 (OHARA) / N-BK7 (Schott)",
       gapAfterMm: 1.0,
       source: "WO 2018/139160 A1, Example 4 Table 13 surfaces 32–33; BF = 1.00 mm from Table 16",
+      identity: {
+        role: "coverGlass",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent's table names the plate ahead of the image plane as cover glass. It stands 1 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1", fromSurface: "1A", toSurface: "9" },

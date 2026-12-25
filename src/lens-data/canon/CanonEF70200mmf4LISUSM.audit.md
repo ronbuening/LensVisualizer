@@ -81,3 +81,10 @@ All seven aperture presets at 21 zoom positions trace (147 calls), baseline/cand
 No finite-focus numerical state exists; repeated infinity gap rows do not certify the production 1.2 m setting. Original paragraph 0014/Figure 3 compares the centered lens with 0.3° axis-tilt stabilization cases, while paragraph 0017 assigns transverse Gm motion. No calibrated Gm travel is supplied, so centered field/pupil checks do not validate the displaced IS cases.
 
 Actual generated SVGs at 65 zoom positions yield 1300 finite, closed, connected element paths and zero hidden front/rear trim. Wide/middle/tele SVGs were visually compared against native Figure 1; the three shoulders correct the omitted blank strokes while retaining gap-limited optical caps. Source fidelity, sampled runtime clearance, approximate spectral behavior and production correlation remain separate conclusions. No original source blocker remains. Coordinator owns metadata, reports and full validation gates.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP_2008070450_A.pdf`, Numerical Example 1, PDF page 6.
+- The source tabulates all three infinity states. The focal lengths match (72.11 / 134.92 / 194.28 mm).
+- The zoom gaps after S8, S15 and S18 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

@@ -294,8 +294,16 @@ const LENS_DATA = {
       glass: "S-NSL5",
       gapAfterMm: 0.8,
       source: "JP 2016-090725 A, Example 9 surfaces 21–22 (¶0110)",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes PT as a glass plate equivalent to the total optical thickness of the image sensor's cover glass and optical filters.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Group and doublet annotations ── */
   groups: [

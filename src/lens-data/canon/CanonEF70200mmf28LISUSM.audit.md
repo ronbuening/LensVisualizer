@@ -73,3 +73,11 @@ The patent names no spectral line for its index and Abbe columns, and the 2026-1
 | Element 19 | 1.497 / 81.5 | S-FPL51 | -0.000001 | +0.046 |
 | Element 20 | 1.834 / 37.2 | S-LAH60 | -0.000000 | -0.040 |
 | Element 21 | 1.834 / 37.2 | S-LAH60 | -0.000000 | -0.040 |
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP_2002162564_A-2.pdf`, Numerical Example 1, PDF page 6.
+- The source tabulates all three infinity states. The focal lengths match (72.5 / 99.5 / 194.99 mm).
+- The zoom gaps after S6, S10, S17 and S23 match the print at every station.
+- The gap after S41 is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

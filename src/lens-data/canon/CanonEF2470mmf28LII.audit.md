@@ -131,3 +131,10 @@ Retain S-FPM2 rather than J-PSKH1. The central θ reconstructed from printed +0.
 The actual engine already reconstructs g from the preserved source partial, retaining θ0.5439286 with either compatible catalog curve; only the borrowed C/F span would change. A raw catalog θ ranking would therefore worsen the authoritative span without improving the traced partial. No label, pair, source deviation, APD tag, R/d, asphere, cap, stop or control is changed. Rounded source wavelengths remain named Fraunhofer-line references, not fabricated exact per-lens wavelength measurements.
 
 This is a scoped catalog-assignment follow-up. The selected original reference/spectral pages were freshly rendered for numerical reading and native figure pixels inspected for the relevant body/interface only. The prior whole-lens shape pass is reused with its actual date. Source R/d, caps, aspheres, stops, gaps, zoom/focus controls, source spectral values, source errata, field/interpolation limits and production-correlation qualifications are preserved. No source-medium identity or new whole-review count is claimed.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US8736971.pdf`, Numerical Example 3, PDF page 20.
+- The source tabulates all three infinity states. The focal lengths match (24.7 / 34.93 / 67.88 mm).
+- The zoom gaps after S5, S15, S24 and S33 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

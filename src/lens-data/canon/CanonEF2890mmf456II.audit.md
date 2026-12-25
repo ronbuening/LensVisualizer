@@ -152,3 +152,11 @@ D19 = 0 / 13.06 / 36.80 mm keeps FC 38.72–38.74 mm before the image at all thr
 rays on the wide side and at intermediate fields. As drawn it cannot: at wide the last lens, 0 mm ahead, ends at 10.2 mm and no modeled ray passes
 beyond 10.5 mm. In the model a 13.4 mm stop would act only at the tele corner (76 to 52% of the iris area). The drawn gap and the stated
 purpose disagree, so the opening stays unresolved and FC stays omitted.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2009282554A.pdf`, Numerical Example 6, PDF page 15.
+- The source tabulates all three infinity states. The focal lengths match (28.9 / 50.02 / 86.89 mm).
+- The zoom gaps after S6, S11 and S15 match the print at every station.
+- The gap after S19 is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

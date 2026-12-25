@@ -322,9 +322,9 @@ const LENS_DATA = {
   zoom: {
     // (moved from nominalFno) The 167 mm control point falls within the measured 100-200 mm f/4.5 production interval.
     stations: [
-      { focalLengthMm: 72.0562, nominalFNumber: 4, label: "70 mm" },
-      { focalLengthMm: 167.0619, nominalFNumber: 4.5 },
-      { focalLengthMm: 388.0927, nominalFNumber: 5.6, label: "400 mm" },
+      { focalLengthMm: 72.0562, nominalFNumber: 4, published: true, label: "70 mm" },
+      { focalLengthMm: 167.0619, nominalFNumber: 4.5, published: true },
+      { focalLengthMm: 388.0927, nominalFNumber: 5.6, published: true, label: "400 mm" },
     ],
     step: 0.002,
   },

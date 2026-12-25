@@ -171,5 +171,22 @@ larger than the plot's 0.19 mm. The monochrome plot cannot assign lines to wavel
 Distortion agrees: +0.27 % at 13.06° against about +0.3 % plotted. All nine glasses resolve to the patent's named rows,
 and no relabel is proposed.
 
-Open: the paraxial-focus offset and a 0.05 mm larger longitudinal-colour spread against Fig. 3; the S3–S8 axial
+Open: the paraxial-focus offset (closed 2026-12-24, below) and a 0.05 mm larger longitudinal-colour spread against Fig. 3; the S3–S8 axial
 trimming by printed rims; the U1 and U3 doublet steps.
+
+## 2026-12-24 — Image-plane consistency (re-solve)
+
+Back focus only: the patent prints no near row. Source: CN 217606166 U, table in ¶0034 and Fig. 3 (PDF page 10).
+
+| Field | Before | After | Justification |
+| --- | --- | --- | --- |
+| S19 d (back focus) | 42.53 mm (printed) | 42.261994 mm | Paraxial infinity focus |
+
+- Residual: −0.268006 mm (70.4 depths at f/1.8) → 0. EFL unchanged at 85.645440 mm. S1 to image 113.92 → 113.651994 mm.
+- Evidence: Fig. 3 plots the five colors' paraxial foci at −0.050 to +0.141 mm from the image plane. On the printed plane
+  the model's lay at −0.390 to −0.148 mm; on the re-solved one they lie at −0.122 (F) to +0.120 mm (C). Real-ray best focus
+  lay −0.292 mm from the printed plane and is −0.024 mm (6.4 depths) from the new one.
+- No misprint is isolated. Aperture, image-circle, surface-probe and corner coverage results are unchanged (corner chief
+  ray 14.13 → 14.16°).
+
+Follow-ups: none.

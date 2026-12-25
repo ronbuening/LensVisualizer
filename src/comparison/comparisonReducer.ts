@@ -58,11 +58,14 @@ export default function comparisonReducer(state: LensState, action: LensAction):
         ...state.lens,
         lensKeyA: state.lens.selectedConfigurationKey,
         teleconverterKeyB: null,
+        /* With a converter mounted, both panes keep the camera, so the converter alone differs. */
+        sensorStackB: state.lens.teleconverterKeyA !== null ? state.lens.sensorStackA : null,
         comparing: true as const,
       };
       /* With a converter mounted the natural comparison is the same lens without it: pane A keeps the
-         converter and pane B becomes the bare host. Otherwise pick the next lens if A===B. */
-      if (lens.teleconverterKeyA !== null) {
+         converter and pane B becomes the bare host. A simulated camera is compared against the lens's own source
+         prescription the same way. Otherwise pick the next lens if A===B. */
+      if (lens.teleconverterKeyA !== null || lens.sensorStackA !== null) {
         lens.lensKeyB = lens.lensKeyA;
       } else if (lens.lensKeyA === lens.lensKeyB && action.catalogKeys && action.catalogKeys.length > 1) {
         const idx = action.catalogKeys.indexOf(lens.lensKeyA);
@@ -78,8 +81,8 @@ export default function comparisonReducer(state: LensState, action: LensAction):
     case EXIT_COMPARE:
       return {
         ...state,
-        /* Pane A becomes the single-lens view and keeps its converter; pane B's has nowhere to go. */
-        lens: { ...state.lens, comparing: false, teleconverterKeyB: null },
+        /* Pane A becomes the single-lens view and keeps its converter and camera; pane B's have nowhere to go. */
+        lens: { ...state.lens, comparing: false, teleconverterKeyB: null, sensorStackB: null },
         sliders: {
           ...state.sliders,
           focusT: action.focusA ?? state.sliders.focusT,

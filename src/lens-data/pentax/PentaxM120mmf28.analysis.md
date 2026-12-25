@@ -20,20 +20,20 @@ This page models Example 1 as a patent design probably close to that lens, not a
 4. The front vertex lies 106.78 mm ahead of the image plane. The retail length of 63 mm, which excludes the mount, plus the 45.46 mm K-mount flange distance puts the front of the barrel about 108.5 mm from the film.
 5. The August 1976 priority date falls shortly before the lens's introduction, and the PhotonsToPhotos Optical Bench Hub lists Example 1 as this lens.
 
-No Pentax construction diagram could be found to compare with Fig. 1; the LX manual gives only a specification table, so the attribution remains probable rather than confirmed. The printed example also carries an unresolved inconsistency in its first-order values, described under Image Plane and Source Erratum.
+No Pentax construction diagram could be found to compare with Fig. 1; the LX manual gives only a specification table, so the attribution remains probable rather than confirmed. One printed radius is corrected, as described under Image Plane and Source Erratum.
 
 ## Optical Architecture
 
 Five spherical singlets form a compact telephoto: a positive front group of L1 (positive meniscus), L2 (biconcave) and L3 (positive meniscus), all closely spaced, then a long air space d6 of 34.608 mm (28.84 at F = 100) and a rear pair of L4 (positive meniscus) and L5 (negative meniscus, concave to the object), 5.832 mm apart. The power sequence is P-N-P, then P-N. There are no cemented surfaces, aspheric surfaces or cover plates.
 
-The front group has a composite focal length of 93.57 mm (77.97 at F = 100), and the first four lenses together 63.05 mm (52.54 at F = 100, against the printed 52.73; see the erratum). The rear negative L5 spreads the converging beam, which places the rear principal plane well ahead of the lens: the lens is 64.152 mm from S1 to S10, and the image plane lies 106.776 mm behind S1, 0.89 times the focal length. The patent measures compactness by this "telescopic ratio" of total length plus back focus to focal length. It presents Example 1 as a wide-angle telephoto that keeps the ratio, while Examples 2 and 3 shorten the lens further (81.08 and 79.34 at F = 100 against 88.98) at a slight sacrifice in field (col. 1).
+The front group has a composite focal length of 93.57 mm (77.97 at F = 100), and the first four lenses together 63.28 mm (52.73 at F = 100). The rear negative L5 spreads the converging beam, which places the rear principal plane well ahead of the lens: the lens is 64.152 mm from S1 to S10, and the image plane lies 106.776 mm behind S1, 0.89 times the focal length. The patent measures compactness by this "telescopic ratio" of total length plus back focus to focal length. It presents Example 1 as a wide-angle telephoto that keeps the ratio, while Examples 2 and 3 shorten the lens further (81.08 and 79.34 at F = 100 against 88.98) at a slight sacrifice in field (col. 1).
 
 The patent's seven conditions set the layout, and Example 1 meets all of them:
 
 | Condition | Range at F = 100 | Example 1 |
 |---|---|---|
 | (1) F1.2.3 | F/1.8 to F/1.2 (55.6 to 83.3) | F/1.283 = 77.97 |
-| (2) F1.2.3.4 | F/2.5 to F/1.85 (40.0 to 54.1) | F/1.896 = 52.73 (52.54 traced) |
+| (2) F1.2.3.4 | F/2.5 to F/1.85 (40.0 to 54.1) | F/1.896 = 52.73 |
 | (3) d6 | 0.22F to 0.32F | 28.84 |
 | (4) ν2 | below 28 | 25.4 |
 | (5) ν1, ν3 | above 58 | 65.0, 61.2 |
@@ -64,9 +64,9 @@ The strongest positive element, with the stronger curve facing the object as the
 
 ### L4 — Positive Meniscus
 
-nd = 1.80518, νd = 25.4. Glass: S-TIH6 (OHARA) equivalent, a dense flint. f = +100.0 mm.
+nd = 1.80518, νd = 25.4. Glass: S-TIH6 (OHARA) equivalent, a dense flint. f = +101.2 mm.
 
-Convex to the object (R7 = 36.73 mm, R8 = 64.72 mm), 34.608 mm behind L3. Because the front group over-corrects color, the correction of lateral color left to L4 is insufficient, and with L5 only d8 behind it (condition 7) L4 has to be a glass of low Abbe number; a high-index flint or dense flint also limits the fall in the Petzval sum (col. 3). Example 1 uses the same dense flint as L2, where Examples 2 and 3 use a lighter flint (1.72825 / 28.5). Its rear radius R8 is the value under the source erratum.
+Convex to the object (R7 = 36.73 mm, R8 = 64.07 mm), 34.608 mm behind L3. Because the front group over-corrects color, the correction of lateral color left to L4 is insufficient, and with L5 only d8 behind it (condition 7) L4 has to be a glass of low Abbe number; a high-index flint or dense flint also limits the fall in the Petzval sum (col. 3). Example 1 uses the same dense flint as L2, where Examples 2 and 3 use a lighter flint (1.72825 / 28.5). Its rear radius R8 is the corrected value of the source erratum.
 
 ### L5 — Negative Meniscus
 
@@ -93,13 +93,17 @@ The patent names no focusing group or movement and prints the infinity state onl
 
 ## Image Plane and Source Erratum
 
-The printed Example 1 does not reproduce its own first-order values. Traced as printed, it gives f = 99.23, a back focus of 35.21 and F1.2.3.4 = 52.54 at F = 100, against the stated 100, 35.52 and 52.73; F1.2.3, which does not involve L4, reproduces at 77.97. Examples 2 and 3 of the same patent reproduce their stated values to rounding. Among single-digit and transposed-digit changes to the table, one candidate stands out: r8 = 53.39 instead of the printed 53.93 gives f = 99.98, a back focus of 35.51 and F1.2.3.4 = 52.73, all three to rounding. The claim, the British and German counterparts and the Japanese original, JP S53-27421 A, all print 53.93, so no second source supports the change; the model keeps the printed radius, and the data file records the discrepancy as an unresolved erratum. The printed Petzval sum of 0.170 is also nearer the 53.39 reading (0.170 by the usual surface sum) than the printed table (0.179), but that sum does not reproduce the Petzval values of Examples 2 and 3 either, so it carries little weight.
+One digit pair in the printed Example 1 is transposed. As printed, r8 = 53.93 gives f = 99.23, a back focus of 35.21 and F1.2.3.4 = 52.54 at F = 100, against the stated 100, 35.52 and 52.73. F1.2.3, which does not involve L4, reproduces at 77.97, and Examples 2 and 3 of the same patent reproduce their stated values to rounding. With r8 = 53.39 the example gives f = 99.98, a back focus of 35.51 and F1.2.3.4 = 52.73. It is the one single-digit or transposed-digit change to the table that restores all three.
 
-As a result the model's focal length is 119.08 mm rather than 120 mm, and its paraxial back focus is 42.249 mm. The final gap keeps the printed back focus of 42.624 mm (35.52 at F = 100), so the image plane lies 0.375 mm behind paraxial focus and is not refocused. Fig. 2 shows undercorrected zonal spherical aberration peaking near −0.09 at F = 100 around 0.7 of the aperture; the model traces −0.080 there and −0.054 at full aperture (−0.096 and −0.065 mm at 120 mm). The sharpest axial focus therefore lies further still in front of the printed plane, and image quality evaluated at the printed plane includes this defocus.
+The patent's Fig. 2 supports the same reading. Measured from the printed image plane at F = 100, the corrected model puts the d-line focus at −0.01 on the axis, −0.08 at half aperture, −0.09 at 0.7 and −0.07 at the edge, against about 0, −0.09, −0.09 and −0.08 plotted. Its g line runs from +0.17 on the axis to +0.12 at the edge, against about +0.16 and +0.12. The printed radius would put both curves about 0.3 in front of those positions. The printed Petzval sum of 0.170 also agrees (0.170 against 0.179 as printed), but the same sum does not reproduce the values of Examples 2 and 3, so it carries little weight.
+
+The claim, the British and German counterparts and the Japanese original, JP S53-27421 A, all repeat 53.93, so no other printing carries the corrected value. The data file records the change as a corrected erratum.
+
+With the correction the model's focal length is 119.98 mm, and the printed back focus, 42.624 mm (35.52 at F = 100), lies 0.009 mm from paraxial focus. Fig. 2 shows undercorrected zonal spherical aberration, so the sharpest axial focus lies about 0.10 mm in front of the image plane.
 
 ## Aperture Stop and Clear Apertures
 
-The patent neither prints nor draws a stop, and Fig. 1 shows none. The model places it in the long air space d6, 20.608 mm behind S6 (17.17 at F = 100), the position the PhotonsToPhotos Optical Bench also uses. The position is inferred from the patent's own astigmatism curves, which depend on it while the axial data do not. Traced along the real chief ray, the model's sagittal and meridional fields at 5.1°, 7.65° and 10.2° are −0.068, −0.140, −0.214 and −0.066, −0.117, −0.152 at F = 100, against about −0.066, −0.145, −0.198 and −0.066, −0.13, −0.146 plotted in Fig. 2; with the stop 5 mm behind S6 the meridional field would instead turn back to +0.30 at the edge. At f/2.8 the entrance pupil radius is 21.26 mm and the stop radius 13.64 mm.
+The patent neither prints nor draws a stop, and Fig. 1 shows none. The model places it in the long air space d6, 20.608 mm behind S6 (17.17 at F = 100), the position the PhotonsToPhotos Optical Bench also uses. The position is inferred from the patent's own astigmatism curves, which depend on it while the axial data do not. Traced along the real chief ray, the model's sagittal and meridional fields at 5.1°, 7.65° and 10.2° are −0.074, −0.145, −0.216 and −0.073, −0.124, −0.159 at F = 100, against about −0.066, −0.145, −0.198 and −0.066, −0.13, −0.146 plotted in Fig. 2; with the stop 5 mm behind S6 the meridional field would instead turn back to +0.30 at the edge. At f/2.8 the entrance pupil radius is 21.42 mm and the stop radius 13.74 mm.
 
 The patent prints no semi-diameters, so all are inferred:
 
@@ -108,23 +112,22 @@ The patent prints no semi-diameters, so all are inferred:
 | L1, L2, L3 | 22 | The front group, drawn at nearly one height in Fig. 1 |
 | L4, L5 | 11.5 | The rear pair, drawn about half as tall as the front group |
 
-Both heights are Fig. 1 read at the scale of its S1 to S10 vertex span; the figure is a schematic, so they are approximate. The full f/2.8 beam passes on axis. Off axis both the front rims and the rims of L4 and L5 cut the oblique beam: about 98 % of it passes at 5.1° and 73 % at the 10.2° field edge. Stopped down to f/4, nearly the full beam passes at every field (99.6 % at the edge).
+Both heights are Fig. 1 read at the scale of its S1 to S10 vertex span; the figure is a schematic, so they are approximate. The full f/2.8 beam passes on axis. Off axis both the front rims and the rims of L4 and L5 cut the oblique beam: about 97 % of it passes at 5.1° and 72 % at the field edge. Stopped down to f/4, nearly the full beam passes at every field (99.6 % at the edge).
 
 ## Model Scope and Limitations
 
 | Quantity | Patent, F = 100 | Patent × 1.2 | Model |
 |---|---|---|---|
-| Focal length | 100 | 120.0 | 119.081 |
-| Back focus | 35.52 | 42.624 | 42.249 paraxial |
+| Focal length | 100 | 120.0 | 119.980 |
+| Back focus | 35.52 | 42.624 | 42.624 |
 | S1 to S10 | 53.46 | 64.152 | 64.152 |
 | F1.2.3 | 77.97 | 93.56 | 93.57 |
-| F1.2.3.4 | 52.73 | 63.28 | 63.05 |
+| F1.2.3.4 | 52.73 | 63.28 | 63.28 |
 
-- The prescription is the patent's, not a confirmed factory one, and it keeps the printed r8 under the unresolved erratum above.
+- The prescription is the patent's, not a confirmed factory one, and it corrects the printed r8 as described above.
 - Stop position and all semi-diameters are inferred; the stop position rests on the astigmatism curves of Fig. 2.
-- The image plane is the printed back focus, 0.375 mm behind paraxial focus.
 - The model is static at infinity and says nothing about performance at 1.2 m.
-- The patent gives indices and Abbe numbers only, so behavior away from the d-line rests on the catalog equivalents. On axis, the model's g-line focus agrees with Fig. 2 to within about 0.005 at F = 100 (+0.156 paraxial against about +0.16 plotted).
+- The patent gives indices and Abbe numbers only, so behavior away from the d-line rests on the catalog equivalents. On axis, the model's g-line focus agrees with Fig. 2 to within about 0.01 at F = 100 (+0.169 paraxial against about +0.16 plotted).
 
 ## Sources
 

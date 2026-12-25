@@ -370,3 +370,10 @@ f/2.93, wide stop radius 8.5946 mm. Aspheric rim departures are unchanged (1A +5
 - No focus travel is modeled, because the patent tabulates none.
 - The FLD and SLD positions are inferred from glass class and count. Sigma's construction diagram was not read.
 - The 1,440-sample pupil classification of the first sections still describes the older, larger apertures.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2020042221A.pdf`, Numerical Example 1, PDF page 13.
+- The source tabulates all three infinity states. The focal lengths match (14.5 / 17.97 / 23.15 mm).
+- The zoom gaps after S10, S13, S18 and S32A match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

@@ -388,9 +388,17 @@ const LENS_DATA = {
       "vd": 64.14,
       "gapAfterMm": 1.3929,
       "glass": "S-BSL7 (OHARA catalog equivalent; production supplier unspecified)",
-      "source": "JP 2023-32222 A Example 1, surfaces 23\u201324, printed pages 13\u201314"
+      "source": "JP 2023-32222 A Example 1, surfaces 23\u201324, printed pages 13\u201314",
+      "identity": {
+        "role": "opticalFilter",
+        "owner": "camera",
+        "basis": "inferred",
+        "evidence":
+          "The patent lists an optical filter FL that stays fixed with the image plane. It stands 1.393 mm ahead of the image, inside the camera body.",
+      },
     }
   ],
+  "sensorStack": { "source": "assembly", "plates": 1 },
   "gaps": {
     "16": {
       "label": "d16",

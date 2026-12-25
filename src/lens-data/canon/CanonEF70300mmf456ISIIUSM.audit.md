@@ -133,3 +133,10 @@ Source fidelity, sampled runtime clearance and production correlation remain sep
 The actual 2026-09-06 source reviews and override-removal date remain above. Their 600 dpi images
 were enlargements of native 300 ppi. Current source/rim, active-FS and runtime findings supersede
 the old claims that effective-diameter halves alone match every blank and that FS is inactive.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20170003486A1.pdf`, Example 5, PDF page 22.
+- The source tabulates all three infinity states. The focal lengths match (72 / 144 / 290 mm).
+- The zoom gaps after S5, S13, S19, S25 and S28 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

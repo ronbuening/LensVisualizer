@@ -164,3 +164,10 @@ so the inspector counted three members and badged L2b+L2c as a triplet. The tag 
 only; it stays a drawn `Cement Layer` element with nd 1.514 and νd 27.05, so every medium keeps a dispersion and the
 colour analyses stay on. On the dev server `?el=6` shows no cemented badge and an FL of "—", while L2b (element 5)
 and L2c (element 7) read DOUBLET D1. Prescription, rims and analysis text are unchanged.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2021189377A.pdf`, Example 1, PDF page 16.
+- The source tabulates all three infinity states. The focal lengths match (24.726 / 34.711 / 48.503 mm).
+- The zoom gaps after S6, S17, S21A and S23 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

@@ -108,3 +108,10 @@ The engine-profile silhouette was compared before/after with the 600 dpi Fig. 1 
 The stored-data surface validator accepts the new geometry. The aperture audit remains iris-limited at the stated 3.60/4.54/5.59 targets, with no axial rim limitation. Image-circle and traced field-coverage checks accept all published stations; corner chief rays remain clear. The vignetting probe at infinity now supplies RI at every sampled field at zoomT=0, 0.5 and 1. Wide maximum referred deviation falls from 0.5247 to 0.0214; intermediate falls from 0.2595 to 0.0179; tele remains about 0.0015. Wide edge RI is 0.393 with transmitted fraction 0.469, intermediate edge RI is 0.809 with fraction 0.909, and tele remains 0.896 with fraction 1.000. Reduced outer-field throughput is expected from the inferred caps.
 
 The analysis rim-departure table and aperture/illumination prose now use the revised values. The header records turnover-limited, inferred apertures. No R, d, nd, vd, coefficient, zoom gap, stop target or image-plane inference changed. No source.errata entry is warranted by this rim-estimation finding. Numerical RI availability remains a model result, not production illumination validation. The coordinator retains responsibility for repository-wide gates and delivery; no source-errata queue is needed from this audit.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20140368925A1.pdf`, Example 1, PDF page 64.
+- The source tabulates all three infinity states. The focal lengths match (16.49 / 27.98 / 48.56 mm).
+- The zoom gaps after S3, S9 and S21 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

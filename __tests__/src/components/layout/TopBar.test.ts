@@ -44,6 +44,9 @@ const baseProps: ComponentProps<typeof TopBar> = {
   teleconverterOptionsB: [],
   activeTeleconverterKeyB: null,
   onTeleconverterChange: vi.fn(),
+  sensorStackA: null,
+  sensorStackB: null,
+  onSensorStackChange: vi.fn(),
 };
 
 describe("TopBar", () => {

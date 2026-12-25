@@ -100,3 +100,10 @@ are limited by the neighbouring air gaps. The dashed stop symbol (≈12 mm half-
   match) and gapAfter 1.10 mm. Paraxial check against the previous data: EFL identical at W/M/T; defocus changes
   by 0.00004 mm (rounding in the old 29.4071 fold). Physical track grows by 0.971 mm to 185.92 mm, the value the
   header and analysis already quoted as the physical track.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20170090163A1.pdf`, Table 1, PDF page 17.
+- The source tabulates all three infinity states. The focal lengths match (51.52 / 83.69 / 135.96 mm).
+- The zoom gaps after S7, S15 and S20 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

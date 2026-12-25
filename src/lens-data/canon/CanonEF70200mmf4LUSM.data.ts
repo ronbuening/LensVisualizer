@@ -481,14 +481,14 @@ const LENS_DATA = {
     stations: [
       {
         focalLengthMm: 71.92,
-        label: "Wide",
+        published: true, label: "Wide",
       },
       {
-        focalLengthMm: 118.29,
+        focalLengthMm: 118.29, published: true
       },
       {
         focalLengthMm: 194.57,
-        label: "Tele",
+        published: true, label: "Tele",
       },
     ],
     apertureModel: "fixed-iris",

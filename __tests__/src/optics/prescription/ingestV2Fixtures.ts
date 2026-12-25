@@ -25,6 +25,13 @@ const ELEMENT: ElementData = {
   nd: 1.5168,
   vd: 64.17,
 };
+const CAMERA_COVER_GLASS = {
+  role: "coverGlass",
+  owner: "camera",
+  basis: "stated",
+  evidence: "Fixture: the cover glass CG of the image sensor",
+} as const;
+
 const F_STOPS = [2, 2.8, 4, 5.6, 8, 11, 16];
 
 /** STO, then one biconvex element: the simple positive lens of the engine fixtures. */
@@ -542,8 +549,10 @@ export const FIXTURE_PAIRS: readonly FixturePair[] = [
           indexReference: "d",
           gapAfterMm: 1,
           source: "Fixture, Table 1",
+          identity: CAMERA_COVER_GLASS,
         },
       ],
+      sensorStack: { source: "assembly", plates: 1, note: "Fixture review" },
     }),
     v2: v2Prime("fixture-rear-plates", {
       catalog: { imageFormat: "135-full-frame" },
@@ -558,8 +567,10 @@ export const FIXTURE_PAIRS: readonly FixturePair[] = [
           indexReference: "d",
           gapAfterMm: 1,
           source: "Fixture, Table 1",
+          identity: CAMERA_COVER_GLASS,
         },
       ],
+      sensorStack: { source: "assembly", plates: 1, note: "Fixture review" },
     }),
   },
   {
@@ -867,8 +878,10 @@ export const MAXIMAL_ZOOM: LensDataV2Input = {
       gapAfterMm: 1,
       sd: 20,
       source: "Table 1",
+      identity: CAMERA_COVER_GLASS,
     },
   ],
+  sensorStack: { source: "assembly", plates: 1, note: "Fixture review" },
   groups: [{ text: "G1", fromSurface: "1", toSurface: "4" }],
   doublets: [{ text: "D1", fromSurface: "1", toSurface: "3" }],
   layout: { svgW: 800, svgH: 400, scFill: 0.5, yScFill: 0.55, maxAspectRatio: 2.5, lensShiftFrac: 0.1 },

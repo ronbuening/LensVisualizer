@@ -355,8 +355,16 @@ const LENS_DATA = {
       glass: "N-BK7",
       gapAfterMm: 1.0,
       source: "JP 2018-205527 A, Numerical Example 1 surfaces 31–32",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent lists a filter between the last lens group and the image plane without saying whose it is; it stands 1 to 2 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1A", fromSurface: "1", toSurface: "9" },

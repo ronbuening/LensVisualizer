@@ -211,9 +211,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 15.45, nominalFNumber: 2.8, label: "15mm" },
-      { focalLengthMm: 26.05, nominalFNumber: 4 },
-      { focalLengthMm: 43.7, nominalFNumber: 5.6, label: "45mm" },
+      { focalLengthMm: 15.45, nominalFNumber: 2.8, published: true, label: "15mm" },
+      { focalLengthMm: 26.05, nominalFNumber: 4, published: true },
+      { focalLengthMm: 43.7, nominalFNumber: 5.6, published: true, label: "45mm" },
     ],
     step: 0.004,
   },
@@ -278,8 +278,16 @@ const LENS_DATA = {
       glass: "S-BSL7",
       gapAfterMm: 0.5,
       source: "JP 2018-106021 A, Numerical Data 1 surfaces 20–21",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent's table ends with a flat plate ahead of the image plane, and its text speaks of sensor cover glass and filters there without naming the plate. It stands 0.5 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "L1 / LN", fromSurface: "1", toSurface: "6" },

@@ -16,6 +16,9 @@ import type { TeleconverterDataV2Input } from "../../types/lensDataV2.js";
 import type { CanonicalLens, CanonicalTeleconverter } from "../../optics/buildLens.js";
 import { catalogCollator } from "./collation.js";
 import { LENS_CATALOG } from "./lensCatalog.js";
+import type { LensMountId } from "./lensTaxonomy.js";
+import { resolveSensorStack, sensorStackOptions } from "./sensorStackCatalog.js";
+import type { ResolvedSensorStack, SensorStackOptions } from "./sensorStackCatalog.js";
 
 export interface TeleconverterOption {
   key: string;
@@ -155,15 +158,62 @@ function resolveLensSystemData(lensKey: string, teleconverterKey: string | null 
   return resolvedKey ? attachTeleconverter(host, TELECONVERTER_CATALOG[resolvedKey]) : host;
 }
 
+/** Mounts a system fits: the lens's own, or those it shares with the converter it carries. */
+function lensSystemMounts(lensKey: string, teleconverterKey: string | null | undefined): readonly LensMountId[] {
+  const mounts = LENS_CATALOG[lensKey]?.catalog.lensMounts ?? [];
+  const resolvedKey = resolveTeleconverterKey(lensKey, teleconverterKey);
+  if (!resolvedKey) return mounts;
+  const shared = TELECONVERTER_CATALOG[resolvedKey].catalog.lensMounts;
+  return mounts.filter((mount) => shared.includes(mount));
+}
+
 /**
- * Stable identity for a lens-plus-converter system, for keys and resets that must change when either part does.
+ * The system a pane shows: lens, converter, then the camera stack behind them.
+ *
+ * The converter is composed first, on the source spacing, so the stack is resolved once, behind the whole system.
  *
  * @param lensKey - catalog lens key
  * @param teleconverterKey - converter key, or null/undefined for the bare lens
- * @returns the lens key alone, or `lens+converter`
+ * @param stackToken - sensor-stack selection, or null/undefined for the source prescription
+ * @returns the canonical lens to build and what the selection came to
  */
-function lensSystemKey(lensKey: string, teleconverterKey: string | null | undefined): string {
-  return teleconverterKey ? `${lensKey}+${teleconverterKey}` : lensKey;
+function resolveCameraSystem(
+  lensKey: string,
+  teleconverterKey: string | null | undefined,
+  stackToken: string | null | undefined,
+): ResolvedSensorStack {
+  const system = resolveLensSystemData(lensKey, teleconverterKey);
+  if (!stackToken) return { lens: system, resolution: { status: "source" } };
+  return resolveSensorStack(system, lensSystemMounts(lensKey, teleconverterKey), stackToken);
+}
+
+/** What the sensor-stack control offers for a system; null hides it. */
+function sensorStackOptionsForSystem(
+  lensKey: string,
+  teleconverterKey: string | null | undefined,
+): SensorStackOptions | null {
+  if (!LENS_CATALOG[lensKey]) return null;
+  return sensorStackOptions(
+    resolveLensSystemData(lensKey, teleconverterKey),
+    lensSystemMounts(lensKey, teleconverterKey),
+  );
+}
+
+/**
+ * Stable identity for a system, for keys and resets that must change when any part does.
+ *
+ * @param lensKey - catalog lens key
+ * @param teleconverterKey - converter key, or null/undefined for the bare lens
+ * @param stackToken - sensor-stack selection, or null/undefined for the source prescription
+ * @returns the lens key alone, `lens+converter`, or either with `@stack`
+ */
+function lensSystemKey(
+  lensKey: string,
+  teleconverterKey: string | null | undefined,
+  stackToken?: string | null,
+): string {
+  const system = teleconverterKey ? `${lensKey}+${teleconverterKey}` : lensKey;
+  return stackToken ? `${system}@${stackToken}` : system;
 }
 
 export {
@@ -173,5 +223,7 @@ export {
   teleconverterOptionsForLens,
   resolveTeleconverterKey,
   resolveLensSystemData,
+  resolveCameraSystem,
+  sensorStackOptionsForSystem,
   lensSystemKey,
 };

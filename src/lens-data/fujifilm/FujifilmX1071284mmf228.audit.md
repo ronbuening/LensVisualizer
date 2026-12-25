@@ -32,3 +32,12 @@ No radius, thickness, index, asphere coefficient, zoom spacing, focus state, sto
   1.516798 / 64.20; the patent names no glass).
 - Paraxial check against the previous data: EFL identical and defocus unchanged at all three zoom states (the legacy
   fold used the exact DD21 + 2.14/1.516798 + DD23). Physical track grows by 0.729 mm, the plate's t(1 − 1/n).
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US_2014133036_A1.pdf`, Example 1, PDF page 22.
+- The source tabulates all three infinity states. The focal lengths match (7.34 / 14.25 / 27.68 mm).
+- The zoom gaps after S3, S9 and S19 match the print at every station.
+- The gap after S21 is the printed DD21; at tele it is 4.67 mm against the printed 4.65 mm because the 0.02 mm change
+  of DD23 is folded in, as the file header records.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

@@ -208,9 +208,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 28.82, nominalFNumber: 3.5, closeFocusM: 0.3, label: "28mm" },
-      { focalLengthMm: 44.26, nominalFNumber: 4.5, closeFocusM: 0.359 },
-      { focalLengthMm: 67.9, nominalFNumber: 5.6, closeFocusM: 0.45, label: "70mm" },
+      { focalLengthMm: 28.82, nominalFNumber: 3.5, closeFocusM: 0.3, published: true, label: "28mm" },
+      { focalLengthMm: 44.26, nominalFNumber: 4.5, closeFocusM: 0.359, published: true },
+      { focalLengthMm: 67.9, nominalFNumber: 5.6, closeFocusM: 0.45, published: true, label: "70mm" },
     ],
     step: 0.004,
   },
@@ -260,8 +260,16 @@ const LENS_DATA = {
       glass: "N-BK7",
       gapAfterMm: 1.0,
       source: "US 2015/0077859 A1, Example 4 Table 13 surfaces 19–20",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent places an optical filter FL between the last lens group and the image plane without saying whose it is. It stands 1 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "GR1 (-)", fromSurface: "1", toSurface: "6" },

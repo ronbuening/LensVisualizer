@@ -69,3 +69,10 @@ Collimated 65 × 3 × 97 grid: 18,915 rays, axial/chief clear, 3,337 ordinary cl
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20190278068A1.pdf`, Numerical Example 5, PDF page 23.
+- The source tabulates all three infinity states. The focal lengths match (24.72 / 44.86 / 67.89 mm).
+- The zoom gaps after S5, S15, S21, S24, S31A, S33 and S37 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

@@ -116,3 +116,10 @@ The largest sampled relative difference between a positive Gaussian object-to-im
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20220171174A1.pdf`, Numerical Example 3, PDF page 23.
+- The source tabulates all three infinity states. The focal lengths match (14.42 / 24.42 / 33.95 mm).
+- The zoom gaps after S8, S18, S23A, S25 and S27A match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

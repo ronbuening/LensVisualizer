@@ -151,3 +151,10 @@ The earlier minimum-axial-floor-only pass explicitly left these last two compone
 Rechecked Figure 1 (JP2025182227A.pdf p.43) at 600 dpi against local wide/tele sections. The already-corrected rear 18.3/17.4 mm rims and front steps agree; no further SD change is supported. G2/G6 stay fixed relative to the image and G1/G3/G4/G5 move objectward as zoom increases. G5 imageward focus is source-described but remains disabled without finite spacings. Added inferred APD color to L2/L12 (FCD100) and L10 (FCD1); the maker's color diagram confirms the corresponding FLD/SLD positions. The printed PgF values and all eighteen curves remain unchanged. Sigma Corporation is already consolidated; no legal entity is merged across a rename.
 
 All six release lenses retain 81/81 catalog-backed elements; no additional curve is needed to fill a coverage gap. Surface, image-circle and aperture audits pass at all ten infinity/zoom stations. The sole field-coverage limitation is Miranda's explicitly declared 22.5° half-field (94% of the full-frame corner); no rim clips its corner chief ray. No new changelog entry was added.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2025182227A.pdf`, Numerical Example 1, PDF pages 16-17.
+- The source tabulates all three infinity states. The focal lengths match (28.55 / 50 / 102.37 mm).
+- The zoom gaps after S5, S12A, S17, S24A and S27 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.
