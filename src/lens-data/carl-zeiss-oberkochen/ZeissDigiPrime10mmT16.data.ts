@@ -1,35 +1,50 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * LENS DATA - CARL ZEISS DIGIPRIME DISTAGON 10mm T1.6 (scratch model of the validation pass)
+ * US 2003/0189767 A1 (Achtner, Noffke, Gängler, Schmidt, Möller), Example 4: Table 4 and Fig. 7, printed in
+ * millimetres for f = 10.01 mm. No scale is applied. Every radius, thickness, index and Abbe number is as printed. The
+ * table computes f = 10.013 mm. Its paraxial focus lies 0.012 mm behind the printed image plane, which is kept.
  *
- * US 2003/0189767 A1, Example 4 (Table 4, Fig. 7): 17 elements in 13 groups, all spherical, unscaled.
- * Surface labels are the patent's; its surface 1 (zero distance), 33 and 37 (flat, air on both sides) are merged into the air.
- * Surfaces 34-36 are the camera's glass path (33 mm + 13.2 mm) and are the rear plates.
- * Image plane: printed, 226.000 mm behind surface 2. The paraxial focus lies 0.012 mm behind it.
- * Aperture: the patent prints no f-number; the axial rays of Fig. 7 follow f/1.5, the geometric aperture in Zeiss's own table (T1.6).
- * Focus: the patent names surfaces 8-14 as the focus group and 0.5 m object to image, no spacings. The travel is calculated:
- * 1.757 mm toward the object, image plane held.
- * Semi-diameters: read on Fig. 7 (6.01 px/mm along the axis, 5.89 px/mm across it), +/-0.3 mm.
- * Surface 13 is kept open to the element edge: the flat the figure draws from 8.6 mm would cost 9 points of corner light.
+ * PRODUCT: the patent describes a series of six lenses with the focal lengths of the six DigiPrimes announced in 2002.
+ * Zeiss's data for the 10mm T1.6 (17 elements in 13 groups, field angles, aperture) agree with Example 4. No Zeiss
+ * document names the patent, and no section drawing of the 10 mm was found.
+ *
+ * ASSIGNEE: the front page names none. An assignment of this application to Carl-Zeiss-Stiftung was signed between
+ * 27 April and 16 May 2003 and recorded on 9 June 2003, before publication.
+ *
+ * CAMERA PRISM: surfaces 34 to 36 are the camera's beam-splitter prism (numeral 5), listed as 33 mm and 13.2 mm of
+ * glass in contact. They are rear plates here. The flat air-to-air planes 1, 33 and 37 are neither glass nor stops and
+ * are merged: 1.140 + 7.600 = 8.740 mm ahead of the prism and 0.860 + 1.000 = 1.860 mm behind it.
+ *
+ * FOCUS (calculated): the patent names surfaces 8 to 14 as the focusing group, gives 0.5 m from object to image as the
+ * near limit and prints spacings for infinity only. The travel is calculated to focus on the printed image plane:
+ * 0.763 mm toward the object at 1 m and 1.828 mm at 0.5 m.
+ *
+ * APERTURE: the patent prints no f-number. Zeiss's T1.6 is a transmission value. A period DigiPrime data table names
+ * the 10 mm "Distagon 1.5", and the axial rays drawn in Fig. 7 follow f/1.5. The iris is surface 20 of the table.
+ *
+ * CLEAR RADII: measured on Fig. 7, to about 0.3 mm. The figure ends the curves of surfaces 5, 9, 10 and 17 at 20.4,
+ * 13.5, 13.0 and 8.6 mm and continues them as flat lands. It draws a land on surface 13 as well, from 8.6 mm outward.
+ * That surface is left open to the edge of its element, 10.2 mm, because the drawn land would block light at the edge
+ * of the field. The clear radii therefore do not all follow the figure, and no single origin is recorded for them.
  */
-
 const LENS_DATA = {
   schema: 2,
-  key: "zeiss-digiprime-10-t16",
+  key: "carl-zeiss-digiprime-10mm-t16",
   maker: "Carl Zeiss Oberkochen",
-  name: "CARL ZEISS DIGIPRIME DISTAGON 10mm T1.6",
-  subtitle: "US 2003/0189767 A1, Example 4",
+  name: "CARL ZEISS DIGIPRIME 10mm T1.6",
+  subtitle: "US 2003/0189767 A1, Example 4 — Carl Zeiss / Achtner, Noffke, Gängler, Schmidt, Möller",
+  visible: true,
 
   catalog: {
     lensMounts: ["b4"],
     imageFormat: "2-3-inch-type",
     imageCircleMm: 11,
-    specs: ["17 ELEMENTS / 13 GROUPS", "f = 10.01 mm", "f/1.5 (T1.6)", "2ω = 58°", "ALL SPHERICAL"],
+    specs: ["17 ELEMENTS / 13 GROUPS", "ALL SPHERICAL", "DESIGN f = 10.01 mm", "GEOMETRIC f/1.5", "58.0° FIELD"],
     elementCount: 17,
     groupCount: 13,
     focalLengthMm: { marketing: 10, design: 10.01 },
-    fNumber: { design: 1.5 },
+    fNumber: { marketing: 1.5, design: 1.5 },
     closeFocusM: { marketing: 0.5 },
   },
 
@@ -39,7 +54,6 @@ const LENS_DATA = {
     patentYear: 2003,
     authors: ["Bertram Achtner", "Jürgen Noffke", "Dietmar Gängler", "Elke Schmidt", "Bo Möller"],
     assignees: ["Carl-Zeiss-Stiftung"],
-    sdSource: "figure-measured",
   },
 
   elements: [
@@ -50,8 +64,9 @@ const LENS_DATA = {
       type: "Biconvex Positive",
       nd: 1.74402,
       vd: 44.85,
+      focalLengthMm: 201.51,
       glass: "N-LAF2 (Schott)",
-      role: "",
+      role: "Large, weak positive front element; it offsets about half of the distortion of L2.",
     },
     {
       id: 2,
@@ -60,8 +75,9 @@ const LENS_DATA = {
       type: "Biconcave Negative",
       nd: 1.83411,
       vd: 37.3,
-      glass: "NBFD10 (Hoya; near match for Schott N-LASF40)",
-      role: "",
+      focalLengthMm: -32.69,
+      glass: "NBFD10 (HOYA; near match for Schott N-LASF40)",
+      role: "Supplies the negative power of the front group, most of it at the strongly curved rear face.",
     },
     {
       id: 3,
@@ -70,8 +86,9 @@ const LENS_DATA = {
       type: "Biconvex Positive",
       nd: 1.83507,
       vd: 43.13,
-      glass: "TAFD5 (Hoya; near match for Schott N-LASF41)",
-      role: "",
+      focalLengthMm: 56.48,
+      glass: "TAFD5 (HOYA; near match for Schott N-LASF41)",
+      role: "Positive element that, with L1, offsets L2 and leaves the front group nearly without power.",
     },
     {
       id: 4,
@@ -80,8 +97,9 @@ const LENS_DATA = {
       type: "Negative Meniscus",
       nd: 1.56909,
       vd: 71.22,
-      glass: "K-GFK70 (Sumita; near match for Schott N-PSK58)",
-      role: "",
+      focalLengthMm: -43.94,
+      glass: "K-GFK70 (Sumita)",
+      role: "First negative element of the focusing group; its rear face opens a 13 mm air space.",
     },
     {
       id: 5,
@@ -90,8 +108,10 @@ const LENS_DATA = {
       type: "Biconcave Negative",
       nd: 1.61803,
       vd: 63.33,
+      focalLengthMm: -33.41,
       glass: "S-PHM52 (OHARA)",
-      role: "",
+      role: "Negative front half of the cemented pair in the focusing group.",
+      cemented: "C1",
     },
     {
       id: 6,
@@ -100,8 +120,10 @@ const LENS_DATA = {
       type: "Biconvex Positive",
       nd: 1.74104,
       vd: 52.64,
+      focalLengthMm: 27.26,
       glass: "S-LAL61 (OHARA)",
-      role: "",
+      role: "The only positive element of the focusing group, cemented to L5.",
+      cemented: "C1",
     },
     {
       id: 7,
@@ -110,8 +132,9 @@ const LENS_DATA = {
       type: "Negative Meniscus",
       nd: 1.61803,
       vd: 63.33,
+      focalLengthMm: -55.11,
       glass: "S-PHM52 (OHARA)",
-      role: "",
+      role: "Rear negative element of the focusing group; it spreads the beam toward the rear group.",
     },
     {
       id: 8,
@@ -120,8 +143,9 @@ const LENS_DATA = {
       type: "Biconvex Positive",
       nd: 1.74956,
       vd: 34.95,
+      focalLengthMm: 43.48,
       glass: "LAFN7 (Schott)",
-      role: "",
+      role: "Positive element at the front of the rear group, ahead of the iris.",
     },
     {
       id: 9,
@@ -130,8 +154,10 @@ const LENS_DATA = {
       type: "Biconcave Negative",
       nd: 1.83507,
       vd: 43.13,
-      glass: "TAFD5 (Hoya; near match for Schott N-LASF41)",
-      role: "",
+      focalLengthMm: -16.35,
+      glass: "TAFD5 (HOYA; near match for Schott N-LASF41)",
+      role: "Strongest element of the lens; negative half of the cemented pair just ahead of the iris.",
+      cemented: "C2",
     },
     {
       id: 10,
@@ -140,8 +166,10 @@ const LENS_DATA = {
       type: "Biconvex Positive",
       nd: 1.62009,
       vd: 36.37,
+      focalLengthMm: 28.77,
       glass: "F2 (Schott)",
-      role: "",
+      role: "Positive flint half of the pair ahead of the iris; it offsets more than half of the power and color of L9.",
+      cemented: "C2",
     },
     {
       id: 11,
@@ -150,8 +178,10 @@ const LENS_DATA = {
       type: "Biconcave Negative",
       nd: 1.83507,
       vd: 43.13,
-      glass: "TAFD5 (Hoya; near match for Schott N-LASF41)",
-      role: "",
+      focalLengthMm: -27.1,
+      glass: "TAFD5 (HOYA; near match for Schott N-LASF41)",
+      role: "Negative front half of the first cemented pair behind the iris.",
+      cemented: "C3",
     },
     {
       id: 12,
@@ -160,8 +190,10 @@ const LENS_DATA = {
       type: "Positive Meniscus",
       nd: 1.75528,
       vd: 27.58,
+      focalLengthMm: 38.35,
       glass: "SF4 (Schott)",
-      role: "",
+      role: "Thick positive meniscus of dense flint, cemented to L11.",
+      cemented: "C3",
     },
     {
       id: 13,
@@ -170,8 +202,9 @@ const LENS_DATA = {
       type: "Biconvex Positive",
       nd: 1.48751,
       vd: 70.4,
+      focalLengthMm: 43.19,
       glass: "N-FK5 (Schott)",
-      role: "",
+      role: "Biconvex element that begins the convergence of the beam behind the iris.",
     },
     {
       id: 14,
@@ -180,8 +213,10 @@ const LENS_DATA = {
       type: "Biconcave Negative",
       nd: 1.80106,
       vd: 34.97,
+      focalLengthMm: -31.69,
       glass: "S-LAM66 (OHARA)",
-      role: "",
+      role: "Negative half of the second cemented pair; it corrects much of the axial color of the elements behind the iris.",
+      cemented: "C4",
     },
     {
       id: 15,
@@ -190,8 +225,12 @@ const LENS_DATA = {
       type: "Biconvex Positive",
       nd: 1.49702,
       vd: 81.54,
+      focalLengthMm: 43.57,
       glass: "S-FPL51 (OHARA)",
-      role: "",
+      apd: "patent",
+      apdNote: "The patent describes the 1.49702 glass as fluor crown with abnormal dispersion (paragraph 0065).",
+      role: "Fluor crown positive half of the second cemented pair.",
+      cemented: "C4",
     },
     {
       id: 16,
@@ -200,8 +239,11 @@ const LENS_DATA = {
       type: "Biconvex Positive",
       nd: 1.49702,
       vd: 81.54,
+      focalLengthMm: 78.11,
       glass: "S-FPL51 (OHARA)",
-      role: "",
+      apd: "patent",
+      apdNote: "The patent describes the 1.49702 glass as fluor crown with abnormal dispersion (paragraph 0065).",
+      role: "First of the two single positive elements ahead of the camera prism; fluor crown.",
     },
     {
       id: 17,
@@ -210,8 +252,11 @@ const LENS_DATA = {
       type: "Biconvex Positive",
       nd: 1.49702,
       vd: 81.54,
+      focalLengthMm: 72.57,
       glass: "S-FPL51 (OHARA)",
-      role: "",
+      apd: "patent",
+      apdNote: "The patent describes the 1.49702 glass as fluor crown with abnormal dispersion (paragraph 0065).",
+      role: "Rear element, fluor crown; the oblique beams leave it with their central rays nearly parallel to the axis.",
     },
   ],
 
@@ -250,8 +295,8 @@ const LENS_DATA = {
   ],
 
   gaps: {
-    "7": { label: "D7", values: [[10.772, 10.08, 9.0154]] },
-    "14": { label: "D14", values: [[3.868, 4.56, 5.6246]] },
+    "7": { label: "D7", values: [[10.772, 10.0089, 8.944]] },
+    "14": { label: "D14", values: [[3.868, 4.6311, 5.696]] },
   },
 
   rearPlates: [
@@ -261,13 +306,13 @@ const LENS_DATA = {
       nd: 1.60863,
       vd: 46.44,
       gapAfterMm: 0,
-      source: "US 2003/0189767 A1, Example 4, Table 4, surfaces 34-35",
+      source: "US 2003/0189767 A1, Example 4, Table 4, surfaces 34 and 35",
       identity: {
         role: "prism",
         owner: "camera",
         basis: "stated",
         evidence:
-          "The patent draws numeral 5 behind the last lens and calls it the beam splitter prism of the HDTV camera, which separates the image into the color channels.",
+          "The patent places the beam splitter prism 5, which separates the image into color channels, in the camera behind the lens (paragraph 0030). Table 4 lists it as two flat glass blocks in contact; this is the first.",
       },
     },
     {
@@ -277,13 +322,13 @@ const LENS_DATA = {
       vd: 64.17,
       glass: "N-BK7 (Schott)",
       gapAfterMm: 1.86,
-      source: "US 2003/0189767 A1, Example 4, Table 4, surfaces 35-36",
+      source: "US 2003/0189767 A1, Example 4, Table 4, surfaces 35 to 38",
       identity: {
         role: "prism",
         owner: "camera",
         basis: "stated",
         evidence:
-          "Second block of the same glass path, in contact with the first; the patent's numeral 5 covers both as the camera's beam splitter prism.",
+          "Second glass block of the same prism arrangement 5, in contact with the first. EBU Tech 3294 (2002) gives 33 mm of BaF52 and 13.2 mm of BK7 for 2/3-inch HDTV cameras and counts the 13.2 mm as filters and other elements.",
       },
     },
   ],
@@ -296,10 +341,10 @@ const LENS_DATA = {
     closeFocusM: 0.5,
     keyframes: [0, 0.5, 1],
     description:
-      "Internal focus: the group of elements 4 to 7 moves toward the subject. The patent names the group and the 0.5 m limit; the 1.76 mm travel is calculated.",
+      "Internal focus: elements 4 to 7 move toward the subject between a fixed front group and a fixed rear group. The patent names the group and the 0.5 m limit but prints no near spacings; the 1.828 mm travel is calculated.",
   },
 
-  aperture: { nominalFNumber: 1.5, fStops: [1.5, 2, 2.8, 4, 5.6, 8, 11, 16], maxFNumber: 16 },
+  aperture: { nominalFNumber: 1.5, fStops: [1.5, 2, 2.8, 4, 5.6, 8, 11, 16], maxFNumber: 16, blades: 9 },
 
   projection: { kind: "rectilinear", fullFieldDeg: 58, maxTraceFieldDeg: 29 },
 
@@ -309,10 +354,10 @@ const LENS_DATA = {
     { text: "REAR", fromSurface: "15", toSurface: "32" },
   ],
   doublets: [
-    { text: "D1", fromSurface: "10", toSurface: "12" },
-    { text: "D2", fromSurface: "17", toSurface: "19" },
-    { text: "D3", fromSurface: "21", toSurface: "23" },
-    { text: "D4", fromSurface: "26", toSurface: "28" },
+    { text: "C1", fromSurface: "10", toSurface: "12" },
+    { text: "C2", fromSurface: "17", toSurface: "19" },
+    { text: "C3", fromSurface: "21", toSurface: "23" },
+    { text: "C4", fromSurface: "26", toSurface: "28" },
   ],
 
   layout: { scFill: 0.7, yScFill: 0.5 },
