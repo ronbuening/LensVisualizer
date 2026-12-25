@@ -117,7 +117,6 @@ const LENS_DATA = {
 
   aperture: { nominalFNumber: 2.9, fStops: [2.9, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
-  projection: { kind: "rectilinear" },
   layout: { yScFill: 0.5 },
 } satisfies LensDataV2Input;
 
