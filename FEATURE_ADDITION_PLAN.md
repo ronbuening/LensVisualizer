@@ -96,7 +96,7 @@ Verified in code on 2026-07-06 (pins re-checked 2026-09-09):
   (`FoldedPathTraceDiagnostics`, `src/types/optics.ts`) plus a compact development readout (ML
   backlog item 1).
 - **Rotationally symmetric diffractive phase surfaces** — surface-local radial optical-path polynomials now drive
-  wavelength-aware paraxial, Petzval, sequential, skew, and generalized exact tracing, with PF/DO authoring support,
+  wavelength-aware paraxial, sequential, skew, and generalized exact tracing, with PF/DO authoring support,
   semantic diagram disclosure, and the Nikon AF-S NIKKOR 500mm f/5.6 E PF ED VR production lens. See
   the "Diffractive Phase Surfaces" section of
   [`agent_docs/architecture/optics-engine.md`](agent_docs/architecture/optics-engine.md). (F26.)

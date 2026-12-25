@@ -20,6 +20,8 @@ import { BASENAME } from "./i18n/pageLocale.js";
 import type { TextPart } from "./i18n/pageText.js";
 import RouteLayout from "./routes/RouteLayout.js";
 import { markPrerenderedHeadTags } from "./utils/seo/prerenderedHead.js";
+/* A mount page reads its diagram spec synchronously; the browser fetches it in the route's preload. */
+import "./mounts/allSpecs.js";
 import { Routes, Route } from "react-router";
 
 /** Route patterns from the manifest (excluding the catch-all wildcard). */

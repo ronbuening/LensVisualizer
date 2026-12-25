@@ -52,6 +52,20 @@ describe("PetzvalSumBadge", () => {
     expect(sumText).toContain("\u2212"); // minus sign
   });
 
+  it.each([
+    ["a typical sum in decimals", 0.0052894, "+0.00529 mm\u207b\u00b9"],
+    ["a small sum in powers of ten", -1.0355e-5, "\u22121.04\u00d710\u207b\u2075 mm\u207b\u00b9"],
+    ["a sum that rounds up to 0.001 in decimals", 0.0009996, "+0.00100 mm\u207b\u00b9"],
+    ["a sum whose radius reads infinite as 0", -9e-7, "0 mm\u207b\u00b9"],
+  ])("shows %s, to three significant figures", (_case, petzvalSum, expected) => {
+    const { container } = render(
+      <svg>
+        <PetzvalSumBadge L={makeLens(petzvalSum)} t={mockTheme} />
+      </svg>,
+    );
+    expect(container.querySelectorAll("text")[1]?.textContent).toBe(expected);
+  });
+
   it("displays the Petzval field radius", () => {
     const { container } = render(
       <svg>

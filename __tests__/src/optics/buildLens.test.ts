@@ -738,6 +738,37 @@ describe("compiled first-order constants", () => {
     expect(L.xpZRelLastSurf).toBeCloseTo(-4.96 / 0.9404, 7);
     expect(L.xpSD).toBeCloseTo(efl / 8 / 0.9404, 7);
   });
+
+  it("adds phase power to the focal length but nothing to the Petzval sum", () => {
+    const singlet = (diffractive?: SurfaceData["diffractive"]) =>
+      buildLens(
+        teleconverterHostData({
+          overrides: {
+            nominalFno: 4,
+            elements: [{ id: 1, name: "Singlet", label: "L1", type: "positive", nd: 1.5, vd: 60 }],
+            surfaces: [
+              { label: "STO", R: 1e15, d: 1, nd: 1, elemId: 0, sd: 15 },
+              { label: "1", R: 50, d: 6, nd: 1.5, elemId: 1, sd: 15, ...(diffractive ? { diffractive } : {}) },
+              { label: "2", R: -50, d: 40, nd: 1, elemId: 0, sd: 15 },
+            ],
+          },
+        }),
+      );
+    const refractive = singlet();
+    // phiD = -2·C2 = 0.002 /mm on the curved air-to-glass face, a tenth of the glass power.
+    const phase = singlet({
+      kind: "radial-polynomial",
+      referenceWavelengthNm: 587.5618,
+      diffractionOrder: 1,
+      terms: [{ radialPower: 2, coefficient: -0.001 }],
+    });
+
+    // Without this the equality below would also pass if the phase data had been dropped.
+    expect(phase.EFL).toBeLessThan(refractive.EFL * 0.95);
+    expect(phase.petzvalSum).toBe(refractive.petzvalSum);
+    // Σ (n'−n)/(n·n'·R) = 2 · 0.5 / (1.5 · 50)
+    expect(phase.petzvalSum).toBeCloseTo(1 / 75, 14);
+  });
 });
 
 describe("published zoom iris schedule", () => {

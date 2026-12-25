@@ -1,0 +1,1 @@
+Mount pages load faster: each fetches only its own mount's diagram data instead of every mount's

@@ -12,6 +12,7 @@ export {
   formatDistanceM,
   formatFNumber,
   formatPetzvalRadius,
+  formatPetzvalSum,
   marketedApertureNote,
   marketedCloseFocusNote,
   showsParaxialWorkingFNumber,

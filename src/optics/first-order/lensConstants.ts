@@ -41,7 +41,6 @@ import type {
   ApertureStopRule,
 } from "../../types/optics.js";
 import { ENABLE_UNIFORM_SCALING } from "../../utils/featureFlags.js";
-import { diffractivePetzvalContribution } from "../math/diffractivePhase.js";
 
 /**
  * Signed Petzval sum along the current folded imaging path, in inverse mm.
@@ -754,16 +753,24 @@ export function computeLensConstants(lens: CompiledPrescription): LensConstants 
 
   /* ── Petzval sum ──
    * P = Σ (n'−n) / (n'·n·R) over all refracting surfaces.
-   * Contribution is zero for flat surfaces (|R| ≥ FLAT_R_THRESHOLD). */
+   * Contribution is zero for flat surfaces (|R| ≥ FLAT_R_THRESHOLD).
+   *
+   * Phase data is skipped on purpose: only the refraction at the surface that carries
+   * it counts. In the Sweatt model [1] a phase surface is a thin lens with n → ∞, so
+   * its term φ/n → 0. Buralli and Morris give a diffractive lens, flat or bent, S_IV = 0
+   * (patent [2], Eq. 18d; their paper on the same lens is [3]).
+   *   [1] W. C. Sweatt, J. Opt. Soc. Am. 67(6), 803–808 (1977), doi:10.1364/JOSA.67.000803
+   *   [2] D. A. Buralli and G. M. Morris, US 5,013,133 (1991)
+   *   [3] D. A. Buralli and G. M. Morris, Appl. Opt. 28(18), 3950–3959 (1989),
+   *       doi:10.1364/AO.28.003950 */
   let petzvalSum = 0;
   let nPetz = 1.0;
   for (let i = 0; i < N; i++) {
-    const { R, nd, diffractive } = S[i];
+    const { R, nd } = S[i];
     const nNext = nd === 1.0 ? 1.0 : nd;
     if (nNext !== nPetz && Math.abs(R) < FLAT_R_THRESHOLD) {
       petzvalSum += (nNext - nPetz) / (nNext * nPetz * R);
     }
-    petzvalSum += diffractivePetzvalContribution(diffractive, nPetz, nNext);
     nPetz = nNext;
   }
 
