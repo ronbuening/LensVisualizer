@@ -15,7 +15,8 @@ focal length of 134.103 mm, a back focus of 70.083 mm and a front focus of 140.6
 Petri certainly sold a 135 mm f/2.8 with automatic diaphragm. Petri's 1971 price list in dollars, for the FT-EE and FT II
 cameras, offers the “135mm f/2.8 Auto Lens w/case & Hood” at $99.95. [Petri price list, p.
 2](https://www.pacificrimcamera.com/rl/02972/02972.pdf). A development schedule of Petri's design department, dated 21
-December 1967, enters the lens as “135A F=2.8 (New)” with its design finished on 20 October.
+December 1967, enters the lens as “135A F=2.8 (New)”, with its design finished on 20 October and its glass elements
+planned for 20 February 1968.
 [Schedule](https://img.atwiki.jp/petri/attach/296/1633/img172.jpg).
 
 The sheet names only the focal length and the aperture, and neither document gives the number of elements. This table is
@@ -55,11 +56,16 @@ indices to 0.001 mm.
 | Element    | Glass on the sheet |      nd |   νd | Dispersion curve          |
 | ---------- | ------------------ | ------: | ---: | ------------------------- |
 | L1, L2, L3 | SK5                | 1.58913 | 61.2 | SK5, Sumita               |
-| L4         | SF18               | 1.72151 | 29.3 | S-TIH18, Ohara (νd 29.23) |
-| L5         | SF3                | 1.74000 | 28.2 | S-TIH3, Ohara (νd 28.30)  |
+| L4         | SF18               | 1.72151 | 29.3 | PBH18, Ohara (νd 29.24)   |
+| L5         | SF3                | 1.74000 | 28.2 | FD3, Hoya (νd 28.25)      |
 
 The three front elements share one dense crown with a high Abbe number, and both elements behind them are dense flints.
 The negative L4 corrects the color of the front elements.
+
+Flint glasses of the 1960s contained lead. Their lead-free successors have the same index and Abbe number but refract
+violet light slightly more strongly. L4 and L5 therefore use the dispersion curves of two discontinued leaded glasses,
+PBH18 and FD3. In the similar 100 mm lens this pair follows the g-line curve plotted in Petri's patent more closely
+than the lead-free glasses do. No color curves are published for the 135 mm lens.
 
 ## Relation to JP S46-6144 B
 
@@ -88,8 +94,8 @@ does the same here, 4.75 mm behind L4. The aperture ring is engraved from f/2.8 
 
 The clear diameters printed on the sheet follow an axial beam of f/2.9 from the first surface to the front of L5. The
 model uses f/2.9, one tenth of a stop less than the f/2.8 marked on the lens. The curves continue beyond the clear
-openings to the glass edge, as the sheet draws them. At f/2.9 about 56% of the axial beam reaches the corner of the
-24 × 36 mm frame, 9.1° off-axis. Distortion there is about +0.7%.
+openings to the glass edge, as the sheet draws them. At f/2.9 about 56% of the full beam at that angle reaches
+the corner of the 24 × 36 mm frame, 9.1° off-axis. Distortion there is about +0.7%.
 
 ## Sources
 

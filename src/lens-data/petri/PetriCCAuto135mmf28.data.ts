@@ -7,9 +7,11 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * The sheet gives glass names without indices. The nd and νd values are those of Sumita's catalogue. They give a focal
  * length of 134.1033 mm, a back focus of 70.0826 mm and a front focus of 140.6889 mm, against the printed 134.103,
  * 70.083 and 140.689 mm.
+ * SF18 and SF3 take their dispersion curves from discontinued leaded glasses, PBH18 (Ohara) and FD3 (Hoya). In the
+ * similar 100 mm lens these follow the g line plotted in JP S46-6144 B more closely than today's lead-free glasses do.
  * The iris position is inferred. It stands 4.75 mm behind surface 8, just clear of the rear rim of element 4, as in the
  * similar 100 mm f/2.8. The entrance pupil printed for Example 1 of JP S46-6144 B, a related design, would place it at
- * 4.46 mm.
+ * 4.45 mm.
  * Every curve runs out to the glass edge, as the sheet draws it, at half the printed glass diameter.
  * Clear radii are half the printed clear diameters, which pass an axial beam of f/2.9. Surface 8 ends at Ø30.2, read
  * from the sheet's section, where a bevel begins.
@@ -77,7 +79,7 @@ const LENS_DATA = {
       nd: 1.72151,
       vd: 29.3,
       focalLengthMm: -39.21,
-      glass: "SF18 (catalog row S-TIH18, Ohara)",
+      glass: "SF18 (catalog row PBH18, Ohara)",
       role: "Dense flint with a deep concave rear face, the only negative element. It corrects color and field curvature and shortens the lens.",
     },
     {
@@ -88,7 +90,7 @@ const LENS_DATA = {
       nd: 1.74,
       vd: 28.2,
       focalLengthMm: 129.38,
-      glass: "SF3 (catalog row S-TIH3, Ohara)",
+      glass: "SF3 (catalog row FD3, Hoya)",
       role: "Weak flint positive far behind the iris. The long air space ahead of it serves to correct distortion.",
     },
   ],

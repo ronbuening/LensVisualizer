@@ -34,11 +34,14 @@ The sheet's own section is drawn at about life size. The surface positions measu
 - **Indices and Abbe numbers.** The sheet has glass names only. The nd and νd values of SK5, SF18 and SF3 are those of
   Sumita's catalogue. JP S46-6144 B prints the same values for the similar 100 mm lens. The three first-order values
   confirm the indices.
-- **Dispersion curves.** SK5 uses Sumita's curve. SF18 and SF3 use Ohara's S-TIH18 and S-TIH3, whose Abbe numbers differ by
-  0.07 and 0.10.
+- **Dispersion curves.** SK5 uses Sumita's curve. SF18 and SF3 use two discontinued leaded glasses, Ohara's PBH18 and
+  Hoya's FD3, whose Abbe numbers differ by 0.06 and 0.05. No color curves are published for this lens. JP S46-6144 B plots
+  the g line of the 100 mm lens with the same three glasses, and there the leaded pair agrees with the distance between
+  the g and d curves to 0.020 mm RMS, the lead-free S-TIH18 and S-TIH3 to 0.045 mm. In this lens the paraxial g focus
+  lies 0.18 mm ahead of the d focus with the leaded pair, and 0.14 mm ahead with the lead-free one.
 - **Iris position.** The iris is set 4.75 mm behind S8 and 21.12 mm ahead of S9. S8 is hollow, and the edge of its curve
   lies 4.71 mm behind its vertex, so the iris stands just clear of the glass. In the patent, the entrance pupil printed
-  for Example 1 corresponds to an iris 0.0332 of the focal length behind r8, or 4.46 mm at this focal length.
+  for Example 1 corresponds to an iris 0.0332 of the focal length behind r8, or 4.45 mm at this focal length.
 - **Working aperture.** The printed clear diameters of S1 to S9 are within 0.12 mm of an axial beam at f/2.90, and S8 limits
   the beam at f/2.901. The design aperture is therefore f/2.9. The iris radius of 14.10 mm follows from it.
 - **Glass edges.** Each curve runs to half the printed glass diameter, as the section draws it, and the clear radius is half
@@ -71,8 +74,16 @@ with preset diaphragm, which is a different lens.
 - The glass is drawn to the printed glass diameters, and the printed clear diameters limit the light.
 - The issuer is given as Petri Camera Co., Inc.
 
+2026-12-25 rim, glass and data review:
+
+- SF18 and SF3 use the dispersion curves of the leaded glasses PBH18 (Ohara) and FD3 (Hoya) in place of the lead-free
+  S-TIH18 and S-TIH3. The indices and Abbe numbers are unchanged.
+- The iris distance that follows from the patent's printed pupil is 4.45 mm, not 4.46 mm. The iris itself has not moved.
+- The corner light is stated as a share of the full beam at that angle, not of the axial beam.
+- The date planned for the glass elements in the 1967 schedule is added.
+
 ## Remaining Questions
 
 - No Petri document consulted here gives the element count, the minimum distance or the field of the automatic
   135 mm f/2.8.
-- No source gives the iris position or the number of its blades.
+- No Petri document consulted here gives the iris position or the number of its blades.
