@@ -53,7 +53,7 @@ first surface to about 71 mm at L5, and the two large positives of group II turn
 resemble a double-Gauss lens: a cemented positive pair and a negative meniscus ahead of the iris, a biconcave negative right
 behind it, then three separate positives.
 
-The elements behind the iris place the exit pupil 106 mm from the image, so chief rays reach the frame corner at about 8°. The
+The elements behind the iris place the exit pupil 106 mm from the image, so chief rays reach the frame corner at about 7.4°. The
 total length is 200.0 mm from the first surface to the image. ARRI's 153 mm barrel length and the 52 mm flange distance of the
 PL mount add up to 205 mm [3, 6], which leaves room for the front ring.
 
@@ -254,7 +254,8 @@ on where the exit pupil lies at each setting, which was not used in the calculat
 
 - **Release:** a rental catalog dates the set to 2005 [10]; no maker source with a date was found.
 - **Aperture range:** T1.3 to T22 [3].
-- **Iris:** ARRI says only that each lens has "at least nine" leaves [8], so the model states no blade count.
+- **Iris:** ARRI says that each lens has "at least nine" leaves and that the opening stays round at every stop [8]. It gives no
+  exact count, so the model states none.
 - **Closest focus:** 0.50 m, magnification 1:7.0 [3].
 - **Filter:** ARRI gives a 114 mm front diameter for the matte box and no filter thread [3].
 - **Image circle:** 31.14 mm, the diagonal of the ANSI Super 35 frame [3].

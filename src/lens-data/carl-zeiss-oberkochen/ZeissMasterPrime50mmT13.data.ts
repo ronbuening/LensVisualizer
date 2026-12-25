@@ -47,7 +47,13 @@ const LENS_DATA = {
     lensMounts: ["arri-pl"],
     imageFormat: "super-35-cinema",
     imageCircleMm: 31.14,
-    specs: ["12 ELEMENTS / 11 GROUPS", "1 ASPHERICAL SURFACE", "GEOMETRIC F/1.2", "TWO FLOATING FOCUS GROUPS"],
+    specs: [
+      "12 ELEMENTS / 11 GROUPS",
+      "1 ASPHERICAL ELEMENT",
+      "DESIGN f = 49.99 mm",
+      "GEOMETRIC f/1.2",
+      "TWO FLOATING FOCUS GROUPS",
+    ],
     elementCount: 12,
     groupCount: 11,
     focalLengthMm: { marketing: 50, design: 49.989 },
@@ -261,7 +267,7 @@ const LENS_DATA = {
     "25": { label: "BF", values: [[36.004, 36.725, 37.452, 38.32, 39.195, 40.66, 42.2, 43.845]] },
   },
 
-  aperture: { nominalFNumber: 1.2, fStops: [1.2, 1.4, 2, 2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { nominalFNumber: 1.2, fStops: [1.2, 1.4, 2, 2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, bladeRoundedness: 1 },
 
   projection: { kind: "rectilinear", fullFieldDeg: 35.13, maxTraceFieldDeg: 17.565 },
 
