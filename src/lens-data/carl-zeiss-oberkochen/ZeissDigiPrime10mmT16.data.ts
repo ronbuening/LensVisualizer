@@ -9,8 +9,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Zeiss's data for the 10mm T1.6 (17 elements in 13 groups, field angles, aperture) agree with Example 4. No Zeiss
  * document names the patent, and no section drawing of the 10 mm was found.
  *
- * ASSIGNEE: the front page names none. An assignment of this application to Carl-Zeiss-Stiftung was signed between
- * 27 April and 16 May 2003 and recorded on 9 June 2003, before publication.
+ * ASSIGNEE: the front page names none. An assignment of this application to Carl-Zeiss-Stiftung, dated 27 April
+ * to 16 May 2003, was recorded on 9 June 2003, before publication.
  *
  * CAMERA PRISM: surfaces 34 to 36 are the camera's beam-splitter prism (numeral 5), listed as 33 mm and 13.2 mm of
  * glass in contact. They are rear plates here. The flat air-to-air planes 1, 33 and 37 are neither glass nor stops and
@@ -23,10 +23,15 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * APERTURE: the patent prints no f-number. Zeiss's T1.6 is a transmission value. A period DigiPrime data table names
  * the 10 mm "Distagon 1.5", and the axial rays drawn in Fig. 7 follow f/1.5. The iris is surface 20 of the table.
  *
- * CLEAR RADII: measured on Fig. 7, to about 0.3 mm. The figure ends the curves of surfaces 5, 9, 10 and 17 at 20.4,
+ * CLEAR RADII: measured on Fig. 7, to about 0.3 mm. The figure ends the curves of surfaces 5, 9, 10 and 17 at 20.0,
  * 13.5, 13.0 and 8.6 mm and continues them as flat lands. It draws a land on surface 13 as well, from 8.6 mm outward.
  * That surface is left open to the edge of its element, 10.2 mm, because the drawn land would block light at the edge
  * of the field. The clear radii therefore do not all follow the figure, and no single origin is recorded for them.
+ *
+ * GLASS: the printed indices are not the d-line values of the catalogs but the catalog curves at 587.0 nm. For sixteen
+ * of the seventeen elements and both prism blocks the named glass agrees to within 0.000005 there and to within 0.01 in
+ * Abbe number. The exception is L4: K-GFK70 is 0.00001 and 0.12 away. The printed values are kept and treated as d-line
+ * data. The names are matches by data; the patent names no glass, only the 1.49702 glass as a fluor crown.
  */
 const LENS_DATA = {
   schema: 2,
@@ -39,8 +44,14 @@ const LENS_DATA = {
   catalog: {
     lensMounts: ["b4"],
     imageFormat: "2-3-inch-type",
-    imageCircleMm: 11,
-    specs: ["17 ELEMENTS / 13 GROUPS", "ALL SPHERICAL", "DESIGN f = 10.01 mm", "GEOMETRIC f/1.5", "58.0° FIELD"],
+    specs: [
+      "17 ELEMENTS / 13 GROUPS",
+      "ALL SPHERICAL",
+      "3 ANOMALOUS-DISPERSION ELEMENTS",
+      "DESIGN f = 10.01 mm",
+      "GEOMETRIC f/1.5",
+      "58.0° FIELD",
+    ],
     elementCount: 17,
     groupCount: 13,
     focalLengthMm: { marketing: 10, design: 10.01 },
@@ -264,7 +275,7 @@ const LENS_DATA = {
     { label: "2", R: 937.29, d: 8, sd: 33.6, medium: 1 },
     { label: "3", R: -177.83, d: 7.08, sd: 33.6 },
     { label: "4", R: -167.88, d: 2.5, sd: 24.6, medium: 2 },
-    { label: "5", R: 32.781, d: 8.76, sd: 20.4, rimExtensionSd: 24.6 },
+    { label: "5", R: 32.781, d: 8.76, sd: 20, rimExtensionSd: 24.6 },
     { label: "6", R: 269.93, d: 9.5, sd: 21.5, medium: 3 },
     { label: "7", R: -56.234, sd: 21.5 },
     { label: "8", R: 2585.2, d: 2.1, sd: 15.8, medium: 4 },

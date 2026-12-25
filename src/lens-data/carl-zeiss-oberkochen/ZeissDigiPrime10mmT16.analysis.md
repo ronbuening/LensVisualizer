@@ -37,7 +37,7 @@ The patent builds its wide-angle lenses in modules (¶0032). Tables 4 and 5 prin
 
 ## Element-by-Element Analysis
 
-Focal lengths are for each element alone in air. Glass names are catalogue equivalents, discussed in the next section. Statements about aberrations are interpretations based on third-order sums calculated from Table 4. The patent does not assign a role to each element.
+Focal lengths are for each element alone in air. Glass names are catalog equivalents, discussed in the next section. Statements about aberrations are interpretations based on third-order sums calculated from Table 4. The patent does not assign a role to each element.
 
 ### L1 — Biconvex Positive
 
@@ -47,32 +47,32 @@ The largest element, almost flat in front. It offsets about half of the distorti
 
 ### L2 — Biconcave Negative
 
-nd = 1.83411, νd = 37.30. Glass: NBFD10 (Hoya), near match. f = −32.69 mm.
+nd = 1.83411, νd = 37.30. Glass: N-LASF40 (Schott). f = −32.69 mm.
 
-L2 supplies all the negative power of the front group, most of it at the 32.78 mm rear radius. Fig. 7 ends that curve at a height of 20.4 mm and continues it as a flat land to the edge of the element.
+L2 supplies all the negative power of the front group, most of it at the 32.78 mm rear radius. Fig. 7 ends that curve at a height of 20.0 mm and continues it as a flat land to the edge of the element.
 
 ### L3 — Biconvex Positive
 
-nd = 1.83507, νd = 43.13. Glass: TAFD5 (Hoya), near match. f = +56.48 mm.
+nd = 1.83507, νd = 43.13. Glass: N-LASF41 (Schott). f = +56.48 mm.
 
 L3 offsets the other half of the distortion of L2 and more than half of its lateral color. It also brings the total power of the front group close to zero.
 
 ### L4 — Negative Meniscus, Convex to Object
 
-nd = 1.56909, νd = 71.22. Glass: K-GFK70 (Sumita). f = −43.94 mm.
+nd = 1.56909, νd = 71.22. Glass: K-GFK70 (Sumita), near match. f = −43.94 mm.
 
 The front face is nearly flat, and the power lies at the 24.76 mm rear radius. The low-dispersion glass limits the color this negative element adds. A 13 mm air space follows.
 
 ### L5 and L6 — Cemented Pair
 
-L5: nd = 1.61803, νd = 63.33. Glass: S-PHM52 (Ohara). f = −33.41 mm. Biconcave negative.\
-L6: nd = 1.74104, νd = 52.64. Glass: S-LAL61 (Ohara). f = +27.26 mm. Biconvex positive.
+L5: nd = 1.61803, νd = 63.33. Glass: S-PHM52 (OHARA). f = −33.41 mm. Biconcave negative.\
+L6: nd = 1.74104, νd = 52.64. Glass: S-LAL61 (OHARA). f = +27.26 mm. Biconvex positive.
 
 The pair has a focal length of +74.44 mm. L6 is the only positive element in the focusing group and offsets most of the axial color of L4, L5 and L7. That keeps the color of the moving group small.
 
 ### L7 — Negative Meniscus, Concave to Object
 
-nd = 1.61803, νd = 63.33. Glass: S-PHM52 (Ohara). f = −55.11 mm.
+nd = 1.61803, νd = 63.33. Glass: S-PHM52 (OHARA). f = −55.11 mm.
 
 L7 stands 15.4 mm behind L6 and moves with it. It gives the beam the divergence it needs to fill the rear group.
 
@@ -84,14 +84,14 @@ The first fixed element behind the focusing group. It turns the diverging beam s
 
 ### L9 and L10 — Cemented Pair Ahead of the Iris
 
-L9: nd = 1.83507, νd = 43.13. Glass: TAFD5 (Hoya), near match. f = −16.35 mm. Biconcave negative.\
+L9: nd = 1.83507, νd = 43.13. Glass: N-LASF41 (Schott). f = −16.35 mm. Biconcave negative.\
 L10: nd = 1.62009, νd = 36.37. Glass: F2 (Schott). f = +28.77 mm. Biconvex positive.
 
 L9 is the strongest element in the lens. The pair has a focal length of −42.25 mm, which nearly cancels L8 and makes the beam diverge toward the iris. L10 offsets about three quarters of the axial color of L9.
 
 ### L11 and L12 — First Cemented Pair Behind the Iris
 
-L11: nd = 1.83507, νd = 43.13. Glass: TAFD5 (Hoya), near match. f = −27.10 mm. Biconcave negative.\
+L11: nd = 1.83507, νd = 43.13. Glass: N-LASF41 (Schott). f = −27.10 mm. Biconcave negative.\
 L12: nd = 1.75528, νd = 27.58. Glass: SF4 (Schott). f = +38.35 mm. Positive meniscus, 13.2 mm thick.
 
 This is one of the two composite lenses that the patent marks 27 in Fig. 7. The pair is negative, with a focal length of −81.26 mm. Its overcorrected spherical aberration works against that of L13.
@@ -104,15 +104,15 @@ L13 turns the beam from diverging to converging. It contributes more spherical a
 
 ### L14 and L15 — Second Cemented Pair Behind the Iris
 
-L14: nd = 1.80106, νd = 34.97. Glass: S-LAM66 (Ohara). f = −31.69 mm. Biconcave negative.\
-L15: nd = 1.49702, νd = 81.54. Glass: S-FPL51 (Ohara), fluor crown. f = +43.57 mm. Biconvex positive.
+L14: nd = 1.80106, νd = 34.97. Glass: S-LAM66 (OHARA). f = −31.69 mm. Biconcave negative.\
+L15: nd = 1.49702, νd = 81.54. Glass: S-FPL51 (OHARA), fluor crown. f = +43.57 mm. Biconvex positive.
 
 The second composite lens marked 27. The large difference in dispersion between the two glasses lets L14 correct much of the axial color of the positive elements around it. The pair has a focal length of −150.5 mm.
 
 ### L16 and L17 — Two Single Positive Elements
 
-L16: nd = 1.49702, νd = 81.54. Glass: S-FPL51 (Ohara), fluor crown. f = +78.11 mm. Biconvex.\
-L17: nd = 1.49702, νd = 81.54. Glass: S-FPL51 (Ohara), fluor crown. f = +72.57 mm. Biconvex, nearly flat behind.
+L16: nd = 1.49702, νd = 81.54. Glass: S-FPL51 (OHARA), fluor crown. f = +78.11 mm. Biconvex.\
+L17: nd = 1.49702, νd = 81.54. Glass: S-FPL51 (OHARA), fluor crown. f = +72.57 mm. Biconvex, nearly flat behind.
 
 Every example in the patent ends in two single positive elements (¶0031). They complete the convergence toward the image and turn the oblique beams until their central rays run almost parallel to the axis. At the corner the central ray meets the image within 0.12° of perpendicular. The patent lists such a beam among the demands of high-definition cameras (¶0008). The coatings that split the colors in a prism respond differently as the angle of the light changes.
 
@@ -120,22 +120,28 @@ Every example in the patent ends in two single positive elements (¶0031). They 
 
 The patent prints index and Abbe number and names no glass or supplier. It says only that index 1.49702 is a fluor crown with abnormal dispersion (¶0065). That glass is used for L15, L16 and L17.
 
-| Elements    | Printed nd / νd | Catalogue equivalent | Catalogue nd / νd |
-| ----------- | --------------- | -------------------- | ----------------- |
-| L1          | 1.74402 / 44.85 | N-LAF2 (Schott)      | 1.74397 / 44.85   |
-| L2          | 1.83411 / 37.30 | NBFD10 (Hoya)        | 1.83400 / 37.34   |
-| L3, L9, L11 | 1.83507 / 43.13 | TAFD5 (Hoya)         | 1.83500 / 42.98   |
-| L4          | 1.56909 / 71.22 | K-GFK70 (Sumita)     | 1.56907 / 71.30   |
-| L5, L7      | 1.61803 / 63.33 | S-PHM52 (Ohara)      | 1.61800 / 63.33   |
-| L6          | 1.74104 / 52.64 | S-LAL61 (Ohara)      | 1.74100 / 52.64   |
-| L8          | 1.74956 / 34.95 | LAFN7 (Schott)       | 1.74950 / 34.95   |
-| L10         | 1.62009 / 36.37 | F2 (Schott)          | 1.62004 / 36.37   |
-| L12         | 1.75528 / 27.58 | SF4 (Schott)         | 1.75520 / 27.58   |
-| L13         | 1.48751 / 70.40 | N-FK5 (Schott)       | 1.48749 / 70.41   |
-| L14         | 1.80106 / 34.97 | S-LAM66 (Ohara)      | 1.80100 / 34.97   |
-| L15 to L17  | 1.49702 / 81.54 | S-FPL51 (Ohara)      | 1.49700 / 81.55   |
+| Elements       | Printed nd / νd | Catalog equivalent | Catalog nd / νd |
+| -------------- | --------------- | ------------------ | --------------- |
+| L1             | 1.74402 / 44.85 | N-LAF2 (Schott)    | 1.74397 / 44.85 |
+| L2             | 1.83411 / 37.30 | N-LASF40 (Schott)  | 1.83404 / 37.30 |
+| L3, L9, L11    | 1.83507 / 43.13 | N-LASF41 (Schott)  | 1.83501 / 43.13 |
+| L4             | 1.56909 / 71.22 | K-GFK70 (Sumita)   | 1.56907 / 71.30 |
+| L5, L7         | 1.61803 / 63.33 | S-PHM52 (OHARA)    | 1.61800 / 63.33 |
+| L6             | 1.74104 / 52.64 | S-LAL61 (OHARA)    | 1.74100 / 52.64 |
+| L8             | 1.74956 / 34.95 | LAFN7 (Schott)     | 1.74950 / 34.95 |
+| L10            | 1.62009 / 36.37 | F2 (Schott)        | 1.62004 / 36.37 |
+| L12            | 1.75528 / 27.58 | SF4 (Schott)       | 1.75520 / 27.58 |
+| L13            | 1.48751 / 70.40 | N-FK5 (Schott)     | 1.48749 / 70.41 |
+| L14            | 1.80106 / 34.97 | S-LAM66 (OHARA)    | 1.80100 / 34.97 |
+| L15 to L17     | 1.49702 / 81.54 | S-FPL51 (OHARA)    | 1.49700 / 81.55 |
+| Prism, 33 mm   | 1.60863 / 46.44 | BAF52 (Schott)     | 1.60859 / 46.44 |
+| Prism, 13.2 mm | 1.51682 / 64.17 | N-BK7 (Schott)     | 1.51680 / 64.17 |
 
-Every printed index is slightly higher than the catalogue value, by 0.00002 to 0.00011. Schott's N-LASF40 (1.83404 / 37.30) and N-LASF41 (1.83501 / 43.13) agree better with L2 and with L3, L9 and L11 than the Hoya glasses do. The model uses the Hoya glasses because their dispersion curves are available to it and those of the Schott glasses are not. The equivalents only supply the dispersion between the printed lines. They do not show which glass Zeiss used.
+Every printed index is slightly higher than the catalog value, by 0.00002 to 0.00008, because the table was not calculated at the d line (587.56 nm). At 587.0 nm the catalog curves give the printed indices to within 0.000005, and the Abbe numbers agree to within 0.01. That holds for sixteen of the seventeen elements and for both prism blocks, and it points to these glasses by name.
+
+L4 is the exception. K-GFK70 (Sumita) is the nearest glass whose dispersion curve the model has, 0.12 away in Abbe number. Schott's N-PSK58 fits better by its glass code, 569712, which stands for an index near 1.569 and an Abbe number near 71.2. Its dispersion curve was not available.
+
+The names are matches by data. The patent does not state which glasses Zeiss used, and another supplier may offer a glass with the same values. In the model they supply the dispersion between the printed lines.
 
 ## Focus Mechanism
 
@@ -199,7 +205,7 @@ No source consulted gives a filter size.
 
 - US 2003/0189767 A1, "Objective and Family of Objectives", October 9, 2003: ¶0010 to ¶0065, Tables 4, 5 and 7, Figs. 3 and 7. [Google Patents](https://patents.google.com/patent/US20030189767A1/en). Granted as [US 7,016,120 B2](https://patents.google.com/patent/US7016120B2/en) on March 21, 2006; that page lists the assignment to Carl-Zeiss-Stiftung.
 - Carl Zeiss AG, ["DigiPrime & DigiZoom Lenses"](https://imagecraftproductions.com/wp-content/uploads/Carl_Zeiss_DigiPrime_and_DigiZoom.pdf), data sheet 09/10, p. 2.
-- DigiPrime data table and barrel photographs, reproduced in a report titled "Expose Optique", PDF dated March 2006. The table gives the "Distagon 1.5" designation.
+- DigiPrime data table and barrel photographs, reproduced on page 50 of the student report ["Expose Optique"](https://julie-allain.com/wp-content/uploads/2016/09/expose_optique.pdf), PDF dated March 2006. The table gives the "Distagon 1.5" designation.
 - H. H. Nasse, Carl Zeiss AG, ["Distagon, Biogon and Hologon"](https://lenspire.zeiss.com/photo/app/uploads/2018/02/en_CLB41_Nasse_LensNames_Distagon.pdf), December 2011, p. 5: the color-splitting prism of the 2/3-inch format and the name "DigiPrime Distagon 1.5/70mm".
 - EBU Tech 3294, ["Offsets in back focal distances for television cameras with CCD sensors"](https://tech.ebu.ch/docs/tech/tech3294.pdf), July 2002, section 2.2.
 - TV Technology, ["Band Pro presents DigiPrime lenses"](https://www.tvtechnology.com/news/band-pro-presents-digiprime-lenses), August 27, 2002.
