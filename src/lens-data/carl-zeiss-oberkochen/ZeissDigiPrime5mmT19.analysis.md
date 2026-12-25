@@ -61,7 +61,7 @@ The pair has a focal length of −38.94 mm. L2 is the strongest negative element
 - **L4, Biconvex Positive:** nd = 1.54817, νd = 45.85. Glass: S-TIL1 (OHARA) equivalent. f = +24.24 mm.
 - **L5, Biconcave Negative:** nd = 1.49702, νd = 81.63. Glass: S-FPL51 (OHARA) equivalent, a fluor crown with abnormal dispersion (¶0065). f = −19.30 mm.
 
-The pair is weakly negative, −142.07 mm. The negative member has the lower dispersion, the reverse of an ordinary negative achromat. The pair therefore adds negative power while it works against the color of L1 and C1.
+The pair is weakly negative, −142.07 mm. The negative member has the lower dispersion, as in an ordinary negative achromat, but here the flint half contributes more color than the fluor crown half does. The pair therefore adds negative power while it works against the color of L1 and C1.
 
 ### L6 and L7 — Cemented Pair C3
 
@@ -85,7 +85,7 @@ The pair has a focal length of +31.90 mm. L9 is the most dispersive glass in the
 
 ### L11 — Biconvex Positive
 
-nd = 1.65416, νd = 39.63. Glass: S-NBH5 (OHARA) equivalent. f = +23.12 mm.
+nd = 1.65416, νd = 39.63. Glass: KZFSN5 (Schott) equivalent, a short flint. f = +23.12 mm.
 
 The first fixed element behind the focusing group. It turns the beam inward ahead of the strongly concave face of L12.
 
@@ -98,7 +98,7 @@ This is the first of the two composite lenses the patent marks 27 in Fig. 9. The
 
 ### L14 — Plano-Concave
 
-nd = 1.83411, νd = 37.30. Glass: near N-LASF40 (Schott). f = −56.73 mm.
+nd = 1.83411, νd = 37.30. Glass: N-LASF40 (Schott) equivalent. f = −56.73 mm.
 
 A 23 mm block of glass with a flat face 1.95 mm behind the iris. Its concave rear face widens the axial beam before the positive lenses that follow.
 
@@ -124,27 +124,27 @@ Every lens of the series ends with two single positive lenses ahead of the prism
 
 ## Glass Identification
 
-The patent prints nd and νd and names no glass. The names are the closest catalog glasses:
+The patent prints nd and νd and names no glass. The names below are the catalog glasses that fit:
 
-| Printed nd / νd | Catalog equivalent | Catalog nd / νd   | Elements      |
-| --------------- | ------------------ | ----------------- | ------------- |
-| 1.74402 / 44.85 | N-LAF2 (Schott)    | 1.74397 / 44.85   | L1            |
-| 1.88306 / 40.76 | S-LAH58 (OHARA)    | 1.88300 / 40.77   | L2, L6, L8    |
-| 1.54817 / 45.85 | S-TIL1 (OHARA)     | 1.54814 / 45.78   | L3, L4        |
-| 1.49702 / 81.63 | S-FPL51 (OHARA)    | 1.49700 / 81.55   | L5, L17       |
-| 1.59275 / 35.31 | S-FTM16 (OHARA)    | 1.59270 / 35.31   | L7            |
-| 1.92300 / 18.90 | S-NPH2 (OHARA)     | 1.92286 / 18.90   | L9            |
-| 1.63985 / 34.47 | S-TIM27 (OHARA)    | 1.63980 / 34.47   | L10           |
-| 1.65416 / 39.63 | S-NBH5 (OHARA)     | 1.65412 / 39.68   | L11           |
-| 1.78595 / 44.20 | S-LAH51 (OHARA)    | 1.78590 / 44.20   | L12           |
-| 1.75528 / 27.51 | S-TIH4 (OHARA)     | 1.75520 / 27.51   | L13           |
-| 1.83411 / 37.30 | N-LASF40 (Schott)  | 1.83404 / 37.30   | L14           |
-| 1.45601 / 90.34 | S-FPL52 (OHARA)    | 1.45600 / 90.29   | L15, L18, L19 |
-| 1.80106 / 34.97 | S-LAM66 (OHARA)    | 1.80100 / 34.97   | L16           |
+| Printed nd / νd | Catalog equivalent | Catalog nd / νd | Elements      |
+| --------------- | ------------------ | --------------- | ------------- |
+| 1.74402 / 44.85 | N-LAF2 (Schott)    | 1.74397 / 44.85 | L1            |
+| 1.88306 / 40.76 | S-LAH58 (OHARA)    | 1.88300 / 40.77 | L2, L6, L8    |
+| 1.54817 / 45.85 | S-TIL1 (OHARA)     | 1.54814 / 45.78 | L3, L4        |
+| 1.49702 / 81.63 | S-FPL51 (OHARA)    | 1.49700 / 81.55 | L5, L17       |
+| 1.59275 / 35.31 | S-FTM16 (OHARA)    | 1.59270 / 35.31 | L7            |
+| 1.92300 / 18.90 | S-NPH2 (OHARA)     | 1.92286 / 18.90 | L9            |
+| 1.63985 / 34.47 | S-TIM27 (OHARA)    | 1.63980 / 34.47 | L10           |
+| 1.65416 / 39.63 | KZFSN5 (Schott)    | 1.65412 / 39.63 | L11           |
+| 1.78595 / 44.20 | S-LAH51 (OHARA)    | 1.78590 / 44.20 | L12           |
+| 1.75528 / 27.51 | S-TIH4 (OHARA)     | 1.75520 / 27.51 | L13           |
+| 1.83411 / 37.30 | N-LASF40 (Schott)  | 1.83404 / 37.30 | L14           |
+| 1.45601 / 90.34 | S-FPL52 (OHARA)    | 1.45600 / 90.29 | L15, L18, L19 |
+| 1.80106 / 34.97 | S-LAM66 (OHARA)    | 1.80100 / 34.97 | L16           |
 
-The printed indices all run slightly high, by 0.00001 to 0.00014, and the most dispersive glasses run highest. That is what the same glasses give at 587.0 nm, about 0.6 nm short of the d line. The names are therefore well supported, but other makers sell close equivalents and the production suppliers are not known. For L14 the model traces the dispersion of Hoya NBFD10 (1.83400 / 37.34), a near match.
+The printed indices all run slightly high, by 0.00001 to 0.00014, and the most dispersive glasses run highest. They are the catalog curves evaluated at 587.0 nm, about 0.6 nm short of the d line: at that wavelength every glass in the table gives the printed index to within 0.000006. For ten of the thirteen glasses the Abbe number agrees to 0.01 as well, which identifies them closely. The exceptions are the glasses of L3 and L4, of L5 and L17, and of L15, L18 and L19. Their printed Abbe numbers differ from the named glasses by 0.05 to 0.08, so these three names stand for the type. All the names are identifications from the numbers, not statements of the patent, and the production suppliers are not known.
 
-Five of the 19 elements use glasses of abnormal dispersion. The patent itself says so of the 1.49702 glass in L5 and L17 (¶0065). For the 1.45601 glass in L15, L18 and L19 it is inferred from the values. Four of the five stand behind the iris, where the axial beam is wide.
+Five of the 19 elements are crowns of abnormal dispersion. The patent itself says so of the 1.49702 glass in L5 and L17 (¶0065). For the 1.45601 glass in L15, L18 and L19 it is inferred from the values. Four of the five stand behind the iris, where the axial beam is wide. The KZFSN5 of L11 is a short flint, whose partial dispersion lies slightly below the normal line.
 
 ## Focus Mechanism
 
@@ -164,8 +164,8 @@ The whole range needs only about 1 mm of travel. No Zeiss figure for the magnifi
 
 Only the front face of L1 is aspherical. The patent gives its radius, 147.3 mm, and three "development constants":
 
-| Surface | A           | B           | C           |
-| ------- | ----------- | ----------- | ----------- |
+| Surface | A            | B             | C             |
+| ------- | ------------ | ------------- | ------------- |
 | 2       | 1.120 × 10⁻⁵ | −8.920 × 10⁻⁹ | 7.780 × 10⁻¹² |
 
 It prints neither the equation nor a conic constant. The model reads A, B and C as the h⁴, h⁶ and h⁸ terms added to a sphere (K = 0). That reading reproduces the profile drawn in Fig. 9 to 0.18 mm RMS, out to a height of 24 mm. At that height the three terms add 2.87 mm to the 1.97 mm depth of the sphere, so the drawing clearly shows them. It cannot show a small conic: K = 1 would move the profile by only 0.013 mm.
@@ -176,13 +176,13 @@ The added depth makes the front face curve more and more steeply toward the edge
 
 The patent prints no numbered conditional expressions. Its text and claims set limits for the whole series, without a value for each example. Example 6 meets them:
 
-| Limit in the patent                                     | Source          | Example 6, traced      |
-| ------------------------------------------------------- | --------------- | ---------------------- |
-| Focal length of the lens group with iris, 25 to 40 mm   | Claim 2         | 31.74 mm (Table 7: 31.741) |
-| TV distortion below 1%                                  | ¶0033, claim 4  | 0.29% (16:9), 0.37% (4:3) |
-| Exit pupil more than 500 mm from the image              | ¶0046, claim 5  | 873 mm                 |
-| Focal lengths of the series, 5 to 50 mm                 | Claim 6         | 5.20 mm                |
-| Change of image angle with focus below 2%               | ¶0045           | 0.2%                   |
+| Limit in the patent                                   | Source         | Example 6, traced          |
+| ----------------------------------------------------- | -------------- | -------------------------- |
+| Focal length of the lens group with iris, 25 to 40 mm | Claim 2        | 31.74 mm (Table 7: 31.741) |
+| TV distortion below 1%                                | ¶0033, claim 4 | 0.29% (16:9), 0.37% (4:3)  |
+| Exit pupil more than 500 mm from the image            | ¶0046, claim 5 | 873 mm                     |
+| Focal lengths of the series, 5 to 50 mm               | Claim 6        | 5.20 mm                    |
+| Change of image angle with focus below 2%             | ¶0045          | 0.2%                       |
 
 The first line counts only the lenses behind the iris, as Table 7 does. The whole rear group, L11 to L19, has a focal length of 49.47 mm, which would lie outside that range. The TV distortion figures are magnitudes from the patent's own formula. Paragraph 0016 asks for an exit pupil "less than 500 mm" from the image. That contradicts paragraph 0046 and the claims and appears to be a slip.
 
@@ -190,7 +190,7 @@ The first line counts only the lenses behind the iris, as Table 7 does. The whol
 
 The two glass blocks behind the lens are not lens elements. They stand for the beam-splitter prism of the camera, numeral 5 in the patent, which separates the image into its color channels. The model traces their glass, because the lens is corrected for it, but does not draw them. A real prism folds the light into three color paths. The straight blocks, 33 mm and 13.2 mm long, replace those paths with the same length of glass.
 
-EBU Tech 3294 (July 2002) gives the same two thicknesses for 2/3-inch HDTV cameras: 33 mm of BaF52 for the prism and 13.2 mm of BK7 for filters and other elements. The 19 elements and 13 groups do not include this glass.
+EBU Tech 3294 (July 2002) gives the same two thicknesses for 2/3-inch HDTV cameras: 33 mm of BaF52 for the prism and 13.2 mm of BK7 for filters and other elements. The printed values agree with it: 1.60863 / 46.44 is Schott BAF52 and 1.51682 / 64.17 is N-BK7, both at 587.0 nm. The 19 elements and 13 groups do not include this glass.
 
 ## Aperture, Field and Distortion
 
@@ -208,21 +208,21 @@ EBU Tech 3294 (July 2002) gives the same two thicknesses for 2/3-inch HDTV camer
 
 **Distortion.** The traced values are −0.3% at 10° off axis, −1.9% at 30°, −2.6% at 40° and −1.8% in the corner.
 
-**Light falloff.** Wide open, the full beam passes to about 12° off axis. The rims pass 85% of it at 32°, 72% at 41° and 44% in the corner. These figures rest on the clear radii measured on Fig. 9, which are good to about 0.15 mm.
+**Light falloff.** Wide open, the full beam passes to about 12° off axis. The rims pass 85% of it at 32°, 71% at 41° and 44% in the corner. These figures rest on the clear radii measured on Fig. 9, which are good to about 0.2 mm.
 
 ## Production Specifications
 
-| Item             | Value                                              | Source                 |
-| ---------------- | -------------------------------------------------- | ---------------------- |
-| Announced        | August 2002, first deliveries planned for IBC 2002 | TV Technology          |
-| Construction     | 19 elements in 13 groups                           | Zeiss data sheet       |
-| Close focus      | 0.5 m from the image plane                         | Zeiss data sheet, period table |
-| Smallest marking | 16 on the iris ring                                | Period table, photograph |
-| Iris blades      | 9                                                  | CineLensWiki           |
-| Length           | 164 mm                                             | Zeiss data sheet       |
-| Front diameter   | 95 mm                                              | Zeiss data sheet       |
-| Weight           | 1,380 g                                            | Zeiss data sheet       |
-| Mount            | B4                                                 | Zeiss data sheet       |
+| Item             | Value                                              | Source                             |
+| ---------------- | -------------------------------------------------- | ---------------------------------- |
+| Announced        | August 2002, first deliveries planned for IBC 2002 | TV Technology                      |
+| Construction     | 19 elements in 13 groups                           | Zeiss data sheet                   |
+| Close focus      | 0.5 m from the image plane                         | Zeiss data sheet, period table     |
+| Smallest marking | 16 on the iris ring                                | Photograph beside the period table |
+| Iris blades      | 9                                                  | CineLensWiki, ProVideo Coalition   |
+| Length           | 164 mm                                             | Zeiss data sheet                   |
+| Front diameter   | 95 mm                                              | Zeiss data sheet                   |
+| Weight           | 1,380 g                                            | Zeiss data sheet                   |
+| Mount            | B4                                                 | Zeiss data sheet                   |
 
 The series later grew to eleven lenses, from 3.9 to 135 mm.
 
@@ -230,8 +230,9 @@ The series later grew to eleven lenses, from 3.9 to 135 mm.
 
 - US 2003/0189767 A1, "Objective and Family of Objectives", October 9, 2003: paragraphs 0011 to 0065, Tables 6 and 7, Fig. 9 and claims 1 to 31. It was granted as [US 7,016,120 B2](https://patents.google.com/patent/US7016120B2/en), whose record lists the assignment.
 - Carl Zeiss AG, [DigiPrime & DigiZoom Lenses](https://imagecraftproductions.com/wp-content/uploads/Carl_Zeiss_DigiPrime_and_DigiZoom.pdf), data sheet dated 09/10.
-- DigiPrime data table and product photographs, reproduced on one page of a French optics paper of March 2006. The page does not name the publisher of the table.
+- DigiPrime data table and product photographs of the period, reproduced on page 50 of Clément Melot, [L'optique](https://julie-allain.com/wp-content/uploads/2016/09/expose_optique.pdf), a French student paper, PDF of March 2006. The page does not name the publisher of the table.
 - TV Technology, [Band Pro Presents DigiPrime Lenses](https://www.tvtechnology.com/news/band-pro-presents-digiprime-lenses), August 27, 2002.
 - EBU, [Tech 3294: Offsets in back focal distances for television cameras with CCD sensors](https://tech.ebu.ch/docs/tech/tech3294.pdf), July 2002, section 2.2.
 - CineLensWiki, [Zeiss DigiPrime 5mm T1.9](https://www.cinelenswiki.com/lens:zeissdigiprime_5mm_t1.9): blade count. The page cites no source of its own.
+- ProVideo Coalition, [Zeiss DigiPrime lenses](https://www.provideocoalition.com/zeiss-digiprime-lenses-are-these-lenses-right-for-you/): nine-blade iris for the series.
 - SCHOTT, [N-LASF40](https://us.shop.schott.com/advanced-optics/en/Optical-Glass/N-LASF40/c/glass-N-LASF40).

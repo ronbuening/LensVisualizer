@@ -28,8 +28,13 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * the 5 mm "Distagon 1.7", which the model uses. The iris radius is the paraxial 9.45 mm, so exactly traced rays give
  * a beam of about f/1.76. The axial ray drawn in Fig. 9 (9.41 mm at the iris) agrees with that beam.
  *
- * CLEAR RADII: measured on Fig. 9, to about 0.15 mm. The figure ends the curves of surfaces 3, 9 and 20 at 18.4, 9.1
- * and 8.7 mm and continues them as flat lands.
+ * CLEAR RADII: measured on Fig. 9, to about 0.2 mm. The figure ends the curves of surfaces 3, 9 and 20 at about 18.0,
+ * 8.1 and 8.1 mm, each read to 0.3 or 0.4 mm, and continues them as flat lands. The model uses 18.3, 8.5 and 8.2 mm,
+ * the upper part of those readings, because smaller ends would take light from the edge of the field.
+ *
+ * GLASS: the patent prints no glass names. Its indices are the catalog curves at 587.0 nm, not at the d line
+ * (587.56 nm), and its Abbe numbers match ten of the thirteen glasses to 0.01. The names given to L3 and L4, to L5 and
+ * L17, and to L15, L18 and L19 fit in index only; their Abbe numbers differ by 0.05 to 0.08.
  */
 const LENS_DATA = {
   schema: 2,
@@ -42,8 +47,14 @@ const LENS_DATA = {
   catalog: {
     lensMounts: ["b4"],
     imageFormat: "2-3-inch-type",
-    imageCircleMm: 11,
-    specs: ["19 ELEMENTS / 13 GROUPS", "1 ASPHERICAL ELEMENT", "DESIGN f = 5.20 mm", "GEOMETRIC f/1.7", "94.2° FIELD"],
+    specs: [
+      "19 ELEMENTS / 13 GROUPS",
+      "1 ASPHERICAL ELEMENT",
+      "5 ANOMALOUS-DISPERSION ELEMENTS",
+      "DESIGN f = 5.20 mm",
+      "GEOMETRIC f/1.7",
+      "94.2° FIELD",
+    ],
     elementCount: 19,
     groupCount: 13,
     focalLengthMm: { marketing: 5, design: 5.2 },
@@ -322,13 +333,13 @@ const LENS_DATA = {
 
   surfaces: [
     { label: "2A", R: 147.3, d: 4, sd: 25.8, medium: 1, asphere: { K: 0, A4: 1.12e-5, A6: -8.92e-9, A8: 7.78e-12 } },
-    { label: "3", R: 22.067, d: 22.19, sd: 18.4, rimExtensionSd: 25.8 },
+    { label: "3", R: 22.067, d: 22.19, sd: 18.3, rimExtensionSd: 25.8 },
     { label: "4", R: -33.018, d: 3, sd: 11.4, medium: 2 },
     { label: "5", R: 22.067, d: 7, sd: 11.4, medium: 3 },
     { label: "6", R: -40.098, d: 6.55, sd: 10.8 },
     { label: "7", R: 50.119, d: 6.3, sd: 9.9, medium: 4 },
     { label: "8", R: -17.278, d: 2, sd: 9.9, medium: 5 },
-    { label: "9", R: 22.387, sd: 9.1, rimExtensionSd: 9.7 },
+    { label: "9", R: 22.387, sd: 8.5, rimExtensionSd: 9.7 },
     { label: "10", R: 91.07, d: 3.2, sd: 8.8, medium: 6 },
     { label: "11", R: 14.33, d: 6.7, sd: 8.8, medium: 7 },
     { label: "12", R: -18.701, d: 1.52, sd: 8.8 },
@@ -339,7 +350,7 @@ const LENS_DATA = {
     { label: "17", R: -101.08, sd: 9.5 },
     { label: "18", R: 36.517, d: 5.7, sd: 9.8, medium: 11 },
     { label: "19", R: -24.231, d: 4.03, sd: 9.8 },
-    { label: "20", R: -17.655, d: 16.6, sd: 8.7, rimExtensionSd: 10.0, medium: 12 },
+    { label: "20", R: -17.655, d: 16.6, sd: 8.2, rimExtensionSd: 10.0, medium: 12 },
     { label: "21", R: 17.911, d: 5.7, sd: 10.0, medium: 13 },
     { label: "22", R: -139.24, d: 2.06, sd: 10.1 },
     { label: "STO", R: "flat", d: 1.95 },
