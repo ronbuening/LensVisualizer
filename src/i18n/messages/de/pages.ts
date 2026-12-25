@@ -151,7 +151,7 @@ export const pages = {
   "pages.notFound.text": "Seite nicht gefunden.",
   "pages.notFound.home": "Zu Surface & Stop",
   "pages.notFound.lenses": "Alle Objektive ansehen",
-  "pages.lens.title": "{lens} – Objektivschnitt und Strahlengang",
+  "pages.lens.title": "{lens} – Linsenschnitt und optische Konstruktion",
   "pages.lens.descriptionFacts":
     "Linsenschnitt des {lens}: {facts}. Interaktiver Schnitt durch die optische Konstruktion mit Strahlengang.",
   "pages.lens.description":

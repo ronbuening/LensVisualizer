@@ -371,7 +371,7 @@
   "pages.notFound.text": "Page not found.",
   "pages.notFound.home": "Go to Surface & Stop",
   "pages.notFound.lenses": "Browse all lenses",
-  "pages.lens.title": "{lens} — Optical Cross-Section & Ray Tracing",
+  "pages.lens.title": "{lens} — Lens Diagram & Optical Design",
   "pages.lens.descriptionFacts": "{lens} lens diagram: {facts}. Interactive cross-section of the optical design with ray tracing.",
   "pages.lens.description": "{lens} lens diagram. Interactive cross-section of the optical design with ray tracing.",
   "pages.lens.factPatent": "patent {source}",

@@ -1,1 +1,0 @@
-Improved lens page search descriptions to lead with elements, groups and patent number

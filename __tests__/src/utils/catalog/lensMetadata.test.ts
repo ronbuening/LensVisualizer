@@ -8,6 +8,7 @@ import {
   literatureShortCitation,
   lensDisplaySubtitle,
   lensPageTitle,
+  lensTitleName,
   lensPageDescription,
   lensCanonicalURL,
   makerCanonicalURL,
@@ -233,7 +234,30 @@ describe("lensPageTitle", () => {
   it("returns formatted title with lens name and site name", () => {
     const lens = makeLens();
     const title = lensPageTitle(lens);
-    expect(title).toBe(`NIKON NIKKOR Z 50mm f/1.8 S — Optical Cross-Section & Ray Tracing | ${SITE_NAME}`);
+    expect(title).toBe(`Nikon NIKKOR Z 50mm f/1.8 S — Lens Diagram & Optical Design | ${SITE_NAME}`);
+  });
+
+  it.each([
+    /* The maker takes its catalog spelling; the series name keeps the file's capitals. */
+    ["MAMIYA SEKOR AF 55mm f/2.8", "Mamiya", "Mamiya SEKOR AF 55mm f/2.8"],
+    ["MAMIYA-SEKOR C 80mm f/2.8", "Mamiya", "Mamiya-SEKOR C 80mm f/2.8"],
+    ["7ARTISANS AF 135mm f/1.8 MAX", "7Artisans", "7Artisans AF 135mm f/1.8 MAX"],
+    ["VOIGTLÄNDER NOKTON 50mm f/1", "Voigtländer", "Voigtländer NOKTON 50mm f/1"],
+    ["SCHNEIDER-KREUZNACH XENON 50mm f/1.9", "Schneider-Kreuznach", "Schneider-Kreuznach XENON 50mm f/1.9"],
+    ["KMZ ZENITAR 35mm f/1", "KMZ", "KMZ ZENITAR 35mm f/1"],
+    /* Another spelling of the company, a word of its name, and an earlier company name. */
+    ["CARL ZEISS PLANAR T* 50mm f/1.4", "Carl Zeiss Oberkochen", "Carl Zeiss PLANAR T* 50mm f/1.4"],
+    ["EMIL BUSCH 210mm f/11 (US 759,537 Design)", "Busch", "Emil Busch 210mm f/11 (US 759,537 Design)"],
+    ["ZEISS BATIS 85mm f/1.8", "Carl Zeiss Oberkochen", "Zeiss BATIS 85mm f/1.8"],
+    ["LEITZ 100mm f/2 (US 1,899,934 Figure 1 Design)", "Leica", "Leitz 100mm f/2 (US 1,899,934 Figure 1 Design)"],
+    /* A series or brand in the maker's place, mixed case from the author, and no maker at all stay as written. */
+    ["NIKKOR-S AUTO 50mm f/1.4", undefined, "NIKKOR-S AUTO 50mm f/1.4"],
+    ["OM SYSTEM M.ZUIKO 90mm f/3.5", "Olympus", "OM SYSTEM M.ZUIKO 90mm f/3.5"],
+    ["Nikon Z 26mm f/2.8", "Nikon", "Nikon Z 26mm f/2.8"],
+    ["NIKONOS 35mm f/2.5", "Nikon", "NIKONOS 35mm f/2.5"],
+    ["BERTELE 100mm f/1.44 (US 2,600,610 Design)", null, "BERTELE 100mm f/1.44 (US 2,600,610 Design)"],
+  ])("prints %s as authored but for its maker's case", (name, maker, expected) => {
+    expect(lensTitleName({ name, maker })).toBe(expected);
   });
 });
 

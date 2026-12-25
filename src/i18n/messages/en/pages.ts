@@ -171,7 +171,7 @@ export const pages = {
   "pages.notFound.home": "Go to Surface & Stop",
   "pages.notFound.lenses": "Browse all lenses",
   /* /lens/:slug and /compare. {lens} is a lens name. */
-  "pages.lens.title": "{lens} — Optical Cross-Section & Ray Tracing",
+  "pages.lens.title": "{lens} — Lens Diagram & Optical Design",
   /* The search-result text of a lens page. {facts} lists what is known of the lens, joined by commas: its elements
      and groups, then one of the two facts below. {source} is a patent number or a citation. */
   "pages.lens.descriptionFacts":

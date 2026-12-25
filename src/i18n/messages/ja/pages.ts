@@ -123,7 +123,7 @@ export const pages = {
   "pages.notFound.text": "ページが見つかりません。",
   "pages.notFound.home": "Surface & Stopのホームへ",
   "pages.notFound.lenses": "すべてのレンズを見る",
-  "pages.lens.title": "{lens} — 光学断面図と光線追跡",
+  "pages.lens.title": "{lens} — レンズ構成図と光学設計",
   "pages.lens.descriptionFacts": "{lens}のレンズ構成図：{facts}。光線追跡つきのインタラクティブな光学断面図。",
   "pages.lens.description": "{lens}のレンズ構成図。光線追跡つきのインタラクティブな光学断面図。",
   "pages.lens.factPatent": "特許 {source}",

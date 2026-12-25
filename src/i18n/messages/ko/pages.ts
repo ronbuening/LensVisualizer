@@ -123,7 +123,7 @@ export const pages = {
   "pages.notFound.text": "페이지를 찾을 수 없습니다.",
   "pages.notFound.home": "Surface & Stop 홈으로 이동",
   "pages.notFound.lenses": "모든 렌즈 보기",
-  "pages.lens.title": "{lens} — 광학 단면도와 광선 추적",
+  "pages.lens.title": "{lens} — 렌즈 구성도와 광학 설계",
   "pages.lens.descriptionFacts": "{lens} 렌즈 구성도: {facts}. 광선 추적을 갖춘 인터랙티브 광학 단면도.",
   "pages.lens.description": "{lens} 렌즈 구성도. 광선 추적을 갖춘 인터랙티브 광학 단면도.",
   "pages.lens.factPatent": "특허 {source}",
