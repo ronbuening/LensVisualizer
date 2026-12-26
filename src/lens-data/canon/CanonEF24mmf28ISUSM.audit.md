@@ -51,6 +51,8 @@ At the common clear radius of 16.98 mm, the sag difference between surfaces 2 an
 
 **Field.** The model adopts the combined system’s printed image height of 21.64 mm for the master, giving a 43.28 mm diameter. The chief ray reaches 21.64 mm at 42.17° and the 36 × 24 mm corner at 42.16°. The surface check found zero errors. The image circle covers the format, and the field check reached 100% of the target height. At 42.2°, transmitted rays occupy 36.6% of the iris. The axial and corner chief rays clear the glass at all eleven focus positions.
 
+**Distortion.** On its printed ±5% axis the d-line curve in Fig. 9 reaches about −7.2% at 41.3°, against −2.93% by ray tracing. From two tenths of the field height to the edge, the drawn value divided by the calculated one stays between 2.4 and 2.6, both for the master in Fig. 9 and for the combined system in Fig. 10. A constant factor of 2.5 points to axis ends of ±2% instead of ±5%. Read that way, the curve in Fig. 9 follows the calculated distortion to within 0.07 percentage point. No prescription value depends on the label.
+
 **Focus.** Figure 3 and ¶0046 show Lf moving toward the object. It includes surfaces 5–21 and the stop. The ten finite positions are calculated from Canon's 0.20 m limit. The patent supplies no finite conjugates. For slider position t, the object-to-image distance is 0.20/t meters. Only the gaps after surfaces 4 and 21 change.
 
 | Position t | Gap after 4 (mm) | Gap after 21 (mm) |
@@ -69,7 +71,7 @@ At the common clear radius of 16.98 mm, the sag difference between surfaces 2 an
 
 The maximum paraxial focus error at the stored positions is 0.00005 mm. Linear interpolation gives a maximum of 0.0118 mm near t = 0.511. At 0.20 m, Lf travels 6.030 mm and the magnitude of the calculated magnification is 0.2303×.
 
-**Glass.** All eleven indices match at the printed precision. The absolute differences from the catalog curves are at most 0.000004 in nd and 0.08 in νd. The largest νd difference belongs to SF4 (Schott) at L9. Each curve is anchored to the printed nd.
+**Glass.** All eleven indices match at the printed precision. The absolute differences from the catalog entries are at most 0.000004 in nd and 0.08 in νd. The largest νd difference belongs to SF4 (Schott) at L9. Each curve is anchored to the printed nd.
 
 **Color.** Figure 9 shows d and g in the spherical aberration plot and g relative to d in the lateral color plot. The comparison uses 41 evenly spaced fractions of the entrance pupil radius for axial rays and 41 fractions of the tangent of the 41.3° half-field for chief rays. The reference plane is 38.282 mm behind surface 21. The plotted lines overlap in places, with reading uncertainties of roughly 8 µm axially and 1 µm laterally.
 

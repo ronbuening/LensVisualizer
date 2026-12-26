@@ -170,7 +170,7 @@ For condition (3), the distance from surface 21 to the combined image is 38.29 m
 
 ## Field and Aperture
 
-Page 18 gives an image height of 21.64 mm for the combined system. Applying it to the master gives a 43.28 mm circle. With the master alone, the corresponding paraxial half-field is 41.34°. The chief ray reaches that height at 42.17° because the lens has barrel distortion. At 15 mm image height the calculated distortion is −2.46%.
+Page 18 gives an image height of 21.64 mm for the combined system. Applying it to the master gives a 43.28 mm circle. With the master alone, the corresponding paraxial half-field is 41.34°. The chief ray reaches that height at 42.17° because the lens has barrel distortion. At 15 mm image height the calculated distortion is −2.46%, and at the 41.3° half-field of Fig. 9 it is −2.93%. Figure 9 marks its distortion axis ±5%, but the drawn curve is about 2.5 times the calculated value at every field height. The curve for the combined system in Fig. 10 differs by the same factor. The ends of both axes therefore appear to stand for ±2%, and on that scale the drawn and calculated curves agree to within 0.1 percentage point.
 
 The patent describes a change in the direction of field curvature between intermediate and outer image heights (¶0047). Figure 14 compares the center and 15 mm field at 30 line pairs/mm. The patent reports that Lat reduces the sagittal focus difference from −0.05 mm to zero (¶0050).
 
