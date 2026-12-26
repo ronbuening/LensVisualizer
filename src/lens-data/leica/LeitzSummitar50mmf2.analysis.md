@@ -5,7 +5,7 @@
 **Patent:** DE 685,572 C, *Photographisches Objektiv*\
 **Inventors:** No individual inventor named\
 **Assignee:** Ernst Leitz GmbH\
-**Patent effective from:** 16 August 1936\
+**Filed and effective from:** 16 August 1936\
 **Published:** 20 December 1939, following the grant announcement on 30 November 1939\
 **Example details:** Sole *Zahlenbeispiel*, page 1, with Seidel coefficients and claims on page 2 and a section drawing on page 3. All lengths are scaled ×50 from f = 1 for the 50 mm lens.
 
@@ -15,13 +15,13 @@ The [German patent](https://patents.google.com/patent/DE685572C/en) is a strong 
 2. The Summitar replaced the six-element Summar, whose front component was a singlet. [Cyril T. Blood’s history for the Leica Society](https://leicasociety.uk/2025/07/03/development-of-leica-f2/) identifies this German patent in note 8 and dates the Summitar’s introduction to 1939.
 3. The panel headed *The Summitar* in Leitz’s *Summicron f/2 5 cm* foldout shows the same sequence of cemented interfaces and the same inward-facing menisci around the iris. Perspective in the photograph prevents a dimensional comparison with the production lens.
 
-The [DG77 history](https://dg77.net/photo/leicaM39/summitar.htm) describes a collapsible Leica M39 screw-mount lens focusing to 1 m. It lists dedicated type L filters and an SNHOO adapter for E39 filters. Summilux lists the A36 fitting.
+The [DG77 history](https://dg77.net/photo/leicaM39/summitar.htm) describes a collapsible Leica M39 screw-mount lens weighing about 240 g and focusing to 1 m. It lists dedicated type L filters and an SNHOO adapter for E39 filters. Summilux lists the A36 fitting.
 
 The model uses the early ten-blade iris and the marked settings f/2, 2.2, 3.2, 4.5, 6.3, 9 and 12.5. [Johnny Martyr’s Summitar review](https://johnnymartyr.wordpress.com/2017/09/29/leitz-5cm-f2-summitar/) lists these markings and the ten blades on early examples. DG77 dates the change to f/16 to 1946 and the change to six blades to 1950.
 
 ## Optical Architecture
 
-The asymmetric double Gauss has two positive outer groups and two negative inner groups. All eleven refracting surfaces are spherical. The two inner groups face the iris with their concave surfaces, but their powers differ by more than a factor of eleven.
+The seven elements form four groups in an asymmetric double Gauss. The positive front pair collects light and the positive rear singlet completes the convergence. Both inner groups have negative power. All eleven refracting surfaces are spherical. The two inner groups face the iris with their concave surfaces, but their powers differ by more than a factor of eleven.
 
 The third group is the distinctive feature. Its two elements have substantial opposing powers and together yield a focal length of −1,496.78 mm. Page 1 describes this weak group as a way to reduce overcorrection of longitudinal spherical aberration in meridional bundles over a wide field.
 
@@ -29,11 +29,11 @@ The two narrow air spaces outside the inner groups each measure 0.10 mm on axis.
 
 ## Element-by-Element Analysis
 
-The focal lengths below are for the individual elements in air. The glass names identify catalogue equivalents for dispersion.
+The focal lengths below are for the individual elements in air. The glass names are catalog equivalents for dispersion. The production glass identities remain unknown.
 
 ### L1 — Biconvex Positive
 
-nd = 1.5338, νd = 55.4. Glass: unmatched. f = +42.17 mm.
+nd = 1.5338, νd = 55.4. Glass: Unmatched (nd 1.5338 / νd 55.4). f = +42.17 mm.
 
 The front surface collects the incoming beam. At surface 2 the radius is negative and the index rises sharply into L2. That combination gives the joint the strong negative power specified in claim 1.
 
@@ -53,7 +53,7 @@ The convex front face adds convergence just behind the first air space. The inde
 
 nd = 1.6645, νd = 35.9. Glass: J-BASF2 (Hikari). f = −38.00 mm.
 
-The steep rear face, with a radius of +11.755 mm, reduces the convergence of the axial bundle as it approaches the iris. It makes the second group negative overall at −129.68 mm. The difference in dispersion across surface 5 explains why the patent describes that joint as acting chiefly on colour.
+The steep rear face, with a radius of +11.755 mm, reduces the convergence of the axial bundle as it approaches the iris. It makes the second group negative overall at −129.68 mm. The difference in dispersion across surface 5 explains why the patent describes that joint as acting chiefly on color.
 
 ### L5 — Biconcave Negative
 
@@ -75,19 +75,19 @@ The front face repeats the very long radius of surface 3. Most of the final conv
 
 ## Glass Identification
 
-The patent gives seven index and Abbe pairs without naming the spectral line. Six pairs agree with catalogue values at helium d (587.6 nm) to the printed precision. The model therefore reads all seven at d. The modern equivalents supply dispersion curves and leave the historical glass suppliers unknown.
+The patent gives seven index and Abbe pairs without naming the spectral line. Six pairs agree with catalog values at helium d (587.6 nm) to the printed precision. The model therefore reads all seven at d. The partial dispersion ratios below come from the named glasses. The patent gives no spectral curves for comparison.
 
-| Element | nd | νd | Dispersion equivalent |
-| --- | ---: | ---: | --- |
-| L1 | 1.5338 | 55.4 | Unmatched |
-| L2 | 1.6727 | 32.2 | Schott SF5 |
-| L3 | 1.6700 | 47.2 | Hoya BAF10 |
-| L4 | 1.6645 | 35.9 | Hikari J-BASF2 |
-| L5 | 1.5673 | 42.8 | Ohara S-TIL26 |
-| L6 | 1.6204 | 60.3 | Schott N-SK16 |
-| L7 | 1.6074 | 56.7 | Hoya BACD2 |
+| Element | nd | νd | Dispersion equivalent | θgF |
+| --- | ---: | ---: | --- | ---: |
+| L1 | 1.5338 | 55.4 | Unmatched (nd 1.5338 / νd 55.4) | — |
+| L2 | 1.6727 | 32.2 | SF5 (Schott) | 0.5919 |
+| L3 | 1.6700 | 47.2 | BAF10 (Hoya) | 0.5641 |
+| L4 | 1.6645 | 35.9 | J-BASF2 (Hikari) | 0.5890 |
+| L5 | 1.5673 | 42.8 | S-TIL26 (Ohara) | 0.5731 |
+| L6 | 1.6204 | 60.3 | N-SK16 (Schott) | 0.5412 |
+| L7 | 1.6074 | 56.7 | BACD2 (Hoya) | 0.5481 |
 
-L1 uses an estimate from its printed pair. In the second group, the nearly equal indices conceal a difference of 11.3 in Abbe number. The first and third groups also pair glasses of different dispersion, but their cemented surfaces carry appreciable power even at d.
+The model estimates dispersion for L1 from the printed pair. L2 uses a leaded flint. The modern flints used to model L4 and L5 add uncertainty at short wavelengths because older glasses with similar indices and Abbe numbers can have lower partial dispersion. In the second group, the nearly equal indices conceal a difference of 11.3 in Abbe number. The first and third groups also pair glasses of different dispersion, but their cemented surfaces carry appreciable power even at d.
 
 ## Focus Mechanism
 
@@ -117,7 +117,7 @@ The description permits either sign for the third group. Claim 4 specifies the p
 
 The patent gives about 50° across the field. Leitz’s booklet quotes 45° for the Summitar. At infinity the model reaches the full-frame corner at a half-angle of 23.2°, or about 46.4° across the diagonal. At the patent’s 25° half-angle the chief ray reaches 23.61 mm from the axis.
 
-The drawing supplies the clear-radius estimates. Its rear element appears to extend to 13.3 mm, which would put the two printed surfaces through one another at the edge. A 12 mm radius leaves 0.304 mm of glass there.
+The first nine clear radii follow the section drawing. The rear singlet appears to extend to about 13.2 mm from the axis, but its two surfaces meet at 12.79 mm with the printed radii and center thickness. The model uses a 12 mm radius on both faces, leaving 0.304 mm of glass at the edge.
 
 At f/2 the axial bundle and the corner chief ray clear the glass. At the corner only 41.1% of the iris area passes rays through the complete lens at infinity. This figure describes geometric vignetting. The actual clear apertures and illumination of a production Summitar remain uncertain.
 
@@ -125,7 +125,7 @@ At f/2 the axial bundle and the corner chief ray clear the glass. At the corner 
 
 - [Ernst Leitz GmbH, DE 685,572 C](https://patents.google.com/patent/DE685572C/en), pages 1–3.
 - [Ernst Leitz, *Leica Lenses*](https://www.cameramanuals.org/booklets/leica_lenses_1953.pdf#page=12), Summitar description on printed page 11 (PDF page 12).
-- Ernst Leitz, [*Summicron f/2 5 cm*](https://mwclassic.com/wp-content/uploads/2024/11/mwclassiccameras-20241108-299.jpg), [*The Summitar* panel in the open foldout](https://mwclassic.com/wp-content/uploads/2024/11/mwclassiccameras-20241108-300.jpg).
+- Ernst Leitz, *Summicron f/2 5 cm*, cover and *The Summitar* panel in the open foldout (MW Classic photographs 299 and 300).
 - [Cyril T. Blood, *The Development of Leica f2*](https://leicasociety.uk/2025/07/03/development-of-leica-f2/), Summitar section and note 8.
 - [Summilux, *Leica Summitar 50 mm f/2*](https://www.summilux.net/materiel/Leica-Summitar-50).
 - [DG77, *Leitz Summitar 5 cm 1:2*](https://dg77.net/photo/leicaM39/summitar.htm), specifications, filters and version history.

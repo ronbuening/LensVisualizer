@@ -45,7 +45,7 @@ The axial marginal ray focuses 0.01646 mm behind the image plane. At 21.90° the
 
 The iris radius of 14.27425 mm follows from the design f-number. The paraxial entrance radius of 19.586 mm maps to 14.351 mm at the stop in a real-ray trace. The actual iris admits an axial marginal ray at 19.476 mm. Both heights clear the glass.
 
-Table 1 lists Hf and Hr under effective radius. Paragraph 0045 defines them as maximum axial ray heights. The clear radii come from the curve ends in Cosina’s section. The 60.74 mm vertex span sets the scale at 5.54676 drawing units per millimetre. Each radius is half the distance between corresponding upper and lower ends. The smaller member sets the shared radius at each cemented interface.
+Table 1 lists Hf and Hr under effective radius. Paragraph 0045 defines them as maximum axial ray heights. The clear radii come from the curve ends in Cosina’s section. The 60.74 mm vertex span sets the scale at 5.54676 drawing units per millimeter. Each radius is half the distance between corresponding upper and lower ends. The smaller member sets the shared radius at each cemented interface.
 
 | Surface | Clear radius (mm) | Outer edge of flat land (mm) |
 | --- | ---: | ---: |
@@ -68,11 +68,13 @@ Table 1 lists Hf and Hr under effective radius. Paragraph 0045 defines them as m
 | 19A | 11.92 | — |
 | 20A | 10.75 | 11.92 |
 
-The section agrees with Fig. 1 in the order and bending of the elements, both cemented interfaces and the position of the iris. Cosina’s outline extends beyond the axial beam, particularly at the front. The six flat lands extend the glass outside the curved faces.
+The section agrees with Fig. 1 in the order and bending of the elements and both cemented interfaces. Fig. 1 and Table 1 locate the iris. Cosina’s section omits it. Cosina’s outline extends beyond the axial beam, particularly at the front. The six flat lands extend the glass outside the curved faces.
 
-All surfaces pass the geometry check. No rim limits the axial aperture. The chief ray reaches the APS-C corner at 14.175 mm and the full 14.20 mm height in Fig. 2. Both extreme meridional rays are vignetted at the corner. At full field, 994 of 3,228 iris samples reach the image, giving 30.79% geometric transmission and 22.73% relative illumination.
+All surfaces pass the geometry check. No rim limits the axial aperture. The chief ray reaches the APS-C corner at 14.175 mm and the full 14.20 mm height in Fig. 2. Both extreme meridional rays are vignetted at the corner. At 14.20 mm image height, 994 of 3,228 iris samples reach the image, giving 30.79% geometric transmission and 22.73% relative illumination.
 
-The five catalog equivalents are Ohara S-LAH93 and L-TIM28, and Hikari J-SF11, J-LASF08A and J-SF8. Each matches the printed index and Abbe number at the precision of Table 1. The individual focal lengths use the thick-lens formula in air.
+S-LAH93 (Ohara), J-SF11 (Hikari), J-LASF08A (Hikari), J-SF8 (Hikari) and L-TIM28 (Ohara) each match the index and Abbe number at the precision of Table 1. The individual focal lengths use the thick-lens formula in air.
+
+Fig. 2 plots longitudinal focus at infinity. The comparison uses the same fraction of each wavelength’s entrance pupil and measures focus relative to the d line. Across the readable strokes, the RMS differences from the plotted C−d and g−d separations are about 1.75 and 1.71 µm. Replacing only J-SF8 (Hikari) with E-FD8 (Hoya) gives 1.78 and 1.81 µm. These differences between glasses are smaller than the line width, so the plot cannot identify the supplier.
 
 ## Product Identification
 
@@ -88,7 +90,7 @@ For each example, the comparison allows a single axial drawing scale and origin.
 
 Example 2 lacks the second positive singlet ahead of the stop. Example 3 ends with a biconvex element at the vertices. Example 1 has the negative rear meniscus visible in the production section.
 
-Cosina released the lens on 23 August 2023 with a 35 mm focal length, f/0.9 maximum aperture, 12 blades, f/22 minimum aperture and 62 mm filter thread. Its manual floating focus reaches 0.35 m at 1:7.1. The patent gives only the infinity prescription.
+Cosina released the lens on 23 August 2023 with a 35 mm focal length, f/0.9 maximum aperture, 12 blades, f/22 minimum aperture and 62 mm filter thread. The lens weighs 492 g. Its manual floating focus reaches 0.35 m at 1:7.1. The patent gives only the infinity prescription.
 
 ## Corrections, 2026-12-26
 
@@ -97,6 +99,11 @@ The first version omitted all ten Abbe numbers. Table 1 supplies 35.04 for L1 an
 The design focal length was listed as the calculated 36.03898 mm. The design specification now gives the printed 36.05 mm. The first version also listed only the open aperture. Cosina specifies the full range through f/22.
 
 The first rim estimates omitted the six flat lands. The curve ends and outer edges are recorded separately, with the common curved extent used at each cemented interface.
+
+Rim, glass and data review:
+
+- Shortened all ten glass labels and checked the color shifts against Fig. 2.
+- Clarified that the patent locates the iris and added Cosina’s stated weight of 492 g.
 
 ## Remaining Questions
 

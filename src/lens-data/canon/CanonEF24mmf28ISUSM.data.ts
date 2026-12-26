@@ -13,15 +13,19 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * spacing sum of 98.07 mm by 1.70 mm. The front principal plane and entrance
  * pupil positions differ by the same amount.
  *
- * Clear radii are half the printed effective diameters. The flat shoulders are inferred
- * from Fig. 3. The printed stop diameter is 13.30 mm at surface 14, 2.70 mm behind
- * surface 13. The viewer derives a 6.494 mm radius from the paraxial pupil at f/2.91.
- * The 43.28 mm image circle uses twice the printed image height of 21.64 mm.
+ * Clear radii are half the printed effective diameters. The shoulders and full-height
+ * cemented faces follow Fig. 3 and Canon’s section. Surfaces 12 and 18 retain their
+ * printed openings within the wider glass. The printed stop diameter is 13.30 mm at
+ * surface 14, 2.70 mm behind surface 13. The viewer derives a 6.494 mm radius from
+ * the paraxial pupil at f/2.91.
+ * The 43.28 mm image circle assumes the combined system’s printed 21.64 mm image
+ * height also applies to the master.
  *
  * Lf (surfaces 5–21, including the stop) moves toward the object. All finite
- * spacings are calculated for object-to-image distances of 0.20/t metres.
- * L8 is the positive stabilising element, shown centred. Glass names identify
- * catalogues that match the printed d-line data. The production glasses are unknown.
+ * spacings are calculated for object-to-image distances of 0.20/t meters.
+ * L8 is the positive stabilizing element, shown centered. The glass names are
+ * catalog equivalents. The patent does not identify the production glasses. The older
+ * flints PBH53 and SF4 are used because their dispersion follows the g-line curve in Fig. 9.
  */
 const LENS_DATA = {
   schema: 2,
@@ -70,7 +74,7 @@ const LENS_DATA = {
       nd: 1.713,
       vd: 53.9,
       focalLengthMm: -59.27,
-      glass: "S-LAL8 (Ohara; spectral proxy)",
+      glass: "LAC8 (Hoya)",
       role: "The front meniscus spreads the incoming beam and gives the fixed pair its negative power.",
     },
     {
@@ -81,7 +85,7 @@ const LENS_DATA = {
       nd: 1.8061,
       vd: 33.3,
       focalLengthMm: 108.96,
-      glass: "NBFD15 (Hoya; spectral proxy)",
+      glass: "NBFD15 (Hoya)",
       role: "Weak positive power moderates the divergence from L1.",
     },
     {
@@ -92,7 +96,7 @@ const LENS_DATA = {
       nd: 1.7725,
       vd: 49.6,
       focalLengthMm: -32.78,
-      glass: "S-LAH66 (Ohara; spectral proxy)",
+      glass: "TAF1 (Hoya)",
       role: "The first moving meniscus spreads the beam into the converging elements behind it.",
     },
     {
@@ -103,7 +107,7 @@ const LENS_DATA = {
       nd: 1.56732,
       vd: 42.8,
       focalLengthMm: 67.13,
-      glass: "S-TIL26 (Ohara; spectral proxy)",
+      glass: "E-FL6 (Hoya)",
       role: "The curved rear face bends the beam back toward the axis.",
     },
     {
@@ -114,7 +118,7 @@ const LENS_DATA = {
       nd: 1.7725,
       vd: 49.6,
       focalLengthMm: -28.43,
-      glass: "S-LAH66 (Ohara; spectral proxy)",
+      glass: "TAF1 (Hoya)",
       role: "Negative power offsets part of the strong convergence of L6.",
     },
     {
@@ -125,8 +129,8 @@ const LENS_DATA = {
       nd: 1.91082,
       vd: 35.3,
       focalLengthMm: 12.62,
-      glass: "TAFD35 (Hoya; spectral proxy)",
-      role: "The main converging element brings the beam toward the stop.",
+      glass: "TAFD35L (Hoya)",
+      role: "L6 sharply reduces the divergence of the axial beam before the stop.",
       cemented: "C1",
     },
     {
@@ -137,7 +141,7 @@ const LENS_DATA = {
       nd: 1.84666,
       vd: 23.9,
       focalLengthMm: -36.27,
-      glass: "S-NPH53 (Ohara; spectral proxy)",
+      glass: "PBH53 (Ohara)",
       role: "The dispersive partner of L6 reduces the doublet's chromatic power.",
       cemented: "C1",
     },
@@ -149,8 +153,8 @@ const LENS_DATA = {
       nd: 1.72916,
       vd: 54.7,
       focalLengthMm: 86.06,
-      glass: "S-LAL18 (Ohara; spectral proxy)",
-      role: "The positive stabilising element sits just behind the stop and is shown centred.",
+      glass: "TAC8 (Hoya)",
+      role: "The positive stabilizing element sits just behind the stop and is shown centered.",
     },
     {
       id: 9,
@@ -160,7 +164,7 @@ const LENS_DATA = {
       nd: 1.7552,
       vd: 27.5,
       focalLengthMm: -20.73,
-      glass: "S-TIH4 (Ohara; spectral proxy)",
+      glass: "SF4 (Schott)",
       role: "The negative member of the rear doublet bends the beam outward at its steep front face.",
       cemented: "C2",
     },
@@ -172,7 +176,7 @@ const LENS_DATA = {
       nd: 1.59522,
       vd: 67.7,
       focalLengthMm: 36.75,
-      glass: "S-FPM2 (Ohara; spectral proxy)",
+      glass: "S-FPM2 (Ohara)",
       role: "The low-dispersion partner of L9 restores convergence before the last meniscus.",
       cemented: "C2",
     },
@@ -184,7 +188,7 @@ const LENS_DATA = {
       nd: 1.58313,
       vd: 59.4,
       focalLengthMm: 40.81,
-      glass: "L-BAL42 (Ohara; spectral proxy)",
+      glass: "L-BAL42 (Ohara)",
       role: "The final positive meniscus uses an aspherical front face to vary refraction with ray height.",
     },
   ],
@@ -200,13 +204,13 @@ const LENS_DATA = {
     { label: "9", R: -26.187, d: 0.8, sd: 7.23, medium: 5 },
     { label: "10", R: 137.833, d: 0.42, sd: 6.99, rimExtensionSd: 7.23 },
     { label: "11", R: 24.165, d: 4.25, sd: 6.775, rimExtensionSd: 6.85, medium: 6 },
-    { label: "12", R: -20.084, d: 4.38, sd: 6.77, medium: 7 },
+    { label: "12", R: -20.084, d: 4.38, sd: 6.85, clearSd: 6.77, medium: 7 },
     { label: "13", R: -63.845, d: 2.7, sd: 6.85 },
     { label: "STO", R: "flat", d: 3.01 },
     { label: "15", R: 106.389, d: 1.5, sd: 7.0, medium: 8 },
     { label: "16", R: -152.064, d: 5.06, sd: 7.0 },
     { label: "17", R: -11.257, d: 1.35, sd: 6.32, rimExtensionSd: 8.635, medium: 9 },
-    { label: "18", R: -42.148, d: 3.65, sd: 7.71, medium: 10 },
+    { label: "18", R: -42.148, d: 3.65, sd: 8.635, clearSd: 7.71, medium: 10 },
     { label: "19", R: -14.866, d: 0.56, sd: 8.635 },
     {
       label: "20A",
@@ -247,7 +251,7 @@ const LENS_DATA = {
   ],
   sensorStack: { source: "unresolved", note: "The patent specifies no sensor cover plate for the master lens." },
   layout: { scFill: 0.6, yScFill: 0.5 },
-  checks: { gapSagFrac: 0.905 },
+  checks: { gapSagFrac: 0.91 },
 } satisfies LensDataV2Input;
 
 export default LENS_DATA;

@@ -5,10 +5,12 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * The sole numerical example is a strong match for the Summitar in construction.
  * The patent gives no product name. Its f = 1 table is scaled ×50 for the 5 cm lens.
  * The radii, thicknesses, air spaces, iris position and seven glass pairs come
- * from page 1. The spectral line is unspecified. Six pairs match catalogue
- * values at helium d, so the model uses that line and six dispersion proxies.
- * The iris radius follows from f/2. The clear radii follow the page 3 drawing,
- * with the rear rim reduced to 12 mm to keep a positive edge thickness.
+ * from page 1. The patent leaves the spectral line unspecified. Six pairs
+ * match catalog values at helium d, so the model uses d for all seven.
+ * The names are catalog equivalents for dispersion. The sources do not
+ * identify the production glasses. L1 uses only the printed index and Abbe number.
+ * The iris radius follows from f/2. The first nine clear radii follow the
+ * page 3 drawing. A 12 mm rear rim preserves positive edge thickness.
  * The patent gives no back focus or near spacings. The paraxial image distance
  * is calculated at infinity and for whole-lens focusing to 1 m.
  */
@@ -22,7 +24,7 @@ const LENS_DATA = {
   catalog: {
     lensMounts: ["leica-ltm"],
     imageFormat: "135-full-frame",
-    specs: ["7 ELEMENTS / 4 GROUPS", "ALL SPHERICAL", "COLLAPSIBLE LTM MOUNT"],
+    specs: ["7 ELEMENTS / 4 GROUPS", "ALL SPHERICAL", "COLLAPSIBLE LTM MOUNT", "≈240 g"],
     elementCount: 7,
     groupCount: 4,
     focalLengthMm: { marketing: 50, design: 50 },
@@ -47,7 +49,7 @@ const LENS_DATA = {
       vd: 55.4,
       indexReference: "d",
       focalLengthMm: 42.17,
-      glass: "Unmatched (printed n 1.5338 / ν 55.4)",
+      glass: "Unmatched (nd 1.5338 / νd 55.4)",
       cemented: "C1",
     },
     {
@@ -60,7 +62,7 @@ const LENS_DATA = {
       vd: 32.2,
       indexReference: "d",
       focalLengthMm: -97.59,
-      glass: "SF5 (Schott, dispersion proxy)",
+      glass: "SF5 (Schott)",
       cemented: "C1",
     },
     {
@@ -73,7 +75,7 @@ const LENS_DATA = {
       vd: 47.2,
       indexReference: "d",
       focalLengthMm: 67.83,
-      glass: "BAF10 (Hoya, dispersion proxy)",
+      glass: "BAF10 (Hoya)",
       cemented: "C2",
     },
     {
@@ -86,7 +88,7 @@ const LENS_DATA = {
       vd: 35.9,
       indexReference: "d",
       focalLengthMm: -38.00,
-      glass: "J-BASF2 (Hikari, dispersion proxy)",
+      glass: "J-BASF2 (Hikari)",
       cemented: "C2",
     },
     {
@@ -99,7 +101,7 @@ const LENS_DATA = {
       vd: 42.8,
       indexReference: "d",
       focalLengthMm: -18.69,
-      glass: "S-TIL26 (Ohara, dispersion proxy)",
+      glass: "S-TIL26 (Ohara)",
       cemented: "C3",
     },
     {
@@ -112,7 +114,7 @@ const LENS_DATA = {
       vd: 60.3,
       indexReference: "d",
       focalLengthMm: 22.10,
-      glass: "N-SK16 (Schott, dispersion proxy)",
+      glass: "N-SK16 (Schott)",
       cemented: "C3",
     },
     {
@@ -125,7 +127,7 @@ const LENS_DATA = {
       vd: 56.7,
       indexReference: "d",
       focalLengthMm: 57.13,
-      glass: "BACD2 (Hoya, dispersion proxy)",
+      glass: "BACD2 (Hoya)",
     },
   ],
   surfaces: [
@@ -160,6 +162,10 @@ const LENS_DATA = {
     fStops: [2, 2.2, 3.2, 4.5, 6.3, 9, 12.5],
     maxFNumber: 12.5,
     blades: 10,
+  },
+  sensorStack: {
+    source: "none",
+    note: "The Summitar was designed for Leica screw-mount film cameras.",
   },
   layout: { yScFill: 0.7 },
 } satisfies LensDataV2Input;

@@ -9,7 +9,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * The fixed diaphragm has no stated opening and is omitted from the trace.
  * Clear radii and flat lands are estimated from Cosina's drawing. Hf and Hr
  * are axial ray heights. The glass names are catalog equivalents. The patent
- * gives no near spacings or moving groups for the floating focus system.
+ * does not identify production glasses or give near spacings or moving groups
+ * for the floating focus system.
  */
 const LENS_DATA = {
   schema: 2,
@@ -58,7 +59,7 @@ const LENS_DATA = {
       nd: 1.90525,
       vd: 35.04,
       indexReference: "d",
-      glass: "S-LAH93 (OHARA catalog equivalent; production supplier unspecified)",
+      glass: "S-LAH93 (Ohara)",
       focalLengthMm: 61.20719161072568,
       role: "Ground front asphere for sagittal coma correction",
     },
@@ -71,7 +72,7 @@ const LENS_DATA = {
       nd: 1.90525,
       vd: 35.04,
       indexReference: "d",
-      glass: "S-LAH93 (OHARA catalog equivalent; production supplier unspecified)",
+      glass: "S-LAH93 (Ohara)",
       focalLengthMm: 89.99558833532103,
       role: "Second positive meniscus of G1",
     },
@@ -84,7 +85,7 @@ const LENS_DATA = {
       nd: 1.78472,
       vd: 25.64,
       indexReference: "d",
-      glass: "J-SF11 (Hikari catalog equivalent; production supplier unspecified)",
+      glass: "J-SF11 (Hikari)",
       focalLengthMm: -36.0382461755357,
       role: "Negative meniscus facing the iris",
     },
@@ -97,7 +98,7 @@ const LENS_DATA = {
       nd: 1.78472,
       vd: 25.64,
       indexReference: "d",
-      glass: "J-SF11 (Hikari catalog equivalent; production supplier unspecified)",
+      glass: "J-SF11 (Hikari)",
       focalLengthMm: -21.156699755586335,
       role: "Negative front member of the first doublet",
       cemented: "C1",
@@ -111,7 +112,7 @@ const LENS_DATA = {
       nd: 1.883,
       vd: 40.69,
       indexReference: "d",
-      glass: "J-LASF08A (Hikari catalog equivalent; production supplier unspecified)",
+      glass: "J-LASF08A (Hikari)",
       focalLengthMm: 27.218037357297963,
       role: "First of four consecutive positive elements in G2",
       cemented: "C1",
@@ -125,7 +126,7 @@ const LENS_DATA = {
       nd: 1.883,
       vd: 40.69,
       indexReference: "d",
-      glass: "J-LASF08A (Hikari catalog equivalent; production supplier unspecified)",
+      glass: "J-LASF08A (Hikari)",
       focalLengthMm: 56.619718410994786,
       role: "Positive singlet at the largest rear axial ray height",
     },
@@ -138,7 +139,7 @@ const LENS_DATA = {
       nd: 1.883,
       vd: 40.69,
       indexReference: "d",
-      glass: "J-LASF08A (Hikari catalog equivalent; production supplier unspecified)",
+      glass: "J-LASF08A (Hikari)",
       focalLengthMm: 54.999526710846496,
       role: "Second positive singlet behind the iris",
     },
@@ -151,7 +152,7 @@ const LENS_DATA = {
       nd: 1.883,
       vd: 40.69,
       indexReference: "d",
-      glass: "J-LASF08A (Hikari catalog equivalent; production supplier unspecified)",
+      glass: "J-LASF08A (Hikari)",
       focalLengthMm: 27.292084793068607,
       role: "Positive front member of the rear doublet",
       cemented: "C2",
@@ -165,9 +166,9 @@ const LENS_DATA = {
       nd: 1.68893,
       vd: 31.16,
       indexReference: "d",
-      glass: "J-SF8 (Hikari catalog equivalent; production supplier unspecified)",
+      glass: "J-SF8 (Hikari)",
       focalLengthMm: -28.154554455296264,
-      role: "Negative partner for colour correction",
+      role: "Negative partner for color correction",
       cemented: "C2",
     },
     {
@@ -179,7 +180,7 @@ const LENS_DATA = {
       nd: 1.68948,
       vd: 31.02,
       indexReference: "d",
-      glass: "L-TIM28 (OHARA catalog equivalent; production supplier unspecified)",
+      glass: "L-TIM28 (Ohara)",
       focalLengthMm: -87.32476074678873,
       role: "Rear aspheric meniscus for field curvature correction",
     },
