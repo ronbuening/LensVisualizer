@@ -2392,6 +2392,15 @@ export const OHARA_GLASS_ENTRIES: readonly GlassEntry[] = [
       "OHARA all-products Zemax catalog 2026-07-01 (OHARA_260701.AGF); vendor coefficients for discontinued PBM28. It shares a six-digit code with a current row, so code6 is omitted.",
   },
   {
+    name: "PBH18",
+    vendor: "Ohara",
+    polynomial: [2.8593245, -0.010210027, 0.031973162, 0.0020206869, -0.00011399314, 0.000014012932],
+    nd: 1.721506,
+    vd: 29.243262,
+    source:
+      "OHARA all-products Zemax catalog 2026-07-01 (OHARA_260701.AGF); vendor coefficients for discontinued PBH18. It shares a six-digit code with a current row, so code6 is omitted.",
+  },
+  {
     name: "PBM39",
     vendor: "Ohara",
     polynomial: [2.6957457, -0.010264221, 0.025940795, 0.0014263975, -0.000068645974, 0.000008204894],

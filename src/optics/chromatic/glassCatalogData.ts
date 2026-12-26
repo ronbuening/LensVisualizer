@@ -752,6 +752,7 @@ const GLASS_CATALOG_SOURCE_ORDER = [
   "PBH6",
   "PBL22",
   "PBM28",
+  "PBH18",
   "PBM39",
   "LAH66",
   "LAH53",

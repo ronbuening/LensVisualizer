@@ -45,6 +45,7 @@
  *               Nikon (NK founders, AF mount generations, Z-mount geometry),
  *               and Ricoh (GR Digital and GXR eras).
  *   2026-11-17  Added the Projection Optics maker entry and Karl Martin's Omnar to the Busch entry.
+ *   2026-12-23  Added the Irix maker entry.
  */
 
 export interface MakerDetails {
@@ -175,6 +176,18 @@ export const MAKER_DETAILS: Record<string, MakerDetails> = {
       "Georges Grosset and Georges Perthuis founded Kinoptik in Paris in 1932. Its early output covered lenses, condensers, viewfinders and other special optics, and in 1939 it produced its first objective designed for aerial photography. From 1944 the company concentrated on lenses and viewfinders for 35 mm cine cameras. Patents of the period name the firm as Les Appareils de Precision Kinoptik.\n\nThe Apochromat cine primes were designed from 1947, beginning with the 100 mm and 150 mm, followed by the 28 mm and 50 mm in 1949 and the 25 mm and 75 mm in 1955. The family eventually ran from 25 mm to 150 mm, mostly at f/2, and was supplied in mounts including Caméflex, Arri and C. Apochromats of 100 mm and 150 mm were also offered for Alpa 35 mm still cameras, and the Fulgior 50mm f/1.3 was made in Rectaflex mount.\n\nThe Tegea wide-angles and the Super-Tegea fisheye extended the cine range to very short focal lengths: the 9.8 mm covered 35 mm film and the 5.7 mm covered 16 mm. Edgard Hugues's large-angular-field patent, filed with a 1957 French priority and assigned to Les Appareils de Precision Kinoptik, describes the three-system designs represented by the Tegea and Super-Tegea models in this catalog. Their production associations remain qualified in the individual lens analyses.\n\nFrom 1953, when it acquired Optique instrumentale Decarris, Kinoptik diversified into microfilm, medical radiology, industrial periscopes and defence optics. SFIM bought the company in 1981, and it went on to add Clavé in 1985, the coating firm MTO in 1988 and the endoscopy maker Bodson in 1993. Kinoptik S.A. closed in 2003. In 2015 Vantage Film acquired the last new Apochromat sets and rehoused them in PL mount.",
     notableDesigns:
       "Apochromat 50mm f/2, Apochromat 100mm f/2, Apochromat 150mm f/2.5, Tegea 5.7mm f/1.8, Tegea 9.8mm f/1.8, Super-Tegea 1.9mm f/1.9, Fulgior 50mm f/1.3",
+  },
+  // Brand origin and year: https://store.irixlens.com/en/brand/1-irix
+  // TH Swiss AG as manufacturer, Baar address: https://store.irixlens.com/id/content/17-gpsr
+  // The 11mm and 15mm lenses and the 150mm macro: https://irixlens.com/2018/09/24/the-irix-150mm-f-2-8-macro-11-2/
+  irix: {
+    founded: 2016,
+    headquarters: "Baar, Switzerland (TH Swiss AG, the manufacturer named by Irix)",
+    summary:
+      "Lens brand started in 2016 by European photographers and designers working with Korean engineers; its manufacturer is the Swiss company TH Swiss AG.",
+    history:
+      "Irix dates its founding to 2016 and describes the brand as the joint work of Korean engineers and of photographers and designers from Europe. Its product-safety notice names TH Swiss AG of Baar, Switzerland, as the manufacturer and Next77 of Kraków, Poland, as the responsible company in the European Union.\n\nBy 2018 Irix was known for two wide-angle lenses, the 15mm f/2.4 and the 11mm f/4. In September of that year it announced the 150mm f/2.8 Macro 1:1, a telephoto macro with internal focusing for the Canon EF, Nikon F and Pentax K mounts.",
+    notableDesigns: "15mm f/2.4, 11mm f/4, 150mm f/2.8 Macro 1:1",
   },
   // Founding, wartime work, postwar products and later company history: https://de.wikipedia.org/wiki/ISCO_G%C3%B6ttingen
   // 30 March 1936 founding and Tronnier: https://cinelenswiki.com/mfg:isco
