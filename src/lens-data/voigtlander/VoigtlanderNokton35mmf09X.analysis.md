@@ -28,7 +28,7 @@ Two positive optical groups flank the iris. The three menisci of G1 have a combi
 
 The front group narrows the incoming bundle toward the iris. The rear group opens with a concave face and then distributes positive power across four consecutive elements. Shibata reports that three positive elements leave too much spherical aberration and that inserting a negative element among the four increases the diameter of G2 (¶0039).
 
-STO1 is a fixed diaphragm in the front tangent plane whose opening the patent leaves unspecified (¶0033).
+The patent places the fixed diaphragm STO1 in the front tangent plane (¶0033) but gives no opening, so the model checks front clearance only at the curved surface 2A.
 
 The spacings in Table 1 place the aperture stop STO2 21.16 mm behind the front vertex, 8.52 mm beyond G1 and 6.12 mm ahead of G2. The inferred iris radius is 14.274 mm at f/0.92. The air space behind the last surface extends 14.88 mm to the image plane. The model uses the printed spacings and estimates the clear radii from Cosina’s section.
 
@@ -52,7 +52,7 @@ The second meniscus shares the convergence with L1. Its weaker front curvature g
 
 nd = 1.78472, νd = 25.64. Glass equivalent J-SF11 (Hikari). f = −36.04 mm.
 
-The steep rear face, with a radius of 18.807 mm, turns the rays away from the axis just before the iris. This largely offsets the two positive menisci and leaves G1 weakly converging.
+The steep rear face, with a radius of 18.807 mm, reduces the convergence of the paraxial bundle and sends the axial marginal ray slightly outward toward the iris. This largely offsets the two positive menisci and leaves G1 weakly converging.
 
 ### L4f — Biconcave negative
 
@@ -76,7 +76,7 @@ The axial marginal ray reaches its greatest height in G2 at the front of this si
 
 nd = 1.88300, νd = 40.69. Glass equivalent J-LASF08A (Hikari). f = +55.00 mm.
 
-The second singlet has nearly the same power as L5. Its steeper front face and much flatter rear face concentrate the bending toward the object side.
+The second singlet has nearly the same power as L5. Its steeper front face has greater paraxial surface power, although the axial marginal ray changes direction more at the rear face.
 
 ### L7f — Biconvex positive
 

@@ -13,11 +13,11 @@ The [German patent](https://patents.google.com/patent/DE685572C/en) is a strong 
 
 1. [Leitz’s *Leica Lenses*](https://www.cameramanuals.org/booklets/leica_lenses_1953.pdf#page=12) describes a 50 mm f/2 Gauss lens with a two-element front component. The patent’s first group is a cemented pair, followed by two more pairs and a rear singlet. The seven elements in four groups agree with the [Summilux entry](https://www.summilux.net/materiel/Leica-Summitar-50).
 2. The Summitar replaced the six-element Summar, whose front component was a singlet. [Cyril T. Blood’s history for the Leica Society](https://leicasociety.uk/2025/07/03/development-of-leica-f2/) identifies this German patent in note 8 and dates the Summitar’s introduction to 1939.
-3. Leitz’s leaflet *The Summitar* shows the same sequence of cemented interfaces and the same inward-facing menisci around the iris. The leaflet survives here as a photograph taken in perspective, so the drawing cannot confirm the dimensions of the production lens.
+3. The panel headed *The Summitar* in Leitz’s *Summicron f/2 5 cm* foldout shows the same sequence of cemented interfaces and the same inward-facing menisci around the iris. Perspective in the photograph prevents a dimensional comparison with the production lens.
 
 The [DG77 history](https://dg77.net/photo/leicaM39/summitar.htm) describes a collapsible Leica M39 screw-mount lens focusing to 1 m. It lists dedicated type L filters and an SNHOO adapter for E39 filters. Summilux lists the A36 fitting.
 
-The model uses the early ten-blade iris and the marked settings f/2, 2.2, 3.2, 4.5, 6.3, 9 and 12.5. The [Taiwan Digital Archives](https://catalog.digitalarchives.tw/item/00/31/61/df.html) records that scale and the 1 m limit on a Summitar. DG77 dates the change to f/16 to 1946 and the change to six blades to 1950.
+The model uses the early ten-blade iris and the marked settings f/2, 2.2, 3.2, 4.5, 6.3, 9 and 12.5. [Johnny Martyr’s Summitar review](https://johnnymartyr.wordpress.com/2017/09/29/leitz-5cm-f2-summitar/) lists these markings and the ten blades on early examples. DG77 dates the change to f/16 to 1946 and the change to six blades to 1950.
 
 ## Optical Architecture
 
@@ -53,7 +53,7 @@ The convex front face adds convergence just behind the first air space. The inde
 
 nd = 1.6645, νd = 35.9. Glass: J-BASF2 (Hikari). f = −38.00 mm.
 
-The steep rear face, with a radius of +11.755 mm, turns the rays outward toward the iris. It makes the second group negative overall at −129.68 mm. The difference in dispersion across surface 5 explains why the patent describes that joint as acting chiefly on colour.
+The steep rear face, with a radius of +11.755 mm, reduces the convergence of the axial bundle as it approaches the iris. It makes the second group negative overall at −129.68 mm. The difference in dispersion across surface 5 explains why the patent describes that joint as acting chiefly on colour.
 
 ### L5 — Biconcave Negative
 
@@ -124,9 +124,9 @@ At f/2 the axial bundle and the corner chief ray clear the glass. At the corner 
 ## Sources
 
 - [Ernst Leitz GmbH, DE 685,572 C](https://patents.google.com/patent/DE685572C/en), pages 1–3.
-- [Ernst Leitz, *Leica Lenses*](https://www.cameramanuals.org/booklets/leica_lenses_1953.pdf#page=12), Summitar description and section illustration on page 9.
-- Ernst Leitz, *The Summitar*, illustrated leaflet, photograph 300.
+- [Ernst Leitz, *Leica Lenses*](https://www.cameramanuals.org/booklets/leica_lenses_1953.pdf#page=12), Summitar description on printed page 11 (PDF page 12).
+- Ernst Leitz, [*Summicron f/2 5 cm*](https://mwclassic.com/wp-content/uploads/2024/11/mwclassiccameras-20241108-299.jpg), [*The Summitar* panel in the open foldout](https://mwclassic.com/wp-content/uploads/2024/11/mwclassiccameras-20241108-300.jpg).
 - [Cyril T. Blood, *The Development of Leica f2*](https://leicasociety.uk/2025/07/03/development-of-leica-f2/), Summitar section and note 8.
 - [Summilux, *Leica Summitar 50 mm f/2*](https://www.summilux.net/materiel/Leica-Summitar-50).
 - [DG77, *Leitz Summitar 5 cm 1:2*](https://dg77.net/photo/leicaM39/summitar.htm), specifications, filters and version history.
-- [Taiwan Digital Archives, Leica camera with Summitar, record 002000000086C](https://catalog.digitalarchives.tw/item/00/31/61/df.html).
+- [Johnny Martyr, *Leica Lens Review: Leitz 5cm f2 Summitar*](https://johnnymartyr.wordpress.com/2017/09/29/leitz-5cm-f2-summitar/).

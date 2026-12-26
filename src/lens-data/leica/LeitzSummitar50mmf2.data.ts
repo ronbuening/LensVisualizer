@@ -35,7 +35,6 @@ const LENS_DATA = {
     patentYear: 1939,
     authors: [],
     assignees: ["Ernst Leitz GmbH"],
-    sdSource: "figure-measured",
   },
   elements: [
     {

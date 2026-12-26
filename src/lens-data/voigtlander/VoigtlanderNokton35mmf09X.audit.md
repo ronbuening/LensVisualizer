@@ -10,7 +10,7 @@ The production comparison uses [Cosina’s specifications](https://www.cosina.co
 
 Table 1 lists 18 refracting surfaces and two diaphragm planes. All radii, axial spacings, ten d-line indices and ten Abbe numbers agree with the table. The two cemented interfaces are surfaces 10 and 17. Table 2 gives three zero conic constants and eleven nonzero coefficients across 2A, 19A and 20A. Equation 1 uses a spherical base at K = 0.
 
-STO1 is a fixed diaphragm in the front tangent plane (¶0033). Its opening is unspecified, so the front rim represents it at zero separation from 2A.
+STO1 is a fixed diaphragm in the front tangent plane (¶0033). Its opening is unspecified, so the model clips rays at the curved face 2A and applies no separate limit in the tangent plane.
 
 STO2 is the aperture stop between surfaces 7 and 9. The 8.52 mm gap before it and the 6.12 mm gap after it reproduce Table 1. The final 14.88 mm is air.
 
@@ -83,7 +83,7 @@ For each example, the comparison allows a single axial drawing scale and origin.
 | Example | Vertices compared | RMS error (mm) | Largest error (mm) |
 | --- | ---: | ---: | ---: |
 | 1 | 18 | 0.36 | 0.75 |
-| 2 | 16 | 1.04 | 3.13 |
+| 2 | 16 | 1.04 | 3.12 |
 | 3 | 18 | 0.64 | 1.51 |
 
 Example 2 lacks the second positive singlet ahead of the stop. Example 3 ends with a biconvex element at the vertices. Example 1 has the negative rear meniscus visible in the production section.
@@ -102,4 +102,4 @@ The first rim estimates omitted the six flat lands. The curve ends and outer edg
 
 The production radii, actual clear openings and glass suppliers remain unknown. The 1.68893 / 31.16 pair has several catalog matches. The patent gives no near spacings or identification of the moving groups.
 
-The edge sagittal and tangential focus offsets depend on the reference ray. At the midpoint of the transmitted entrance interval they are +0.004 and −0.029 mm. Around the chief ray they are −0.020 and −0.006 mm, closer to the approximately −0.02 and 0 mm read from Fig. 2. The patent leaves the sampling convention open.
+At the printed half-field of 21.90°, the calculated sagittal and tangential focus offsets depend on the reference ray. At the midpoint of the transmitted entrance interval they are +0.004 and −0.029 mm. Around the chief ray they are −0.020 and −0.006 mm, closer to the approximately −0.02 and 0 mm read from Fig. 2. The patent leaves the sampling convention open.

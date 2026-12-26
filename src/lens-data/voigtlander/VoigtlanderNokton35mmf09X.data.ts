@@ -6,7 +6,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * NOKTON 35mm f/0.9. The patent gives 36.05 mm, f/0.92 and a 14.88 mm back
  * gap at infinity. The paraxial focus falls 0.00092 mm ahead of that plane.
  * The printed spacings put the iris at 21.16 mm. Its radius follows from f/0.92.
- * The front rim represents the fixed diaphragm whose opening is unspecified.
+ * The fixed diaphragm has no stated opening and is omitted from the trace.
  * Clear radii and flat lands are estimated from Cosina's drawing. Hf and Hr
  * are axial ray heights. The glass names are catalog equivalents. The patent
  * gives no near spacings or moving groups for the floating focus system.

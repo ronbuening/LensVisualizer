@@ -2,8 +2,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
  * CANON EF 24mm f/2.8 IS USM — JP 2020-190696 A, Numerical Example 3, pp. 17–18.
- * This is the closest published design. The 11-element master agrees closely with
- * Canon's block diagram. The patent identifies the master as L in Fig. 3 and ¶0046.
+ * The link is strong. The 11-element master agrees with Canon's block diagram
+ * to 0.12 mm RMS. The patent identifies the master as L in Fig. 3 and ¶0046.
  * Surfaces 1–21 form L. The separate three-element correction attachment Lat
  * (surfaces 22–27) is omitted. The 0.95 mm after surface 21 leads to that attachment.
  *
@@ -13,8 +13,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * spacing sum of 98.07 mm by 1.70 mm. The front principal plane and entrance
  * pupil positions differ by the same amount.
  *
- * Clear radii are half the printed effective diameters. The flat shoulders follow
- * Fig. 3. The printed stop diameter is 13.30 mm at surface 14, 2.70 mm behind
+ * Clear radii are half the printed effective diameters. The flat shoulders are inferred
+ * from Fig. 3. The printed stop diameter is 13.30 mm at surface 14, 2.70 mm behind
  * surface 13. The viewer derives a 6.494 mm radius from the paraxial pupil at f/2.91.
  * The 43.28 mm image circle uses twice the printed image height of 21.64 mm.
  *
@@ -233,12 +233,7 @@ const LENS_DATA = {
     },
     "21": {
       label: "D21 — back focus",
-      values: [
-        [
-          38.282009583341086, 38.8552095833, 39.4499095833, 40.0521095833, 40.7003095833, 41.3271095833, 41.9768095833,
-          42.6408095833, 43.3059095833, 43.9547095833, 44.3120095833,
-        ],
-      ],
+      values: [[38.282, 38.8552, 39.4499, 40.0521, 40.7003, 41.3271, 41.9768, 42.6408, 43.3059, 43.9547, 44.312]],
     },
   },
   aperture: { nominalFNumber: 2.91, fStops: [2.91, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 7, bladeRoundedness: 1 },

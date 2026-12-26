@@ -10,7 +10,7 @@
 **Title:** Attachment lens, lens apparatus and imaging apparatus using it \
 **Example details:** 数値実施例3, pp. 17–18, Figs. 3, 9, 10 and 14, Table 1
 
-The master lens in Numerical Example 3 is the **closest published design** for the Canon EF 24mm f/2.8 IS USM. The identification is strong. Canon introduced the lens in June 2012, nearly seven years before the filing. The patent describes a correction attachment and identifies the existing prime simply as L.
+The master lens in Numerical Example 3 is a strong match for the Canon EF 24mm f/2.8 IS USM. Canon introduced the lens in June 2012, nearly seven years before the filing. The patent describes a correction attachment and identifies the existing prime simply as L.
 
 1. Canon's block diagram and Fig. 3 show 11 elements in nine groups. Both place a cemented pair just before the stop and another behind the stabilising element. The last meniscus carries the sole asphere in the master.
 2. After matching the scale and axial origin of Canon's drawing, the front and rear vertices of the nine groups agree to 0.12 mm RMS. The largest difference is 0.24 mm. Every zoom setting compared in Examples 1 and 2 exceeds 4.7 mm RMS. Examples 4 and 5 reuse the same prime as Example 3 with different attachments (¶¶0051, 0057).
@@ -151,9 +151,18 @@ The inequalities govern the attachment, the assembled optics and the medium ahea
 | (3) | Back focus with attachment divided by back focus without it | 1.00 ≤ value < 1.30 | 1.00 | (3e) 1.00 ≤ value < 1.03 |
 | (4) | Refractive index of the external medium at the d line | 1.10 < value < 1.50 | 1.33 | — |
 
-Paragraphs 0048–0049 call for at least one of (1e)–(3e). The printed values meet all three. The calculated length-to-focal-length ratio is 0.00853. Condition (2) depends on the reference surface. On surface 27 of Lat, the maximum departure from the base conic in equation A divided by the diameter is 0.0468, which rounds to 0.05. The reference sphere through the vertex and clear rim specified in ¶0024 gives 0.00869. The printed value agrees with the conic calculation at the stated precision.
+Paragraphs 0029–0031 also give two sets of preferred limits. The printed values satisfy all four inequalities in each set.
 
-For condition (3), the distance from surface 21 to the combined image is 38.29 mm, including the attachment. Relative to the master's 38.282 mm back focus this gives 1.0002. Measuring from the last glass surface of each system as described in ¶0025 instead gives 17.95 / 38.282 ≈ 0.469. The common reference at surface 21 reproduces the table. Condition (4) concerns an optional protective window (¶0027). Figure 3 shows the prime and attachment in air.
+| Condition | Preferred (a) | More restrictive (b) |
+| --- | --- | --- |
+| (1) | 0.005 < value < 0.080 | 0.006 < value < 0.070 |
+| (2) | 0.05 ≤ value ≤ 0.20 | 0.05 ≤ value ≤ 0.15 |
+| (3) | 1.00 ≤ value < 1.28 | 1.00 ≤ value < 1.25 |
+| (4) | 1.20 < value < 1.40 | 1.30 < value < 1.35 |
+
+For Example 3, ¶¶0048–0049 recommend at least one of (1e)–(3e). The printed values meet all three. The calculated length-to-focal-length ratio is 0.00853. Condition (2) depends on the reference surface. On surface 27 of Lat, the maximum departure from the base conic in equation A divided by the diameter is 0.0468, which rounds to 0.05. Figure 16 and ¶0024 define departure along the normal to the sphere through the vertex and clear rim. On surface 27 the maximum normal departure is 0.26212 mm, or 0.00846 of the 31 mm diameter. The printed value agrees with the conic calculation at the stated precision.
+
+For condition (3), the distance from surface 21 to the combined image is 38.29 mm, including the attachment. Relative to the master's 38.282 mm back focus this gives 1.0002. Paragraph 0025 defines back focus as an air-equivalent distance from the last surface of the imaging optics, which ¶0068 identifies as L. The physical distance from surface 21 reproduces the table. Using the combined system’s back focus from surface 27 instead gives 17.95 / 38.282 ≈ 0.469. Condition (4) concerns an optional protective window (¶0027). Figure 3 shows the prime and attachment in air.
 
 ## Field and Aperture
 
@@ -161,7 +170,7 @@ The 21.64 mm image height on p. 18 gives a 43.28 mm circle. With the master alon
 
 The patent describes a change in the direction of field curvature between intermediate and outer image heights (¶0047). Figure 14 compares the centre and 15 mm field at 30 line pairs/mm. The patent reports that Lat reduces the sagittal focus difference from −0.05 mm to zero (¶0050).
 
-The printed stop diameter is 13.30 mm. Tracing the axial marginal ray through that opening gives f/2.911. The viewer derives its opening from the paraxial pupil at f/2.91, giving a radius of 6.494 mm. At the full-frame corner, rays filling about 36.6% of the iris reach the image.
+The printed stop diameter is 13.30 mm. The stop alone gives f/2.911 by real-ray tracing. With the printed clear diameters, surface 12 limits the axial beam to f/2.912. The viewer derives its opening from the paraxial pupil at f/2.91, giving a radius of 6.494 mm. At the full-frame corner, rays filling about 36.6% of the iris reach the image.
 
 ## Sources
 

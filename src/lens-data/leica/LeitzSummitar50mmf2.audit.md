@@ -29,14 +29,14 @@ The group focal lengths from front to rear are +71.38, −129.68, −1,496.78 an
 
 At 25° the chief ray reaches 23.611 mm image height. The 21.65 mm full-frame corner is reached at 23.19° at infinity, 22.67° at the intermediate setting and 22.17° at 1 m. The axial bundle and corner chief ray clear all surfaces at each setting. At infinity the full-frame coverage is 100% and 41.1% of the iris area passes rays at the corner. The lower extreme ray is unavailable there.
 
-The page 2 Seidel sums provide a separate check in the patent’s original units. The auxiliary ray starts at zero height and unit slope at the first vertex. It crosses the diaphragm plane at height 1.689, so the coefficients alone cannot establish the iris position.
+The page 2 Seidel sums provide a separate check in the patent’s original units. The calculation uses an auxiliary ray with zero height and unit slope at the first vertex. It crosses the diaphragm plane at a calculated height of 0.299601 in the patent’s units. The printed air-space split establishes the iris position independently of the coefficients.
 
 | Sum | A | B | Γ | P | Δ |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Printed | 0.3157 | 0.1395 | 0.0273 | 0.2825 | −0.0030 |
 | Calculated | 0.322944 | 0.146299 | 0.030730 | 0.282549 | −0.001888 |
 
-The largest individual difference is 0.007919 in A at surface 7. Varying the inputs within half a last printed digit spans each coefficient and sum individually. The ranges allow for rounding but do not establish a single set of unrounded values.
+The largest individual difference is 0.007919 in A at surface 7. When the inputs vary by up to half a unit in the last printed digit, the calculated range for each coefficient and sum overlaps the rounding interval of its printed value. The ranges allow for rounding but do not establish a single set of unrounded values.
 
 ## Values Not Printed in the Patent
 
@@ -61,19 +61,19 @@ All focus distances are calculated for whole-lens movement. The object distance 
 | 0.525 | 1.90476 m | 35.5733 | −0.0000028 |
 | 1 | 1 m | 36.9605 | +0.0000266 |
 
-The maximum absolute residual between settings is 0.01802 mm. The patent gives no finite conjugates. At 1 m the calculated magnification is −0.0554×.
+The maximum absolute residual between settings is 0.018013 mm. The patent gives no finite conjugates. At 1 m the calculated magnification is −0.0554×.
 
 ## Product Identification
 
 The association with the Summitar is strong in construction. [Leitz’s booklet](https://www.cameramanuals.org/booklets/leica_lenses_1953.pdf#page=12) describes the 50 mm f/2 Gauss design with a split front component and quotes 45°. [Summilux](https://www.summilux.net/materiel/Leica-Summitar-50) gives seven elements in four groups. [The Leica Society history](https://leicasociety.uk/2025/07/03/development-of-leica-f2/) names DE 685,572 in note 8. The patent itself gives no trade name.
 
-The photograph of Leitz’s leaflet *The Summitar* shows three cemented pairs and a rear singlet. The eleven vertices give an axial root-mean-square deviation of 0.37 mm. The transverse deviation is 1.89 mm and the two fitted scales differ by about 48%. Perspective prevents a dimensional identification.
+The panel headed [*The Summitar*](https://mwclassic.com/wp-content/uploads/2024/11/mwclassiccameras-20241108-300.jpg) in Leitz’s [*Summicron f/2 5 cm* foldout](https://mwclassic.com/wp-content/uploads/2024/11/mwclassiccameras-20241108-299.jpg) shows three cemented pairs and a rear singlet. The eleven vertices give an axial root-mean-square deviation of 0.37 mm. The transverse deviation is 1.89 mm and the two fitted scales differ by about 48%. Perspective prevents a dimensional identification.
 
-The [DG77 history](https://dg77.net/photo/leicaM39/summitar.htm) records the 1939 introduction, collapsible M39 mount, 1 m minimum focus, type L filters and early ten-blade iris. The [Taiwan Digital Archives](https://catalog.digitalarchives.tw/item/00/31/61/df.html) records the early scale ending at f/12.5. Later versions reached f/16 and eventually used six blades.
+The [DG77 history](https://dg77.net/photo/leicaM39/summitar.htm) records the 1939 introduction, collapsible M39 mount, 1 m minimum focus, type L filters and early ten-blade iris. [Johnny Martyr’s Summitar review](https://johnnymartyr.wordpress.com/2017/09/29/leitz-5cm-f2-summitar/) lists the early scale ending at f/12.5. Later versions reached f/16 and eventually used six blades.
 
 ## Corrections, 2026-12-26
 
-The first transcription omitted the seven Abbe numbers. The restored values for L1–L7 are 55.4, 32.2, 47.2, 35.9, 42.8, 60.3 and 56.7. The patent’s approximate 50° field was also used as a tracing limit. The full-frame format now determines the field, with the patent angle retained for comparison.
+The first transcription omitted the seven Abbe numbers. The restored values for L1–L7 are 55.4, 32.2, 47.2, 35.9, 42.8, 60.3 and 56.7. The first transcription specified a 43.28 mm image circle without a published diameter. The model uses the full-frame diagonal for coverage and the patent’s approximate 50° field for comparison.
 
 ## Remaining Questions
 
