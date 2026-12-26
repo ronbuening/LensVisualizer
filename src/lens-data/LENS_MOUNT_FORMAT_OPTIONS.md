@@ -24,6 +24,7 @@ while the catalog is being backfilled, but when present it must be a non-empty a
 | `agfa-ambiflex` | Agfa Ambiflex / Agfaflex | Interchangeable-lens fitting of the Agfa Ambiflex (US Agfaflex) leaf-shutter 35 mm SLRs, from about 1960. |
 | `alpa` | ALPA (35 mm SLR) | The proprietary bayonet of the Swiss ALPA 35 mm SLR system. |
 | `argus-c` | Argus C-series | The geared screw mount of the Argus C2/C3 and later C-series rangefinders; usually pairs with `135-full-frame`. |
+| `arri-bayonet` | ARRI Bayonet | The ARRIFLEX bayonet of 1965, between ARRI Standard and PL; pairs with `16mm-cinema` or `35mm-cinema`. |
 | `arri-pl` | ARRI PL | The Positive Lock cinema mount used by ARRI and many other camera makers. |
 | `arri-standard` | ARRI Standard | The original cylindrical ARRIFLEX lens mount used before ARRI Bayonet and PL. |
 | `c-mount` | C-mount | The one-inch, 32-thread-per-inch screw mount used across cine and imaging systems. |
@@ -60,6 +61,7 @@ while the catalog is being backfilled, but when present it must be a non-empty a
 | `fuji-gx680` | Fuji GX680 | Fuji GX680 medium-format SLR mount; usually pairs with `6x8`. |
 | `fujifilm-g` | Fujifilm G | Fujifilm G/GFX digital medium-format mount. |
 | `fujifilm-x` | Fujifilm X | Fujifilm X APS-C mirrorless mount. |
+| `hasselblad-f-1600` | Hasselblad 1600F / 1000F | Mount of the focal-plane-shutter 1600F and 1000F, not interchangeable with `hasselblad-v`; usually pairs with `6x6`. |
 | `hasselblad-h` | Hasselblad H | Hasselblad H-system medium-format mount; usually pairs with `645`. |
 | `hasselblad-v` | Hasselblad V | Hasselblad V-system medium-format mount; usually pairs with `6x6`. |
 | `hasselblad-xcd` | Hasselblad XCD | Hasselblad X-system digital medium-format mount; usually pairs with `44x33`. |

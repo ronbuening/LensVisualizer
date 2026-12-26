@@ -51,6 +51,13 @@ export const MOUNT_DETAILS: Record<LensMountId, MountDetails> = {
     description:
       "Argus kept one interchangeable-lens screw mount, roughly 33 mm across, through the whole C-series. From the C2 onward the lens focusing mount carries a gear that meshes with the camera's rangefinder, so a lens has to be screwed in with its gear engaged. Lenses other than the 50 mm Cintar needed an accessory viewfinder.\n\nThe accessory range was mostly German: Enna-Werk of Munich made the Sandmar 35 mm f/4.5 and Tele-Sandmar 100 mm f/4.5, sold in the United States through Geiss-America, and smaller runs came from Bausch & Lomb and other suppliers. The thread does not fit Leica, M42 or other common screw mounts.",
   },
+  "arri-bayonet": {
+    era: "ARRIFLEX 16 mm and 35 mm cameras, from 1965 until PL began to replace it around 1980",
+    formatNotes: "16 mm and 35 mm cinema",
+    summary: "The bayonet that followed the ARRI Standard mount on ARRIFLEX cameras and came before PL.",
+    description:
+      "ARRI introduced the stainless-steel bayonet with the ARRIFLEX 16BL in 1965. It keeps the flange distance and diameter of the older aluminium Standard mount but locks the lens more firmly: two tabs on the camera engage wings on the lens. Bayonet cameras therefore accept Standard lenses, while Standard-mount cameras cannot take Bayonet lenses.\n\nThe two mounts were sold side by side for years: ARRI's 1973 price list offers the same Zeiss Vario-Sonnar 10-100mm in Bayonet, Standard and C-mount versions. The larger PL mount began to replace the bayonet around 1980, and older ARRI lenses do not fit it directly.",
+  },
   "arri-pl": {
     era: "Professional cinema mount",
     formatNotes: "Cinema film and digital; lens coverage varies",
@@ -328,8 +335,15 @@ export const MOUNT_DETAILS: Record<LensMountId, MountDetails> = {
     description:
       "The Hasselblad H mount replaced the classic V-system square-format architecture with a modern autofocus 645 platform. It brought electronic control, modular film and digital backs, and central-shutter HC lenses into a system aimed at studio, portrait, fashion, and commercial work. The body shape and control logic feel closer to a contemporary professional camera than to the older cube-like V bodies.\n\nHC lenses serve the broad H-system film and digital lineage, while HCD lenses are more digital-optimized and in some cases matched to smaller sensor coverage or digital lens correction. Both families keep the H-system emphasis on leaf-shutter operation, high flash-sync speeds, and close integration between lens, body, and back. That integration matters in the catalog because the lens is not just a passive optical prescription; it is part of an exposure and digital-capture workflow.\n\nOptically, H-system lenses sit between traditional medium-format SLR design and modern digital correction. They must cover a large image area, maintain high uniformity for high-resolution backs, and fit a professional modular camera system where reliability and repeatability matter as much as compactness.",
   },
+  "hasselblad-f-1600": {
+    era: "Hasselblad 1600F and 1000F focal-plane-shutter cameras, 1948 to 1957",
+    formatNotes: "6x6 medium format",
+    summary: "The lens mount of the first Hasselblad cameras, the focal-plane-shutter 1600F and 1000F.",
+    description:
+      "The 1600F and the 1000F that followed it carried a focal-plane shutter in the body, so their lenses are barrel lenses with a diaphragm and no shutter. The Kodak Ektar 80mm f/2.8 was the first standard lens, followed by a Zeiss Tessar.\n\nThe mount differs from the one introduced with the leaf-shutter 500C in 1957, and lenses do not interchange between the two systems. The catalog therefore keeps these lenses apart from the Hasselblad V mount.",
+  },
   "hasselblad-v": {
-    era: "Hasselblad V-system medium-format mount, 1940s-2000s",
+    era: "Hasselblad V-system medium-format mount, 1957-2000s",
     formatNotes: "Primarily 6x6 medium format, with digital-back use",
     summary:
       "Hasselblad's classic modular 6x6 SLR mount, associated with 500-series bodies and Zeiss leaf-shutter lenses.",
