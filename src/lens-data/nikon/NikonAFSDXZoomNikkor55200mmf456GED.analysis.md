@@ -1,19 +1,161 @@
-# Nikon AF-S DX Zoom-Nikkor 55–200 ED (2005) — E5 fixed-wide reference
+# NIKON AF-S DX ZOOM-NIKKOR 55-200mm f/4-5.6 G ED
 
-Qualified scope is a provisional, literal-source, d-line infinity reconstruction at the signed wide station only. It is not a continuous zoom, finite-focus model, or exact retail prescription. The immutable source numerical design is US7274519B2 Example5 Table5 (applicationUS20060245079A1), associated by Photons to Photos with the original2005 non-VR13/9 twoED lens. Native EFL56.512289mm and nominal design F4.12 are retained rather than forced to retail55mm/F4. Native image circle28.4mm is NikonDX. The Builder exposes no zoom, a disabled infinity focus, and a single aperture. No VC, spectral dispersion, blade-shape or near-focus claim is made.
+## Patent Reference and Design Identification
 
-The current main model with a similar filename is the2015VRII, WO2015141574A1 E2, oneED and a distinct prescription. Fresh main3ba6082f607c2fb3ce5cf67c9c6c08725399eae9 and all39 PR heads remained unchanged.1395main data files and126 fully read changed PR data bodies contain no target publication/radius fingerprint.372 readable historical archives/83218members/25034native entries were inspected; no prior target native formula was found. One pre-existing oldPentaxfisheye file was not a valid ZIP and is explicitly listed as an uninspected limitation; it was not retried. Only this candidate's previous diagnostic contains the target citation.
+**Patent:** US 7,274,519 B2, _Zoom lens system_\
+**Inventors:** Hiroshi Yamamoto, Keiko Mizuguchi\
+**Assignee:** Nikon Corporation\
+**Filed:** March 28, 2006, as US 11/390,282, with Japanese priority of March 30, 2005\
+**Published:** November 2, 2006, as US 2006/0245079 A1. The US grant appeared on September 25, 2007.\
+**Example details:** Table 5, columns 14–15, Figure 9 and Figures 10A–C.
 
-Primary numerical evidence consists of unchanged original publisher page images of the examined grant: PDFpages18–19(Table5),10(Fig9),11(Fig10). Full21page raw PDF bytes were unavailable after ordinary requests failed; no denied route was retried. Original OEM April2005 product2156 sheet page images and2006Nikkor catalog page6/printed10 independently establish the precise production designation,13/9,twoED and the section. Tiny-section manual registration uses only powered endpoints for scale;14 interior merged picks give0.385px RMS at the wide pose versus13.318/15.967px at mid/tele. This was source-informed, not blinded metrology or a demonstration of exact manufactured numbers; pixel uncertainty is approximately1.5px. The PtP embodiment allocation remains secondary and provisional.
+Example 5 is a strong match for Nikon’s original 2005 DX telephoto zoom without vibration reduction. Nikon announced the lens in April for worldwide release in June 2005. The patent describes the optical system without naming the product. Three comparisons support the identification.
 
-Every signed radius, spacing and d-line index is unchanged. No glass fitting, aspheric reinterpretation, omitted powered surface, added sensor stack or focus-plane correction was used. The thirteen media include the four true cemented pairs and two low-index ED elements. Signed last-surface image distance41.04mm is preserved, even though the rounded numerical data give a Gaussian BFL40.982072mm: signed-plane paraxial residual−57.928µm. Literal powered track81.9mm and total122.94mm agree with rounded source122.9mm. Mid/tele literal residuals−5.332/+70.898µm are controls, not qualified states.
+1. **Construction.** Nikon lists 13 elements in nine air-separated groups, including two ED elements. Figure 9 has the same count and four cemented pairs. Nikon’s section highlights the positive member of the front pair and the first element behind the stop. Both have νd = 82.6 in Table 5. The other four examples each have 12 elements. [Nikon specifications](https://www.nikonusa.com/fileuploads/pdfs/2156_specs.pdf) · [Nikon section](https://www.nikonusa.com/fileuploads/pdfs/Nikkor%20lens%20Broch_061017.pdf#page=6)
+2. **Layout.** Across 15 corresponding positions in Nikon’s small 2006 brochure drawing, Example 5 differs by 0.50 mm RMS along the axis. The next closest match, Example 1, differs by 2.00 mm RMS. The long air space ahead of the last three elements is particularly useful for distinguishing the examples. [Nikon brochure, p. 10](https://www.nikonusa.com/fileuploads/pdfs/Nikkor%20lens%20Broch_061017.pdf#page=6)
+3. **Range.** The patent gives 56.60–194.00 mm at f/4.12–5.77 and full angles of 28.9° and 8.32°. Nikon specifies 55–200 mm at f/4–5.6 and DX angles of 28°50′ and 8°. The design and product figures are close, with the largest focal-length difference at telephoto. [Table 5](https://patents.google.com/patent/US7274519B2/en) · [Nikon specifications](https://www.nikonusa.com/fileuploads/pdfs/2156_specs.pdf)
 
-Original Figure10 plots start the paraxial d-line SA at zero. Comparing signed-plane ray focus directly with that Gaussian-origin graph creates a spurious common defocus discrepancy. SOURCE_CURVE_COMPARISON.json reports both quantities without changing the canonical plane. d-line traces are distinguished from neighboring g-line curves. Wide relative-Gaussian S/T is+0.02347/+0.25455mm versus approximate source+0.0256/+0.2564mm, with approximately0.025mm graphical readout uncertainty. Wide relative marginalSA−0.10335mm versus sourceapproximately−0.10±0.04mm, and distortion−0.4983% versus sourceapproximately−0.5±0.15percentage point. Mid/tele relativeS/T controls similarly follow the source within graphic resolution. Axial curve diagnostics use plottedF4.11 while the canonical model keeps tableF4.12; this0.01 source discrepancy is explicit. There is no claimed chromatic or measured productionMTF parity. Native physical iris radius is9.900162mm; independent exact axial marginal entrance radius6.803738mm gives an EFL/ray-diameter diagnostic f/4.15303. This is disclosed separately from the source nominal paraxial F4.12; neither is forced to retail F4. Read-only rounding sensitivity is archived as context, not a fitted correction or an acceptance waiver.
+Nikon’s 2007 AF-S DX VR Zoom-Nikkor 55–200mm added vibration reduction and internal focusing. [Nikon’s 2007 announcement](https://www.nikonusa.com/press-room/nikon-introduces-the-affordab)
 
-No clear radii are signed. Other rim estimates come from originalFig9; the initial10mm estimate for the rearG2 singlet was physically impossible: facingR+42.35/R−26.08 in signed3mm air have negative edge clearance−0.19093mm at10mm. The zero-gap limit is9.705012mm. The inferred L6 clear-radius hypothesis9.55mm is within the undimensioned figure's approximate9.8±0.4mm range, below that physical limit and above the exact tele axial envelope8.957mm. It leaves0.09776mm air clearance and uses the previously authorized maximum97%gap-sag allowance(actual96.7414%). Every signed geometry value and the other rim estimates remain unchanged. This is uncertain optical clear radius, not exact glass-blank diameter, bevel or factory aperture. All three diagnostic anchors validate with zero render trim; only wide has full qualification. A separately tested9.4mm L6 control gives exactly identical dense-ray outcomes,D80 and all tested reference-line MTF values, so the adopted radius did not force optical passage/performance. No known signed radius was trimmed. The parent-supplied repair-manual lead has uncalibrated rings/sheets, not numeric clear apertures; it was not used to assign an exact diameter, and collimatorFFD tolerances were not equated with opticalBFL.
+The retractable 2015 NIKON AF-S DX NIKKOR 55-200mm f/4-5.6 G ED VR II has one ED element and its own page based on WO 2015/141574 A1, Example 2. [Nikon’s 2015 announcement](https://www.nikon.com/company/news/2015/0106_lens_03/)
 
-Native dense passage sampled2574rays across13fields to14.2mm radius.2395accepted rays independently replayed with maximum position error8.53e−14mm and direction error1.81e−15. All179 rejected rays are explained by first physical clear-cap crossings; no intersection,TIR,unresolved or unexplained rejection exists. These are sample counts, not calibrated relative illumination. The outer field has146/198sample rays transmitted with estimated physical vignetting, not a full-pupil throughput guarantee.
+## Optical Architecture
 
-Reference587.5618nm diffractionMTF at the retained signed plane converged through40lp/mm for fields0/.5/.75/1 at64grid, maximum refinement delta0.008006. Each field has zero failed/unaimed rays, zero unknown flux and supported reference spectrum. No focus optimization was applied. The model's axialMTF at30lp/mm is onlyabout0.0074 at this source plane, with oscillatory through-frequency behavior; it must not be presented as measured or optimized retail sharpness. RawMTF values, source aberrations and the fixed-plane limitation are preserved for review.
+Three groups move during zooming. G1 is positive, G2 negative and G3 positive. Their calculated focal lengths are +92.81, −22.33 and +25.67 mm. Each group contains several elements, and G3 carries the aperture stop. The nine groups in Nikon’s specification count the separate glass assemblies within these three moving groups.
 
-Strict TypeScript passed. ExportedTS/JSON have exact semantic identity, and the final canonical surfaces/elements/checks/aperture exactly match the QA fixture. Same-revision scoped regressions passed79/79 tests in two files. Actual Desktop1440 andCompact390 Builder import, exactJSONexport and reload cycles passed with no alerts, no zoom and disabled finite-focus control; screenshots and exported bytes are retained. Production repository, PRs, user-delivered30-modelZIP and public files were not changed. This checkpoint is private and Group34+ delivery remains held.
+The front group collects the beam and provides focus adjustment. The negative variator changes the magnification of the front group’s image. The rear group brings the beam to the fixed image plane. At the long end, the first vertex is 158.98 mm from that plane, about 82% of the focal length.
+
+The small net displacement of G2 conceals a reversal. From wide to middle it moves 2.34 mm toward the image. From middle to telephoto it travels 3.68 mm toward the subject. G1 and G3 advance toward the subject throughout, by 36.04 and 17.84 mm respectively. As a result, the space before G2 opens while the space behind it closes. [Example 5 and Table 5](https://patents.google.com/patent/US7274519B2/en)
+
+| Infinity setting | Focal length | G1 to G2, d5 | G2 to stop, d10 | Back focus |
+| --- | ---: | ---: | ---: | ---: |
+| Wide | 56.60 mm | 3.6 mm | 18.0 mm | 41.04 mm |
+| Middle | 134.90 mm | 33.0 mm | 7.1 mm | 49.60 mm |
+| Telephoto | 194.00 mm | 38.3 mm | 1.5 mm | 58.88 mm |
+
+These three rows come from Table 5. The other 18 zoom settings are calculated. Between successive printed settings, the model interpolates d10, back focus and f-number, then solves d5 for paraxial focus at infinity. The printed rows retain their back focus. The small offsets between the paraxial focus and the printed plane are given in the audit.
+
+## Element-by-Element Analysis
+
+The focal lengths below are calculated for each element alone in air at the d line. The roles follow from the shapes, powers and positions in Example 5. Glass names identify catalog equivalents.
+
+### L1 and L2 — Positive front doublet
+
+**L1, negative meniscus.** nd = 1.8340, νd = 37.2. Glass: LASFN14 (Sumita). f = −102.81 mm.\
+**L2, biconvex positive.** nd = 1.4978, νd = 82.6. Glass: J-FKH1 (Hikari), ED equivalent. f = +66.94 mm.
+
+The shallow front face of L1 and the more curved cemented interface give the first element negative power. L2 supplies the stronger positive power with much lower dispersion. Together they form a weak positive component of +186.26 mm. The patent calls these two elements L11 and L12.
+
+### L3 — Positive meniscus
+
+nd = 1.5168, νd = 64.1. Glass: J-BK7A (Hikari). f = +186.36 mm.
+
+The singlet sits just 0.1 mm behind the doublet. It supplies nearly half the power of G1. Its two radii set the bending ratio in condition (6), while its Abbe number enters the average in condition (5). The patent calls it L13.
+
+### L4 and L5 — Negative variator doublet
+
+**L4, positive meniscus.** nd = 1.8467, νd = 23.8. Glass: J-SF03 (Hikari). f = +35.05 mm.\
+**L5, biconcave negative.** nd = 1.6516, νd = 58.5. Glass: N-LAK7 (Schott). f = −24.17 mm.
+
+L4 presents its more strongly convex face toward the image. At the shared surface the index falls from 1.8467 to 1.6516. The high dispersion of L4 offsets some of the color introduced by the stronger negative L5. The pair has a focal length of −77.31 mm.
+
+### L6 — Biconcave negative
+
+nd = 1.7725, νd = 49.6. Glass: J-LASF016 (Hikari). f = −32.84 mm.
+
+The front face supplies almost all the power of this last element in G2. Its rear radius of 946.20 mm is nearly flat. As the zoom approaches telephoto, this face comes within 1.5 mm of the stop.
+
+### L7 — Biconvex positive
+
+nd = 1.4978, νd = 82.6. Glass: J-FKH1 (Hikari), ED equivalent. f = +73.18 mm.
+
+L7 starts the positive rear group just 1.5 mm behind the iris. It turns the diverging beam from G2 toward convergence using the same low-dispersion glass pair as L2. The chief ray stays close to the axis here because it passes through the center of the nearby stop.
+
+### L8 and L9 — Weak negative doublet
+
+**L8, biconvex positive.** nd = 1.6030, νd = 65.5. Glass: unmatched. f = +26.44 mm.\
+**L9, biconcave negative.** nd = 1.8038, νd = 33.9. Glass: E-LAFH2 (Hikari). f = −24.26 mm.
+
+The two strong powers almost cancel. The cemented assembly has a focal length of about −1196 mm. The large difference in dispersion still gives the pair leverage over color despite its small net power.
+
+### L10 — Positive meniscus
+
+nd = 1.6180, νd = 63.4. Glass: PCD4 (Hoya). f = +42.89 mm.
+
+The front surface does most of the bending. L10 directs the beam across a 16.5 mm air space to the rear doublet. This gap stays constant throughout zooming and focusing.
+
+### L11 and L12 — Positive rear doublet
+
+**L11, negative meniscus.** nd = 1.8348, νd = 42.7. Glass: J-LASF05 (Hikari). f = −29.84 mm.\
+**L12, biconvex positive.** nd = 1.6200, νd = 36.2. Glass: unmatched. f = +16.51 mm.
+
+The steepest surface in the lens is the shared face at +12.93 mm radius. L12 dominates the doublet’s power, giving the pair a focal length of +36.45 mm. The negative meniscus moderates the convergence before the final singlet.
+
+### L13 — Biconcave negative
+
+nd = 1.7880, νd = 47.4. Glass: S-LAH64 (Ohara). f = −22.02 mm.
+
+The strongly concave front face reduces the convergence of the beam leaving the rear doublet. The almost plane rear face contributes little power. This negative element helps leave room behind the lens for the camera’s mirror.
+
+## Glass Identification and Chromatic Correction
+
+Table 5 supplies d-line indices and Abbe numbers. Eleven elements match catalog entries at the printed precision. The two unmatched pairs retain their printed values and use an Abbe-based dispersion estimate. The catalog equivalents provide wavelength-dependent curves for the other elements. The patent leaves the suppliers open.
+
+| Catalog equivalent | Elements | nd | νd |
+| --- | --- | ---: | ---: |
+| Sumita LASFN14 | L1 | 1.8340 | 37.2 |
+| Hikari J-FKH1 | L2, L7 | 1.4978 | 82.6 |
+| Hikari J-BK7A | L3 | 1.5168 | 64.1 |
+| Hikari J-SF03 | L4 | 1.8467 | 23.8 |
+| Schott N-LAK7 | L5 | 1.6516 | 58.5 |
+| Hikari J-LASF016 | L6 | 1.7725 | 49.6 |
+| Unmatched | L8 | 1.6030 | 65.5 |
+| Hikari E-LAFH2 | L9 | 1.8038 | 33.9 |
+| Hoya PCD4 | L10 | 1.6180 | 63.4 |
+| Hikari J-LASF05 | L11 | 1.8348 | 42.7 |
+| Unmatched | L12 | 1.6200 | 36.2 |
+| Ohara S-LAH64 | L13 | 1.7880 | 47.4 |
+
+The patent recommends anomalous dispersion in at least one of G1’s positive elements to help limit lateral color at telephoto. The ED assignments to L2 and L7 follow from the two highlighted positions in Nikon’s drawing and their unusually high Abbe numbers. The same glass pair thus serves two different roles, one in the moving front doublet and one behind the stop. [Patent, discussion of condition (5)](https://patents.google.com/patent/US7274519B2/en) · [Nikon optical section](https://www.nikonusa.com/fileuploads/pdfs/Nikkor%20lens%20Broch_061017.pdf#page=6)
+
+## Focus Mechanism and Diaphragm
+
+Example 5 specifies that the entire first group advances toward the subject as the lens focuses closer. At any given zoom setting, G2, G3 and the iris stay in place. Only d5 changes. Nikon specifies a compact Silent Wave Motor for autofocus and a minimum distance of 0.95 m. [Example 5](https://patents.google.com/patent/US7274519B2/en) · [Nikon specifications](https://www.nikonusa.com/fileuploads/pdfs/2156_specs.pdf)
+
+The patent gives no finite-distance spacings. The model calculates travel at 24 finite distances for each zoom setting, using the distance from subject to image plane. At the nearest setting the calculated magnification reaches 0.281× at telephoto, close to Nikon’s 1:3.5 (0.286×).
+
+| Setting | G1 travel to 0.95 m | d5 at 0.95 m | Magnification magnitude |
+| --- | ---: | ---: | ---: |
+| Wide | 11.700 mm | 15.300 mm | 0.0777× |
+| Middle | 12.324 mm | 45.324 mm | 0.1930× |
+| Telephoto | 12.507 mm | 50.807 mm | 0.2814× |
+
+The stop is surface 11. Its calculated radius changes from 9.900 mm at wide to 9.204 mm at middle and 9.160 mm at telephoto. Nikon specifies nine rounded blades, a smallest aperture of f/22 at wide and f/32 at telephoto, and a 52 mm filter thread. [Nikon specifications](https://www.nikonusa.com/fileuploads/pdfs/2156_specs.pdf)
+
+The clear radii estimated from Figure 9 admit the full on-axis beam at infinity. At 0.95 m and telephoto, the front group clips the outer part of the beam. About 93.2% of the sampled iris area then transmits on axis and 52.7% at the APS-C corner. The drawing’s precision limits these estimates.
+
+## Conditional Expressions
+
+The patent uses the wide-end focal length $f_w$, the focal length $f_1$ of G1, and the zoom ratio $Z$. The travel $X_i$ measures the change in position of group $i$ from wide to telephoto, positive toward the subject. $TL$ is the wide-end distance from the first vertex to the image plane. The radii $r_1$ and $r_2$ in (6) refer to the front and rear faces of L3, surfaces 4 and 5.
+
+| Condition | Patent limits | Table 5 | From the prescription |
+| --- | --- | ---: | ---: |
+| (1) | $1.58 < f_1/f_w < 2.80$ | 1.63 | 1.6397 |
+| (2) | $0.00 < \lvert X_2/X_1\rvert < 0.15$ | 0.04 | 0.0372 |
+| (3) | $0.021 < Z/TL < 0.050$ (mm⁻¹) | 0.0279 | 0.02788 |
+| (4) | $3.0 < \lvert X_3/Z\rvert < 9.5$ (mm) | 5.21 | 5.2049 |
+| (5) | $65 < (\nu_2+\nu_3)/2 < 83$ | 73.37 | 73.35 |
+| (6) | $2.0 < (r_2+r_1)/(r_2-r_1) < 5.0$ | 3.62 | 3.6149 |
+
+All six values meet the limits. The calculation uses the traced focal lengths for (1), the printed focal-length ratio of 194.00/56.60 for (3) and (4), and the summed length of 122.94 mm for (3). The printed Abbe numbers give 73.35 directly. The small differences have little effect on the comparisons with the limits.
+
+The first four conditions balance the space needed for zoom travel against the overall length. The last two constrain the dispersion of G1’s positive lenses and the shape of its singlet. Condition (2) measures the net travel of G2, so its small value is compatible with a change of direction at the middle setting. [Patent, description of the preferred embodiments](https://patents.google.com/patent/US7274519B2/en)
+
+## Sources
+
+- [US 7,274,519 B2, Example 5, Table 5 and Figures 9–10](https://patents.google.com/patent/US7274519B2/en)
+- [Nikon, product 2156, April 2005 specification sheet](https://www.nikonusa.com/fileuploads/pdfs/2156_specs.pdf)
+- [Nikon, 2006 Nikkor lens brochure, printed p. 10, optical section](https://www.nikonusa.com/fileuploads/pdfs/Nikkor%20lens%20Broch_061017.pdf#page=6)
+- [Nikon’s April 2005 announcement and June release schedule, reproduced by DPReview](https://www.dpreview.com/articles/9060189251/nikondxlenses/)
+- [DPReview, Nikon F (DX) mount and product details](https://www.dpreview.com/products/nikon/lenses/nikon_55-200_4-5p6g_dx/)
+- [Nikon, March 2007 VR announcement](https://www.nikonusa.com/press-room/nikon-introduces-the-affordab) · [Nikon, January 2015 VR II announcement](https://www.nikon.com/company/news/2015/0106_lens_03/)
