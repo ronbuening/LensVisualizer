@@ -1125,13 +1125,17 @@ Each station:
 - **Station `closeFocusM` and `farFocusM`** keep zoom-dependent conjugates where a source publishes different object
   distances at its zoom stations (for example states at about constant magnification). Distances between stations
   interpolate in the same zoom coordinate. Source-derived endpoints are identified as calculated in the analysis.
-  Zoom-change focus remapping and comparison focus mapping use the current zoom endpoints.
-- **Focus labels** (the focus readout and breathing) are anchored at the authored rows: each row
-  (station × focus state) reads its own paraxial in-focus object-to-image distance, and the label interpolates
-  inverse distance between rows. Row 0 reads infinity unless `focus.range` is present, in which case it reads the
-  modeled far or fixed distance. Patent-station buttons for source-certified conjugates show the source's own
-  distance or the one solved from its magnification. Summary solves the current geometry directly on finite-only
-  lenses and uses the focus label distance on lenses that reach infinity.
+  Zoom changes and comparison mode keep the labelled distance (next item); these authored values take over only where a
+  lens has no modeled distance, and they decide whether the close end of the slider stays put when the zoom changes.
+- **Focus labels** (the focus readout and breathing) report where the lens state at the current slider position is
+  paraxially in focus, as an object-to-image distance. Each authored row (station × focus state) reads its own distance.
+  Between rows the label solves the interpolated gaps, so it follows the model rather than a rule for the distance: extra
+  keyframes are needed to shape the travel, not to correct the readout. Between zoom stations it interpolates the inverse
+  distances of the two bracketing stations. Row 0 reads infinity unless `focus.range` is present, in which case it reads
+  the modeled far or fixed distance. A residual the source's rounding leaves in the infinity row is removed from the
+  label there and fades out by the first near row. Patent-station buttons for source-certified conjugates show the
+  source's own distance or the one solved from its magnification. Summary solves the current geometry directly on
+  finite-only lenses and uses the focus label distance on lenses that reach infinity.
 - **Station labels** are compiled into the runtime lens (`L.zoomLabels`). Nothing displays them today; the zoom
   slider shows the station focal lengths.
 - **Computed by `buildLens`**, per station: the EFL (`zoomEFLs`), entrance-pupil semi-diameter (`zoomEPs`),
@@ -1162,7 +1166,9 @@ focus: {
   prescription traced easel-to-negative, the easel is the object plane and the negative is the image plane. Record
   the orientation in `focus.description`.
 - Place a source distance `D` at the slider coordinate `t` that satisfies `1/D = (1 - t)/far + t/close`. For a
-  60–30 cm range, mid-travel is 40 cm. With infinity as the far end, this gives `t = closeFocusM / distanceM`.
+  60–30 cm range, a 40 cm keyframe goes at mid-travel. With infinity as the far end, this gives
+  `t = closeFocusM / distanceM`. This only spaces the keyframes: between them the focus label reads the distance the
+  interpolated gaps focus at.
   Gap thicknesses between keyframes are interpolated piecewise-linearly. Intermediate slider positions are modeled
   interpolations of the authored mechanical states.
 - For a prime or zoom with three or more published focus states, add the keyframes and keep every published spacing

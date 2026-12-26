@@ -139,8 +139,9 @@ describe("useComparisonDisplayValues", () => {
 
     working.mockClear();
     rerender({ zoom: 0.5, aperture: 0.5 });
-    expect(efl).toHaveBeenCalledExactlyOnceWith(0.5, 0.5, LA);
-    expect(working).toHaveBeenCalledExactlyOnceWith(expect.any(Number), 0.5, 0.5, LA);
+    const { focusA } = computeFocusPair(0.5, LA, LB, 0.5, 0);
+    expect(efl).toHaveBeenCalledExactlyOnceWith(focusA, 0.5, LA);
+    expect(working).toHaveBeenCalledExactlyOnceWith(expect.any(Number), focusA, 0.5, LA);
   });
 
   it("sizes the stops and solves the working f-numbers only when the readout is enabled", () => {

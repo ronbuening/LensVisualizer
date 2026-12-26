@@ -20,13 +20,7 @@ import {
 } from "../../optics/optics.js";
 import type { MarketedEnds, ParaxialWorkingFNumberResult } from "../../optics/optics.js";
 import { fisheyeProjectionFocalLengthAtZoom, isFisheyeProjection } from "../../optics/projection.js";
-import {
-  closeFocusAtZoom,
-  isFiniteOnlyFocus,
-  isFixedFocus,
-  remapFocusAcrossZoom,
-  remapFocusDistance,
-} from "../../optics/optics.js";
+import { isFiniteOnlyFocus, isFixedFocus, remapFocusAcrossZoom } from "../../optics/optics.js";
 import { getGroupMovementAvailability } from "../../optics/analysis.js";
 import { isMovementAxisEnabled, perspectiveControlSteps } from "../../optics/perspective.js";
 import { publishedFocusStations, publishedZoomStations } from "../../optics/publishedStations.js";
@@ -216,11 +210,7 @@ export default function DiagramControls({
       const { focusT, zoomT } = position.current;
       onZoomChange?.(
         v,
-        isFiniteOnlyFocus(L)
-          ? remapFocusAcrossZoom(focusT, L, zoomT, v)
-          : groupMovementAvailability.focus
-            ? remapFocusDistance(focusT, closeFocusAtZoom(zoomT, L), closeFocusAtZoom(v, L))
-            : 0,
+        isFiniteOnlyFocus(L) || groupMovementAvailability.focus ? remapFocusAcrossZoom(focusT, L, zoomT, v) : 0,
       );
     },
     [onChangeActivity, onZoomChange, groupMovementAvailability.focus, L],

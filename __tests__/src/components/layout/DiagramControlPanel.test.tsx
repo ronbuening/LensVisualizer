@@ -194,10 +194,10 @@ describe("DiagramControlPanel", () => {
     expect(ElementInspector).not.toHaveBeenCalled();
     expect(LensTaxonomyBadges).not.toHaveBeenCalled();
     vi.clearAllMocks();
-    tick(0.6, 0.5);
+    tick(0.6, 1);
     expect(vi.mocked(SliderControl).mock.calls.map(([props]) => props.label)).toEqual(["FOCUS"]);
     fireEvent.change(screen.getByRole("slider", { name: "ZOOM" }), { target: { value: "1" } });
-    expect(dispatch).toHaveBeenCalledWith({ type: "SET_ZOOM_T", value: 1, focusT: 0.5 });
+    expect(dispatch).toHaveBeenCalledWith({ type: "SET_ZOOM_T", value: 1, focusT: 1 });
   });
 
   it.each([false, true])(

@@ -8,7 +8,8 @@
 
 import {
   closeFocusAtZoom,
-  farFocusAtZoom,
+  focusAtLabelDistance,
+  focusLabelEnds,
   formatDistanceM,
   isFiniteOnlyFocus,
   isFixedFocus,
@@ -74,7 +75,8 @@ export interface MovementPairResult {
 /**
  * Compute per-lens focusT values from a shared slider position.
  *
- * The shared slider spans the movable panes' far and near endpoints in reciprocal distance. The common point
+ * The shared slider spans the movable panes' far and near endpoints in reciprocal distance. Each pane takes the focus
+ * position whose own label reads the requested distance, so both lenses really focus on it. The common point
  * marks the nearer end of the overlap where a pane first hits its close-focus limit.
  */
 export function computeFocusPair(
@@ -84,8 +86,10 @@ export function computeFocusPair(
   zoomA = 0,
   zoomB = 0,
 ): FocusPairResult {
-  const closA: number = closeFocusAtZoom(zoomA, LA);
-  const closB: number = closeFocusAtZoom(zoomB, LB);
+  const { closeM: closA, farM: farA } = focusLabelEnds(LA, zoomA);
+  const { closeM: closB, farM: farB } = focusLabelEnds(LB, zoomB);
+  const focusOfA = (distanceM: number) => focusAtLabelDistance(distanceM, LA, zoomA);
+  const focusOfB = (distanceM: number) => focusAtLabelDistance(distanceM, LB, zoomB);
   const modeledA = getGroupMovementAvailability(LA).focus;
   const modeledB = getGroupMovementAvailability(LB).focus;
   if (isFiniteOnlyFocus(LA) || isFiniteOnlyFocus(LB)) {
@@ -93,13 +97,15 @@ export function computeFocusPair(
       sharedT,
       {
         close: closA,
-        far: farFocusAtZoom(zoomA, LA),
+        far: farA,
         modeled: !isFixedFocus(LA) && (isFiniteOnlyFocus(LA) || modeledA),
+        focusOf: focusOfA,
       },
       {
         close: closB,
-        far: farFocusAtZoom(zoomB, LB),
+        far: farB,
         modeled: !isFixedFocus(LB) && (isFiniteOnlyFocus(LB) || modeledB),
+        focusOf: focusOfB,
       },
     );
   }
@@ -111,9 +117,9 @@ export function computeFocusPair(
   /* Common point: where the lens with larger closeFocusM (less capable) hits t=1 */
   const commonPoint: number = maxClose > 0 ? minClose / maxClose : 0;
 
-  /* Per-lens focusT: physical dist = minClose / sharedT, so t_X = X.close * sharedT / minClose */
-  const focusA: number = modeledA ? Math.min((sharedT * closA) / minClose, 1.0) : 0;
-  const focusB: number = modeledB ? Math.min((sharedT * closB) / minClose, 1.0) : 0;
+  const requested = sharedT < FOCUS_INFINITY_CUTOFF ? Infinity : minClose / sharedT;
+  const focusA: number = modeledA ? focusOfA(requested) : 0;
+  const focusB: number = modeledB ? focusOfB(requested) : 0;
 
   return { focusA, focusB, commonPoint, minCloseFocus: minClose, maxCloseFocus: maxClose };
 }
@@ -122,6 +128,8 @@ interface PaneFocusRange {
   close: number;
   far: number | null;
   modeled: boolean;
+  /** Focus position at which the pane's label reads a distance in metres. */
+  focusOf: (distanceM: number) => number;
 }
 
 function farVergence(far: number | null): number {
@@ -160,15 +168,15 @@ function computeFiniteFocusPair(sharedT: number, a: PaneFocusRange, b: PaneFocus
   const minCloseFocus = Math.min(...moving.map(({ close }) => close));
   const maxCloseFocus = Math.max(...moving.map(({ close }) => close));
   const farFocusM = moving.some(({ far }) => far === null) ? null : Math.max(...moving.map(({ far }) => far!));
-  const requested = focusVergenceAt(sharedT, farFocusM, minCloseFocus);
+  const requestedM = 1 / focusVergenceAt(sharedT, farFocusM, minCloseFocus);
   const overlapStart = Math.max(...moving.map(({ far }) => farVergence(far)));
   const commonPoint =
     moving.length > 1 && overlapStart <= 1 / maxCloseFocus
       ? focusPositionAt(1 / maxCloseFocus, farFocusM, minCloseFocus)
       : 0;
   return {
-    focusA: canMove(a) ? focusPositionAt(requested, a.far, a.close) : 0,
-    focusB: canMove(b) ? focusPositionAt(requested, b.far, b.close) : 0,
+    focusA: canMove(a) ? a.focusOf(requestedM) : 0,
+    focusB: canMove(b) ? b.focusOf(requestedM) : 0,
     commonPoint,
     minCloseFocus,
     maxCloseFocus,
@@ -310,7 +318,10 @@ export function computeZoomPair(sharedZoomT: number, LA: RuntimeLens, LB: Runtim
   return { zoomA, zoomB, showZoom: true, sharedFL, minFL, maxFL, commonPointLow, commonPointHigh };
 }
 
-/** Preserve the requested object distance when the shared zoom control changes. */
+/**
+ * Preserve the requested object distance when the shared zoom control changes. The close end stays the close end
+ * while no pane's authored close distance gets nearer, as in `remapFocusAcrossZoom`.
+ */
 export function comparisonFocusAfterZoom(
   sharedFocusT: number,
   previousZoomT: number,
@@ -322,6 +333,10 @@ export function comparisonFocusAfterZoom(
   const nextZoom = computeZoomPair(nextZoomT, LA, LB);
   const previous = computeFocusPair(sharedFocusT, LA, LB, previousZoom.zoomA, previousZoom.zoomB);
   const next = computeFocusPair(0, LA, LB, nextZoom.zoomA, nextZoom.zoomB);
+  const holdsCloseEnd =
+    closeFocusAtZoom(nextZoom.zoomA, LA) >= closeFocusAtZoom(previousZoom.zoomA, LA) &&
+    closeFocusAtZoom(nextZoom.zoomB, LB) >= closeFocusAtZoom(previousZoom.zoomB, LB);
+  if (sharedFocusT === 1 && holdsCloseEnd && previous.minCloseFocus > 0) return 1;
   if (previous.farFocusM !== undefined && next.farFocusM !== undefined) {
     return focusPositionAt(
       focusVergenceAt(sharedFocusT, previous.farFocusM, previous.minCloseFocus),

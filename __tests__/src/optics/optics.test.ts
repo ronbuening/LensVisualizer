@@ -29,8 +29,13 @@ import {
   farFocusAtZoom,
   focusDistanceAt,
   isInfinityFocus,
-  remapFocusAcrossZoom,
 } from "../../../src/optics/state/focusDistance.js";
+import {
+  focusAtLabelDistance,
+  focusLabelEnds,
+  remapFocusAcrossZoom,
+} from "../../../src/optics/first-order/focusRemap.js";
+import { paraxialInFocusVergence } from "../../../src/optics/field/geometry.js";
 import { eflAtFocus, eflAtPreparedState } from "../../../src/optics/first-order/focusBreathing.js";
 import { sag } from "../../../src/optics/geometry/surfaceProfile.js";
 import type { RuntimeLens, ChromaticChannel, RayTraceResult } from "../../../src/types/optics.js";
@@ -48,6 +53,23 @@ import {
   finiteFocusLensFile,
   finiteFocusZoomFile,
 } from "./testLensFixtures.js";
+
+/** The finite-focus zoom fixture with an infinity row at each station and one authored close distance for both. */
+function infinityFocusZoom(teleImageGaps = [46.5, 55], key = "test-infinity-focus-zoom"): RuntimeLens {
+  const file = finiteFocusZoomFile();
+  return buildLens({
+    ...file,
+    key,
+    zoom: { stations: [{ focalLengthMm: 49 }, { focalLengthMm: 50 }] },
+    focus: { closeFocusM: 0.3 },
+    gaps: {
+      ...file.gaps,
+      "2": {
+        values: [[47.54, 60], teleImageGaps],
+      },
+    },
+  });
+}
 
 describe("marketedCloseFocusNote", () => {
   const lens = (marketing?: number | [number, number]) =>
@@ -90,39 +112,65 @@ describe("formatDistanceM", () => {
 });
 
 /*
- * Focus labels report where the prepared state is in focus. The slider convention (closeFocus / focusT) is exact only
- * where authored spacings were solved for it, and near infinity a few micrometres of interpolation defocus move the
- * in-focus distance by tens of metres, so a label built from the convention can be far from what the diagram shows.
+ * Focus labels report where the prepared state is in focus. The gaps move linearly between authored rows but the
+ * distance they focus at does not, so interpolating distances (as the slider convention closeFocus / focusT and the
+ * former row-to-row labels did) reads too far between sparse rows.
  */
 describe("focus labels", () => {
+  /** Object-to-image distance in metres at which a prime's prepared state is paraxially in focus. */
+  const tracedDistanceM = (L: RuntimeLens, focusT: number) => {
+    const state = prepareRuntimeState(L, focusT, 0);
+    return (1 / paraxialInFocusVergence(state) + state.totalTrack) / 1000;
+  };
+
   it("returns ∞ below the infinity cutoff without reading the lens", () => {
     const mockL = { closeFocusM: 0.4 } as unknown as RuntimeLens;
     expect(formatDist(0, mockL)).toBe("∞");
     expect(formatDist(0.001, mockL)).toBe("∞");
   });
 
-  it("reports where each authored row focuses, interpolating inverse distance between rows", () => {
-    const L = buildImageGapFocusLens([47.5362, 50]);
-    const closeM = focusLabelDistanceM(1, L)!;
-    const state = prepareRuntimeState(L, 1, 0);
-    // An axial object at the close row's label distance (object to image) images onto the image plane...
-    const ray = traceParaxialSurfaces(state.surfaces, 1, 1 / (closeM * 1000 - state.totalTrack));
-    expect(ray.y + state.surfaces[state.surfaces.length - 1].d * ray.u).toBeCloseTo(0, 9);
-    // ...where the slider convention would have labelled this row 50 cm,
-    expect(closeM).not.toBeCloseTo(L.closeFocusM, 1);
-    // and halfway to infinity the inverse distance is half the close row's.
-    expect(focusLabelDistanceM(0.5, L)).toBeCloseTo(2 * closeM, 12);
-    expect(formatDist(0.5, L)).toBe(formatDistanceM(2 * closeM));
+  it("reports where the traced state focuses, at the authored rows and between them", () => {
+    // The singlet's own paraxial back focus as the infinity gap leaves the infinity row no residual to remove.
+    const { surfaces } = prepareRuntimeState(buildImageGapFocusLens([47.5362, 60]), 0, 0);
+    const parallel = traceParaxialSurfaces(surfaces, 1, 0, { skipLastTransfer: true });
+    const L = buildImageGapFocusLens([-parallel.y / parallel.u, 60], "test-image-gap-focus-exact");
+    for (const focusT of [0.1, 0.25, 0.5, 0.75, 1]) {
+      expect(focusLabelDistanceM(focusT, L)! / tracedDistanceM(L, focusT)).toBeCloseTo(1, 9);
+    }
+    // Halving the close row's inverse distance, as labels once did, reads the midpoint far too distant.
+    expect(focusLabelDistanceM(0.5, L)!).toBeLessThan(0.85 * 2 * focusLabelDistanceM(1, L)!);
+    expect(formatDist(0.5, L)).toBe(formatDistanceM(tracedDistanceM(L, 0.5)));
   });
 
-  it("anchors infinity at infinity, so an infinity-row residual does not move the labels", () => {
-    // The same close row, once over an in-focus infinity gap and once over one 0.1 mm long, as a source table's
-    // rounding leaves it. Read from the blended state, an in-focus distance would differ by about 80 % near infinity.
+  it("fades an infinity-row residual out by the first near row, so labels start at infinity without a jump", () => {
+    // The same close row over an in-focus infinity gap and over one 0.1 mm long, as a source table's rounding leaves it.
     const focused = buildImageGapFocusLens([47.5362, 50.0002], "test-image-gap-focus-in-focus");
     const rounded = buildImageGapFocusLens([47.6362, 50.0002], "test-image-gap-focus-rounded");
-    for (const focusT of [0.01, 0.5, 1]) {
-      expect(focusLabelDistanceM(focusT, rounded)).toBeCloseTo(focusLabelDistanceM(focusT, focused)!, 12);
+    expect(tracedDistanceM(rounded, 0.01)).toBeLessThan(0.25 * tracedDistanceM(focused, 0.01));
+    for (const focusT of [0.01, 0.5]) {
+      expect(focusLabelDistanceM(focusT, rounded)! / focusLabelDistanceM(focusT, focused)!).toBeCloseTo(1, 1);
     }
+    // The authored near row keeps its own distance.
+    expect(focusLabelDistanceM(1, rounded)).toBeCloseTo(tracedDistanceM(rounded, 1), 12);
+  });
+
+  it("interpolates inverse distance between the bracketing zoom stations", () => {
+    const zoom = infinityFocusZoom();
+    const [wide, tele, between] = [0, 1, 0.25].map((zoomT) => 1 / focusLabelDistanceM(0.4, zoom, zoomT)!);
+    expect(between).toBeCloseTo(0.75 * wide + 0.25 * tele, 12);
+    expect(wide / tele).toBeGreaterThan(1.2);
+  });
+
+  it("blends from the solved distance to the slider convention toward a station without focus travel", () => {
+    const zoom = infinityFocusZoom([46.5, 46.5], "test-infinity-focus-zoom-no-tele-travel");
+    const inverse = (zoomT: number) => 1 / focusLabelDistanceM(0.5, zoom, zoomT)!;
+    expect(inverse(1)).toBeCloseTo(0.5 / 0.3, 12);
+    // The two rules disagree here, so switching between them at the solved station would make the label jump.
+    expect(inverse(0) / inverse(1)).toBeGreaterThan(1.2);
+    expect(inverse(1e-9)).toBeCloseTo(inverse(0), 6);
+    expect(inverse(0.25)).toBeCloseTo(0.75 * inverse(0) + 0.25 * inverse(1), 12);
+    // A zoom change that keeps the distance therefore moves the focus control gradually too.
+    expect(remapFocusAcrossZoom(0.5, zoom, 0, 1e-9)).toBeCloseTo(0.5, 6);
   });
 
   it("reads ∞ when the state focuses at or beyond infinity", () => {
@@ -134,6 +182,34 @@ describe("focus labels", () => {
   it("keeps the slider convention where the focus control moves no gap", () => {
     const L = buildLayoutLens([5, 5, 80]);
     expect(focusLabelDistanceM(0.5, L)).toBeCloseTo(L.closeFocusM / 0.5, 12);
+    expect(focusAtLabelDistance(L.closeFocusM / 0.5, L)).toBeCloseTo(0.5, 12);
+  });
+
+  it("finds the focus position whose label reads a distance, held at the ends", () => {
+    const L = buildImageGapFocusLens([47.5362, 60]);
+    const { closeM, farM } = focusLabelEnds(L);
+    expect(farM).toBeNull();
+    for (const distanceM of [closeM * 1.01, 0.5, 2, 10]) {
+      expect(focusLabelDistanceM(focusAtLabelDistance(distanceM, L), L)! / distanceM).toBeCloseTo(1, 9);
+    }
+    expect(focusAtLabelDistance(closeM, L)).toBe(1);
+    expect(focusAtLabelDistance(closeM / 2, L)).toBe(1);
+    expect(focusAtLabelDistance(Infinity, L)).toBe(0);
+    // Labels start at the infinity cutoff; a farther request takes the nearer of the two.
+    const cutoffM = focusLabelDistanceM(FOCUS_INFINITY_CUTOFF, L)!;
+    expect(focusAtLabelDistance(1.5 * cutoffM, L)).toBe(FOCUS_INFINITY_CUTOFF);
+    expect(focusAtLabelDistance(3 * cutoffM, L)).toBe(0);
+  });
+
+  it("turns back up past 1:1, where the inverse keeps the far side of the turn and the close end", () => {
+    const L = buildImageGapFocusLens([47.5362, 150], "test-image-gap-focus-past-unity");
+    const { closeM } = focusLabelEnds(L);
+    const turn = focusLabelDistanceM(0.5, L)!;
+    expect(turn).toBeLessThan(closeM);
+    const focusT = focusAtLabelDistance(closeM * 1.05, L);
+    expect(focusT).toBeLessThan(0.5);
+    expect(focusLabelDistanceM(focusT, L)! / closeM).toBeCloseTo(1.05, 9);
+    expect(focusAtLabelDistance(closeM, L)).toBe(1);
   });
 });
 
@@ -167,9 +243,11 @@ describe("finite-only focus", () => {
       const { surfaces } = stateAt(t);
       const image = traceParaxialSurfaces(surfaces, 1, slope);
       expect(image.y + surfaces.at(-1)!.d * image.u).toBeCloseTo(0, 12);
-      expect(focusLabelDistanceM(t, finite)).toBeCloseTo(1 / ((1 - t) / farM + t / closeM), 12);
+      // Every position solves its own object; interpolating between the end distances would read too far in between.
+      expect(focusLabelDistanceM(t, finite)).toBeCloseTo(distanceAt(t), 12);
       expect(closeFocusFieldAngleDegForRuntimeLens(10, t, 0, finite)).toBe(10);
     }
+    expect(distanceAt(0.5)).toBeLessThan(0.97 / (0.5 / farM + 0.5 / closeM));
   });
 
   it("falls back to a finite convention and resolves fixed focus to the sole geometry", () => {
@@ -189,7 +267,7 @@ describe("finite-only focus", () => {
     const zoom = buildLens(finiteFocusZoomFile());
     const remapped = remapFocusAcrossZoom(0, zoom, 0, 1);
     expect(remapped).toBeGreaterThan(0);
-    expect(focusDistanceAt(remapped, zoom, 1)).toBeCloseTo(0.6, 14);
+    expect(focusLabelDistanceM(remapped, zoom, 1)).toBeCloseTo(focusLabelDistanceM(0, zoom, 0)!, 10);
     expect(remapFocusAcrossZoom(0, zoom, 1, 0)).toBe(0);
     expect(remapFocusAcrossZoom(1, zoom, 0, 1)).toBe(1);
     const state = prepareRuntimeState(zoom, 0.002, 0.5);
@@ -242,11 +320,21 @@ describe("finite-only focus", () => {
     expect(remapFocusAcrossZoom(NaN, narrow, 1, 1)).toBe(0);
   });
 
+  it("holds the close end across a zoom whose authored close distance stays put, though its rows differ", () => {
+    const zoom = infinityFocusZoom();
+    expect(focusLabelDistanceM(1, zoom, 0)! / focusLabelDistanceM(1, zoom, 1)!).toBeLessThan(0.9);
+    expect(remapFocusAcrossZoom(1, zoom, 1, 0)).toBe(1);
+    const mid = remapFocusAcrossZoom(0.5, zoom, 1, 0);
+    expect(focusLabelDistanceM(mid, zoom, 0)! / focusLabelDistanceM(0.5, zoom, 1)!).toBeCloseTo(1, 9);
+  });
+
   it("preserves reciprocal distance across zoom for an interpolated or clamped focus control", () => {
     const zoom = buildLens(finiteFocusZoomFile());
     const mid = remapFocusAcrossZoom(0.5, zoom, 1, 0);
-    expect(mid).toBeCloseTo(5 / 56, 14);
-    expect(focusDistanceAt(mid, zoom, 0)).toBeCloseTo(focusDistanceAt(0.5, zoom, 1)!, 14);
+    expect(focusLabelDistanceM(mid, zoom, 0)).toBeCloseTo(focusLabelDistanceM(0.5, zoom, 1)!, 10);
+    // A runtime the canonical compiler did not build has no modeled distances and keeps the slider convention.
+    const uncompiled = { ...zoom };
+    expect(remapFocusAcrossZoom(0.5, uncompiled, 1, 0)).toBeCloseTo(5 / 56, 14);
     expect(remapFocusAcrossZoom(-1, zoom, 0, 1)).toBe(remapFocusAcrossZoom(0, zoom, 0, 1));
     expect(remapFocusAcrossZoom(2, zoom, 0, 1)).toBe(1);
   });

@@ -5,7 +5,7 @@ import type { FieldGeometryState, VectorFieldRayLaunch } from "../field/launch.j
 import { focusDistanceAt, isFiniteOnlyFocus, isFixedFocus, isInfinityFocus } from "./focusDistance.js";
 import { compiledLensFromRuntime, findCompiledLens } from "../prescription/identity.js";
 import { prepareState, prepareStateUncached } from "./preparedGeometry.js";
-import { clampStationControl, focusInterpolationSegment, stationSegment } from "./stationTables.js";
+import { clampStationControl, focusInterpolationSegment, stationSegment, zoomIndexToT } from "./stationTables.js";
 import type { CompiledLens, PreparedGeometry } from "../types.js";
 import type { PreparedRayTrace } from "../trace/rayAdapters.js";
 import type { ChiefRaySolveResult } from "../field/chiefRaySolve.js";
@@ -517,52 +517,66 @@ export function paraxialObjectVergenceForRuntimeLens(
   return paraxialObjectVergence(prepareState(compiledLensFromRuntime(L), focusT, zoomT, aberrationT));
 }
 
-/**
- * Inverse object-to-image distance, in 1/m, at which each authored row focuses: `[station][keyframe]`.
- * Legacy row 0 is anchored at infinity. `null` marks a finite-only row without a real object or a legacy
- * row whose spacings equal the infinity row. Computed once per compiled lens.
- */
-const ROW_FOCUS_VERGENCE = new WeakMap<CompiledLens, (number | null)[][]>();
+/** What the focus labels need to know about one authored zoom station (a prime has one). */
+interface StationFocus {
+  zoomT: number;
+  /** `paraxialInFocusVergence` of the infinity row in 1/mm: its printed image-plane residual; 0 on finite-only lenses. */
+  infinityResidual: number;
+  /**
+   * Whether each focus keyframe has a modeled distance. False for a finite-only row without a real object, and for a
+   * row of an infinity-capable lens whose spacings equal its infinity row.
+   */
+  modeled: boolean[];
+}
 
-function rowFocusVergences(compiled: CompiledLens): (number | null)[][] {
-  const cached = ROW_FOCUS_VERGENCE.get(compiled);
+/** Computed once per compiled lens. */
+const STATION_FOCUS = new WeakMap<CompiledLens, StationFocus[]>();
+
+function stationFocus(compiled: CompiledLens): StationFocus[] {
+  const cached = STATION_FOCUS.get(compiled);
   if (cached) return cached;
-  const keyframes = compiled.variables.focusPositions;
-  const stations = compiled.flags.isZoom ? (compiled.source.zoom?.stations.length ?? 1) : 1;
+  const count = compiled.flags.isZoom ? (compiled.source.zoom?.stations.length ?? 1) : 1;
   const finiteOnly = isFiniteOnlyFocus(compiled);
-  const rows = Array.from({ length: stations }, (_, station) => {
-    const zoomT = stations > 1 ? station / (stations - 1) : 0;
+  const stations = Array.from({ length: count }, (_, station) => {
+    const zoomT = zoomIndexToT(station, count);
     const first = prepareStateUncached(compiled, 0, zoomT, 0);
-    return keyframes.map((focusT, keyframe) => {
-      if (!finiteOnly && keyframe === 0) return 0;
+    const modeled = compiled.variables.focusPositions.map((focusT, keyframe) => {
+      if (!finiteOnly && keyframe === 0) return true;
       const state = keyframe === 0 ? first : prepareStateUncached(compiled, focusT, zoomT, 0);
-      if (!finiteOnly && state.surfaces.every((surface, index) => surface.d === first.surfaces[index].d)) return null;
-      const vergence = paraxialInFocusVergence(state);
-      // At or beyond infinity a row adds no inverse distance; a real object adds the inverse of its distance.
-      return vergence > 0 ? 1000 / (1 / vergence + state.totalTrack) : finiteOnly ? null : 0;
+      return finiteOnly
+        ? paraxialInFocusVergence(state) > 0
+        : state.surfaces.some((surface, index) => surface.d !== first.surfaces[index].d);
     });
+    return { zoomT, infinityResidual: finiteOnly ? 0 : paraxialInFocusVergence(first), modeled };
   });
-  ROW_FOCUS_VERGENCE.set(compiled, rows);
-  return rows;
+  STATION_FOCUS.set(compiled, stations);
+  return stations;
 }
 
 /**
- * Object-to-image distance, in metres, the focus labels report: the distance each authored row actually focuses at,
- * interpolated in inverse distance between rows.
+ * Object-to-image distance, in metres, the focus labels report: where the lens state at this focus position is
+ * paraxially in focus, with the image plane fixed.
  *
- * The slider convention (`focusDistanceAt`: closeFocus / focusT) interpolates inverse distance too, but anchors every
- * row at `closeFocusM / keyframe`, which holds only where the spacings were solved for it. Here each row (zoom station
- * and focus keyframe) is anchored at its own paraxial in-focus distance with the image plane fixed; infinity is
- * infinity. Between rows, inverse distance follows the same bilinear interpolation as the gaps. Reading the blended
- * state's own focus instead would carry its interpolation residual: near infinity a few micrometres of defocus move an
- * in-focus distance by tens of metres, so a label would jump between neighbouring slider steps.
+ * The gaps move linearly between authored focus rows, and the distance they focus at does not follow any simple rule
+ * between those rows, so each position solves its own state. Two corrections keep the label steady:
+ *
+ * - The infinity row must read infinity, but its printed image plane usually leaves a small residual vergence. Near
+ *   infinity a few micrometres of defocus move an in-focus distance by tens of metres, so the raw state would make the
+ *   label jump at the infinity cutoff. The residual is subtracted in full at the infinity row and fades linearly to
+ *   nothing at the first near row. Every authored row therefore keeps its own distance.
+ * - Between zoom stations the interpolated gaps also leave a defocus that has nothing to do with focusing. The label
+ *   solves the two bracketing stations instead and interpolates their inverse distances. A station authored without
+ *   focus travel has no state to solve and gives its slider-convention distance, so the label blends from one rule to
+ *   the other across the segment instead of jumping at the solved station.
+ *
+ * Object-to-image distance has a minimum around 1:1, so the label turns back up on a lens whose travel passes it.
  *
  * @param focusT - normalized focus position
  * @param L - runtime lens prescription
  * @param zoomT - normalized zoom position
  * @param aberrationT - normalized aberration control position for the real-object check
  * @returns metres; a finite-only state with no real object returns null.
- *   A finite-only lens falls back to the slider convention if a row has no modeled distance.
+ *   A finite-only lens falls back to the slider convention if no bracketing station has a modeled distance.
  *   An infinity-inclusive lens returns `Infinity` at or beyond infinity, or `null` when no modeled value is available
  */
 export function modeledFocusDistanceAt(focusT: number, L: RuntimeLens, zoomT = 0, aberrationT = 0): number | null {
@@ -573,28 +587,36 @@ export function modeledFocusDistanceAt(focusT: number, L: RuntimeLens, zoomT = 0
   const compiled = findCompiledLens(L);
   if (!compiled) return fallback();
   if (finiteOnly && !paraxialFiniteObjectPoint(prepareState(compiled, focusT, zoomT, aberrationT), 0)) return null;
-  const rows = rowFocusVergences(compiled);
+  const stations = stationFocus(compiled);
   const zoom =
-    rows.length > 1
-      ? stationSegment(clampStationControl(zoomT), rows.length)
+    stations.length > 1
+      ? stationSegment(clampStationControl(zoomT), stations.length)
       : { fromIndex: 0, toIndex: 0, fraction: 0 };
-  const focus = focusInterpolationSegment(
-    compiled.variables.focusPositions,
-    isFixedFocus(L) ? 0 : clampStationControl(focusT),
-  );
-  // Bilinear weights of the four bracketing rows; a row with zero weight may lack focus travel without effect.
-  const corners: [number, number, number][] = [
-    [zoom.fromIndex, focus.fromIndex, (1 - zoom.fraction) * (1 - focus.fraction)],
-    [zoom.fromIndex, focus.toIndex, (1 - zoom.fraction) * focus.fraction],
-    [zoom.toIndex, focus.fromIndex, zoom.fraction * (1 - focus.fraction)],
-    [zoom.toIndex, focus.toIndex, zoom.fraction * focus.fraction],
-  ];
+  const control = isFixedFocus(L) ? 0 : clampStationControl(focusT);
+  const focus = focusInterpolationSegment(compiled.variables.focusPositions, control);
+  /** Inverse distance one station's state is in focus at, or null where a bracketing row has no modeled distance. */
+  const solveStation = ({ zoomT: stationT, infinityResidual, modeled }: StationFocus): number | null => {
+    // A bracketing row with zero weight may lack a modeled distance without effect.
+    if (focus.fraction < 1 && !modeled[focus.fromIndex]) return null;
+    if (focus.fraction > 0 && !modeled[focus.toIndex]) return null;
+    const state = prepareStateUncached(compiled, control, stationT, 0);
+    const residual = focus.fromIndex === 0 ? infinityResidual * (1 - focus.fraction) : 0;
+    const vergence = paraxialInFocusVergence(state) - residual;
+    // At or beyond infinity a station adds no inverse distance; a real object adds the inverse of its distance.
+    if (vergence > 0) return 1000 / (1 / vergence + state.totalTrack);
+    return finiteOnly ? null : 0;
+  };
+  const bracket = [
+    { station: stations[zoom.fromIndex], weight: 1 - zoom.fraction },
+    { station: stations[zoom.toIndex], weight: zoom.fraction },
+  ]
+    .filter(({ weight }) => weight > 0)
+    .map(({ station, weight }) => ({ station, weight, solved: solveStation(station) }));
+  if (bracket.every(({ solved }) => solved === null)) return fallback();
   let inverse = 0;
-  for (const [station, keyframe, weight] of corners) {
-    if (weight === 0) continue;
-    const value = rows[station][keyframe];
-    if (value === null) return fallback();
-    inverse += weight * value;
+  for (const { station, weight, solved } of bracket) {
+    const conventionM = solved === null ? focusDistanceAt(control, L, station.zoomT) : null;
+    inverse += weight * (solved ?? (conventionM === null ? 0 : 1 / conventionM));
   }
   const distance = inverse > 0 ? 1 / inverse : Infinity;
   return finiteOnly && (!Number.isFinite(distance) || distance <= 0) ? fallback() : distance;

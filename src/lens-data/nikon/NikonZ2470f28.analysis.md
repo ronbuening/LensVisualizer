@@ -91,7 +91,7 @@ Figure 4 and the near-state gaps move G5 and G6 objectward while G1–G4 and G7 
 
 The table's three-decimal gaps leave at most 0.001 mm closure error. With a fixed image anchor, the rendered G6 travels are 0.472, 0.723 and 0.940 mm; the difference is source rounding. Table 1 explicitly gives tele movements −1.352 and −0.941 mm.
 
-The source labels these states as near focus, without assigning them one common object distance. Independent paraxial transfer gives magnifications −0.033381, −0.033338 and −0.033432: approximately 1:30 at each station. The displayed distance endpoints are derived from those prescriptions. They replace an unsupported common 0.38 m endpoint. Intermediate distance labels use inverse-distance interpolation and are estimates; the surface gaps interpolate between the published states. No closer production focus range is reconstructed.
+The source labels these states as near focus, without assigning them one common object distance. Independent paraxial transfer gives magnifications −0.033381, −0.033338 and −0.033432: approximately 1:30 at each station. The displayed distance endpoints are derived from those prescriptions. They replace an unsupported common 0.38 m endpoint. The surface gaps interpolate between the published states, and the intermediate distance labels, which report where those gaps focus, are estimates. No closer production focus range is reconstructed.
 
 Back focus is 11.93, 23.42 and 28.62 mm at the three zoom stations and stays constant during focusing. Treating it as a focus gap would move all groups relative to the image and invalidate the internal-focus mechanism.
 
