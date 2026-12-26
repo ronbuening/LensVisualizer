@@ -96,7 +96,7 @@ At infinity, the mean longitudinal shifts from the d line at 352 uniformly sampl
 | 67.10 | −35.1 | +60.1 |
 | 241.00 | +15.4 | −0.1 |
 
-The telephoto g line near the axis separates the alternatives most clearly. Figure 4 places it about 0.06 mm behind the d line. TAF1 (Hoya) at L5 and L7 with FC5 (Hoya) at L8 and L13 gives 0.053 mm. N-LAF34 (Schott) with H-QK3L (CDGM) gives 0.085 mm. Keeping H-QK3L with TAF1 gives 0.064 mm. The plotted strokes are about 0.01–0.02 mm wide, too broad to distinguish the two closer fits reliably.
+The telephoto g line near the axis separates the alternatives most clearly. Figure 4 places it about 0.06 mm behind the d line. TAF1 (Hoya) at L5 and L7 with FC5 (Hoya) at L8 and L13 gives 0.053 mm. N-LAF34 (Schott) with H-QK3L (CDGM) gives 0.085 mm. Keeping H-QK3L with TAF1 gives 0.063 mm. The plotted strokes are about 0.01–0.02 mm wide, too broad to distinguish the two closer fits reliably.
 
 ## Product Identification
 

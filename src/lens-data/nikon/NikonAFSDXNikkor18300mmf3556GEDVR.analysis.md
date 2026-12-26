@@ -95,7 +95,7 @@ The small index difference makes the cemented interface weak at the d line. The 
 
 nd = 1.593190, νd = 67.87. J-PSKH1 (Hikari). f = +48.04 mm.
 
-L31 repeats the glass coordinates of L13. Its position immediately behind the iris gives it substantial influence on the converging axial beam. Conditions (16) and (21) relate its power to G3 and G31.
+L31 repeats the glass coordinates of L13. L31 reduces the divergence of the axial beam immediately behind the iris. Conditions (16) and (21) relate its power to G3 and G31.
 
 #### L32, biconvex positive
 
@@ -210,7 +210,7 @@ At the estimated clear radii, the polynomial adds 0.229 mm to the sag of 6A and 
 
 L12 has the highest Abbe number in the system. The patent links its low dispersion to limiting changes in chromatic aberration during zooming. L13 and L31 put the same low-dispersion material on opposite sides of G2. The three ED assignments follow Nikon’s drawing. The patent gives no measured partial dispersions for these glasses. [Patent, conditions (14), (15) and (20)](https://patents.google.com/patent/US9523843B2/en) · [Nikon section](https://nij.nikon.com/cms/products/nikkor/fmount/af-s_dx_nikkor_18-300mm_f35-56g_ed_vr/img/spec/pic_004.png)
 
-Figure 13 plots the d line (587.6 nm) and g line (435.8 nm) at infinity. Near the axis the g focus falls about 89 µm ahead of the d focus at wide angle and 44 µm ahead at the middle setting. At telephoto it falls about 92 µm behind. At the middle and telephoto settings, the axial separation reverses sign between the center and the edge of the pupil.
+Figure 13 plots the d line (587.6 nm) and g line (435.8 nm) at infinity. In the model, the near-axis g focus falls about 89 µm ahead of the d focus at wide angle and 44 µm ahead at the middle setting. At telephoto it falls about 92 µm behind. At the middle and telephoto settings, the axial separation reverses sign between the center and the edge of the pupil.
 
 | Calculated g minus d (µm) | Wide | Middle | Telephoto |
 | --- | ---: | ---: | ---: |
