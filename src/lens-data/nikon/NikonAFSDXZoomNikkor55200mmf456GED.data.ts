@@ -10,7 +10,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * calculated travel of G1 toward the subject, down to 0.95 m.
  * The clear radii come from Fig. 9, with L6 limited by clearance to L5.
  * The front rims clip part of the close telephoto beam. The iris radii
- * follow from the design f-numbers. Glass names denote catalog equivalents.
+ * follow from the design f-numbers. Glass names denote catalog
+ * equivalents. The production glasses are undocumented in Table 5.
  */
 const LENS_DATA = {
   schema: 2,
@@ -41,7 +42,6 @@ const LENS_DATA = {
     patentYear: 2007,
     authors: ["Hiroshi Yamamoto", "Keiko Mizuguchi"],
     assignees: ["Nikon Corporation"],
-    sdSource: "figure-measured",
   },
   elements: [
     {
@@ -53,7 +53,7 @@ const LENS_DATA = {
       nd: 1.834,
       vd: 37.2,
       focalLengthMm: -102.81,
-      glass: "LASFN14 (Sumita)",
+      glass: "J-LASF010 (Hikari)",
       cemented: "C1",
     },
     {
@@ -102,7 +102,7 @@ const LENS_DATA = {
       nd: 1.6516,
       vd: 58.5,
       focalLengthMm: -24.166,
-      glass: "N-LAK7 (Schott)",
+      glass: "J-LAK7R (Hikari)",
       cemented: "C2",
     },
     {
@@ -138,7 +138,7 @@ const LENS_DATA = {
       nd: 1.603,
       vd: 65.5,
       focalLengthMm: 26.441,
-      glass: "Unmatched (nd 1.6030 / νd 65.5)",
+      glass: "J-PSK03 (Hikari)",
       cemented: "C3",
     },
     {
@@ -162,7 +162,7 @@ const LENS_DATA = {
       nd: 1.618,
       vd: 63.4,
       focalLengthMm: 42.886,
-      glass: "PCD4 (Hoya)",
+      glass: "J-PSK02 (Hikari)",
     },
     {
       id: 11,
@@ -185,7 +185,7 @@ const LENS_DATA = {
       nd: 1.62,
       vd: 36.2,
       focalLengthMm: 16.508,
-      glass: "Unmatched (nd 1.6200 / νd 36.2)",
+      glass: "S-TIM2 (Ohara)",
       cemented: "C4",
     },
     {
@@ -197,7 +197,7 @@ const LENS_DATA = {
       nd: 1.788,
       vd: 47.4,
       focalLengthMm: -22.019,
-      glass: "S-LAH64 (OHARA)",
+      glass: "TAF4 (Hoya)",
     },
   ],
   surfaces: [

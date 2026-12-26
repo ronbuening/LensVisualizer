@@ -4,7 +4,7 @@
 
 [JP 5955656 B2](https://patents.google.com/patent/JP5955656B2/en), *Zoom lens system*, Yutaka Kamimura, Sigma Corporation. Application JP 2012-134857 filed June 14, 2012. [JP 2013-257508 A](https://patents.google.com/patent/JP2013257508A/en) published December 26, 2013. Grant registered June 24, 2016 and published July 20, 2016.
 
-Example 1 (数値実施例1), ¶0126, pp. 19–20. The dimensions are in millimetres at the printed scale. Figure 1 shows the wide-end section. Figures 2–4 show infinity and Figs. 5–7 show a shooting distance of 450 mm. The conditions are on pp. 26–27.
+Example 1 (数値実施例1), ¶0126, pp. 19–20. The dimensions are in millimeters at the printed scale. Figure 1 shows the wide-end section. Figures 2–4 show infinity and Figs. 5–7 show a shooting distance of 450 mm. The conditions are on pp. 26–27.
 
 ## Transcription Check
 
@@ -49,14 +49,17 @@ The surface geometry passed throughout the grid. All 38 zoom stations reached th
 
 ### Clear radii and aperture
 
-Figure 1 has different axial and radial scales. The 94.208 mm span from S1 to S31 fixes the axial scale. Chords of six spherical surfaces give a radial scale about 1.11 times as large. Sigma's section provides a second estimate of the outlines. The clear radii below follow the curved faces, with common heights at cemented interfaces and flat lands where the curved faces stop short of the glass edge.
+Figure 1 has different axial and radial scales. The 94.208 mm span from S1 to S31 fixes the axial scale. In the original Fig. 1 raster the vertices give 8.28 samples/mm along the axis. The arcs at S1, S2 and S4 give 9.14 samples/mm radially. Sigma's section gives 5.16 and 5.18 samples/mm respectively. Reading uncertainty is about 0.2–0.5 mm. Some clear radii also depend on the available air space.
+
+Sigma shows a step at the front pair. Figure 1 gives both lenses the same outside radius. The model keeps a common rim through S2. Figure 1 shows a flat behind L4. Sigma draws a sloping shoulder before the flat. At L5 the drawings suggest outer radii of about 9.9–10.2 mm. A square 9.60 mm rim leaves 0.156 mm of air against the S8 flat. The sag consumes 96.99% of the axial gap, requiring a limit of 0.97. The two rear lands approximate the narrow junction where the outlines merge. Continuing both curves to 10.50 mm would make them intersect.
 
 | Surfaces | Clear radius (mm) | Basis |
 | --- | ---: | --- |
 | 1–3 | 25.20 | Shared front doublet outline |
 | 4–5 | 23.20 | L3 outline in Sigma's section |
 | 6–7 | 13.00 | Hybrid front and resin junction |
-| 8–10 | 9.25 | Facing curves at S8 and S9, land to 13.00 at S8 |
+| 8 | 9.25 | L4 rear curve with a land to 13.00 |
+| 9–10 | 9.60 | Square L5 rim opposite the flat on L4 |
 | 11–12 | 9.65 | L6 outline |
 | 13–14 | 9.50 | L7, allowing clearance across the 0.517 mm gap |
 | 16–17 | 9.00 | L8 outline |
@@ -79,11 +82,21 @@ Between the printed settings, d15 and back focus vary linearly along each part o
 
 At each zoom setting, the calculated focus rows move G2 by equal and opposite changes in d5 and d14. The object-to-image distance is 350 mm divided by the focus coordinate. At 350 mm, the G2 travel is 1.1730, 3.2104 and 10.9296 mm. The calculated telephoto magnification is 0.3461×.
 
-With the calculated gaps rounded to four decimal places, the maximum absolute image displacement is 0.01961 mm at infinity and 0.03982 mm at finite distances. The largest displacement relative to the local infinity residual is 0.03983 mm. The check sampled 128 subdivisions of each zoom interval and 64 of each focus interval. Removing any one calculated station or focus key exceeded a limit. The maximum interpolated focal-length discrepancy is 0.167 mm near 63 mm.
+With the calculated gaps rounded to four decimal places, the maximum absolute image displacement is 0.01961 mm at infinity and 0.03982 mm at finite distances. The largest displacement relative to the local infinity residual is 0.03982 mm on the same grid of 128 subdivisions per zoom interval and 64 per focus interval. Refining the peaks between samples gives about 0.03983 mm for both finite measures. Removing any one calculated station or focus key exceeded a limit. The maximum interpolated focal-length discrepancy is 0.167 mm near 63 mm.
 
 ### Glass equivalents
 
-All 16 glass elements have catalog equivalents within 0.0001 in nd and 0.15 in νd. Hoya supplies the catalog entries TAFD25, FCD1, PCD51, TAFD30, FDS90, TAFD35, M-TAF1, M-PCD51 and E-FL6. Schott supplies N-LAF34 and CDGM supplies H-QK3L. The resin at nd 1.518400 and νd 52.10 has no match. The patent gives no production supplier names.
+All 16 glass elements have catalog equivalents within 0.0001 in nd and 0.15 in νd. The Hoya equivalents are TAFD25, FCD1, PCD51, TAFD30, TAF1, FDS90, FC5, TAFD35, M-TAF1, M-PCD51 and E-FL6. The resin at nd 1.518400 and νd 52.10 has no match. The patent gives no production supplier names.
+
+At infinity, the mean longitudinal shifts from the d line at 352 uniformly sampled pupil radii are as follows. Positive shifts lie behind the d-line focus. The calculation uses the catalog curves anchored at the printed indices and an Abbe estimate for the resin.
+
+| Focal length (mm) | C − d (µm) | g − d (µm) |
+| --- | ---: | ---: |
+| 18.68 | +22.6 | −20.6 |
+| 67.10 | −35.1 | +60.1 |
+| 241.00 | +15.4 | −0.1 |
+
+The telephoto g line near the axis separates the alternatives most clearly. Figure 4 places it about 0.06 mm behind the d line. TAF1 (Hoya) at L5 and L7 with FC5 (Hoya) at L8 and L13 gives 0.053 mm. N-LAF34 (Schott) with H-QK3L (CDGM) gives 0.085 mm. Keeping H-QK3L with TAF1 gives 0.064 mm. The plotted strokes are about 0.01–0.02 mm wide, too broad to distinguish the two closer fits reliably.
 
 ## Product Identification
 
@@ -105,14 +118,20 @@ An axial scale and offset were fitted to the wide-end vertices of each example. 
 
 The first version covered only the wide end at infinity. It gave the Abbe numbers in annotations and rendered the inventor's surname as Uemura. The prescription now includes numerical Abbe values, all six published settings and the inventor's name as Yutaka Kamimura.
 
-Both middle rows give 69.0349 mm back focus. This places the paraxial images 0.08677 mm and 0.08676 mm ahead of the plane at infinity and 450 mm respectively. The finite row then gives a shooting distance of 450.0868 mm. The 450 mm distance in Fig. 6 requires 450 − 276.8007 − 104.2512 = 68.9481 mm. The d-line curves in Figs. 3 and 6 start near zero, also supporting that value.
+Both middle rows give 69.0349 mm back focus. This places the paraxial images 0.08677 mm and 0.08676 mm ahead of the plane at infinity and 450 mm respectively. The finite row then gives a shooting distance of 450.0868 mm. The 450 mm distance in Fig. 6 requires 450 − 276.8007 − 104.2512 = 68.9481 mm. The d-line curve in Fig. 3 starts near zero, consistent with that value.
 
 The middle rows use 68.9481 mm. The correction changes the total length from 173.2861 to 173.1993 mm and leaves the 2.4685 mm focus travel and 67.0985 mm infinity focal length intact. The printed total of 173.29 mm remains inconsistent with the shorter gap. The wide and telephoto back focuses are retained.
+
+Rim, glass and data review:
+
+- Increased the square L5 radius from 9.25 to 9.60 mm and distinguished measured edges from estimates limited by spacing.
+- Changed L5 and L7 to TAF1 (Hoya) and L8 and L13 to FC5 (Hoya) after comparing the color curves.
+- Added the SA weight, clarified the repeated curves in Fig. 6 and distinguished sampled focus errors from the peaks between samples.
 
 ## Remaining Questions
 
 The exact zoom cam and the positions of the G2 reversals are unknown. The clear radii are uncertain by roughly 0.2–0.5 mm from the drawings alone. This exceeds the smallest calculated corner clearance at close focus.
 
-The paraxial origins in Figs. 3 and 6 support the middle back focus. At 450 mm the calculated d-line marginal ray intersects the axis about 0.20 mm ahead of the image plane, farther from zero than Fig. 6 suggests. The exact stop opening and the marginal agreement remain uncertain.
+The spherical aberration plots in Figs. 3 and 6 are identical despite the change in focus. At 450 mm the calculated d-line marginal ray intersects the axis about 0.20 mm ahead of the image plane, farther from zero than Fig. 6 suggests. The exact stop opening and the marginal agreement remain uncertain.
 
 The glass suppliers, the lateral travel of the stabilizing doublet and the camera's sensor stack are unspecified. The centered prescription ends in air.

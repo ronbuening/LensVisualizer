@@ -3,7 +3,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 /**
  * US 9,523,843 B2, Example 7, Table 7 and Figure 12. This is a closely
  * related patent design with a strong match to Nikon's 2012 lens section.
- * The prescription is in millimetres at its printed scale. The two bonded
+ * The prescription is in millimeters at its printed scale. The two bonded
  * resin layers on L21 and L41 belong to those lenses.
  *
  * Table 7 prints the infinity spacings, focal lengths and f-numbers at
@@ -24,7 +24,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  *
  * Table 7 gives L12 an Abbe number of 82.56 in the lens data and 82.52
  * in condition (20). The model uses 82.56, also printed twice in Table 9.
- * Catalog glasses approximate dispersion at the printed d-line coordinates.
+ * The glass names are catalog equivalents for dispersion modeling.
+ * Nikon does not identify the production grades in the cited sources.
  */
 const LENS_DATA = {
   schema: 2,
@@ -45,7 +46,9 @@ const LENS_DATA = {
       "3 ED ELEMENTS",
       "DESIGN f = 18.52363–291.21725 mm",
       "DESIGN F/3.60558–5.89616",
-      "VIBRATION REDUCTION"
+      "VIBRATION REDUCTION",
+      "77 mm FILTER",
+      "APPROX. 830 g"
     ],
     elementCount: 19,
     groupCount: 14,
@@ -93,7 +96,7 @@ const LENS_DATA = {
       vd: 37.17,
       indexReference: "d",
       focalLengthMm: -132.6752,
-      glass: "S-LAH60 (OHARA)",
+      glass: "S-LAH60 (Ohara)",
       cemented: "D1",
       role: "Negative front member of the G1 doublet."
     },
@@ -106,11 +109,11 @@ const LENS_DATA = {
       vd: 82.56,
       indexReference: "d",
       focalLengthMm: 122.403653,
-      glass: "J-FKH1 (HIKARI)",
+      glass: "J-FKH1 (Hikari)",
       role: "Low-dispersion positive member of the front doublet.",
       cemented: "D1",
       apd: "inferred",
-      apdNote: "Nikon marks L12 as ED in its section. The patent gives nd and νd."
+      apdNote: "Nikon marks L12 as ED. The model takes PgF ≈ 0.5386 from J-FKH1 (Hikari)."
     },
     {
       id: 3,
@@ -121,10 +124,10 @@ const LENS_DATA = {
       vd: 67.87,
       indexReference: "d",
       focalLengthMm: 128.256935,
-      glass: "J-PSKH1 (HIKARI)",
+      glass: "J-PSKH1 (Hikari)",
       role: "Positive meniscus behind the front doublet.",
       apd: "inferred",
-      apdNote: "Nikon marks L13 as ED in its section. The patent gives nd and νd."
+      apdNote: "Nikon marks L13 as ED. The model takes PgF ≈ 0.5440 from J-PSKH1 (Hikari)."
     },
     {
       id: 4,
@@ -135,7 +138,7 @@ const LENS_DATA = {
       vd: 38.09,
       indexReference: "d",
       focalLengthMm: -1050.677039,
-      glass: "Unmatched (resin, nd 1.553890 / νd 38.09)",
+      glass: "Unmatched (nd 1.553890 / νd 38.09)",
       cemented: "H1",
       role: "Resin asphere on the front of L21."
     },
@@ -148,7 +151,7 @@ const LENS_DATA = {
       vd: 42.72,
       indexReference: "d",
       focalLengthMm: -26.890029,
-      glass: "TAFD5G (HOYA)",
+      glass: "J-LASF05 (Hikari)",
       cemented: "H1",
       role: "Negative meniscus at the entrance to G2."
     },
@@ -161,7 +164,7 @@ const LENS_DATA = {
       vd: 46.63,
       indexReference: "d",
       focalLengthMm: -31.137834,
-      glass: "S-LAH59 (OHARA)",
+      glass: "J-LASF09A (Hikari)",
       role: "Second negative lens of the zoom variator."
     },
     {
@@ -173,7 +176,7 @@ const LENS_DATA = {
       vd: 25.68,
       indexReference: "d",
       focalLengthMm: 23.874389,
-      glass: "S-TIH11 (OHARA)",
+      glass: "J-SF11 (Hikari)",
       role: "Positive lens between the negative components of G2."
     },
     {
@@ -185,7 +188,7 @@ const LENS_DATA = {
       vd: 46.63,
       indexReference: "d",
       focalLengthMm: -22.563468,
-      glass: "S-LAH59 (OHARA)",
+      glass: "J-LASF09A (Hikari)",
       cemented: "D2",
       role: "Negative member of the rear G2 doublet."
     },
@@ -198,7 +201,7 @@ const LENS_DATA = {
       vd: 22.79,
       indexReference: "d",
       focalLengthMm: 74.49526,
-      glass: "S-NPH1 (OHARA)",
+      glass: "J-SFH1 (Hikari)",
       cemented: "D2",
       role: "Positive flint behind L24."
     },
@@ -211,10 +214,10 @@ const LENS_DATA = {
       vd: 67.87,
       indexReference: "d",
       focalLengthMm: 48.043989,
-      glass: "J-PSKH1 (HIKARI)",
+      glass: "J-PSKH1 (Hikari)",
       role: "Low-dispersion positive lens immediately behind the iris.",
       apd: "inferred",
-      apdNote: "Nikon marks L31 as ED in its section. The patent gives nd and νd."
+      apdNote: "Nikon marks L31 as ED. The model takes PgF ≈ 0.5440 from J-PSKH1 (Hikari)."
     },
     {
       id: 11,
@@ -225,7 +228,7 @@ const LENS_DATA = {
       vd: 70.45,
       indexReference: "d",
       focalLengthMm: 94.062554,
-      glass: "FC5 (HOYA)",
+      glass: "J-FK5 (Hikari)",
       role: "Positive crown that shares the power of G31 with L31."
     },
     {
@@ -237,7 +240,7 @@ const LENS_DATA = {
       vd: 70.45,
       indexReference: "d",
       focalLengthMm: 42.44694,
-      glass: "FC5 (HOYA)",
+      glass: "J-FK5 (Hikari)",
       cemented: "D3",
       role: "Positive crown of the G31 doublet."
     },
@@ -250,7 +253,7 @@ const LENS_DATA = {
       vd: 22.79,
       indexReference: "d",
       focalLengthMm: -54.602179,
-      glass: "S-NPH1 (OHARA)",
+      glass: "J-SFH1 (Hikari)",
       cemented: "D3",
       role: "Negative flint cemented to L33."
     },
@@ -263,7 +266,7 @@ const LENS_DATA = {
       vd: 38.09,
       indexReference: "d",
       focalLengthMm: -2741.175378,
-      glass: "Unmatched (resin, nd 1.553890 / νd 38.09)",
+      glass: "Unmatched (nd 1.553890 / νd 38.09)",
       cemented: "H2",
       role: "Resin asphere on the front of L41."
     },
@@ -276,7 +279,7 @@ const LENS_DATA = {
       vd: 55.52,
       indexReference: "d",
       focalLengthMm: -26.965942,
-      glass: "J-LAK14 (HIKARI)",
+      glass: "J-LAK14 (Hikari)",
       cemented: "H2",
       role: "Negative lens at the entrance to G32."
     },
@@ -289,7 +292,7 @@ const LENS_DATA = {
       vd: 28.46,
       indexReference: "d",
       focalLengthMm: 56.074039,
-      glass: "S-TIH10 (OHARA)",
+      glass: "J-SF10 (Hikari)",
       cemented: "H2",
       role: "Positive meniscus cemented to L41."
     },
@@ -302,7 +305,7 @@ const LENS_DATA = {
       vd: 54.66,
       indexReference: "d",
       focalLengthMm: -56.735422,
-      glass: "S-LAL18 (OHARA)",
+      glass: "J-LAK18 (Hikari)",
       role: "Negative meniscus at the rear of G32."
     },
     {
@@ -314,7 +317,7 @@ const LENS_DATA = {
       vd: 61.18,
       indexReference: "d",
       focalLengthMm: 44.914206,
-      glass: "L-BAL35 (OHARA)",
+      glass: "L-BAL35 (Ohara)",
       role: "Aspheric positive meniscus at the entrance to G33."
     },
     {
@@ -326,7 +329,7 @@ const LENS_DATA = {
       vd: 70.45,
       indexReference: "d",
       focalLengthMm: 38.209583,
-      glass: "FC5 (HOYA)",
+      glass: "J-FK5 (Hikari)",
       role: "Positive crown behind L51."
     },
     {
@@ -338,7 +341,7 @@ const LENS_DATA = {
       vd: 40.77,
       indexReference: "d",
       focalLengthMm: -19.329952,
-      glass: "S-LAH58 (OHARA)",
+      glass: "J-LASF08A (Hikari)",
       cemented: "D5",
       role: "Negative member of the final doublet."
     },
@@ -351,7 +354,7 @@ const LENS_DATA = {
       vd: 45.79,
       indexReference: "d",
       focalLengthMm: 36.208147,
-      glass: "S-TIL1 (OHARA)",
+      glass: "S-TIL1 (Ohara)",
       cemented: "D5",
       role: "Positive rear lens of the final doublet."
     }
@@ -698,7 +701,7 @@ const LENS_DATA = {
   },
   sensorStack: {
     source: "unresolved",
-    note: "No rear plate prescribed; no generic sensor glass added."
+    note: "The prescription ends in air. The model adds no sensor glass."
   },
   layout: {
     yScFill: 0.55

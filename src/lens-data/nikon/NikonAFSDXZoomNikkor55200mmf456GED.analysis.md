@@ -9,7 +9,7 @@
 **Published:** November 2, 2006, as US 2006/0245079 A1. The US grant appeared on September 25, 2007.\
 **Example details:** Table 5, columns 14–15, Figure 9 and Figures 10A–C.
 
-Example 5 is a strong match for Nikon’s original 2005 DX telephoto zoom without vibration reduction. Nikon announced the lens in April for worldwide release in June 2005. The patent describes the optical system without naming the product. Three comparisons support the identification.
+Example 5 is a strong match for Nikon’s original 2005 DX telephoto zoom without vibration reduction. Nikon announced the lens in April for worldwide release in June 2005. The lens weighs about 255 g. [Nikon specifications](https://www.nikonusa.com/fileuploads/pdfs/2156_specs.pdf) The patent describes the optical system without naming the product. Three comparisons support the identification.
 
 1. **Construction.** Nikon lists 13 elements in nine air-separated groups, including two ED elements. Figure 9 has the same count and four cemented pairs. Nikon’s section highlights the positive member of the front pair and the first element behind the stop. Both have νd = 82.6 in Table 5. The other four examples each have 12 elements. [Nikon specifications](https://www.nikonusa.com/fileuploads/pdfs/2156_specs.pdf) · [Nikon section](https://www.nikonusa.com/fileuploads/pdfs/Nikkor%20lens%20Broch_061017.pdf#page=6)
 2. **Layout.** Across 15 corresponding positions in Nikon’s small 2006 brochure drawing, Example 5 differs by 0.50 mm RMS along the axis. The next closest match, Example 1, differs by 2.00 mm RMS. The long air space ahead of the last three elements is particularly useful for distinguishing the examples. [Nikon brochure, p. 10](https://www.nikonusa.com/fileuploads/pdfs/Nikkor%20lens%20Broch_061017.pdf#page=6)
@@ -37,11 +37,11 @@ These three rows come from Table 5. The other 18 zoom settings are calculated. B
 
 ## Element-by-Element Analysis
 
-The focal lengths below are calculated for each element alone in air at the d line. The roles follow from the shapes, powers and positions in Example 5. Glass names identify catalog equivalents.
+The focal lengths below are calculated for each element alone in air at the d line. The roles follow from the shapes, powers and positions in Example 5. Glass names identify catalog equivalents. The patent does not specify the production glasses.
 
 ### L1 and L2 — Positive front doublet
 
-**L1, negative meniscus.** nd = 1.8340, νd = 37.2. Glass: LASFN14 (Sumita). f = −102.81 mm.\
+**L1, negative meniscus.** nd = 1.8340, νd = 37.2. Glass: J-LASF010 (Hikari). f = −102.81 mm.\
 **L2, biconvex positive.** nd = 1.4978, νd = 82.6. Glass: J-FKH1 (Hikari), ED equivalent. f = +66.94 mm.
 
 The shallow front face of L1 and the more curved cemented interface give the first element negative power. L2 supplies the stronger positive power with much lower dispersion. Together they form a weak positive component of +186.26 mm. The patent calls these two elements L11 and L12.
@@ -55,7 +55,7 @@ The singlet sits just 0.1 mm behind the doublet. It supplies nearly half the pow
 ### L4 and L5 — Negative variator doublet
 
 **L4, positive meniscus.** nd = 1.8467, νd = 23.8. Glass: J-SF03 (Hikari). f = +35.05 mm.\
-**L5, biconcave negative.** nd = 1.6516, νd = 58.5. Glass: N-LAK7 (Schott). f = −24.17 mm.
+**L5, biconcave negative.** nd = 1.6516, νd = 58.5. Glass: J-LAK7R (Hikari). f = −24.17 mm.
 
 L4 presents its more strongly convex face toward the image. At the shared surface the index falls from 1.8467 to 1.6516. The high dispersion of L4 offsets some of the color introduced by the stronger negative L5. The pair has a focal length of −77.31 mm.
 
@@ -73,50 +73,54 @@ L7 starts the positive rear group just 1.5 mm behind the iris. It reduces the di
 
 ### L8 and L9 — Weak negative doublet
 
-**L8, biconvex positive.** nd = 1.6030, νd = 65.5. Glass: unmatched. f = +26.44 mm.\
+**L8, biconvex positive.** nd = 1.6030, νd = 65.5. Glass: J-PSK03 (Hikari). f = +26.44 mm.\
 **L9, biconcave negative.** nd = 1.8038, νd = 33.9. Glass: E-LAFH2 (Hikari). f = −24.26 mm.
 
 The two strong powers almost cancel. The cemented assembly has a focal length of about −1196 mm. The large difference in dispersion still gives the pair leverage over color despite its small net power.
 
 ### L10 — Positive meniscus
 
-nd = 1.6180, νd = 63.4. Glass: PCD4 (Hoya). f = +42.89 mm.
+nd = 1.6180, νd = 63.4. Glass: J-PSK02 (Hikari). f = +42.89 mm.
 
 The front surface does most of the bending. L10 directs the beam across a 16.5 mm air space to the rear doublet. This gap stays constant throughout zooming and focusing.
 
 ### L11 and L12 — Positive rear doublet
 
 **L11, negative meniscus.** nd = 1.8348, νd = 42.7. Glass: J-LASF05 (Hikari). f = −29.84 mm.\
-**L12, biconvex positive.** nd = 1.6200, νd = 36.2. Glass: unmatched. f = +16.51 mm.
+**L12, biconvex positive.** nd = 1.6200, νd = 36.2. Glass: S-TIM2 (Ohara). f = +16.51 mm.
 
 The steepest surface in the lens is the shared face at +12.93 mm radius. L12 dominates the doublet’s power, giving the pair a focal length of +36.45 mm. The negative meniscus moderates the convergence before the final singlet.
 
 ### L13 — Biconcave negative
 
-nd = 1.7880, νd = 47.4. Glass: S-LAH64 (Ohara). f = −22.02 mm.
+nd = 1.7880, νd = 47.4. Glass: TAF4 (Hoya). f = −22.02 mm.
 
 The strongly concave front face reduces the convergence of the beam leaving the rear doublet. The almost plane rear face contributes little power. This negative element helps leave room behind the lens for the camera’s mirror.
 
-## Glass Identification and Chromatic Correction
+## Glass Identification
 
-Table 5 supplies d-line indices and Abbe numbers. Eleven elements match catalog entries at the printed precision. The two unmatched pairs retain their printed values and use an Abbe-based dispersion estimate. The catalog equivalents provide wavelength-dependent curves for the other elements. The patent leaves the suppliers open.
+Table 5 gives the d-line index and Abbe number for each element. The model keeps those values and uses catalog dispersion curves anchored at the printed indices. All 13 catalog indices round to the printed values, and the Abbe numbers differ by at most 0.12. The table lists the patent values.
 
 | Catalog equivalent | Elements | nd | νd |
 | --- | --- | ---: | ---: |
-| Sumita LASFN14 | L1 | 1.8340 | 37.2 |
-| Hikari J-FKH1 | L2, L7 | 1.4978 | 82.6 |
-| Hikari J-BK7A | L3 | 1.5168 | 64.1 |
-| Hikari J-SF03 | L4 | 1.8467 | 23.8 |
-| Schott N-LAK7 | L5 | 1.6516 | 58.5 |
-| Hikari J-LASF016 | L6 | 1.7725 | 49.6 |
-| Unmatched | L8 | 1.6030 | 65.5 |
-| Hikari E-LAFH2 | L9 | 1.8038 | 33.9 |
-| Hoya PCD4 | L10 | 1.6180 | 63.4 |
-| Hikari J-LASF05 | L11 | 1.8348 | 42.7 |
-| Unmatched | L12 | 1.6200 | 36.2 |
-| Ohara S-LAH64 | L13 | 1.7880 | 47.4 |
+| J-LASF010 (Hikari) | L1 | 1.8340 | 37.2 |
+| J-FKH1 (Hikari) | L2, L7 | 1.4978 | 82.6 |
+| J-BK7A (Hikari) | L3 | 1.5168 | 64.1 |
+| J-SF03 (Hikari) | L4 | 1.8467 | 23.8 |
+| J-LAK7R (Hikari) | L5 | 1.6516 | 58.5 |
+| J-LASF016 (Hikari) | L6 | 1.7725 | 49.6 |
+| J-PSK03 (Hikari) | L8 | 1.6030 | 65.5 |
+| E-LAFH2 (Hikari) | L9 | 1.8038 | 33.9 |
+| J-PSK02 (Hikari) | L10 | 1.6180 | 63.4 |
+| J-LASF05 (Hikari) | L11 | 1.8348 | 42.7 |
+| S-TIM2 (Ohara) | L12 | 1.6200 | 36.2 |
+| TAF4 (Hoya) | L13 | 1.7880 | 47.4 |
 
-The patent recommends anomalous dispersion in at least one of G1’s positive elements to help limit lateral color at telephoto. The ED assignments to L2 and L7 follow from the two highlighted positions in Nikon’s drawing and their unusually high Abbe numbers. The model uses the same catalog equivalent for L2 in the moving front doublet and L7, the singlet behind the stop. [Patent, discussion of condition (5)](https://patents.google.com/patent/US7274519B2/en) · [Nikon optical section](https://www.nikonusa.com/fileuploads/pdfs/Nikkor%20lens%20Broch_061017.pdf#page=6)
+## Chromatic Correction Strategy
+
+The patent recommends anomalous dispersion in at least one of G1’s positive elements to help limit lateral color at telephoto. The ED assignments to L2 and L7 follow from the two highlighted positions in Nikon’s drawing and their unusually high Abbe numbers. The J-FKH1 curve gives both elements a relative partial dispersion $P_{g,F}$ of 0.5386. Pairing L2 with the more dispersive negative L1 helps control color as G1 moves. [Patent, discussion of condition (5)](https://patents.google.com/patent/US7274519B2/en) · [Nikon optical section](https://www.nikonusa.com/fileuploads/pdfs/Nikkor%20lens%20Broch_061017.pdf#page=6)
+
+Figure 10 shows how the correction changes with zoom. At the edge of the pupil the g line focuses behind the d line at wide angle and in front of it at telephoto. The calculated separations are about +0.29 mm and −0.53 mm, respectively, compared with about +0.27 mm and −0.52 mm in the plots. Several combinations of catalog glasses reproduce this change within the precision of the drawing. [Figures 10A–C](https://patents.google.com/patent/US7274519B2/en)
 
 ## Focus Mechanism and Diaphragm
 
@@ -132,7 +136,7 @@ The patent gives no finite-distance spacings. The model calculates travel at 24 
 
 The stop is surface 11. Its calculated radius changes from 9.900 mm at wide to 9.204 mm at middle and 9.160 mm at telephoto. Nikon specifies nine rounded blades, a smallest aperture of f/22 at wide and f/32 at telephoto, and a 52 mm filter thread. [Nikon specifications](https://www.nikonusa.com/fileuploads/pdfs/2156_specs.pdf)
 
-The clear radii estimated from Figure 9 admit the full on-axis beam at infinity. At 0.95 m and telephoto, the front group clips the outer part of the beam. About 93.2% of the sampled iris area then transmits on axis and 52.7% at the APS-C corner. The drawing’s precision limits these estimates.
+The clear radii follow Figure 9, with L6 limited by the gap to L5. They admit the full on-axis beam at infinity. At 0.95 m and telephoto, the front group clips the outer part of the beam. About 93.2% of the sampled iris area then transmits on axis and 52.7% at the APS-C corner. The drawing’s precision limits these estimates.
 
 ## Conditional Expressions
 

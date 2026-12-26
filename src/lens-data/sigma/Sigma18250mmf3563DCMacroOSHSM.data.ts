@@ -8,15 +8,18 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  *
  * The patent gives infinity and 450 mm settings at 18.68, 67.10 and
  * 241.00 mm. Both middle rows use 68.9481 mm back focus in place of
- * 69.0349 mm. The 450 mm distance and the origins of the curves in
- * Figs. 3 and 6 support the correction. The resulting length is 173.1993 mm.
+ * 69.0349 mm. The 450 mm distance and paraxial image positions
+ * support the correction. The resulting length is 173.1993 mm.
  *
  * The other zoom and focus settings are calculated. Only d5 and d14
  * vary with focus. The gaps d15, d25 and back focus vary only with zoom.
  * G2 moves toward the subject down to 350 mm. The zoom interpolation
  * omits the reversals in paragraphs 86 and 90. The stabilizer stays centered.
- * Clear radii and lands are estimated from Fig. 1 and Sigma's section.
- * The iris radii follow the f-numbers. Glass names give catalog equivalents.
+ * Clear radii combine Fig. 1, Sigma's section and air-gap constraints.
+ * The flat at S8 limits the square rim of L5. The facing curves at
+ * S29 and S30 end short of the outer edges to keep the glass apart.
+ * The iris radii follow the f-numbers. Glass names are catalog equivalents.
+ * The production glasses are undocumented.
  */
 const LENS_DATA = {
   schema: 2,
@@ -42,7 +45,6 @@ const LENS_DATA = {
     patentYear: 2016,
     authors: ["Yutaka Kamimura"],
     assignees: ["Sigma Corporation"],
-    sdSource: "figure-measured",
   },
   elements: [
     {
@@ -71,7 +73,7 @@ const LENS_DATA = {
       vd: 81.6,
       role: "Low-dispersion positive member of the front doublet",
       apd: "inferred",
-      apdNote: "Sigma marks L2 as SLD and the patent gives it an Abbe number of 81.60.",
+      apdNote: "Sigma marks L2 as SLD. The FCD1 curve gives PgF 0.5389 and ΔPgF +0.0323 at νd 81.60.",
     },
     {
       id: 3,
@@ -118,7 +120,7 @@ const LENS_DATA = {
       type: "Biconcave Negative",
       nd: 1.7725,
       indexReference: "d",
-      glass: "N-LAF34 (Schott)",
+      glass: "TAF1 (Hoya)",
       focalLengthMm: -29.4216,
       vd: 49.62,
       role: "Negative power behind the hybrid meniscus",
@@ -142,7 +144,7 @@ const LENS_DATA = {
       type: "Biconcave Negative",
       nd: 1.7725,
       indexReference: "d",
-      glass: "N-LAF34 (Schott)",
+      glass: "TAF1 (Hoya)",
       focalLengthMm: -27.38,
       vd: 49.62,
       role: "Negative rear member of G2",
@@ -154,7 +156,7 @@ const LENS_DATA = {
       type: "Biconvex Positive",
       nd: 1.48749,
       indexReference: "d",
-      glass: "H-QK3L (CDGM)",
+      glass: "FC5 (Hoya)",
       focalLengthMm: 29.6762,
       vd: 70.44,
       role: "Positive lens immediately behind the stop",
@@ -218,7 +220,7 @@ const LENS_DATA = {
       type: "Positive Meniscus",
       nd: 1.48749,
       indexReference: "d",
-      glass: "H-QK3L (CDGM)",
+      glass: "FC5 (Hoya)",
       focalLengthMm: 141.1675,
       vd: 70.44,
       role: "Weak positive meniscus behind the stabilizer",
@@ -276,8 +278,8 @@ const LENS_DATA = {
     },
     { label: "7", R: 147.464, d: 0.95, sd: 13.0, medium: 5 },
     { label: "8", R: 14.52, d: 5.163, sd: 9.25, rimExtensionSd: 13 },
-    { label: "9", R: -28.273, d: 0.8, sd: 9.25, medium: 6 },
-    { label: "10", R: 117.321, d: 0.15, sd: 9.25 },
+    { label: "9", R: -28.273, d: 0.8, sd: 9.6, medium: 6 },
+    { label: "10", R: 117.321, d: 0.15, sd: 9.6 },
     { label: "11", R: 33.915, d: 4.369, sd: 9.65, medium: 7 },
     { label: "12", R: -29.307, d: 0.517, sd: 9.65 },
     { label: "13", R: -22.759, d: 0.8, sd: 9.5, medium: 8 },
@@ -398,7 +400,7 @@ const LENS_DATA = {
         keyframe: 22,
         objectDistanceMm: 276.8007,
         distanceReference: "first-surface",
-        source: "JP 5955656 B2, Example 1, p. 20, d0 and finite spacings, Fig. 6. The 450 mm distance and Figs. 3 and 6 give 68.9481 mm in place of 69.0349 mm for back focus.",
+        source: "JP 5955656 B2, Example 1, p. 20, d0 and finite spacings, Fig. 6. The 450 mm distance and paraxial image positions support 68.9481 mm in place of 69.0349 mm for back focus.",
       },
       {
         zoomStation: 37,
