@@ -89,10 +89,11 @@ and log format.
 **Do not include:**
 
 - **Optional front or mid-lens filters**: accessory UV, ND, polarizing or protection plates mounted ahead of or inside
-  the lens, and any plate the source does not list (required drop-in filters are included; see above). A listed filter
-  that the source itself calls optional, removable or free to sit elsewhere is also left out, as several fisheye
-  patents do: keep its air-equivalent spacing (gap before + t/n + gap after) where it stood, so the published
-  first-order values hold, and quote the source's wording in the file header and the `*.audit.md` sidecar.
+  the lens, and any plate the source does not list (required drop-in filters are included; see above.
+  [Rear Plates](#rear-plates) allows one exception, approved lens by lens). A listed filter that the source itself calls
+  optional, removable or free to sit elsewhere is also left out, as several fisheye patents do: keep its air-equivalent
+  spacing (gap before + t/n + gap after) where it stood, so the published first-order values hold, and quote the
+  source's wording in the file header and the `*.audit.md` sidecar.
 - **Dummy / flare-cutter planes**: source-table bookkeeping surfaces that do not change medium and are not active
   blockers in the modeled path.
 - **Mechanical components**: focus motors, aperture blades (mechanical detail), barrel, mounts.
@@ -106,9 +107,10 @@ does not.
 Older files may fold a listed rear plate into the last air gap as the air-equivalent distance (gap before + t/n + gap
 after). New work uses `rearPlates` with source-backed physical gaps and glass values. Where usable plate data is
 missing or the path is unsupported, keep the documented omission and any source-backed spacing conversion; do not
-invent plate parameters. An air-equivalent replacement preserves paraxial propagation, not higher-order or chromatic
-behavior; see [`Omitted Sensor Optics`](../../agent_docs/architecture/optics-engine.md#omitted-sensor-optics). Such a
-file states [`sensorStack.source: "airEquivalent"`](#sensor-stack), so a simulation never reads the fold as real air.
+invent plate parameters outside the exception in [Rear Plates](#rear-plates). An air-equivalent replacement preserves
+paraxial propagation, not higher-order or chromatic behavior; see
+[`Omitted Sensor Optics`](../../agent_docs/architecture/optics-engine.md#omitted-sensor-optics). Such a file states
+[`sensorStack.source: "airEquivalent"`](#sensor-stack), so a simulation never reads the fold as real air.
 
 ## File Shape
 
@@ -1819,6 +1821,9 @@ rearPlates: [
   is a drawn element wherever it sits ([Scope: What to Include](#scope-what-to-include)).
 - Do not invent a camera stack: `rearPlates` holds only plates the source lists. The app can put a camera's glass behind
   a lens without the file listing it; see [Sensor Stack](#sensor-stack).
+- One exception, approved lens by lens (Sony E 10-18mm f/4 OSS): a plate the patent leaves out needs the patent's own
+  aberration plots to require it, the maker's printed values for the same mount and period, and the owner's approval.
+  Say in `source` and in `identity.evidence` that it is inferred, with `basis: "inferred"`.
 
 ### Rear-plate identity
 
