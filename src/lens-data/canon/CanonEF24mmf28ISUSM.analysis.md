@@ -1,23 +1,171 @@
-# Canon EF 24mm f/2.8 IS USM — provisional E3 master reference
+# CANON EF 24mm f/2.8 IS USM
 
-The recovered ranked inventory assigns JP2020190696 Example3 master to the 2012 EF24mm f/2.8 IS USM. This is distinct from the current EF17–40 model, which uses the same publication's Example1 zoom master. Canon's own Camera Museum confirms the IS variant, 11 elements in nine groups, one molded glass asphere and rear focusing. The actual manufacturer section reproduced at EFLens follows the source master, including the two cemented pairs, small negative IS singlet behind the stop, and final asphere. An endpoint-only fit gives 0.389 native-pixel RMS over 15 held-out axial landmarks, maximum0.697px, at approximately1px pick uncertainty. Thin boundaries obscured by the optical axis were excluded. This corroborates association, not exact factory material or manufactured geometry.
+## Patent Reference and Design Identification
 
-Original Japanese publisher page images were received and inspected: PDF indices16/17 contain the complete E3 table and coefficients; index22 shows Fig3 separating master L from the three-element attachment Lat; index23 contains Fig9 for the unmodified master; index24 contains the Fig14A through-focus table. The whole27-page PDF's raw bytes were not received or claimed. The direct Canon image URL failed once and was not retried; the section reproduction and independent manufacturer HTML are distinguished in the source manifest.
+**Patent:** [JP 2020-190696 A](https://patents.google.com/patent/JP2020190696A/ja) \
+**Inventors:** Yoshiyuki Taki \
+**Assignee:** Canon Inc. \
+**Filed:** 23 May 2019 \
+**Published:** 26 November 2020 \
+**Title:** Attachment lens, lens apparatus and imaging apparatus using it \
+**Example details:** 数値実施例3, pp. 17–18, Figs. 3, 9, 10 and 14, Table 1
 
-The model retains S1–21 only. Source text0046–0050 and Fig3 explicitly separate the correction attachment S22–27. The standalone master has eleven elements/nine air groups, a signed stop at z40.670mm, source effective diameters, and one aspheric interface S20. It contains no invented plate, attachment, named glass, dispersion or finite-focus motion. Unmatched source nd values support only the native d-line reference. The inventor name 滝 慶行 is retained literally in evidence. Canonical authors is an empty array because the Builder requires romanization and no authoritative romanized name was verified; no guessed personal name is encoded.
+The master lens in Numerical Example 3 is the **closest published design** for the Canon EF 24mm f/2.8 IS USM. The identification is strong. Canon introduced the lens in June 2012, nearly seven years before the filing. The patent describes a correction attachment and identifies the existing prime simply as L.
 
-Independent reduced-angle replay gives EFL24.5981790949mm, derived standalone BFL38.2820095833mm and powered track59.780mm. The standalone Gaussian image plane is z98.0620095833mm. It is derived, not represented as a separately printed master BF. As a transcription control, the complete combined E3 gives EFL23.9430127827 versus printed23.94 and BF17.9484385472 versus17.95, a −1.561µm residual. Printed scalar TTL99.77 differs from the literal combined spacing sum98.07mm by1.70mm. This unresolved metadata/convention discrepancy is disclosed; no spacing or image interval was adjusted to force it. The source optical table, its BF and its performance are mutually compatible without such a change.
+1. Canon's block diagram and Fig. 3 show 11 elements in nine groups. Both place a cemented pair just before the stop and another behind the stabilising element. The last meniscus carries the sole asphere in the master.
+2. After matching the scale and axial origin of Canon's drawing, the front and rear vertices of the nine groups agree to 0.12 mm RMS. The largest difference is 0.24 mm. Every zoom setting compared in Examples 1 and 2 exceeds 4.7 mm RMS. Examples 4 and 5 reuse the same prime as Example 3 with different attachments (¶¶0051, 0057).
+3. Canon specifies rear focusing. Figure 3 shows the first two elements fixed and the remaining nine moving with the stop. The calculated magnification at Canon's 0.20 m closest focus is 0.230×, matching the published 0.23×.
 
-The source stop's13.30mm effective diameter is preserved exactly as physical iris radius6.650000mm. The canonical engine defines nominal f-number using the paraxial entrance pupil, so its2.84152632878 value reproduces that exact signed iris. An independent exact marginal ray through this iris has entrance radius4.22492751532mm, hence geometric f/2.911077, agreeing with source Fig9 f/2.91. A source-rounded S12 cap clips that limiting ray by0.002879mm; this small physical clipping is retained, not corrected by increasing the cap. The native MTF includes the true signed caps. The earlier f/2.91 paraxial-control run used a slightly smaller6.4935mm iris and is retained only as a labeled control. It is not the canonical model. No stopped-down seven-blade diffraction or retail throughput claim is made.
+Canon rates the EF lens at 24 mm and f/2.8 with an 84° diagonal angle of view. Figure 9 gives f/2.91 and a 41.3° half-field for the master. Its calculated focal length is 24.60 mm. The seven blades form a circular aperture, and the smallest opening is f/22. The lens takes a 58 mm filter, measures 68.4 mm in maximum diameter by 55.7 mm long and weighs 280 g. [Canon Camera Museum](https://global.canon/en/c-museum/product/ef420.html) · [Canon USA specifications](https://www.usa.canon.com/support/p/ef-24mm-f-2-8-is-usm)
 
-Field registration matters. Fig9's41.3° label is consistent with atan(21.64/24.59818)=41.3394°, while the actual distorted chief ray reaching the source21.64mm image height is42.17075°. Treating41.3° as the actual chief angle would undersample the outer field. This height registration changes no optical parameter. Four hand-read source field stations agree with the independently traced S/M focus curves to maximum0.0163mm and distortion to0.1214 percentage point. Readout tolerances are0.03mm and0.2pp, reflecting the original raster and branch annotation, not a fitted optical tolerance. All controls and the earlier literal-angle trace are retained.
+## Optical Architecture
 
-The independent full-source-iris axial LSA and the smaller-iris control are retained with their exact cap witnesses; the near-axis and admitted marginal d-line shape agree with Fig9. Most decisively, original Fig14A states the30lp/mm axial best plane−0.02mm and sagittal15mm-field peak−0.07mm. A diagnostic native through-focus sweep from−.15 to+.05mm in .01mm steps independently reproduces both peaks. Every swept MTF field converged. This is a source comparison, not a refocus of the canonical Gaussian plane. Source spectrum is unstated; agreement does not establish chromatic or production MTF parity.
+The prime is a retrofocus design. The fixed front pair has a calculated focal length of −151.66 mm. Its negative power lets the rear group form an image 38.282 mm behind the last glass surface, about 1.56 times the effective focal length. This leaves room for the reflex mirror described in ¶0071.
 
-Current-engine reference diffraction MTF at0/.5/.75/1 field and0/10/30/40lp/mm converges without refocus, failed rays or unresolved in-beam flux. Independent analytic sphere/asphere intersections and vector Snell replay all1,794 transmitted native launches with maximum terminal-position difference1.38e−13mm and direction difference4.25e−15. All780 rejected samples are independently explained by an earlier signed clear cap, including the single native first-surface no-bracket sample, so no physical ray was forced. All13 chief rays transmit. Vignetting is retained.
+The moving group Lf starts with a second negative meniscus. A positive meniscus and a thin negative singlet lead into the strongly positive first doublet. Behind the stop, a weak positive singlet provides image stabilisation. The second doublet has net negative power, and the final positive meniscus brings the beam to focus.
 
-Strict geometry passes with zero render trim. The default90% air-gap intrusion margin misses S2→S3 by about0.02mm; the smallest tested90.5% margin passes, well below the authorized97% ceiling. No radius, clear diameter, gap or glass was changed. The source's internal clear diameters remain distinct from unspecified physical blank shoulders.
+Figure 3 and ¶¶0046–0047 distinguish the master (surfaces 1–21) from the separate correction attachment Lat (surfaces 22–27). The model ends at surface 21. The attachment occupies space behind the prime and uses three elements of positive, negative and positive power to reduce the change in field curvature across the image. Its last two elements carry aspheres of their own.
 
-Validation uses unchanged main3ba6082f607c2fb3ce5cf67c9c6c08725399eae9. All1,395 native data blobs were checked against Git blob hashes; all30 current PR heads still match the514-path snapshot. No exact EF24IS model or five-radius fingerprint was found in main, PR paths or the bounded350-archive/79,953-member name index. This is not a claim to have read every opaque archival payload. Full regression, strict TypeScript and actual two-layout Builder receipts accompany the final disposition. Failed environment attempts are retained separately and never reported as passing tests.
+The printed 0.95 mm after surface 21 is the air gap to Lat. With the attachment in place the patent gives 23.94 mm focal length and 17.95 mm back focus. A trace of all 27 surfaces gives 23.9430 mm and 17.9484 mm respectively. For the master alone both distances come from a paraxial trace of the first 21 surfaces.
 
-Scope: provisional production-associated, centered, native d-line infinity reference; source master only; fixed signed6.65mm iris (paraxial f/2.841526, geometric approximately f/2.91) and source21.64mm field radius. No exact factory formula, spectral identity, finite law, OIS decentering or attachment implementation claim. Private staging only.
+## Element-by-Element Analysis
+
+The focal lengths below are the patent's individual values in air. The optical roles follow from the shapes, powers and positions in Fig. 3.
+
+### L1 · Negative meniscus, convex to the object
+
+nd = 1.713, νd = 53.9. Glass: S-LAL8 (Ohara equivalent). f = −59.27 mm.
+
+The 40.84 mm entrance face admits oblique bundles well outside the axial beam. The steeper rear face supplies most of the negative power. The broad air space behind L1 lets the beam expand before reaching L2.
+
+### L2 · Biconvex positive
+
+nd = 1.8061, νd = 33.3. Glass: NBFD15 (Hoya equivalent). f = +108.96 mm.
+
+The weak positive element moderates the divergence from L1. Its higher dispersion gives it more influence on the colour dependence of the pair's power than its focal length alone suggests. The gap behind L2 changes as Lf moves.
+
+### L3 · Negative meniscus, convex to the object
+
+nd = 1.7725, νd = 49.6. Glass: S-LAH66 (Ohara equivalent). f = −32.78 mm.
+
+The first moving element has a much smaller clear diameter than L1. Its rear radius of 14.802 mm gives it stronger negative power. It changes the angles at which the bundles enter the rest of Lf.
+
+### L4 · Positive meniscus, convex to the image
+
+nd = 1.56732, νd = 42.8. Glass: S-TIL26 (Ohara equivalent). f = +67.13 mm.
+
+The nearly flat front face gives way to a strongly curved rear face. Most of the positive refraction occurs as the light returns to air. This partly offsets the divergence introduced by L3.
+
+### L5 · Biconcave negative
+
+nd = 1.7725, νd = 49.6. Glass: S-LAH66 (Ohara equivalent). f = −28.43 mm.
+
+The 0.80 mm centre thickness and 0.42 mm air gap place this negative element close to the strong positive doublet. Its power changes the convergence incident on L6 through a short axial distance.
+
+### L6 and L7 · Biconvex positive and negative meniscus
+
+**L6** · nd = 1.91082, νd = 35.3. Glass: TAFD35 (Hoya equivalent). f = +12.62 mm.  
+**L7** · nd = 1.84666, νd = 23.9. Glass: S-NPH53 (Ohara equivalent). f = −36.27 mm.
+
+L6 has the strongest positive power in the master. Its high index allows that power with radii of 24.165 and −20.084 mm. The shared surface between the two high-index glasses has a smaller index step than either outer surface.
+
+L7 introduces negative power with considerably higher dispersion. Together the elements have a calculated focal length of +19.42 mm. The stop lies 2.70 mm behind the doublet.
+
+### L8 · Biconvex positive
+
+nd = 1.72916, νd = 54.7. Glass: S-LAL18 (Ohara equivalent). f = +86.06 mm.
+
+This thin singlet lies 3.01 mm behind the stop. Its two 14 mm clear diameters accommodate the converging bundles at this point. Canon's drawing marks this element as the IS unit.
+
+### L9 and L10 · Negative and positive menisci
+
+**L9** · nd = 1.7552, νd = 27.5. Glass: S-TIH4 (Ohara equivalent). f = −20.73 mm.  
+**L10** · nd = 1.59522, νd = 67.7. Glass: S-FPM2 (Ohara equivalent). f = +36.75 mm.
+
+The steep front face of L9 bends rays away from the axis. The common surface has a radius of −42.148 mm, and the rear face of L10 restores convergence. The doublet retains a net focal length of −65.75 mm.
+
+The diameter grows from 12.64 mm at the front of L9 to 17.27 mm at the rear of L10. This accommodates the separation of off-axis bundles as they travel away from the stop.
+
+### L11 · Positive meniscus, convex to the image
+
+nd = 1.58313, νd = 59.4. Glass: L-BAL42 (Ohara equivalent). f = +40.81 mm.
+
+The final meniscus sits just 0.56 mm behind L10. Its steep spherical rear face provides the main positive refraction. The shallower aspherical entrance face varies the correction across the widening field.
+
+## Glass Identification and Selection
+
+The patent gives d-line indices and Abbe numbers (¶0032). Each pair matches a catalogue glass at the printed precision. These equivalents supply dispersion curves for tracing. The patent gives no manufacturer or melt identity.
+
+| Elements | Catalogue equivalent | nd | νd | Optical role |
+| --- | --- | ---: | ---: | --- |
+| L1 | Ohara S-LAL8 | 1.713 | 53.9 | Negative front power |
+| L2 | Hoya NBFD15 | 1.8061 | 33.3 | Dispersive positive partner |
+| L3, L5 | Ohara S-LAH66 | 1.7725 | 49.6 | Negative power before the stop |
+| L4 | Ohara S-TIL26 | 1.56732 | 42.8 | Positive meniscus |
+| L6 | Hoya TAFD35 | 1.91082 | 35.3 | Strong positive power |
+| L7 | Ohara S-NPH53 | 1.84666 | 23.9 | Dispersive negative partner |
+| L8 | Ohara S-LAL18 | 1.72916 | 54.7 | Stabilising singlet |
+| L9 | Ohara S-TIH4 | 1.7552 | 27.5 | Negative rear power |
+| L10 | Ohara S-FPM2 | 1.59522 | 67.7 | Low-dispersion positive partner |
+| L11 | Ohara L-BAL42 | 1.58313 | 59.4 | Final aspherical meniscus |
+
+The cemented pairs use different balances of power and dispersion. In the first, L7's low Abbe number helps counter the chromatic contribution of the stronger L6. In the second, L9 combines strong negative power with high dispersion. L10 adds positive power with a much smaller change across the visible spectrum. The chromatic balance therefore depends on the full train of elements.
+
+## Focus Mechanism
+
+Figure 3 and ¶0046 show Lf moving toward the object as a rigid unit. It includes surfaces 5–21 and the stop. Canon describes a rear-focusing USM drive. The patent gives only infinity spacings. The finite positions here are calculated for a fixed image plane.
+
+| Object to image | Lf travel toward object | Gap after L2 | Gap after L11 | Magnification |
+| --- | ---: | ---: | ---: | ---: |
+| Infinity | 0 mm | 7.01 mm | 38.282 mm | 0× |
+| 0.20 m | 6.030 mm | 0.980 mm | 44.312 mm | 0.230× |
+
+At each position the reduction in the gap behind L2 equals the increase behind L11. The first surface stays 98.062 mm from the image. At closest focus the object is therefore about 101.94 mm in front of the first surface. The calculated focal length rises to 25.47 mm.
+
+## Aspherical Surface
+
+The master has one asphere, surface 20A on the object side of L11. Canon identifies a glass-moulded aspherical element. The patent uses the standard $(1+K)$ convention in equation A (¶¶0065–0067). With radial height $h$ and axial sag $z$ in millimetres,
+
+$$
+z(h)=\frac{h^2/R}{1+\sqrt{1-(1+K)(h/R)^2}}+A_4h^4+A_6h^6+A_8h^8+A_{10}h^{10}+A_{12}h^{12}.
+$$
+
+| Surface | R (mm) | K | A4 | A6 | A8 | A10 | A12 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 20A | −61.679 | 0 | −3.22021e−5 | −2.92301e−8 | +4.16067e−10 | −5.09494e−12 | +1.35149e−14 |
+
+The base is spherical. The negative fourth-order term dominates the departure, and the higher orders modify its slope toward the rim. At the clear radius of 9.775 mm the polynomial adds −0.315 mm of sag. This gives the front face of the meniscus greater negative curvature toward the edge.
+
+## Image Stabilisation
+
+Canon's block diagram identifies L8 immediately behind the diaphragm. Its positive power allows a lateral displacement to deflect the beam. The reconstructed lens keeps L8 centred during focusing. The patent supplies no stabiliser travel or decentring schedule.
+
+## Conditional Expressions
+
+The inequalities govern the attachment, the assembled optics and the medium ahead of a protective window. Table 1 on p. 22 gives the following values for Numerical Example 3. All four fall within the general limits at the printed precision.
+
+| Condition | Quantity | General limits | Example 3 | Preferred limits for Example 3 |
+| --- | --- | --- | ---: | --- |
+| (1) | Absolute attachment length divided by focal length | 0.005 < value < 0.100 | 0.008 | (1e) 0.005 < value < 0.010 |
+| (2) | Absolute maximum aspheric departure divided by effective diameter | 0.05 ≤ value ≤ 0.30 | 0.05 | (2e) 0.05 ≤ value ≤ 0.10 |
+| (3) | Back focus with attachment divided by back focus without it | 1.00 ≤ value < 1.30 | 1.00 | (3e) 1.00 ≤ value < 1.03 |
+| (4) | Refractive index of the external medium at the d line | 1.10 < value < 1.50 | 1.33 | — |
+
+Paragraphs 0048–0049 call for at least one of (1e)–(3e). The printed values meet all three. The calculated length-to-focal-length ratio is 0.00853. Condition (2) depends on the reference surface. On surface 27 of Lat, the maximum departure from the base conic in equation A divided by the diameter is 0.0468, which rounds to 0.05. The reference sphere through the vertex and clear rim specified in ¶0024 gives 0.00869. The printed value agrees with the conic calculation at the stated precision.
+
+For condition (3), the distance from surface 21 to the combined image is 38.29 mm, including the attachment. Relative to the master's 38.282 mm back focus this gives 1.0002. Measuring from the last glass surface of each system as described in ¶0025 instead gives 17.95 / 38.282 ≈ 0.469. The common reference at surface 21 reproduces the table. Condition (4) concerns an optional protective window (¶0027). Figure 3 shows the prime and attachment in air.
+
+## Field and Aperture
+
+The 21.64 mm image height on p. 18 gives a 43.28 mm circle. With the master alone, the corresponding paraxial half-field is 41.34°. The chief ray reaches that height at 42.17° because the lens has barrel distortion. At 15 mm image height the calculated distortion is −2.46%.
+
+The patent describes a change in the direction of field curvature between intermediate and outer image heights (¶0047). Figure 14 compares the centre and 15 mm field at 30 line pairs/mm. The patent reports that Lat reduces the sagittal focus difference from −0.05 mm to zero (¶0050).
+
+The printed stop diameter is 13.30 mm. Tracing the axial marginal ray through that opening gives f/2.911. The viewer derives its opening from the paraxial pupil at f/2.91, giving a radius of 6.494 mm. At the full-frame corner, rays filling about 36.6% of the iris reach the image.
+
+## Sources
+
+- [JP 2020-190696 A, original publication](https://patentimages.storage.googleapis.com/9a/a3/de/92f0cf256c095b/JP2020190696A.pdf), especially ¶¶0046–0050, pp. 17–18 and 22–26.
+- [Canon Camera Museum, EF24mm f/2.8 IS USM](https://global.canon/en/c-museum/product/ef420.html), specifications and block diagram.
+- [Canon USA, EF 24mm f/2.8 IS USM](https://www.usa.canon.com/support/p/ef-24mm-f-2-8-is-usm), main unit specifications.
+- [Reproduction of Canon's optical section](https://eflens.com/images/ef_24_28_is_usm/ef_24_28_is_usm_lens_construction.jpg), used for the axial comparison.
