@@ -1,67 +1,103 @@
+# CARL ZEISS PLANAR 75mm f/3.5 (Rolleiflex)
+
 ## Patent Reference and Design Identification
 
-**Patent:** DE1092228B, *Photographisches Objektiv*  
-**Filed:** 10 June 1953  
-**Published:** 3 November 1960  
-**Inventors:** Johannes Berger and Günther Lange  
-**Applicant:** Carl Zeiss, Heidenheim/Brenz (the original front page's designation)  
-**Example details:** Original page 2, Example I; all normalized lengths multiplied uniformly by 75 mm.
+**Patent:** [US 2,748,656 A](https://patents.google.com/patent/US2748656A/en)\
+**Inventors:** Johannes Berger and Günther Lange\
+**Assignee:** Carl Zeiss, Heidenheim (Brenz)\
+**Priority:** February 12, 1954, Germany\
+**Filed:** January 24, 1955, serial no. 483,682\
+**Published:** June 5, 1956 (US grant)\
+**Title:** Four Component Gauss Type Photographic Objective\
+**Example details:** Fig. 1, column 2 and claim 4. All printed lengths are scaled ×75 from f = 1 to 75 mm.
 
-This is a provisional production-associated patent reconstruction of the early five-element Planar 75mm f/3.5 for Rolleiflex, not an exact factory production prescription. Zeiss's original Nasse retrospective identifies the right-hand five-element section as Planar 3.5/75 for 6×6. An independent named historical account associates the early retail design with US2744447. The related German/British original examples have the same distinctive five-element, four-group architecture. No formal US priority equivalence is asserted here.
+Example I is a **probable match** for the first five-element Planar on the Rolleiflex 3.5 E, also called the 3.5 C. The [production register](https://tlr.rolleigraphy.eu/sn75.php) dates this version to 1956, the year of the US grant. No Zeiss document identifies this patent as the production prescription.
 
-The German original prints $r_4=+0.216020f$ and surface power $-3.52662/f$. British GB760634A Example I instead prints $+0.211827f$, the German Example II value. The model follows literal German Example I. The British literal control is preserved separately; no radius has been fitted to a focal target.
+1. The [Rolleiflex 3.5 manual](https://www.notice-facile.com/en/manual/1439674/rolleiflex-3-5) gives a 75 mm focal length and a 56° diagonal field. Example I specifies f/3.5 and ±28°, matching the camera's maximum aperture and field. The manual shows the marked stops from f/3.5 to f/22 on page 27 and identifies the Bay II filter fitting in the camera description.
+2. The [Zeiss section](https://lenspire.zeiss.com/photo/app/uploads/2018/11/Nasse_Objektivnamen_Planar.pdf#page=4) shows five elements in four groups for the 6×6 Planar 3.5/75. Two separate menisci precede the diaphragm. A cemented pair and a final meniscus follow it, as in Fig. 1.
+3. The nine surface vertices agree with the Zeiss drawing to 0.15 mm RMS. The axial and radial scales agree within 0.3%. Example II also gives f/3.5 and ±28° but differs by 0.23 mm RMS. The earlier Berger and Lange design in DE 1,092,228 B differs by 0.51 mm RMS and needs about 10% more radial than axial enlargement.
 
-Only two original German page images and three original British page images were received. These are unmodified publisher page images from Espacenet, not claimed complete raw patent PDFs. Original page images, source receipts and internal hashes are retained privately.
-
-The Zeiss section is a schematic, not production metrology. A front/rear optical-vertex fit over a 208-pixel span leaves seven held-out axial residuals with RMS 5.050 pixels and maximum 7.499 pixels. Example II is slightly poorer at 5.314 pixels RMS and has the wrong f/2.8 nominal aperture. This supports the family and provisional Example I attribution, not exact manufacturing equality. The nonzero section discrepancies remain disclosed.
+Later cameras, including the Rolleiflex 3.5 E3, used a six-element Planar.
 
 ## Optical Architecture
 
-Five spherical elements form four air-spaced meniscus groups. A front positive singlet is followed by a negative singlet, then a negative/positive cemented pair and a positive rear singlet. The iris lies in the large central air gap. The nine signed powered radii and all eight signed axial intervals are preserved. The inserted iris merely partitions the existing central interval.
+This modified double Gauss has four groups with positive, negative, negative and positive power. All four turn their concave sides toward the diaphragm. The two negative groups differ in construction. The front one is a singlet. The rear one combines a thin biconcave element with a thicker biconvex element.
+
+The strongest positive refractions occur at surfaces 3 and 7, the outer faces of the two negative groups. Their separation gives the beam room to expand across the central air space. The steep surfaces facing the diaphragm then supply the strongest negative refractions. Berger and Lange relate the balance between these curvatures and spacings to correction at the center and edge of the field in column 1.
 
 ## Element-by-Element Analysis
 
-### L1 — Positive front meniscus
+The focal lengths below are for each element in air. The cemented pair has its own combined power.
 
-$n_d=1.62041$, $\nu_d=60.3$. Historical numerical glass; supplier and melt unidentified. This front collector provides positive power with relatively low dispersion.
+### L1 / Element I — Positive Meniscus
 
-### L2 — Negative meniscus before the iris
+**nd = 1.62041, νd = 60.3. Glass: N-SK16 (Schott equivalent). f = +58.51 mm.**
 
-$n_d=1.76182$, $\nu_d=26.5$. Historical numerical glass. The strongly curved inner face is the surface whose German and British printed radii disagree.
+The strongly curved front face collects the entering beam. The gentler back face bends it outward by a smaller amount. Only 0.1005 mm of air separates this crown from the much more dispersive L2.
 
-### L3/L4 — Cemented rear component
+### L2 / Element II — Negative Meniscus
 
-L3 has $n_d=1.69895$, $\nu_d=30.1$; L4 has $n_d=1.65832$, $\nu_d=57.3$. The negative and positive elements share the signed weak cemented interface. No air gap or extra physical element is introduced at that interface.
+**nd = 1.78472, νd = 25.7. Glass: SF11 (Schott equivalent). f = −90.08 mm.**
 
-### L5 — Positive rear meniscus
+The front surface adds positive power, but the steeper rear surface refracts the beam outward more strongly. Its radius of 15.42 mm is the smallest in the lens. The negative power of this dense flint offsets part of the crown's chromatic contribution.
 
-$n_d=1.75520$, $\nu_d=27.5$. Historical numerical glass, completing the rear collecting component.
+### L3 / Element III — Biconcave Negative
+
+**nd = 1.75520, νd = 27.5. Glass: SF4 (Schott equivalent). f = −21.09 mm.**
+
+This 1.00125 mm thick element faces L2 across the diaphragm. Most of its power comes from the air-to-glass surface. The cemented boundary has a radius of 355.36 mm and the indices differ by only 0.01120, so the boundary contributes little power at the d line.
+
+### L4 / Element IV — Biconvex Positive
+
+**nd = 1.74400, νd = 44.7. Glass: N-LAF2 (Schott equivalent). f = +29.49 mm.**
+
+The rear face restores much of the convergence lost at L3. Together the two elements form a negative meniscus of focal length −120.86 mm. The greater Abbe number of L4 gives the designers a way to apportion the color correction across the pair.
+
+### L5 / Element V — Positive Meniscus
+
+**nd = 1.78472, νd = 25.7. Glass: SF11 (Schott equivalent). f = +68.30 mm.**
+
+The shallow entrance surface gives a small negative contribution. The more strongly curved exit face supplies the final convergence toward the film. This element uses the same index and Abbe number as L2 with the opposite net power.
 
 ## Glass Identification and Selection
 
-The original table explicitly labels $n_d$. Only these five signed d-line indices are used. Printed Abbe numbers are retained as annotations, not converted into invented dispersion coefficients. This model does not claim a specific modern substitute, historical supplier, chemical composition, melt or broadband performance.
+The patent gives d-line indices and Abbe numbers. The Schott names identify catalog equivalents for dispersion calculations. The original supplier and melts remain unknown. The largest difference in index is 0.00003, and the largest difference in Abbe number is 0.15, both at L4.
+
+The front pair combines a positive crown with a negative dense flint. Behind the diaphragm the negative member of the cemented pair again has the lower Abbe number. Reusing the L2 glass in L5 gives the same dispersion on opposite sides of the diaphragm while the curvatures reverse the sign of the power.
 
 ## Focus Mechanism
 
-The model is fixed at the original infinity prescription. The last powered-to-image interval remains the printed $0.7317f=54.8775$ mm. No finite motion, near-focus conjugate or focus travel is inferred. No rear plate or sensor stack is added.
+The manual describes a cam that moves the entire lens panel through one turn of the focusing knob. Both the viewing lens and the taking lens move with it. The nearest subject lies 35½ inches (0.9017 m) from the film plane.
 
-## Aperture and Clear-Aperture Estimates
+The patent gives only the infinity spacing. The five finite positions are calculated by translating the complete taking lens toward the subject, keeping the internal gaps and iris position fixed. The rear air gap increases from 56.9925 to 64.5125 mm, a travel of 7.5200 mm. At the closest distance the calculated magnification is −0.1003, consistent with the manual's approximate 1:10 reproduction scale.
 
-Neither the numerical iris position nor clear diameters are signed. The original Zeiss section suggests an iris near 20.4 mm from the first vertex, within the signed central gap. Controls at 19.4 and 21.4 mm preserve the optical vertices, EFL and image plane; none is selected by optimization. The physical stop radius is calibrated to nominal f/3.5 through the paraxial entrance pupil, so agreement with f/3.5 is not an independent aperture measurement.
+## Conditional Expressions
 
-The schematic supports approximate clear semi-diameters of 16.5 mm for the front singlet, 13.5 mm for the two central components and 17 mm for the rear singlet. These are inferred reference apertures, not signed production rims. They are left unchanged in the final reference. They produce physical corner vignetting; a circular iris does not reproduce an exact production shutter-blade shape.
+Claim 1 uses the two inner **groups** for its thickness comparisons. The front thickness is $d_2$ and the rear thickness is $d_3+d_4$. Let $M=(|r_4|+|r_5|)/2=0.214108f$ and let $D$ be the distance from surface 3 to surface 7.
 
-## Verification and Performance Scope
+| Condition | Example I |
+| --- | --- |
+| Inner concave radii between $0.1f$ and $0.4f$ | $0.205635f$ and $0.222581f$ |
+| The two inner convex faces have the greatest positive surface powers | S3 and S7 give $2.643801/f$ and $2.400758/f$ |
+| $D>(\lvert r_3\rvert+\lvert r_7\rvert)/2$ | $0.32449f > 0.3033585f$ |
+| $r_2<\lvert r_8\rvert<4f$ | $0.772866f < 1.80664f < 4f$ |
+| $0.35<d_2/(d_3+d_4)<0.85$ | $0.7500$ |
+| $0.10f<d_2+d_3+d_4<0.30f$ | $0.14021f$ |
+| $0.75M<l_2<1.60M$ | $l_2=0.18428f=0.86069M$ |
+| Claim 3, outer radii sum between $0.5f$ and $1.0f$ | $\lvert r_1\rvert+\lvert r_9\rvert=0.822021f$ |
 
-Literal signed replay gives EFL 74.994914452 mm, BFL 54.880202587 mm and powered track 39.84525 mm. The Gaussian plane lies 2.702587 µm beyond the signed image interval; that interval is not changed. Native geometry needs zero trimming. Independent 10,001-radius shared-rim checks find positive separation at every adjacent face, including the two 0.09975 mm axial air gaps.
+Example I meets these limits. Column 1 also recommends $l_2>M$ for oblique beams beyond about 20°. Example I falls short of that recommendation. Claim 2 describes a cemented front group, used in Example IV. Claim 4 repeats Example I and allows deviations of $0.5/f$ in surface powers and $0.05f$ in thicknesses and air spaces.
 
-At f/3.5, 2,574 aimed rays were tested over 13 image heights to the 39.6 mm nominal 6×6 corner. All central bundles and all field chiefs pass. Outer pupil losses occur at the inferred glass caps. Independent sphere intersections and vector Snell replay reproduce 527 accepted sampled rays to below $4.1\times10^{-14}$ mm position error. All 194 native rejections, including the 70 no-bracket outcomes, are independently explained by a first physical cap miss; none requires a hidden intersection, TIR or changed radius.
+## Field Coverage
 
-Native reference-wavelength diffraction MTF converges at four fields for f/3.5 and f/8, using the signed image plane. These are authored simulations of the patent reference. Neither the received patent pages nor the Zeiss witness supplies a calibrated numerical aberration or MTF plot for this exact production lens. No source-curve or measured-production MTF parity is claimed. Computed residual spherical aberration, field separation and corner vignetting are retained in the evidence rather than optimized away.
+The patent gives the total air space around the diaphragm. Fig. 1 and the Zeiss section supply estimates of its position and the clear radii. The model places the iris 15.7 mm behind the first vertex and derives its 7.95 mm radius from f/3.5.
+
+At infinity the chief ray at 28° reaches 40.05 mm from the axis. The 6×6 frame corner at 39.60 mm requires 27.73°. At that corner the transmitted bundle fills about 35% of the open iris. The axial beam clears every glass rim.
 
 ## Sources
 
-- DE1092228B original Espacenet page images 1–2, received and fully hash-verified privately.
-- GB760634A original Espacenet page images 1, 2 and 6; literal discrepant control retained.
-- [Zeiss, H. H. Nasse, *Objektivnamen: Planar*, Camera Lens News 40, July 2011, page 4](https://lenspire.zeiss.com/photo/app/uploads/2018/11/Nasse_Objektivnamen_Planar.pdf).
-- [Independent historical identification of the early five-element Planar 75/3.5](https://magicflexcamera.com/carlzeissplanar75-5). Its reconstructed model is not used as the numerical source.
+- [Berger and Lange, US 2,748,656 A](https://patents.google.com/patent/US2748656A/en), Fig. 1, columns 1–4 and claims 1–4.
+- [H. H. Nasse, *Das Planar*, Carl Zeiss, July 2011](https://lenspire.zeiss.com/photo/app/uploads/2018/11/Nasse_Objektivnamen_Planar.pdf#page=4), page 4, right-hand section.
+- [*Rolleiflex 3.5 in Practical Use*](https://www.notice-facile.com/en/manual/1439674/rolleiflex-3-5), camera description, focusing instructions, page 27 and the reproduction table on page 58.
+- [Rolleigraphy, postwar Rolleiflex 3.5 cameras](https://tlr.rolleigraphy.eu/sn75.php) and [Magicflex, five-element Planar 75/3.5](https://magicflexcamera.com/carlzeissplanar75-5), production history.
+- [DE 1,092,228 B](https://patents.google.com/patent/DE1092228B/de), Example I, for comparison.
