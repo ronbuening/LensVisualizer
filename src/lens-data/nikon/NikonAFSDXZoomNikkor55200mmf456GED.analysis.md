@@ -69,7 +69,7 @@ The front face supplies almost all the power of this last element in G2. Its rea
 
 nd = 1.4978, νd = 82.6. Glass: J-FKH1 (Hikari), ED equivalent. f = +73.18 mm.
 
-L7 starts the positive rear group just 1.5 mm behind the iris. It turns the diverging beam from G2 toward convergence using the same low-dispersion glass pair as L2. The chief ray stays close to the axis here because it passes through the center of the nearby stop.
+L7 starts the positive rear group just 1.5 mm behind the iris. It reduces the divergence of the beam from G2. Its refractive index and Abbe number match those of L2. The chief ray stays close to the axis here because it passes through the center of the nearby stop.
 
 ### L8 and L9 — Weak negative doublet
 
@@ -116,7 +116,7 @@ Table 5 supplies d-line indices and Abbe numbers. Eleven elements match catalog 
 | Unmatched | L12 | 1.6200 | 36.2 |
 | Ohara S-LAH64 | L13 | 1.7880 | 47.4 |
 
-The patent recommends anomalous dispersion in at least one of G1’s positive elements to help limit lateral color at telephoto. The ED assignments to L2 and L7 follow from the two highlighted positions in Nikon’s drawing and their unusually high Abbe numbers. The same glass pair thus serves two different roles, one in the moving front doublet and one behind the stop. [Patent, discussion of condition (5)](https://patents.google.com/patent/US7274519B2/en) · [Nikon optical section](https://www.nikonusa.com/fileuploads/pdfs/Nikkor%20lens%20Broch_061017.pdf#page=6)
+The patent recommends anomalous dispersion in at least one of G1’s positive elements to help limit lateral color at telephoto. The ED assignments to L2 and L7 follow from the two highlighted positions in Nikon’s drawing and their unusually high Abbe numbers. The model uses the same catalog equivalent for L2 in the moving front doublet and L7, the singlet behind the stop. [Patent, discussion of condition (5)](https://patents.google.com/patent/US7274519B2/en) · [Nikon optical section](https://www.nikonusa.com/fileuploads/pdfs/Nikkor%20lens%20Broch_061017.pdf#page=6)
 
 ## Focus Mechanism and Diaphragm
 
@@ -147,7 +147,7 @@ The patent uses the wide-end focal length $f_w$, the focal length $f_1$ of G1, a
 | (5) | $65 < (\nu_2+\nu_3)/2 < 83$ | 73.37 | 73.35 |
 | (6) | $2.0 < (r_2+r_1)/(r_2-r_1) < 5.0$ | 3.62 | 3.6149 |
 
-All six values meet the limits. The calculation uses the traced focal lengths for (1), the printed focal-length ratio of 194.00/56.60 for (3) and (4), and the summed length of 122.94 mm for (3). The printed Abbe numbers give 73.35 directly. The small differences have little effect on the comparisons with the limits.
+All six values meet the limits. The calculation uses the calculated G1 focal length divided by the printed wide focal length of 56.60 mm for (1), the printed focal-length ratio of 194.00/56.60 for (3) and (4), and the summed length of 122.94 mm for (3). The printed Abbe numbers give 73.35 directly. The small differences have little effect on the comparisons with the limits.
 
 The first four conditions balance the space needed for zoom travel against the overall length. The last two constrain the dispersion of G1’s positive lenses and the shape of its singlet. Condition (2) measures the net travel of G2, so its small value is compatible with a change of direction at the middle setting. [Patent, description of the preferred embodiments](https://patents.google.com/patent/US7274519B2/en)
 

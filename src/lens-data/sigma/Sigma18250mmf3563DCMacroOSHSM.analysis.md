@@ -55,7 +55,7 @@ The focal lengths below are calculated for each element in air. For a cemented p
 
 **L5 — Biconcave negative.** N-LAF34, nd 1.772500, νd 49.62, −29.42 mm. Its front surface faces the strongly curved rear of L4 across a 5.163 mm axial gap.
 
-**L6 — Biconvex positive.** FDS90, nd 1.846664, νd 23.78, +19.18 mm. The positive flint offsets part of the negative power and introduces dispersion of the opposite sign to that of its neighbors.
+**L6 — Biconvex positive.** FDS90, nd 1.846664, νd 23.78, +19.18 mm. The positive flint offsets part of the negative power of L5 and L7. Its contribution to axial color opposes theirs because its optical power has the opposite sign.
 
 **L7 — Biconcave negative.** N-LAF34, nd 1.772500, νd 49.62, −27.38 mm. Its nearly flat rear face borders the variable gap to the iris. The 0.517 mm gap in front of L7 leaves little room at the rim.
 
@@ -107,9 +107,9 @@ The patent explicitly assigns G4 a role in correcting lateral color at both zoom
 
 ## Internal focus and image position
 
-G2 alone moves toward the subject for near focus (claim 3). The gap after S5 contracts by exactly the amount that the gap after S14 expands. At a fixed zoom setting, the distance from the first vertex to the image plane stays constant.
+G2 alone moves toward the subject for near focus (claim 3). The gap after S5 contracts by exactly the amount that the gap after S14 expands. At a fixed zoom setting, the distance from the first vertex to the image plane stays constant. The production lens uses a Hyper Sonic Motor (HSM) for autofocus. [Sigma launch announcement](https://www.dpreview.com/articles/5569910325/sigma-launches-18-200mm-f3-5-6-3-macro-hsm-superzoom-lens/)
 
-The patent gives the object distance from the first vertex as d0. Adding the distance from S1 to S31 and the back focus gives the 450 mm shooting distance in Figs. 5–7. The last two columns show the calculated extension to Sigma's 350 mm minimum distance.
+The patent gives the object distance from the first vertex as d0. Adding the distance from S1 to S31 and the back focus gives the 450 mm shooting distance in Figs. 5–7. At 450 mm, G2 travel is the difference between the tabulated d5 values at infinity and near focus. The magnifications are calculated from the prescription. The last two columns extend the calculation to Sigma's 350 mm minimum distance.
 
 | Zoom setting | Printed d0 at 450 mm | G2 travel at 450 mm | Magnification at 450 mm | G2 travel at 350 mm | Magnification at 350 mm |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -159,7 +159,7 @@ The patent lists eight conditions in claims 1–4 and 8 and tabulates the result
 | 7 | $0.3 < f_3/f_4 < 3.0$ | 0.73 | 0.7317 |
 | 8 | $8.0 < f_2/\beta_{34w} < 20.0$ | 11.75 | 11.7528 |
 
-Condition 3 compares the physical iris diameter $\phi(S)$ with the entrance pupil diameter at the geometric mean focal length. The paraxial iris radius gives 1.152. Tracing the real marginal ray at the middle setting gives a radius of 7.452 mm and a ratio of 1.164, which rounds to the printed 1.16.
+Condition 3 compares the physical iris diameter $\phi(S)$ with the entrance pupil diameter at the geometric mean focal length. The paraxial iris radius gives 1.152. At the middle setting, an axial ray entering at the paraxial pupil radius of 6.403 mm reaches S15 at a height of 7.452 mm, outside the modeled iris radius of 7.373 mm. An iris just large enough to admit that ray would give 1.164, which rounds to the printed 1.16.
 
 Condition 4 uses the distance from the first vertex to the entrance pupil at telephoto. Condition 8 relates the negative focal length of G2 to the combined wide-end magnification of G3 and G4. The patent uses this ratio to limit the reversals in G2 travel and the resulting variation in zoom torque (¶¶0083–0093).
 

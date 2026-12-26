@@ -42,7 +42,7 @@ The 21 infinity settings pass the surface and aperture checks. Every axial margi
 
 ## Values Not Printed in the Patent
 
-- **Clear radii.** The wide section in Figure 9 spans 81.90 mm from S1 to S23. The shape of S2 gives a radial scale within 0.5% of the axial scale. Reading the optical edges gives the following semi-diameters in millimetres.
+- **Clear radii.** The wide section in Figure 9 spans 81.90 mm from S1 to S23. The curvature of S2 gives a radial scale that agrees with the axial scale to about 1%. Reading the optical edges gives the following semi-diameters in millimetres.
 
 | Surfaces | Clear radius (mm) |
 | --- | ---: |
@@ -80,7 +80,7 @@ The brochure section is small enough that a single landmark can be uncertain by 
 
 ## Corrections, 2026-12-26
 
-- The first version showed only the wide setting and omitted the 13 Abbe numbers. Table 5 supplies the missing dispersion values and the middle and telephoto spacings. The original wide radii, thicknesses and indices agree with the printed values.
+- The first version showed only the wide setting and listed all 13 Abbe numbers in the element labels alone. The model uses those values for dispersion and includes the middle and telephoto spacings from Table 5. The original wide radii, thicknesses and indices agree with the printed values.
 - The front clear radii follow Figure 9. The larger estimates of 18.8 mm at S1–S3 and 18.2 mm at S4–S5 admitted the entire calculated close telephoto beam. At 0.95 m the marginal ray reaches 18.790 mm at S1 and 18.175 mm at S4, outside the drawing estimates of 18.2 and 17.8 mm.
 - With the drawing radii, 3008 of 3228 iris samples transmit on axis at close telephoto, a loss of 6.8 percentage points. At the corner the share falls from 55.2% to 52.7%. The chief ray still clears the lens. At infinity the corresponding corner shares change from 74.6% to 74.6% at wide, 67.0% to 63.8% at middle and 68.0% to 65.2% at telephoto.
 

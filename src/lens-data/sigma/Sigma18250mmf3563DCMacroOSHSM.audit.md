@@ -67,7 +67,7 @@ Figure 1 has different axial and radial scales. The 94.208 mm span from S1 to S3
 | 28, 31 | 10.50 | Outer faces of L15 and L16 |
 | 29–30 | 9.50 | Facing curves, both with lands to 10.50 |
 
-The printed S15 position takes precedence over the schematic iris location. At infinity the paraxial entrance pupil diameter is the focal length divided by the stated f-number. Mapping that pupil to S15 gives iris radii of 7.38719, 7.37271 and 7.41088 mm. At the middle setting the real marginal ray gives 7.452 mm, which reproduces condition 3 to the printed precision.
+The printed S15 position takes precedence over the schematic iris location. At infinity the paraxial entrance pupil diameter is the focal length divided by the stated f-number. Mapping that pupil to S15 gives iris radii of 7.38719, 7.37271 and 7.41088 mm. At the middle setting the axial ray entering at the paraxial pupil radius of 6.403 mm reaches S15 at 7.452 mm. Using that height as an alternative iris radius reproduces condition 3 to the printed precision. The ray that just clears the modeled iris enters at 6.336 mm.
 
 At 14.20 mm image height and full aperture, the bundles fill 63.3%, 58.6% and 62.9% of the iris at infinity. Some outer rays cannot reach the iris edge. The wide-end chief ray follows the branch that passes through the front glass and reaches the specified image height.
 

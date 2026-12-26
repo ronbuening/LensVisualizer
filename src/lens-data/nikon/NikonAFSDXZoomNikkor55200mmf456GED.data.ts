@@ -67,7 +67,7 @@ const LENS_DATA = {
       focalLengthMm: 66.943,
       glass: "J-FKH1 (Hikari)",
       apd: "inferred",
-      apdNote: "Nikon marks this element as ED in its section. The patent gives nd and νd only.",
+      apdNote: "Nikon marks this element as ED in its section. The patent gives nd and νd only. The model takes the relative partial dispersion PgF from the Hikari J-FKH1 catalog curve.",
       cemented: "C1",
     },
     {
@@ -127,7 +127,7 @@ const LENS_DATA = {
       focalLengthMm: 73.18,
       glass: "J-FKH1 (Hikari)",
       apd: "inferred",
-      apdNote: "Nikon marks this element as ED in its section. The patent gives nd and νd only.",
+      apdNote: "Nikon marks this element as ED in its section. The patent gives nd and νd only. The model takes the relative partial dispersion PgF from the Hikari J-FKH1 catalog curve.",
     },
     {
       id: 8,
