@@ -51,6 +51,13 @@ export const MOUNT_DETAILS: Record<LensMountId, MountDetails> = {
     description:
       "Argus kept one interchangeable-lens screw mount, roughly 33 mm across, through the whole C-series. From the C2 onward the lens focusing mount carries a gear that meshes with the camera's rangefinder, so a lens has to be screwed in with its gear engaged. Lenses other than the 50 mm Cintar needed an accessory viewfinder.\n\nThe accessory range was mostly German: Enna-Werk of Munich made the Sandmar 35 mm f/4.5 and Tele-Sandmar 100 mm f/4.5, sold in the United States through Geiss-America, and smaller runs came from Bausch & Lomb and other suppliers. The thread does not fit Leica, M42 or other common screw mounts.",
   },
+  "arri-bayonet": {
+    era: "ARRIFLEX 16 mm and 35 mm cameras, from 1965 until PL began to replace it around 1980",
+    formatNotes: "16 mm and 35 mm cinema",
+    summary: "The bayonet that followed the ARRI Standard mount on ARRIFLEX cameras and came before PL.",
+    description:
+      "ARRI introduced the stainless-steel bayonet with the ARRIFLEX 16BL in 1965. It keeps the flange distance and diameter of the older aluminium Standard mount but locks the lens more firmly: two tabs on the camera engage wings on the lens. Bayonet cameras therefore accept Standard lenses, while Standard-mount cameras cannot take Bayonet lenses.\n\nThe two mounts were sold side by side for years: ARRI's 1973 price list offers the same Zeiss Vario-Sonnar 10-100mm in Bayonet, Standard and C-mount versions. The larger PL mount began to replace the bayonet around 1980, and older ARRI lenses do not fit it directly.",
+  },
   "arri-pl": {
     era: "Professional cinema mount",
     formatNotes: "Cinema film and digital; lens coverage varies",
