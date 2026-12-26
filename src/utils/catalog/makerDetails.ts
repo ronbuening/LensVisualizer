@@ -45,6 +45,7 @@
  *               Nikon (NK founders, AF mount generations, Z-mount geometry),
  *               and Ricoh (GR Digital and GXR eras).
  *   2026-11-17  Added the Projection Optics maker entry and Karl Martin's Omnar to the Busch entry.
+ *   2026-12-23  Added the Kiron maker entry.
  */
 
 export interface MakerDetails {
@@ -175,6 +176,20 @@ export const MAKER_DETAILS: Record<string, MakerDetails> = {
       "Georges Grosset and Georges Perthuis founded Kinoptik in Paris in 1932. Its early output covered lenses, condensers, viewfinders and other special optics, and in 1939 it produced its first objective designed for aerial photography. From 1944 the company concentrated on lenses and viewfinders for 35 mm cine cameras. Patents of the period name the firm as Les Appareils de Precision Kinoptik.\n\nThe Apochromat cine primes were designed from 1947, beginning with the 100 mm and 150 mm, followed by the 28 mm and 50 mm in 1949 and the 25 mm and 75 mm in 1955. The family eventually ran from 25 mm to 150 mm, mostly at f/2, and was supplied in mounts including Caméflex, Arri and C. Apochromats of 100 mm and 150 mm were also offered for Alpa 35 mm still cameras, and the Fulgior 50mm f/1.3 was made in Rectaflex mount.\n\nThe Tegea wide-angles and the Super-Tegea fisheye extended the cine range to very short focal lengths: the 9.8 mm covered 35 mm film and the 5.7 mm covered 16 mm. Edgard Hugues's large-angular-field patent, filed with a 1957 French priority and assigned to Les Appareils de Precision Kinoptik, describes the three-system designs represented by the Tegea and Super-Tegea models in this catalog. Their production associations remain qualified in the individual lens analyses.\n\nFrom 1953, when it acquired Optique instrumentale Decarris, Kinoptik diversified into microfilm, medical radiology, industrial periscopes and defence optics. SFIM bought the company in 1981, and it went on to add Clavé in 1985, the coating firm MTO in 1988 and the endoscopy maker Bodson in 1993. Kinoptik S.A. closed in 2003. In 2015 Vantage Film acquired the last new Apochromat sets and rehoused them in PL mount.",
     notableDesigns:
       "Apochromat 50mm f/2, Apochromat 100mm f/2, Apochromat 150mm f/2.5, Tegea 5.7mm f/1.8, Tegea 9.8mm f/1.8, Super-Tegea 1.9mm f/1.9, Fulgior 50mm f/1.3",
+  },
+  // Company, founding, Nerima headquarters, US subsidiary, trademark, Vivitar work and 1989 merger:
+  // https://en.wikipedia.org/wiki/Kiron_Corporation
+  // Vivitar serial numbers beginning with 22: https://www.cameraquest.com/VivLensManuf.htm
+  // 105mm macro specifications: Kiron's instruction manual,
+  // https://allphotolenses.com/public/files/pdfs/aca0d147718b70e44a68009ddcc0711a.pdf
+  kiron: {
+    founded: 1959,
+    headquarters: "Nerima, Tokyo, Japan (Kino Precision Industries, the parent company)",
+    summary:
+      "Lens brand of the Japanese manufacturer Kino Precision Industries, which made Vivitar lenses before selling its own manual-focus SLR lenses, among them the 105mm f/2.8 1:1 macro, in the 1980s.",
+    history:
+      "Kiron was the own brand of Kino Precision Industries, Ltd. (キノ精密工業), founded in 1959 by Tatsuo Kataoka to make lenses for 8 mm movie cameras. From the early 1970s the company made lenses under contract for the American distributor Vivitar, including the Series 1 70-210mm f/3.5; collectors attribute Vivitar lenses with serial numbers beginning with 22 to it.\n\nThe Kiron name was first used in September 1979, and Kiron Corporation, a subsidiary in Carson, California, was set up in 1980 to sell the lenses in the United States. They were made in Japan and offered in the mounts of the main 35 mm manual-focus SLR systems. The line included a 28mm f/2, a 105mm f/2.8 macro that focuses to life size without an extension tube, and several zooms. The macro was also sold under the Vivitar name.\n\nDemand for manual-focus lenses shrank after autofocus SLRs arrived in 1985, and Kiron Corporation had closed by 1988. In 1989 Kino Precision merged with Melles Griot Japan to form Kino-Melles Griot.",
+    notableDesigns: "28mm f/2, 105mm f/2.8 Macro 1:1, 28-85mm f/2.8-3.8 varifocal, 28-210mm varifocal zoom",
   },
   // Founding, wartime work, postwar products and later company history: https://de.wikipedia.org/wiki/ISCO_G%C3%B6ttingen
   // 30 March 1936 founding and Tronnier: https://cinelenswiki.com/mfg:isco
