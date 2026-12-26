@@ -323,7 +323,7 @@ export const SENSOR_STACK_MOUNT_DEFAULTS: Readonly<Partial<Record<LensMountId, S
 export const SENSOR_STACK_MOUNTS_WITHOUT_DEFAULT: Readonly<Partial<Record<LensMountId, string>>> = {
   "canon-rf": "Canon's own patents print 1.0, 1.5, 1.96 and 2.0 mm, and two teardowns differ by 0.35 mm.",
   "l-mount": "Panasonic patents print 2.1 mm and Leica patents 1.4, 1.41 and 2.1 mm for bodies on one mount.",
-  "samsung-nx": "Samsung patents print 2.24 mm and 2.8 mm.",
+  "samsung-nx": "Samsung patents print 2.0 mm, 2.24 mm and 2.8 mm.",
   "canon-ef-m": "Canon patents print 1.0, 1.5 and 1.75 mm.",
   "four-thirds": "Olympus patents print 4.0, 4.6 and 4.63 mm.",
   "canon-ef": "The mount spans film and digital bodies, and digital bodies differ.",
