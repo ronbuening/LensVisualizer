@@ -1,0 +1,13 @@
+# Provisional ISCO integration audit
+
+On 26 December 2026 Ron selected Accept provisional integration at 11:57:25 ET. USER_PROVISIONAL_AUTHORIZATION.json records the exact relayed user-history identifiers. Canonical TS remains SHA256 9b773825766ab0c080e808df7927d89503dbc262c05aa38e7f75523edd3d3fd6. Its JSON pair was reverified with the pinned repository serializer/parser. No optical inputs or engine code changed in this stage.
+
+Source image gap 74.07 mm → derived 73.91150722968219 mm was frozen before the earlier candidate rays/MTF. Exact literal native and scaled source-plane references remain alongside the canonical files. No source radius, internal distance, index or Abbe value was optimized. Source contradictions and estimated stop, caps, rims and dispersion remain explicit.
+
+Recorded passes: schema/geometry/default 0.90 guard; official iris-limited aperture; 2,853 independent Cartesian rays and 23,624 surface hits; 1,841 forward image landings; 12 MTF settings and 48 fields converged through 50 lp/mm; strict TypeScript; full formatting; focused changed-file lint; production build of 2,313 routes; two byte-stable exact pure Builder roundtrips. Twelve MTF fields contain blocked rays. Fixed-plane wide-open MTF is weak. Analysis best focus never changes the authored plane. The source has no quantitative performance curves.
+
+Incomplete checks remain incomplete: full global regression hit its 1,200-second cap at 15:13:36 UTC, and full global lint hit its 180-second cap. Both were terminated, reaped and left empty residual groups. Two Sigma rim cases were rerun unchanged once on pristine pinned main and once with ISCO. Each run produced the DG DN 180-second test timeout, an HSM pass and eleven name-filtered skips. This establishes targeted baseline parity only. All 267 engine modules, Sigma sources and harness are unchanged.
+
+Actual desktop (1440×1100) and compact (390×844) Builder UI import/export/reload remains unverified. One supported local automation attempt stopped before launch because the matching headless shell was missing; no UI project or server launched in that attempt. One official matching-artifact HEAD request returned 403 and was stopped without installation or retry. Ron explicitly defers actual UI QA for provisional integration. Pure Builder roundtrips are not UI proof.
+
+This flat checkpoint has no nested archive. Previous HOLD archives remain immutable. Their earlier local-only or not-staged statuses are historical, superseded solely by this explicit provisional private checkpoint. Parent coordinates Group 35 slot 3 contingent on the verified receipt. This worker does not allocate, assemble, deliver, publish, push, commit, merge or open a PR. No expensive checks were repeated.
