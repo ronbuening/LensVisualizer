@@ -4,7 +4,7 @@
 
 **Patent:** [US 2,748,656 A](https://patents.google.com/patent/US2748656A/en)\
 **Inventors:** Johannes Berger and Günther Lange\
-**Assignee:** Carl Zeiss, Heidenheim (Brenz)\
+**Assignee:** Carl-Zeiss-Stiftung\
 **Priority:** February 12, 1954, Germany\
 **Filed:** January 24, 1955, serial no. 483,682\
 **Published:** June 5, 1956 (US grant)\
@@ -23,7 +23,7 @@ Later cameras, including the Rolleiflex 3.5 E3, used a six-element Planar.
 
 This modified double Gauss has four groups with positive, negative, negative and positive power. All four turn their concave sides toward the diaphragm. The two negative groups differ in construction. The front one is a singlet. The rear one combines a thin biconcave element with a thicker biconvex element.
 
-The strongest positive refractions occur at surfaces 3 and 7, the outer faces of the two negative groups. Their separation gives the beam room to expand across the central air space. The steep surfaces facing the diaphragm then supply the strongest negative refractions. Berger and Lange relate the balance between these curvatures and spacings to correction at the center and edge of the field in column 1.
+Surfaces 3 and 7, the outer faces of the two negative groups, have the strongest positive surface powers. The steep faces on either side of the diaphragm have the strongest negative powers. At infinity the on-axis beam still converges across the central air space and begins to diverge at surface 5. Berger and Lange relate the balance between these curvatures and spacings to correction at the center and edge of the field in column 1.
 
 ## Element-by-Element Analysis
 
@@ -33,13 +33,13 @@ The focal lengths below are for each element in air. The cemented pair has its o
 
 **nd = 1.62041, νd = 60.3. Glass: N-SK16 (Schott equivalent). f = +58.51 mm.**
 
-The strongly curved front face collects the entering beam. The gentler back face bends it outward by a smaller amount. Only 0.1005 mm of air separates this crown from the much more dispersive L2.
+The strongly curved front face collects the entering beam. The gentler back face contributes a smaller power of the opposite sign. Only 0.1005 mm of air separates this crown from the much more dispersive L2.
 
 ### L2 / Element II — Negative Meniscus
 
 **nd = 1.78472, νd = 25.7. Glass: SF11 (Schott equivalent). f = −90.08 mm.**
 
-The front surface adds positive power, but the steeper rear surface refracts the beam outward more strongly. Its radius of 15.42 mm is the smallest in the lens. The negative power of this dense flint offsets part of the crown's chromatic contribution.
+The front surface increases the convergence of the axial beam. The steeper rear surface more than offsets that increase, leaving the beam less convergent than it was on entering L2. Its radius of 15.42 mm is the smallest in the lens. The negative power of this dense flint offsets part of the crown's chromatic contribution.
 
 ### L3 / Element III — Biconcave Negative
 
@@ -73,7 +73,7 @@ The patent gives only the infinity spacing. The five finite positions are calcul
 
 ## Conditional Expressions
 
-Claim 1 uses the two inner **groups** for its thickness comparisons. The front thickness is $d_2$ and the rear thickness is $d_3+d_4$. Let $M=(|r_4|+|r_5|)/2=0.214108f$ and let $D$ be the distance from surface 3 to surface 7.
+Claim 1 calls the two surfaces with the strongest positive powers “concave.” Column 1 says “convex,” and the powers in claim 4 confirm that reading. The table therefore uses surfaces 3 and 7 for the power and separation conditions. Claim 1 uses the two inner **groups** for its thickness comparisons. The front thickness is $d_2$ and the rear thickness is $d_3+d_4$. Let $M=(|r_4|+|r_5|)/2=0.214108f$ and let $D$ be the distance from surface 3 to surface 7.
 
 | Condition | Example I |
 | --- | --- |

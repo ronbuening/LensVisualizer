@@ -59,7 +59,7 @@ const LENS_DATA = {
       focalLengthMm: -90.07998449,
       glass: "SF11 (Schott)",
       diagramLabel: "II",
-      role: "Turns the beam outward at the front of the diaphragm and balances the first element’s dispersion.",
+      role: "Reduces the convergence of the axial beam before the diaphragm and offsets part of the first element’s chromatic contribution.",
     },
     {
       id: 3,
@@ -109,7 +109,7 @@ const LENS_DATA = {
     { label: "3", R: 22.261125, d: 4.50675, sd: 10.5, medium: 2 },
     { label: "4", R: 15.422625, d: 7.08625, sd: 8.9, rimExtensionSd: 10.5 },
     { label: "STO", R: "flat", d: 6.73475 },
-    { label: "5", R: -16.693575, d: 1.00125, sd: 8.2, rimExtensionSd: 10.7, medium: 3 },
+    { label: "5", R: -16.693575, d: 1.00125, sd: 8, rimExtensionSd: 10.7, medium: 3 },
     { label: "6", R: 355.35525, d: 5.00775, sd: 10.7, medium: 4 },
     { label: "7", R: -23.24265, d: 0.1005, sd: 10.7 },
     { label: "8", R: -135.498, d: 2.7045, sd: 13.3, medium: 5 },
