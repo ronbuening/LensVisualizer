@@ -1,94 +1,106 @@
-# Provisional integration qualification — 26 December 2026
-
-Ron explicitly accepted provisional integration at11:57:25ET. This version retains the tested optical object unchanged. Actual desktop/compact Builder UI import/export/reload remains unverified and is deferred by Ron; full global regression and lint remain capped/incomplete. Pure Builder roundtrips and recorded optical checks passed within their stated scope. This is one ISCO/Leitz optical-family candidate, not two models or a claim of exact factory identity.
-
-The prior numerical analysis follows. Its retail-family correlation does not mean full application acceptance.
+# ISCO TELE-ISCARON 180mm f/2.8
 
 ## Patent Reference and Design Identification
 
-**Patent:** [US 2,910,914 A](https://patents.google.com/patent/US2910914A/en)  
-**Application Number:** US 770,439  
-**Filed:** 1958-10-29  
-**Granted:** 1959-11-03  
-**Priority:** Germany, 1957-11-04  
-**Inventor:** Rudolf Solisch  
-**Assignee:** Isco Optische Werke GmbH  
-**Title:** Photographic or cinematographic high-speed tele-objective  
-**Example details:** Sole example; both identical printed tables on PDF page 2, sole figure on page 1; all optical lengths multiplied by 1.8 from normalized focal length 100 to nominal 180 mm.
+**Patent:** [US 2,910,914 A](https://patents.google.com/patent/US2910914A/en)\
+**Inventors:** Rudolf Solisch\
+**Assignee:** Isco Optische Werke GmbH\
+**Priority:** November 4, 1957, Germany\
+**Filed:** October 29, 1958\
+**Published:** November 3, 1959 (US grant)\
+**Title:** Photographic or cinematographic high-speed tele-objective\
+**Example details:** Sole figure, table in column 2 and repeated table in the sole claim. All printed lengths are scaled by ×1.8 from f = 100 to 180 mm.
 
-This is a source-correlated retail-family recovery of the hidden November7 US2910914A native100mm research model. That archive was explicitly unadmitted and deferred full application/MTF/browser checks; the separate November9 source reserve did not erase it. The recovery uses the same signed numerical example at uniform1.8scale, with a separately disclosed paraxial image-airgap registration. It is one recovered optical design, not a new patent discovery or a second Leitz model.
+The link to the Tele-Iscaron is strong. Solisch gives one numerical design. Three features tie it to the lens in [ISCO’s catalogue, page 6](https://www.pacificrimcamera.com/rl/01544/01544.pdf#page=6).
 
-1. The original [ISCO–Exakta US catalog, PDF page 6](https://www.pacificrimcamera.com/rl/01544/01544.pdf) names the 180mm f/2.8 lens, lists five elements, and prints its optical section. The positive singlet, cemented triplet and positive rear singlet agree with the patent's distinctive five-element/three-component topology and eight interface signs.
-2. Independent measurements of the production section's eight axial vertices, normalized only by the overall first-to-last vertex span, agree with the signed table to about 1.10 pixels RMS and 1.94 pixels maximum on a 279-pixel optical train. This is within the drawing's approximately two-pixel strokes. The 0.1-unit front air gap is not independently measurable there. This geometric comparison does not alter any prescription value.
-3. Marco Cavina's [2025 historical identification](https://www.nocsensei.com/camera/tecnica/marco-cavina/marcocavina/rudolf-solisch-e-le-connessioni-aziendali/) connects the patent with the ISCO 180mm and the Leitz-branded optical group. His [2019 account](https://www.nocsensei.com/camera/tecnica/marco-cavina/marcocavina/leitz-tele-elmarit-visoflex-180mm-28/) identifies the transplant but predates identification of this patent. Its earlier absence-of-patent claim is not adopted.
-4. A separate [Leitz auction record](https://www.leitz-auction.com/en/Tele-Elmarit-2.8-180mm/AI-27-31609) documents an actual 1965 Tele-Elmarit 180mm f/2.8 for Visoflex, code 11910. This is an optical-family alias, not a second modeled lens or a claim that every production dimension is identical. Reported production counts differ and are not used.
+1. The catalogue lists five elements at 180 mm f/2.8. Its section shows the same three components as the patent, with a cemented triplet between two singlets.
+2. The two outer elements have nearly flat rear faces. The central triplet has a strongly concave rear face with a bevel. The closely spaced front surfaces and the long space before the final singlet also agree.
+3. After allowing for the scale and position of the drawing, the eight axial vertices differ from the prescription by 0.47 mm RMS. The largest difference is 0.95 mm at surface 6. The strokes are about 1 mm wide, so the drawing supports the identification more closely than it establishes individual dimensions.
 
-The production catalog incorrectly calls its five-element layout “Gauss type”; the printed section and signed prescription instead have a positive collector, negative cemented triplet and positive rear component. The two drawings also depict different clear-cap proportions at the triplet's rear face. Those limitations prevent a factory-clear-aperture or measured-performance claim even though axial geometry provides strong commercial correlation. The existing four-element Tele-Iscaron 135mm, US 2,972,285 A, is a different design.
+[Marco Cavina](https://www.nocsensei.com/camera/tecnica/marco-cavina/marcocavina/leitz-tele-elmarit-visoflex-180mm-28/) dates the use of this optical assembly in the Tele-Iscaron to 1957, the year of the German priority filing. He reports that Leitz later used the same optics in the Tele-Elmarit 180mm f/2.8 for the Visoflex.
+
+The [Exakta history](https://photobutmore.de/exakta/isco/) describes the early 69 mm filter thread and the 72 mm thread on the 1964 barrel. The catalogue specifies a Series 9 filter adapter. The [M42 version](https://m42lens.com/m42-lens-database/1113-isco-gottingen-tele-iscaron-180mm-f-2-8-22-v1) is listed with a 72 mm thread and 15 diaphragm blades. Both mount references give a preset aperture from f/2.8 to f/22 and a closest focus of 1.8 m.
 
 ## Optical Architecture
 
-Five spherical or plane glass elements form three physical components. L1 is a positive front meniscus, L2–L4 form a cemented negative middle triplet, and L5 is a positive rear plano-convex singlet. The diaphragm lies between the triplet and the rear singlet. The layout is a telephoto arrangement with a relatively thick central triplet and a short first-to-image distance compared with nominal focal length.
+The catalogue calls this a Gauss type. Solisch describes a telephoto objective with two components ahead of the diaphragm and one behind it. The three components have positive, negative and positive power in sequence. The front singlet and triplet together have a calculated focal length of +312.59 mm. The rear singlet brings the system to 179.70 mm.
 
-The normalized source has eight refracting interfaces and seven internal distances, totaling 58.2 units. Scaling every optical length by 1.8 gives a 104.76 mm first-to-last vertex track. The literal printed back focus41.15 becomes74.07mm, which would put the signed image plane178.83mm behind the first vertex. The recovered model instead uses the explicitly derived image-airgap73.91150722968219mm, giving total first-to-image distance178.6715072296822mm. The original gap remains preserved as a source fact; this modeled registration is not an exact factory spacing. No rear cover glass, filter, dummy optical power or sensor stack is added.
+The distinctive feature is the distribution of power inside component II. The triplet has a single converging surface at its entrance. Both cemented interfaces and the exit surface diverge the rays. This arrangement gives Solisch a negative component with two positive elements made of relatively low-index glass.
 
-An independent reduced-angle Gaussian trace of the literal source gives EFL 99.833203626 and back focus 41.061948461 normalized units. The scaled computed values are 179.6997665 mm and 73.9115072 mm. The printed image plane is therefore 0.1584928 mm behind the paraxial plane. All source radii, glass data and internal distances retain their printed values under uniform scaling. The current image-plane convention requires a prime's image airgap to be re-solved for paraxial infinity focus when the source residual cannot be isolated to a printed-value error. Accordingly only that airgap changes by−0.15849277031781mm; the source-to-source track, internal spacings, EFL and F2.8 authority are unaffected. No merit function, expected retail EFL, MTF curve or best-axial optimizer determines this value. This claims no source misprint. A whole-table printed-precision hypothesis can accommodate BF alone, but it has not jointly reconciled exactf100 normalization; the cause of the original residual remains unestablished.
+The eight refracting surfaces are spherical or plane. The printed first-to-last vertex distance is 104.76 mm. The stated back focus of 41.15 corresponds to 74.07 mm, placing the film 0.15849 mm behind paraxial focus. The model uses 73.9115 mm for the infinity gap, giving a total track of 178.6715 mm.
+
+The drawing places the iris in the 44.28 mm space between the triplet and the rear singlet. Its inferred position is 23.15 mm behind surface 6. The radius required for f/2.8 is 16.07 mm.
 
 ## Element-by-Element Analysis
 
-### L1: Positive front meniscus
+The focal lengths below describe each thick element in air. The cemented assembly C1 has a combined focal length of −265.97 mm.
 
-The patent gives nd 1.58913 and Vd 61.2. Its strongly curved front and almost flat rear face form the initial positive collector. A 0.1-unit air gap separates it from the triplet. The source supplies no glass trade name or factory melt, so a supplier identity is not asserted.
+### L1 — Positive Meniscus
 
-### L2: Positive meniscus in the cemented triplet
+nd = 1.58913, νd = 61.2. Glass: SK5 (Sumita equivalent). f = +222.94 mm.
 
-The patent gives nd 1.59181 and Vd 58.3. Its front face is the triplet's single positive-power external surface. The cemented interface to the lower-index L3 has negative refracting power despite the positive curvature sign. This interface and the large following glass thickness are distinctive identification features.
+The front singlet takes most of its power from its first face. Its rear radius is over ten times the front radius. A 0.18 mm axial air space separates it from L2.
 
-### L3: Biconvex low-index middle element
+### L2 — Positive Meniscus
 
-The patent gives nd 1.51454 and Vd 54.6, with thickness 14.8 normalized units. Both printed tables establish the full five-digit index; corrupted OCR is not used. L3 shares both curved faces with neighboring glass, so its isolated power in air is not its contribution within the assembled triplet.
+nd = 1.59181, νd = 58.3. Glass: BACD13 (Hoya equivalent). f = +181.57 mm.
 
-### L4: Biconcave high-index rear triplet element
+The 63 mm front radius gives the triplet its only converging surface. At the back of L2 the ray passes into lower-index glass. The positive curvature of this cemented interface therefore gives it negative power.
 
-The patent gives nd 1.71736 and Vd 29.5. Both original tables agree on 1.71736. Its interfaces supply strong negative power, making the cemented component net negative. The active rear spherical cap is smaller than the depicted outer body; the model preserves that distinction with an inferred optical semi-diameter and an opaque rim extension.
+### L3 — Biconvex Positive
 
-### L5: Positive rear plano-convex singlet
+nd = 1.51454, νd = 54.6. Glass: KF3 (Sumita equivalent). f = +198.69 mm.
 
-The patent gives nd 1.69895 and Vd 30.1. The curved front and plane rear surface form the positive component behind the diaphragm space. The final source back focus is measured from this plane face. Its scaled74.07mm value is documented alongside the derived73.91150722968219mm image airgap used by the recovery.
+The 26.64 mm centre thickness makes L3 the thickest element. Its index is the lowest of the five. At its rear face the index rises sharply into L4 while the radius changes sign, so this interface also diverges the rays.
 
-## Glass and Spectral Scope
+### L4 — Biconcave Negative
 
-The source explicitly prints lowercase nd and Abbe values. Every stored index and Abbe number follows those cells unchanged. It gives no complete C/F/g line indices, melt certificates or spectral curves. Glass names are therefore left explicitly unmatched rather than assigning a production supplier from a coincident catalog pair. Reference-line tracing uses the printed d-line indices; additional spectral channels use nd/Vd-based dispersion estimates. Polychromatic results are model estimates, not measurements of the original glass melts or coatings. No anomalous-partial-dispersion or apochromatic claim is made.
+nd = 1.71736, νd = 29.5. Glass: E-FD1L (Hoya equivalent). f = −53.05 mm.
 
-## Focus and Aperture
+The highest index in the lens meets air at a radius of just 42.588 mm. This exit face supplies most of the triplet’s negative power. The patent drawing shows the spherical face ending at a bevel. The model uses its 19.1 mm clear radius and treats the surrounding land as opaque. The catalogue drawing suggests a wider radius of about 26 mm.
 
-The period catalog gives infinity to 5.9 feet, f/2.8–22, and a 13.6-degree angle of view. Its 5.9-foot close-focus distance is retained as marketing metadata only. The patent supplies a focal/back-focal prescription but no finite-conjugate spacing table or numerical focusing travel. This model therefore represents only the derived infinity registration of that prescription. The 1e15 m schema endpoint repeats that geometry and is not a physical minimum focus distance. No finite-focus performance is claimed.
+### L5 — Plano-Convex Positive
 
-The patent identifies the 24.6-unit diaphragm space but does not tabulate the axial iris position. Measuring the sole figure gives an approximate split 13.0 + 11.6, or 23.4 + 20.88 mm after scaling. The sum preserves the printed gap exactly. The iris opening follows the application's paraxial f/2.8 rule, not the symbolic height of the drawn blades. It closes to the catalog's f/22.
+nd = 1.69895, νd = 30.1. Glass: S-TIM35 (Ohara equivalent). f = +183.08 mm.
 
-The catalog's 13.6-degree full field and 135 full-frame format identify the intended field. Rounded catalog angle, traced image height and computed focal length remain separate quantities. Vignetting, failed rays and unsolved fields must be reported rather than hidden by reducing the field.
+The rear singlet bends the beam at its convex front face. Its plane rear face has zero surface power. The long air space ahead of this singlet lets its positive power act on a narrower beam than the one entering L1.
 
-## Aspherical Surfaces
+## Glass Identification and Selection
 
-None. All eight physical interfaces are spherical or plane. No aspheric coefficient, conic correction or fitted surface is added.
+Solisch sought to reduce the cost of an f/2.8 telephoto by limiting the use of high-index glass. The three positive elements ahead of the iris have Abbe numbers between 54.6 and 61.2. The negative L4 and positive L5 have much greater dispersion, with νd of 29.5 and 30.1 respectively. Their opposite powers give opposite contributions to chromatic focus.
 
-## Clear Apertures and Source Qualification
+The patent supplies nd and ν for each element. The five catalogue equivalents match these pairs at the printed precision on the helium d line. They supply dispersion curves for the model. The production glass suppliers and melt data are unknown.
 
-No numerical clear apertures are printed. Patent-figure measurements give body semi-diameters about 18.8, 17.6 and 12.7 normalized units. Conservative whole-unit estimates of 19, 18 and 13 become 34.2, 32.4 and 23.4 mm after scaling, with approximately ±0.4 normalized-unit reading uncertainty. The rear triplet face R6 has a smaller active cap: about 10.6 normalized units, rounded outward to 11, or 19.8 mm. Its body extends to 18 normalized units, represented by `rimExtensionSd: 32.4`. The opaque vertical extension approximates the drawing's shoulder; it is not an exact manufactured chamfer.
+## Focus Mechanism
 
-The original patent's R6 active-cap/body ratio is about 0.60 ±0.04; the period production drawing depicts about 0.81 ±0.03. The model follows the patent figure, and does not silently substitute the production sketch's larger aperture or equate either drawing with measured factory clear diameters. All cap and stop inferences were frozen before the candidate optical checks. A preliminary metadata ingest failed before optical construction and was corrected; its superseded body-only cap draft is retained in the audit.
+The patent gives the infinity prescription alone. The calculation assumes that all three components and the iris move together toward the subject. It takes the catalogue’s 5.9 ft minimum distance, approximately 1.8 m, from the film plane.
 
-The model uses the default 0.90 gap-sag guard, with no override. Finite-ray aperture clipping and all geometric safeguards remain active. Numerical and application results are recorded in the audit companion. Passing those checks supports a qualified source reconstruction; it does not turn drawing-derived dimensions or historical correlation into exact factory specifications.
+| Setting | Last surface to film | Travel from infinity | Paraxial magnification |
+| --- | ---: | ---: | ---: |
+| Infinity | 73.9115 mm | 0 mm | 0 |
+| 1.8 m | 96.6522 mm | 22.7407 mm | −0.1265× |
 
-## Recovery and Model Limitations
+All nine finite settings are calculated. Only the gap behind L5 changes. At closest focus the image is inverted and about one eighth of the subject’s size. Neither the patent nor the catalogue page gives a close-focus magnification.
 
-The November7 archive is research custody, not proof of a prior admitted/delivered180mm model. The current main and queried public PR/live catalog paths do not contain this180mm identity; the already-live135mm ISCO is distinct. The new period primary catalog materially strengthens the production association, while all original uncertainty remains visible.
+## Conditional Expressions
 
-The source contains one section drawing and qualitative claims about correction and economy; it prints no MTF or aberration curves. Numerical MTF therefore tests this model and its convergence, not agreement with measured production performance. Wide-open aberration, inferred-boundary clipping and spectral-proxy limitations must remain disclosed regardless of whether the curves converge. Computed best-focus results may be reported as diagnostics but do not move this model off its fixed paraxial registration.
+Solisch sets out the following glass conditions in column 1. He connects the index difference across the first cemented interface with chromatic correction.
 
-A source-summary prose range is inconsistent:0.07–0.1 appears earlier,0.07–1.0 later. The table difference0.07727 agrees with the narrower statement. The unresolved prose erratum changes no numerical optical input. The back-focus residual is documented as a re-solve under the current image-plane convention rather than a claim that a particular source cell was misprinted.
+| Condition | Sole example |
+| --- | --- |
+| nd below 1.60 for each of L1, L2 and L3 | 1.58913, 1.59181 and 1.51454 |
+| nd of L2 exceeds nd of L3 by approximately 0.07 to 0.10 | 1.59181 − 1.51454 = 0.07727 |
+
+Both conditions hold. The description also places L4 and L5 above 1.60, with indices of 1.71736 and 1.69895.
+
+## Field Coverage
+
+The catalogue gives a full angle of 13.6° for the 24 × 36 mm frame. At infinity the traced chief ray reaches the corner at about 6.83° off axis. At f/2.8 and 6.8° the rays that reach the film fill about 73% of the iris area. This geometric estimate depends on the inferred rims and excludes coating losses and radiometric falloff.
 
 ## Sources
 
-- Original US2910914A, pages1–2, sole figure and both numerical tables; original PDF SHA25636872acb1b321cb2252ce72116fa8279e29118d3273ac49a544daa30be41691a.
-- Original ISCO/Exakta period catalog page6; SHA256c056bcce6f58e350036ec9e858695ca55b0c1056ae34d93d797efaee9d8009cf.
-- Historical November7 QualifiedResearch_v2 archive, Drive1v0UH7CzVUD-aiaYUo92BR5NA3u3zAydJ; source custody and unchanged optical-core provenance, not admission evidence.
+- [Rudolf Solisch, US 2,910,914 A](https://patents.google.com/patent/US2910914A/en), single figure, columns 1–2 and claim.
+- [ISCO catalogue, page 6](https://www.pacificrimcamera.com/rl/01544/01544.pdf#page=6), Tele-Iscaron section, aperture scale and specifications.
+- [Photobutmore, ISCO lenses for Exakta](https://photobutmore.de/exakta/isco/), early and 1964 Tele-Iscaron barrels.
+- [M42 Lens Database, Tele-Iscaron 180mm f/2.8–22](https://m42lens.com/m42-lens-database/1113-isco-gottingen-tele-iscaron-180mm-f-2-8-22-v1), construction, filter thread and diaphragm.
+- [Marco Cavina, Leitz Tele-Elmarit Visoflex 180mm 2,8](https://www.nocsensei.com/camera/tecnica/marco-cavina/marcocavina/leitz-tele-elmarit-visoflex-180mm-28/), history of the optical assembly.
