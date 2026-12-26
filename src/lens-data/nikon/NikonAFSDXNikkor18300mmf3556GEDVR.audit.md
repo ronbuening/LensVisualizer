@@ -16,7 +16,7 @@ All 36 surfaces, 21 medium entries, three conic constants, 12 polynomial coeffic
 | d29 | 10.58680 | 2.44160 | 1.00000 |
 | Back focus | 39.44250 | 71.57530 | 83.10134 |
 
-Table 7 gives νd = 82.56 for L12 at surface 2 and 82.52 in condition (20). Table 9 gives 82.56 in both its lens data and condition (22). The prescription retains 82.56 and records the discrepancy. The f-numbers in Table 7 take precedence over the rounded annotations of Figure 13.
+Table 7 gives νd = 82.56 for L12 at surface 2 and 82.52 in condition (20). Table 9 gives 82.56 in both its lens data and condition (22). The prescription retains 82.56 and records the discrepancy. The model uses the f-numbers in Table 7. Figure 13 gives f/3.60, f/5.69 and f/5.91, while the table values round to f/3.61, f/5.69 and f/5.90.
 
 ## First-Order Check
 
@@ -58,11 +58,11 @@ Surface 8 ends at 11.90 mm and has a flat land to 16.50 mm. The 11.00 mm rim at 
 
 **Iris.** The paraxial entrance pupil radius is the focal length divided by twice the design f-number. Tracing that radius to the stop gives 7.856786, 8.658325 and 9.701945 mm. The iris retains its zoom setting during focusing. At the corner, the transmitted rays fill 61.1%, 73.0% and 53.9% of the iris at infinity.
 
-**Zoom.** The 1st, 22nd and 45th stations reproduce the three printed infinity settings. The other 42 are calculated. Within each interval d23, d29 and back focus vary linearly with the zoom parameter. From wide to middle d5 also varies linearly. From middle to telephoto the paraxial back focus of G1 and G2 together varies linearly. Solving d15 places the image at infinity focus. Intermediate f-numbers interpolate in log focal length. G2 reverses near 25.81 mm after moving 1.66 mm toward the image, as the motion described in column 56 requires.
+**Zoom.** The 1st, 22nd and 45th stations reproduce the three printed infinity settings. The other 42 are calculated. The calculation uses back focus to define the zoom path between each pair of printed settings. Along that path d23 and d29 vary linearly with back focus, as does d5 from wide to middle. From middle to telephoto the paraxial back focus of G1 and G2 together varies linearly with that of the complete lens. The zoom control interpolates gaps linearly between adjacent stored stations. Solving d15 places the image at infinity focus. Intermediate f-numbers interpolate in log focal length. G2 reverses near 25.81 mm after moving 1.66 mm toward the image, as the motion described in column 56 requires.
 
 **Focus.** Column 99 favors at least part of G2. The calculation moves the whole group toward the object, preserving d5 + d15. It uses the 0.45 m telephoto minimum throughout the zoom range. The focus coordinate t corresponds to an object-to-image distance of 450/t mm. The calculated travel at the three printed zoom positions is 1.2387, 4.4124 and 12.1614 mm. The corresponding magnitudes of magnification are 0.0566×, 0.2263× and 0.3159×. The patent supplies no finite conjugates.
 
-**Interpolation.** The 45 zoom stations and 25 focus keys are unequally spaced. Calculated gaps are rounded to 0.0001 mm. Across 2,535,456 finite-distance samples the largest absolute image-plane shift is 0.03994 mm. At the stored combinations the largest finite-distance shift is 0.000365 mm. The maximum infinity shift is 0.01875 mm over 401 samples per interval. Removing any one calculated zoom station raises the infinity error to at least 0.0222 mm. Removing any interior focus key raises the finite-distance error above 0.10 mm. The largest difference between the interpolated focal length and a direct paraxial trace is 0.2163 mm near 88 mm.
+**Interpolation.** The 45 zoom stations and 25 focus keys are unequally spaced. Calculated gaps are rounded to 0.0001 mm. Across 2,535,456 finite-distance samples the largest absolute image-plane shift is 0.03994 mm. At the stored combinations the largest finite-distance shift is below 0.000365 mm. The infinity shift stays below 0.01875 mm over 401 samples per interval. Removing any one calculated zoom station raises the infinity error to at least 0.0222 mm. Removing any interior focus key raises the finite-distance error above 0.10 mm. The largest difference between the interpolated focal length and a direct paraxial trace is 0.2163 mm near 88 mm.
 
 **Glass.** The 19 physical lenses use 14 catalog equivalents. Each matches the printed d-line index within 0.0001 and the Abbe number within 0.15. TAFD5G and TAFD5F share the coordinates of L21. The model uses TAFD5G. The two resin layers use Abbe dispersion. The three ED assignments follow Nikon’s section.
 
@@ -74,7 +74,7 @@ The association with Nikon’s 2012 DX F-mount lens is strong. The [Nikon sectio
 
 ## Corrections, 2026-12-26
 
-The first version included only the wide setting and omitted the 21 Abbe numbers from the element records. Table 7 supplies the missing middle and telephoto settings and all 21 dispersion values. The three printed settings now anchor the calculated zoom and focus ranges.
+The first version covered only the wide setting. All 21 Abbe numbers appeared in the element notes, but the numerical Abbe fields were absent. Table 7 supplies the missing middle and telephoto settings and all 21 dispersion values. The three printed settings now anchor the calculated zoom and focus ranges.
 
 ## Remaining Questions
 

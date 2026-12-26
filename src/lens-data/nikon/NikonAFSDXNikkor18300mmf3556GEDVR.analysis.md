@@ -19,7 +19,7 @@ Example 7 is a related patent design with a **strong** connection to Nikon’s o
 
 ## Optical Architecture
 
-The three main groups have positive, negative and positive power. G1 gathers the beam, G2 changes its vergence and G3 forms the image. G3 divides into three independently moving groups with powers of alternating sign. This gives the rear assembly a variable focal length even though each of its three parts retains its own power.
+The three main groups have positive, negative and positive power. G1 gathers the beam, G2 changes its vergence and G3 forms the image. G3 divides into three groups with powers of alternating sign. In the model, G31 and G33 move together while G32 moves relative to both. This gives the rear assembly a variable focal length even though each of its three parts retains its own power.
 
 | Group | Lenses | Paraxial focal length (mm) | Function |
 | --- | --- | ---: | --- |
@@ -186,7 +186,7 @@ Table 7 lists the following conditions for Example 7. The subscripts w and t den
 | (20) $\nu_{dB'}$ | Above 75.0 | 82.52 in the condition, 82.56 in the lens data |
 | (21) $f_{31A'}/f_{31}$ | 0.55 < ratio < 2.45 | 1.768 |
 
-All twelve conditions hold. The model uses 82.56 for L12, consistent with the repeated prescription in Table 9. Both readings satisfy (20).
+All thirteen conditions hold. The model uses 82.56 for L12, consistent with the repeated prescription in Table 9. Both readings satisfy (20).
 
 ## Vibration Reduction
 
