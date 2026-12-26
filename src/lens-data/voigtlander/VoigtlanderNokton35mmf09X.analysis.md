@@ -1,29 +1,152 @@
-# Voigtländer NOKTON35mm F0.9 Aspherical X: E1 reference
+# VOIGTLÄNDER NOKTON 35mm f/0.9 Aspherical X-Mount
 
-Qualified only as a provisional production-associated, native d-line infinity reconstruction of JP2024098672A Example1. This is one new optical design; the live Nokton35/1.2 X uses a different patent, topology and prescription. The private Group23–32 consolidated ZIP and both saved copies were untouched.
+## Patent Reference and Design Identification
 
-The manufacturer’s original section and English manual establish a real 10/8 X-mount product, first ground asphere and double-sided aspheric final negative meniscus. E1 has the matching bending and all three aspheric faces; E2 is9/7, and E3’s last element has different positive vertex bending. This supports E1 association without proving exact manufactured radii or glass. The uniform endpoint-only axis comparison of18 vertices, with16 interior holdouts, has0.621mm RMS/1.145mm maximum error at inferred5.54676 original SVG units/mm. It is corroboration, not exact metrology. No geometry was fitted to the diagram.
+**Patent:** [JP 2024-098672 A](https://patents.google.com/patent/JP2024098672A/en)\
+**Inventors:** Yuki Shibata\
+**Assignee:** Cosina Co., Ltd.\
+**Published:** 24 July 2024\
+**Filed:** 11 January 2023\
+**Title:** Optical Lens System (光学レンズ系)\
+**Example details:** 第１実施形態, Tables 1–3, Equation 1 and Figs. 1–2, ¶0030–0058.
 
-## Literal optical scope
+Example 1 is the closest published design for the Fujifilm X-mount NOKTON 35mm f/0.9 Aspherical. The association is strong. Cosina released the lens on 23 August 2023, between the filing and publication of the patent. Three points connect the design to the production lens.
 
-All18 powered surfaces,10 glass elements, two cemented interfaces, published radii, thicknesses, scalar nd and three full aspheres are retained. Source K=0 uses the original standard1+K conic plus all published even terms throughA12. No absent coefficient was invented. No named glass, reconstructed dispersion, plate, finite floating schedule, retail f0.9 achievement or exact factory MTF is claimed.
+1. Cosina specifies ten elements in eight groups. Its section shows three singlets before the iris, then a cemented pair, two singlets, a second cemented pair and a final singlet. This is the sequence in Fig. 1.
+2. Cosina identifies its own ground asphere on the first surface. The section also shows the rear aspheric element in the position of the double-sided asphere in Table 2.
+3. The axial positions of the 18 refracting vertices agree with Cosina’s section to 0.36 mm RMS after allowing for drawing scale and origin. Example 3 gives 0.64 mm RMS and bends the last element differently. Example 2 gives 1.04 mm RMS and lacks the second positive singlet ahead of the iris.
 
-Independent reduced-angle matrix: EFL36.03897643mm, rear BFL14.87908164mm against signed14.88mm, residual−0.918µm. Literal vertex-to-image track75.62mm is unchanged. Source printed f36.05 and F0.92 are retained separately from retail35/F0.9. Infinity only: the small rounded signed-plane residual gives a far finite Gaussian diagnostic (~1.414km), not a source-certified finite station, and is not refocused. The ordinary infinity model has no finite range/conjugates; the Builder focus control is disabled. No motion law is created.
+The patent gives 36.05 mm at f/0.92 and a half-field of 21.90°. The reconstruction gives 36.039 mm, f/0.92 and 21.903° at the 14.20 mm image height in Fig. 2. The resulting 28.4 mm image circle covers the APS-C diagonal. Cosina specifies 35 mm, f/0.9 and a full angle of 43.8°. The drawing supports the identification while leaving the production radii and glass suppliers uncertain.
 
-The source’s STO2 is21.16mm from the first vertex by literal sum8.52+6.12 across the gap; printed l1=21.17 differs by0.01mm rounding. STO1 is the coincident fixed front-rim reference, not powered glass or a second moving iris. Its opening is unsigned; only the inferred front face cap is represented, without inventing extra obscuration. F0.92 implies paraxial stop radius14.27424993mm. Exact axial marginal launch19.47639mm and rear maximum18.07124mm closely reproduce the source’s signed axial beam heightsHf19.50/Hr18.10. These heights are not universal surface clear radii.
+The [Japanese product page](https://www.cosina.co.jp/voigtlander/x-mount/nokton-35mm-f0-9-aspherical/) gives the release date and a 62 mm filter thread. The [English specifications](https://www.cosina.co.jp/voigtlander/en/x-mount/nokton-35mm-f0-9-aspherical/) give a 12-blade diaphragm with a minimum aperture of f/22.
 
-Original maker SVG path joints distinguish curved optical caps from flat glass shoulders. The first diagnostic mistakenly assigned shoulder extents to two steep optical faces; that rejected draft is recorded in this audit. Final active caps use the actual curve endpoints at one common endpoint scale, with physical shoulder measurements retained separately in OEM_ACTIVE_CAP_CONTROLS.json. No signed clear rim is reduced; the patent supplies no complete rim table. These estimated caps govern provisional vignetting, not manufactured throughput. No geometry guard override, artificial trim or optical alteration is used; final maximum render trim is0.
+The VOIGTLÄNDER NOKTON 35mm f/1.2 X-Mount is a different lens with eight spherical elements in six groups and unit focusing. [Cosina’s f/1.2 specifications](https://www.cosina.co.jp/voigtlander/en/x-mount/nokton-35mm-f1-2/)
 
-## Independent performance and ray evidence
+## Optical Architecture
 
-Original publisher page images printed8/9 directly verify E1 numbers/equation. Printed17 Figure2 gives d/C/g longitudinal curves at infinity. The d-line solid LSA/field curves and distortion agree with the literal independent trace within the saved manual readout bounds: about±0.025mm focus (three native renderer pixels) and±0.15 percentage point distortion. At21.9°: image14.19754mm, distortion−2.00197%, differential sagittal/meridional focus−0.01963/−0.00611mm. At16.425° the corresponding values are−0.05311/−0.00964mm. Full-aperture axial LSA+0.01646mm. Reference is the unchanged signed plane; differential chief-ray focus is explicitly distinct from an optimized full-aperture best plane. No source numeric MTF or original spectral glass data support a broadband parity claim.
+Two positive optical groups flank the iris. The three menisci of G1 have a combined focal length of 184.27 mm in Table 3. The seven elements of G2 provide most of the convergence with a group focal length of 29.45 mm. The eight groups in Cosina’s specification count the separate glass assemblies, treating each cemented pair as one.
 
-13 image fields×198 pupil/chief launches:1837 admitted,737 physically rejected. Independent analytic polynomial/sphere intersections and vector Snell reproduce all1837 admitted terminal points to9.60e−13mm and directions to7.44e−15, no mismatches. All737 rejected rays encounter a finite estimated cap;716 native clipping events and21 native first-face noBracket events are explained independently, with no admitted TIR/intersection failure. Full-field admitted count66/198 is strongly cap-dependent and is not a measured relative-illumination assertion. Uncapped rays are diagnostic only and never used to enlarge a rim.
+The front group narrows the incoming bundle toward the iris. The rear group opens with a concave face and then distributes positive power across four consecutive elements. Shibata reports that three positive elements leave too much spherical aberration and that inserting a negative element among the four increases the diameter of G2 (¶0039).
 
-Native diffraction MTF supports the reference spectrum587.5618nm and converges through40lp/mm at field fractions0/.5/.75/1, max final deltas0.002325/0.003085/0.009984/0.006459. Design focus, no refocus, no spectral fitting. Strict TS and exact canonical TS/JSON identity pass. All65 scoped same-revision regressions pass. Both actual desktop1440 and compact390 Builder cycles pass import/export/reload and show no alerts. Full results and reproducible scripts are included.
+STO1 is a fixed diaphragm in the front tangent plane whose opening the patent leaves unspecified (¶0033).
 
-## Source custody limits
+The spacings in Table 1 place the aperture stop STO2 21.16 mm behind the front vertex, 8.52 mm beyond G1 and 6.12 mm ahead of G2. The inferred iris radius is 14.274 mm at f/0.92. The air space behind the last surface extends 14.88 mm to the image plane. The model uses the printed spacings and estimates the clear radii from Cosina’s section.
 
-The earlier verified private compact handoff supplied actual numeric page PNGs, original OEM SVG and manufacturer English manual; payload hashes were independently verified. A normal raw publisher-PDF download was Tunnel403 and was not retried. A separate read-only publisher renderer subsequently returned original numerical and plot PNGs; exact returned pixels are saved, along with rotated/cropped analytical derivatives. The publisher layout is18pages, while the old DPMA archive manifest describes a24-page generated layout. The full DPMA PDF was not recovered, and no complete original PDF receipt is claimed. Only the actually held original page images and maker files are inside this checkpoint; their provenance is explicit.
+## Element-by-Element Analysis
 
-Primary references: https://patents.google.com/patent/JP2024098672A/en ; https://www.cosina.co.jp/voigtlander/en/x-mount/nokton-35mm-f0-9-aspherical/ . Private evidence is not authorized for public scan redistribution. Group33 candidate1 only; hold privately, no delivery/public mutation.
+The focal lengths below are calculated for each element in air, including the individual members of the cemented pairs.
+
+### L1 — Positive meniscus with one aspheric face
+
+nd = 1.90525, νd = 35.04. Glass equivalent S-LAH93 (Ohara). f = +61.21 mm.
+
+The first surface carries the largest axial ray height in G1. Its aspheric profile gives the designer leverage over sagittal coma where the incoming bundle is widest (¶0036).
+
+### L2 — Positive meniscus
+
+nd = 1.90525, νd = 35.04. Glass equivalent S-LAH93 (Ohara). f = +90.00 mm.
+
+The second meniscus shares the convergence with L1. Its weaker front curvature gives it less power, while the common high index helps control spherical aberration and coma (¶0034).
+
+### L3 — Negative meniscus
+
+nd = 1.78472, νd = 25.64. Glass equivalent J-SF11 (Hikari). f = −36.04 mm.
+
+The steep rear face, with a radius of 18.807 mm, turns the rays away from the axis just before the iris. This largely offsets the two positive menisci and leaves G1 weakly converging.
+
+### L4f — Biconcave negative
+
+nd = 1.78472, νd = 25.64. Glass equivalent J-SF11 (Hikari). f = −21.16 mm.
+
+The first member of the front doublet presents its concave face to the iris. Its negative power spreads the bundle across the positive elements that follow.
+
+### L4r — Biconvex positive
+
+nd = 1.88300, νd = 40.69. Glass equivalent J-LASF08A (Hikari). f = +27.22 mm.
+
+The thick positive member begins the four-element sequence. The doublet as a whole has a focal length of about −200 mm in air. Its weak net power conceals the much stronger opposing powers of its members.
+
+### L5 — Biconvex positive
+
+nd = 1.88300, νd = 40.69. Glass equivalent J-LASF08A (Hikari). f = +56.62 mm.
+
+The axial marginal ray reaches its greatest height in G2 at the front of this singlet. The printed height is 18.10 mm. From here the beam narrows toward the image.
+
+### L6 — Biconvex positive
+
+nd = 1.88300, νd = 40.69. Glass equivalent J-LASF08A (Hikari). f = +55.00 mm.
+
+The second singlet has nearly the same power as L5. Its steeper front face and much flatter rear face concentrate the bending toward the object side.
+
+### L7f — Biconvex positive
+
+nd = 1.88300, νd = 40.69. Glass equivalent J-LASF08A (Hikari). f = +27.29 mm.
+
+The fourth consecutive positive element ends at the strongly curved cemented interface of the rear doublet. The patent associates this placement with colour correction at large aperture (¶0040).
+
+### L7r — Biconcave negative
+
+nd = 1.68893, νd = 31.16. Glass equivalent J-SF8 (Hikari). f = −28.15 mm.
+
+The lower-Abbe member supplies opposing chromatic power. Together the two elements form a weakly positive assembly with a focal length of about +279 mm in air.
+
+### L8 — Negative meniscus with two aspheric faces
+
+nd = 1.68948, νd = 31.02. Glass equivalent L-TIM28 (Ohara). f = −87.32 mm.
+
+The front radius of 500 mm gives little paraxial power. The stronger rear curvature makes the element negative. The patent pairs this asphere with the preceding negative element to control field curvature (¶0041).
+
+## Glass Selection
+
+Table 1 gives refractive indices and Abbe numbers at the 587.56 nm d line. Five catalog glasses match those pairs at the printed precision. Several glasses share the pair for L7r, so J-SF8 is one possible equivalent.
+
+The two positive menisci in G1 use the highest index in the design. All four consecutive positives in G2 share the same 1.88300 / 40.69 glass. In each group the positive elements have higher indices than the negative ones. The patent uses this distribution to reduce the Petzval sum and control astigmatism (¶0035, ¶0043).
+
+Both cemented pairs combine the same positive glass with a more dispersive negative glass. The first pair has the larger Abbe-number difference, 15.05 compared with 9.53 at the rear.
+
+## Focus Mechanism
+
+Cosina describes manual focusing by a helicoid with a floating mechanism. At the closest distance of 0.35 m the lens reaches a reproduction ratio of 1:7.1. The [manufacturer’s description](https://www.cosina.co.jp/voigtlander/en/x-mount/nokton-35mm-f0-9-aspherical/) leaves the individual element movements open.
+
+The patent gives only the infinity spacings. It identifies neither moving groups nor a close-focus conjugate. G1 and G2 describe the optical layout around the iris. The reconstruction therefore holds focus at infinity.
+
+## Aspherical Surfaces
+
+Equation 1 uses $C=1/R$ and radial height $H=\sqrt{X^2+Y^2}$. The sag along the optical axis is
+
+$$Z=\frac{CH^2}{1+\sqrt{1-(1+K)C^2H^2}}+A_4H^4+A_6H^6+A_8H^8+A_{10}H^{10}+A_{12}H^{12}.$$
+
+The conic constant $K$ is zero for all three faces, giving a spherical base. Table 2 supplies the following coefficients for dimensions in millimetres. A dash marks an absent term.
+
+| Surface | K | A4 | A6 | A8 | A10 | A12 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2A | 0 | −2.09669e−6 | −1.00806e−10 | −1.43591e−11 | 3.80316e−14 | −4.44438e−17 |
+| 19A | 0 | 5.76772e−5 | −3.14364e−7 | 3.75515e−10 | — | — |
+| 20A | 0 | 8.76395e−5 | −2.78485e−7 | 3.28575e−10 | — | — |
+
+At the estimated clear edge of the ground front face, the polynomial reduces the sag by 0.669 mm. The two faces of the rear meniscus gain 0.416 mm and 0.799 mm of sag at their respective edges. The stronger departure on the exit face changes the marginal bending substantially even though the last meniscus has weak paraxial power.
+
+## Conditional Expressions
+
+The patent gives three geometric ratios in Table 3. Hf and Hr are the maximum heights of rays that image an axial object in G1 and G2. The distances l1 and l2 run from the first vertex to the iris and from the iris to the image plane.
+
+| Condition | Example 1 |
+| --- | --- |
+| Hr/Hf > 0.80 (¶0045) | 0.93 |
+| BF/f < 0.5 (¶0046, ¶0057) | 0.41 |
+| l1/l2 < 0.45 (¶0047) | 0.39 |
+
+The example meets all three limits in the description. Claim 7 and ¶0020 give the opposite inequality for BF/f.
+
+The index conditions also hold. Both G1 positives exceed 1.80 and their index of 1.90525 exceeds the negative element’s 1.78472. In G2 the largest negative-element index is 1.78472, below 1.88300 for each positive element (¶0034–0035, ¶0043).
+
+## Full-Field Performance
+
+At 21.90° the d-line chief ray reaches 14.198 mm, giving −2.00% distortion. The direction and magnitude agree with the barrel distortion in Fig. 2. At the edge of the modeled field, rays reaching the image occupy 30.79% of the iris area. The calculated relative illumination is 22.73%. Both estimates depend on the inferred openings.
+
+## Sources
+
+- [JP 2024-098672 A, Optical Lens System](https://patents.google.com/patent/JP2024098672A/en), pp. 7–9 and 17 for Example 1, with the other designs in Tables 4–9 and Figs. 3–6.
+- [Cosina, NOKTON 35mm F0.9 Aspherical, Japanese specifications and release date](https://www.cosina.co.jp/voigtlander/x-mount/nokton-35mm-f0-9-aspherical/).
+- [Cosina, NOKTON 35mm F0.9 Aspherical, English specifications and focusing mechanism](https://www.cosina.co.jp/voigtlander/en/x-mount/nokton-35mm-f0-9-aspherical/).
+- [Cosina, optical section](https://www.cosina.co.jp/wp/wp-content/uploads/2023/07/X-35_09_LDe-lkuyq.svg), source of the drawing measurements.
