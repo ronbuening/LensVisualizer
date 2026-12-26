@@ -1,0 +1,237 @@
+import type { LensDataV2Input } from "../../types/lensDataV2.js";
+
+/**
+ * US 5,546,232 A, Example 3 (the third embodiment, Table 3 and Figs. 9 to 12), in mm and unscaled. Jun Hirakawa for
+ * Asahi Kogaku Kogyo Co., Ltd., granted 1996.
+ * Product link: the design is strongly linked to the PENTAX-A 35-80mm f/4-5.6, whose section in Pentax's 2006 catalog
+ * it fits to 0.03 mm RMS. The F lens is probable: Pentax's manual prints the same specifications for both apart from
+ * the maximum aperture, and no section of the F version was found.
+ * Printed: every radius, thickness, index and Abbe number (read as d-line values), the iris 1.20 mm ahead of surface 7,
+ * and d6, back focus, focal length and f-number at three zoom positions (35.96, 50.00 and 75.00 mm at f/3.9, f/4.6 and
+ * f/5.9).
+ * Calculated: the other 15 of the 18 zoom rows. They keep the paraxial image within 0.02 mm of the film plane, apart
+ * from the offsets of the printed back focuses (0.006, 0.007 and 0.032 mm behind the paraxial image). The iris radius
+ * follows from the f-number and stays between 7.85 and 8.01 mm.
+ * Clear radii are not printed. They are read from Pentax's section of the A version, to about 0.03 mm. The curve of
+ * surface 11 ends at 6.5 mm in a flat that runs out to 7.4 mm. The curve of surface 2 ends at 12.5 mm in a flat that
+ * runs out to 13.0 mm, where the rear edge of L1 is drawn against the front of L2. That edge needs checks.gapSagFrac
+ * 0.98.
+ * Focus: infinity only. The patent prints no near spacings and does not say which group focuses.
+ * The six diaphragm blades come from secondary sources. No Pentax document read here gives a count.
+ * Glass names are catalog equivalents of the printed indices and Abbe numbers.
+ */
+const LENS_DATA = {
+  schema: 2,
+  key: "pentax-smc-f-35-80mm-f4-56",
+  maker: "Pentax",
+  name: "PENTAX SMC F 35-80mm f/4-5.6",
+  subtitle: "US 5,546,232 A, Example 3 — Asahi Kogaku / Hirakawa",
+  visible: true,
+  catalog: {
+    lensMounts: ["pentax-k"],
+    imageFormat: "135-full-frame",
+    specs: ["7 ELEMENTS / 6 GROUPS", "DESIGN f = 35.96–75.00 mm", "DESIGN F/3.9–5.9", "ALL SPHERICAL"],
+    elementCount: 7,
+    groupCount: 6,
+    focalLengthMm: { marketing: [35, 80], design: [35.96, 75] },
+    fNumber: { marketing: 4, design: 3.9 },
+    closeFocusM: { marketing: 0.4 },
+  },
+  source: {
+    patentNumber: "US 5,546,232 A",
+    example: { label: "Example 3", id: "3" },
+    patentYear: 1996,
+    authors: ["Jun Hirakawa"],
+    assignees: ["Asahi Kogaku Kogyo Co., Ltd."],
+    sdSource: "figure-measured",
+  },
+  elements: [
+    {
+      id: 1,
+      name: "L1",
+      label: "Element 1",
+      type: "Negative Meniscus",
+      nd: 1.7725,
+      vd: 49.6,
+      indexReference: "d",
+      focalLengthMm: -39.321,
+      glass: "S-LAH66 (OHARA)",
+      role: "Strongest negative element of the front group, convex to the subject",
+    },
+    {
+      id: 2,
+      name: "L2",
+      label: "Element 2",
+      type: "Negative Meniscus",
+      nd: 1.8061,
+      vd: 40.9,
+      indexReference: "d",
+      focalLengthMm: -161.497,
+      glass: "S-LAH53 (OHARA)",
+      role: "Weak negative element whose convex rear face reduces distortion at wide angle",
+    },
+    {
+      id: 3,
+      name: "L3",
+      label: "Element 3",
+      type: "Positive Meniscus",
+      nd: 1.80518,
+      vd: 25.4,
+      indexReference: "d",
+      focalLengthMm: 88.126,
+      glass: "S-TIH6 (OHARA)",
+      role: "High-dispersion positive element that corrects the color of the front group",
+    },
+    {
+      id: 4,
+      name: "L4",
+      label: "Element 4",
+      type: "Biconvex Positive",
+      nd: 1.6968,
+      vd: 55.5,
+      indexReference: "d",
+      focalLengthMm: 34.854,
+      glass: "S-LAL14 (OHARA)",
+      role: "First positive element behind the iris, with equal curves on both faces",
+    },
+    {
+      id: 5,
+      name: "L5",
+      label: "Element 5",
+      type: "Biconvex Positive",
+      nd: 1.51633,
+      vd: 64.1,
+      indexReference: "d",
+      focalLengthMm: 22.659,
+      glass: "S-BSL7 (OHARA)",
+      role: "Strong low-index positive member of the cemented doublet",
+      cemented: "C1",
+    },
+    {
+      id: 6,
+      name: "L6",
+      label: "Element 6",
+      type: "Biconcave Negative",
+      nd: 1.834,
+      vd: 37.2,
+      indexReference: "d",
+      focalLengthMm: -12.878,
+      glass: "S-LAH60 (OHARA)",
+      role: "Thick high-index negative member of the cemented doublet",
+      cemented: "C1",
+    },
+    {
+      id: 7,
+      name: "L7",
+      label: "Element 7",
+      type: "Positive Meniscus",
+      nd: 1.58267,
+      vd: 46.4,
+      indexReference: "d",
+      focalLengthMm: 68.433,
+      glass: "S-BAM3 (OHARA)",
+      role: "Weak rear positive element, concave to the subject",
+    },
+  ],
+  surfaces: [
+    { label: "1", R: 39.54, d: 1.65, sd: 14.9, medium: 1 },
+    { label: "2", R: 16.866, d: 6.51, sd: 12.5, rimExtensionSd: 13 },
+    { label: "3", R: -103.932, d: 1.6, sd: 13.4, medium: 2 },
+    { label: "4", R: -518.96, d: 0.1, sd: 13.4 },
+    { label: "5", R: 22.598, d: 2.77, sd: 11.9, medium: 3 },
+    { label: "6", R: 31.345, sd: 11.4 },
+    { label: "STO", R: "flat", d: 1.2 },
+    { label: "7", R: 47.904, d: 3.21, sd: 8.9, medium: 4 },
+    { label: "8", R: -47.904, d: 0.1, sd: 8.9 },
+    { label: "9", R: 15.447, d: 4.81, sd: 8.4, medium: 5 },
+    { label: "10", R: -43.109, d: 5.61, sd: 8.4, medium: 6 },
+    { label: "11", R: 15.15, d: 3.68, sd: 6.5, rimExtensionSd: 7.4 },
+    { label: "12", R: -67.864, d: 2.44, sd: 7.9, medium: 7 },
+    { label: "13", R: -25.449, sd: 7.9 },
+  ],
+  zoom: {
+    stations: [
+      { focalLengthMm: 35.96, nominalFNumber: 3.9, label: "Wide", published: true },
+      { focalLengthMm: 37.816, nominalFNumber: 3.993, published: false },
+      { focalLengthMm: 39.727, nominalFNumber: 4.088, published: false },
+      { focalLengthMm: 41.686, nominalFNumber: 4.185, published: false },
+      { focalLengthMm: 43.692, nominalFNumber: 4.285, published: false },
+      { focalLengthMm: 45.744, nominalFNumber: 4.388, published: false },
+      { focalLengthMm: 47.844, nominalFNumber: 4.493, published: false },
+      { focalLengthMm: 50, nominalFNumber: 4.6, published: true },
+      { focalLengthMm: 52.261, nominalFNumber: 4.718, published: false },
+      { focalLengthMm: 54.582, nominalFNumber: 4.838, published: false },
+      { focalLengthMm: 56.952, nominalFNumber: 4.962, published: false },
+      { focalLengthMm: 59.374, nominalFNumber: 5.087, published: false },
+      { focalLengthMm: 61.845, nominalFNumber: 5.216, published: false },
+      { focalLengthMm: 64.367, nominalFNumber: 5.347, published: false },
+      { focalLengthMm: 66.94, nominalFNumber: 5.481, published: false },
+      { focalLengthMm: 69.562, nominalFNumber: 5.617, published: false },
+      { focalLengthMm: 72.235, nominalFNumber: 5.756, published: false },
+      { focalLengthMm: 75, nominalFNumber: 5.9, label: "Tele", published: true },
+    ],
+  },
+  focus: {
+    closeFocusM: 1e15,
+    description:
+      "Infinity focus only. The patent prints no near spacings and does not say which group focuses. Pentax gives 0.4 m as the closest focus.",
+  },
+  gaps: {
+    "6": {
+      label: "d6",
+      values: [
+        [27.99, 27.99],
+        [25.6623, 25.6623],
+        [23.5026, 23.5026],
+        [21.4951, 21.4951],
+        [19.6259, 19.6259],
+        [17.8824, 17.8824],
+        [16.2538, 16.2538],
+        [14.73, 14.73],
+        [13.2551, 13.2551],
+        [11.8743, 11.8743],
+        [10.5797, 10.5797],
+        [9.3643, 9.3643],
+        [8.2218, 8.2218],
+        [7.1464, 7.1464],
+        [6.133, 6.133],
+        [5.1768, 5.1768],
+        [4.2738, 4.2738],
+        [3.42, 3.42],
+      ],
+    },
+    "13": {
+      label: "Back focus",
+      values: [
+        [42.6, 42.6],
+        [43.9146, 43.9146],
+        [45.2625, 45.2625],
+        [46.6435, 46.6435],
+        [48.0578, 48.0578],
+        [49.5053, 49.5053],
+        [50.986, 50.986],
+        [52.5, 52.5],
+        [54.1031, 54.1031],
+        [55.7418, 55.7418],
+        [57.4159, 57.4159],
+        [59.1256, 59.1256],
+        [60.8708, 60.8708],
+        [62.6515, 62.6515],
+        [64.4678, 64.4678],
+        [66.3198, 66.3198],
+        [68.2071, 68.2071],
+        [70.13, 70.13],
+      ],
+    },
+  },
+  aperture: { fStops: [3.9, 5.6, 8, 11, 16, 22, 32], maxFNumber: [22, 32], blades: 6 },
+  groups: [
+    { text: "G1", fromSurface: "1", toSurface: "6" },
+    { text: "G2", fromSurface: "7", toSurface: "13" },
+  ],
+  doublets: [{ text: "C1", fromSurface: "9", toSurface: "11" }],
+  layout: { yScFill: 0.5 },
+  checks: { gapSagFrac: 0.98 },
+} satisfies LensDataV2Input;
+
+export default LENS_DATA;
