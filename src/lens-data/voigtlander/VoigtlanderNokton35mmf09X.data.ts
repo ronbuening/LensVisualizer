@@ -1,0 +1,208 @@
+import type { LensDataV2Input } from "../../types/lensDataV2.js";
+
+/**
+ * ╔══════════════════════════════════════════════════════════════════════╗
+ * ║ LENS DATA — Voigtländer NOKTON35mm F0.9 Aspherical X — E1 reference  ║
+ * ╠══════════════════════════════════════════════════════════════════════╣
+ * ║ Exported from Build your own lens. Verify data and provenance.       ║
+ * ╚══════════════════════════════════════════════════════════════════════╝
+ */
+
+const LENS_DATA = {
+  schema: 2,
+  key: "voigtlander-nokton35-f09-x-jp2024098672-e1-reference",
+  maker: "Voigtländer",
+  name: "Voigtländer NOKTON35mm F0.9 Aspherical X — E1 reference",
+  visible: false,
+
+  catalog: {
+    lensMounts: ["fujifilm-x"],
+    imageFormat: "aps-c",
+    imageCircleMm: 28.4,
+    specs: [
+      "Provisional production-associated patent example, not exact factory prescription",
+      "Literal E1 power surfaces, aspheres, internal stop station and signed infinity plane",
+      "Source native36.05mm F0.92 and half-field21.90deg; no scale or marketing endpoint fit",
+      "Front STO1 is coincident fixed-rim reference, not refractive surface or second movable iris",
+      "Only source Hf19.5 and Hr18.1 are signed axial beam heights; other clear rims estimated from original OEM vector at a common endpoint scale",
+      "No finite floating law, no named glass, broadband or measured production MTF claim",
+      "No sensor plate prescribed or generic plate added",
+      "OEM optical curve endpoints distinguish clear caps from unprescribed flat glass shoulders; shoulders documented separately, no global cap expansion",
+    ],
+    elementCount: 10,
+    groupCount: 8,
+    focalLengthMm: { marketing: 35, design: 36.03897642962703 },
+    fNumber: { marketing: 0.9, design: 0.92 },
+  },
+
+  source: {
+    patentNumber: "JP 2024-098672 A",
+    example: { label: "Example 1", id: "1" },
+    patentYear: 2024,
+    authors: ["Yuki Shibata"],
+    assignees: ["Cosina"],
+    sdSource: "figure-measured",
+  },
+
+  elements: [
+    {
+      id: 1,
+      name: "L1",
+      label: "Literal d-line glass L1",
+      type: "Unmatched source glass",
+      nd: 1.90525,
+      indexReference: "d",
+      indexReferenceNote: "Original explicitly defines d-line indices. Printed Vd retained in provenance; native reference-spectrum scope only.",
+      glass: "Literal source nd; no named material or fitted dispersion",
+    },
+    {
+      id: 2,
+      name: "L2",
+      label: "Literal d-line glass L2",
+      type: "Unmatched source glass",
+      nd: 1.90525,
+      indexReference: "d",
+      indexReferenceNote: "Original explicitly defines d-line indices. Printed Vd retained in provenance; native reference-spectrum scope only.",
+      glass: "Literal source nd; no named material or fitted dispersion",
+    },
+    {
+      id: 3,
+      name: "L3",
+      label: "Literal d-line glass L3",
+      type: "Unmatched source glass",
+      nd: 1.78472,
+      indexReference: "d",
+      indexReferenceNote: "Original explicitly defines d-line indices. Printed Vd retained in provenance; native reference-spectrum scope only.",
+      glass: "Literal source nd; no named material or fitted dispersion",
+    },
+    {
+      id: 4,
+      name: "L4",
+      label: "Literal d-line glass L4",
+      type: "Unmatched source glass",
+      nd: 1.78472,
+      indexReference: "d",
+      indexReferenceNote: "Original explicitly defines d-line indices. Printed Vd retained in provenance; native reference-spectrum scope only.",
+      glass: "Literal source nd; no named material or fitted dispersion",
+      cemented: "C1",
+    },
+    {
+      id: 5,
+      name: "L5",
+      label: "Literal d-line glass L5",
+      type: "Unmatched source glass",
+      nd: 1.883,
+      indexReference: "d",
+      indexReferenceNote: "Original explicitly defines d-line indices. Printed Vd retained in provenance; native reference-spectrum scope only.",
+      glass: "Literal source nd; no named material or fitted dispersion",
+      cemented: "C1",
+    },
+    {
+      id: 6,
+      name: "L6",
+      label: "Literal d-line glass L6",
+      type: "Unmatched source glass",
+      nd: 1.883,
+      indexReference: "d",
+      indexReferenceNote: "Original explicitly defines d-line indices. Printed Vd retained in provenance; native reference-spectrum scope only.",
+      glass: "Literal source nd; no named material or fitted dispersion",
+    },
+    {
+      id: 7,
+      name: "L7",
+      label: "Literal d-line glass L7",
+      type: "Unmatched source glass",
+      nd: 1.883,
+      indexReference: "d",
+      indexReferenceNote: "Original explicitly defines d-line indices. Printed Vd retained in provenance; native reference-spectrum scope only.",
+      glass: "Literal source nd; no named material or fitted dispersion",
+    },
+    {
+      id: 8,
+      name: "L8",
+      label: "Literal d-line glass L8",
+      type: "Unmatched source glass",
+      nd: 1.883,
+      indexReference: "d",
+      indexReferenceNote: "Original explicitly defines d-line indices. Printed Vd retained in provenance; native reference-spectrum scope only.",
+      glass: "Literal source nd; no named material or fitted dispersion",
+      cemented: "C2",
+    },
+    {
+      id: 9,
+      name: "L9",
+      label: "Literal d-line glass L9",
+      type: "Unmatched source glass",
+      nd: 1.68893,
+      indexReference: "d",
+      indexReferenceNote: "Original explicitly defines d-line indices. Printed Vd retained in provenance; native reference-spectrum scope only.",
+      glass: "Literal source nd; no named material or fitted dispersion",
+      cemented: "C2",
+    },
+    {
+      id: 10,
+      name: "L10",
+      label: "Literal d-line glass L10",
+      type: "Unmatched source glass",
+      nd: 1.68948,
+      indexReference: "d",
+      indexReferenceNote: "Original explicitly defines d-line indices. Printed Vd retained in provenance; native reference-spectrum scope only.",
+      glass: "Literal source nd; no named material or fitted dispersion",
+    },
+  ],
+  surfaces: [
+    {
+      label: "2A",
+      R: 33.114,
+      d: 5.4,
+      sd: 21.1,
+      medium: 1,
+      asphere: { K: 0, A4: -0.00000209669, A6: -1.00806e-10, A8: -1.43591e-11, A10: 3.80316e-14, A12: -4.44438e-17 },
+    },
+    { label: "3", R: 75.923, d: 0.59, sd: 19.14812679944199 },
+    { label: "4", R: 41.639, d: 3.99, sd: 19.95, medium: 2 },
+    { label: "5", R: 81.292, d: 1.02, sd: 17.864493781722125 },
+    { label: "6", R: 58.298, d: 1.64, sd: 18.54, medium: 3 },
+    { label: "7", R: 18.807, d: 8.52, sd: 14.657214092784423 },
+    { label: "STO", R: "flat", d: 6.12 },
+    { label: "9", R: -26.477, d: 1.73, sd: 14.640988394526728, medium: 4 },
+    { label: "10", R: 45.793, d: 9.24, sd: 18.26, medium: 5 },
+    { label: "11", R: -45.793, d: 0.15, sd: 19.05 },
+    { label: "12", R: 71.313, d: 5.34, sd: 19.58, medium: 6 },
+    { label: "13", R: -161.373, d: 0.4, sd: 19.58 },
+    { label: "14", R: 56.413, d: 5.02, sd: 18.36, medium: 7 },
+    { label: "15", R: -334.507, d: 0.25, sd: 18.36 },
+    { label: "16", R: 57.916, d: 6.83, sd: 16.37, medium: 8 },
+    { label: "17", R: -38.99, d: 1.3, sd: 15.08449081357039, medium: 9 },
+    { label: "18", R: 39.123, d: 1.2, sd: 10.923500638152623 },
+    {
+      label: "19A",
+      R: 500,
+      d: 2,
+      sd: 11.92,
+      medium: 10,
+      asphere: { K: 0, A4: 0.0000576772, A6: -3.14364e-7, A8: 3.75515e-10 },
+    },
+    {
+      label: "20A",
+      R: 53.65,
+      d: 14.88,
+      sd: 10.759440800213708,
+      asphere: { K: 0, A4: 0.0000876395, A6: -2.78485e-7, A8: 3.28575e-10 },
+    },
+  ],
+
+  focus: {
+    closeFocusM: 1000000000,
+    description: "Published infinity prescription only. No signed floating/finite movements or conjugates, no inferred focus law.",
+  },
+  gaps: {},
+
+  aperture: { nominalFNumber: 0.92, fStops: [0.92], maxFNumber: 0.92 },
+
+  sensorStack: { source: "unresolved", note: "No source plate prescribed; no optional sensor simulation added" },
+
+  layout: { scFill: 0.6, yScFill: 0.5 },
+} satisfies LensDataV2Input;
+
+export default LENS_DATA;
