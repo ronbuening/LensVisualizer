@@ -1,37 +1,206 @@
-# Nikon AF-S DX NIKKOR 18–300mm f/3.5–5.6G ED VR — E7 fixed-wide reference
+# NIKON AF-S DX NIKKOR 18-300mm f/3.5-5.6 G ED VR
 
-Qualified provisional production-associated, centered infinity, 18.523629594 mm / f/3.60558, d-line 587.5618 nm, image height 14.2 mm. This is one fixed optical station of the original 2012 19/14 lens, not a full zoom model. No finite focus, VR decenter, continuous cam, broadband dispersion, exact manufactured glass or retail performance parity is represented. Distinct from the later 16/12 f/3.5–6.3 lens.
+## Patent Reference and Design Identification
 
-## Primary source and identity
+**Patent:** [US 9,523,843 B2](https://patents.google.com/patent/US9523843B2/en)\
+**Inventors:** Akihiko Obama, Norikazu Yokoi, Issei Tanaka\
+**Assignee:** Nikon Corporation\
+**Published:** December 20, 2016 (US grant)\
+**Filed:** July 29, 2011, with earliest Japanese priority July 30, 2010\
+**Title:** *Zoom lens, optical apparatus, and method for manufacturing zoom lens*\
+**Example details:** Second embodiment, Table 7, Figures 12 and 13A–C, columns 56–59.
 
-Photons to Photos assigns US20210103133A1 Example 7. Its original examined parent, US9523843B2, shares the 2010/2011 priority family. Actual publisher page images, not only indexed text, were received and visually inspected: zero-index 56–57 contain the complete signed E7 numerical table, three asphere coefficient sets and W/M/T variables; index38 contains the equation and d/g wavelength definitions; indices13–14 contain Fig12 sections and Fig13 curves; index0 contains publication/family information. These exact received PNG pages are preserved. Full 81-page grant PDF bytes were not recovered and are not claimed. The application PDF receipt failed; it was not retried. Original grant source: https://patentimages.storage.googleapis.com/71/b6/7f/f656c088a5d0b3/US9523843.pdf . The verified grant rows agree with the assigned application E7 indexed values.
+Example 7 is a related patent design with a **strong** connection to Nikon’s original 18–300 mm DX zoom. The association rests on the shape and spacing of the glass as well as the specifications.
 
-The source sag convention is 1−κ y²/r² under the square root. Its κ=1 maps to engine K=0. No conic fitting. All signed radii, thicknesses, scalar d-line indices, explicit 0.1/0.2 mm resin layers, aspheres, stop coordinate and wide BF39.44250 are preserved. No rear plate is prescribed or added. The source supplies 21 numerical media within 19 commercial elements/14 groups, including two resin layers. Abbe numbers do not authorize invented spectral curves.
+1. Nikon announced the F-mount lens on June 14, 2012 and released it in Japan on June 28. The 19 elements in 14 groups include three ED lenses and three aspherical lenses. The later f/3.5–6.3 G uses 16 elements in 12 groups. [Announcement](https://www.nikon.com/company/news/2012/0614_lens_03/) · [Release date](https://nij.nikon.com/products/lineup/nikkor/fmount/af-s_dx_nikkor_18-300mm_f35-56g_ed_vr/) · [Later lens](https://imaging.nikon.com/imaging/lineup/lens/f-mount/zoom/normalzoom/af-s_dx_18-300mmf_35-63g_ed_vr/)
+2. Nikon’s section places ED glass at L12, L13 and L31 and aspheres at L21, L41 and L51. The five cemented glass pairs also agree with Figure 12. The thin resin layers on L21 and L41 each form part of a single physical lens. [Nikon specifications and section](https://nij.nikon.com/products/lineup/nikkor/fmount/af-s_dx_nikkor_18-300mm_f35-56g_ed_vr/spec.html)
+3. Across 28 axial positions on Nikon’s drawing, the root mean square difference is 0.12 mm. Example 9 repeats the same prescription. The next closest distinct design, Example 6, differs by 0.41 mm RMS. The drawing supports the identification but leaves the production tolerances and individual glass grades open. [Nikon section](https://nij.nikon.com/cms/products/nikkor/fmount/af-s_dx_nikkor_18-300mm_f35-56g_ed_vr/img/spec/pic_004.png)
+4. The patent gives 18.52363–291.21725 mm and f/3.60558–5.89616 at infinity, a 15.721× range. Nikon specifies 18–300 mm and f/3.5–5.6. The product has a 77 mm filter thread, nine blades forming a circular aperture and a smallest aperture of f/22 at 18 mm and f/32 at 300 mm. [Nikon specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/af-s_dx_nikkor_18-300mm_f35-56g_ed_vr/spec.html)
 
-Nikon's original 2012 launch and exact archived product specifications independently establish 19/14, three ED and three aspheric elements. Actual original Nikon optical section was received from https://nij.nikon.com/cms/products/nikkor/fmount/af-s_dx_nikkor_18-300mm_f35-56g_ed_vr/img/spec/pic_004.png . ED positions L2/L3/L9 and aspheric positions L4/L13/L16 agree. Two axial endpoints were fitted; 27 held-out axial picks have RMS0.6072 px / maximum1.5304 px over a 468 px span. Picks are source-informed/unblinded, approximately 0.5–1 px uncertain, merging thin resin/close interfaces. This corroborates association, not factory metrology or uniquely proven example identity. PtP E7 attribution is retained provisionally.
+## Optical Architecture
 
-Production references: https://www.nikon.com/company/news/2012/0614_lens_03/ ; https://www.nikonusa.com/press-room/nikon-expands-acclaimed-nikkor-18-300-24-85 ; https://nij.nikon.com/products/lineup/nikkor/fmount/af-s_dx_nikkor_18-300mm_f35-56g_ed_vr/spec.html . OEM minimum focus and magnification are not modeled.
+The three main groups have positive, negative and positive power. G1 gathers the beam, G2 changes its vergence and G3 forms the image. G3 divides into three independently moving groups with powers of alternating sign. This gives the rear assembly a variable focal length even though each of its three parts retains its own power.
 
-Current-main/38-open-PR head reconciliation is preserved in HEADS.json, matching the earlier full changed-path/body audit. A bounded local fingerprint screen checked 1538 relevant source/model files and 667 ZIPs /39772 relevant archive members without exact name/first-three-radius matches. This is bounded custody evidence, not exhaustive normalized remote identity proof. Runtime baseline is documented separately; it is a private historical engine copy with the exact relevant current optical deltas, not a complete new main checkout.
+| Group | Lenses | Paraxial focal length (mm) | Function |
+| --- | --- | ---: | --- |
+| G1 | L11–L13 | +118.97 | Front collector |
+| G2 | L21–L25 | −15.63 | Zoom variator and inferred focusing group |
+| G31 | L31–L34 | +27.17 | Positive group carrying the iris |
+| G32 | L41–L43 | −25.42 | Negative group within G3 |
+| G33 | L51–L54 | +34.39 | Final positive group |
 
-## Focus, iris, rims and scope
+From wide to telephoto, G1 moves 86.65 mm toward the object. G2 first moves about 1.66 mm toward the image, then reverses. The three parts of G3 move toward the object throughout. The gap ahead of G32 grows from 3.46 to 13.04 mm while the gap behind it contracts from 10.59 to 1.00 mm. The focal length of G3 falls from 40.09 to 32.38 mm. The iris travels with G31, 1 mm ahead of L31. [Patent, columns 56–59](https://patents.google.com/patent/US9523843B2/en)
 
-Independent first-order EFL18.523629594 and BF39.442488132 agree with printed wide values to −0.011868 µm BF rounding. Signed image plane z164.7442 remains unchanged. Stop S16 is signed; iris radius7.856786463 mm is inferred from the source f-number. Circular-iris analysis does not reproduce the factory nine-blade shape. Physical glass bounds are not signed numerical clear apertures. Inferred clear rims are explicitly heuristic; the L3 diameter54 source anchor is retained.
+Table 7 supplies three infinity settings. Between them the model calculates the spacing behind G2 to keep the image in focus and interpolates the f-number in logarithmic focal length. The inferred iris radii are 7.857, 8.658 and 9.702 mm at the three printed settings.
 
-Initial heuristic rims failed slope/gap geometry. Only inferred rims were reduced using a 0.1 mm bounded grid: H1 faces6–8 from17 to15.3 mm; L5 faces9–10 from12.7 to11.9; L7/L8 faces13–15 from11.6 to11.0. The standing maximum gap-sag guard is97%. No signed geometry, power, material, plane or field was altered. No native rim trim is used. Independent 8193-sample adjacent-domain separation checks are positive, smallest separation0.035036 mm. These inferred apertures limit confidence in predicted peripheral flux.
+## Element-by-Element Analysis
 
-Other published zoom stations are diagnostic only. Naive gap/BF interpolation misses paraxial focus by up to11.06 mm between anchors. No unsupported cam or fitted compensator is supplied. The model has no zoom slider and disabled finite focus. It must never be cataloged as a validated 18–300 zoom.
+The focal lengths below refer to each medium in air at the d line. The power of a cemented assembly depends on its shared interfaces. The roles follow from the curvatures, dispersion and position of each lens in Figure 12.
 
-## Source and independent ray checks
+### G1 — Front collector
 
-Original Fig13A wide d-line readout, with stroke/reading uncertainty: marginal SA−0.08±0.025 mm, sagittal corner0±0.025 mm, tangential corner−0.51±0.045 mm, distortion−5.0±0.2%. Independent exact Snell predicts SA−0.080664 mm by EP-height /−0.078332 by stop-height, S−0.006026 mm, T−0.505945 mm, distortion−4.964909%; chief height14.200005 mm. All lie within approximate original readout bounds. S/T are differential chief-ray pencil focus with epsilon convergence, relative Gaussian image, not fitted full-aperture best focus. Signed/Gaussian plane rounding is explicitly carried. No parameters were optimized to curves.
+**L11, negative meniscus.** nd = 1.834000, νd = 37.17. Glass equivalent S-LAH60 (Ohara). f = −132.68 mm.
 
-Across13 fields, native2574 rays:2397 transmitted,177 physically cap-clipped; all13 chiefs pass, axis198/198 and corner124/198. Independent analytic surfaces/vector Snell replay has zero mismatches, maximum position error7.59e−13 mm and direction2.21e−14. All177 rejected rays are explained by first physical cap; no unexplained intersection/TIR failure. This is compatibility with authored inferred caps, not measured factory vignetting.
+**L12, biconvex positive.** nd = 1.497820, νd = 82.56. Glass equivalent J-FKH1 (Hikari). f = +122.40 mm.
 
-## Native MTF and engineering
+The high index of L11 permits a relatively shallow front surface. Its negative power nearly balances the positive power of L12, leaving the cemented pair with a focal length of about +1579 mm. The large difference in Abbe number gives the pair considerable leverage over color.
 
-Native diffraction MTF at source design plane, d-line, f/3.60558 and f/8, fields0/.5/.75/1 and0/10/30/40 lp/mm: all8 field/aperture results converged, zero failed rays, maximum convergence delta0.0088582. At30 lp/mm wide open S/T: axis0.8642/0.8642; half0.8365/0.6592; three-quarter0.8642/0.5276; corner0.7014/0.3748. These are monochromatic simulated values, not OEM polychromatic MTF parity. f/8 corner tangential0.2271 reflects unchanged source plane; no refocus optimization.
+**L13, positive meniscus.** nd = 1.593190, νd = 67.87. Glass equivalent J-PSKH1 (Hikari). f = +128.26 mm.
 
-Native draft validation passes, maximum render trim0. Strict isolated TypeScript no-emit passes. Canonical exported TS and JSON are semantically identical and optical fields equal the ray/MTF diagnostic. Four current-runtime scoped regression files pass516 tests. Actual Desktop1440 and Compact390 Builder cycles pass import, valid prescription, aperture adjustment, exact JSON export and reload, with no alerts, no zoom control and disabled focus. Screenshots and exported files are preserved.
+The nearly flat rear face leaves most of the bending to the front. This element supplies much of G1’s positive power. Its 54 mm effective diameter sets the scale for conditions (18) and (19).
 
-No public catalog, branch, PR, release or delivered archive was changed. Private source pages/illustrations are retained as evidence and are not cleared for public redistribution.
+### G2 — Negative variator
+
+**L21r, aspheric resin layer.** nd = 1.553890, νd = 38.09. Unmatched resin. f = −1050.68 mm.
+
+**L21, negative meniscus.** nd = 1.834810, νd = 42.72. Glass equivalent TAFD5G (Hoya). f = −26.89 mm.
+
+The 0.10 mm layer carries the asphere on the object side. The steep rear surface of the substrate supplies most of the negative power. Together the two media give about −26.21 mm.
+
+**L22, biconcave negative.** nd = 1.816000, νd = 46.63. Glass equivalent S-LAH59 (Ohara). f = −31.14 mm.
+
+The 6.95 mm air space behind L21 separates two strong negative surfaces. The patent singles out those facing surfaces for antireflection treatment in its discussion of ghosts.
+
+**L23, biconvex positive.** nd = 1.784720, νd = 25.68. Glass equivalent S-TIH11 (Ohara). f = +23.87 mm.
+
+The equal and opposite radii distribute positive power across the two faces. The lower Abbe number lets L23 counter some of the chromatic effect of the negative lenses around it.
+
+**L24, biconcave negative.** nd = 1.816000, νd = 46.63. Glass equivalent S-LAH59 (Ohara). f = −22.56 mm.
+
+**L25, biconvex positive.** nd = 1.808090, νd = 22.79. Glass equivalent S-NPH1 (Ohara). f = +74.50 mm.
+
+The small index difference makes the cemented interface weak at the d line. The dispersion difference gives it more influence on color. The pair retains a focal length of −32.68 mm.
+
+### G31 — Positive group behind the iris
+
+**L31, biconvex positive.** nd = 1.593190, νd = 67.87. Glass equivalent J-PSKH1 (Hikari). f = +48.04 mm.
+
+L31 repeats the glass coordinates of L13. Its position immediately behind the iris gives it substantial influence on the converging axial beam. Conditions (16) and (21) relate its power to G3 and G31.
+
+**L32, biconvex positive.** nd = 1.487490, νd = 70.45. Glass equivalent FC5 (Hoya). f = +94.06 mm.
+
+The weaker positive lens shares convergence with L31. A 0.10 mm air space on each side gives its two surfaces independent refracting boundaries.
+
+**L33, biconvex positive.** nd = 1.487490, νd = 70.45. Glass equivalent FC5 (Hoya). f = +42.45 mm.
+
+**L34, negative meniscus.** nd = 1.808090, νd = 22.79. Glass equivalent S-NPH1 (Ohara). f = −54.60 mm.
+
+This cemented pair combines the low-dispersion material of L32 with the dispersive glass of L25. Its net focal length of +174.38 mm adds modest positive power at the rear of G31.
+
+### G32 — Negative middle group
+
+**L41r, aspheric resin layer.** nd = 1.553890, νd = 38.09. Unmatched resin. f = −2741.18 mm.
+
+**L41, biconcave negative.** nd = 1.696800, νd = 55.52. Glass equivalent J-LAK14 (Hikari). f = −26.97 mm.
+
+**L42, positive meniscus.** nd = 1.728250, νd = 28.46. Glass equivalent S-TIH10 (Ohara). f = +56.07 mm.
+
+The 0.20 mm resin layer supplies the aspheric front face. The cemented glass pair combines a strong negative lens with a more dispersive positive partner. The three media together have a focal length of −50.22 mm.
+
+**L43, negative meniscus.** nd = 1.729160, νd = 54.66. Glass equivalent S-LAL18 (Ohara). f = −56.74 mm.
+
+A 4.35 mm air space separates this meniscus from the preceding pair. It adds negative power just before the rapidly closing gap to G33.
+
+### G33 — Final positive group
+
+**L51, positive meniscus.** nd = 1.589130, νd = 61.18. Glass equivalent L-BAL35 (Ohara). f = +44.91 mm.
+
+The molded front face has a long base radius. Its aspheric departure becomes substantial near the rim, where it can influence off-axis rays before the steep rear surface brings them toward focus.
+
+**L52, biconvex positive.** nd = 1.487490, νd = 70.45. Glass equivalent FC5 (Hoya). f = +38.21 mm.
+
+This third use of the same low-dispersion crown contributes much of the positive power in the final group.
+
+**L53, biconcave negative.** nd = 1.883000, νd = 40.77. Glass equivalent S-LAH58 (Ohara). f = −19.33 mm.
+
+**L54, biconvex positive.** nd = 1.548140, νd = 45.79. Glass equivalent S-TIL1 (Ohara). f = +36.21 mm.
+
+The steep cemented interface between these two glasses carries a large index change. The pair has a net focal length of −41.88 mm. The nearly flat final face leaves most of its refraction to that interface.
+
+## Glass Identification and Chromatic Correction
+
+The patent supplies d-line indices and Abbe numbers. Catalog equivalents provide dispersion curves for the 19 glass elements. The two resin layers use their printed index and Abbe number. The names indicate compatible optical properties, with the production suppliers unknown.
+
+| Catalog equivalent | Elements | Role |
+| --- | --- | --- |
+| Ohara S-LAH60 | L11 | High-index negative front lens |
+| Hikari J-FKH1 | L12 | ED member of the front pair |
+| Hikari J-PSKH1 | L13, L31 | ED positives in G1 and G31 |
+| Hoya TAFD5G | L21 | High-index negative meniscus |
+| Ohara S-LAH59 | L22, L24 | Negative power in G2 |
+| Ohara S-TIH11 | L23 | Dispersive positive lens |
+| Ohara S-NPH1 | L25, L34 | Dispersive cemented partners |
+| Hoya FC5 | L32, L33, L52 | Low-dispersion positive crowns |
+| Hikari J-LAK14 | L41 | Negative member of G32 |
+| Ohara S-TIH10 | L42 | Dispersive positive partner |
+| Ohara S-LAL18 | L43 | Negative meniscus |
+| Ohara L-BAL35 | L51 | Molded aspheric meniscus |
+| Ohara S-LAH58 | L53 | High-index rear negative lens |
+| Ohara S-TIL1 | L54 | Final positive lens |
+
+L12 has the highest Abbe number in the system. The patent links its low dispersion to limiting changes in axial and lateral color during zooming. L13 and L31 put the same low-dispersion material on opposite sides of G2. The three ED assignments follow Nikon’s drawing. The patent gives no measured partial dispersions for these glasses. [Patent, conditions (14), (15) and (20)](https://patents.google.com/patent/US9523843B2/en) · [Nikon section](https://nij.nikon.com/cms/products/nikkor/fmount/af-s_dx_nikkor_18-300mm_f35-56g_ed_vr/img/spec/pic_004.png)
+
+## Focus Mechanism
+
+Nikon specifies internal focusing with an ultrasonic motor, a closest distance of 0.45 m at 300 mm and maximum magnification of 0.31×. The patent favors moving at least part of G2 and gives only infinity spacings. The model infers that all of G2 moves toward the object and uses the telephoto minimum throughout the range. [Nikon specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/af-s_dx_nikkor_18-300mm_f35-56g_ed_vr/spec.html) · [Patent, column 99](https://patents.google.com/patent/US9523843B2/en)
+
+At each zoom setting, the calculation holds the other groups fixed. The reduction in d5 equals the increase in d15. Distances are measured from the image plane.
+
+| Infinity focal length (mm) | G2 travel to 0.45 m (mm) | d5 at 0.45 m (mm) | d15 at 0.45 m (mm) | Magnification magnitude |
+| ---: | ---: | ---: | ---: | ---: |
+| 18.52363 | 1.2387 | 0.9183 | 35.0401 | 0.0566× |
+| 104.52143 | 4.4124 | 48.8441 | 15.7259 | 0.2263× |
+| 291.21725 | 12.1614 | 64.7882 | 14.1614 | 0.3159× |
+
+At the telephoto setting the calculated effective focal length falls to 109.28 mm at 0.45 m. This change in scale with focus explains how the model approaches Nikon’s 0.31× figure at such a short distance.
+
+## Aspherical Surfaces
+
+The patent uses $z(h)=\frac{ch^2}{1+\sqrt{1-\kappa c^2h^2}}+A_4h^4+A_6h^6+A_8h^8+A_{10}h^{10}$, with curvature $c=1/R$ and radial height $h$ in millimetres. All three surfaces have $\kappa=1$, equivalent to $K=0$ in the convention $K=\kappa-1$.
+
+| Surface | Lens | $A_4$ | $A_6$ | $A_8$ | $A_{10}$ |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 6A | L21r | 3.13350E−06 | 4.73080E−10 | −3.40500E−11 | 1.16620E−13 |
+| 24A | L41r | 5.24030E−06 | −2.00730E−09 | 0.00000E+00 | 0.00000E+00 |
+| 30A | L51 | −1.54020E−05 | 1.69500E−09 | 1.34490E−11 | −2.07220E−13 |
+
+At the estimated clear radii, the polynomial adds 0.229 mm to the sag of 6A and 0.043 mm to that of 24A. The first departure steepens the convex front face of L21. The second makes the concave face of L41 shallower. On the molded glass face of L51 the polynomial subtracts 0.290 mm, increasing the concavity toward the edge.
+
+## Conditional Expressions
+
+Table 7 lists the following conditions for Example 7. The subscripts w and t denote wide and telephoto, Δ1 is G1 travel and φ is effective diameter. The patent designates L11 as N, L13 and L31 as A′ in their respective groups, and L12 as B′.
+
+| Condition | Patent limits | Table 7 |
+| --- | --- | --- |
+| (2) $f_1/f_w$ | 3.90 < ratio < 11.00 | 6.423 |
+| (3) $f_1/f_t$ | 0.28 < ratio < 0.52 | 0.409 |
+| (4) $\Delta_1/f_1$ | 0.25 < ratio < 1.10 | 0.728 |
+| (11) $n_{dN}$ | Above 1.750 | 1.834000 |
+| (12) $\nu_{dN}$ | 28.0 < νd < 50.0 | 37.17 |
+| (14) $n_{dA'}$ | Above 1.540 | 1.593190 for both lenses |
+| (15) $\nu_{dA'}$ | Above 66.5 | 67.87 for both lenses |
+| (16) $f_{3A'}/f_3$ | 0.75 < ratio < 2.25 | 1.198 / 1.417 / 1.484 |
+| (17) $f_{1A'}/f_1$ | 0.65 < ratio < 1.75 | 1.078 |
+| (18) $\phi_{1A'}/f_w$ | 1.75 < ratio < 4.50 | 2.915 |
+| (19) $\phi_{1A'}/f_t$ | 0.055 < ratio < 0.420 | 0.185 |
+| (20) $\nu_{dB'}$ | Above 75.0 | 82.52 in the condition, 82.56 in the lens data |
+| (21) $f_{31A'}/f_{31}$ | 0.55 < ratio < 2.45 | 1.768 |
+
+All twelve conditions hold. The model uses 82.56 for L12, consistent with the repeated prescription in Table 9. Both readings satisfy (20).
+
+## Vibration Reduction
+
+Nikon describes a lens shift driven by a voice-coil motor. The patent allows a lateral shift or tilt and favors at least part of G3 for this purpose. The negative middle group G32 is the inferred VR group here. Its lateral displacement would change the direction of the beam entering G33. The model holds it centered throughout. [Nikon specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/af-s_dx_nikkor_18-300mm_f35-56g_ed_vr/spec.html) · [Patent, column 99](https://patents.google.com/patent/US9523843B2/en)
+
+## Field and Illumination
+
+The patent gives a 14.20 mm image height, corresponding to a 28.40 mm circle. The chief ray reaches this height at all three printed half-angles. At the same image height the calculated distortion changes from −4.96% at wide to +4.34% in the middle and +2.96% at telephoto.
+
+The clear diameters of L12 and L13 come from Tables 9 and 7. The other rims follow Figures 12 and 14. With those openings the transmitted bundle fills about 61%, 73% and 54% of the iris at the corner, in wide, middle and telephoto order. The estimates depend on the drawn rims and describe geometric transmission.
+
+## Sources
+
+- [US 9,523,843 B2, Tables 7 and 9, Figures 12–15 and the discussion of focus and stabilization](https://patents.google.com/patent/US9523843B2/en)
+- [Nikon announcement, June 14, 2012](https://www.nikon.com/company/news/2012/0614_lens_03/) · [Nikon Japan product overview](https://nij.nikon.com/products/lineup/nikkor/fmount/af-s_dx_nikkor_18-300mm_f35-56g_ed_vr/)
+- [Nikon Japan specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/af-s_dx_nikkor_18-300mm_f35-56g_ed_vr/spec.html) · [Optical section](https://nij.nikon.com/cms/products/nikkor/fmount/af-s_dx_nikkor_18-300mm_f35-56g_ed_vr/img/spec/pic_004.png)
+- [Nikon specifications for the later f/3.5–6.3 G](https://imaging.nikon.com/imaging/lineup/lens/f-mount/zoom/normalzoom/af-s_dx_18-300mmf_35-63g_ed_vr/)
