@@ -2,7 +2,7 @@
 
 ## Source
 
-[RU 2290675 C1](https://patents.google.com/patent/RU2290675C1/ru), Gauss Type Objective, application 2005120045/28, filed 29 June 2005 and published 27 December 2006. Example 1 uses Table 1 on p. 5 and Fig. 1 on p. 8. Table 3 on p. 7 gives the aberrations at 0.589 µm. All lengths are in millimetres at full size.
+[RU 2290675 C1](https://patents.google.com/patent/RU2290675C1/ru), Gauss Type Objective, application 2005120045/28, filed 29 June 2005 and published 27 December 2006. Example 1 uses Table 1 on p. 5 and Fig. 1 on pp. 1–2. Table 3 on p. 7 gives the aberrations at 0.589 µm. All lengths are in millimetres at full size.
 
 The production reference is the [KMZ Zenitar 2/50 data sheet](https://eugigufo.net/files/photovideo/lens/zenitar5020.pdf), pp. 1–2.
 
@@ -25,9 +25,9 @@ Page 4 identifies the sodium D line for both index and Abbe number. The LZOS cat
 
 The printed film plane lies 0.00204 mm behind paraxial focus. At f/2 one depth of focus at 587.6 nm is 0.00470 mm. The offset is 0.43 depth, within the ten-depth limit, so the printed spacing stands.
 
-The 26.0 mm front opening trims the nominal 26.132 mm axial pupil. Surfaces 1–8 clip the marginal ray and surface 5 sets the effective limit at about f/2.03, 1.7% above the nominal f-number. The clear radii remain as printed. The full 21.63 mm frame half-diagonal is reachable. At infinity the axial bundle fills 95.9% of the iris and the corner bundle fills 24.7%.
+The 26.0 mm front opening trims the nominal 26.132 mm axial pupil. Surfaces 1–8 clip the marginal ray and surface 5 sets the effective limit at about f/2.03, 1.7% above the nominal f-number. The clear radii remain as printed. The full 21.63 mm frame half-diagonal is reachable. At infinity, rays reach the film from 95.9% of the sampled iris area on axis and 24.7% at the model’s 21.65 mm corner. These estimates use a 64 × 64 grid across the iris.
 
-The four ratios below Table 1 are 0.5526, 1.0376, 0.2372 and 0.1675. From the printed dimensions and focal length they are 0.552641, 1.037574, 0.237269 and 0.167548. The first and last radii have equal magnitudes.
+The four ratios below Table 1 are 0.5526, 1.0376, 0.2372 and 0.1675. The printed dimensions and 52.2 mm focal length give 0.552641, 1.037574, 0.236978 and 0.167341. Using the calculated focal length of 52.26427 mm gives 0.237269 and 0.167548 for the last two ratios. The first and last radii have equal magnitudes.
 
 ### Comparison with Table 3
 
@@ -42,7 +42,7 @@ The axial fan uses the surviving rays at f/2. The off-axis fans use a 23° half-
 | Sagittal focus shift | −0.097 mm | −0.08712 mm |
 | Distortion | −2.1% | −2.1466% |
 
-The focal length and the Table 3 differences remain unresolved. The calculated focal length rounds to 52.3 mm at the precision of the summary. The two off-axis fan maxima exceed the printed limits by 0.00157 and 0.01957 mm. A change of reference ray to the midpoint of the surviving meridional bundle gives focus shifts of −0.3063 and −0.0924 mm. The patent leaves the precise fan sampling and reference ray unspecified. No single digit change accounts for the first-order and aberration figures together.
+The focal length and the Table 3 differences remain unresolved. The calculated focal length rounds to 52.3 mm at the precision of the summary. The two off-axis fan maxima exceed the printed limits by 0.00157 and 0.01957 mm. A change of reference ray to the midpoint of the surviving meridional bundle gives focus shifts of −0.3064 and −0.0924 mm. The patent leaves the precise fan sampling and reference ray unspecified. No single digit change accounts for the first-order and aberration figures together.
 
 ## Values Not Printed in the Patent
 
@@ -52,7 +52,7 @@ The iris radius of 9.07197 mm follows from the paraxial ray height at the stop f
 
 The patent gives only infinity. Eight calculated settings move the entire lens and iris as one unit. Each setting preserves the infinity offset at the subject-to-film distance given by 0.35 m divided by the focus setting. At 0.35 m the rear gap is 49.562912 mm, an extension of 11.412912 mm. The calculated magnification is −0.2184×.
 
-The offset at all nine settings is 0.002036 mm to six decimal places. Between settings the largest interpolation error is 0.01775 mm, giving a maximum absolute offset of 0.01978 mm. The corner chief ray clears all ten surfaces at every setting. Its smallest clearance is 3.54 mm at infinity.
+The offset rounds to 0.00204 mm at all nine settings. Between settings the largest interpolation error is 0.01775 mm, giving a maximum absolute offset of 0.01978 mm. The corner chief ray clears all ten surfaces at every setting. Its smallest clearance is 3.54 mm at infinity.
 
 ## Product Identification
 
@@ -62,7 +62,7 @@ With one axial scale and origin for each example, the ten vertices in the KMZ se
 
 ## Corrections, 2026-12-26
 
-The first version gave the six Abbe numbers only in the glass labels. The numerical fields now carry 51.11, 51.11, 36.76, 34.28, 57.33 and 51.11 in element order. The design focal length now gives the printed 52.2 mm. The calculated 52.26427 mm belongs in the first-order comparison.
+The first version listed the Abbe numbers only in the glass labels and used the calculated 52.26427 mm as the design focal length. Table 1 gives Abbe numbers of 51.11, 51.11, 36.76, 34.28, 57.33 and 51.11 in element order. The patent states a design focal length of 52.2 mm.
 
 ## Remaining Questions
 

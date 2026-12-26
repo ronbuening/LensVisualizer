@@ -9,7 +9,7 @@
 **Published:** 27 December 2006\
 **Inventors:** Sergey Borisovich Byshkin, Konstantin Gennadyevich Kushnarev, Vyacheslav Viktorovich Strakhov, Sergey Ivanovich Shcheglov, Petr Tadeyovich Levitsky\
 **Assignee:** PJSC Krasnogorsky Zavod named after S. A. Zverev\
-**Example details:** Fig. 1, Table 1 and the first column of Table 3, pp. 5–8. Dimensions in millimetres at full size.
+**Example details:** Fig. 1 on pp. 1–2, Table 1 on p. 5 and the first numerical column of Table 3 on p. 7. Dimensions in millimetres at full size.
 
 The link to the MC Zenitar 2/50 family is strong. Example 1 is a probable match to the production optics. KMZ developed the lens from 1992 to 1995 and began production in 1995. The patent filing came ten years later. [1, 2]
 
@@ -23,9 +23,9 @@ The K, M, K2, M2 and M2s versions cover the 24 × 36 mm frame. KMZ lists M42 × 
 
 This double Gauss has four groups with positive, negative, negative and positive power. The two inner groups are cemented menisci with their concave faces toward the iris. The outer faces of the lens have equal and opposite radii of 44.264 mm. Inside those faces the layout is asymmetric. The front singlet is a meniscus and the rear singlet is biconvex. Only 0.20 mm separates the rear doublet from the last element.
 
-The patent identifies two aims. A longer back focus leaves room for a reflex mirror. Shallower curves allow more blanks to share a polishing block. At a stated focal length of 52.2 mm the earlier design cited on p. 4 had at most 31.6 mm of back focus. Example 1 gives 38.15 mm. The inventors report that nine of the ten surfaces are shallower than in the earlier design. [1, pp. 4, 6]
+The patent identifies two aims. A longer back focus leaves room for a reflex mirror. Shallower curves allow more blanks to share a polishing block. At a focal length of 52.2 mm the closest prior design (US 2,532,752) had at most 31.6 mm of back focus. Example 1 gives 38.15 mm. The inventors report that nine of the ten surfaces are shallower than in the earlier design. [1, pp. 3–4, 6]
 
-Table 1 gives the clear diameters and places the iris 4.30 mm behind surface 5 in a 9.35 mm air space. The model derives a 9.072 mm iris radius from the f/2 entrance pupil. The printed openings trim the axial beam slightly. At infinity the corner bundle fills 24.7% of the iris area, compared with 95.9% on axis.
+Table 1 gives the clear diameters and the 9.35 mm air space after surface 5. The text below the table places the iris 4.30 mm behind that surface. The model derives a 9.072 mm iris radius from the f/2 entrance pupil. The printed openings trim the axial beam slightly. At infinity, a 64 × 64 sampling grid across the iris gives estimated area coverage of 24.7% at the frame corner and 95.9% on axis.
 
 ## Element-by-Element Analysis
 

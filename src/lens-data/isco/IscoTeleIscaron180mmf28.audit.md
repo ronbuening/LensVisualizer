@@ -55,7 +55,7 @@ The nine finite gaps are calculated for unit focusing. At slider position t the 
 | Gap (mm) | 73.9115 | 76.4006 | 78.9134 | 81.4240 | 83.9228 | 86.4698 | 88.9897 | 91.5478 | 94.0864 | 96.6522 |
 | Plane minus focus (µm) | −0.007 | +0.037 | −0.019 | +0.021 | −0.006 | +0.010 | +0.034 | +0.015 | −0.045 | +0.039 |
 
-The largest absolute residual at a keyframe is 0.000046 mm. Across 10,001 equally spaced positions the largest interpolation residual is 0.01740 mm at t = 0.557.
+The largest absolute residual at a keyframe is 0.000045 mm at t = 0.91. Across 10,001 equally spaced positions the largest interpolation residual is 0.01740 mm at t = 0.557.
 
 ## Product Identification
 
