@@ -1,40 +1,107 @@
-# KMZ MC Zenitar 50mm f/2 — provisional literal patent reference
+# KMZ MC ZENITAR 50mm f/2
 
-Qualified provisionally for Group35 slot2 only after Ron's explicit acceptance at2026-12-26T12:03:26.824555Z, message Sentinel_5f93e00de9f481919f287c164e4274ec, answering the exact decision question Sentinel_f73d4b8bc64881919a22266acb4c1754. USER_DECISION_EVIDENCE.json preserves the trusted room read, question and reply. Delivery remains held. No public/repository/PR change is authorized or performed.
+## Patent and Design Identification
 
-## Unchanged prescription and supported identity
+**Patent:** [RU 2290675 C1](https://patents.google.com/patent/RU2290675C1/ru)\
+**Title:** Gauss Type Objective (Объектив типа Гаусса)\
+**Application number:** 2005120045/28\
+**Filed:** 29 June 2005\
+**Published:** 27 December 2006\
+**Inventors:** Sergey Borisovich Byshkin, Konstantin Gennadyevich Kushnarev, Vyacheslav Viktorovich Strakhov, Sergey Ivanovich Shcheglov, Petr Tadeyovich Levitsky\
+**Assignee:** PJSC Krasnogorsky Zavod named after S. A. Zverev\
+**Example details:** Fig. 1, Table 1 and the first column of Table 3, pp. 5–8. Dimensions in millimetres at full size.
 
-Canonical Zenitar50_RU2290675_E1.data.ts and Zenitar50_RU2290675_E1.json are byte-for-byte identical to the earlier engineering-pass/source-performance-HOLD pair. Nothing is fitted, scaled, refocused, cropped or re-glassed. Prior artifact Drive167PrAbpcywUbMxPO3oNsCn9jKqZZk0Wt (SHA25609f772f5f42e646c6d89c1eeb9978dbf0c0e6bc655eb084b367abae1ecb3e2e0) and decision addendum Drive1ysPxvNofkGNvErSywmMVB2_MhxFqpYcy (SHA256786572a11192d218efacc9d718e9cd62c4c846cec43ab056afca0ba44692bb80) remain unchanged.
+The link to the MC Zenitar 2/50 family is strong. Example 1 is a probable match to the production optics. KMZ developed the lens from 1992 to 1995 and began production in 1995. The patent filing came ten years later. [1, 2]
 
-Actual original RU2290675C1 page renders1,3–7 include complete E1/E2 signed tables, reference declaration, source bounds and figures. No complete raw patent PDF receipt is asserted. Actual production-document pages1/2 establish6/4, Byshkin design, first clear diameter26mm and optical track36.3mm. Literal E1 track36.30mm matches; E2 track37.72mm is the discrimination control. The undimensioned production section is not exact production metrology. The separately described earlier Dvoinikov prototype is not this model. The accepted scope is a production-associated patent reconstruction, not exact manufactured prescription or melt identity.
+1. The KMZ data sheet credits Byshkin with the optical design. Its section shows six elements in four groups, with a cemented pair on each side of the iris. Both patent examples share that arrangement and the f/2 aperture.
+2. The sheet gives a focal length of 52.24 mm for the nominal 50 mm lens, a back focus of 38.12 mm and a 26.0 mm front clear diameter. Example 1 specifies 52.2 mm, 38.15 mm and 26.0 mm. The sheet gives a 45° field with 46° in parentheses. The patent gives 46°.
+3. The distance from the first to the last surface distinguishes the two examples. The sheet gives 36.3 mm. The spacings in Table 1 sum to 36.30 mm and those in Table 2 to 37.72 mm. The drawing also favors Example 1, though its straight cemented interfaces leave the precise curvatures uncertain.
 
-Ten signed radii, all thicknesses/gaps/clear diameters and original nD values/glass names are preserved. TK21/BF24/F19/STK3 Abbe annotations do not invent dispersion. Signed stop4.3mm after L3 gives z19.45mm, split4.3+5.05mm in9.35mm gap. Source last vertexz36.30mm and image interval38.15mm give imagez74.45mm, unchanged. Published clear caps are separate from unknown physical blank radii; geometry uses their minimal feasible envelope without asserting production rims. No rear plate/sensor stack exists in this source.
+The K, M, K2, M2 and M2s versions cover the 24 × 36 mm frame. KMZ lists M42 × 1 and Pentax K mounts, an M46 × 0.75 filter thread and a six-blade diaphragm. The first aperture scale ran from f/2 to f/22. The model follows the later f/2 to f/16 scale. [2, pp. 1–2]
 
-## Accepted discrepancies — not falsely marked exact agreement
+## Optical Architecture
 
-| Quantity | Source | Literal calculation | Difference |
-|---|---:|---:|---:|
-| EFL mm |52.2|52.2642701075|+64.270108 micrometres|
-| BF mm |38.15|38.1479644068|-2.035593 micrometres|
-| Axial transverse maximum mm |<=.020|.021223312147|+1.223312 micrometres|
-| Edge meridional fan maximum mm |<=.019|.020568106301|+1.568106 micrometres|
-| Edge sagittal fan maximum mm |<=.1|.107276206077|+7.276206 micrometres|
-| Edge meridional focus mm |-.345|-.359275476782|-14.275477 micrometres|
-| Edge sagittal focus mm |-.097|-.087122132959|+9.877867 micrometres|
-| Edge distortion percent |-2.1|-2.146606200904|-.0466062 percentage points|
+This double Gauss has four groups with positive, negative, negative and positive power. The two inner groups are cemented menisci with their concave faces toward the iris. The outer faces of the lens have equal and opposite radii of 44.264 mm. Inside those faces the layout is asymmetric. The front singlet is a meniscus and the rear singlet is biconvex. Only 0.20 mm separates the rear doublet from the last element.
 
-Production-sheet EFL52.24/BF38.12mm differ from literal matrix by+24.270108/+27.964407 micrometres. Nominal retail50mm is not silently imposed on the source. At half-field23degrees, focus is chief-ray differential relative to signed image plane, not full-aperture best-RMS focus. Worst focus difference14.275477micrometres, two-edge-channel RMS12.275209micrometres; no multi-field source RMS is available. Derivative-step convergence spreads0.000021247/0.000005448micrometres are far below the actual discrepancies.
+The patent identifies two aims. A longer back focus leaves room for a reflex mirror. Shallower curves allow more blanks to share a polishing block. At a stated focal length of 52.2 mm the earlier design cited on p. 4 had at most 31.6 mm of back focus. Example 1 gives 38.15 mm. The inventors report that nine of the ten surfaces are shallower than in the earlier design. [1, pp. 4, 6]
 
-Printed-input and field-label sensitivity, fully preserved in evidence, make rounding plausible but do not prove it explains the discrepancies. Refined correlated20,000-trial audit retains245 samples from independent scalar constraints only: meridional source lies within observed input-precision range; sagittal remains1.166059micrometres outside sampled extrema. Samples are neither rigorous interval bounds nor actual manufacturing uncertainty. No sampled replacement is authored. Formal focus output +/-0.5micrometre alone does not cover14.275/9.878micrometre residuals. User acceptance permits a provisional reconstruction with these discrepancies, not a claim that source-performance equality passed.
+Table 1 gives the clear diameters and places the iris 4.30 mm behind surface 5 in a 9.35 mm air space. The model derives a 9.072 mm iris radius from the f/2 entrance pupil. The printed openings trim the axial beam slightly. At infinity the corner bundle fills 24.7% of the iris area, compared with 95.9% on axis.
 
-## Engineering and compatibility
+## Element-by-Element Analysis
 
-Independent analytic sphere/Snell trace agrees with390 accepted native samples to2.3093e-14mm position and6.11e-16direction. All901 audited rejected samples are explained by actual source caps;169 apparent first-face root failures lie outside source clear cap, not unexplained in-beam geometry/TIR. All signed clear-envelope separations positive; minimum air0.2mm; zero render trim, no guard override. Source iris yields nominalf2; frontcap implies approximatelyf2.010164. Physical vignetting remains.
+The focal lengths below are calculated for the individual elements in air. The indices and Abbe numbers refer to the sodium D line specified on p. 4. The roles follow from the surface powers and the positions of the elements.
 
-Native reference monochromatic circular-pupil diffraction MTF at f2/f4/f8 and field fractions0/.5/.75/1 converges in12/12 cases through40lp/mm; maximum successive-grid delta.00815303, grids32–128. No unexplained in-beam failures. MTF is an optical estimate, not measured production MTF or an imposed resolution target. Original resolution-line specifications are not calibrated MTF.
+### L1 — Positive meniscus, convex to the object
 
-Strict TS, native validation and exact TS/JSON equality were rechecked on the promoted identical pair. Same-revision four-suite regression516/516 evidence is retained, bound to the unchanged pair and engine; no optical/engine edits require re-running that unchanged regression. Actual desktop1440 andcompact390 Builder import/aperture interaction/exact export/reload and disabled finite-focus controls are rechecked for promotion. Current main and all1040 public PR heads are unchanged from engineering audit; prior family/alias/custody and numerical-fingerprint screen excludes new-build duplicates except this candidate's own preserved HOLD artifacts, which this accepted status supersedes without deleting them.
+nD = 1.6568, νD = 51.11. Glass: TK21 (LZOS equivalent). f = +96.40 mm.
 
-## Scope
+The front surface starts the convergence. The shallower rear face offsets part of that power, so the beam reaches the front doublet with a modest inward slope.
 
-Native D589.2938nm infinity only, source reference0.589micrometre; no587.6nm substitution, broadband, finite motion or exact historical glass/melt claim. Full24x36 format remains; no field reduction. Circular iris calculations do not reconstruct stopped-down six-blade diffraction. Catalog visibility remainsfalse; no public integration/delivery. Group35 becomes2/3 only after full private checkpoint byte/hash/CRC/payload/owner verification.
+### L2 — Positive meniscus, convex to the object
+
+nD = 1.6568, νD = 51.11. Glass: TK21 (LZOS equivalent). f = +40.31 mm.
+
+The 23.879 mm front radius bends the marginal rays more strongly than the front singlet does. The shallow back surface forms the first cemented interface. Its positive radius makes L2 a meniscus. In Example 2 that face is flat.
+
+### L3 — Negative meniscus, convex to the object
+
+nD = 1.6344, νD = 36.76. Glass: BF24 (unmatched). f = −26.95 mm.
+
+The 15.74 mm exit surface bends the rays away from the axis before they reach the iris. Together L2 and L3 have a focal length of −166.60 mm. Their opposing powers and different dispersions let the pair contribute to color correction with relatively little net power.
+
+### L4 — Biconcave negative
+
+nD = 1.613369, νD = 34.28. Glass: F19 (unmatched). f = −23.52 mm.
+
+The first surface after the iris has a radius of −15.17 mm. It supplies most of the negative power of this element. The patent singles out F19 for its anomalous dispersion. [1, p. 6]
+
+### L5 — Biconvex positive
+
+nD = 1.6594, νD = 57.33. Glass: STK3 (LZOS equivalent). f = +30.35 mm.
+
+The lanthanum glass combines a high index with the highest Abbe number in the lens. Its curved exit face bends rays back toward the axis. The rear pair has a focal length of −308.25 mm, about half the negative power of the front pair.
+
+### L6 — Biconvex positive
+
+nD = 1.6568, νD = 51.11. Glass: TK21 (LZOS equivalent). f = +49.19 mm.
+
+The last singlet adds the final convergence. Its rear face carries the same curvature magnitude as the first surface, with the opposite sign. The 0.20 mm gap leaves the two facing surfaces of L5 and L6 close together on axis.
+
+## Glass Selection
+
+The two doublets pair positive glass of lower dispersion with negative glass of higher dispersion. The Abbe number difference is 14.35 in the front pair and 23.05 in the rear pair. The patent describes correction over 400–700 nm and gives its aberration figures at 589 nm. [1, pp. 5–7]
+
+Four elements match LZOS catalogue values at the sodium D line. The TK21 and STK3 curves estimate their dispersion. BF24 and F19 use the printed Abbe numbers. The patent identifies F19 as anomalous but gives no numerical partial dispersion for it. The model therefore leaves the extent of secondary spectrum correction uncertain.
+
+## Focus Mechanism
+
+The patent gives only the infinity setting. KMZ describes a manual distance ring and a closest focus of 0.35 m. [2, pp. 1–2] The model assumes unit focusing. All six elements and the iris move together toward the subject.
+
+Eight calculated settings extend the lens by up to 11.413 mm. At 0.35 m from subject to film the last surface lies 49.563 mm ahead of the film, compared with 38.15 mm at infinity. The calculated magnification is −0.218×, about 1:4.6. The sheet gives no magnification for comparison.
+
+## Conditional Expressions
+
+Claim 1 sets the following bounds. The subscripts on n and ν identify elements. Those on R identify surfaces. The distance L runs from surface 3 to surface 8, the outer convex faces of the two negative menisci. It is 27.45 mm. All the values below satisfy the stated limits. [1, pp. 4–5, 7]
+
+| Condition | Example 1 |
+| --- | --- |
+| 1.64 < n₁, n₂, n₅, n₆ < 1.68 | 1.6568, 1.6568, 1.6594, 1.6568 |
+| 46 < ν₁, ν₂ < 53 | 51.11, 51.11 |
+| 46 < ν₅, ν₆ < 58 | 57.33, 51.11 |
+| 1.6 < n₃ < 1.649 | 1.6344 |
+| 1.6 < n₄ < 1.617 | 1.613369 |
+| 0 ≤ f′/&#124;R₄&#124; < 0.5 | 0.2372 |
+| 0 ≤ f′/&#124;R₇&#124; < 0.5 | 0.1675 |
+| 33.83 < ν₃ < 38 | 36.76 |
+| 33.83 < ν₄ < 35 | 34.28 |
+| 0.5L < &#124;R₆&#124; < 0.7L | 0.5526L |
+| 1.02&#124;R₆&#124; < R₅ < 1.2&#124;R₆&#124; | 1.0376&#124;R₆&#124; |
+
+The ratios are those printed below Table 1. The two small ratios involving R₄ and R₇ reflect the shallow cemented surfaces. Example 2 takes both ratios to zero with plane interfaces.
+
+Claim 2 adds R₁ = |R₁₀|, satisfied at 44.264 mm. Claim 3 specifies lanthanum glass for L5, identified as STK3 on p. 6. Claim 4 specifies lanthanum glass for L6. The description gives that option and Table 1 lists TK21 for L6.
+
+## Sources
+
+1. [RU 2290675 C1, Gauss Type Objective](https://patents.google.com/patent/RU2290675C1/ru), 27 December 2006. Fig. 1, Tables 1–3 and claims 1–4.
+2. [KMZ, Zenitar 2/50](https://eugigufo.net/files/photovideo/lens/zenitar5020.pdf), pp. 1–2. Production specifications, optical section and development history.
