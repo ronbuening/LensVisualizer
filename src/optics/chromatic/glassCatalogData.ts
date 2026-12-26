@@ -43,6 +43,8 @@ const GLASS_CATALOG_SOURCE_ORDER = [
   "H-TF5",
   "H-LaK67",
   "QF3",
+  "H-FK95N",
+  "H-K7",
   "H-BaF2",
   "S-BAM3",
   "H-ZLaF90",

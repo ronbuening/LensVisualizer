@@ -249,3 +249,11 @@ Coordinator follow-up (same day): S2 now carries the land Fig. 3 draws behind L1
 (engine half-field 38.397° → 38.404°, F/3.62286, vignetting identical). The figure draws the cap ending near
 7.9–8.0 mm on a 9.9 mm edge (panel (b), 18.47 px/mm), q ≈ 0.80–0.81; the land is 1.3 mm. The surface validator,
 including the inferred-cut beam check, and the aperture, image-circle and field-coverage audits pass.
+
+## Glass labels for L2 and L4, 2026-12-23
+
+L2 and L4 were labelled as having no catalog match. CDGM D-ZLaF81-25, a moulding glass, is 1.80757/40.97 against the
+printed 1.80755/40.9, a difference of 0.00002 in index and 0.07 in Abbe number. Two other Panasonic lenses in the
+catalog, the 14–42mm II and the PZ 45–175mm, already use it for the same printed pair. Both elements now carry it as an
+equivalent, so their dispersion comes from the catalog curve in place of the estimate from νd. The d-line prescription
+is unchanged and the supplier stays unconfirmed. L7 (1.5436/56.0) still has no catalog match.

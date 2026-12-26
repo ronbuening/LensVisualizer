@@ -648,4 +648,27 @@ export const CDGM_GLASS_ENTRIES: readonly GlassEntry[] = [
     PgF: 0.6032,
     source: "CDGM Zemax catalog 2022-06 via refractiveindex.info; H-ZLAF92 page.",
   },
+  {
+    name: "H-FK95N",
+    vendor: "CDGM",
+    B: [0.973027043, 0.077363216, 0.687944956],
+    C: [0.004919458, 0.01820094, 159.44609],
+    nd: 1.4378,
+    vd: 94.52,
+    PgF: 0.5335,
+    code6: "438945",
+    source:
+      "CDGM Optical Glass Data Sheet, June 2022, printed page 64 (PDF page 66), published dispersion constants; https://www.cdgmgd.com/accessory/2022-06-28/client/www.cdgmgd.com/9b32dd2c-55f4-4d4c-b2d2-48f52c9d5f07.pdf (accessed 2026-12-23).",
+  },
+  {
+    name: "H-K7",
+    vendor: "CDGM",
+    polynomial: [2.2597882, -0.0069388593, 0.013448855, -0.00040590436, 0.000076441112, -0.0000035192814],
+    nd: 1.51478,
+    vd: 60.63,
+    PgF: 0.5432,
+    code6: "515606",
+    source:
+      "CDGM Optical Glass Data Sheet, June 2022, printed page 73 (PDF page 75), published dispersion constants; https://www.cdgmgd.com/accessory/2022-06-28/client/www.cdgmgd.com/9b32dd2c-55f4-4d4c-b2d2-48f52c9d5f07.pdf (accessed 2026-12-23).",
+  },
 ];
