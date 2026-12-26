@@ -5,19 +5,21 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Example 1 is a probable match to the production optics. Its 36.30 mm span agrees with the KMZ
  * data sheet. The patent was filed in 2005, ten years after production began.
  *
- * The prescription uses the printed dimensions in millimetres at full size. Table 1 gives the radii,
+ * The prescription uses the printed dimensions in millimeters at full size. Table 1 gives the radii,
  * spacings, clear diameters and sodium D indices and Abbe numbers. The printed 52.2 mm focal length
  * compares with 52.26427 mm calculated. The printed 38.15 mm back focus is 0.00204 mm behind
  * paraxial focus. At 23° the meridional and sagittal foci are 0.359 and 0.087 mm ahead of the image
  * plane, against 0.345 and 0.097 mm in Table 3. The cause of the differences remains open.
  *
- * Four elements match the LZOS sodium D values for TK21 and STK3. Their catalogue curves estimate
- * dispersion. BF24 and F19 use the printed Abbe numbers. The patent describes anomalous dispersion
- * in F19 but gives no numerical partial dispersion for it.
+ * The LZOS names are catalog equivalents. The production glass supplier is unknown.
+ * TK21 (LZOS) and STK3 (LZOS) provide dispersion curves for four elements. The model uses
+ * the printed sodium D indices and Abbe numbers alone for BF24 (L3) and F19 (L4).
+ * The patent describes anomalous dispersion in F19 without quantifying it.
  *
- * The clear radii are half the printed diameters. The flat lands on surfaces 2 and 9 follow the
- * singlet outlines in Fig. 1. The patent locates the iris 4.3 mm behind surface 5. Its radius,
- * 9.072 mm, follows from f/2. The clear openings limit the axial beam to about f/2.03.
+ * The clear radii are half the printed diameters. Short inferred lands on surfaces 2 and 9
+ * give the singlets the square edges shown in Fig. 1. The patent places the iris 4.3 mm behind
+ * surface 5. Its 9.072 mm radius follows from f/2. Surface 5 limits the axial beam to about f/2.03.
+ * Example 1 lists no glass in the 38.15 mm air space between the last surface and the image.
  * The aperture scale follows the later six-blade f/16 version. Infinity is the only printed state.
  * Eight calculated settings extend the whole lens to 0.35 m, preserving the infinity focus offset.
  */
@@ -34,7 +36,9 @@ const LENS_DATA = {
     specs: [
       "6 ELEMENTS / 4 GROUPS",
       "DESIGN f = 52.2 mm",
+      "DESIGN F/2",
       "ALL SPHERICAL",
+      "2ω = 46°",
     ],
     elementCount: 6,
     groupCount: 4,
@@ -58,7 +62,7 @@ const LENS_DATA = {
     errata: [
       {
         status: "unresolved",
-        note: "Table 1 gives a paraxial focal length of 52.2643 mm against the stated 52.2 mm. At 23° the meridional and sagittal foci lie 0.359 and 0.087 mm ahead of the image plane, against 0.345 and 0.097 mm in Table 3. The printed prescription is retained.",
+        note: "The prescription in Table 1 yields a paraxial focal length of 52.2643 mm against the stated 52.2 mm. At 23° the meridional and sagittal foci lie 0.359 and 0.087 mm ahead of the image plane, against 0.345 and 0.097 mm in Table 3. The printed prescription is retained.",
       },
     ],
   },
@@ -76,12 +80,12 @@ const LENS_DATA = {
     {
       id: 3, name: "L3", label: "Element 3", type: "Negative Meniscus",
       role: "Supplies negative power just ahead of the iris",
-      nd: 1.6344, vd: 36.76, indexReference: "D", glass: "Unmatched (BF24)", focalLengthMm: -26.95, cemented: "D1",
+      nd: 1.6344, vd: 36.76, indexReference: "D", glass: "Unmatched (nd 1.6344 / νd 36.76)", focalLengthMm: -26.95, cemented: "D1",
     },
     {
       id: 4, name: "L4", label: "Element 4", type: "Biconcave Negative",
       role: "Diverges the beam just behind the iris",
-      nd: 1.613369, vd: 34.28, indexReference: "D", glass: "Unmatched (F19)", focalLengthMm: -23.52, cemented: "D2",
+      nd: 1.613369, vd: 34.28, indexReference: "D", glass: "Unmatched (nd 1.613369 / νd 34.28)", focalLengthMm: -23.52, cemented: "D2",
       apd: "patent",
       apdNote: "The patent describes anomalous dispersion in F19 without giving its partial dispersion.",
     },
@@ -127,6 +131,10 @@ const LENS_DATA = {
     },
   },
   aperture: { nominalFNumber: 2, fStops: [2, 2.8, 4, 5.6, 8, 11, 16], maxFNumber: 16, blades: 6 },
+  sensorStack: {
+    source: "air",
+    note: "Example 1 lists no filter or cover glass. Its 38.15 mm back focus agrees with the calculated 38.148 mm in air.",
+  },
   layout: { yScFill: 0.7 },
 } satisfies LensDataV2Input;
 

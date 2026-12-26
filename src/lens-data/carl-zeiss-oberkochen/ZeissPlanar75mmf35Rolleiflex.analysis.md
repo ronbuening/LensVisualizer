@@ -11,19 +11,19 @@
 **Title:** Four Component Gauss Type Photographic Objective\
 **Example details:** Fig. 1, column 2 and claim 4. All printed lengths are scaled ×75 from f = 1 to 75 mm.
 
-Example I is a **probable match** for the first five-element Planar on the Rolleiflex 3.5 E, also called the 3.5 C. The [production register](https://tlr.rolleigraphy.eu/sn75.php) dates this version to 1956, the year of the US grant. No Zeiss document identifies this patent as the production prescription.
+Example I is a **probable match** for the first five-element Planar on the Rolleiflex 3.5 E, also called the 3.5 C. The [production register](https://tlr.rolleigraphy.eu/sn75.php) dates this version to 1956, the year of the US grant. Zeiss illustrates the lens without identifying a patent, so the production prescription remains unconfirmed.
 
 1. The [Rolleiflex 3.5 manual](https://www.notice-facile.com/en/manual/1439674/rolleiflex-3-5) gives a 75 mm focal length and a 56° diagonal field. Example I specifies f/3.5 and ±28°, matching the camera's maximum aperture and field. The manual shows the marked stops from f/3.5 to f/22 on page 27 and identifies the Bay II filter fitting in the camera description.
 2. The [Zeiss section](https://lenspire.zeiss.com/photo/app/uploads/2018/11/Nasse_Objektivnamen_Planar.pdf#page=4) shows five elements in four groups for the 6×6 Planar 3.5/75. Two separate menisci precede the diaphragm. A cemented pair and a final meniscus follow it, as in Fig. 1.
-3. The nine surface vertices agree with the Zeiss drawing to 0.15 mm RMS. The axial and radial scales agree within 0.3%. Example II also gives f/3.5 and ±28° but differs by 0.23 mm RMS. The earlier Berger and Lange design in DE 1,092,228 B differs by 0.51 mm RMS and needs about 10% more radial than axial enlargement.
+3. The nine surface vertices agree with the Zeiss drawing to 0.15 mm RMS. The scales fitted to the vertices and to seven heights on the spherical profiles differ by about 0.3%. Example II also gives f/3.5 and ±28° but differs by 0.23 mm RMS. The earlier Berger and Lange design in DE 1,092,228 B differs by 0.51 mm RMS and needs about 10% more radial than axial enlargement.
 
-Later cameras, including the Rolleiflex 3.5 E3, used a six-element Planar.
+[Magicflex](https://magicflexcamera.com/carlzeissplanar75-5) lists a six-element Planar for the later Rolleiflex 3.5 E3.
 
 ## Optical Architecture
 
 This modified double Gauss has four groups with positive, negative, negative and positive power. All four turn their concave sides toward the diaphragm. The two negative groups differ in construction. The front one is a singlet. The rear one combines a thin biconcave element with a thicker biconvex element.
 
-Surfaces 3 and 7, the outer faces of the two negative groups, have the strongest positive surface powers. The steep faces on either side of the diaphragm have the strongest negative powers. At infinity the on-axis beam still converges across the central air space and begins to diverge at surface 5. Berger and Lange relate the balance between these curvatures and spacings to correction at the center and edge of the field in column 1.
+Surfaces 3 and 7, the outer faces of the two negative groups, have the strongest positive surface powers. The two faces bordering the diaphragm have the strongest negative powers. Both curves end in flat lands, leaving room for the diaphragm between them. At infinity the on-axis beam still converges across the central air space and begins to diverge at surface 5. Berger and Lange relate the balance between these curvatures and spacings to correction at the center and edge of the field in column 1.
 
 ## Element-by-Element Analysis
 
@@ -31,37 +31,39 @@ The focal lengths below are for each element in air. The cemented pair has its o
 
 ### L1 / Element I — Positive Meniscus
 
-**nd = 1.62041, νd = 60.3. Glass: N-SK16 (Schott equivalent). f = +58.51 mm.**
+**nd = 1.62041, νd = 60.3. Glass: N-SK16 (Schott). f = +58.51 mm.**
 
 The strongly curved front face collects the entering beam. The gentler back face contributes a smaller power of the opposite sign. Only 0.1005 mm of air separates this crown from the much more dispersive L2.
 
 ### L2 / Element II — Negative Meniscus
 
-**nd = 1.78472, νd = 25.7. Glass: SF11 (Schott equivalent). f = −90.08 mm.**
+**nd = 1.78472, νd = 25.7. Glass: SF11 (Schott). f = −90.08 mm.**
 
 The front surface increases the convergence of the axial beam. The steeper rear surface more than offsets that increase, leaving the beam less convergent than it was on entering L2. Its radius of 15.42 mm is the smallest in the lens. The negative power of this dense flint offsets part of the crown's chromatic contribution.
 
 ### L3 / Element III — Biconcave Negative
 
-**nd = 1.75520, νd = 27.5. Glass: SF4 (Schott equivalent). f = −21.09 mm.**
+**nd = 1.75520, νd = 27.5. Glass: SF4 (Schott). f = −21.09 mm.**
 
 This 1.00125 mm thick element faces L2 across the diaphragm. Most of its power comes from the air-to-glass surface. The cemented boundary has a radius of 355.36 mm and the indices differ by only 0.01120, so the boundary contributes little power at the d line.
 
 ### L4 / Element IV — Biconvex Positive
 
-**nd = 1.74400, νd = 44.7. Glass: N-LAF2 (Schott equivalent). f = +29.49 mm.**
+**nd = 1.74400, νd = 44.7. Glass: N-LAF2 (Schott). f = +29.49 mm.**
 
 The rear face restores much of the convergence lost at L3. Together the two elements form a negative meniscus of focal length −120.86 mm. The greater Abbe number of L4 gives the designers a way to apportion the color correction across the pair.
 
 ### L5 / Element V — Positive Meniscus
 
-**nd = 1.78472, νd = 25.7. Glass: SF11 (Schott equivalent). f = +68.30 mm.**
+**nd = 1.78472, νd = 25.7. Glass: SF11 (Schott). f = +68.30 mm.**
 
 The shallow entrance surface gives a small negative contribution. The more strongly curved exit face supplies the final convergence toward the film. This element uses the same index and Abbe number as L2 with the opposite net power.
 
 ## Glass Identification and Selection
 
-The patent gives d-line indices and Abbe numbers. The Schott names identify catalog equivalents for dispersion calculations. The original supplier and melts remain unknown. The largest difference in index is 0.00003, and the largest difference in Abbe number is 0.15, both at L4.
+The patent gives d-line indices and Abbe numbers. The glass names are catalog equivalents for dispersion calculations. The production glasses are undocumented. SF11 (Schott) and SF4 (Schott) represent the lead flints of the period. For L4, N-LAF2 (Schott) differs from the printed values by 0.00003 in index and 0.15 in Abbe number, the largest differences in the set. The model keeps all five printed indices.
+
+At infinity the calculated paraxial C-line focus lies 80 µm behind the d-line focus, the F line 52 µm in front and the g line 26 µm behind. The patent gives no color curves for comparison.
 
 The front pair combines a positive crown with a negative dense flint. Behind the diaphragm the negative member of the cemented pair again has the lower Abbe number. Reusing the L2 glass in L5 gives the same dispersion on opposite sides of the diaphragm while the curvatures reverse the sign of the power.
 
@@ -90,9 +92,9 @@ Example I meets these limits. Column 1 also recommends $l_2>M$ for oblique beams
 
 ## Field Coverage
 
-The patent gives the total air space around the diaphragm. Fig. 1 and the Zeiss section supply estimates of its position and the clear radii. The model places the iris 15.7 mm behind the first vertex and derives its 7.95 mm radius from f/3.5.
+The patent gives the total air space around the diaphragm. Fig. 1 and the Zeiss section supply estimates of its position and the clear radii. The rear doublet follows the common edge in Fig. 1. The flat on surface 5 extends from an 8.0 mm clear radius to that 11.2 mm edge. The model places the iris 15.7 mm behind the first vertex and derives its 7.95 mm radius from f/3.5.
 
-At infinity the chief ray at 28° reaches 40.05 mm from the axis. The 6×6 frame corner at 39.60 mm requires 27.73°. At that corner the transmitted bundle fills about 35% of the open iris. The axial beam clears every glass rim.
+At infinity the chief ray at 28° reaches 40.05 mm from the axis. The 6×6 frame corner at 39.60 mm requires 27.73°. At that corner the transmitted bundle fills about 39% of the open iris. The axial beam clears every glass rim.
 
 ## Sources
 
@@ -100,4 +102,4 @@ At infinity the chief ray at 28° reaches 40.05 mm from the axis. The 6×6 frame
 - [H. H. Nasse, *Das Planar*, Carl Zeiss, July 2011](https://lenspire.zeiss.com/photo/app/uploads/2018/11/Nasse_Objektivnamen_Planar.pdf#page=4), page 4, right-hand section.
 - [*Rolleiflex 3.5 in Practical Use*](https://www.notice-facile.com/en/manual/1439674/rolleiflex-3-5), camera description, focusing instructions, page 27 and the reproduction table on page 58.
 - [Rolleigraphy, postwar Rolleiflex 3.5 cameras](https://tlr.rolleigraphy.eu/sn75.php) and [Magicflex, five-element Planar 75/3.5](https://magicflexcamera.com/carlzeissplanar75-5), production history.
-- [DE 1,092,228 B](https://patents.google.com/patent/DE1092228B/de), Example I, for comparison.
+- Berger and Lange, DE 1,092,228 B, *Photographisches Objektiv*, column 3, Example I, for comparison.

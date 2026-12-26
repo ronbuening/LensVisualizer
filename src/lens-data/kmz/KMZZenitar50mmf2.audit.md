@@ -2,7 +2,7 @@
 
 ## Source
 
-[RU 2290675 C1](https://patents.google.com/patent/RU2290675C1/ru), Gauss Type Objective, application 2005120045/28, filed 29 June 2005 and published 27 December 2006. Example 1 uses Table 1 on p. 5 and Fig. 1 on pp. 1–2. Table 3 on p. 7 gives the aberrations at 0.589 µm. All lengths are in millimetres at full size.
+[RU 2290675 C1](https://patents.google.com/patent/RU2290675C1/ru), Gauss Type Objective, application 2005120045/28, filed 29 June 2005 and published 27 December 2006. Example 1 uses Table 1 on p. 5 and Fig. 1 on pp. 1–2. Table 3 on p. 7 gives the aberrations at 0.589 µm. All lengths are in millimeters at full size.
 
 The production reference is the [KMZ Zenitar 2/50 data sheet](https://eugigufo.net/files/photovideo/lens/zenitar5020.pdf), pp. 1–2.
 
@@ -10,7 +10,9 @@ The production reference is the [KMZ Zenitar 2/50 data sheet](https://eugigufo.n
 
 All ten radii, nine axial spacings, ten clear diameters and six glass entries agree with Table 1. The stop divides the printed 9.35 mm gap after surface 5 into 4.30 and 5.05 mm. The image gap is the printed 38.15 mm. The two cemented interfaces are surfaces 4 and 7.
 
-Page 4 identifies the sodium D line for both index and Abbe number. The LZOS catalogue gives nD = 1.656798 and νD = 51.123 for TK21, and nD = 1.659397 and νD = 57.359 for STK3. These match four elements at the printed index precision. The corresponding match counts at the helium d, sodium D and mercury e lines are 0, 4 and 0. The catalogue curves estimate dispersion for those four elements. BF24 and F19 have no matching rows and use their printed Abbe numbers.
+Page 4 identifies the sodium D line for both index and Abbe number. The fitted curves give nD = 1.656798 and νD = 51.123 for TK21 (LZOS) and nD = 1.659397 and νD = 57.359 for STK3 (LZOS). These match four elements at the printed index precision. The corresponding match counts at the helium d, sodium D and mercury e lines are 0, 4 and 0. The model estimates dispersion from the printed Abbe numbers for L3, BF24, and L4, F19. Their labels are Unmatched (nd 1.6344 / νd 36.76) and Unmatched (nd 1.613369 / νd 34.28). Both pairs refer to sodium D.
+
+The [LZOS catalog](https://lzos.ru/upload/iblock/818/818322c0e82195aba7b3c9b1441649b9.pdf#page=31) lists БФ-24 at helium d (1.634551, 36.77). [GOST R 72015-2025, Tables 2 and 3](https://rags.ru/documents/dop_documents/10/gost_44688/0/gost.html) gives the corresponding sodium D pair (1.6344, 36.76), exactly as printed in Table 1. Neither BF24 nor F19 has a curve in the model’s glass catalog. Table 3 of the patent gives aberrations at 589 nm only.
 
 ## First-Order Check
 
@@ -23,11 +25,11 @@ Page 4 identifies the sodium D line for both index and Abbe number. The LZOS cat
 | Nominal aperture | f/2 | f/2.000 |
 | Full field | 46° | 45.85° to the 24 × 36 mm corner |
 
-The printed film plane lies 0.00204 mm behind paraxial focus. At f/2 one depth of focus at 587.6 nm is 0.00470 mm. The offset is 0.43 depth, within the ten-depth limit, so the printed spacing stands.
+Example 1 lists no glass after surface 10. In air the printed film plane lies 0.00204 mm behind paraxial focus. At f/2 one depth of focus at 587.6 nm is 0.00470 mm. The offset is 0.43 depth, within the ten-depth limit, so the printed spacing stands.
 
-The 26.0 mm front opening trims the nominal 26.132 mm axial pupil. Surfaces 1–8 clip the marginal ray and surface 5 sets the effective limit at about f/2.03, 1.7% above the nominal f-number. The clear radii remain as printed. The full 21.63 mm frame half-diagonal is reachable. At infinity, rays reach the film from 95.9% of the sampled iris area on axis and 24.7% at the model’s 21.65 mm corner. These estimates use a 64 × 64 grid across the iris.
+The 26.0 mm front opening trims the nominal 26.132 mm axial pupil. The nominal marginal ray exceeds the clear radii of surfaces 1–8. Surface 5 limits the incident beam radius to 12.9487 mm. With the iris alone it would be 13.1734 mm, giving an effective f-number of 2 × 13.1734 / 12.9487 ≈ 2.03, 1.7% above nominal. The clear radii remain as printed. The full 21.63 mm frame half-diagonal is reachable. At infinity, rays reach the film from 95.9% of the sampled iris area on axis and 24.7% at the model’s 21.65 mm corner. These estimates use a 64 × 64 grid across the iris.
 
-The four ratios below Table 1 are 0.5526, 1.0376, 0.2372 and 0.1675. The printed dimensions and 52.2 mm focal length give 0.552641, 1.037574, 0.236978 and 0.167341. Using the calculated focal length of 52.26427 mm gives 0.237269 and 0.167548 for the last two ratios. The first and last radii have equal magnitudes.
+The four ratios below Table 1 are 0.5526, 1.0376, 0.2372 and 0.1675. The printed dimensions and 52.2 mm focal length give 0.552641, 1.037574, 0.236978 and 0.167341. Using the calculated focal length of 52.26427 mm gives 0.237269 and 0.167548 for the last two ratios. The KMZ sheet’s 52.24 mm gives 0.237159 and 0.167470, which round to the printed ratios. The first and last radii have equal magnitudes.
 
 ### Comparison with Table 3
 
@@ -46,7 +48,7 @@ The focal length and the Table 3 differences remain unresolved. The calculated f
 
 ## Values Not Printed in the Patent
 
-The clear radii are half the printed diameters. Fig. 1 shows square edges on the outer singlets. Flat lands extend the drawn outline of surface 2 to 13.0 mm and surface 9 to 12.1 mm. The drawing exaggerates the curvature of the cemented faces and the gap between the rear doublet and the last singlet. The section follows Table 1 for both.
+The clear radii are half the printed diameters. Fig. 1 shows square edges on the outer singlets. The model infers flat lands from the difference between each singlet’s two printed clear radii. Surface 2 extends from 12.85 to 13.00 mm and surface 9 from 11.80 to 12.10 mm. Neither land changes the clear opening. The drawing exaggerates the curvature of the cemented faces and the gap between the rear doublet and the last singlet. The section follows Table 1 for both.
 
 The iris radius of 9.07197 mm follows from the paraxial ray height at the stop for a 13.06607 mm entrance pupil radius at f/2. The six blades and later f/16 limit come from the KMZ sheet.
 
@@ -63,6 +65,12 @@ With one axial scale and origin for each example, the ten vertices in the KMZ se
 ## Corrections, 2026-12-26
 
 The first version listed the Abbe numbers only in the glass labels and used the calculated 52.26427 mm as the design focal length. Table 1 gives Abbe numbers of 51.11, 51.11, 36.76, 34.28, 57.33 and 51.11 in element order. The patent states a design focal length of 52.2 mm.
+
+Rim, glass and data review:
+
+- Kept all ten printed openings and both singlet lands.
+- Labeled L3 and L4 by their optical values and distinguished the published BF24 data from the estimate used here.
+- Recorded the air space behind the lens, the f/2 design aperture, the 46° field and the 190 g weight for K2 and M2.
 
 ## Remaining Questions
 

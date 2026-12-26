@@ -1,14 +1,16 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * US 2,910,914 A, sole example. The five-element section strongly matches ISCO's catalogue drawing.
+ * US 2,910,914 A, sole example. The five-element section strongly matches ISCO's catalog drawing.
  * Both tables give the same radii, spacings and glass constants. All printed lengths are scaled
  * by ×1.8 from f = 100. The printed back focus of 41.15 (74.07 mm) is re-solved to 73.9115 mm
  * for paraxial focus. The nine finite settings are calculated for whole-lens travel to 1.8 m.
- * The figure supplies the rim estimates and inferred iris position. The f/2.8 pupil sets the iris
- * radius. Surface 6 uses the figure's 19.1 mm clear radius with a flat opaque land for the bevel.
- * The text gives upper limits of 0.1 and 1.0 for the L2–L3 index difference. The tables give 0.07727.
- * Glass names identify catalogue equivalents.
+ * The patent figure supplies all eight clear radii and the inferred iris position. The f/2.8 pupil
+ * sets the iris radius. The M42 Lens Database reports 15 blades for the M42 version.
+ * The bevel starts at a radius of 19.1 mm on surface 6 in the patent and about 26 mm in the
+ * catalog. The model follows the patent and joins the end of the curve to the cemented edge.
+ * The text gives upper limits of 0.1 and 1.0 for the L2–L3 index difference. The tabulated indices differ by 0.07727.
+ * Glass names identify catalog equivalents. The production glasses are unknown.
  */
 const LENS_DATA = {
   schema: 2,
@@ -49,7 +51,7 @@ const LENS_DATA = {
     errata: [
       {
         status: "unresolved",
-        note: "The text gives different upper bounds of 0.1 and 1.0 for the L2–L3 index difference. Both tables give a difference of 0.07727.",
+        note: "The text gives different upper bounds of 0.1 and 1.0 for the L2–L3 index difference. The indices in both tables differ by 0.07727.",
       },
     ]
   },
@@ -64,7 +66,7 @@ const LENS_DATA = {
       nd: 1.58913,
       vd: 61.2,
       indexReference: "d",
-      glass: "SK5 (Sumita catalog equivalent; production supplier unspecified)",
+      glass: "SK5 (Sumita)",
       role: "Positive front singlet",
       focalLengthMm: 222.94,
     },
@@ -77,7 +79,7 @@ const LENS_DATA = {
       nd: 1.59181,
       vd: 58.3,
       indexReference: "d",
-      glass: "BACD13 (Hoya catalog equivalent; production supplier unspecified)",
+      glass: "BACD13 (Hoya)",
       role: "Positive front member of the cemented triplet",
       cemented: "C1",
       focalLengthMm: 181.57,
@@ -91,7 +93,7 @@ const LENS_DATA = {
       nd: 1.51454,
       vd: 54.6,
       indexReference: "d",
-      glass: "KF3 (Sumita catalog equivalent; production supplier unspecified)",
+      glass: "KF3 (Sumita)",
       role: "Low-index middle member of the cemented triplet",
       cemented: "C1",
       focalLengthMm: 198.69,
@@ -105,7 +107,7 @@ const LENS_DATA = {
       nd: 1.71736,
       vd: 29.5,
       indexReference: "d",
-      glass: "E-FD1L (Hoya catalog equivalent; production supplier unspecified)",
+      glass: "SF1 (Schott)",
       role: "Negative rear member of the cemented triplet",
       cemented: "C1",
       focalLengthMm: -53.05,
@@ -119,7 +121,7 @@ const LENS_DATA = {
       nd: 1.69895,
       vd: 30.1,
       indexReference: "d",
-      glass: "S-TIM35 (Ohara catalog equivalent; production supplier unspecified)",
+      glass: "SF15 (Sumita)",
       role: "Positive rear singlet behind the iris",
       focalLengthMm: 183.08,
     }
@@ -165,7 +167,6 @@ const LENS_DATA = {
       R: 42.588,
       sd: 19.1,
       d: 23.15,
-      rimExtensionSd: 31.3,
     },
     {
       label: "STO",
@@ -205,6 +206,7 @@ const LENS_DATA = {
     nominalFNumber: 2.8,
     fStops: [2.8, 4, 5.6, 8, 11, 16, 22],
     maxFNumber: 22,
+    blades: 15,
   },
 
   groups: [
