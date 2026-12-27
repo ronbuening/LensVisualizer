@@ -230,6 +230,24 @@ describe("DiagramViewport", () => {
     expect(mockAnalysisDrawer.mock.calls[0][0].showTabs).toBe(true);
   });
 
+  it("reserves space for the target controls and chart together only in the open mobile MTF drawer", () => {
+    const L: RuntimeLens = {
+      ...baseProps.L,
+      perspectiveControl: { shiftRangeMm: [-10, 10], tiltRangeDeg: [-5, 5] },
+    };
+    const phone = { ...baseProps, L, isWide: false, analysisDrawerOpen: true, analysisDrawerTab: "mtf" as const };
+    const { rerender } = render(<DiagramViewport {...phone} />);
+    const height = () => screen.getByTestId("diagram-svg").parentElement!.style.minHeight;
+    // Tab strip, borders, padding, a two-line control row and the full chart.
+    expect(parseFloat(height())).toBeGreaterThanOrEqual(36 + 2 + 24 + 50 + 245);
+    rerender(<DiagramViewport {...phone} analysisDrawerOpen={false} />);
+    expect(height()).toBe("");
+    rerender(<DiagramViewport {...phone} analysisDrawerTab="aberrations" />);
+    expect(height()).toBe("");
+    rerender(<DiagramViewport {...phone} L={baseProps.L} />);
+    expect(height()).toBe("");
+  });
+
   it("opens the drawer on the field map from the pill beside ZOOM", () => {
     const { rerender } = render(<DiagramViewport {...baseProps} />);
 

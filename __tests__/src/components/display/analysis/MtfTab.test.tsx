@@ -1632,6 +1632,33 @@ describe("MTF chart", () => {
     );
     expect(limitCells()[1]).toEqual(["0.950 / 0.960", "0.850 / 0.880"]);
   });
+  it("leaves room for the no-target label only when the lens axis crosses it", () => {
+    const chart = (axisHeightMm: number) => {
+      const scan: MtfResult = {
+        ...result,
+        support: {
+          ...result.support,
+          shiftedSensor: { halfHeightMm: 12, shiftMm: 10 },
+          tilt: { mode: "scheimpflug", tiltDeg: -4, pivotOffsetMm: -50 },
+        },
+        tiltedScan: {
+          axisHeightMm,
+          target: { kind: "plane", normalY: 1, normalZ: 0, distanceMm: 500, angleDeg: 90 },
+          targetSpan: { min: -6, max: 12 },
+        },
+      };
+      return <MtfChart result={scan} view="field" frequencies={[10, 30]} t={mockTheme} />;
+    };
+    const { rerender } = render(chart(-8));
+    const marker = () => screen.getByText("Lens axis").parentElement!.querySelector("line")!;
+    const label = screen.getByText("No real target", { selector: "text" });
+    const top = label.parentElement!.querySelector("rect")!.getAttribute("y");
+    expect(Number(marker().getAttribute("y1"))).toBeGreaterThan(Number(label.getAttribute("y")));
+    expect(marker().getAttribute("x1")).toBe(screen.getByText("Lens axis").getAttribute("x"));
+    rerender(chart(1));
+    expect(marker().getAttribute("y1")).toBe(top);
+  });
+
   it("fits a narrow Scheimpflug target and shows only the verified band on the full sensor", () => {
     const scan: MtfResult = {
       ...result,

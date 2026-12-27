@@ -52,6 +52,7 @@ import {
 import { STATION_COORDINATE_TOLERANCE } from "../../../optics/publishedStations.js";
 import { formatFNumber } from "../../../optics/optics.js";
 import { toggleBtn } from "../../../utils/style/styles.js";
+import { graphemes, textWidth } from "../../../utils/svgExport.js";
 import { SvgChartFrame } from "./charts/SvgChartFrame.js";
 import { useChartCrosshair } from "./charts/useChartCrosshair.js";
 import { formatAnnulusCoverage } from "./vignettingCoverage.js";
@@ -247,6 +248,17 @@ export default function MtfChart({
   }
   const hatched = outside.length > 0;
   const hatchLabel = msg(virtual ? "mtf.target.virtual" : "mtf.outside");
+  // Allow five SVG units per monospace column plus padding. Narrow strips still
+  // have a legend entry. Start the axis below the text only where they overlap.
+  const labelWidth = virtual ? textWidth(graphemes(hatchLabel)) * 5 + 4 : 44;
+  const hatchBands = outside.map(([from, to]) => {
+    const x = xScale(from);
+    const width = xScale(to) - x;
+    return { x, width, labelX: width >= labelWidth ? x + width / 2 : null };
+  });
+  const axisX = sensor && axis >= minX && axis <= maxX ? xScale(axis) : null;
+  const axisUnderLabel =
+    axisX !== null && hatchBands.some(({ labelX }) => labelX !== null && Math.abs(labelX - axisX) < labelWidth / 2);
   let annularEdgeNote: string | null = null;
   if (hatched && result.geometry?.annularPlateScaleMm !== undefined) {
     const last = fields.findLast((_, i) =>
@@ -360,23 +372,20 @@ export default function MtfChart({
                   <line x1={0} y1={0} x2={0} y2={6} stroke={t.muted} strokeWidth={1} opacity={0.45} />
                 </pattern>
               </defs>
-              {outside.map(([from, to]) => (
-                <g key={from}>
-                  <rect
-                    x={xScale(from)}
-                    y={plotTop}
-                    width={xScale(to) - xScale(from)}
-                    height={area.plotH}
-                    fill={`url(#${patternId})`}
-                  >
+              {hatchBands.map(({ x, width, labelX }) => (
+                <g key={x}>
+                  <rect x={x} y={plotTop} width={width} height={area.plotH} fill={`url(#${patternId})`}>
                     <title>{hatchReason}</title>
                   </rect>
-                  {xScale(to) - xScale(from) >= 44 ? (
+                  {labelX !== null ? (
                     <text
-                      x={(xScale(from) + xScale(to)) / 2}
+                      x={labelX}
                       y={plotTop + 10}
                       textAnchor="middle"
                       fill={t.muted}
+                      stroke={t.panelBg}
+                      strokeWidth={2}
+                      paintOrder="stroke"
                       fontSize={7.5}
                       fontFamily="inherit"
                     >
@@ -387,18 +396,18 @@ export default function MtfChart({
               ))}
             </g>
           ) : null}
-          {sensor && axis >= minX && axis <= maxX ? (
+          {axisX !== null ? (
             <g>
               <line
-                x1={xScale(axis)}
-                x2={xScale(axis)}
-                y1={plotTop}
+                x1={axisX}
+                x2={axisX}
+                y1={plotTop + (axisUnderLabel ? 15 : 0)}
                 y2={plotBottom}
                 stroke={t.muted}
                 strokeDasharray="2,3"
               />
               <text
-                x={xScale(axis)}
+                x={axisX}
                 y={plotTop - 5}
                 fontSize={8}
                 textAnchor={axis < minX / 2 ? "start" : axis > maxX / 2 ? "end" : "middle"}

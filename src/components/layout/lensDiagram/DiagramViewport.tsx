@@ -9,6 +9,7 @@ import PanelOverlay from "../PanelOverlay.js";
 import { analysisTabsForLens } from "./analysisTabs.js";
 import { summarizeDispersionQuality } from "../../../optics/chromatic.js";
 import { lensChromaticReference } from "../../../optics/chromatic.js";
+import { isMovementAxisEnabled } from "../../../optics/perspective.js";
 import { elementHasAsphericSurface } from "../../display/asphericElementUtils.js";
 import type { AnalysisTabId } from "../../../types/state.js";
 import type { ChromaticRayFanSpreadByAxis } from "../../../types/optics.js";
@@ -225,6 +226,15 @@ export default function DiagramViewport({
     return () => window.removeEventListener("keydown", handler);
   }, [zoomPanActive, onZoomPanToggle, onZoomReset, onZoomIn, onZoomOut, onPanBy]);
 
+  // The phone drawer overlays the diagram. Reserve room for its tab strip, a wrapped
+  // target row and the full 245px chart. Keep the sliders still as tilt crosses zero.
+  const reserveTargetRow =
+    showPillControls &&
+    analysisDrawerOpen &&
+    !zoomPanActive &&
+    analysisDrawerTab === "mtf" &&
+    L.perspectiveControl &&
+    isMovementAxisEnabled(L.perspectiveControl.tiltRangeDeg);
   const viewportStyle = fillAvailableHeight
     ? {
         flex: minDiagramHeight ? `1 0 ${minDiagramHeight}px` : "1 1 auto",
@@ -235,7 +245,7 @@ export default function DiagramViewport({
       }
     : useSideLayout
       ? { flex: 1, minWidth: 0, position: "relative" as const }
-      : { position: "relative" as const };
+      : { position: "relative" as const, minHeight: reserveTargetRow ? 360 : undefined };
 
   const diagram = (
     <DiagramSVG
