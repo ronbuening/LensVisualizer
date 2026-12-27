@@ -52,7 +52,7 @@ The second meniscus shares the convergence with L1. Its weaker front curvature g
 
 nd = 1.78472, νd = 25.64. Glass: J-SF11 (Hikari). f = −36.04 mm.
 
-The steep rear face, with a radius of 18.807 mm, reduces the convergence of the paraxial bundle and sends the axial marginal ray slightly outward toward the iris. This largely offsets the two positive menisci and leaves G1 weakly converging.
+The steep rear face, with a radius of 18.807 mm, reduces paraxial convergence. The paraxial ray continues toward the axis, while the wide-open axial marginal ray turns slightly outward toward the iris. This largely offsets the two positive menisci and leaves G1 weakly converging.
 
 ### L4f — Biconcave negative
 
@@ -116,7 +116,7 @@ Equation 1 uses $C=1/R$ and radial height $H=\sqrt{X^2+Y^2}$. The sag along the 
 
 $$Z=\frac{CH^2}{1+\sqrt{1-(1+K)C^2H^2}}+A_4H^4+A_6H^6+A_8H^8+A_{10}H^{10}+A_{12}H^{12}.$$
 
-The conic constant $K$ is zero for all three faces, giving a spherical base. Table 2 gives the coefficients for the front face of L1 and both faces of L8, with lengths in millimeters. A dash marks an absent term.
+The conic constant $K$ is zero for all three faces, giving a spherical base. Table 2 gives the coefficients for the front face of L1 and both faces of L8, with lengths in millimeters. Table 2 leaves A10 and A12 blank for 19A and 20A. The dashes mark those blanks, which the model treats as zero.
 
 | Surface | K | A4 | A6 | A8 | A10 | A12 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |

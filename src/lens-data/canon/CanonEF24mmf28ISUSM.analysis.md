@@ -109,7 +109,9 @@ The glass names are catalog equivalents for the printed d-line indices and Abbe 
 | L10 | S-FPM2 (Ohara) | 1.59522 | 67.7 | Low-dispersion positive partner |
 | L11 | L-BAL42 (Ohara) | 1.58313 | 59.4 | Final aspherical meniscus |
 
-The cemented pairs use different balances of power and dispersion. In the first, L7's low Abbe number helps counter the chromatic contribution of the stronger L6. In the second, L9 combines strong negative power with high dispersion. L10 adds positive power with a much smaller change across the visible spectrum. The chromatic balance therefore depends on the full train of elements.
+## Chromatic Correction Strategy
+
+The model uses Ohara S-FPM2, a fluorophosphate ED glass, for L10. Its catalog value of θgF = 0.5442 lies about 0.0144 above the Schott normal line at νd = 67.74. The two cemented pairs balance power and dispersion differently. In the first, L7's low Abbe number helps counter the chromatic contribution of the stronger L6. In the second, L9 combines strong negative power with high dispersion. L10 adds positive power with a much smaller change across the visible spectrum. The chromatic balance therefore depends on the full train of elements.
 
 Figure 9 plots spherical aberration at d and g and lateral color at g relative to d. The modeled g chief ray falls about 4 µm inside the d ray at intermediate field and 29 µm outside it at 41.3°, close to the drawing. Near the axis the model places the g focus about 19 µm in front of the d focus, as the broken curve in Fig. 9 does.
 

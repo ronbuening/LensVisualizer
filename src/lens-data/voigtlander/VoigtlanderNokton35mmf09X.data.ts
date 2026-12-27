@@ -7,6 +7,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * gap at infinity. The paraxial focus falls 0.00092 mm ahead of that plane.
  * The printed spacings put the iris at 21.16 mm. Its radius follows from f/0.92.
  * The fixed diaphragm has no stated opening and is omitted from the trace.
+ * Table 2 leaves A10 and A12 blank for 19A and 20A. The model uses zero.
  * Clear radii and flat lands are estimated from Cosina's drawing. Hf and Hr
  * are axial ray heights. The glass names are catalog equivalents. The patent
  * does not identify production glasses or give near spacings or moving groups
@@ -47,6 +48,13 @@ const LENS_DATA = {
     patentYear: 2024,
     authors: ["Yuki Shibata"],
     assignees: ["Cosina Co., Ltd."],
+    omissions: [
+      {
+        kind: "asphere-term",
+        surfaces: ["19A", "20A"],
+        note: "Table 2 leaves A10 and A12 blank for surfaces 19 and 20. The model treats these four coefficients as zero.",
+      },
+    ],
     sdSource: "figure-measured",
   },
   elements: [

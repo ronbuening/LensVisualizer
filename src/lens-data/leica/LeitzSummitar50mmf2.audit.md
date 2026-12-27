@@ -14,7 +14,7 @@ The cemented interfaces are surfaces 2, 5 and 8. Their paraxial powers at the ad
 
 The *Glasart* column gives no wavelength. Within 0.00006 in index and 0.15 in Abbe number, six of seven pairs match at helium d, zero at sodium D and zero at e. The model uses d. L1 is Unmatched (nd 1.5338 / νd 55.4). L2 through L7 use SF5 (Schott), BAF10 (Hoya), J-BASF2 (Hikari), S-TIL26 (Ohara), N-SK16 (Schott) and BACD2 (Hoya), respectively.
 
-The leaded SF5 (Schott) gives θgF = 0.5919, compared with 0.5984 for N-SF5 (Schott). For L4 and L5, the selected glasses give 0.5890 and 0.5731. Discontinued BASF2 (Sumita) and LF6 (Sumita) give 0.5859 and 0.5707 at similar index and Abbe number. Those two curves are absent from the catalog used for tracing. The patent prints no second-wavelength plot to distinguish the alternatives.
+The leaded SF5 (Schott) gives θgF = 0.5919, compared with 0.5984 for N-SF5 (Schott). For L4 and L5, the selected glasses give 0.5890 and 0.5731. Discontinued BASF2 (Sumita) and LF6 (Sumita) give 0.5859 and 0.5706 at similar index and Abbe number. Those two curves are absent from the catalog used for tracing. The patent prints no second-wavelength plot to distinguish the alternatives.
 
 ## First-Order Check
 

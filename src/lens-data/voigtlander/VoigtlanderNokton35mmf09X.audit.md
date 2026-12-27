@@ -8,7 +8,7 @@ The production comparison uses [Cosina’s specifications](https://www.cosina.co
 
 ## Transcription Check
 
-Table 1 lists 18 refracting surfaces and two diaphragm planes. All radii, axial spacings, ten d-line indices and ten Abbe numbers agree with the table. The two cemented interfaces are surfaces 10 and 17. Table 2 gives three zero conic constants and eleven nonzero coefficients across 2A, 19A and 20A. Equation 1 uses a spherical base at K = 0.
+Table 1 lists 18 refracting surfaces and two diaphragm planes. All radii, axial spacings, ten d-line indices and ten Abbe numbers agree with the table. The two cemented interfaces are surfaces 10 and 17. Table 2 gives three zero conic constants and eleven nonzero coefficients across 2A, 19A and 20A. Equation 1 uses a spherical base at K = 0. Table 2 leaves A10 and A12 blank for surfaces 19 and 20. The model treats those four entries as zero.
 
 STO1 is a fixed diaphragm in the front tangent plane (¶0033). Its opening is unspecified, so the model clips rays at the curved face 2A and applies no separate limit in the tangent plane.
 

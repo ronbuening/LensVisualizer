@@ -99,7 +99,7 @@ The patent supplies neither back focus nor close-focus spacings. The model calcu
 | 1.905 m | 35.5733 mm | 1.3818 mm | −0.0276× |
 | 1 m | 36.9605 mm | 2.7690 mm | −0.0554× |
 
-The barrel’s collapse for storage is separate from the focusing movement.
+The photographer focuses manually with a small knob that locks at infinity and is pressed to release. [Johnny Martyr’s Summitar review](https://johnnymartyr.wordpress.com/2017/09/29/leitz-5cm-f2-summitar/) describes the control. The barrel’s collapse for storage is separate from the focusing movement.
 
 ## Conditional Expressions
 

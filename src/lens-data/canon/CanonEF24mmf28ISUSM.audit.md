@@ -80,7 +80,7 @@ The maximum paraxial focus error at the stored positions is 0.00005 mm. Linear i
 | Printed iris alone, 6.65 mm radius | 2.2 µm | 3.0 µm | 0.9 µm |
 | Modeled iris, 6.494 mm radius | 1.5 µm | 3.0 µm | 0.9 µm |
 
-Among 384 combinations of current Hoya and Ohara glasses, compared at the printed iris with the same glass at L3 and L5, the smallest axial g difference was 25.2 µm. PBH53 (Ohara) at L7, SF4 (Schott) at L9 and L-BAL42 (Ohara) at L11 reduce it to 3.0 µm, within the reading uncertainty. The calculated lateral difference reaches −4.3 µm at intermediate field and +28.7 µm at the edge.
+Among 384 combinations of current Hoya and Ohara glasses, compared at the printed iris with the same glass at L3 and L5, the smallest axial g difference was 25.2 µm. PBH53 (Ohara) at L7, SF4 (Schott) at L9 and L-BAL42 (Ohara) at L11 reduce it to 3.0 µm, within the reading uncertainty. The calculated lateral difference reaches −4.3 µm at intermediate field and +29 µm at the edge.
 
 ## Product Identification
 
