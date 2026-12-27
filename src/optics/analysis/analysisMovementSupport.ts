@@ -61,6 +61,7 @@ const MOVEMENT_AWARE_SECTIONS = new Set<AnalysisSectionId>([
   "field-curvature",
   "chromatic",
   "coma",
+  "mtf",
   "bokeh",
   "distortion",
   "vignetting",
@@ -191,7 +192,10 @@ export function analysisSectionAvailability(
   if (MOVEMENT_INVARIANT_SECTIONS.has(section)) {
     return { section, available: true, movementActive: true, mode: "intrinsic", reason: null };
   }
-  if (MOVEMENT_AWARE_SECTIONS.has(section)) {
+  if (
+    MOVEMENT_AWARE_SECTIONS.has(section) &&
+    (section !== "mtf" || perspectiveTraceContext?.pose.movement.tiltDeg === 0)
+  ) {
     return { section, available: true, movementActive: true, mode: "perspective", reason: null };
   }
   return {

@@ -94,6 +94,8 @@ export function mtfFrequencyFields(
 ): readonly (MtfFieldResult | undefined)[] {
   if (typeof choice === "number") return [fields.find((field) => field.fieldFraction === choice)];
   const available = fields.filter((field) => field.status === "converged" || field.status === "unconverged");
+  if (fields.some((field) => field.sensorHeightMm !== undefined))
+    return [-1, 0, 1].map((f) => available.find((field) => field.fieldFraction === f));
   const outermost = available.reduce<MtfFieldResult | undefined>(
     (outer, field) => (!outer || field.fieldFraction > outer.fieldFraction ? field : outer),
     undefined,
@@ -120,6 +122,7 @@ export function mtfFrequencyFieldLabel(fraction: number, overview: boolean): str
 export function mtfSweepFields(result: MtfResult | null, choice: MtfFrequencyField): number[] {
   const selected = resolveMtfFrequencyField(result, choice);
   if (typeof selected === "number") return [selected];
+  if (result?.support.shiftedSensor) return [-1, 0, 1];
   const edge = mtfFrequencyFields(result?.fields ?? [], selected)[2];
   return [0, 0.5, ...(edge ? [edge.fieldFraction] : [])];
 }
@@ -183,7 +186,7 @@ export function mtfSweepField(sample: MtfSweepSample, fraction: number): MtfFiel
 export function mtfSweepFieldLabel(sample: MtfSweepSample, fraction: number): string {
   const field = mtfSweepField(sample, fraction);
   if (!field) return "";
-  const height = field.imageHeightMm ?? field.targetImageHeightMm;
+  const height = field.sensorHeightMm ?? field.imageHeightMm ?? field.targetImageHeightMm;
   const position = `${(field.fieldFraction * 100).toFixed(0)} %${height !== null ? ` · ${height.toFixed(3)} mm` : ""}`;
   return sample.edgeOverview && fraction === 1 ? msg("mtf.edgeAt", { position }) : position;
 }

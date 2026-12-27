@@ -1,5 +1,6 @@
 /** MTF capability checks are per optical state, not per-lens rollout flags. */
 import { isAxialImagePlane } from "../../prescription/interactions.js";
+import { imageFormatMetadata } from "../../../utils/catalog/lensTaxonomy.js";
 import type {
   MtfGlassGap,
   MtfMethod,
@@ -453,7 +454,29 @@ export function assessMtfSupport(
     // Axial conjugacy needs no field projection, but every other prerequisite still applies.
     if (path.pathReasons!.some((reason) => !checks.axialConjugateAudit || reason !== "fisheye-projection")) return path;
   }
-  if (options.movementActive) return reject("active-movement", { code: "active-movement" });
+  if (options.movementActive || options.fieldMap) {
+    const context = request.perspectiveTraceContext;
+    if (options.movementActive && (!context || context.pose.movement.tiltDeg !== 0))
+      return reject("active-movement", { code: "active-movement" });
+    const format = imageFormatMetadata(lens.source.catalog.imageFormat);
+    const { point, normal } = context?.sensorPlane ?? state.imagePlane;
+    if (
+      !format ||
+      generalized ||
+      lens.imageSurface ||
+      point[0] !== 0 ||
+      point[1] !== 0 ||
+      point[2] !== (context?.state.imgZ ?? state.imgZ) ||
+      normal[0] !== 0 ||
+      normal[1] !== 0 ||
+      state.surfaces.some((s) => s.profile.kind === "tilted-plane" || (s.innerSd ?? 0) > 0)
+    )
+      return reject("unsupported-path", { code: "physical-frame" });
+    // Parallel translation leaves relative pupil errors unchanged. The sensor centre moves in lens coordinates.
+    const shiftMm = context?.pose.cameraToLensPoint(point)[1] ?? 0;
+    if (options.fieldMap) support.fieldMap = { widthMm: format.widthMm, heightMm: format.heightMm, shiftMm };
+    else support.shiftedSensor = { shiftMm, halfHeightMm: format.heightMm / 2 };
+  }
   if (!mtfAxialImagePlane(state)) return rejectPath();
   if (options.method === "diffraction") {
     const { diffractionUnavailable } = resolveMtfMethod(state, options.method);
@@ -481,8 +504,8 @@ export function assessMtfSupport(
     !Number.isFinite(options.stopSemiDiameterMm) ||
     options.stopSemiDiameterMm <= 0 ||
     !fields.length ||
-    fields.length > MTF_MAX_FIELDS ||
-    fields.some((f) => !Number.isFinite(f) || f < 0 || f > 1) ||
+    fields.length > (support.shiftedSensor ? 2 * MTF_MAX_FIELDS - 1 : MTF_MAX_FIELDS) ||
+    fields.some((f) => !Number.isFinite(f) || f < (support.shiftedSensor ? -1 : 0) || f > 1) ||
     !frequencies.length ||
     frequencies.length > MTF_MAX_FREQUENCIES ||
     frequencies.some((f) => !Number.isFinite(f) || f < 0 || f > MTF_MAX_FREQUENCY_LPMM) ||

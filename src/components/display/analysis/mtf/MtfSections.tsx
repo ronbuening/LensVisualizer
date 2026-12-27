@@ -106,6 +106,13 @@ export function MtfLensHeader({ model, t }: MtfSectionProps) {
           ? msg("mtf.header.zoom")
           : headerLine(options, support.referenceWavelengthNm, fNumber, focalLengthMm, shown, vignetting)}
       </p>
+      {support.shiftedSensor ? (
+        <p style={muted}>
+          {msg("mtf.centerline", {
+            shift: `${support.shiftedSensor.shiftMm > 0 ? "+" : ""}${support.shiftedSensor.shiftMm}`,
+          })}
+        </p>
+      ) : null}
       {view !== "zoom" && spectrum.note ? <p style={muted}>{mtfNoteText(spectrum.note)}</p> : null}
       {L.isFoldedOptics && support.available && (options.spectrum === "photopic" || options.spectrum === "cdf") ? (
         <p style={muted}>{msg("mtf.header.placement", { wavelength: support.referenceWavelengthNm })}</p>
@@ -298,7 +305,7 @@ export function MtfModelActions({ model, t, variant, menuLabel, link = true }: M
       comparisonFNumber={comparisonFNumber}
       diffractionLimit={preferences.diffractionLimit && model.options.method === "diffraction"}
       getMtfLink={link ? () => buildMtfLink(window.location.href, preferences) : undefined}
-      chartRef={chartRef}
+      chartRef={model.options.fieldMap ? undefined : chartRef}
       variant={variant}
       menuLabel={menuLabel}
       view={view}
@@ -494,7 +501,9 @@ export function MtfAssumptions({ model, t }: MtfSectionProps) {
           <li key={note.code}>{mtfNoteText(note)}</li>
         ))}
       </ul>
-      <p>{msg("mtf.assumptions.focus")}</p>
+      <p>
+        {msg(displaySupport.shiftedSensor || displaySupport.fieldMap ? "mtf.physicalFocus" : "mtf.assumptions.focus")}
+      </p>
     </details>
   );
 }

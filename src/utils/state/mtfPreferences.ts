@@ -161,7 +161,7 @@ export function parseMtfPreferences(raw: unknown): MtfPreferences {
     frequencyField:
       typeof stored.frequencyField === "number" &&
       Number.isFinite(stored.frequencyField) &&
-      stored.frequencyField >= 0 &&
+      stored.frequencyField >= -1 &&
       stored.frequencyField <= 1
         ? stored.frequencyField
         : defaults.frequencyField,

@@ -85,15 +85,19 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
     { column: a, model: modelA, other: modelB },
     { column: b, model: modelB, other: modelA },
   ] as const;
-  const domain = sharedAxes
-    ? unionDomains(
-        lenses.map(({ column, model }) =>
-          column.session.guard || !model.chartResult
-            ? null
-            : mtfChartDomain(model.chartResult, model.view, model.sweepSamples),
-        ),
-      )
-    : null;
+  // A signed sensor scan and an ordinary image-height curve have different origins.
+  const shifted = lenses.some(({ model }) => model.support.shiftedSensor);
+  const mixedAxes = modelA.view === "field" && !!modelA.support.shiftedSensor !== !!modelB.support.shiftedSensor;
+  const domain =
+    sharedAxes && !mixedAxes
+      ? unionDomains(
+          lenses.map(({ column, model }) =>
+            column.session.guard || !model.chartResult
+              ? null
+              : mtfChartDomain(model.chartResult, model.view, model.sweepSamples),
+          ),
+        )
+      : null;
   const stacked = useContext(ComparisonFrameLayoutContext) === "stacked";
   /* Each model still drops its diagnostic estimates when its own request changes; the one toggle sets both, and
      reads as on only while every lens with a current chart shows them. */
@@ -144,13 +148,13 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
         model={model}
         t={t}
         domain={domain}
-        crosshairX={crosshair && crosshair.side !== column.side ? crosshair.x : null}
+        crosshairX={!mixedAxes && crosshair && crosshair.side !== column.side ? crosshair.x : null}
         onCrosshairChange={onCrosshair(column.side)}
       />
     </MtfDataWarning>
   ));
   /* Sweeps place each lens's stations on its own axis, so they are compared side by side whatever is chosen. */
-  const overlay = presentation === "overlay" && !modelA.isSweep;
+  const overlay = presentation === "overlay" && !modelA.isSweep && !shifted;
   const overlayModel = overlay
     ? buildMtfOverlay(
         lenses.flatMap(({ column, model }) =>
@@ -244,6 +248,7 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
           ) : null}
           <MtfControls
             t={t}
+            shifted={shifted}
             preferences={modelA.preferences}
             method={modelA.options.method ?? modelA.preferences.method}
             diffractionUnavailable={diffractionUnavailable}
@@ -256,7 +261,7 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
             isZoom={shared.zoomSweepAvailable}
           />
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "4px 14px", color: t.muted }}>
-            {overlayModel ? null : (
+            {overlayModel || mixedAxes ? null : (
               <label style={{ display: "inline-flex", alignItems: "center", gap: 4, cursor: "pointer" }}>
                 <input type="checkbox" checked={sharedAxes} onChange={(event) => setSharedAxes(event.target.checked)} />
                 <span>{msg("compare.mtf.sharedAxes")}</span>
@@ -276,7 +281,7 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
           </div>
           {presentation === "overlay" && !overlayModel ? (
             <span role="note" style={{ color: t.muted }}>
-              {msg("compare.mtf.sweepsSideBySide")}
+              {msg(shifted ? "compare.movementNote" : "compare.mtf.sweepsSideBySide")}
             </span>
           ) : null}
         </div>

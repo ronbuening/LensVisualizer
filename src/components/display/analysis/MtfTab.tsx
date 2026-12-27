@@ -1,4 +1,7 @@
 /** MTF stays outside render-time optics; requests execute only in the mounted tab's worker. */
+import { useState } from "react";
+import type { MtfChartFrequency } from "../../../utils/state/mtfPreferences.js";
+import MtfFieldMap from "./mtf/MtfFieldMap.js";
 import type { Theme } from "../../../types/theme.js";
 import { msg } from "../../../i18n/viewerMsg.js";
 import MtfControls from "./mtf/MtfControls.js";
@@ -22,7 +25,11 @@ interface MtfTabProps extends Omit<MtfTabModelInput, "shared" | "enabled"> {
 }
 
 export default function MtfTab({ t, ...input }: MtfTabProps) {
-  const model = useMtfTabModel(input);
+  const [fieldMap, setFieldMap] = useState(false);
+  const [frequency, setFrequency] = useState<MtfChartFrequency>(30);
+  const model = useMtfTabModel({ ...input, fieldMap });
+  const map = !!model.options.fieldMap;
+  const display = map ? { ...model, preferences: { ...model.preferences, frequencies: [frequency] } } : model;
   const { preferences, spectrum, isSweep, chartResult } = model;
   return (
     <section style={{ color: t.value, fontSize: 12 }} aria-label={msg("mtf.title")}>
@@ -35,7 +42,20 @@ export default function MtfTab({ t, ...input }: MtfTabProps) {
         method={model.options.method}
         diffractionUnavailable={model.diffractionUnavailable}
         folded={input.L.isFoldedOptics}
-        onChange={model.updatePreferences}
+        shifted={!!model.support.shiftedSensor || !!model.support.fieldMap?.shiftMm}
+        map={{
+          active: map,
+          frequency,
+          select: setFrequency,
+          open: () => {
+            setFieldMap(true);
+            if (model.view !== "field") model.updatePreferences({ view: "field" });
+          },
+        }}
+        onChange={(patch) => {
+          if (patch.view) setFieldMap(false);
+          model.updatePreferences(patch);
+        }}
         slowFieldSteps={spectrum.spectrum !== "reference" && spectrum.spectrum !== "single"}
         comparisonFNumbers={model.comparisonFNumbers}
         comparisonFNumber={model.comparisonFNumber}
@@ -49,10 +69,10 @@ export default function MtfTab({ t, ...input }: MtfTabProps) {
         acknowledged={model.warningAcknowledged}
         onAcknowledge={model.acknowledgeWarning}
         t={t}
-        actions={<MtfModelActions model={model} t={t} />}
-        details={<MtfDetails model={model} t={t} />}
+        actions={<MtfModelActions model={display} t={t} link={!map} />}
+        details={<MtfDetails model={display} t={t} />}
       >
-        <MtfModelChart model={model} t={t} />
+        {map ? <MtfFieldMap model={model} frequency={frequency} t={t} /> : <MtfModelChart model={model} t={t} />}
       </MtfDataWarning>
       <p style={{ color: t.muted, margin: "4px 0" }}>{MTF_DISCLAIMER}</p>
       <MtfAssumptions model={model} t={t} />

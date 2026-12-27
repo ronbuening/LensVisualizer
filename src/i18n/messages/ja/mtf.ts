@@ -2,6 +2,19 @@ import type { TranslationOf } from "../../types.js";
 import type { mtf as source } from "../en/mtf.js";
 
 export const mtf = {
+  "mtf.sensor": "センサー高",
+  "mtf.axis.sensor": "センサー高 (mm)",
+  "mtf.overSensor": "センサー高に対するシミュレーションMTF",
+  "mtf.axisMark": "光軸",
+  "mtf.centerline": "シフト {shift} mm · センサー中央線の上端 (−) から中心 (0) を経て下端 (+) まで。",
+  "mtf.top": "上端",
+  "mtf.bottom": "下端",
+  "mtf.radius": "光軸からの距離 (mm)",
+  "mtf.table.bySensor": "センサー高別のMTF、サジタル / タンジェンシャル — {values}",
+  "mtf.tilt": "ティルト中はMTFを表示できません。シフトを解析するにはティルトを0°にしてください。",
+  "mtf.physicalFocus":
+    "すべての像高で同じ焦点面を使用します。符号付きグラフはセンサー上端から下端まで、マップは光軸から最も遠い隅までを測定します。",
+  "mtf.extent": "モデルの範囲は光軸から{edge} mmまでです。この測定では画面が{corner} mmまで広がります。",
   "mtf.title": "MTF（シミュレーション）",
   "mtf.disclaimer":
     "レンズデータからの推定で、メーカー公表のMTFではありません。モデルに含まれる後部のカバーガラスやフィルターは計算に入れています。含まれていないセンサー前面の光学部材があると、曲線は大きく変わることがあります。",

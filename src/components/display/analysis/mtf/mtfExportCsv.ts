@@ -187,8 +187,9 @@ function sampledCsv(options: MtfCsvExportOptions, all: boolean): string {
   const header = [
     "Field (%)",
     "Frequency (lp/mm)",
+    ...(result.support.shiftedSensor ? ["Shift (mm)", "Sensor height (mm)"] : []),
     ...sources.flatMap(({ prefix }) => [
-      `${prefix}Image height (mm)`,
+      `${prefix}${result.support.shiftedSensor ? "Axis distance" : "Image height"} (mm)`,
       `${prefix}Sagittal`,
       `${prefix}Tangential`,
       `${prefix}Field status`,
@@ -201,6 +202,9 @@ function sampledCsv(options: MtfCsvExportOptions, all: boolean): string {
     frequencies.map((frequency) => [
       fraction * 100,
       frequency,
+      ...(result.support.shiftedSensor
+        ? [result.support.shiftedSensor.shiftMm, fraction * result.support.shiftedSensor.halfHeightMm]
+        : []),
       ...sources.flatMap(({ result: source, fields }) => {
         const field = fields.find((f) => f.fieldFraction === fraction);
         const index = source.frequenciesPerMm.indexOf(frequency);

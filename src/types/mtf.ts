@@ -87,7 +87,9 @@ interface MtfCommonOptions {
   pupilSemiDiameterMm: number;
   stopSemiDiameterMm: number;
   movementActive?: boolean;
-  /** Fractions of the reference image height (`MtfFieldGeometry.referenceHeightMm`), 0 to 1. */
+  /** Sample lens-relative radii to the farthest corner of the physical frame. */
+  fieldMap?: boolean;
+  /** Radial fractions 0..1, including map radii, or signed fractions −1..1 for a shifted centerline. */
   fieldFractions?: readonly number[];
   frequenciesPerMm?: readonly number[];
   /** Largest pupil grid side; refinement starts at 16 and never exceeds 256. */
@@ -114,6 +116,7 @@ export type MtfPlainNoteCode =
   | MtfUnsupportedPathReason
   /* Refused requests. */
   | "active-movement"
+  | "physical-frame"
   | "folded-diffraction"
   | "obstructed-diffraction"
   | "both-geometric"
@@ -206,6 +209,13 @@ export type MtfErrorCode =
   | "held-plane-before-last-surface"
   | "worker-failed";
 
+/** Physical capture rectangle. The optical axis is at sensor y = −shiftMm. */
+export interface MtfMapFrame {
+  widthMm: number;
+  heightMm: number;
+  shiftMm: number;
+}
+
 export interface MtfSupport {
   available: boolean;
   reason: MtfUnavailableReason | null;
@@ -222,12 +232,15 @@ export interface MtfSupport {
   /** Actual wavelengths used, reference line first; incident weights precede throughput normalization. */
   spectralLines: MtfSpectralLine[];
   conjugate?: FiniteConjugate;
+  /** Signed vertical scan. Positive shift moves the lens up, positive sensor height runs down. */
+  shiftedSensor?: { shiftMm: number; halfHeightMm: number };
+  fieldMap?: MtfMapFrame;
   limitations: MtfNote[];
 }
 
 /** Image-height axis shared by every field of one result. */
 export interface MtfFieldGeometry {
-  /** Height of the 100 % field in mm: the declared format-corner radius, else the modeled edge. */
+  /** Radial extent in mm: format corner, modeled edge, or farthest shifted sensor endpoint. */
   referenceHeightMm: number;
   /**
    * Largest charted height, capped at the reference: where the chief ray passes every authored clear aperture,
@@ -240,7 +253,7 @@ export interface MtfFieldGeometry {
   chiefEdgeHeightMm: number;
   /** Chief-ray field angle at `chiefEdgeHeightMm`, in degrees. */
   chiefEdgeAngleDeg: number;
-  basis: "format-corner" | "modeled-edge";
+  basis: "format-corner" | "modeled-edge" | "shifted-sensor" | "field-map";
   /** Near-axis image height per unit launch slope of the annulus pair, in mm. */
   annularPlateScaleMm?: number;
 }
@@ -298,6 +311,7 @@ export type MtfDataLimitationFacts =
       kind: "short-field";
       edgeHeightMm: number;
       referenceHeightMm: number;
+      physicalFrame?: boolean;
       uncharted: number;
       fields: number;
       annular: boolean;
@@ -322,6 +336,8 @@ export type MtfFieldStatus = "converged" | "unconverged" | "unavailable" | "pend
 
 export interface MtfFieldResult {
   fieldFraction: number;
+  /** Signed position on the sensor centerline in mm, including pending and unavailable shifted fields. */
+  sensorHeightMm?: number;
   /** Requested radial image height in mm; null when no field axis could be established. */
   targetImageHeightMm: number | null;
   /** Chief-ray field angle that reaches the target, in degrees. */
