@@ -203,9 +203,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 20.6007, label: "20.6 mm" },
-      { focalLengthMm: 26.5009 },
-      { focalLengthMm: 34.0012, label: "34.0 mm" },
+      { focalLengthMm: 20.6007, published: true, label: "20.6 mm" },
+      { focalLengthMm: 26.5009, published: true },
+      { focalLengthMm: 34.0012, published: true, label: "34.0 mm" },
     ],
     step: 0.004,
   },
@@ -254,8 +254,19 @@ const LENS_DATA = {
       glass: "N-BK7",
       gapAfterMm: 38.563,
       source: "US 5,490,012, Table 1 surfaces 19–20 and d20 zoom row",
+      identity: {
+        role: "protectiveWindow",
+        owner: "lens",
+        basis: "stated",
+        evidence:
+          "The patent describes P as a dustproof and drip-proof cover behind the third lens unit that keeps the underwater lens reliable as a single piece.",
+      },
     },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The Nikonos RS is a film camera; the only plate is the lens's own rear cover.",
+  },
 
   groups: [
     { text: "WATER", fromSurface: "WTR", toSurface: "WTR" },

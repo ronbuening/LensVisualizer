@@ -66,7 +66,7 @@ L5 is the negative front element of the rear cemented member of component II. Th
 
 ### L6 — Biconvex Positive, rear element of D2
 
-`nd = 1.72830, νd = 28.66. Glass: S-TIH10 — coordinate-compatible spectral proxy (supplier unresolved). f = +48.975 mm.`
+`nd = 1.72830, νd = 28.66. Glass: SF53 — coordinate-compatible spectral proxy (supplier unresolved). f = +48.975 mm.`
 
 L6 is the positive cemented partner of L5. In isolation, the complete L5/L6 member is only weakly negative, with a computed net focal length of approximately -2703.012 mm. The much stronger approximately -48.003 mm power of complete component II therefore depends on the separated combination of L4, the d7 air space, and the L5/L6 member rather than on the cemented pair alone.
 
@@ -108,7 +108,7 @@ L12 is the positive partner of L11. The cemented L11/L12 member has a computed i
 
 ### L13 — Biconcave Negative, third member of component V
 
-`nd = 1.64831, νd = 33.77. Glass: 648338 coordinate class (supplier unresolved). f = -31.718 mm.`
+`nd = 1.64831, νd = 33.77. Glass: SF12 — coordinate-compatible spectral proxy (supplier unresolved). f = -31.718 mm.`
 
 L13 is the negative singlet following the L11/L12 doublet. Its identity is one of the points affected by the page-4 prose numbering error; the corrected L13 assignment is established by Figure 1, the numerical table, and claim 1 rather than by silently renumbering the prescription.
 
@@ -120,9 +120,9 @@ L14 is the final positive singlet and terminates the refracting prescription at 
 
 ## Glass Identification and Selection
 
-L6 uses S-TIH10 as a coordinate-compatible spectral proxy (1.72825 / 28.4606 versus patent 1.72830 / 28.66). Thirteen of fourteen elements now resolve to catalog curves. L7 uses the manufacturer-published HOYA F15 polynomial (1.605651 / 37.899711). L11 remains unresolved without a sufficiently specific primary coefficient source; no production supplier is inferred.
+L6 uses the discontinued SCHOTT SF53 as a coordinate-compatible spectral proxy (1.72830 / 28.69 versus patent 1.72830 / 28.66). L7 uses the manufacturer-published HOYA F15 polynomial (1.605651 / 37.899711). L13 uses SUMITA SF12, which matches both printed values (1.64831 / 33.77). Thirteen of fourteen elements resolve to catalog curves. L11 remains unresolved without a sufficiently specific primary coefficient source; no production supplier is inferred.
 
-The patent supplies only d-line refractive index and Abbe number. It names no glass manufacturer and publishes no C-, F-, or g-line indices or anomalous-partial-dispersion data. The catalog review therefore treats modern matches as coordinate equivalences rather than evidence of historical supplier or melt identity. The final data use six-digit coordinate-class labels where defensible and `Unmatched (...)` where the authoritative current catalog search did not establish a sufficiently close named match.
+The patent supplies only d-line refractive index and Abbe number. It names no glass manufacturer and publishes no C-, F-, or g-line indices or anomalous-partial-dispersion data. The catalog review therefore treats modern matches as coordinate equivalences rather than evidence of historical supplier or melt identity. The final data use named spectral proxies for L6, L7 and L13, six-digit coordinate-class labels where defensible, and `Unmatched (...)` where the authoritative current catalog search did not establish a sufficiently close named match.
 
 | Data-file glass label | nd | νd | Elements |
 |---|---:|---:|---|
@@ -131,11 +131,11 @@ The patent supplies only d-line refractive index and Abbe number. It names no gl
 | 620603 coordinate class | 1.62041 | 60.29 | L3, L10, L12 |
 | 622531 coordinate class | 1.62230 | 53.14 | L4 |
 | 713539 coordinate class | 1.71300 | 53.89 | L5, L8 |
-| S-TIH10 spectral proxy | 1.72830 | 28.66 | L6 |
+| SF53 spectral proxy | 1.72830 | 28.66 | L6 |
 | F15 spectral proxy | 1.60565 | 37.95 | L7 |
 | 658508 coordinate class | 1.65844 | 50.84 | L9 |
 | Unmatched (1.62364 / 36.75) | 1.62364 | 36.75 | L11 |
-| 648338 coordinate class | 1.64831 | 33.77 | L13 |
+| SF12 spectral proxy | 1.64831 | 33.77 | L13 |
 | 580539 coordinate class | 1.57957 | 53.86 | L14 |
 
 The authoritative catalogs consulted include SCHOTT, OHARA, HOYA, HIKARI, CDGM, and SUMITA. Several patent coordinates have exact or very close modern counterparts, but that does not identify the historical supplier. For the same reason, candidate catalog `nC`, `nF`, `ng`, or `dPgF` values are not copied onto the patent elements. The implemented model uses compatible catalog curves for thirteen elements and an Abbe fallback for L11; neither establishes an APO or anomalous-partial-dispersion performance claim.

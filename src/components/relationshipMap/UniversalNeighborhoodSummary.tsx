@@ -10,7 +10,6 @@ import { useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties }
 import type { Theme } from "../../types/theme.js";
 import type { UniversalRelationshipGraph } from "../../utils/catalog/universalRelationshipGraph.js";
 import { panelCard, searchInput } from "../../utils/style/styles.js";
-import { pluralize, textRun } from "../../utils/text.js";
 import useBalancedColumns, { widthClass } from "../hooks/useBalancedColumns.js";
 import { ViewPanel, viewButton } from "./RelationshipViewShared.js";
 import { layoutUniversalRelationshipGraph } from "./universalLayout.js";
@@ -19,16 +18,10 @@ import {
   filterUniversalNeighborhoods,
   summarizeUniversalBridges,
   universalNeighborhoodMatch,
-  type UniversalBridgeCategory,
   type UniversalBridgeGroup,
   type UniversalNeighborhood,
 } from "./universalNeighborhoods.js";
-
-const BRIDGE_LABELS: Record<UniversalBridgeCategory, string> = {
-  patent: "Patent links",
-  corporate: "Corporate history",
-  catalog: "Catalog grouping",
-};
+import { msg } from "../../i18n/mapMsg.js";
 
 interface UniversalNeighborhoodSummaryProps {
   graph: UniversalRelationshipGraph;
@@ -38,18 +31,18 @@ interface UniversalNeighborhoodSummaryProps {
 }
 
 function countLine(neighborhood: UniversalNeighborhood): string {
-  const parts: [number, string][] = [
-    [neighborhood.patents, "patent"],
-    [neighborhood.inventors, "inventor"],
-    [neighborhood.assignees, "assignee"],
+  const parts = [
+    msg("common.patentCount", { count: neighborhood.patents }),
+    msg("maps.count.inventors", { count: neighborhood.inventors }),
+    msg("maps.count.assignees", { count: neighborhood.assignees }),
   ];
-  if (neighborhood.models) parts.push([neighborhood.models, "lens model"]);
-  return parts.map(([count, noun]) => `${count} ${pluralize(count, noun)}`).join(" · ");
+  if (neighborhood.models) parts.push(msg("maps.count.lensModels", { count: neighborhood.models }));
+  return parts.join(" · ");
 }
 
 function bridgeLine(group: UniversalBridgeGroup): string {
   const links = group.links.map((link) => `${link.anchorLabel} (${link.weight})`);
-  if (group.total > group.links.length) links.push(`+${group.total - group.links.length} more`);
+  if (group.total > group.links.length) links.push(msg("maps.hoods.more", { count: group.total - group.links.length }));
   return links.join(" · ");
 }
 
@@ -104,35 +97,31 @@ export default function UniversalNeighborhoodSummary({
   });
 
   return (
-    <ViewPanel
-      title="Neighborhoods"
-      theme={t}
-      description="Each card summarizes one hub neighborhood of the network, largest first. Patent links count distinct patents whose inventors or assignees sit in the other neighborhood; corporate history and catalog grouping count sourced records. Select a card to show its hub in the network. Neighborhoods organize records; they do not establish ownership."
-    >
+    <ViewPanel title={msg("maps.view.neighborhoods")} theme={t} description={msg("maps.hoods.description")}>
       <div ref={ref}>
         <label
           htmlFor={`${id}-filter`}
           style={{ display: "block", color: t.label, fontSize: "0.75rem", marginBottom: 5 }}
         >
-          Filter neighborhoods by name
+          {msg("maps.hoods.filter")}
         </label>
         <input
           id={`${id}-filter`}
           type="search"
           autoComplete="off"
-          placeholder="Company or family name"
+          placeholder={msg("maps.hoods.placeholder")}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           style={{ ...searchInput(t), width: "100%", maxWidth: "24rem", boxSizing: "border-box" }}
         />
         <p role="status" style={{ color: t.muted, fontSize: "0.72rem", margin: "0.6rem 0" }}>
           {shown.length === total
-            ? `${total} ${pluralize(total, "neighborhood")}`
-            : `${shown.length} of ${total} ${pluralize(total, "neighborhood")}`}
+            ? msg("maps.count.neighborhoods", { count: total })
+            : msg("maps.hoods.shown", { shown: shown.length, count: total })}
         </p>
         {shown.length ? (
           <ul
-            aria-label="Hub neighborhoods"
+            aria-label={msg("maps.hoods.list")}
             style={{
               listStyle: "none",
               padding: 0,
@@ -155,7 +144,7 @@ export default function UniversalNeighborhoodSummary({
                       else cardRefs.current.delete(neighborhood.id);
                     }}
                     type="button"
-                    aria-label={`Show ${neighborhood.anchorLabel} in the network`}
+                    aria-label={msg("maps.hoods.show", { name: neighborhood.anchorLabel })}
                     aria-describedby={detailsId}
                     aria-current={current ? "true" : undefined}
                     style={cardStyle(current)}
@@ -166,22 +155,24 @@ export default function UniversalNeighborhoodSummary({
                     </span>
                     <span id={detailsId} style={{ display: "flex", flexDirection: "column", gap: 4 }}>
                       {match && match !== neighborhood.anchorLabel && (
-                        <span style={{ color: t.label, overflowWrap: "anywhere" }}>{textRun("Includes ", match)}</span>
+                        <span style={{ color: t.label, overflowWrap: "anywhere" }}>
+                          {msg("maps.hoods.includes", { name: match })}
+                        </span>
                       )}
                       <span style={{ color: t.muted }}>{countLine(neighborhood)}</span>
                       {groups.length ? (
                         groups.map((group) => (
                           <span key={group.category} style={{ overflowWrap: "anywhere" }}>
-                            <span style={{ color: t.label }}>{textRun(BRIDGE_LABELS[group.category], ": ")}</span>
+                            <span style={{ color: t.label }}>{msg(`maps.hoods.${group.category}`)}</span>
                             <span>{bridgeLine(group)}</span>
                           </span>
                         ))
                       ) : (
-                        <span style={{ color: t.muted }}>No links to other neighborhoods</span>
+                        <span style={{ color: t.muted }}>{msg("maps.hoods.noLinks")}</span>
                       )}
                     </span>
                     <span aria-hidden="true" style={{ color: t.descLinkColor, marginTop: "auto", paddingTop: 2 }}>
-                      Show in network →
+                      {msg("maps.hoods.showLink")}
                     </span>
                   </button>
                 </li>
@@ -189,7 +180,7 @@ export default function UniversalNeighborhoodSummary({
             })}
           </ul>
         ) : (
-          <p style={{ color: t.muted, fontSize: "0.76rem" }}>No neighborhood matches that name.</p>
+          <p style={{ color: t.muted, fontSize: "0.76rem" }}>{msg("maps.hoods.none")}</p>
         )}
         {!filtering && total > limit && (
           <button
@@ -202,7 +193,7 @@ export default function UniversalNeighborhoodSummary({
               setExpanded((value) => !value);
             }}
           >
-            {expanded ? "Show fewer" : `Show all ${total} neighborhoods`}
+            {expanded ? msg("maps.hoods.fewer") : msg("maps.hoods.all", { count: total })}
           </button>
         )}
       </div>

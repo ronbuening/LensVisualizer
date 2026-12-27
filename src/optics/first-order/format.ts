@@ -8,7 +8,7 @@ import { focusDistanceAt, isFiniteOnlyFocus, isInfinityFocus } from "../state/fo
 import { modeledFocusDistanceAt } from "../state/fieldAdapters.js";
 import type { CanonicalLens } from "../prescription/canonical.js";
 import type { RuntimeLens } from "../../types/optics.js";
-import type { ParaxialWorkingFNumberResult, ParaxialWorkingFNumberUnavailableReason } from "./fNumber.js";
+import type { ParaxialWorkingFNumberResult } from "./fNumber.js";
 
 /**
  * Format an f-number as the aperture control shows it: hundredth-stop patent apertures keep their
@@ -25,24 +25,6 @@ export function formatFNumber(f: number): string {
 
 /** Difference from the marked f-number past which a readout names the paraxial working one. */
 const PARAXIAL_WORKING_NOTE_DIFFERENCE = 0.05;
-
-const PARAXIAL_WORKING_UNAVAILABLE_TEXT: Record<ParaxialWorkingFNumberUnavailableReason, string> = {
-  "folded-path": "not defined on a folded path",
-  "no-stop": "no stop",
-  "degenerate-trace": "degenerate paraxial trace",
-};
-
-/**
- * Format a paraxial working f-number, or say why the state has none.
- *
- * @param result - paraxial working f-number result
- * @returns e.g. "f/3.2", or "f/# unavailable (not defined on a folded path)"
- */
-export function formatParaxialWorkingFNumber(result: ParaxialWorkingFNumberResult): string {
-  return result.status === "computed"
-    ? `f/${formatFNumber(result.value)}`
-    : `f/# unavailable (${PARAXIAL_WORKING_UNAVAILABLE_TEXT[result.reason]})`;
-}
 
 /**
  * Whether a readout should name the paraxial working f-number beside the marked one: it differs from it, or the
@@ -66,7 +48,7 @@ const MARKETED_APERTURE_NOTE_FRACTION = 0.005;
  * @param data - lens data carrying `apertureMarketing` and `nominalFno`
  * @param fNumber - current f-number
  * @param wideOpen - wide-open f-number at the current zoom
- * @returns secondary label, empty when stopped down or when the two agree
+ * @returns the f-number to name, e.g. "f/1.2"; empty when stopped down or when the two agree
  */
 export function marketedApertureNote(
   data: Pick<CanonicalLens, "catalog" | "aperture" | "zoom">,
@@ -77,7 +59,7 @@ export function marketedApertureNote(
   if (marketed === undefined || (data.aperture.nominalFNumber === undefined && data.zoom !== undefined)) return "";
   if (Math.abs(fNumber - wideOpen) > 1e-6 * wideOpen) return "";
   if (Math.abs(wideOpen / marketed - 1) <= MARKETED_APERTURE_NOTE_FRACTION) return "";
-  return `marketed f/${formatFNumber(marketed)}`;
+  return `f/${formatFNumber(marketed)}`;
 }
 
 /**
@@ -111,32 +93,39 @@ export function formatDistanceM(distanceM: number): string {
   return `${(distanceM * 100).toFixed(0)} cm`;
 }
 
+/** A maker's figure for each end of a zoom, as text. */
+export interface MarketedEnds {
+  wide: string;
+  tele: string;
+}
+
 /** Share by which the maker's minimum focus distance may differ from the close-focus label before the readout names it. */
 const MARKETED_CLOSE_FOCUS_NOTE_FRACTION = 0.02;
 
 /**
  * Marketed minimum focus distance to show beside the focus readout at the close end. The label reports where the
  * model focuses, usually a source state; the maker's production figure can be nearer, so the readout names both.
- * A `[wide, tele]` figure is compared with its own end at the zoom extremes; between them the readout names the
- * range only when the label falls outside it.
+ * A `[wide, tele]` figure is compared with its own end at the zoom extremes; between them the readout names both
+ * ends only when the label falls outside them. It never joins them into a range: some zooms focus nearest in between.
  *
  * @param data - lens data carrying `catalog.closeFocusM.marketing`
  * @param focusT - current focus slider position
  * @param labelDistanceM - the close-focus label distance in metres, from `focusLabelDistanceM`
  * @param zoomT - normalized zoom slider, 0=wide and 1=tele
- * @returns secondary label, empty away from the close end or when the two agree
+ * @returns the distance to name, e.g. "10 cm", or both ends' distances; empty away from the close end or when the two
+ *   agree
  */
 export function marketedCloseFocusNote(
   data: Pick<CanonicalLens, "catalog">,
   focusT: number,
   labelDistanceM: number | null,
   zoomT = 0,
-): string {
+): string | MarketedEnds {
   const marketed = data.catalog.closeFocusM?.marketing;
   if (marketed === undefined || focusT < 1 - 1e-9 || labelDistanceM === null || !Number.isFinite(labelDistanceM))
     return "";
   const agrees = (value: number) => Math.abs(value / labelDistanceM - 1) <= MARKETED_CLOSE_FOCUS_NOTE_FRACTION;
-  const note = (value: number) => (agrees(value) ? "" : `marketed ${formatDistanceM(value)}`);
+  const note = (value: number) => (agrees(value) ? "" : formatDistanceM(value));
   if (!Array.isArray(marketed)) return note(marketed);
   const [wide, tele] = marketed;
   if (zoomT <= 1e-9) return note(wide);
@@ -144,7 +133,7 @@ export function marketedCloseFocusNote(
   const low = Math.min(wide, tele) * (1 - MARKETED_CLOSE_FOCUS_NOTE_FRACTION);
   const high = Math.max(wide, tele) * (1 + MARKETED_CLOSE_FOCUS_NOTE_FRACTION);
   if (labelDistanceM >= low && labelDistanceM <= high) return "";
-  return `marketed ${formatDistanceM(wide)}–${formatDistanceM(tele)}`;
+  return { wide: formatDistanceM(wide), tele: formatDistanceM(tele) };
 }
 
 /**
@@ -161,6 +150,31 @@ export function formatDist(t: number, L: RuntimeLens, zoomT = 0, aberrationT = 0
   return d === null ? "\u2014" : formatDistanceM(d);
 }
 
+/** Petzval sums smaller than this (mm⁻¹) are shown as a flat field: a sum of 0 and an infinite radius. */
+const PETZVAL_FLAT_THRESHOLD = 1e-6;
+const SUPERSCRIPT_DIGITS = "\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079";
+
+/**
+ * Format a signed Petzval sum to three significant figures.
+ *
+ * Catalog sums run from about 2e-6 to 6e-2 mm⁻¹, so a fixed number of decimals would show the flattest fields as zero.
+ *
+ * @param P - Petzval sum in reciprocal millimeters
+ * @returns display string such as "+0.00529 mm⁻¹", in powers of ten below 0.001 ("−1.04×10⁻⁵ mm⁻¹")
+ */
+export function formatPetzvalSum(P: number): string {
+  const unit = "mm\u207b\u00b9";
+  const magnitude = Math.abs(P);
+  if (magnitude < PETZVAL_FLAT_THRESHOLD) return `0 ${unit}`;
+  const sign = P < 0 ? "\u2212" : "+";
+  const decimals = magnitude.toPrecision(3);
+  // Compare the rounded value, so that 0.0009996 reads 0.00100 and not 1.00×10⁻³.
+  if (Number(decimals) >= 1e-3) return `${sign}${decimals} ${unit}`;
+  const [mantissa, exponent] = magnitude.toExponential(2).split("e-");
+  const power = [...exponent].map((digit) => SUPERSCRIPT_DIGITS[Number(digit)]).join("");
+  return `${sign}${mantissa}\u00d710\u207b${power} ${unit}`;
+}
+
 /**
  * Format Petzval curvature as a signed radius.
  *
@@ -170,7 +184,7 @@ export function formatDist(t: number, L: RuntimeLens, zoomT = 0, aberrationT = 0
  */
 export function formatPetzvalRadius(P: number, subscript = true): string {
   const label = subscript ? "R\u209a\u209c\u2093" : "R";
-  if (Math.abs(P) < 1e-6) return `${label} = \u221e`;
+  if (Math.abs(P) < PETZVAL_FLAT_THRESHOLD) return `${label} = \u221e`;
   const R = 1 / P;
   const absR = Math.abs(R);
   const formatted = absR < 10 ? absR.toFixed(1) : Math.round(absR).toString();

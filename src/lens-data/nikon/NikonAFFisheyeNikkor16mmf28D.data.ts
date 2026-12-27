@@ -195,7 +195,7 @@ const LENS_DATA = {
       vd: 26.1,
       indexReference: "d",
       focalLengthMm: -47.6671,
-      glass: "785261 — dense-flint class (nearest J-SFS3/S-TIH23)",
+      glass: "SF56A (SCHOTT catalog equivalent; production supplier unspecified)",
       apd: false,
       role: "Dense-flint negative member of the rearmost cemented doublet.",
       diagramLabel: "L52",

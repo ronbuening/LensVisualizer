@@ -81,7 +81,7 @@ export function runtimeFixtureView(data: Partial<LensData>): Pick<RuntimeLens, "
           ? 0
           : surface.elemId,
     }));
-  const source = ingestLensV1({
+  const source = ingestNumericFixture({
     key: "test-runtime-fixture",
     name: "Runtime fixture",
     closeFocusM: 0.5,
@@ -91,15 +91,22 @@ export function runtimeFixtureView(data: Partial<LensData>): Pick<RuntimeLens, "
     elements: [],
     surfaces: [{ label: "STO", R: 1e15, d: 1, sd: 1, nd: 1, elemId: 0 }],
     ...fields,
-  } as import("../../../src/types/optics.js").LensDataInput).prescription;
+  } as LensData).prescription;
   return { source, ...(attachedTeleconverter ? { attachedTeleconverter } : {}) };
+}
+
+/** Read numeric fixture columns, carrying over the `[wide, tele]` smallest aperture that a V1 file cannot hold. */
+function ingestNumericFixture({ maxFstopRange, ...fields }: LensData) {
+  const ingested = ingestLensV1(fields as LensDataInput);
+  if (maxFstopRange) ingested.prescription.aperture.maxFNumber = maxFstopRange;
+  return ingested;
 }
 
 /** Convert legacy numeric test fixtures explicitly; app construction itself never accepts a V1 file. */
 export function buildFixtureLens(data: object): RuntimeLens {
   if (!data || (!("schema" in data) && !("kind" in data) && !canonicalForView(data))) {
     assertValidLensData(data as LensData, validateFixtureLensInput(data));
-    return buildCanonicalLens(ingestLensV1(data as LensDataInput));
+    return buildCanonicalLens(ingestNumericFixture(data as LensData));
   }
   return buildLens(data as CanonicalLens);
 }
@@ -132,7 +139,7 @@ export function attachFixtureTeleconverter(
   const fields = { ...host } as LensData;
   delete fields.zoomLabels;
   if (!("kind" in host) && !canonicalForView(host)) assertValidLensData(host, validateFixtureLensInput(fields));
-  const hostInput = "kind" in host ? host : (canonicalForView(host) ?? ingestLensV1(fields)).prescription;
+  const hostInput = "kind" in host ? host : (canonicalForView(host) ?? ingestNumericFixture(fields)).prescription;
   const converter = "kind" in tc ? tc : ingestTeleconverter(tc).prescription;
   return attachTeleconverter(hostInput, converter);
 }

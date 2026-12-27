@@ -1,7 +1,32 @@
 /** Shared chart/table/export policy: numerical estimates require an explicit diagnostic view. */
 import { formatFNumber } from "../../../../optics/optics.js";
 import type { MtfFrequencyField, MtfPixelPitch } from "../../../../utils/state/mtfPreferences.js";
-import type { MtfSweepSample, MtfFieldResult, MtfResult } from "../../../../types/mtf.js";
+import type {
+  MtfAxialVignetting,
+  MtfFieldResult,
+  MtfFocusMode,
+  MtfResult,
+  MtfSweepSample,
+} from "../../../../types/mtf.js";
+import { msg, PAGE_WORDS, type Words } from "../../../../i18n/viewerMsg.js";
+
+/** Numerical status of a field, or of one point of a sweep. */
+export const MTF_STATUS_LABEL = {
+  converged: msg("mtf.status.converged"),
+  unconverged: msg("mtf.status.unconverged"),
+  unavailable: msg("mtf.status.unavailable"),
+  pending: msg("mtf.status.pending"),
+  withheld: msg("mtf.status.withheld"),
+  error: msg("mtf.status.error"),
+};
+
+/** Image plane requested or applied. */
+export const MTF_PLANE_LABEL: Record<MtfFocusMode | "held", string> = {
+  auto: msg("mtf.focus.modeAuto"),
+  design: msg("mtf.focus.modeDesign"),
+  "best-axial": msg("mtf.focus.modeBest"),
+  held: msg("mtf.focus.modeHeld"),
+};
 
 /**
  * Name the numerical status without implying physical accuracy.
@@ -9,7 +34,7 @@ import type { MtfSweepSample, MtfFieldResult, MtfResult } from "../../../../type
  * @returns status label shared by detailed field readouts
  */
 export function mtfFieldStatusLabel(field: MtfFieldResult): string {
-  return field.reason === "outside-modeled-field" ? "outside model" : field.status;
+  return field.reason === "outside-modeled-field" ? msg("mtf.status.outsideModel") : MTF_STATUS_LABEL[field.status];
 }
 
 /**
@@ -18,7 +43,7 @@ export function mtfFieldStatusLabel(field: MtfFieldResult): string {
  * @returns frequency in lp/mm, or an explicit absent-band label
  */
 export function mtfStableThroughLabel(field: MtfFieldResult): string {
-  return field.convergedThroughLpMm === null ? "Not established" : `${field.convergedThroughLpMm} lp/mm`;
+  return field.convergedThroughLpMm === null ? msg("mtf.notEstablished") : `${field.convergedThroughLpMm} lp/mm`;
 }
 
 /** Show the verified band of a converged field, including when higher frequencies fail the phase check. */
@@ -28,8 +53,8 @@ export function mtfValueVisible(field: MtfFieldResult, frequency: number, diagno
   return field.status === "converged" && field.convergedThroughLpMm !== null && frequency <= field.convergedThroughLpMm;
 }
 
-export const MTF_DIFFRACTION_LIMIT_LABEL = "Diffraction limit of the same traced pupil (no aberration)";
-export const MTF_NYQUIST_NOTE = "Sampling limit of a pixel grid, not a prediction of camera or sensor MTF.";
+export const MTF_DIFFRACTION_LIMIT_LABEL = msg("mtf.limitLabel");
+export const MTF_NYQUIST_NOTE = msg("mtf.nyquistNote");
 
 /**
  * Read a reference value only where its aberrated curve is disclosed.
@@ -81,8 +106,8 @@ export function mtfFrequencyFields(
 }
 
 export function mtfFrequencyFieldLabel(fraction: number, overview: boolean): string {
-  if (overview && fraction === 0) return "Center";
-  if (overview && fraction === 1) return "Edge";
+  if (overview && fraction === 0) return msg("charts.center");
+  if (overview && fraction === 1) return msg("mtf.edge");
   return `${(fraction * 100).toFixed(0)} %`;
 }
 
@@ -106,7 +131,11 @@ export function mtfSweepFields(result: MtfResult | null, choice: MtfFrequencyFie
  * @param frequency - charted spatial frequency in lp/mm
  * @returns numerical availability, independent of diagnostic disclosure
  */
-export function mtfSweepPointStatus(sample: MtfSweepSample, fraction: number, frequency: number) {
+export function mtfSweepPointStatus(
+  sample: MtfSweepSample,
+  fraction: number,
+  frequency: number,
+): keyof typeof MTF_STATUS_LABEL {
   if (sample.error) return "error";
   if (sample.blocked) return "withheld";
   if (!sample.result) return "pending";
@@ -128,7 +157,7 @@ export function mtfSweepPointStatus(sample: MtfSweepSample, fraction: number, fr
  */
 export function mtfNyquistLabel(pitch: MtfPixelPitch): string {
   const frequency = 500 / pitch;
-  return `Nyquist, ${pitch} µm pixels: ${Number.isInteger(frequency) ? frequency : frequency.toFixed(1)} lp/mm`;
+  return msg("mtf.nyquist", { pitch, frequency: Number.isInteger(frequency) ? frequency : frequency.toFixed(1) });
 }
 
 /**
@@ -155,7 +184,8 @@ export function mtfSweepFieldLabel(sample: MtfSweepSample, fraction: number): st
   const field = mtfSweepField(sample, fraction);
   if (!field) return "";
   const height = field.imageHeightMm ?? field.targetImageHeightMm;
-  return `${sample.edgeOverview && fraction === 1 ? "Edge: " : ""}${(field.fieldFraction * 100).toFixed(0)} %${height !== null ? ` · ${height.toFixed(3)} mm` : ""}`;
+  const position = `${(field.fieldFraction * 100).toFixed(0)} %${height !== null ? ` · ${height.toFixed(3)} mm` : ""}`;
+  return sample.edgeOverview && fraction === 1 ? msg("mtf.edgeAt", { position }) : position;
 }
 
 /**
@@ -174,4 +204,54 @@ export function mtfSweepX(sample: MtfSweepSample): number {
  */
 export function mtfSweepLabel(sample: MtfSweepSample): string {
   return sample.focalLengthMm === undefined ? `f/${formatFNumber(sample.fNumber)}` : `${sample.focalLengthMm} mm`;
+}
+
+/** What a sweep holds fixed and what it finds again at each station. */
+export type MtfSweepPolicy =
+  | { view: "zoom"; focus: MtfFocusMode; ownField: boolean }
+  /** `held` keeps the charted aperture's image plane at every aperture. */
+  | { view: "aperture"; held: boolean };
+
+/**
+ * Describe a sweep for its chart, table and exported files.
+ * @param policy - image plane and field reference of the sweep
+ * @param words - language to word it in
+ * @returns one or more whole sentences
+ */
+export function mtfSweepCaption(policy: MtfSweepPolicy, { msg, sentences }: Words = PAGE_WORDS): string {
+  if (policy.view === "aperture")
+    return msg(policy.held ? "mtf.caption.apertureHeld" : "mtf.caption.apertureRefocused");
+  return sentences([
+    msg("mtf.caption.zoom"),
+    msg(
+      policy.focus === "best-axial"
+        ? "mtf.caption.zoomBest"
+        : policy.focus === "design"
+          ? "mtf.caption.zoomDesign"
+          : "mtf.caption.zoomAuto",
+    ),
+    msg(policy.ownField ? "mtf.caption.zoomOwnField" : "mtf.caption.zoomSharedField"),
+    msg("mtf.caption.zoomEdge"),
+  ]);
+}
+
+/**
+ * Qualify an f-number when a clear aperture vignettes the chart's axial marginal ray.
+ * Callers pass null for a superseded result.
+ *
+ * @param aperture - f-number, with any image plane already named
+ * @param vignetting - the result's axial vignetting record
+ * @returns the text, naming the surface that vignettes the ray
+ */
+export function mtfVignettedLabel(aperture: string, vignetting: MtfAxialVignetting | null): string {
+  if (!vignetting) return aperture;
+  return msg(vignetting.beforeStop ? "mtf.header.vignettedBeforeStop" : "mtf.header.vignetted", {
+    aperture,
+    surface: vignetting.surfaceLabel,
+  });
+}
+
+/** Shift of an image plane in mm, with its sign. */
+export function mtfShiftLabel(mm: number, digits = 3): string {
+  return `${mm >= 0 ? "+" : "−"}${Math.abs(mm).toFixed(digits)} mm`;
 }

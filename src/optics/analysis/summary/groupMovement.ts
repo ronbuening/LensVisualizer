@@ -5,7 +5,12 @@
  * image plane for comparison overlays and analysis displays.
  */
 
-import { interpolateStationTable, zoomIndexToT } from "../../state/stationTables.js";
+import {
+  hasModeledFocusTravel,
+  interpolateStationTable,
+  MOVEMENT_EPSILON_MM,
+  zoomIndexToT,
+} from "../../state/stationTables.js";
 import { GROUP_MOVEMENT_MODES, type GroupMovementMode } from "../../../types/groupMovement.js";
 import type { RuntimeLens, ResolvedAnnotation, VarRange, ZoomVarRange } from "../../../types/optics.js";
 import { anchorLayoutToCamera } from "../../state/cameraLayout.js";
@@ -16,7 +21,6 @@ import { compiledLensFromRuntime } from "../../prescription/identity.js";
 import { runtimeView } from "../../prescription/runtimeView.js";
 import type { AnalysisRequest } from "../request.js";
 
-const MOVEMENT_EPSILON_MM = 1e-6;
 const FOCUS_SAMPLE_COUNT = 21;
 const ZOOM_SAMPLE_COUNT = 25;
 
@@ -68,18 +72,6 @@ function isZoomRange(range: VarRange): range is ZoomVarRange {
   return Array.isArray(range[0]);
 }
 
-function rangeHasFocusTravel(range: VarRange, isZoom: boolean): boolean {
-  if (isZoom && isZoomRange(range)) {
-    return range.some((focusThicknesses) =>
-      focusThicknesses.some((thickness) => Math.abs(thickness - focusThicknesses[0]) > MOVEMENT_EPSILON_MM),
-    );
-  }
-  if (!isZoom && !isZoomRange(range)) {
-    return range.some((thickness) => Math.abs(thickness - range[0]) > MOVEMENT_EPSILON_MM);
-  }
-  return false;
-}
-
 function rangeHasZoomTravel(range: VarRange, isZoom: boolean): boolean {
   if (!isZoom || !isZoomRange(range) || range.length < 2) return false;
   const firstFocusThicknesses = range[0];
@@ -98,7 +90,7 @@ function rangeHasZoomTravel(range: VarRange, isZoom: boolean): boolean {
  */
 export function getGroupMovementAvailability(L: RuntimeLens): GroupMovementAvailability {
   const ranges = Object.values(L.varByIdx ?? {});
-  const focus = ranges.some((range) => rangeHasFocusTravel(range, L.isZoom));
+  const focus = hasModeledFocusTravel(L);
   const zoom = L.isZoom && ranges.some((range) => rangeHasZoomTravel(range, L.isZoom));
   return {
     focus,

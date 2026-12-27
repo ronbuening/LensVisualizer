@@ -10,7 +10,9 @@ import { ENABLE_REAL_RAY_LSA_DIAGNOSTIC } from "../../../../utils/featureFlags.j
 import SADiagram from "./SADiagram.js";
 import { formatSaUm, formatSignedSaUm } from "./format.js";
 import SectionHeader from "./SectionHeader.js";
-import { textRun } from "../../../../utils/text.js";
+import { msg } from "../../../../i18n/viewerMsg.js";
+import { analysisReasonText } from "../analysisReasonText.js";
+import { BRIGHTNESS_LABEL } from "../brightnessLabel.js";
 
 interface SphericalAberrationSectionProps {
   result: SphericalAberrationResult | null;
@@ -19,17 +21,6 @@ interface SphericalAberrationSectionProps {
   expanded: boolean;
   onToggle: () => void;
   theme: Theme;
-}
-
-function formatCharacterLabel(character: BokehBrightnessCharacter): string {
-  switch (character) {
-    case "edge-bright":
-      return "edge-bright";
-    case "center-bright":
-      return "center-bright";
-    default:
-      return "neutral";
-  }
 }
 
 function characterColor(character: BokehBrightnessCharacter, theme: Theme): string {
@@ -51,21 +42,17 @@ export default function SphericalAberrationSection({
     result?.longitudinalSaMm == null || zonal
       ? null
       : result.longitudinalSaMm < -1e-6
-        ? "(undercorrected)"
+        ? msg("aberrations.sa.undercorrected")
         : result.longitudinalSaMm > 1e-6
-          ? "(overcorrected)"
-          : "(neutral)";
+          ? msg("aberrations.sa.overcorrected")
+          : msg("aberrations.sa.neutral");
 
   return (
     <>
       <SectionHeader
-        title="Spherical Aberration"
-        helpLabel="Spherical aberration help"
-        helpText={
-          zonal
-            ? "Zonal SA is the marginal focus minus the innermost transmitted focus, signed along the final ray direction. The chart shows longitudinal focus by fraction of the active stop radius, relative to the datum zone. Front blur is upstream of the annulus best focus and rear blur is downstream. The analysis follows the designed ray path and excludes stray light."
-            : "Each zone is the axial ray aimed at that fraction of the real aperture stop's radius, as in OpticStudio with ray aiming and in CODE V; when an element rim vignettes the outermost zone, the next one stands in. The chart shows the one-sided real-ray transverse fan at the common best-focus plane, referenced to the near-axis real ray; the scalar SA metric still uses symmetric +/- ray pairing so clipped zones are rejected cleanly. The front/rear blur row is a separate on-axis diagnostic traced from circular pupil bundles at a standardized defocus around best focus, so visible edge-bright vs center-bright behavior is derived from the blur itself rather than inferred from LSA sign alone."
-        }
+        title={msg("aberrations.sa.title")}
+        helpLabel={msg("aberrations.sa.helpLabel")}
+        helpText={zonal ? msg("aberrations.sa.helpZonal") : msg("aberrations.sa.help")}
         expanded={expanded}
         onToggle={onToggle}
         theme={theme}
@@ -80,29 +67,25 @@ export default function SphericalAberrationSection({
       {zonal && (
         <div style={{ display: "grid", gap: 3, color: theme.label, fontSize: 10 }}>
           <span>
-            <span>Zonal SA across the annulus </span>
+            <span>{msg("aberrations.sa.zonalAcross")} </span>
             <strong style={{ color: theme.value }}>
               {annular?.longitudinalSaUm != null ? formatSignedSaUm(annular.longitudinalSaUm) : "—"}
             </strong>
           </span>
           {annular && (
             <span style={{ color: theme.muted }}>
-              {textRun(
-                "Stop radii ",
-                annular.innerStopHeightMm.toFixed(2),
-                "–",
-                annular.outerStopHeightMm.toFixed(2),
-                " mm · datum at ",
-                annular.datumStopHeightMm.toFixed(2),
-                " mm",
-              )}
+              {msg("aberrations.sa.stopRadii", {
+                inner: annular.innerStopHeightMm.toFixed(2),
+                outer: annular.outerStopHeightMm.toFixed(2),
+                datum: annular.datumStopHeightMm.toFixed(2),
+              })}
             </span>
           )}
         </div>
       )}
       {(result?.unavailableReason || (zonal && !result)) && (
         <span style={{ fontSize: 10, color: theme.muted }}>
-          {result?.unavailableReason ?? "No marginal candidate transmits through the open annulus."}
+          {analysisReasonText(result?.unavailableReason ?? "no-open-marginal-zone")}
         </span>
       )}
 
@@ -110,21 +93,19 @@ export default function SphericalAberrationSection({
 
       {blurCharacter && "unavailableReason" in blurCharacter ? (
         <span style={{ fontSize: 10, color: theme.muted }}>
-          {`Front / rear blur unavailable. ${blurCharacter.unavailableReason}`}
+          {msg("aberrations.sa.blurUnavailable", { reason: analysisReasonText(blurCharacter.unavailableReason) })}
         </span>
       ) : blurCharacter ? (
         <div
           style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}
           title={
             zonal
-              ? `Front/rear blur character from transmitted rays at ±${blurCharacter.defocusOffsetMm.toFixed(3)} mm around the annulus best focus.`
-              : `Front/rear blur character: on-axis circular bundles traced at ±${blurCharacter.defocusOffsetMm.toFixed(3)} mm ` +
-                "around best focus, circularized radially, and classified from center-to-rim brightness. " +
-                "This reflects visible blur structure directly and is separate from the over/under-corrected lens-state label."
+              ? msg("aberrations.sa.blurTitleZonal", { offset: blurCharacter.defocusOffsetMm.toFixed(3) })
+              : msg("aberrations.sa.blurTitle", { offset: blurCharacter.defocusOffsetMm.toFixed(3) })
           }
         >
           <span style={{ fontSize: 10, color: theme.label, letterSpacing: "0.1em", transition: "color 0.3s" }}>
-            FRONT / REAR BLUR
+            {msg("aberrations.sa.blur")}
           </span>
           <span
             style={{
@@ -134,7 +115,9 @@ export default function SphericalAberrationSection({
               transition: "color 0.3s",
             }}
           >
-            {`Front ${formatCharacterLabel(blurCharacter.frontDefocus.brightnessCharacter)}`}
+            {msg("aberrations.sa.blurFront", {
+              character: BRIGHTNESS_LABEL[blurCharacter.frontDefocus.brightnessCharacter],
+            })}
           </span>
           <span style={{ fontSize: 11, color: theme.muted, transition: "color 0.3s" }}>/</span>
           <span
@@ -145,23 +128,23 @@ export default function SphericalAberrationSection({
               transition: "color 0.3s",
             }}
           >
-            {`Rear ${formatCharacterLabel(blurCharacter.rearDefocus.brightnessCharacter)}`}
+            {msg("aberrations.sa.blurRear", {
+              character: BRIGHTNESS_LABEL[blurCharacter.rearDefocus.brightnessCharacter],
+            })}
           </span>
           <span style={{ fontSize: 9, color: theme.muted, transition: "color 0.3s" }}>
-            {`(±${blurCharacter.defocusOffsetMm.toFixed(3)} mm, C/R ${blurCharacter.frontDefocus.centerToRimRatio.toFixed(2)} / ${blurCharacter.rearDefocus.centerToRimRatio.toFixed(2)})`}
+            {msg("aberrations.sa.blurDetail", {
+              offset: blurCharacter.defocusOffsetMm.toFixed(3),
+              front: blurCharacter.frontDefocus.centerToRimRatio.toFixed(2),
+              rear: blurCharacter.rearDefocus.centerToRimRatio.toFixed(2),
+            })}
           </span>
         </div>
       ) : null}
 
-      <div
-        style={{ display: "flex", alignItems: "center", gap: 10 }}
-        title={
-          "Best-focus spread: RMS spread of the sampled on-axis real rays at the best-fit image plane for the " +
-          "current state. This remains focus-responsive because the best-focus plane is solved from the current bundle."
-        }
-      >
+      <div style={{ display: "flex", alignItems: "center", gap: 10 }} title={msg("aberrations.sa.spreadTitle")}>
         <span style={{ fontSize: 10, color: theme.label, letterSpacing: "0.1em", transition: "color 0.3s" }}>
-          BEST-FOCUS SPREAD
+          {msg("aberrations.sa.spread")}
         </span>
         <span
           style={{
@@ -176,31 +159,24 @@ export default function SphericalAberrationSection({
         </span>
         {spread ? (
           <span style={{ fontSize: 9, color: theme.muted, transition: "color 0.3s" }}>
-            {textRun(
-              "(peak ",
-              formatSaUm(spread.bestFocusPeakUm),
-              ", shift ",
-              spread.bestFocusShiftMm.toFixed(2),
-              " mm)",
-            )}
+            {msg("aberrations.sa.spreadDetail", {
+              peak: formatSaUm(spread.bestFocusPeakUm),
+              shift: spread.bestFocusShiftMm.toFixed(2),
+            })}
           </span>
         ) : null}
       </div>
 
       {result?.bestFocusUnavailableReason && (
-        <span style={{ color: theme.muted, fontSize: 10 }}>{result.bestFocusUnavailableReason}</span>
+        <span style={{ color: theme.muted, fontSize: 10 }}>
+          {analysisReasonText(result.bestFocusUnavailableReason)}
+        </span>
       )}
 
       {ENABLE_REAL_RAY_LSA_DIAGNOSTIC && !zonal ? (
-        <div
-          style={{ display: "flex", alignItems: "center", gap: 10 }}
-          title={
-            "Longitudinal spherical aberration (LSA): axial focus shift of the marginal real ray " +
-            "vs. a near-axis real-ray reference. Negative = undercorrected (marginal focus closer to lens)."
-          }
-        >
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }} title={msg("aberrations.sa.lsaTitle")}>
           <span style={{ fontSize: 10, color: theme.label, letterSpacing: "0.1em", transition: "color 0.3s" }}>
-            LSA
+            {msg("aberrations.sa.lsa")}
           </span>
           <span
             style={{

@@ -71,7 +71,7 @@ L5 is the last negative meniscus before the diaphragm region. Although its stand
 
 ### L6 — Biconvex Positive
 
-$n_d = 1.74950$, $\nu_d = 35.0$. Glass: 750350/750353 lanthanum flint class; S-LAM7 is a close Ohara catalog class. $f = +149.6$ mm.
+$n_d = 1.74950$, $\nu_d = 35.0$. Glass: LAFN7 catalog proxy (Schott; lanthanum flint class). $f = +149.6$ mm.
 
 L6 is the first major positive element after the stop region and the strongest positive component in the system. It begins the rear-group reconvergence after the negative front section. Its relatively low Abbe number makes it a lanthanum flint, not a crown, and it participates in both spherical-aberration and meridional-coma balance under condition (6).
 
@@ -112,12 +112,12 @@ The patent gives refractive index and Abbe number, not vendor glass names. The i
 | L1, L4 | 1.65844 | 50.8 | N-SSK5 catalog surrogate; S-BSM25/BACED5 class | High | N-SSK5 is the available coefficient-backed 658509 row and matches the patent $n_d$ exactly; the vendor name is not treated as production proof. |
 | L2 | 1.71300 | 53.9 | S-LAL8 class (Ohara) | High | 713539 lanthanum crown class. |
 | L3, L5, L10 | 1.69680 | 55.6 | S-LAL14 class (Ohara) | High | 697556 / 697555 lanthanum crown class. |
-| L6 | 1.74950 | 35.0 | 750350/750353 lanthanum flint class; S-LAM7 close | Moderate | Current S-LAM7 data has a slightly higher $\nu_d$ than the patent value. |
+| L6 | 1.74950 | 35.0 | LAFN7 (Schott), lanthanum flint class | High | Same $n_d$; catalog $\nu_d$ 34.95 is 0.05 below the patent value. |
 | L7 | 1.56384 | 60.8 | N-SK11 (Schott) / BACD11 (Hoya) | High | Exact or essentially exact public catalog match. |
 | L8a, L9 | 1.74443 | 49.4 | 743494 lanthanum flint class; S-LAM60 close | Moderate | S-LAM60 is close but not exact; treated as a class match. |
 | L8b | 1.80518 | 25.5 | S-TIH6 (Ohara), SF6 class | High | Dense flint; main dispersion partner in L8. |
 
-All eleven physical elements have compatible current coefficient curves. S-LAM7 at L6 (ν 35.28 versus source 35.0) and S-LAM60 at L8a/L9 (catalog nd about 1.743 versus source 1.74443) remain nonidentical proxies; their compatibility is not proof of production supplier or melt identity. The patent defines n and ν without printing a reference wavelength. Its coordinate families support the stored d-line interpretation, but no C/F/g indices, θgF values, ED/APD claim, or numerical spectral overrides are supplied.
+All eleven physical elements have compatible coefficient curves. LAFN7 at L6 (ν 34.95 versus source 35.0) is a close coordinate match, and S-LAM60 at L8a/L9 (catalog nd about 1.743 versus source 1.74443) is a nonidentical proxy; neither is proof of production supplier or melt identity. The patent defines n and ν without printing a reference wavelength. Its coordinate families support the stored d-line interpretation, but no C/F/g indices, θgF values, ED/APD claim, or numerical spectral overrides are supplied.
 
 The glass palette is economical for an 11-element fast retrofocus lens. Two barium-crown-class elements are reused at L1 and L4; S-LAL14-class glass appears at L3, L5, and L10; and the L8a/L9 class is reused in the rear group. No ED or aspherical elements are present in the Nikon production specification.
 
@@ -192,7 +192,8 @@ The design follows the established retrofocus problem for fast wide-angle SLR le
 - US Patent 4,163,603, Teruyoshi Tsunashima, “Wide-Angle Photographic Objective,” Nippon Kogaku K.K., granted August 7, 1979.
 - Nikon Imaging Japan, “AI Nikkor 24mm F2S,” official product specification page, including lens construction, field angle, close-focus distance, aperture blades, and filter size.
 - Nikon Consumer, “NIKKOR The Thousand and One Nights No.98 — Ai Nikkor 24mm F2,” by Kouichi Ohshita, Nikon Corporation.
-- Ohara optical glass catalog and product data sheets for S-BSM25, S-LAL8, S-LAL14, S-LAM7, S-LAM60, and S-TIH6 classes.
+- Ohara optical glass catalog and product data sheets for S-BSM25, S-LAL8, S-LAL14, S-LAM60, and S-TIH6 classes.
 - SCHOTT optical glass data sheet for N-SSK5 as the coefficient-backed 658509 surrogate used for the S-BSM25/BACED5-class rows.
 - SCHOTT optical glass data sheet for N-SK11.
+- SCHOTT optical glass data sheet for LAFN7.
 - HOYA optical glass catalog / cross-reference data for BACD11 and related six-digit glass-code equivalences.

@@ -4,6 +4,7 @@ import useAnalysisSession, { type AnalysisSession, type AnalysisSessionInput } f
 import type { Theme } from "../../../types/theme.js";
 import type { AnalysisTabId } from "../../../types/state.js";
 import { AnalysisJobContext } from "../../hooks/useAnalysisJob.js";
+import { msg } from "../../../i18n/viewerMsg.js";
 
 interface AnalysisTabDisclosureProps {
   activeTab: AnalysisTabId;
@@ -95,7 +96,7 @@ export function AnalysisSessionContent({
               pointerEvents: "none",
             }}
           >
-            Updates when the slider stops.
+            {msg("analysis.held")}
           </div>
         )}
         <div style={{ opacity: held ? 0.65 : 1 }}>

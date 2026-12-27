@@ -40,3 +40,17 @@ L2 and L5 remain non-APD N-BALF5 barium light flints. The patent's environmental
 
 - `catalog.fNumber.design` set to 5.6: US 6,028,720, PDF p. 5, col. 5, ll. 1–5, the second-embodiment table header
   "F-number 1:5.6" (f' = 101.2); Claim 5 repeats it (PDF p. 6, col. 8). The stop's `nominalFNumber` 5.6 matches it.
+
+## 2026-12-24 — L3 and L4 glass labels
+
+- L3, printed 1.5223 / 69.5 (e-line), stored as 1.52055 / 69.9 (d-line): now PK50, a discontinued Schott glass at 1.52054 / 69.71 (Δnd −0.00001, Δνd −0.19).
+  At the e-line it is 1.52232 / 69.49, which rounds to the printed pair. The stored νd is an estimate from the e-line pair, and it is kept. L3 had no catalog
+  curve before and was traced from νd. PK50's P_g,F is 0.5323, 0.0058 above the normal line. That agrees in sign with the anomalous partial dispersion the
+  patent requires of L3; the patent prints no value and names no glass.
+- L4, printed 1.5302 / 76.6 (e-line), stored as 1.52855 / 76.98 (d-line): now PK51A, a discontinued Schott glass at 1.52855 / 76.98 (both residuals zero). At
+  the e-line it is 1.53019 / 76.58, which rounds to the printed pair. The S-FPM4 row used before missed by −0.00014 / −0.53. The 2026-06-23 entry read this
+  pair as N-PK51, code 529770, and had no coefficients for it; PK51A has the same code.
+- L1 and L6 stay on S-PHM53. The discontinued Schott PSK52 fits the stored d-line index better (Δnd −0.00001 against −0.00011), but that index is a converted
+  value. The patent prints 1.6052 / 65.1 at the e-line, where S-PHM53 is 1.60520 / 65.16 and PSK52 is 1.60530 / 65.14.
+- Paraxial colour from the d focus with both changes moves from C +0.082, F −0.105, g −0.082 mm to C +0.081, F −0.103, g −0.086 mm. The patent's sole figure is the lens section,
+  so there is no aberration plot to compare.

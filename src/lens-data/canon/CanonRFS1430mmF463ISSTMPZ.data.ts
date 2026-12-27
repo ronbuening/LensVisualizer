@@ -287,9 +287,9 @@ const LENS_DATA = {
     /* (moved from zoomPositions) ── Zoom ── published infinity stations (patent focal lengths) */
     /* (moved from nominalFno) ── Aperture configuration ── */
     stations: [
-      { focalLengthMm: 14.41, nominalFNumber: 4.08, label: "Wide" },
-      { focalLengthMm: 20.03, nominalFNumber: 5.18 },
-      { focalLengthMm: 29.35, nominalFNumber: 6.43, label: "Tele" },
+      { focalLengthMm: 14.41, nominalFNumber: 4.08, published: true, label: "Wide" },
+      { focalLengthMm: 20.03, nominalFNumber: 5.18, published: true },
+      { focalLengthMm: 29.35, nominalFNumber: 6.43, published: true, label: "Tele" },
     ],
   },
 
@@ -330,6 +330,8 @@ const LENS_DATA = {
   },
 
   aperture: { fStops: [4, 4.5, 5, 5.6, 6.3, 7.1, 8, 9, 10, 11, 13, 16, 22], maxFNumber: 22, blades: 7 },
+
+  sensorStack: { source: "air", note: "The source table lists no cover glass or filter behind the last lens surface." },
 
   /* ── Group and doublet annotations ── */
   groups: [

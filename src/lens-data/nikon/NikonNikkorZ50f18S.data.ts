@@ -32,6 +32,7 @@ const LENS_DATA = {
 
   source: {
     patentNumber: "WO 2019/220618 A1",
+    sdSource: "heuristic",
     example: { label: "Example 9", id: "9" },
     patentYear: 2019,
     authors: ["Saburo Masugi", "Tomoyuki Sashima"],
@@ -260,7 +261,8 @@ const LENS_DATA = {
     { label: "2", R: 50.03333, d: 2.861, sd: 19.5, medium: 2 }, // L12 front (junction)
     { label: "3", R: 105.0, d: 2.805, sd: 19.5 }, // L12 rear → air
     { label: "4", R: -226.31231, d: 6.827, sd: 18.9, medium: 3 }, // L13 front
-    { label: "5", R: -47.98013, d: 0.644, sd: 19.0 }, // L13 rear → air
+    // L13 rear. The ray fans suggest a smaller useful opening. Table 9 gives no clear radius.
+    { label: "5", R: -47.98013, d: 0.644, sd: 19.0, clearSd: 16 },
     {
       label: "6A",
       R: 36.6491,
@@ -365,8 +367,20 @@ const LENS_DATA = {
       glass: "J-BK7A",
       gapAfterMm: 1.0,
       source: "WO 2019/220618 A1, Example 9 Table 9 surfaces 25–26 (D26 = 1.000 at both focus states)",
+      identity: {
+        role: "opticalFilter",
+        owner: "unknown",
+        basis: "stated",
+        evidence:
+          "The patent disposes an optical filter FL that can be inserted and removed, and names neutral, color, polarizing, ND and infrared-cut filters as examples (¶0127). It does not say whether FL sits in the lens or the camera, and it lists no sensor glass.",
+      },
     },
   ],
+  sensorStack: {
+    source: "unresolved",
+    note:
+      "FL is a removable filter in the source, although its 1.6 mm and its place match the camera plate of other Nikon Z patents. Until that is settled it is neither replaced nor joined by a second stack.",
+  },
 
   // §7 — Group and doublet annotations
   groups: [

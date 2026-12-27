@@ -111,6 +111,7 @@ const LENS_FIELDS: Fields<LensDataV2Input> = {
   opticalPath: true,
   perspectiveControl: true,
   rearPlates: true,
+  sensorStack: true,
   imageSurface: true,
   groups: true,
   doublets: true,
@@ -224,6 +225,8 @@ const SURFACE_FIELDS: Fields<SurfaceV2Input> = {
   d: true,
   sd: true,
   innerSd: true,
+  clearSd: true,
+  airAperture: true,
   rimCutDepthMm: true,
   rimCutDepthSource: true,
   rimExtensionSd: true,
@@ -429,6 +432,8 @@ const SURFACE_READ_FIELDS = [
   "R",
   "sd",
   "innerSd",
+  "clearSd",
+  "airAperture",
   "rimCutDepthMm",
   "rimCutDepthSource",
   "rimExtensionSd",
@@ -576,6 +581,8 @@ function ingestSurfaces(authored: readonly Untyped[], facts: SurfaceFacts, conte
     }
     put(out, "sd", surface.sd);
     put(out, "innerSd", surface.innerSd);
+    put(out, "clearSd", surface.clearSd);
+    put(out, "airAperture", surface.airAperture);
     put(out, "rimCutDepthMm", surface.rimCutDepthMm);
     put(out, "rimCutDepthSource", surface.rimCutDepthSource);
     put(out, "rimExtensionSd", surface.rimExtensionSd);
@@ -1176,6 +1183,7 @@ export function ingestLensV2(input: LensDataV2Input, request?: IngestRequest): I
   if (control) lens.aberrationControl = ingestAberrationControl(control, labelIndex, context);
   for (const field of ["projection", "opticalPath", "perspectiveControl"]) put(lens, field, data[field]);
   put(lens, "rearPlates", rearPlates);
+  put(lens, "sensorStack", data.sensorStack);
   put(lens, "imageSurface", data.imageSurface);
   put(lens, "groups", data.groups);
   put(lens, "doublets", data.doublets);
@@ -1189,6 +1197,7 @@ export function ingestLensV2(input: LensDataV2Input, request?: IngestRequest): I
       "projection",
       "opticalPath",
       "perspectiveControl",
+      "sensorStack",
       "imageSurface",
       "groups",
       "doublets",

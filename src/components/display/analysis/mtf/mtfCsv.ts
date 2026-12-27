@@ -1,4 +1,4 @@
-/** Plain-text export of the MTF value table. */
+/** Plain-text export of the MTF value table, in English on every page (see `mtfExportCsv.ts`). */
 import { mtfLimitValue, mtfValueVisible } from "./mtfPresentation.js";
 import type { MtfResult } from "../../../../types/mtf.js";
 

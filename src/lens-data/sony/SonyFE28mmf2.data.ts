@@ -229,8 +229,16 @@ const LENS_DATA = {
       glass: "N-BK7",
       gapAfterMm: 1.0,
       source: "US 10,191,254 B2, Numerical Example 10, Table 28 surfaces 19–20; BF 1.000 from Table 30",
+      identity: {
+        role: "coverGlass",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent's table ends with a flat plate ahead of the image plane, read as sensor cover glass. It stands 1 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1F", fromSurface: "1", toSurface: "2" },

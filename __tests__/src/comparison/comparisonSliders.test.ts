@@ -13,7 +13,12 @@ import {
 import { focusDistanceAt } from "../../../src/optics/state/focusDistance.js";
 import type { RuntimeLens } from "../../../src/types/optics.js";
 
-import { build, buildVariableStopGapLens, buildSimplePositiveElementLens } from "../optics/testLensFixtures.js";
+import {
+  build,
+  buildVariableStopGapLens,
+  buildSimplePositiveElementLens,
+  zoomSmallestApertureFile,
+} from "../optics/testLensFixtures.js";
 
 /* ── Mock lens objects (only the fields these functions use) ── */
 const focusData = constructionFixtureData(buildVariableStopGapLens([1, 2]));
@@ -194,6 +199,17 @@ describe("computeAperturePair", () => {
     expect(sharedFNumber(tele.commonPoint, tele.widerFOPEN, tele.sharedMaxFstop)).toBeCloseTo(10, 10);
     expect(tele.commonPoint).toBeGreaterThan(wide.commonPoint);
     expect(tele.limitingPanel).toBe("b");
+  });
+
+  it("keeps the request scale while each lens stops at its smallest aperture for the current zoom", () => {
+    const zoom = build(zoomSmallestApertureFile());
+    const wide = computeAperturePair(1, zoom, lensA, 0, 0);
+    const tele = computeAperturePair(1, zoom, lensA, 1, 0);
+    expect([wide.sharedMaxFstop, tele.sharedMaxFstop]).toEqual([40, 40]);
+    expect([wide.attainableMaxFstop, tele.attainableMaxFstop]).toEqual([22, 40]);
+    expect(wide.fNumberA).toBe(22);
+    expect(tele.fNumberA).toBeCloseTo(40, 10);
+    expect(wide.stopdownA).toBe(tele.stopdownA);
   });
 
   it("tracks which lens limits the aperture when their zoom schedules cross", () => {

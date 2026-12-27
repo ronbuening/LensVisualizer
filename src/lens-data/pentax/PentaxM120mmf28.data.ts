@@ -7,18 +7,17 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * 150mm f/3.5, and the PhotonsToPhotos Optical Bench Hub lists Example 1 as this lens. The patent names no product,
  * so this is a patent design, not a confirmed factory prescription.
  * Scale: the patent is normalized to F = 100. Every printed R and d and the printed back focus are multiplied by
- * exactly 1.2 for f = 120 mm (computed EFL 119.081 mm, see the erratum). All surfaces are spherical, so no
+ * exactly 1.2 for f = 120 mm (computed EFL 119.980 mm). All surfaces are spherical, so no
  * coefficient transform applies.
- * Printed: R, d, n, Abbe number, f/2.8, half-field 10.2°, back focus 35.52 (42.624 mm here), F1.2.3 = 77.97,
- * F1.2.3.4 = 52.73 and a Petzval sum of 0.170. The model reproduces F1.2.3 (77.975 at F = 100) but not F1.2.3.4.
- * Source erratum (unresolved): the printed table traces to f = 99.23, back focus 35.21 and F1.2.3.4 = 52.54 at
- * F = 100, against the stated 100, 35.52 and 52.73. Reading r8 as 53.39 instead of the printed 53.93 reproduces all
- * three, but the claims and the Japanese original JP S53-27421 A also print 53.93, so the printed value is kept.
- * Image plane: the final gap keeps the printed back focus, 42.624 mm. The paraxial back focus is 42.249 mm, so the
- * printed plane lies 0.375 mm behind paraxial focus; it is not refocused.
+ * Printed: R, d, n, Abbe number, f/2.8, half-field 10.2°, back focus 35.52 (42.624 mm at 120), F1.2.3 = 77.97,
+ * F1.2.3.4 = 52.73 and a Petzval sum of 0.170. The model reproduces all of them.
+ * Source erratum (corrected): r8 is 53.39, not the printed 53.93 (transposed digits). As printed the table traces to
+ * f = 99.23, back focus 35.21 and F1.2.3.4 = 52.54 at F = 100, against the stated 100, 35.52 and 52.73; with 53.39 it
+ * gives 99.98, 35.51 and 52.73, and its d- and g-line focus curves match Fig. 2 from the printed image plane. The
+ * claims and the Japanese original JP S53-27421 A repeat 53.93 (maintainer ruling 2026-12-24).
  * Stop: the patent neither prints nor draws one. It sits in the long air space d6, 20.608 mm behind S6 (17.17 at
  * F = 100), which splits d6 into 20.608 + 14.000 mm. There a Coddington trace reproduces the astigmatism curves of
- * Fig. 2 (ΔS −0.214, ΔM −0.152 at 10.2° against the plotted −0.198 and −0.146 at F = 100); with the stop 5 mm behind
+ * Fig. 2 (ΔS −0.216, ΔM −0.159 at 10.2° against the plotted −0.198 and −0.146 at F = 100); with the stop 5 mm behind
  * S6 the meridional field turns back to +0.30 at the edge. Its radius is set by the paraxial entrance pupil, F/N.
  * Semi-diameters are inferred, none is printed: 22 mm on the three front elements and 11.5 mm on the rear pair, the
  * heights of Fig. 1 read at the scale of its S1 to S10 vertex span (the rear pair is drawn about half as tall); at
@@ -77,8 +76,16 @@ const LENS_DATA = {
     ],
     "errata": [
       {
-        "status": "unresolved",
-        "note": "Example 1 traces to f = 99.23, back focus 35.21 and F1.2.3.4 = 52.54 at the patent's F = 100 scale, against the stated 100, 35.52 and 52.73. Reading r8 as 53.39 instead of the printed 53.93 reproduces all three, but the claims and the Japanese original JP S53-27421 A also print 53.93, so the printed value is kept."
+        "status": "corrected",
+        "surface": "8",
+        "field": "R",
+        "printed": 64.716,
+        "applied": 64.068,
+        "evidence": [
+          "source-summary",
+          "aberration-figure"
+        ],
+        "note": "Transposed digits: r8 is printed 53.93 at the patent's F = 100 scale and corrected to 53.39 (both × 1.2 here). As printed, Example 1 traces to f = 99.23, back focus 35.21 and F1.2.3.4 = 52.54 against the stated 100, 35.52 and 52.73; with 53.39 it gives 99.98, 35.51 and 52.73. Fig. 2 plots the d and g lines within about 0.01 of the corrected model, where the printed radius puts both about 0.3 in front. The claims and the Japanese original JP S53-27421 A repeat 53.93."
       }
     ]
   },
@@ -123,7 +130,7 @@ const LENS_DATA = {
       "type": "Positive Meniscus",
       "nd": 1.80518,
       "vd": 25.4,
-      "focalLengthMm": 99.99213993087761,
+      "focalLengthMm": 101.21223813477434,
       "glass": "S-TIH6 (OHARA catalog equivalent; production supplier unspecified)",
       "role": "Dense-flint positive meniscus behind the long air space; the patent gives it a low Abbe number to correct lateral color."
     },
@@ -193,7 +200,7 @@ const LENS_DATA = {
     },
     {
       "label": "8",
-      "R": 64.716,
+      "R": 64.068, // printed r8 53.93 x 1.2 = 64.716; corrected to 53.39, see source.errata
       "d": 5.832,
       "sd": 11.5
     },

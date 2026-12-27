@@ -2212,4 +2212,14 @@ export const HOYA_GLASS_ENTRIES: readonly GlassEntry[] = [
     source:
       "HOYA Zemax OpticStudio DATA 2026-07-07 (HOYA20260707_include_obsolete.agf), discontinued BACD11 barium crown row; vendor formula-1 polynomial. Product code 564-608 omitted so bare-code annotations stay on N-SK11.",
   },
+  {
+    name: "NBF3",
+    vendor: "Hoya",
+    polynomial: [2.9479008, -0.014675177, 0.02114391, 0.00090482377, -7.328464e-5, 4.7703148e-6],
+    nd: 1.735001,
+    vd: 49.79,
+    PgF: 0.5498,
+    source:
+      "HOYA Zemax OpticStudio DATA 2026-07-07 (HOYA20260707_include_obsolete.agf), discontinued NBF3 niobium flint row; vendor formula-1 polynomial. Product code 735-498 omitted so bare-code annotations keep their existing rows.",
+  },
 ];

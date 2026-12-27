@@ -151,3 +151,11 @@ Positive evidence: [SUMITA's official download bundle](https://www.sumita-opt.co
 Current OHARA/Nikon-Hikari/SUMITA coefficient searches confirm no uniquely identified replacement. S-NPH53/S-TIH53WN/S-TIH53 have larger nominal Abbe residuals; SFN3 shares the rounded coordinate but differs in partial dispersion, unconstrained by this source. SFLDN3 is the selected existing compatible curve; no new vendor row or fitted line spectrum is needed. The removed 36 line indices and 12dPgF overrides, including L22's former ad hoc fit, stay removed.
 
 Only L22's glass/role strings and synchronized prose/header change. All twelve source pairs, surfaces, rims, cemented interfaces, stops, zoom/focus controls and genuine-source evidence remain fixed. Current catalog coverage is twelve qualified curves. The earlier Oct 30 eleven-curve/unmatched-L22 disposition is retained as history rather than redated as a fresh shape review.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20080112063A1.pdf`, Numerical Embodiment 2, PDF page 35.
+- The source tabulates all three infinity states. The focal lengths match (56.9 / 160.8 / 241.3 mm).
+- The zoom gaps after S5 and S10 match the print at every station.
+- The gap after S23 is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

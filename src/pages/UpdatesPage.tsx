@@ -9,27 +9,27 @@ import SEOHead from "../components/SEOHead.js";
 import UpdatesView from "../components/content/UpdatesView.js";
 import StaticPageShell from "../components/layout/StaticPageShell.js";
 import { SITE_NAME, SITE_URL } from "../utils/catalog/lensMetadata.js";
-import { formatUpdateMonth } from "../utils/content/updateMonths.js";
 import { RECENT_UPDATE_MONTHS } from "../utils/content/updatesArchive.js";
 import { collectionPageJsonLd } from "../utils/seo/structuredData.js";
 import { H1_STYLE } from "../utils/style/pageStyles.js";
-import { textRun } from "../utils/text.js";
+import { displayMonth } from "../i18n/dates.js";
+import { sentenceList } from "../i18n/lists.js";
+import { msg } from "../i18n/msg.js";
 
 export default function UpdatesPage() {
-  const seoDescription =
-    "Recent Surface & Stop updates — newly added lenses and a changelog of features, fixes, and improvements, with a monthly archive of everything earlier.";
+  const seoDescription = msg("articles.updates.description");
 
   return (
     <StaticPageShell
-      breadcrumbs={[{ label: "Home", to: "/" }, { label: "Updates" }]}
+      breadcrumbs={[{ label: msg("nav.home"), to: "/" }, { label: msg("nav.updates") }]}
       seo={
         <SEOHead
-          title={`Updates — ${SITE_NAME}`}
+          title={`${msg("nav.updates")} — ${SITE_NAME}`}
           description={seoDescription}
           canonicalURL={`${SITE_URL}/updates`}
           jsonLd={[
             collectionPageJsonLd({
-              name: "Updates",
+              name: msg("nav.updates"),
               description: seoDescription,
               url: `${SITE_URL}/updates`,
               route: "/updates",
@@ -40,13 +40,9 @@ export default function UpdatesPage() {
     >
       {({ theme: t }) => (
         <>
-          <h1 style={H1_STYLE}>Updates</h1>
+          <h1 style={H1_STYLE}>{msg("nav.updates")}</h1>
           <p style={{ fontSize: "0.875rem", color: t.muted, marginBottom: "1.5rem" }}>
-            {textRun(
-              "Changelog entries and newly added lenses from ",
-              RECENT_UPDATE_MONTHS.map(formatUpdateMonth).join(" and "),
-              ". Every month also has its own archive page.",
-            )}
+            {msg("articles.updates.intro", { months: sentenceList(RECENT_UPDATE_MONTHS.map(displayMonth)) })}
           </p>
 
           <UpdatesView theme={t} months={RECENT_UPDATE_MONTHS} />

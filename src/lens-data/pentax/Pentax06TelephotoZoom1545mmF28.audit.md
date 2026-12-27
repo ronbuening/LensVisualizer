@@ -33,3 +33,11 @@ Patent: US 9,784,950 B2, Numerical Embodiment 1
 - Plate check against the previous data: EFL identical and paraxial defocus unchanged at every zoom station and focus
   keyframe (worst |Δ| 3.6e-15). Physical track grows by 1.05 × (1 − 1/1.51633) = 0.358 mm. Surface validation and the
   image-circle audit pass.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US9784950.pdf`, Example 1, PDF page 33.
+- The source tabulates all three infinity states. The focal lengths match (15.5 / 21.49 / 44.04 mm).
+- The zoom gaps after S5, S12 and S16 match the print at every station.
+- The gap after S25 is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

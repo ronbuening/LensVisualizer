@@ -45,7 +45,7 @@ The focal lengths below are standalone in-air element focal lengths after the $0
 
 ### L1 — Negative Meniscus, Convex to Object
 
-$nd = 1.56883$, $\nu_d = 56.0$. Glass: S-BAL14 class (OHARA). $f = -100.5$ mm.
+$nd = 1.56883$, $\nu_d = 56.0$. Glass: BAC4 (HOYA catalog equivalent). $f = -100.5$ mm.
 
 L1 is the first diverging element of the retrofocus front group. Its two positive radii form a negative meniscus convex toward the object. The steeper rear surface supplies the negative power while avoiding a single excessively strong front negative element.
 
@@ -101,11 +101,11 @@ L8 is the final biconvex converging element. It supplies the last positive power
 
 ## Glass Identification and Selection
 
-The patent gives refractive indices and Abbe numbers but does not name catalog glasses. The identifications below are catalog-equivalent matches against current OHARA and SCHOTT data. Because the production Nikon lens went through later material and curvature changes, these names should be read as matches to the patent's optical constants, not as verified production glass inventory.
+The patent gives refractive indices and Abbe numbers but does not name catalog glasses. The identifications below are catalog-equivalent matches against OHARA, SCHOTT and HOYA data. Because the production Nikon lens went through later material and curvature changes, these names should be read as matches to the patent's optical constants, not as verified production glass inventory.
 
 | Element | Patent $nd$ | Patent $\nu_d$ | Catalog match | Catalog $nd$ / $\nu_d$ | Comment |
 |---|---:|---:|---|---:|---|
-| L1 | 1.56883 | 56.0 | S-BAL14 (OHARA) | 1.56883 / 56.36 | Close barium crown match; patent Abbe is lower by 0.36. |
+| L1 | 1.56883 | 56.0 | BAC4 (HOYA) | 1.56883 / 56.04 | Barium crown with the same index; patent Abbe is lower by 0.04. |
 | L2 | 1.54814 | 45.9 | S-TIL1 (OHARA) | 1.54814 / 45.79 | Close light-flint match. |
 | L3 | 1.80411 | 46.4 | S-LAH65V class (OHARA) | 1.80400 / 46.58 | High-index lanthanum dense flint class. |
 | L4 | 1.50137 | 56.5 | K10 (SCHOTT catalog equivalent) | 1.50137 / 56.41 | Official legacy datasheet supplies the coefficient curve; production supplier remains unspecified. |
@@ -187,5 +187,6 @@ Surface/circle checks and complete inferred-cut beam checks pass; the format cor
 - US 3,576,360, "Wide Angle Photographic Objective of Large Aperture Ratio," Yoshiyuki Shimizu, Nippon Kogaku K.K., granted April 27, 1971; Embodiment 1 / FIG. 1 / Claim 2.
 - Nikon Imaging, ["NIKKOR - The Thousand and One Nights No.27: Ai Nikkor 35 mm F1.4S"](https://imaging.nikon.com/imaging/information/story/0027/).
 - Nikon USA, [Nikkor lens brochure, Nikkor 35 mm f/1.4 specifications](https://www.nikonusa.com/fileuploads/pdfs/Nikkor%20lens%20Broch_061017.pdf).
-- OHARA Corporation datasheets: [S-BAL14](https://oharacorp.com/glass/s-bal14/), [S-TIL1](https://oharacorp.com/glass/s-til1/), [S-LAH65V](https://oharacorp.com/glass/s-lah65v/), [S-LAH66](https://oharacorp.com/glass/s-lah66/), [S-LAL8](https://oharacorp.com/glass/s-lal8/).
+- HOYA Optics Division, [optical glass data download](https://www.hoya-opticalworld.com/english/datadownload/index.html), BAC4.
+- OHARA Corporation datasheets: [S-TIL1](https://oharacorp.com/glass/s-til1/), [S-LAH65V](https://oharacorp.com/glass/s-lah65v/), [S-LAH66](https://oharacorp.com/glass/s-lah66/), [S-LAL8](https://oharacorp.com/glass/s-lal8/).
 - SCHOTT datasheets: [K10](https://media.schott.com/api/public/content/54e8399a2f2e4922a6137cc456562948?v=295af8a2), [SF56A](https://media.schott.com/api/public/content/7428154cd0e04bd5a0cff3defb79443c?v=d460f7da).

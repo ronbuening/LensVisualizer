@@ -4,6 +4,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Unscaled prescription at sodium D; Table 1 (PDF p. 5) clear diameters / 2 set all seven surface semidiameters.
  * The stop lies 3 mm before L3, dividing the printed 21 mm gap into 18 + 3 mm.
  * Its radius is derived from nominal f/2.2; the printed clear diameters limit the beam to about f/2.24.
+ * Image plane re-solved for paraxial focus (LENS_DATA_SPEC Image-Plane Consistency): S7 d 43.22 -> 43.290290 mm
+ * (offset +0.070290 -> 0). The printed f' 84.01 and back focus 43.22 mm are e-line paraxial values (84.015 / 43.223 mm).
  * Infinity focus only, with closeFocusM = 1e15 as a placeholder; no close-focus travel is supplied.
  * The KMZ-made Lomography × Zenit New Petzval 85 belongs to this patent family,
  * but its published focal length, back focus and vertex track differ from the patent values.
@@ -115,7 +117,7 @@ const LENS_DATA = {
     {
       "label": "7",
       "R": -42.17,
-      "d": 43.22,
+      "d": 43.29029, // printed 43.22; re-solved for paraxial focus
       "sd": 11.2
     }
   ],

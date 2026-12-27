@@ -154,3 +154,16 @@ All six release lenses retain 81/81 catalog-backed elements; no additional curve
 The patent prints a magnification and no object distance for these states. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-22 — S13 and S15, retain
+
+JP 2011-48232 A, Numerical Example 3. S13 and S15 bracket the iris. Test their 0.5 and 1.3 mm offsets
+separately. Neither air row establishes a second clipping diameter.
+
+Wide-open exact traces on a 24 × 24 pupil grid. Loss is the largest extra rejection among passing
+off-axis cells at either illustrative radius. The existing transcription supplies no measured openings.
+
+| Test location | Peak axial / all rays, mm | Trial radii, mm | Extra loss, % |
+| --- | ---: | ---: | ---: |
+| 0.5 mm after S12 | 6.90 / 6.90 | 7.10 / 7.45 | 0.0 / 0.0 |
+| 1.3 mm after STO | 6.95 / 7.23 | 7.16 / 7.51 | 0.0 / 0.0 |

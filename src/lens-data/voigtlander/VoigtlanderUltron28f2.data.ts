@@ -4,14 +4,14 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Matching JP7546909B2 table p.6 retains the same malformed ASP18 A6=-336E-07.
  * Existing -3.36e-7 remains an inferred decimal repair, not a confirmed source value.
  * Source radii, spacings, glass coordinates, source-listed element focal lengths and SDs retained.
- * Source summary and rounded table disagree in EFL/near conjugate; see analysis.
+ * L9 nd corrected 1.62999 -> 1.62299 (source.errata): the printed index misses the source's own L9 FL, f and ZD18.
  * Figure101 cover/filter is excluded; no plate thickness/index is supplied for conversion.
  *
- * MTF census: Table 1 / ¶0035 explicitly defines ZD18 as last lens to image.
- * At infinity ZD18=18.40; computed d-line BFL=18.469147 and EFL=28.579770
- * versus printed 28.50. All radii/gaps/indices match. Preserve the source
- * image distance and documented malformed A6; no evidence establishes a
- * designer best-focus plane or supplies parameters for the depicted filter.
+ * Table 1 / ¶0035 explicitly defines ZD18 as last lens to image. With the
+ * corrected L9 the prescription gives EFL 28.500 and BFL 18.394 mm against
+ * the printed 28.50 and 18.40, and both printed ZD18 rows are in focus.
+ * The documented malformed A6 is kept; the source supplies no parameters
+ * for the depicted filter.
  */
 
 const LENS_DATA = {
@@ -39,6 +39,17 @@ const LENS_DATA = {
     patentYear: 2022,
     authors: ["Yoshihisa Yomogida", "Yuki Shibata"],
     assignees: ["Cosina Co., Ltd."],
+    errata: [
+      {
+        status: "corrected",
+        surface: "15",
+        field: "nd",
+        printed: 1.62999,
+        applied: 1.62299,
+        evidence: ["source-summary", "aberration-figure"],
+        note: "The printed index gives L9 a focal length of −98.90 mm against the table's −100.00, f = 28.580 mm against 28.50 and a back focus of 18.469 mm against 18.40. With 1.62299 they are −100.00, 28.500 and 18.394 mm; the other nine element focal lengths already match. Fig. 3 plots the 587.6 nm axial focus on the image plane, where the printed index leaves it 0.07 mm behind.",
+      },
+    ],
   },
 
   /* ── Elements ──
@@ -156,13 +167,12 @@ const LENS_DATA = {
       name: "L9",
       label: "Element 9 (Nnb)",
       type: "Negative Meniscus",
-      nd: 1.62999,
+      nd: 1.62299, // printed 1.62999; see source.errata
       vd: 58.12,
       focalLengthMm: -100.0,
-      glass:
-        "J-PSKH8 catalog equivalent (patent 630581; production supplier unspecified) (inferred coordinate counterpart)",
+      glass: "BACD15 (HOYA, corrected nd/vd match) (inferred coordinate counterpart)",
       apd: false,
-      role: "Weak negative meniscus. Source FL is −100 mm, while the rounded radii/index give about −98.90 mm; no patent APD claim.",
+      role: "Weak negative meniscus. Source FL is −100 mm, which the corrected index reproduces; no patent APD claim.",
     },
     {
       id: 10,
@@ -225,9 +235,9 @@ const LENS_DATA = {
 
   /* ── Focus configuration ── */
   focus: {
-    closeFocusM: 0.4921574,
+    closeFocusM: 0.4903,
     description:
-      "Source near station: ZD0=430 mm plus LT=60.2274 mm and 1.93 mm extension gives 49.22 cm. All lenses and stop move together. The rounded prescription instead computes about 50.98 cm; this source discrepancy remains unresolved.",
+      "Source near station: ZD0=430 mm from the first surface. All lenses and stop move together. ZD18, the last lens to the image, grows from 18.40 to 20.33 mm as printed, which puts the near station 49.22 cm from object to image.",
     // (moved from publishedStations) The close-focus row is source-tabulated.
     published: [1],
     conjugates: [

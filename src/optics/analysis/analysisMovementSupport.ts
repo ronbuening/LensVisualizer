@@ -7,6 +7,7 @@ import { isAxialImagePlane, resolvedImagePlaneToPlane3 } from "../prescription/i
 import { runtimeView } from "../prescription/runtimeView.js";
 import { isFiniteOnlyFocus } from "../state/focusDistance.js";
 import { stopInnerBlockedSemiDiameter } from "../trace/stopObstruction.js";
+import type { SectionUnavailableReason } from "./reasons.js";
 
 type FocusRange = Pick<RuntimeLens, "focusRange">;
 type AnalysisAvailabilityLens = FocusRange | RuntimeLens | CompiledLens;
@@ -33,17 +34,17 @@ export interface AnalysisSectionAvailability {
   available: boolean;
   movementActive: boolean;
   mode: AnalysisSectionMode;
-  reason: string | null;
+  reason: SectionUnavailableReason | null;
   unsupportedPath?: AnalysisPathClass;
 }
 
-const AXIAL_PLANE_REASONS: Partial<Record<AnalysisSectionId, string>> = {
-  "field-curvature": "Field curvature and astigmatism require an axial image plane on a folded optical path.",
-  coma: "Coma analysis requires an axial image plane on a folded optical path.",
-  chromatic: "Chromatic analysis requires an axial image plane on a folded optical path.",
-  distortion: "Folded distortion requires an axial image plane.",
-  vignetting: "Vignetting requires an axial image plane on a folded optical path.",
-  mtf: "MTF requires an axial image plane on a folded optical path.",
+const AXIAL_PLANE_REASONS: Partial<Record<AnalysisSectionId, SectionUnavailableReason>> = {
+  "field-curvature": "axial-plane-field-curvature",
+  coma: "axial-plane-coma",
+  chromatic: "axial-plane-chromatic",
+  distortion: "axial-plane-distortion",
+  vignetting: "axial-plane-vignetting",
+  mtf: "axial-plane-mtf",
 };
 
 /**
@@ -66,6 +67,7 @@ const MOVEMENT_AWARE_SECTIONS = new Set<AnalysisSectionId>([
   "pupils",
 ]);
 
+/** Thrown where a caller runs a refused section; the message is the reason's code, or a note to the caller. */
 export class AnalysisSectionUnavailableError extends Error {
   readonly section: AnalysisSectionId;
 
@@ -80,7 +82,7 @@ function finiteFocusAnalysisReason(
   section: AnalysisSectionId,
   lens: FocusRange | undefined,
   perspective = false,
-): string | null {
+): SectionUnavailableReason | null {
   if (!lens || !isFiniteOnlyFocus(lens)) return null;
   switch (section) {
     case "spherical-aberration":
@@ -90,11 +92,9 @@ function finiteFocusAnalysisReason(
     case "bokeh":
     case "distortion":
     case "vignetting":
-      return "Not available for finite-focus lenses yet: this analysis traces an object at infinity.";
+      return "finite-focus";
     case "pupils":
-      return perspective
-        ? "Not available for finite-focus lenses yet: perspective pupil sampling traces an object at infinity."
-        : null;
+      return perspective ? "finite-focus-moved-pupils" : null;
     default:
       return null;
   }
@@ -172,7 +172,7 @@ export function analysisSectionAvailability(
       movementActive,
       mode: "unavailable",
       unsupportedPath: path,
-      reason: "This analysis section is not available for a centrally obstructed stop yet.",
+      reason: "obstructed-stop",
     };
   }
   if (movementActive && path && path !== "sequential-annular" && section === "vignetting") {
@@ -182,7 +182,7 @@ export function analysisSectionAvailability(
       movementActive,
       mode: "unavailable",
       unsupportedPath: path,
-      reason: "Vignetting on this optical path is available in the centred state.",
+      reason: "vignetting-moved-path",
     };
   }
   if (!movementActive) {
@@ -199,8 +199,7 @@ export function analysisSectionAvailability(
     available: false,
     movementActive: true,
     mode: "unavailable",
-    reason:
-      "This analysis section is not movement-aware yet. Centered-lens results are suppressed while tilt or shift is active.",
+    reason: "section-not-movement-aware",
   };
 }
 

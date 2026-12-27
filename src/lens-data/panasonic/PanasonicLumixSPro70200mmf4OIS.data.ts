@@ -506,8 +506,16 @@ const LENS_DATA = {
       glass: "N-BK7",
       gapAfterMm: 0.3481,
       source: "JP 2020-086133 A, Numerical Example 6 surfaces 42–43",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent's reference signs call F a filter ahead of the image plane without saying whose it is. It stands 0.348 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "5" },

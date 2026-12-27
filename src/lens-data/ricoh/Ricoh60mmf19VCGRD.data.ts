@@ -272,8 +272,16 @@ const LENS_DATA = {
       // Not printed: legacy air-equivalent paraxial BFD 8.684199096476275 − 7.08 − 1.50/1.50000.
       gapAfterMm: 0.604199096476275,
       source: "JP 2010-164839 A, Example 4 Table 7 surfaces 16–17 (gap after derived, not printed)",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent draws the low-pass and infrared-cut filters and the sensor's cover glass as a single plane-parallel plate F.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "1F", fromSurface: "1", toSurface: "4A" },

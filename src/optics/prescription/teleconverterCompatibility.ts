@@ -130,6 +130,69 @@ function hostLastGapThicknesses(host: TeleconverterHost): number[] {
   return values;
 }
 
+/** A plain ring in air: flat, not the iris, and with no optical or folded role. Reads canonical and file surfaces. */
+function isAirStop(surface: TeleconverterHost["surfaces"][number], before: typeof surface): boolean {
+  const opensIntoAir = (row: typeof surface) =>
+    "medium" in row ? (row as { medium: unknown }).medium === null : row.nd === 1 && row.elemId === 0;
+  /* A canonical flat is not a number; a file view's is a very large one. */
+  const flat = typeof surface.R !== "number" || Math.abs(surface.R) > 1e10;
+  return (
+    flat &&
+    surface.label !== "STO" &&
+    surface.interaction === undefined &&
+    surface.innerSd === undefined &&
+    surface.diffractive === undefined &&
+    opensIntoAir(surface) &&
+    opensIntoAir(before)
+  );
+}
+
+/**
+ * Count the host's trailing air stops that a mounted converter passes through.
+ *
+ * A fixed ring near the mount can stand behind the converter's first vertex. When every converter rim is smaller than
+ * its opening, the converter's glass sits inside the ring and the ring blocks nothing, so composition leaves it out.
+ * A ring ahead of the converter stays. One the glass cannot pass also stays, and the pair then fails the clearance
+ * rule. Only rings between fixed gaps qualify.
+ *
+ * @param host - host fit facts, with no rear plate ahead of the converter
+ * @param tc - converter fit facts
+ * @returns number of trailing host surfaces to leave out
+ */
+function countPassedAirStops(host: TeleconverterHost, tc: ReturnType<typeof converterFacts>): number {
+  const { surfaces } = host;
+  const varies = (label: string) => label in (host.var ?? {}) || label in (host.aberrationControl?.var ?? {});
+  const widestRim = Math.max(...tc.surfaces.map((surface) => surface.rimExtensionSd ?? surface.sd));
+  let toImage = rearPlateAirEquivalentMm(host.rearPlates ?? []);
+  let count = 0;
+  for (let i = surfaces.length - 1; i > 0; i--) {
+    const stop = surfaces[i];
+    const before = surfaces[i - 1];
+    toImage += stop.d;
+    if (!isAirStop(stop, before) || varies(stop.label) || varies(before.label)) break;
+    if (toImage - tc.masterImageDistanceMm >= MIN_TELECONVERTER_GAP_MM || !(stop.sd > widestRim)) break;
+    count++;
+  }
+  return count;
+}
+
+/**
+ * Remove trailing air stops and close the space they stood in.
+ *
+ * @param surfaces - host surfaces, front to back
+ * @param count - trailing surfaces to remove
+ * @returns the remaining surfaces; the last one's gap now reaches where the removed ones' did
+ */
+export function withoutTrailingAirStops<Surface extends { d: number }>(
+  surfaces: readonly Surface[],
+  count: number,
+): Surface[] {
+  const kept = surfaces.slice(0, surfaces.length - count);
+  const last = kept[kept.length - 1];
+  kept[kept.length - 1] = { ...last, d: surfaces.slice(-count).reduce((sum, stop) => sum + stop.d, last.d) };
+  return kept;
+}
+
 /**
  * Split a host's rear plates into those ahead of the converter and those behind it.
  *
@@ -180,10 +243,13 @@ export function teleconverterGeometry(
   input: TeleconverterHost | CanonicalLens,
   converter: TeleconverterData | CanonicalTeleconverter,
 ): TeleconverterGeometry {
-  const host = hostFacts(input);
+  const facts = hostFacts(input);
   const tc = converterFacts(converter);
-  const hostPlates = host.rearPlates ?? [];
+  const hostPlates = facts.rearPlates ?? [];
   const split = splitRearPlates(hostPlates, tc.masterImageDistanceMm);
+  const passedAirStops = split.ahead > 0 ? 0 : countPassedAirStops(facts, tc);
+  const host =
+    passedAirStops > 0 ? { ...facts, surfaces: withoutTrailingAirStops(facts.surfaces, passedAirStops) } : facts;
   const lastGaps = hostLastGapThicknesses(host);
 
   let lastGapShiftMm = 0;
@@ -212,6 +278,7 @@ export function teleconverterGeometry(
     minJunctionGapMm,
     finalGapMm: tcAirBackFocus - split.behindAirEq,
     extensionMm: tcVertexLength + tcAirBackFocus - tc.masterImageDistanceMm,
+    ...(passedAirStops > 0 ? { passedAirStops } : {}),
   };
 }
 

@@ -36,6 +36,7 @@ import {
 import { computeOffAxisFieldGeometry, isOffAxisVectorFieldGeometry, traceOffAxisBundleFromSamples } from "./offAxis.js";
 import type { OffAxisBundle, ProjectionAwareOffAxisFieldGeometry } from "./offAxis.js";
 import type { AnalysisSamplingOptions } from "../analysisQuality.js";
+import { computeSpotMetrics } from "./spotMetrics.js";
 import type { AimedPupilRay } from "../pupils/aimedPupil.js";
 
 const COMA_PREVIEW_MIN_SHARED_HALF_RANGE_MM = 0.01;
@@ -375,22 +376,16 @@ function buildComaPointCloudFieldFootprintFromBundle(
   }));
   if (points.length < COMA_POINT_CLOUD_MIN_VALID_SAMPLES) return null;
 
-  const totalWeight = points.reduce((sum, point) => sum + point.weight, 0);
-  if (totalWeight <= 1e-12) return null;
+  const spot = computeSpotMetrics(
+    points.map((point) => ({ x: point.tangentialImageHeight, y: point.sagittalImageHeight, weight: point.weight })),
+  );
+  if (!spot) return null;
 
   const tangentialHeights = points.map((point) => point.tangentialImageHeight);
   const sagittalHeights = points.map((point) => point.sagittalImageHeight);
-  const centroidTangentialImageHeight =
-    points.reduce((sum, point) => sum + point.tangentialImageHeight * point.weight, 0) / totalWeight;
-  const centroidSagittalImageHeight =
-    points.reduce((sum, point) => sum + point.sagittalImageHeight * point.weight, 0) / totalWeight;
-  const rmsRadiusMm = Math.sqrt(
-    points.reduce((sum, point) => {
-      const dx = point.tangentialImageHeight - centroidTangentialImageHeight;
-      const dy = point.sagittalImageHeight - centroidSagittalImageHeight;
-      return sum + point.weight * (dx * dx + dy * dy);
-    }, 0) / totalWeight,
-  );
+  const centroidTangentialImageHeight = spot.centroidX;
+  const centroidSagittalImageHeight = spot.centroidY;
+  const rmsRadiusMm = spot.rmsRadius;
 
   const minRelativeTangentialImageHeight = Math.min(...tangentialHeights);
   const maxRelativeTangentialImageHeight = Math.max(...tangentialHeights);
@@ -425,6 +420,8 @@ function buildComaPointCloudFieldFootprintFromBundle(
     centroidSagittalImageHeight,
     rmsRadiusMm,
     rmsRadiusUm: rmsRadiusMm * 1000,
+    ee50RadiusUm: spot.ee50Radius === null ? null : spot.ee50Radius * 1000,
+    ee80RadiusUm: spot.ee80Radius === null ? null : spot.ee80Radius * 1000,
     tangentialSpanMm,
     tangentialSpanUm: tangentialSpanMm * 1000,
     sagittalSpanMm,
@@ -522,6 +519,8 @@ function emptyComaPointCloudPreviewFieldResult(
     centroidSagittalImageHeight: 0,
     rmsRadiusMm: 0,
     rmsRadiusUm: 0,
+    ee50RadiusUm: null,
+    ee80RadiusUm: null,
     tangentialSpanMm: 0,
     tangentialSpanUm: 0,
     sagittalSpanMm: 0,
@@ -563,6 +562,8 @@ function comaPointCloudPreviewFieldResultFromFootprint({
     centroidSagittalImageHeight: footprint.centroidSagittalImageHeight,
     rmsRadiusMm: footprint.rmsRadiusMm,
     rmsRadiusUm: footprint.rmsRadiusUm,
+    ee50RadiusUm: footprint.ee50RadiusUm,
+    ee80RadiusUm: footprint.ee80RadiusUm,
     tangentialSpanMm: footprint.tangentialSpanMm,
     tangentialSpanUm: footprint.tangentialSpanUm,
     sagittalSpanMm: footprint.sagittalSpanMm,

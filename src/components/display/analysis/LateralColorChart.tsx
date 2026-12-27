@@ -15,6 +15,7 @@ import {
   symmetricDomain,
 } from "./charts/chartMath.js";
 import { chromaticChannelColor, chromaticChannelLegendLabel } from "./chromaticChartUtils.js";
+import { msg } from "../../../i18n/viewerMsg.js";
 
 interface LateralColorChartProps {
   result: LateralColorCurveResult | null;
@@ -38,7 +39,7 @@ export default function LateralColorChart({
   channelReference = "d",
 }: LateralColorChartProps) {
   if (!result || result.fields.length < 2) {
-    return <AnalysisEmptyState t={t}>Not enough field data to plot lateral color.</AnalysisEmptyState>;
+    return <AnalysisEmptyState t={t}>{msg("chromatic.lateral.noFields")}</AnalysisEmptyState>;
   }
 
   const channelPoints = new Map<ChromaticChannel, ChannelPoint[]>();
@@ -60,9 +61,7 @@ export default function LateralColorChart({
   if (plottedChannels.length < 2) {
     return (
       <AnalysisEmptyState t={t}>
-        {result.reference
-          ? "Not enough whole fields to plot lateral color."
-          : "Not enough usable chromatic chief-ray data to plot lateral color."}
+        {result.reference ? msg("chromatic.lateral.noWholeFields") : msg("chromatic.lateral.noData")}
       </AnalysisEmptyState>
     );
   }
@@ -87,8 +86,8 @@ export default function LateralColorChart({
       yScale={yScale}
       xTickLabel={formatFieldFractionTick}
       yTickLabel={formatSignedCompactTick}
-      xLabel="Field position"
-      yLabel={`Height from ${referenceLabel} (um)`}
+      xLabel={msg("chromatic.lateral.xAxis")}
+      yLabel={msg("chromatic.lateral.yAxis", { line: referenceLabel })}
       referenceLines={[{ value: 0, label: referenceLabel, opacity: 0.6 }]}
     >
       {plottedChannels.map((channel) => {

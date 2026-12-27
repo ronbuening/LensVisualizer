@@ -38,6 +38,7 @@ export function engineTraceToRuntimeRayResult(
   const pts: number[][] = [leadPoint];
   const ghostPts: number[][] = [];
   appendTracePoints(result, pts, ghostPts, ghost, L);
+  if (result.blockedByAperture) pts.push([result.terminalPoint[2], result.terminalPoint[1]]);
   appendImagePlanePoint(result, pts);
   return {
     pts,
@@ -104,6 +105,7 @@ function appendTracePoints(
     if (hit.clipped) {
       // Intersection misses terminate before adding a hit; ghost points here
       // are only real clipped surface hits. A rim land's clip is drawn on its land.
+      if (ghost && hit.airClip) ghostPts.push([hit.airClip.point[2], hit.airClip.point[1]]);
       const land = rimLandPoint(L.surfaces[hit.surfaceIndex], hit);
       if (ghost) ghostPts.push(land ? [land[2], land[1]] : point);
     } else {

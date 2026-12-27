@@ -105,3 +105,10 @@ No correction was required. `assertCatalogConsistent()` and the scoped resolver 
 `focus.closeFocusM` 0.5 → 0.5 m, with per-station `closeFocusM` 0.5 / 0.553 / 1 m. The close-focus distance now records where the authored close row focuses — its paraxial in-focus object-to-image distance — so the close-focus label and `closeFocusM` agree within 2 %. The old value was up to 100.0 % from that row. No gap, keyframe, published flag or other optical value changed.
 
 - Why the old value differed: derived close rows already follow Nikon's published MFDs; per-station values record them.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JPWO2020105107A1.pdf`, Example 1, PDF page 21.
+- The source tabulates all three infinity states. The focal lengths match (51.5 / 86.28 / 242.8 mm).
+- The zoom gaps after S5, S10, S22, S25 and S29 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

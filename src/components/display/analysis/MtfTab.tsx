@@ -1,8 +1,9 @@
 /** MTF stays outside render-time optics; requests execute only in the mounted tab's worker. */
 import type { Theme } from "../../../types/theme.js";
+import { msg } from "../../../i18n/viewerMsg.js";
 import MtfControls from "./mtf/MtfControls.js";
 import MtfDataWarning from "./mtf/MtfDataWarning.js";
-import { MTF_EXPORT_DISCLAIMER } from "./mtf/mtfExportContext.js";
+import { MTF_DISCLAIMER } from "./mtf/mtfExportContext.js";
 import {
   MtfAssumptions,
   MtfDetails,
@@ -24,8 +25,8 @@ export default function MtfTab({ t, ...input }: MtfTabProps) {
   const model = useMtfTabModel(input);
   const { preferences, spectrum, isSweep, chartResult } = model;
   return (
-    <section style={{ color: t.value, fontSize: 12 }} aria-label="Simulated MTF">
-      <h3 style={{ margin: "0 0 4px", fontSize: 14 }}>Simulated MTF</h3>
+    <section style={{ color: t.value, fontSize: 12 }} aria-label={msg("mtf.title")}>
+      <h3 style={{ margin: "0 0 4px", fontSize: 14 }}>{msg("mtf.title")}</h3>
       <MtfSettingsNotice model={model} t={t} />
       <MtfLensHeader model={model} t={t} />
       <MtfControls
@@ -53,7 +54,7 @@ export default function MtfTab({ t, ...input }: MtfTabProps) {
       >
         <MtfModelChart model={model} t={t} />
       </MtfDataWarning>
-      <p style={{ color: t.muted, margin: "4px 0" }}>{MTF_EXPORT_DISCLAIMER}</p>
+      <p style={{ color: t.muted, margin: "4px 0" }}>{MTF_DISCLAIMER}</p>
       <MtfAssumptions model={model} t={t} />
     </section>
   );

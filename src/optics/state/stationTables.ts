@@ -4,11 +4,37 @@
  * Callers retain control clamping and table fallbacks; interpolation preserves zoom-before-focus arithmetic.
  */
 
-import type { AberrationPositionRange, AberrationVarRange, VarRange, RuntimeLens } from "../../types/optics.js";
+import type {
+  AirAperture,
+  AberrationPositionRange,
+  AberrationVarRange,
+  VarRange,
+  RuntimeLens,
+} from "../../types/optics.js";
 import { lerp } from "../math/numerics.js";
 
 /** Implicit focus control positions for legacy infinity/close ranges. */
 export const DEFAULT_FOCUS_POSITIONS: readonly number[] = Object.freeze([0, 1]);
+
+/** Smallest gap change in mm between two stations that counts as modeled movement. */
+export const MOVEMENT_EPSILON_MM = 1e-6;
+
+/**
+ * Whether the lens models focus travel: some gap differs between two focus keyframes of one zoom station. The focus
+ * control is offered only then.
+ *
+ * @param L - variable gaps and zoom flag, as a runtime lens carries them
+ * @returns false for a prescription that keeps its infinity gaps at every focus position
+ */
+export function hasModeledFocusTravel({ varByIdx, isZoom }: Pick<RuntimeLens, "varByIdx" | "isZoom">): boolean {
+  const moves = (thicknesses: readonly number[]) =>
+    thicknesses.some((thickness) => Math.abs(thickness - thicknesses[0]) > MOVEMENT_EPSILON_MM);
+  return Object.values(varByIdx ?? {}).some((range) => {
+    const zoomIndexed = Array.isArray(range[0]);
+    if (zoomIndexed !== isZoom) return false;
+    return zoomIndexed ? (range as readonly (readonly number[])[]).some(moves) : moves(range as readonly number[]);
+  });
+}
 
 /**
  * Clamp a zoom-table control, retaining the historical non-finite fallback to wide.
@@ -47,6 +73,13 @@ export function interpolateStationTable(
   if (values.length === 1) return values[0];
   const { fromIndex, toIndex, fraction } = stationSegment(controlT, values.length, endpoint);
   return lerp(values[fromIndex], values[toIndex], fraction);
+}
+
+/** Resolve a secondary diaphragm independently of the iris and its stop-down setting. */
+export function airApertureAtZoom(aperture: AirAperture | undefined, zoomT: number) {
+  if (!aperture) return undefined;
+  const sd = typeof aperture.sd === "number" ? aperture.sd : interpolateStationTable(zoomT, aperture.sd);
+  return Object.freeze({ ...aperture, sd });
 }
 
 /**

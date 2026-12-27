@@ -8,6 +8,7 @@ import {
   buildSimplePositiveElementLens,
   buildVariableStopGapLens,
   finiteFocusZoomFile,
+  zoomSmallestApertureFile,
 } from "../../optics/testLensFixtures.js";
 import DiagramControls from "../../../../src/components/controls/DiagramControls.js";
 import { buildFixtureLens as buildLens } from "../../optics/constructionFixtures.js";
@@ -190,6 +191,13 @@ describe("DiagramControls", () => {
     expect(screen.queryByText(/marketed/)).toBeNull();
   });
 
+  it("keeps a marketed distance and its unit on one line", () => {
+    const L = buildLens(constructionFixtureData(LENS_CATALOG["sonnar-50f15"]));
+    const catalog = { ...L.source.catalog, closeFocusM: { marketing: 0.23 } };
+    renderControls({ ...L, source: { ...L.source, catalog } }, { focusT: 1 });
+    expect(screen.getByText("marketed 23 cm").textContent).toBe("marketed 23\u00a0cm");
+  });
+
   it("names the paraxial working f-number where it differs, and says why where there is none", () => {
     const L = buildSimplePositiveElementLens();
     renderControls(L, { showEffectiveAperture: true, paraxialWorkingFNum: { status: "computed", value: L.FOPEN + 1 } });
@@ -211,6 +219,21 @@ describe("DiagramControls", () => {
     expect(screen.queryByRole("button", { name: "Set aperture to f/1" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Set aperture to f/1.03" }));
     expect(callbacks.onStopdownChange).toHaveBeenCalledWith(0);
+  });
+
+  it("ends the slider and its shortcuts at the smallest aperture of the current zoom position", () => {
+    const L = buildLens(zoomSmallestApertureFile());
+    const stops = () => screen.getAllByRole("button", { name: /^Set aperture to/ }).map((button) => button.textContent);
+    const { callbacks } = renderControls(L, { apertureExpanded: true, zoomT: 0 });
+    // The end label and the f/22 shortcut.
+    expect(screen.getAllByText("f/22")).toHaveLength(2);
+    expect(stops()).toEqual(["f/4.0", "f/8.0", "f/16", "f/22"]);
+    fireEvent.click(screen.getByRole("button", { name: "Set aperture to f/22" }));
+    expect(callbacks.onStopdownChange).toHaveBeenCalledWith(expect.closeTo(Math.log(22 / 4) / Math.log(40 / 4), 10));
+    cleanup();
+    renderControls(L, { apertureExpanded: true, zoomT: 1 });
+    expect(screen.getAllByText("f/40")).toHaveLength(2);
+    expect(stops()).toEqual(["f/4.0", "f/8.0", "f/16", "f/22", "f/32", "f/40"]);
   });
 
   it("rounds a precise patent shortcut label while retaining its numeric endpoint", () => {

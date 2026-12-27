@@ -119,7 +119,7 @@ const LENS_DATA = {
       nd: 1.64831,
       vd: 33.8,
       focalLengthMm: -27.23003592645148,
-      glass: "648338 / SF2-class (supplier unresolved)",
+      glass: "SF12 (SUMITA) coordinate-compatible spectral proxy; production supplier unresolved",
       apd: false,
       role: "Negative member of the rear cemented pair in functional group G2.",
       diagramLabel: "L4a",

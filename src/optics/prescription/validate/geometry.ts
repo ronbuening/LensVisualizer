@@ -38,6 +38,58 @@ export function validateGeometry(
   /* Cuts and extensions share the same land, but only a cut changes the cap's clear radius. */
   const rimSag = (i: number, h: number) => rimOutlineSag((r) => conicPolySag(r, S[i].R, asphByIdx[i]), lands[i], h);
 
+  for (const [i, surface] of S.entries()) {
+    if (surface.clearSd !== undefined && cuts[i] && surface.clearSd > cuts[i].radius)
+      errors.push(`Surface "${surface.label}": clearSd cannot exceed the rim cut radius`);
+    const a = surface.airAperture;
+    if (!a || !S[i + 1]) continue;
+    // A signed vertex offset can be valid. Check the opaque part against both
+    // actual outlines, including lands, at each station and focus keyframe.
+    const gaps = data.var?.[surface.label];
+    const stations = isZoom && Array.isArray(data.zoomPositions) ? data.zoomPositions.length : 1;
+    const minGap = (index: number) => {
+      const row = gaps ? (isZoom ? gaps[index] : gaps) : [surface.d];
+      if (!Array.isArray(row)) return NaN;
+      return row.reduce(
+        (min: number, value: unknown) => (typeof value === "number" ? Math.min(min, value) : min),
+        Infinity,
+      );
+    };
+    // The gap and aperture interpolate independently. The face sag is nonlinear,
+    // so positive endpoint clearances alone do not guarantee clearance between them.
+    const steps = Array.isArray(a.sd) ? 16 : 1;
+    for (let step = 0; step <= (stations - 1) * steps; step++) {
+      const station = step / steps;
+      const left = Math.floor(station);
+      const right = Math.ceil(station);
+      const t = station - left;
+      const radius = Array.isArray(a.sd) ? (1 - t) * a.sd[left] + t * a.sd[right] : a.sd;
+      const gap = (1 - t) * minGap(left) + t * minGap(right);
+      if (!Number.isFinite(radius) || !(radius > 0) || !Number.isFinite(gap)) continue;
+      const offset = a.from === "next" ? gap + a.offsetMm : a.offsetMm;
+      for (const j of [i, i + 1]) {
+        const outer = rimSd(j);
+        if (S[j].label === "STO" || !(outer >= radius)) {
+          if (j === i ? offset < 0 : gap < offset)
+            errors.push(
+              `Surface "${surface.label}": airAperture "${a.label}" is beyond the air gap at station ${station}`,
+            );
+          continue;
+        }
+        for (let k = 0; k <= LAND_SAMPLES; k++) {
+          const h = radius + ((outer - radius) * k) / LAND_SAMPLES;
+          const sag = rimSag(j, h);
+          if (!Number.isFinite(sag) || (j === i ? sag > offset + 1e-9 : gap + sag < offset - 1e-9)) {
+            errors.push(
+              `Surface "${surface.label}": airAperture "${a.label}" overlaps "${S[j].label}" at station ${station}, r=${h.toFixed(3)} mm`,
+            );
+            break;
+          }
+        }
+      }
+    }
+  }
+
   for (const elem of data.elements) {
     const explicitSpan = explicitSpans.get(elem.id);
     let s1 = explicitSpan?.from ?? -1;

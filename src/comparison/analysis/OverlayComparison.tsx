@@ -18,6 +18,7 @@ import FallbackComparison from "./FallbackComparison.js";
 import { buildScorecardRow, type ScorecardMetric } from "./scorecard.js";
 import type { TabOverlayReading, TabOverlaySpec } from "./tabOverlays.js";
 import useLensAnalysisJob, { sessionAnalysisRequest } from "./useLensAnalysisJob.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 interface OverlayComparisonProps extends ComparisonTabProps {
   spec: TabOverlaySpec;
@@ -25,7 +26,7 @@ interface OverlayComparisonProps extends ComparisonTabProps {
   readings: readonly [TabOverlayReading | undefined, TabOverlayReading | undefined];
 }
 
-const MOVEMENT_NOTE = "Overlay is not drawn while shift or tilt is applied; the lenses are shown side by side.";
+const MOVEMENT_NOTE = msg("compare.movementNote");
 
 /**
  * @param props - the tab body's props
@@ -131,7 +132,12 @@ export default function OverlayComparison({ spec, readings, ...props }: OverlayC
                   return [
                     {
                       side: column.side,
-                      name: id === "zonal" ? `${name} · Longitudinal SA${range ? " · " + range : ""}` : name,
+                      name:
+                        id !== "zonal"
+                          ? name
+                          : range
+                            ? msg("compare.legend.zonalRange", { lens: name, range })
+                            : msg("compare.legend.zonal", { lens: name }),
                       series,
                     },
                   ];
@@ -152,7 +158,7 @@ export default function OverlayComparison({ spec, readings, ...props }: OverlayC
               rows={spec.metrics.map(({ id, label, format, digits }) =>
                 buildScorecardRow(id, label, [metric(columns[0], id), metric(columns[1], id)], format, digits),
               )}
-              caption="At the shared focus, zoom and aperture"
+              caption={msg("compare.table.shared")}
               lensA={a.feed.L.source.name}
               lensB={b.feed.L.source.name}
               t={t}

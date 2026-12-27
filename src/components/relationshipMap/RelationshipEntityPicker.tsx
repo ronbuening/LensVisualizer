@@ -16,8 +16,9 @@ import type { Theme } from "../../types/theme.js";
 import type { PartyRef } from "../../utils/catalog/relationshipGraph.js";
 import { panelCard, searchInput, VISUALLY_HIDDEN } from "../../utils/style/styles.js";
 import roleChip from "./roleChip.js";
-import { pluralize, textRun } from "../../utils/text.js";
+import { textRun } from "../../utils/text.js";
 import useDismissableDropdown from "../hooks/useDismissableDropdown.js";
+import { msg } from "../../i18n/mapMsg.js";
 
 interface RelationshipEntityPickerProps {
   theme: Theme;
@@ -84,7 +85,7 @@ export default function RelationshipEntityPicker({ theme: t, onPick, compact = f
     return (
       <div style={{ position: "relative" }}>
         <label htmlFor="relationship-picker-compact" style={VISUALLY_HIDDEN}>
-          Search inventors and assignees
+          {msg("maps.picker.label")}
         </label>
         <input
           ref={compactInputRef}
@@ -96,7 +97,7 @@ export default function RelationshipEntityPicker({ theme: t, onPick, compact = f
             setSuggestionsOpen(event.target.value.trim().length > 0);
           }}
           onFocus={() => setSuggestionsOpen(normalizedQuery.length > 0)}
-          placeholder="Change focus — search inventors or assignees"
+          placeholder={msg("maps.picker.change")}
           /* Plain labeled list of buttons, not an APG combobox: without
              aria-activedescendant keyboard navigation, listbox/option roles
              would promise interaction semantics the widget does not have.
@@ -108,7 +109,7 @@ export default function RelationshipEntityPicker({ theme: t, onPick, compact = f
           <ul
             ref={compactListRef}
             id="relationship-picker-options"
-            aria-label="Inventor and assignee suggestions"
+            aria-label={msg("maps.picker.suggestions")}
             style={{
               position: "absolute",
               zIndex: 5,
@@ -147,7 +148,7 @@ export default function RelationshipEntityPicker({ theme: t, onPick, compact = f
                   }}
                 >
                   <span>{option.ref.name}</span>
-                  <span style={roleChip(t, option.ref.role)}>{option.ref.role}</span>
+                  <span style={roleChip(t, option.ref.role)}>{msg(`maps.picker.role.${option.ref.role}`)}</span>
                 </button>
               </li>
             ))}
@@ -160,14 +161,14 @@ export default function RelationshipEntityPicker({ theme: t, onPick, compact = f
   return (
     <div>
       <label htmlFor="relationship-picker" style={VISUALLY_HIDDEN}>
-        Search inventors and assignees
+        {msg("maps.picker.label")}
       </label>
       <input
         id="relationship-picker"
         type="search"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        placeholder="Search inventors or assignees"
+        placeholder={msg("maps.picker.placeholder")}
         style={inputStyle}
       />
       <div
@@ -193,17 +194,13 @@ export default function RelationshipEntityPicker({ theme: t, onPick, compact = f
           >
             <span style={{ color: t.descLinkColor, fontSize: "0.85rem", fontWeight: 600 }}>
               <span>{option.ref.name}</span>
-              <span style={roleChip(t, option.ref.role)}>{option.ref.role}</span>
+              <span style={roleChip(t, option.ref.role)}>{msg(`maps.picker.role.${option.ref.role}`)}</span>
             </span>
             <span style={{ display: "block", color: t.label, fontSize: "0.7rem", marginTop: "0.3rem" }}>
               {textRun(
-                option.patentCount,
-                " ",
-                pluralize(option.patentCount, "patent"),
+                msg("common.patentCount", { count: option.patentCount }),
                 " · ",
-                option.lensCount,
-                " ",
-                pluralize(option.lensCount, "lens"),
+                msg("maps.count.lenses", { count: option.lensCount }),
               )}
             </span>
           </button>
@@ -211,7 +208,7 @@ export default function RelationshipEntityPicker({ theme: t, onPick, compact = f
       </div>
       {filtered.length > limit && (
         <p style={{ color: t.muted, fontSize: "0.72rem", marginTop: "0.75rem" }}>
-          {textRun("Showing ", limit, " of ", filtered.length, " — type to narrow.")}
+          {msg("maps.picker.limited", { shown: limit, count: filtered.length })}
         </p>
       )}
     </div>

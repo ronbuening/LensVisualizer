@@ -13,6 +13,7 @@ import { createContext, useContext, useState, type Dispatch } from "react";
 import ComparisonLayout from "./ComparisonLayout.js";
 import SharedSlidersBar from "./SharedSlidersBar.js";
 import SharedAnalysisDock from "./SharedAnalysisDock.js";
+import { msg } from "../i18n/viewerMsg.js";
 import ComparisonAnalysisPanel from "./analysis/ComparisonAnalysisPanel.js";
 import ComparisonAnalysisSheet, { COMPARISON_SHEET_HEIGHT } from "./analysis/ComparisonAnalysisSheet.js";
 import { createComparisonAnalysisStore } from "./analysis/comparisonAnalysisStore.js";
@@ -124,7 +125,7 @@ export default function ComparisonContent({
                   : new Error(String(comparisonLenses.error))
               }
               context={{ component: "Comparison Mode", lensKey: comparisonLenses.failedKeys ?? "" }}
-              title="Failed to build lens for comparison"
+              title={msg("compare.errorTitle")}
             />
           </div>
         ) : (
@@ -182,7 +183,7 @@ export default function ComparisonContent({
               letterSpacing: "0.08em",
             }}
           >
-            <span>ABERRATIONS &amp; DISTORTIONS: BOTH LENSES</span>
+            <span>{msg("compare.openAnalysis")}</span>
             <span aria-hidden="true" style={{ fontSize: 12, lineHeight: 1 }}>
               {"\u25B8"}
             </span>

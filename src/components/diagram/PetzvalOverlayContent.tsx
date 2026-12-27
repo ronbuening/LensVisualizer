@@ -10,7 +10,10 @@ import { memo } from "react";
 import { analysisSectionAvailability } from "../../optics/analysis.js";
 import type { RuntimeLens } from "../../types/optics.js";
 import type { Theme } from "../../types/theme.js";
-import { formatPetzvalRadius } from "../../optics/optics.js";
+import { formatPetzvalRadius, formatPetzvalSum } from "../../optics/optics.js";
+import TermSentence from "./TermSentence.js";
+import { msg, splitMsg } from "../../i18n/viewerMsg.js";
+import { analysisReasonText } from "../display/analysis/analysisReasonText.js";
 
 interface PetzvalOverlayContentProps {
   L: RuntimeLens;
@@ -27,14 +30,15 @@ const PetzvalOverlayContent = memo(function PetzvalOverlayContent({ L, t }: Petz
     return (
       <div style={{ padding: "8px 20px 20px", color: t.muted }}>
         {fieldCurves.available
-          ? "See the Petzval reference in Field Curves when field-curve diagnostics are available for this lens state."
-          : `Field Curves is unavailable. ${fieldCurves.reason}`}
+          ? msg("diagram.petzval.folded")
+          : msg("diagram.petzval.foldedUnavailable", {
+              reason: fieldCurves.reason ? analysisReasonText(fieldCurves.reason) : "",
+            })}
       </div>
     );
   }
   const P = L.petzvalSum;
-  const sign = P >= 0 ? "+" : "\u2212";
-  const pStr = `P = ${sign}${Math.abs(P).toFixed(4)} mm\u207b\u00b9`;
+  const pStr = `P = ${formatPetzvalSum(P)}`;
   const rStr = formatPetzvalRadius(P);
 
   const cx = SVG_W / 2;
@@ -66,7 +70,7 @@ const PetzvalOverlayContent = memo(function PetzvalOverlayContent({ L, t }: Petz
             fontFamily="inherit"
             style={{ letterSpacing: "0.12em" }}
           >
-            PETZVAL
+            {msg("diagram.petzval")}
           </text>
           <text x={cx} y={100} textAnchor="middle" fill={t.value} fontSize={26} fontFamily="inherit" fontWeight={700}>
             {pStr}
@@ -85,11 +89,11 @@ const PetzvalOverlayContent = memo(function PetzvalOverlayContent({ L, t }: Petz
           fontFamily: "inherit",
         }}
       >
-        The <strong>Petzval sum</strong> P&nbsp;=&nbsp;&Sigma;(n&prime;&minus;n)/(n&prime;&middot;n&middot;R) quantifies
-        the inherent field curvature of a lens system. A non-zero Petzval sum means the sharpest focus lies on a curved
-        surface rather than a flat image plane. The <strong>Petzval field radius</strong> R&nbsp;=&nbsp;1/P gives the
-        radius of that curved focal surface &mdash; a larger magnitude means a flatter field. Well-corrected
-        photographic lenses use element combinations that partially cancel the Petzval sum.
+        <TermSentence parts={splitMsg("diagram.petzval.sumText", "term", {})} term={msg("diagram.petzval.sumTerm")} />{" "}
+        <TermSentence
+          parts={splitMsg("diagram.petzval.radiusText", "term", {})}
+          term={msg("diagram.petzval.radiusTerm")}
+        />
       </p>
     </div>
   );

@@ -10,8 +10,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  *
  * Modeling decisions:
  * - Source surface 1 is an inactive air-air reference plane and is omitted.
- * - Source FS26 is an inactive flare-stop/cutter plane and is omitted.
- * - Because the patent ends D25 at FS26 rather than at IMG, the final authored spacing is s25->IMG.
+ * - Source FS26 is a flare stop. Its spacings keep it 46.5 mm before the image at every zoom station, so it is fixed
+ *   in the barrel. Fig. 1 draws its opening; the 16.5 mm radius is measured there against the iris in the same figure.
+ * - The patent ends D25 at FS26 rather than at IMG, so the FS26->IMG spacing below is derived.
  *   With L2 fixed, the three raw paraxial image coordinates are averaged to one normalized image plane at
  *   z = 206.4067393783138 mm. This produces state-specific FS26->IMG continuations of 46.49673937831375 /
  *   46.49773937831376 / 46.49773937831375 mm; their mean is 46.49740604498043 mm.
@@ -259,13 +260,14 @@ const LENS_DATA = {
     { label: "23", R: 239.2721, d: 1.8, sd: 13.6, medium: 12 },
     { label: "24", R: 38.4761, d: 3, sd: 13.6, medium: 13 },
     { label: "25", R: 99.0289, sd: 13.6 },
+    { label: "26", R: "flat", sd: 16.5 }, // flare stop FS26, fixed in the barrel; radius measured on Fig. 1
   ],
 
   zoom: {
     stations: [
-      { focalLengthMm: 200, nominalFNumber: 5.16, label: "200mm" },
-      { focalLengthMm: 300.32, nominalFNumber: 5.722 },
-      { focalLengthMm: 490, nominalFNumber: 6.25, label: "490mm" },
+      { focalLengthMm: 200, nominalFNumber: 5.16, published: true, label: "200mm" },
+      { focalLengthMm: 300.32, nominalFNumber: 5.722, published: true },
+      { focalLengthMm: 490, nominalFNumber: 6.25, published: true, label: "490mm" },
     ],
     apertureModel: "fixed-iris",
   },
@@ -319,11 +321,20 @@ const LENS_DATA = {
       ],
     },
     "25": {
-      label: "BF",
+      label: "D25",
       values: [
-        [74.88473937831375, 69.72195485075086],
-        [97.66573937831376, 89.45069507857029],
-        [133.29673937831376, 119.31082865003528],
+        [28.388, 23.22521547243711],
+        [51.168, 42.95295570025653],
+        [86.799, 72.81308927172152],
+      ],
+    },
+    // FS26 → image, constant through focus
+    "26": {
+      label: "FS26–image",
+      values: [
+        [46.49673937831375, 46.49673937831375],
+        [46.49773937831376, 46.49773937831376],
+        [46.49773937831376, 46.49773937831376],
       ],
     },
   },

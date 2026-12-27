@@ -106,7 +106,7 @@ const LENS_DATA = {
       nd: 1.64831,
       vd: 33.8,
       focalLengthMm: -19.6,
-      glass: "E-FD2 (HOYA catalog equivalent; SF2-class dense flint, patent 648338, vendor unspecified)",
+      glass: "SF12 (SUMITA catalog equivalent; dense flint, vendor unspecified)",
       apd: false,
       role: "Front doublet negative flint — chromatic correction",
       cemented: "D1",

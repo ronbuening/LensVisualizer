@@ -173,9 +173,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 11.35, nominalFNumber: 3.63, label: "Wide" },
-      { focalLengthMm: 17.4, nominalFNumber: 4.56 },
-      { focalLengthMm: 26.71, nominalFNumber: 5.77, label: "Tele" },
+      { focalLengthMm: 11.35, nominalFNumber: 3.63, published: true, label: "Wide" },
+      { focalLengthMm: 17.4, nominalFNumber: 4.56, published: true },
+      { focalLengthMm: 26.71, nominalFNumber: 5.77, published: true, label: "Tele" },
     ],
     step: 0.004,
   },
@@ -206,6 +206,11 @@ const LENS_DATA = {
   },
 
   aperture: { fStops: [3.5, 4, 4.5, 5.6, 8, 11, 16] },
+
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source lists plates behind the lens; the last gap holds them as air (t/n).",
+  },
 
   groups: [
     { text: "P", fromSurface: "1", toSurface: "2" },

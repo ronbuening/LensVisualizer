@@ -76,6 +76,7 @@ export function canonicalConstructionData(lens: CanonicalLens): LensConstruction
     elements: lens.elements.map((element) => elementDisplayData(element, 0)),
     surfaces,
     rearPlates: lens.rearPlates,
+    sensorStack: lens.sensorStack,
     imageSurface: lens.imageSurface,
     projection: lens.projection,
     opticalPath: lens.opticalPath,
@@ -114,7 +115,9 @@ export function canonicalConstructionData(lens: CanonicalLens): LensConstruction
     zoomCloseFocusM: list(zoom?.stations.map((station) => station.closeFocusM)),
     zoomStopSemiDiameters: list(zoom?.stations.map((station) => station.stopSemiDiameter)),
     fstopSeries: aperture.fStops,
-    maxFstop: aperture.maxFNumber,
+    ...(Array.isArray(aperture.maxFNumber)
+      ? { maxFstop: Math.max(...aperture.maxFNumber), maxFstopRange: aperture.maxFNumber }
+      : { maxFstop: aperture.maxFNumber }),
     apertureStep: aperture.step,
     apertureBlades: aperture.blades,
     apertureBladeRoundedness: aperture.bladeRoundedness,

@@ -72,7 +72,7 @@ wide-end distortion (¶0024).
 
 ### L3 — Biconcave Negative
 
-nd = 1.69680, νd = 56.47. Glass: Unmatched (no exact catalog row). f = −38.1 mm.
+nd = 1.69680, νd = 56.47. Glass: LAK31 (Schott, discontinued; catalog equivalent). f = −38.1 mm.
 
 The strongest negative element of Gr1, 11.05 mm behind L2.
 
@@ -140,16 +140,16 @@ Positive meniscus convex to the image, closing Gr4.
 
 ## Glass Identification and Selection
 
-The patent prints nd and νd only. Five glasses match a catalog row within 0.0001 in nd and 0.15 in νd and carry that
-name; the rest keep their printed values as Unmatched. Five of the unmatched pairs (L1, L2, L3, L4/L6 and L13/L15)
-recur unchanged in the patent's Example 2; the layer, L11, L12 and L14 values appear in Example 1 only.
+The patent prints nd and νd only. Six glasses match a catalog row within 0.0001 in nd and 0.15 in νd and carry that
+name; the rest keep their printed values as Unmatched. Four of the unmatched pairs (L1, L2, L4/L6 and L13/L15) recur
+unchanged in the patent's Example 2; the layer, L11, L12 and L14 values appear in Example 1 only.
 
 | Glass | nd | νd | Elements | Role |
 | --- | --- | --- | --- | --- |
 | Unmatched | 1.85000 | 40.04 | L1 | High-index front meniscus |
 | Unmatched (aspheric layer) | 1.52490 | 49.06 | J1 | Bonded aspheric layer |
 | Unmatched | 1.75450 | 51.57 | L2 | Lanthanum crown substrate |
-| Unmatched | 1.69680 | 56.47 | L3 | Lanthanum crown |
+| LAK31 (Schott) | 1.69680 | 56.47 | L3 | Lanthanum crown |
 | Unmatched | 1.80741 | 31.59 | L4, L6 | Dense lanthanum flint positives of Gr1 |
 | K-LaK9 (Sumita) | 1.69100 | 54.75 | L5 | Lanthanum crown |
 | K-LaSFn16 (Sumita) | 1.78831 | 47.32 | L7 | Lanthanum flint, C1 negative |

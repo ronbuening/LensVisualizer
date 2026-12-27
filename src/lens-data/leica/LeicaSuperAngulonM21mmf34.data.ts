@@ -77,7 +77,7 @@ const LENS_DATA = {
       vd: 38.09,
       focalLengthMm: -24.97,
       role: "Front negative member of the first cemented triplet.",
-      glass: "Unmatched (nd 1.72372 / νd 38.09)",
+      glass: "BASF51 (Schott catalog equivalent; production supplier unspecified)",
       indexReference: "d",
       cemented: "C1",
     },

@@ -557,7 +557,7 @@ describe("AberrationsPanel", () => {
       })),
     );
     mockComputeSphericalAberrationBlurCharacter.mockReturnValue({
-      unavailableReason: "No marginal candidate lies in the transmitted annulus.",
+      unavailableReason: "no-open-marginal-zone",
     });
     render(<AberrationsPanel {...baseProps} />);
     expect(screen.getByText(/Zonal SA across the annulus/)).toBeTruthy();
@@ -574,7 +574,7 @@ describe("AberrationsPanel", () => {
       outerStopHeightMm: 37,
       datumStopHeightMm: 29,
     });
-    mockComputeSphericalAberrationBlurCharacter.mockReturnValue({ unavailableReason: "The offset is too small." });
+    mockComputeSphericalAberrationBlurCharacter.mockReturnValue({ unavailableReason: "defocus-too-small" });
     render(<AberrationsPanel {...baseProps} />);
     expect(screen.getByText(/Front \/ rear blur unavailable/i).textContent).toContain("too small");
     expect(screen.getByText("Zonal SA across the annulus")).toBeTruthy();

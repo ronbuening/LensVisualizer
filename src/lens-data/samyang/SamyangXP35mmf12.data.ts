@@ -349,8 +349,16 @@ const LENS_DATA = {
       glass: "N-BK7 (catalog-compatible spectral proxy; source vendor/chemistry unspecified)",
       gapAfterMm: 0.528568,
       source: "KR 10-2077265 B1, Example 3 (Table 7 surfaces 24–25; Table 9 D4 at infinity)",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent's table ends with an unnamed flat plate, the 2.5 mm plate of the maker's other patents. It stands 0.529 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G13", fromSurface: "1", toSurface: "10" },

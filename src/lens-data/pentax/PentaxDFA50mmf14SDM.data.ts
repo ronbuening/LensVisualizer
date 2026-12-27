@@ -333,8 +333,16 @@ const LENS_DATA = {
       glass: "S-BSL7",
       gapAfterMm: 1.0,
       source: "US 2019/0250367 A1, Example 1 FIG. 31 surfaces 26–27 (BF 1.00)",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes CG as a transparent parallel plate optically equivalent to the sensor's filters and cover glass.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1a", fromSurface: "1", toSurface: "3" },

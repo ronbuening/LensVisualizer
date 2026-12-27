@@ -9,7 +9,7 @@
  */
 
 import { runtimeView } from "../../prescription/runtimeView.js";
-import type { MtfOptions, MtfSpectralLine, MtfSupport } from "../../../types/mtf.js";
+import type { MtfErrorCode, MtfOptions, MtfSpectralLine, MtfSupport } from "../../../types/mtf.js";
 import type { ImageSurfaceShape, PreparedGeometry, Ray3, Vec3 } from "../../types.js";
 import { imageSurfaceLocalFrame, landImageSurfaceLine } from "../../geometry/imageSurface.js";
 import type { EngineTraceResult, TraceGeometry, TraceOptions } from "../../trace/types.js";
@@ -804,7 +804,7 @@ export function traceMtfLattice(
       }
       const point = classification === "transmitted" && trace ? land(trace) : null;
       if (classification === "transmitted" && !point) {
-        if (heldPlane) throw new RangeError("Held MTF image plane is outside the final physical ray legs.");
+        if (heldPlane) throw new RangeError("held-plane-outside-legs" satisfies MtfErrorCode);
         classification = "failed";
       }
       classCell(row, column, classification);

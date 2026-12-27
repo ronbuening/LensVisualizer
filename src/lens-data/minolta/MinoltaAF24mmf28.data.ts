@@ -89,7 +89,7 @@ const LENS_DATA = {
       nd: 1.77551,
       vd: 37.9,
       indexReference: "d",
-      glass: "Unmatched (patent nd 1.77551, νd 37.9; no catalog row at these coordinates)",
+      glass: "LAF13 (SCHOTT catalog equivalent; production supplier unspecified)",
       focalLengthMm: 37.61951606696508,
       role: "Thick biconvex positive element directly ahead of the stop, nearly flat at the rear.",
     },

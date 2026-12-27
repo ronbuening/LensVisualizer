@@ -35,7 +35,7 @@ import {
 import type { CrossCheckPass } from "../../reports/mtfChartLib.js";
 import * as mtf from "../../src/optics/mtf.js";
 import { prepareRuntimeState, stopSemiDiameterForFNumber } from "../../src/optics/optics.js";
-import { buildSimplePositiveElementLens } from "../src/optics/testLensFixtures.js";
+import { buildSimplePositiveElementLens, zoomSmallestApertureFile } from "../src/optics/testLensFixtures.js";
 import type { MtfOptions, MtfResult } from "../../src/types/mtf.js";
 import { apertureRangeFixtureData, buildFixtureLens as buildLens } from "../src/optics/constructionFixtures.js";
 import type { LensData, SourceErratum } from "../../src/types/optics.js";
@@ -330,10 +330,13 @@ describe("MTF chart report helpers", () => {
     { wideOpen: 2, minimumAperture: 16, expected: 8 },
     { wideOpen: 2, minimumAperture: 5.6, expected: 5.6 },
     { wideOpen: 11, minimumAperture: 22, expected: 11 },
+    // A zoom that closes to f/22 at tele only.
+    { wideOpen: 4, minimumAperture: [5.6, 22] as [number, number], expected: 5.6 },
   ])("sizes the stopped-down pass to the attainable f-number $expected", ({ wideOpen, minimumAperture, expected }) => {
-    const lens = buildSimplePositiveElementLens();
     // Only the aperture range is varied; the optical geometry stays synthetic and fixed.
-    const ranged = buildLens(apertureRangeFixtureData(lens, wideOpen, minimumAperture));
+    const ranged = Array.isArray(minimumAperture)
+      ? buildLens(zoomSmallestApertureFile([wideOpen, wideOpen, wideOpen], minimumAperture))
+      : buildLens(apertureRangeFixtureData(buildSimplePositiveElementLens(), wideOpen, minimumAperture));
     const state = prepareRuntimeState(ranged, 0, 0);
     const result = { fields: [], focus: { appliedShiftMm: 0.012 } } as unknown as MtfResult;
     const compute = vi.spyOn(mtf, "computeMtfSteps").mockImplementation(function* () {

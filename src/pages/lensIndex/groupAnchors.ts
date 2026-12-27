@@ -3,7 +3,7 @@
  *
  * Shared by the results renderer (which sets the `id` on each group section) and the group-navigation
  * sidebar (which links to `#<id>`), so the two always agree. Ids are derived purely from the group's
- * stable key (maker slug, mount/format id, decade, focal section/sub-bucket label).
+ * stable key (maker slug, mount/format id, decade, focal section/bucket id), never from its translated label.
  */
 
 import { stableHash } from "../../utils/catalog/slugText.js";
@@ -31,6 +31,6 @@ export const patentPartyGroupAnchorId = (role: PatentPartyRole, id: string): str
 export const mountGroupAnchorId = (id: string): string => `group-mount-${id}`;
 export const formatGroupAnchorId = (id: string): string => `group-format-${id}`;
 export const yearGroupAnchorId = (decade: string): string => `group-year-${slugifyGroupKey(decade)}`;
-export const focalSectionAnchorId = (sectionLabel: string): string => `group-focal-${slugifyGroupKey(sectionLabel)}`;
-export const focalSubGroupAnchorId = (sectionLabel: string, subLabel: string): string =>
-  `group-focal-${slugifyGroupKey(sectionLabel)}-${slugifyGroupKey(subLabel)}`;
+export const focalSectionAnchorId = (sectionId: string): string => `group-focal-${slugifyGroupKey(sectionId)}`;
+export const focalSubGroupAnchorId = (sectionId: string, subGroupId: string): string =>
+  `group-focal-${slugifyGroupKey(sectionId)}-${slugifyGroupKey(subGroupId)}`;

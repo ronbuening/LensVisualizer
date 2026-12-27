@@ -163,6 +163,17 @@ export const OHARA_GLASS_ENTRIES: readonly GlassEntry[] = [
     source:
       "OHARA_260701.AGF, discontinued FSL3 row, formula 1 polynomial (PgF computed from it at g/F/C); official OHARA all-products catalog https://oharacorp.com/wp-content/uploads/catalogs/OHARA_260701_CATALOG.zip (accessed 2026-10-22).",
   },
+  /* Exact patent coordinates for the Canon EF 300mm f/4L USM E5 (JP 2812005 B2, 1.61484 / 51.2). */
+  {
+    name: "BSM23",
+    vendor: "Ohara",
+    polynomial: [2.5600597, -0.0097457249, 0.015970594, 0.00066802115, -0.000044172822, 0.0000031024931],
+    nd: 1.614839,
+    vd: 51.172377,
+    PgF: 0.5576,
+    source:
+      "OHARA_260701.AGF, discontinued BSM23 row, formula 1 polynomial (PgF computed from it at g/F/C); official OHARA all-products catalog https://oharacorp.com/wp-content/uploads/catalogs/OHARA_260701_CATALOG.zip (accessed 2026-12-11).",
+  },
   /* Phase 46: exact Konica patent-coordinate coverage from OHARA's current
    * first-party BAL15Y datasheet.
    */
@@ -2474,5 +2485,15 @@ export const OHARA_GLASS_ENTRIES: readonly GlassEntry[] = [
     vd: 38.767114,
     code6: "596387",
     source: "OHARA all-products Zemax catalog 2026-07-01 (OHARA_260701.AGF); vendor Sellmeier coefficients for PBM18Y.",
+  },
+  {
+    name: "S-FPM5",
+    vendor: "Ohara",
+    B: [0.839899764, 0.537721312, 0.953247759],
+    C: [0.00376448295, 0.0148022622, 145.67555],
+    nd: 1.552,
+    vd: 70.7,
+    PgF: 0.5422,
+    source: "OHARA all-products Zemax catalog 2026-07-01 (OHARA_260701.AGF); vendor Sellmeier coefficients for S-FPM5.",
   },
 ];

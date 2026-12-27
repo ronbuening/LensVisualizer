@@ -425,7 +425,20 @@ export function attachTeleconverter(
     lens.catalog.fNumber!.design = hostLens.catalog.fNumber?.design * firstRatio;
   /* Keep the quick-stop filter's rounding and ceiling exactly as on the bare hostLens. */
   lens.aperture.fStops = hostLens.aperture.fStops.map((fStop) => round(fStop * firstRatio, 3));
-  lens.aperture.maxFNumber = Math.ceil(hostLens.aperture.maxFNumber * firstRatio * 10 - 1e-9) / 10;
+  const scaleSlowest = (fNumber: number, ratio: number) => Math.ceil(fNumber * ratio * 10 - 1e-9) / 10;
+  const hostSlowest = hostLens.aperture.maxFNumber;
+  if (Array.isArray(hostSlowest) && hostSlowest[0] !== hostSlowest[1]) {
+    /* Each end follows its own ratio, as the wide-open f-numbers do. A quick stop scaled by the wide ratio can pass
+     * the slower end by a fraction of a stop: it becomes that end's limit. */
+    const slowest: [number, number] = [
+      scaleSlowest(hostSlowest[0], firstRatio),
+      scaleSlowest(hostSlowest[1], lastRatio),
+    ];
+    lens.aperture.maxFNumber = slowest;
+    lens.aperture.fStops = [...new Set(lens.aperture.fStops.map((fStop) => Math.min(fStop, Math.max(...slowest))))];
+  } else {
+    lens.aperture.maxFNumber = scaleSlowest(Array.isArray(hostSlowest) ? hostSlowest[0] : hostSlowest, firstRatio);
+  }
   lens.focus.closeFocusM = hostLens.focus.closeFocusM + extensionM;
   for (const conjugate of lens.focus.conjugates ?? []) {
     if (conjugate.distanceReference === "image-plane") conjugate.objectDistanceMm += extensionMm;

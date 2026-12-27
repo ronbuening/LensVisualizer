@@ -63,7 +63,9 @@ export default function useURLSync(
     if (urlUpdateTimer.current != null) clearTimeout(urlUpdateTimer.current);
     urlUpdateTimer.current = setTimeout(() => {
       const fresh = stateRef.current;
-      if ((isLensPage && !fresh.lens.comparing) || isComparePage) {
+      /* A lens page that has just entered comparison is about to be left; its entry stays as it was. */
+      if (isLensPage && fresh.lens.comparing) return;
+      if (isLensPage || isComparePage) {
         const url = buildRouteLensViewUrl(
           fresh,
           comparisonLenses,
@@ -104,12 +106,19 @@ export default function useURLSync(
         urlState.teleconverterKey = resolveTeleconverterKey(urlState.configurationKey, parsed.teleconverterKey);
         delete urlState.teleconverterKeyA;
         delete urlState.teleconverterKeyB;
+        /* Always set as well. A camera the lens cannot take stays, so the control can say why. */
+        urlState.sensorStack = parsed.sensorStack ?? null;
+        delete urlState.sensorStackA;
+        delete urlState.sensorStackB;
       } else {
         /* Compare identity lives in /compare/:slugA/:slugB — a cfg param must not
            reach the lens slice (mirrors the init path in useLensState). */
         delete urlState.configurationKey;
         delete urlState.teleconverterKey;
+        delete urlState.sensorStack;
         delete urlState.patentPositions;
+        urlState.sensorStackA = parsed.sensorStackA ?? null;
+        urlState.sensorStackB = parsed.sensorStackB ?? null;
         const { lensKeyA: paneLensA, lensKeyB: paneLensB } = stateRef.current.lens;
         urlState.teleconverterKeyA = resolveTeleconverterKey(paneLensA, parsed.teleconverterKeyA);
         urlState.teleconverterKeyB = resolveTeleconverterKey(paneLensB, parsed.teleconverterKeyB);
@@ -137,8 +146,10 @@ export default function useURLSync(
 
   /* ── 3. Immediate URL update on lens-identity change (legacy surface) ── */
   useEffect(() => {
-    // On lens pages in single-lens mode, navigation is handled by LensViewer via React Router
-    if (isLensPage && !comparing) return;
+    /* On lens pages navigation is handled by LensViewer via React Router. That includes the moment comparison is
+       entered: the lens page's own history entry must keep its query, so Back returns to the same converter, camera
+       and view. */
+    if (isLensPage) return;
     // On compare pages, navigation is handled by LensViewer via React Router
     if (isComparePage) return;
     const url = buildLegacyLensIdentityUrl(stateRef.current, window.location.search);
@@ -158,6 +169,8 @@ export default function useURLSync(
     lens.selectedConfigurationKey,
     lens.teleconverterKeyA,
     lens.teleconverterKeyB,
+    lens.sensorStackA,
+    lens.sensorStackB,
     panels.selectedElementId,
     panels.selectedElementIdA,
     panels.selectedElementIdB,

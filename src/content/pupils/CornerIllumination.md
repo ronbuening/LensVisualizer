@@ -88,6 +88,8 @@ Stopping down **reduces optical vignetting**, often dramatically — this is the
 
 At f/16, a 35 mm lens on a full-frame sensor may have negligible optical vignetting, but it will still show approximately 50–55% relative illumination at the extreme corners from radiometric geometry alone. In-camera shading correction compensates for the combined effect, but that is a computational lookup-table adjustment, not a physical fix.
 
+> **Surface & Stop Note.** The Vignetting tab of a lens page plots both effects across the field: the share of the beam that passes unvignetted, and relative illumination. Open the [vignetting analysis of the NIKON NIKKOR Z 50mm f/1.8 S](/lens/nikkor-z-50f18s/?v=1&ad=1&tab=vignetting) and stop the lens down. By f/8 the unvignetted curve is flat to the edge of the field, while relative illumination still falls toward it.
+
 ## What the Simple Model Leaves Out
 
 The cos⁴ law is the first-order baseline. Real lenses can fall off faster or slower, for reasons the parent monograph develops in full [^5]:

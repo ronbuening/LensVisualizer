@@ -51,6 +51,7 @@ const aperturePair: AperturePairResult = {
   widerFOPEN: 1.4,
   narrowerFOPEN: 2,
   sharedMaxFstop: 16,
+  attainableMaxFstop: 16,
 };
 
 function renderSharedSliders({
@@ -429,6 +430,22 @@ describe("SharedSlidersBar", () => {
 
     expect(onSharedStopdownChange).toHaveBeenCalledWith(expect.any(Number), true);
     expect(onSliderPointerUp).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps the shared aperture position finite when both lenses have one fixed aperture", () => {
+    const fixed = lens({ FOPEN: 8, maxFstop: 8, fstopSeries: [8] });
+    const onSharedStopdownChange = vi.fn();
+    renderSharedSliders({
+      LA: fixed,
+      LB: fixed,
+      sharedStopdownT: 0,
+      currentAperturePair: computeAperturePair(0, fixed, fixed),
+      onSharedStopdownChange,
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "Set aperture to f/8" }));
+
+    expect(onSharedStopdownChange).toHaveBeenCalledWith(0, true);
   });
 
   it("renders and toggles paraxial working f-number readouts", () => {

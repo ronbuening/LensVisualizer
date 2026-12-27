@@ -193,7 +193,7 @@ const LENS_DATA = {
       vd: 28.4,
       indexReference: "d",
       focalLengthMm: -80.136709,
-      glass: "795284 — high-index flint (J-LAFH3 coordinate-compatible dispersion proxy; supplier unresolved)",
+      glass: "LAF9 (SCHOTT, discontinued) — high-index flint, coordinate-compatible dispersion proxy; supplier unresolved",
       cemented: "D3",
     },
     {

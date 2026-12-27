@@ -7,6 +7,7 @@
  */
 import type { MtfSweepSample, MtfFieldResult, MtfResult } from "../../../../types/mtf.js";
 import type { Theme } from "../../../../types/theme.js";
+import { msg } from "../../../../i18n/viewerMsg.js";
 import {
   MTF_CHART_FREQUENCIES,
   type MtfChartFrequency,
@@ -178,7 +179,7 @@ export function frequencySeries(
     if (!field) return [];
     const name =
       selectedField === "overview" && slot === 2 && !labelActualField
-        ? "Edge"
+        ? msg("mtf.edge")
         : mtfFrequencyFieldLabel(field.fieldFraction, selectedField === "overview");
     const value = (axis: "sagittal" | "tangential", i: number) =>
       limit
@@ -221,6 +222,12 @@ export function sweepSeries(
   diagnostic: boolean,
   limit: boolean,
 ): MtfSeries[] {
+  const fieldName = (fraction: number) => {
+    if (fraction === 0) return msg("charts.center");
+    if (fraction === 1 && samples.some((sample) => sample.edgeOverview)) return msg("mtf.edgeEachStation");
+    const percent = `${(fraction * 100).toFixed(0)} %`;
+    return samples.some((sample) => sample.stationFieldReference) ? msg("mtf.shareOfStation", { percent }) : percent;
+  };
   return MTF_CHART_FREQUENCIES.flatMap((frequency, slot) => {
     if (!frequencies.includes(frequency)) return [];
     return fields.map((fraction, fieldSlot) => {
@@ -242,7 +249,7 @@ export function sweepSeries(
         curve.map((y, i) => (y === null ? null : { x: mtfSweepX(samples[i]), y }));
       return {
         key: `${frequency}/${fraction}`,
-        label: `${frequency} lp/mm · ${fraction === 0 ? "Center" : fraction === 1 && samples.some((s) => s.edgeOverview) ? "Edge (each station)" : `${(fraction * 100).toFixed(0)} %${samples.some((s) => s.stationFieldReference) ? " of each station's modeled field" : ""}`}`,
+        label: `${frequency} lp/mm · ${fieldName(fraction)}`,
         color: t.chartSeries[slot],
         marker: MARKERS[fieldSlot % MARKERS.length],
         sampleFields,

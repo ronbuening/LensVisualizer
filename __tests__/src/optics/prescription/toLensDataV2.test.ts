@@ -22,6 +22,7 @@ import {
 } from "../../../../src/optics/prescription/toLensDataV2.js";
 import type { LensDataV2Input, TeleconverterDataV2Input } from "../../../../src/types/lensDataV2.js";
 import type { LensDataInput } from "../../../../src/types/optics.js";
+import { zoomSmallestApertureFile } from "../testLensFixtures.js";
 import { FIXTURE_PAIRS, MAXIMAL_ZOOM, reversed, type FixturePair } from "./ingestV2Fixtures.js";
 
 function pairOf(family: string): Extract<FixturePair, { kind: "lens" }> {
@@ -238,6 +239,15 @@ describe("V2 view", () => {
     }
   });
 
+  it("round-trips a [wide, tele] smallest aperture, which V1 cannot hold", () => {
+    const file = zoomSmallestApertureFile();
+    const ingested = ingestLens(file, { sources: true });
+    const written = toLensDataV2Input(ingested);
+    expect(written.aperture).toEqual(file.aperture);
+    expect(ingestLens(written, { sources: true })).toEqual(ingested);
+    expect(() => toLensDataInput(ingested)).toThrow("V1 cannot represent a smallest aperture that changes with zoom");
+  });
+
   it("copies no function or symbol: the view refuses one as structuredClone does", () => {
     const pair = FIXTURE_PAIRS.find((candidate) => candidate.kind === "lens")!;
     for (const glass of [() => "S-LAH63", Symbol("S-LAH63")]) {
@@ -278,6 +288,7 @@ describe("V2 view", () => {
       "projection",
       "perspectiveControl",
       "rearPlates",
+      "sensorStack",
       "groups",
       "doublets",
       "layout",
@@ -382,6 +393,7 @@ describe("V2 view", () => {
       "gapAfterMm",
       "sd",
       "source",
+      "identity",
     ]);
     expect(keys(zoom.layout)).toEqual(["svgW", "svgH", "scFill", "yScFill", "maxAspectRatio", "lensShiftFrac"]);
     expect(keys(zoom.rays)).toEqual(["rayFractions", "rayLeadFrac", "offAxisFieldFrac", "offAxisFractions"]);

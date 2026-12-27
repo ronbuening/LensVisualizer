@@ -2,6 +2,7 @@ import { constructionFixtureData } from "../constructionFixtures.js";
 import { teleconverterCompatibility } from "../../../../src/optics/teleconverter.js";
 import { describe, expect, it } from "vitest";
 import { ingestLens } from "../../../../src/optics/buildLens.js";
+import { ingestLensV1 } from "../../../../src/optics/prescription/v1/ingestV1.js";
 import { mtfFiniteConjugate, mtfFiniteObjectPoint } from "../../../../src/optics/analysis/mtf/mtfConjugates.js";
 import { assessMtfConjugateConsistency } from "../../../../src/optics/analysis/mtf/mtfConjugateConsistency.js";
 import { paraxialTrace } from "../../../../src/optics/first-order/lensConstants.js";
@@ -18,7 +19,7 @@ import {
 } from "../../../../src/optics/prescription/teleconverterCompatibility.js";
 import validateLensData from "../../../../src/optics/prescription/validate/index.js";
 import validateTeleconverterData from "../../../../src/optics/prescription/validate/teleconverter.js";
-import type { LensData, RuntimeLens } from "../../../../src/types/optics.js";
+import type { LensData, LensDataInput, RuntimeLens } from "../../../../src/types/optics.js";
 import type { TeleconverterCompatibility, TeleconverterIncompatibility } from "../../../../src/types/teleconverter.js";
 import {
   build,
@@ -119,6 +120,45 @@ describe("teleconverterCompatibility", () => {
     expect(geometry.minJunctionGapMm).toBeCloseTo(0.05, 9);
     expect(geometry.minJunctionGapMm).toBeLessThan(MIN_TELECONVERTER_GAP_MM);
     expect(teleconverterCompatibility(host, tc)).toEqual({ ok: false, reason: "clearance" });
+  });
+});
+
+describe("a fixed rear stop where the converter's glass goes", () => {
+  /* Every fixture converter rim is 12 mm, and its first vertex stands 30 mm ahead of the host's image. */
+  const tc = teleconverterFixture();
+  const withRearStop = (sd: number, toImageMm: number): LensData => {
+    const host = teleconverterHostData({ overrides: { groups: [{ text: "G1", fromSurface: "1", toSurface: "FS" }] } });
+    const last = host.surfaces[host.surfaces.length - 1];
+    return {
+      ...host,
+      surfaces: [
+        ...host.surfaces.slice(0, -1),
+        { ...last, d: last.d - toImageMm },
+        { label: "FS", R: 1e15, d: toImageMm, nd: 1, elemId: 0, sd },
+      ],
+    };
+  };
+
+  it("leaves out a ring the converter passes through and composes the same system as without it", () => {
+    const fit = teleconverterCompatibility(withRearStop(13, 20), tc);
+    expect(fit.ok && fit.geometry.passedAirStops).toBe(1);
+
+    const composed = attachTeleconverter(withRearStop(13, 20), tc);
+    const plain = attachTeleconverter(teleconverterHostData(), tc);
+    expect(composed.surfaces.map((surface) => surface.label)).toEqual(plain.surfaces.map((surface) => surface.label));
+    composed.surfaces.forEach((surface, index) => expect(surface.d).toBeCloseTo(plain.surfaces[index].d, 9));
+    expect(composed.groups?.[0].toSurface).toBe("2");
+  });
+
+  it("refuses the pair when the glass is wider than the ring", () => {
+    expect(teleconverterCompatibility(withRearStop(12, 20), tc)).toEqual({ ok: false, reason: "clearance" });
+  });
+
+  it("keeps a ring that stands ahead of the converter", () => {
+    const fit = teleconverterCompatibility(withRearStop(13, 35), tc);
+    expect(fit.ok && fit.geometry.passedAirStops).toBeUndefined();
+    expect(fit.ok && fit.geometry.minJunctionGapMm).toBeCloseTo(5, 9);
+    expect(attachTeleconverter(withRearStop(13, 35), tc).surfaces.map((surface) => surface.label)).toContain("FS");
   });
 });
 
@@ -228,6 +268,33 @@ describe("attachTeleconverter", () => {
 
     expect(host.zoomStopSDs).toHaveLength(3);
     host.zoomStopSDs!.forEach((sd, station) => expect(composed.zoomStopSDs![station]).toBeCloseTo(sd, 9));
+  });
+
+  it("scales each end of a zoom's smallest aperture by the converter ratio at that end", () => {
+    const hostData = teleconverterZoomHostData();
+    // Move the tele image plane so the converter's ratio there differs from the wide one.
+    const backFocus = hostData.var!["4"] as [number, number][];
+    backFocus[2] = [backFocus[2][0] + 1, backFocus[2][1] + 1];
+    const bare = build(hostData);
+    const attached = (maxFNumber: number | [number, number]) => {
+      const host = ingestLensV1(hostData as LensDataInput).prescription;
+      host.aperture.maxFNumber = maxFNumber;
+      host.aperture.fStops = [8, 16, 32];
+      return attachTeleconverter(host, tc).aperture;
+    };
+    const composed = build(attachTeleconverter(hostData, tc));
+    const [wideRatio, teleRatio] = [0, 2].map((station) => composed.zoomEFLs![station] / bare.zoomEFLs![station]);
+    expect(Math.abs(teleRatio - wideRatio)).toBeGreaterThan(0.005);
+
+    const ceiling = (fNumber: number) => Math.ceil(fNumber * 10 - 1e-9) / 10;
+    const pair = attached([22, 32]);
+    expect(pair.maxFNumber).toEqual([ceiling(22 * wideRatio), ceiling(32 * teleRatio)]);
+    // Quick stops scale by the wide ratio, and never pass the slower end.
+    expect(Math.max(...pair.fStops)).toBeLessThanOrEqual(Math.max(...(pair.maxFNumber as [number, number])));
+    // A tele end no slower than wide open still composes to a lens that builds.
+    expect(attached([32, 4]).maxFNumber).toEqual([ceiling(32 * wideRatio), ceiling(4 * teleRatio)]);
+    // Two equal figures scale as a single value does.
+    expect(attached([32, 32])).toEqual(attached(32));
   });
 
   it("leaves a focused host in paraxial focus, with or without modeled rear plates", () => {

@@ -1,0 +1,1 @@
+Fixed Vignetting and Field Map corner light at close focus, now traced from the object in focus

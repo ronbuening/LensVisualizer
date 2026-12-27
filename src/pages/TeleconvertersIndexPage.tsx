@@ -13,43 +13,43 @@ import SidebarLayout from "../components/content/SidebarLayout.js";
 import SEOHead from "../components/SEOHead.js";
 import StaticPageShell from "../components/layout/StaticPageShell.js";
 import { SITE_NAME, SITE_URL } from "../utils/catalog/lensMetadata.js";
-import { IMAGE_FORMAT_BY_ID, LENS_MOUNT_BY_ID } from "../utils/catalog/lensTaxonomy.js";
 import { TELECONVERTER_SUMMARY_LIST } from "../utils/catalog/teleconverterSummaries.js";
 import { collectionPageJsonLd, itemListJsonLd } from "../utils/seo/structuredData.js";
 import { H1_STYLE, SECTION_HEADING_BASE_STYLE, STICKY_NAV_SCROLL_MARGIN } from "../utils/style/pageStyles.js";
 import { countSuffix } from "../utils/style/styles.js";
-import { pluralize, textRun } from "../utils/text.js";
+import { textRun } from "../utils/text.js";
 import { groupTeleconverters, parseTeleconverterGroupMode, TELECONVERTER_GROUP_OPTIONS } from "./teleconverterIndex.js";
+import { msg } from "../i18n/msg.js";
+import { imageFormatLabel, mountLabel } from "../i18n/taxonomyLabels.js";
 
-const SEO_DESCRIPTION =
-  "Browse patent-derived rear teleconverters and mount each one on a compatible lens to trace the combined optical system.";
+const SEO_DESCRIPTION = msg("pages.teleconverters.description");
 
 export default function TeleconvertersIndexPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const groupMode = parseTeleconverterGroupMode(searchParams.get("group"));
   const groups = useMemo(() => groupTeleconverters(TELECONVERTER_SUMMARY_LIST, groupMode), [groupMode]);
-  const groupTitle = TELECONVERTER_GROUP_OPTIONS.find(
+  const groupOption = TELECONVERTER_GROUP_OPTIONS.find(
     (option) => option.mode === (groupMode === "year-desc" ? "year-asc" : groupMode),
-  )!.title;
+  )!;
 
   return (
     <StaticPageShell
-      breadcrumbs={[{ label: "Home", to: "/" }, { label: "Teleconverters" }]}
+      breadcrumbs={[{ label: msg("nav.home"), to: "/" }, { label: msg("nav.teleconverters") }]}
       seo={
         <SEOHead
-          title={`Teleconverters — ${SITE_NAME}`}
+          title={`${msg("nav.teleconverters")} — ${SITE_NAME}`}
           description={SEO_DESCRIPTION}
           canonicalURL={`${SITE_URL}/teleconverters`}
           robots={TELECONVERTER_SUMMARY_LIST.length === 0 ? "noindex,nofollow" : undefined}
           jsonLd={[
             collectionPageJsonLd({
-              name: "Teleconverters",
+              name: msg("nav.teleconverters"),
               description: SEO_DESCRIPTION,
               url: `${SITE_URL}/teleconverters`,
               route: "/teleconverters",
             }),
             itemListJsonLd({
-              name: "Teleconverters",
+              name: msg("nav.teleconverters"),
               url: `${SITE_URL}/teleconverters`,
               items: TELECONVERTER_SUMMARY_LIST.map((teleconverter) => ({
                 name: teleconverter.name,
@@ -62,27 +62,21 @@ export default function TeleconvertersIndexPage() {
     >
       {({ theme: t }) => (
         <>
-          <h1 style={H1_STYLE}>Teleconverters</h1>
+          <h1 style={H1_STYLE}>{msg("nav.teleconverters")}</h1>
           <p style={{ fontSize: "0.85rem", color: t.desc, lineHeight: 1.6, marginBottom: "1.5rem" }}>
-            A rear teleconverter sits between a lens and the camera and lengthens the focal length. It has no aperture
-            stop of its own, so it is shown mounted on a host lens: open a converter to pick the lens.
+            {msg("pages.teleconverters.intro")}
           </p>
 
           {TELECONVERTER_SUMMARY_LIST.length === 0 && (
-            <p style={{ fontSize: "0.85rem", color: t.muted }}>No teleconverter has been published yet.</p>
+            <p style={{ fontSize: "0.85rem", color: t.muted }}>{msg("pages.teleconverters.empty")}</p>
           )}
 
           <p style={{ fontSize: "0.875rem", color: t.muted }}>
-            {textRun(
-              TELECONVERTER_SUMMARY_LIST.length,
-              " published ",
-              pluralize(TELECONVERTER_SUMMARY_LIST.length, "teleconverter"),
-              ".",
-            )}
+            {msg("pages.teleconverters.count", { count: TELECONVERTER_SUMMARY_LIST.length })}
           </p>
           <div
             role="group"
-            aria-label="Group teleconverters"
+            aria-label={msg("pages.teleconverters.groupLabel")}
             style={{ display: "flex", flexWrap: "wrap", gap: "0.375rem", marginBottom: "2rem" }}
           >
             {TELECONVERTER_GROUP_OPTIONS.map(({ mode, label }) => {
@@ -126,8 +120,8 @@ export default function TeleconvertersIndexPage() {
           <SidebarLayout
             sidebar={
               <LinkListSidebar
-                title={groupTitle}
-                ariaLabel={`Jump to ${groupTitle.toLowerCase()}`}
+                title={groupOption.title}
+                ariaLabel={groupOption.jumpLabel}
                 items={groups.map((group) => ({
                   id: group.id,
                   label: `${group.label} (${group.items.length})`,
@@ -167,16 +161,16 @@ export default function TeleconvertersIndexPage() {
                         {teleconverter.name}
                       </Link>
                       <span style={{ color: t.label, fontSize: "0.8rem", marginLeft: "0.5rem" }}>
-                        {textRun("(", hostCount, " compatible ", pluralize(hostCount, "lens"), ")")}
+                        {msg("pages.teleconverters.hostCount", { count: hostCount })}
                       </span>
                       <p style={{ fontSize: "0.8rem", color: t.subtitle, lineHeight: 1.5, marginTop: "0.5rem" }}>
                         {textRun(
                           teleconverter.magnification,
                           "× · ",
-                          teleconverter.lensMounts.map((mountId) => LENS_MOUNT_BY_ID[mountId].label).join(", "),
-                          teleconverter.imageFormat ? ` · ${IMAGE_FORMAT_BY_ID[teleconverter.imageFormat].label}` : "",
+                          teleconverter.lensMounts.map(mountLabel).join(", "),
+                          teleconverter.imageFormat ? ` · ${imageFormatLabel(teleconverter.imageFormat)}` : "",
                           teleconverter.patentYear !== undefined ? ` · ${teleconverter.patentYear}` : "",
-                          teleconverter.universal ? " · universal" : "",
+                          teleconverter.universal ? msg("pages.teleconverters.universal") : "",
                         )}
                       </p>
                     </div>

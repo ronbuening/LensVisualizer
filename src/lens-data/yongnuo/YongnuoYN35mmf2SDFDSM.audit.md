@@ -173,3 +173,18 @@ this pass.
 
 Erratum note reworded for the patent's element designation (Gj2) and the plotted focus (about 0.105 mm ahead of the
 image plane in Figs. 2 and 3, against the model's 0.095 mm); the Open line raised in the second review is closed by this.
+
+## 2026-12-24 — Image-plane consistency (kept as best-focus plane)
+
+No optical value changed; the data-file header records the rule (LENS_DATA_SPEC Image-Plane Consistency).
+
+| Quantity | Value |
+| --- | --- |
+| Paraxial offset at infinity | −0.094505 mm (20.1 depths at f/2) |
+| Real-ray axial best focus | −0.004 mm (0.8 depths) |
+| Plate GL to image | 1.00 mm, as printed (CN 113126266 A, Example 1) |
+
+The patent evaluates at this plane: Figs. 2 and 3 plot the d-line paraxial focus about 0.105 mm ahead of it. EFL
+35.028992 mm is unchanged.
+
+Follow-ups: none.

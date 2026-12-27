@@ -53,7 +53,7 @@ L2 is the first lens of the patent's second member. In isolation it is positive,
 
 ### L3 — Negative Meniscus
 
-**nₑ = 1.7685, νₑ = 26.8. Glass: equivalent dense-flint class (S-TIH14 / N-SF14 / J-SF14; supplier/melt unproven). Isolated-air f = −25.41 mm.**
+**nₑ = 1.7685, νₑ = 26.8. Glass: SF55 (Schott catalog equivalent, a discontinued dense flint; supplier/melt unproven). Isolated-air f = −25.41 mm.**
 
 L3 is the second lens of the air-spaced negative member. Its standalone power is strongly negative, and together with L2 it produces the verified net-negative second-member power. The diaphragm follows this lens before the cemented rear members, as shown schematically in the patent figure. [US 3,291,553, pp. 1–2.](https://patents.google.com/patent/US3291553A/en)
 
@@ -88,12 +88,12 @@ The patent does not identify glass manufacturers or melt names. It gives five di
 | Model class | Elements | nₑ | νₑ | Coordinate-compatible catalog families | Status |
 | --- | --- | ---: | ---: | --- | --- |
 | G-A | L1, L2, L5 | 1.7919 | 47.2 | OHARA S-LAH64 / SCHOTT N-LAF21 / HIKARI J-LASF014 | Equivalent class only |
-| G-B | L3 | 1.7685 | 26.8 | OHARA S-TIH14 / SCHOTT N-SF14 / HIKARI J-SF14 | Equivalent class only |
+| G-B | L3 | 1.7685 | 26.8 | SCHOTT SF55 (discontinued; nₑ 1.76847 / νₑ 26.74) | Catalog equivalent only |
 | G-C | L4 | 1.7231 | 29.3 | OHARA S-TIH1 / SCHOTT N-SF1 / HIKARI J-SF1 | Equivalent class only |
 | G-D | L6 | 1.7479 | 44.7 | OHARA S-LAM2 / SCHOTT N-LAF2 / HIKARI J-LAF2 | Equivalent class only |
 | G-E | L7 | 1.7205 | 48.0 | OHARA S-LAM3 / HIKARI J-LAF3 | Equivalent class only |
 
-No `nC`, `nF`, `ng`, or `dPgF` values are source-published for these elements, and the patent does not identify a supplier/melt that would justify importing catalog Sellmeier behavior as exact design data. Accordingly, the model makes no apochromatic or anomalous-partial-dispersion performance claim. The catalog names are coordinate-compatible class labels only.
+No `nC`, `nF`, `ng`, or `dPgF` values are source-published for these elements, and the patent does not identify a supplier/melt that would justify importing catalog Sellmeier behavior as exact design data. Accordingly, the model makes no apochromatic or anomalous-partial-dispersion performance claim. The catalog names are coordinate-compatible class labels or catalog equivalents only.
 
 ## Focus Mechanism
 
@@ -121,4 +121,5 @@ Production LensVisualizer checks remain separate from these chat-side calculatio
 - Leica / Ernst Leitz, **Handbook of the LEICA System**, Issue 1, May 1987, catalog p. 5-9, historical 50 mm Summilux-M f/1.4 listing; manufacturer-authored literature accessed through a document mirror. https://device.report/m/45d516c2ad4829fd27b4e34e553b14de23968c124d847307b2d3efb4f7e387d8
 - OHARA Inc., **Optical Glass Catalog**, native e-line coordinate reference used for class matching. https://oharacorp.com/wp-content/uploads/2023/06/ohara-pocket-catalog-2023-05.pdf
 - SCHOTT, **Optical Glass collection datasheets**, native e-line coordinate reference used for class matching. https://media.schott.com/api/public/content/ff189abcb12f498aa221f54fd0b2055c
+- Legacy SCHOTT glass data for the discontinued SF55, used for the L3 e-line comparison.
 - HIKARI GLASS CO., LTD., **Optical Glass Catalog**, revision 2025-06-01, native e-line coordinate reference used for class matching. https://www.hikari-g.co.jp/optical_glass/catalog/document/HIKARI_Catalog.pdf

@@ -9,10 +9,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  6 glass elements / 5 air-spaced groups, 5 aspherical surfaces.      ║
  * ║  Focus: fixed G1 and G3; G2 (L3-C1-L4-L5) moves object-side.         ║
  * ║                                                                      ║
- * ║  NOTE ON OPTICALLY NEUTRAL PATENT SURFACES:                         ║
- * ║    Patent surface 6 is a flare-cut diaphragm in air. It has no       ║
- * ║    optical power and is omitted here as a mechanical stop; its       ║
- * ║    air spacing is folded into the STO-to-L3 gap.                     ║
+ * ║  NOTE ON THE FLARE DIAPHRAGM:                                        ║
+ * ║    The patent gives S6's position only at infinity. Its carrier      ║
+ * ║    during focus is unknown, so S6 remains omitted and its two air    ║
+ * ║    spaces are combined in the STO-to-L3 gap.                         ║
  * ║                                                                      ║
  * ║  NOTE ON CEMENT:                                                     ║
  * ║    Patent surface 8 is a 0.01 mm adhesive layer (nd=1.56732). It is  ║
@@ -25,12 +25,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║    single positive moving focus group.                               ║
  * ║                                                                      ║
  * ║  NOTE ON SEMI-DIAMETERS:                                             ║
- * ║    Patent-listed effective diameters of the lens surfaces are used   ║
- * ║    as semi-diameters; the stop radius is derived from the design     ║
- * ║    f-number.                                                         ║
- * ║    Surface 7 is padded from 3.396 mm to 3.477 mm so the rendered L3  ║
- * ║    element satisfies the project element-SD-ratio limit without      ║
- * ║    reducing a patent-listed downstream clear aperture.               ║
+ * ║    Table 1's effective values are read as radii, consistent with      ║
+ * ║    the iris derived from the design f-number. At S7, clearSd uses    ║
+ * ║    the 3.396 mm entry on the moving front face of L3. The drawn     ║
+ * ║    cap stays at 3.477 mm to satisfy the S8-to-S7 radius ratio.       ║
  * ╚══════════════════════════════════════════════════════════════════════╝
  */
 
@@ -175,7 +173,7 @@ const LENS_DATA = {
     // Patent Table 1 (Numerical Example 1), surface 5 (Diaphragm), prints a 3.110 mm "effective diameter";
     // read as a semi-diameter (the convention used for the lens surfaces), it matches the derived 3.110 mm radius.
     { label: "STO", R: "flat" },
-    { label: "7", R: -5.7312, d: 0.5, sd: 3.477, medium: 3 },
+    { label: "7", R: -5.7312, d: 0.5, sd: 3.477, clearSd: 3.396, medium: 3 },
     { label: "8", R: -35.0, d: 0.01, sd: 4.346, medium: 4 },
     { label: "9", R: -35.0, d: 2.83, sd: 4.353, medium: 5 },
     { label: "10", R: -8.3519, d: 0.2, sd: 5.227 },

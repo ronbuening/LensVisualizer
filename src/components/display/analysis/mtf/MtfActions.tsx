@@ -1,13 +1,20 @@
-/** Clipboard and download actions stay available independently of chart results. */
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type RefObject } from "react";
+/**
+ * Clipboard and download actions stay available independently of chart results.
+ *
+ * A row of buttons under the chart, or, in a comparison column's header, one button that opens them all as a menu.
+ */
+import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type RefObject } from "react";
 import type { MtfSweepSample, MtfResult } from "../../../../types/mtf.js";
 import type { Theme } from "../../../../types/theme.js";
+import { msg } from "../../../../i18n/viewerMsg.js";
 import type { MtfChartFrequency, MtfChartView, MtfFrequencyField } from "../../../../utils/state/mtfPreferences.js";
 import { mtfCsv } from "./mtfCsv.js";
-import type { MtfExportContext } from "./mtfExportContext.js";
+import type { MtfExportInfo } from "./mtfExportContext.js";
 import { mtfSweepCsv, mtfAllSamplesCsv, mtfViewCsv } from "./mtfExportCsv.js";
 import { buildMtfSvg } from "./mtfExportImage.js";
-import { downloadMtfBlob, mtfPngBlob, snapshotMtfChart } from "./mtfDownload.js";
+import { downloadBlob } from "../../../../utils/downloadBlob.js";
+import { svgPngBlob } from "../../../../utils/svgExport.js";
+import { snapshotMtfChart } from "./mtfDownload.js";
 
 interface MtfActionsProps {
   result: MtfResult | null;
@@ -23,12 +30,54 @@ interface MtfActionsProps {
   comparisonFNumber?: number;
   diffractionLimit?: boolean;
   getMtfLink?: () => string;
-  getExportContext?: () => MtfExportContext;
+  getExportInfo?: () => MtfExportInfo;
   chartRef?: RefObject<HTMLElement | null>;
   view?: MtfChartView;
   frequencyField?: MtfFrequencyField;
   /** Chart overlays may still be pending while the clipboard table omits their empty arrays. */
   exportComparison?: MtfResult | null;
+  /** `menu` folds Copy CSV into the export menu behind one small button, named by `menuLabel`. */
+  variant?: "row" | "menu";
+  menuLabel?: string;
+}
+
+const ACTION_BUTTON = (t: Theme): CSSProperties => ({
+  background: "none",
+  border: `1px solid ${t.panelBorder}`,
+  borderRadius: 4,
+  color: t.value,
+  cursor: "pointer",
+  font: "inherit",
+  padding: "2px 8px",
+});
+
+interface MtfCopyLinkButtonProps {
+  getLink: () => string;
+  t: Theme;
+  /** Where the outcome is announced; left out, the button says it beside itself. */
+  onStatus?: (status: string) => void;
+}
+
+/** Copies the address that restores the reader's MTF settings, and says whether the browser allowed it. */
+export function MtfCopyLinkButton({ getLink, t, onStatus }: MtfCopyLinkButtonProps) {
+  const [status, setStatus] = useState<string | null>(null);
+  const report = onStatus ?? setStatus;
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(getLink());
+      report(msg("mtf.copied"));
+    } catch {
+      report(msg("mtf.copyFailed"));
+    }
+  };
+  return (
+    <>
+      <button type="button" onClick={() => void copy()} style={ACTION_BUTTON(t)}>
+        {msg("mtf.copyLink")}
+      </button>
+      {onStatus ? null : <span aria-live="polite">{status}</span>}
+    </>
+  );
 }
 
 export default function MtfActions({
@@ -44,21 +93,23 @@ export default function MtfActions({
   comparisonFNumber = 8,
   diffractionLimit = false,
   getMtfLink,
-  getExportContext,
+  getExportInfo,
   chartRef,
   view = "field",
   frequencyField = "overview",
   exportComparison = comparison,
+  variant = "row",
+  menuLabel,
 }: MtfActionsProps) {
+  const asMenu = variant === "menu";
   const dataDisabledReason =
-    disabledReason ||
-    (stale ? "Values are updating for the current settings." : !result ? "No current MTF result." : undefined);
+    disabledReason || (stale ? msg("mtf.updating") : !result ? msg("mtf.noResult") : undefined);
   const isSweep = view === "aperture" || view === "zoom";
   const [copyStatus, setCopyStatus] = useState<string | null>(null);
   const [exportOpen, setExportOpen] = useState(false);
   const [exportBusy, setExportBusy] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
-  const menuOpen = exportOpen && !dataDisabledReason && !!getExportContext;
+  const menuOpen = exportOpen && !dataDisabledReason && !!getExportInfo;
   const menuId = useId();
   const exportButton = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
@@ -98,13 +149,14 @@ export default function MtfActions({
     }
   };
   const exportChart = async (kind: "view" | "all" | "svg" | "png") => {
-    if (dataDisabledReason || !result || exportBusy || !getExportContext) return;
+    if (dataDisabledReason || !result || exportBusy || !getExportInfo) return;
     setExportOpen(false);
     exportButton.current?.focus();
     setExportError(null);
     setExportBusy(true);
     try {
-      const context = getExportContext();
+      const info = getExportInfo();
+      const { context } = info;
       const options = {
         result,
         context,
@@ -121,47 +173,141 @@ export default function MtfActions({
       const stem = `${context.lens_key.replace(/[^a-zA-Z0-9_-]/g, "-")}-${view === "field" ? "image-height" : view}-${context.generation_date}`;
       if (kind === "view" || kind === "all") {
         const csv = kind === "view" ? mtfViewCsv(options) : mtfAllSamplesCsv(options);
-        downloadMtfBlob(
+        downloadBlob(
           new Blob([csv], { type: "text/csv;charset=utf-8" }),
           `${stem}-${kind === "all" ? "all-sampled-values" : "this-view"}.csv`,
         );
       } else {
         if (!chartRef?.current) throw new Error("Chart unavailable");
-        const image = buildMtfSvg(snapshotMtfChart(chartRef.current), context, t);
+        const image = buildMtfSvg(snapshotMtfChart(chartRef.current), info, t);
         const blob =
-          kind === "png" ? await mtfPngBlob(image) : new Blob([image.svg], { type: "image/svg+xml;charset=utf-8" });
-        downloadMtfBlob(blob, `${stem}.${kind}`);
+          kind === "png" ? await svgPngBlob(image) : new Blob([image.svg], { type: "image/svg+xml;charset=utf-8" });
+        downloadBlob(blob, `${stem}.${kind}`);
       }
     } catch {
-      setExportError(
-        kind === "png" ? "PNG export unavailable in this browser. Try SVG." : "Export unavailable in this browser.",
-      );
+      setExportError(msg(kind === "png" ? "mtf.exportPngFailed" : "mtf.exportFailed"));
     } finally {
       setExportBusy(false);
     }
   };
   const copy = async () => {
     if (dataDisabledReason || !result) return;
+    if (asMenu) {
+      setExportOpen(false);
+      exportButton.current?.focus();
+    }
     try {
       await navigator.clipboard.writeText(
         isSweep
           ? mtfSweepCsv({ sweepSamples, sweepFields, frequencies, diagnostic, diffractionLimit })
           : mtfCsv(result, frequencies, diagnostic, comparison, diffractionLimit, comparisonFNumber),
       );
-      setCopyStatus("Copied");
+      setCopyStatus(msg("mtf.copied"));
     } catch {
-      setCopyStatus("Copy unavailable in this browser");
+      setCopyStatus(msg("mtf.copyFailed"));
     }
   };
-  const copyLink = async () => {
-    if (!getMtfLink) return;
-    try {
-      await navigator.clipboard.writeText(getMtfLink());
-      setCopyStatus("Copied");
-    } catch {
-      setCopyStatus("Copy unavailable in this browser");
-    }
-  };
+  const exportDisabled = !!dataDisabledReason || !getExportInfo || exportBusy;
+  const menuDisabled = asMenu ? !!dataDisabledReason || exportBusy : exportDisabled;
+  const menuItems = [
+    ...(asMenu ? ([["copy", msg("mtf.copyCsv")]] as const) : []),
+    ["view", msg("mtf.exportView")],
+    ["all", msg("mtf.exportAll")],
+    ["svg", "SVG"],
+    ["png", "PNG"],
+  ] as const;
+  const exportMenu = (
+    <div
+      style={{ position: "relative" }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setExportOpen(false);
+      }}
+    >
+      <button
+        ref={exportButton}
+        type="button"
+        aria-label={asMenu ? menuLabel : undefined}
+        aria-haspopup="menu"
+        aria-expanded={asMenu ? exportOpen && !menuDisabled : menuOpen}
+        aria-controls={menuId}
+        disabled={menuDisabled}
+        title={dataDisabledReason ?? (asMenu ? menuLabel : undefined)}
+        onClick={() => {
+          openAtEnd.current = false;
+          setExportOpen(!exportOpen);
+        }}
+        onKeyDown={(event) => {
+          if (menuDisabled) return;
+          if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+          event.preventDefault();
+          openAtEnd.current = event.key === "ArrowUp";
+          setExportOpen(true);
+        }}
+        style={ACTION_BUTTON(t)}
+      >
+        {asMenu ? "⋯" : msg(exportBusy ? "mtf.exporting" : "mtf.export")}
+      </button>
+      <div
+        ref={menu}
+        id={menuId}
+        hidden={asMenu ? !exportOpen || menuDisabled : !menuOpen}
+        role="menu"
+        aria-label={msg("mtf.exports")}
+        onKeyDown={menuKeys}
+        style={{
+          position: "absolute",
+          /* Under the chart the menu opens upward; in a column header there is only room below. */
+          ...(asMenu ? { top: "100%" } : { bottom: "100%" }),
+          right: 0,
+          zIndex: 2,
+          padding: 4,
+          minWidth: 210,
+          border: `1px solid ${t.panelBorder}`,
+          borderRadius: 4,
+          background: t.panelBg,
+        }}
+      >
+        {menuItems.map(([kind, label]) => (
+          <button
+            key={kind}
+            type="button"
+            role="menuitem"
+            tabIndex={-1}
+            disabled={
+              kind === "copy"
+                ? !!dataDisabledReason
+                : !!dataDisabledReason || !getExportInfo || ((kind === "svg" || kind === "png") && !chartRef)
+            }
+            title={dataDisabledReason}
+            onClick={() => void (kind === "copy" ? copy() : exportChart(kind))}
+            style={{
+              display: "block",
+              width: "100%",
+              textAlign: "left",
+              background: "none",
+              border: "none",
+              borderRadius: 3,
+              color: t.value,
+              cursor: "pointer",
+              font: "inherit",
+              padding: "6px 8px",
+            }}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+  if (asMenu) {
+    return (
+      <div style={{ display: "flex", alignItems: "center", gap: 6, color: t.muted, fontSize: 11, fontWeight: 400 }}>
+        <span aria-live="polite">{copyStatus}</span>
+        {exportError ? <span role="alert">{exportError}</span> : null}
+        {exportMenu}
+      </div>
+    );
+  }
   return (
     <div style={{ color: t.muted, fontSize: 11, minWidth: 0 }}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, marginTop: 6 }}>
@@ -170,131 +316,16 @@ export default function MtfActions({
           disabled={!!dataDisabledReason}
           title={dataDisabledReason}
           onClick={() => void copy()}
-          style={{
-            background: "none",
-            border: `1px solid ${t.panelBorder}`,
-            borderRadius: 4,
-            color: t.value,
-            cursor: "pointer",
-            font: "inherit",
-            padding: "2px 8px",
-          }}
+          style={ACTION_BUTTON(t)}
         >
-          Copy CSV
+          {msg("mtf.copyCsv")}
         </button>
-        {getMtfLink ? (
-          <button
-            type="button"
-            onClick={() => void copyLink()}
-            style={{
-              background: "none",
-              border: `1px solid ${t.panelBorder}`,
-              borderRadius: 4,
-              color: t.value,
-              cursor: "pointer",
-              font: "inherit",
-              padding: "2px 8px",
-            }}
-          >
-            Copy MTF link
-          </button>
-        ) : null}
-        <div
-          style={{ position: "relative" }}
-          onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget)) setExportOpen(false);
-          }}
-        >
-          <button
-            ref={exportButton}
-            type="button"
-            aria-haspopup="menu"
-            aria-expanded={menuOpen}
-            aria-controls={menuId}
-            disabled={!!dataDisabledReason || !getExportContext || exportBusy}
-            title={dataDisabledReason}
-            onClick={() => {
-              openAtEnd.current = false;
-              setExportOpen(!exportOpen);
-            }}
-            onKeyDown={(event) => {
-              if (dataDisabledReason || !getExportContext || exportBusy) return;
-              if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
-              event.preventDefault();
-              openAtEnd.current = event.key === "ArrowUp";
-              setExportOpen(true);
-            }}
-            style={{
-              background: "none",
-              border: `1px solid ${t.panelBorder}`,
-              borderRadius: 4,
-              color: t.value,
-              cursor: "pointer",
-              font: "inherit",
-              padding: "2px 8px",
-            }}
-          >
-            {exportBusy ? "Exporting…" : "Export"}
-          </button>
-          <div
-            ref={menu}
-            id={menuId}
-            hidden={!menuOpen}
-            role="menu"
-            aria-label="MTF exports"
-            onKeyDown={menuKeys}
-            style={{
-              position: "absolute",
-              bottom: "100%",
-              right: 0,
-              zIndex: 2,
-              padding: 4,
-              minWidth: 210,
-              border: `1px solid ${t.panelBorder}`,
-              borderRadius: 4,
-              background: t.panelBg,
-            }}
-          >
-            {(
-              [
-                ["view", "CSV — this view"],
-                ["all", "CSV — all sampled values"],
-                ["svg", "SVG"],
-                ["png", "PNG"],
-              ] as const
-            ).map(([kind, label]) => (
-              <button
-                key={kind}
-                type="button"
-                role="menuitem"
-                tabIndex={-1}
-                disabled={
-                  !!dataDisabledReason || !getExportContext || ((kind === "svg" || kind === "png") && !chartRef)
-                }
-                title={dataDisabledReason}
-                onClick={() => void exportChart(kind)}
-                style={{
-                  display: "block",
-                  width: "100%",
-                  textAlign: "left",
-                  background: "none",
-                  border: "none",
-                  borderRadius: 3,
-                  color: t.value,
-                  cursor: "pointer",
-                  font: "inherit",
-                  padding: "6px 8px",
-                }}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </div>
+        {getMtfLink ? <MtfCopyLinkButton getLink={getMtfLink} t={t} onStatus={setCopyStatus} /> : null}
+        {exportMenu}
         <span aria-live="polite">{copyStatus}</span>
       </div>
       {exportError ? <p role="alert">{exportError}</p> : null}
-      {stale ? <p>Previous settings: values are updating. CSV export is disabled. Downloads are disabled.</p> : null}
+      {stale ? <p>{msg("mtf.exportStale")}</p> : null}
     </div>
   );
 }

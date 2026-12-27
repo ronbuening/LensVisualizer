@@ -24,9 +24,7 @@ import { traceRayClassification } from "../../trace/rayClassification.js";
 import { traceToStopViaGeneralized } from "../../trace/stopTrace.js";
 import { foldedDesignPathForState, paraxialObjectVergence } from "../../field/geometry.js";
 import { lensChromaticReference } from "../../chromatic/channels.js";
-
-export const WORKING_F_NUMBER_AXIAL_PLANE_REASON =
-  "Working f-number requires an axial image plane on a folded optical path.";
+import type { SummaryUnavailableReason } from "../reasons.js";
 
 /** Real working f-number, or why the marginal ray gives none. */
 export type WorkingFNumberRayResult =
@@ -41,7 +39,7 @@ export type WorkingFNumberRayResult =
         | "object-inside-lens"
         | TraceFailureReason
         | "trace-failed"
-        | typeof WORKING_F_NUMBER_AXIAL_PLANE_REASON;
+        | Extract<SummaryUnavailableReason, "axial-plane-working-f-number">;
     };
 
 /** Summary readout additionally names the line of the authored indices. */
@@ -84,7 +82,7 @@ export function traceWorkingFNumber(
   if (!(request.aperture.stopSemiDiameterMm > 0)) return { status: "unavailable", reason: "no-stop" };
   const generalized = state.traceGeometry.traversal.kind === "generalized";
   if (generalized && !isAxialImagePlane(state.imagePlane)) {
-    return { status: "unavailable", reason: WORKING_F_NUMBER_AXIAL_PLANE_REASON };
+    return { status: "unavailable", reason: "axial-plane-working-f-number" };
   }
   let launch = prepareAimedPupilLaunch(request, [{ xFraction: 0, yFraction: 1 }], field, spectrum);
   if (launch === null) return { status: "unavailable", reason: "no-stop" };
@@ -94,7 +92,11 @@ export function traceWorkingFNumber(
   const marginal = launch.rays[0];
   if (marginal.status === "unaimed") return { status: "unaimed", reason: marginal.reason };
   if (marginal.status === "blocked") {
-    return { status: "vignetted", surfaceLabel: surfaceLabel(state, marginal.blockedAtSurfaceIndex), beforeStop: true };
+    return {
+      status: "vignetted",
+      surfaceLabel: marginal.blockedByAperture ?? surfaceLabel(state, marginal.blockedAtSurfaceIndex),
+      beforeStop: true,
+    };
   }
   if (generalized) {
     const spectral = spectralTraceOptions(state, spectrum);
@@ -130,7 +132,11 @@ export function traceWorkingFNumber(
     // A clip or total internal reflection ends on its own surface; a proven miss ends before the next one.
     const missed = trace.failureReason === "noBracket" || trace.failureReason === "noConvergedIntersection";
     const index = trace.terminalSurfaceIndex + (missed ? 1 : 0);
-    return { status: "vignetted", surfaceLabel: surfaceLabel(state, index), beforeStop: false };
+    return {
+      status: "vignetted",
+      surfaceLabel: trace.blockedByAperture ?? surfaceLabel(state, index),
+      beforeStop: trace.blockedByAperture !== undefined && index < launch.stopSurfaceIndex,
+    };
   }
   if (outcome === "failed") return { status: "unavailable", reason: trace.failureReason ?? "trace-failed" };
   return workingFNumber(trace.terminalDirection, trace.finalMedium, state.imagePlane.normal);

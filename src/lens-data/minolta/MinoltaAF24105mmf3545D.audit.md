@@ -264,3 +264,21 @@ Patent: JP 2000-187161 A, Example 3 (Minolta Co., Ltd.; Mamoru Terada)
 - Assignee: the front page prints ミノルタ株式会社 (applicant 000006079), "Minolta Co., Ltd.", the spelling the other
   four Minolta Co., Ltd. files use; no variant in the catalog.
 - Open lines left: the tele g residual (updated above) and the unmodelled close focus.
+
+## 2026-12-24 — L3 glass label
+
+- Printed pair 1.69680 / 56.47. L3 was traced from νd, because the nearest catalog glass then was CDGM H-LaK12 at
+  −0.29 in νd. It now takes the curve of the discontinued SCHOTT LAK31 (1.69673 / 56.42; Δnd −0.0001, Δνd −0.05). The
+  trace keeps the printed nd; only the dispersion curve changes.
+- Fig. 7 draws the C, d and g lines. Against its readings in the 2026-11-08 table, the tele g focus (paraxial / full
+  aperture) moves from −0.018 / +0.107 to −0.002 / +0.123 mm, toward the figure's +0.06 / +0.20 mm; it is now
+  0.06–0.08 mm short. Tele C moves from +0.121 / +0.015 to +0.127 / +0.020 mm (figure +0.12 / +0.05). Wide and mid
+  move by 0.004 mm or less.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2000187161A.pdf`, Example 3, PDF page 11.
+- The source tabulates all three infinity states. The focal lengths match (24.71 / 50 / 102.5 mm).
+- The zoom gaps after S6, S14 and S21 match the print at every station.
+- The gap after S25A is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

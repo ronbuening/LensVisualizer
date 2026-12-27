@@ -63,7 +63,7 @@ const LENS_DATA = {
       vd: 44.5,
       indexReference: "e",
       focalLengthMm: 98.92,
-      glass: "Unmatched (LAF2-class patent e-line value; no verified d-line catalog identity)",
+      glass: "N-LAF2 (Schott catalog equivalent; patent vendor not named)",
       role: "Front positive meniscus collector; high-index moderate-dispersion glass reduces curvature for the required front power.",
     },
     {
@@ -88,7 +88,7 @@ const LENS_DATA = {
       vd: 32.0,
       indexReference: "e",
       focalLengthMm: -21.3,
-      glass: "Unmatched (dense-flint patent e-line value; no verified d-line catalog identity)",
+      glass: "SF5 (Schott catalog equivalent; patent vendor not named)",
       role: "High-dispersion negative member of the front cemented doublet; supplies most of the doublet's negative power.",
       cemented: "D1",
     },

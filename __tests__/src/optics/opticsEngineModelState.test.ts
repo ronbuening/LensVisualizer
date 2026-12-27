@@ -312,7 +312,7 @@ describe("Optics engine prepared state", () => {
     expect(prepareStateUncached(engine, 0, 0).traceGeometry).not.toBe(geometry);
     const other = buildLens(CATALOG_CONSTRUCTION_FIXTURES["nikon-z-24-70f4s"]);
     expect(prepareRuntimeState(other, 0, 0).traceGeometry).toBe(prepareRuntimeState(runtime, 0, 0).traceGeometry);
-    const independent = buildLens(toLensData(ingestLensV1(CATALOG_CONSTRUCTION_FIXTURES["nikon-z-24-70f4s"])));
+    const independent = buildLens({ ...CATALOG_CONSTRUCTION_FIXTURES["nikon-z-24-70f4s"] });
     expect(constructionFixtureData(independent).key).toBe(constructionFixtureData(runtime).key);
     expect(prepareRuntimeState(independent, 0, 0).traceGeometry).not.toBe(
       prepareRuntimeState(runtime, 0, 0).traceGeometry,

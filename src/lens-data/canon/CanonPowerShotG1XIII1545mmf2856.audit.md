@@ -21,3 +21,10 @@ Patent: JP 2018-106021 A, Numerical Example 1
   difference 2e-7 mm), since the old 9.307118 / 7.767118 / 4.707118 mm values were the exact fold d19 + 1.33/1.51633 +
   0.50. Physical track grows by 1.33 × (1 − 1/1.51633) = 0.453 mm; the patent's printed total length (69.61 / 66.93 /
   75.45) uses the air-equivalent BF.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2018106021A.pdf`, Numerical Example 1, PDF page 28.
+- The source tabulates all three infinity states. The focal lengths match (15.45 / 26.05 / 43.7 mm).
+- The zoom gaps after S6, the stop, S13, S17 and S19A match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

@@ -14,10 +14,16 @@ covered by [`viewer-and-diagram.md`](viewer-and-diagram.md).
 
 - `src/components/search/CatalogSearchBox.tsx` navigates an exact lens-name/patent/author hit straight to its page and
   sends every other query to `/search?q=`. The homepage mounts it below the hero; `PageNavBar` and the viewer's
-  `BreadcrumbBar` provide a persistent Search link on every other route.
+  `BreadcrumbBar` provide a persistent Search link on every other route. `/search` focuses the box when it opens
+  without a query. The homepage suggestions stay a list of links: the arrow keys move focus through them and back to
+  the box, and a typed character returns there.
 - `SidebarLayout` is a sticky column on wide viewports (>= 1200 px) and stacks above the content on narrow ones; the
   stacked layout is the SSR/first-render default so crawlers see the links.
 - Maker, mount, format, and teleconverter indexes use `LinkListSidebar` for in-page jumps to their displayed entries.
+- `LensSelector` moves focus into its open panel and takes arrow keys, Enter and Escape there. Given a `filter` it puts
+  a filter box above the list, matched with the catalog search's lens-name rules (`src/utils/catalog/searchText.ts`, which
+  stays free of the search index so the control does not load it); given `recent` it adds a toggle that lists those
+  keys. The viewer's lens pickers pass both.
 - `DropdownPanel` (used by `LensSelector`) and `HelpTooltipButton` render through portals with viewport positioning and
   Escape handling; reuse them instead of adding inline dropdowns. `HelpTooltipButton` opens on mouse hover only (pointer
   events), so a tap's compatibility `mouseenter` cannot open it before the tap's click toggles it.
@@ -52,6 +58,13 @@ modeled group movement is available. Without modeled focus travel, the disabled 
 Shift/tilt sliders expose independent zero-reset actions through the shared
 `SliderResetButton`, which comparison mode's shared sliders reuse.
 
+`SensorStackControl` in `TopBar` chooses the camera glass behind a pane's lens (`optics-engine.md`, Sensor Stack
+Simulation). It is offered for a lens whose source lists rear plates or that has been reviewed. The button always names
+what is on screen: `SENSOR: SOURCE`, the simulated thickness, a request to choose, or a warning when a choice cannot be
+honoured. The panel shows thickness, layers, the basis of the numbers, assumptions, sources and the focus shift, and
+returns to the source in one click. Waiting for a mount or for a glass is not an error and is not shown as one. Profile
+names, evidence and sources are English data and carry `lang`.
+
 Patent-positions mode is the SLIDERS / PATENT POSITIONS group drawn by `PositionModeToggle` in `BreadcrumbBar`, ahead
 of the search link and theme toggles. Below the wide breakpoint it collapses to one PATENT on/off button so the
 breadcrumb trail keeps its room. It changes how the page's zoom and
@@ -83,7 +96,7 @@ viewport. How it is launched depends on `AnalysisControlsMode` (`lensDiagram/pan
 `LensDiagramPanel`:
 
 - `pill` (mobile, below the 900px `isWide` breakpoint): the "ABERRATIONS & DISTORTIONS" pill and the FIELD MAP and
-  ZOOM buttons float on the diagram (FIELD MAP opens the drawer on that tab); the drawer slides down with its own horizontal tab strip, which scrolls itself (never the page) to keep
+  ZOOM buttons float on the diagram in one row that wraps on narrow phones (FIELD MAP opens the drawer on that tab); the drawer slides down with its own horizontal tab strip, which scrolls itself (never the page) to keep
   the active tab in view with a margin, and marks it `aria-pressed`.
 - `dock` (desktop single-lens): `AnalysisDock` renders two rows of tab buttons and a final column holding ZOOM above
   the tab marked `dock: "zoom-column"` (FIELD MAP), in the bottom band of `DiagramViewport`, below a `position: relative` stage that holds the SVG, overlays, and drawer. The
@@ -189,7 +202,8 @@ request, sizing its stop with `stopSemiDiameterForFNumber` at the current zoom a
 the stop-radius ratio. It draws thin lines in the same slots, including faded out-of-band frequency segments when
 diagnostics are disclosed. Advanced reveals a "Comparison aperture" select beside the toggle: full stops
 1/1.4/2/2.8/4/5.6/8/11/16/22/32/45/64/90/128 slower than the charted f-number by more than 0.05 for rounded labels,
-with the exact bound `stop <= L.maxFstop`. The minimum aperture itself is included when it lies in f/1–f/128,
+with the exact bound `stop <= maxFstopAtZoom(zoomT, L)`. The minimum aperture itself, where the maker states it
+(at the zoom ends only, when they differ), is included when it lies in f/1–f/128,
 is slower than the charted aperture by more than 0.05 and is more than 0.05 from every returned attainable full stop.
 A minimum just below a full stop is included exactly, while the unattainable full stop stays excluded.
 `mtfComparisonFNumbers` supplies this range to the tab, select and sweep. The stored choice defaults to f/8.

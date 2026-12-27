@@ -472,6 +472,11 @@ const LENS_DATA = {
     "kind": "rectilinear",
     "fullFieldDeg": 29.38
   },
+  "sensorStack": {
+    "source": "airEquivalent",
+    "note": "The source defines back focus as an air-equivalent length and lists no plate.",
+  },
+
   "layout": {
     "yScFill": 0.78
   },

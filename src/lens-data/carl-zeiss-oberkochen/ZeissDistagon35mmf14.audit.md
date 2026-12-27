@@ -118,3 +118,11 @@ the FIG. 4 / 4a configuration), p. 12 (Example 8 table), p. 13 (Table I) and p. 
 - `catalog.fNumber.design: 1.4` from US 3,915,558 col. 12, ll. 26–28 (PDF p. 12), the Example 8 heading
   "F = 1.0000 f/1.4 s′ = +0.98567 F"; col. 8, ll. 30–32 also calls Example 8 a lens "with a relative aperture of
   f/1.4". The stop's `nominalFNumber` 1.4 matches it. No optical value changed.
+
+## 2026-12-24 — L7 and L8 glass labels
+
+Printed pair 1.7883 / 47.4 (d-line). L7 and L8 are now labelled LAFN21, a discontinued Schott glass at 1.78831 / 47.47: Δnd +0.00001, Δνd +0.07. The
+N-LAF21 row used before missed by −0.00030 / +0.09.
+
+The colour hardly moves: at the full-aperture marginal ray, F goes from −0.165 to −0.167 mm and g from −0.147 to −0.151 mm from the d focus. The drawings
+are lens sections only, so the patent has no aberration plot to compare.

@@ -1,0 +1,10 @@
+---
+translatedFrom: 4821bbbe
+notableDesigns: 60mm f/2.8 2X Ultra-Macro, 15mm f/4 Wide Angle Macro, 12mm f/2.8 Zero-D, 24mm f/14 2X Macro Probe, 9mm f/5.6 FF RL, 100mm f/2.8 2X Ultra Macro APO, 10mm f/2.8 Zero-D AF, anamorphotische Cine-Objektive Nanomorph
+---
+
+Die Anhui Changgeng Optics Technology Co., Ltd., international unter dem Namen Venus Optics tätig, wurde am 29. Juli 2013 in Hefei von einer Gruppe von Optikkonstrukteuren und Fotografen gegründet. Ihre Objektive verkauft sie unter der Marke Laowa, deren Name auf den Online-Spitznamen des Gründers Li Dayong zurückgeht. Das Unternehmen setzt auf eigenständige, praktische und erschwingliche Optik statt auf direkte Kopien der Objektive von Kameraherstellern. Hauptsitz und Fertigung befinden sich in Hefei; hinzu kommen ein Standort für Vertrieb und Marketing in Hongkong und der Vertrieb im Ausland.
+
+Schon die ersten Laowa-Objektive gaben die Richtung vor: Das 60mm f/2.8 2X Ultra-Macro (2014) erreichte den Abbildungsmaßstab 2:1 und ließ sich dennoch bis unendlich fokussieren. Es folgten das 15mm f/4 Wide Angle Macro, das 105mm f/2 STF Bokeh Dreamer und das 12mm f/2.8 Zero-D. Die Kickstarter-Kampagne für das 12mm Zero-D machte die Marke 2016 international bekannter und etablierte die Bezeichnung Zero-D für Ultraweitwinkelobjektive, die gerade Linien möglichst verzeichnungsarm wiedergeben sollen.
+
+Ab 2017 weitete Laowa sein Angebot auf weitere spiegellose Anschlüsse und Spezialgebiete aus: kompakte Ultraweitwinkelobjektive für Micro Four Thirds und APS-C, die Vollformatobjektive 15mm f/2 und 9mm f/5.6, 2X-APO-Makroobjektive, Tilt-Shift- und Shift-Objektive sowie die Familie 24mm f/14 2X Macro Probe / PeriProbe. Die Cine-Sparte des Unternehmens folgte mit dem 12mm T2.9 Zero-D Cine, dem OOOM 25-100mm T2.9, den anamorphotischen Objektiven Nanomorph, den 2X-Anamorphoten Proteus, den kompakten Ranger-Zooms und weiteren auf Video ausgelegten Fassungen der Fotoobjektive. Mitte der 2020er-Jahre kamen auch Autofokusobjektive hinzu, während ungewöhnliche, manuell fokussierte Spezialoptik der Kern der Marke blieb.

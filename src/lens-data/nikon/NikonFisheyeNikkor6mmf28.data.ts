@@ -146,7 +146,7 @@ const LENS_DATA = {
       nd: 1.64831,
       vd: 33.8,
       focalLengthMm: 172.1,
-      glass: "J-SF2 (catalog-compatible spectral proxy; production supplier unresolved)",
+      glass: "SF12 (SUMITA; catalog-compatible spectral proxy; production supplier unresolved)",
       role: "Weak positive lead element of the rearward relay group.",
     },
     {

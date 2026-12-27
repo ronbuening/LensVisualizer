@@ -601,8 +601,16 @@ const LENS_DATA = {
       gapAfterMm: 1.0,
       source:
         "JP 2025-099854 A, Example 3, surfaces 38–39 (filter F in Fig. 11, next to the image plane); treated as camera-side cover glass.",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent names the plate a filter without saying whose it is. It stands 1 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1 (negative)", fromSurface: "1", toSurface: "19" },

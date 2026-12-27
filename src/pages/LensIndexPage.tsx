@@ -55,6 +55,7 @@ import { LENS_FEED_PATH } from "../utils/content/feedMetadata.js";
 import { textRun } from "../utils/text.js";
 
 import type { Theme } from "../types/theme.js";
+import { msg } from "../i18n/msg.js";
 
 function LibraryFilterSelect<T extends string>({
   label,
@@ -147,7 +148,7 @@ export default function LensIndexPage() {
   const totalLenses = catalogEntries.length;
   const publicLensCount = SUMMARY_KEYS.length;
   const { theme: t, themeMode, highContrast, toggleTheme, toggleHC } = usePageThemeToggle();
-  const seoDescription = `Browse ${publicLensCount} lens cross-section diagrams from Nikon, Carl Zeiss, Ricoh, Voigtländer, and more, with ray tracing and optical analysis.`;
+  const seoDescription = msg("library.description", { count: publicLensCount });
   const {
     customFilter,
     filterInputValues,
@@ -175,9 +176,9 @@ export default function LensIndexPage() {
   });
   const multipleSources = customFilter.sourceKinds.length > 1;
   const toolbarSources: ReadonlyArray<readonly [string, string]> = [
-    ["all", "All sources"],
+    ["all", msg("library.filters.allSources")],
     ...Object.entries(SOURCE_KIND_LABELS),
-    ...(multipleSources ? [["multiple", "Multiple sources"] as const] : []),
+    ...(multipleSources ? [["multiple", msg("library.filters.multipleSources")] as const] : []),
   ];
   const makerGroups = useMemo(() => groupByMaker(filteredEntries), [filteredEntries]);
   const inventorGroups = useMemo(() => groupByInventor(filteredEntries), [filteredEntries]);
@@ -191,7 +192,8 @@ export default function LensIndexPage() {
   const groupNav = useMemo(() => {
     if (groupMode === "maker")
       return {
-        title: "Makers",
+        title: msg("nav.makers"),
+        jumpLabel: msg("library.jumpTo.maker"),
         items: makerGroups.map((g) => ({
           id: g.slug,
           label: `${g.display} (${g.lenses.length})`,
@@ -200,7 +202,8 @@ export default function LensIndexPage() {
       };
     if (groupMode === "author")
       return {
-        title: "Inventors",
+        title: msg("library.groupTitle.author"),
+        jumpLabel: msg("library.jumpTo.author"),
         items: inventorGroups.map((g) => ({
           id: g.id,
           label: `${g.label} (${g.lenses.length})`,
@@ -209,7 +212,8 @@ export default function LensIndexPage() {
       };
     if (groupMode === "assignee")
       return {
-        title: "Assignees",
+        title: msg("library.groupTitle.assignee"),
+        jumpLabel: msg("library.jumpTo.assignee"),
         items: assigneeGroups.map((g) => ({
           id: g.id,
           label: `${g.label} (${g.lenses.length})`,
@@ -218,7 +222,8 @@ export default function LensIndexPage() {
       };
     if (groupMode === "mount")
       return {
-        title: "Mounts",
+        title: msg("nav.mounts"),
+        jumpLabel: msg("library.jumpTo.mount"),
         items: mountGroups.map((g) => ({
           id: String(g.id),
           label: `${g.label} (${g.lenses.length})`,
@@ -227,7 +232,8 @@ export default function LensIndexPage() {
       };
     if (groupMode === "format")
       return {
-        title: "Formats",
+        title: msg("nav.formats"),
+        jumpLabel: msg("library.jumpTo.format"),
         items: imageFormatGroups.map((g) => ({
           id: String(g.id),
           label: `${g.label} (${g.lenses.length})`,
@@ -236,21 +242,23 @@ export default function LensIndexPage() {
       };
     if (groupMode === "focal")
       return {
-        title: "Focal lengths",
+        title: msg("library.groupTitle.focal"),
+        jumpLabel: msg("library.jumpTo.focal"),
         items: focalSections.flatMap((s) =>
           s.subGroups.map((sg) => ({
-            id: `${s.label}-${sg.label}`,
+            id: `${s.id}-${sg.id}`,
             label: `${s.label} · ${sg.label}`,
-            to: `#${focalSubGroupAnchorId(s.label, sg.label)}`,
+            to: `#${focalSubGroupAnchorId(s.id, sg.id)}`,
           })),
         ),
       };
     return {
-      title: "Patent years",
+      title: msg("library.groupTitle.year"),
+      jumpLabel: msg("library.jumpTo.year"),
       items: yearGroups.map((g) => ({
-        id: g.decade,
-        label: `${g.decade} (${g.lenses.length})`,
-        to: `#${yearGroupAnchorId(g.decade)}`,
+        id: g.id,
+        label: `${g.label} (${g.lenses.length})`,
+        to: `#${yearGroupAnchorId(g.id)}`,
       })),
     };
   }, [
@@ -298,24 +306,24 @@ export default function LensIndexPage() {
   return (
     <div style={{ backgroundColor: t.bg, color: t.body, minHeight: "100vh" }}>
       <SEOHead
-        title={`Lens Patent Cross-Section Library — ${publicLensCount} Diagrams | ${SITE_NAME}`}
+        title={`${msg("library.title", { count: publicLensCount })} | ${SITE_NAME}`}
         description={seoDescription}
         canonicalURL={`${SITE_URL}/lenses`}
         jsonLd={[
           collectionPageJsonLd({
-            name: "Lens Library",
+            name: msg("nav.lensLibrary"),
             description: seoDescription,
             url: `${SITE_URL}/lenses`,
             route: "/lenses",
           }),
           datasetJsonLd({
-            name: "Camera Lens Cross-Section Library",
+            name: msg("library.structuredName"),
             description: seoDescription,
             url: `${SITE_URL}/lenses`,
             route: "/lenses",
           }),
           itemListJsonLd({
-            name: "Lens Library",
+            name: msg("nav.lensLibrary"),
             url: `${SITE_URL}/lenses`,
             items: SUMMARY_KEYS.map((key) => ({
               name: LENS_SUMMARIES[key].name,
@@ -333,16 +341,16 @@ export default function LensIndexPage() {
         onToggleHC={toggleHC}
       >
         <Link to="/" style={{ color: t.descLinkColor, textDecoration: "none" }}>
-          Home
+          {msg("nav.home")}
         </Link>
         <span style={{ color: t.muted, margin: "0 0.35em" }}>/</span>
-        <span style={{ color: t.body }}>Lenses</span>
+        <span style={{ color: t.body }}>{msg("nav.lenses")}</span>
       </PageNavBar>
 
       <div style={PAGE_BASE_STYLE}>
-        <h1 style={H1_STYLE}>Lens Library</h1>
+        <h1 style={H1_STYLE}>{msg("nav.lensLibrary")}</h1>
         <nav
-          aria-label="Lens clusters"
+          aria-label={msg("library.clusters.label")}
           style={{
             display: "flex",
             gap: "0.5rem",
@@ -361,7 +369,7 @@ export default function LensIndexPage() {
               fontSize: "0.8rem",
             }}
           >
-            Browse by Mount
+            {msg("library.clusters.mount")}
           </Link>
           <Link
             to="/formats/"
@@ -374,7 +382,7 @@ export default function LensIndexPage() {
               fontSize: "0.8rem",
             }}
           >
-            Browse by Format
+            {msg("library.clusters.format")}
           </Link>
           <a
             href={LENS_FEED_PATH}
@@ -388,7 +396,7 @@ export default function LensIndexPage() {
               fontSize: "0.8rem",
             }}
           >
-            Subscribe to New Lenses
+            {msg("library.clusters.feed")}
           </a>
         </nav>
         <div
@@ -402,13 +410,7 @@ export default function LensIndexPage() {
           }}
         >
           <p role="status" style={{ fontSize: "0.875rem", color: t.muted, margin: 0 }}>
-            {textRun(
-              "Showing ",
-              filteredEntries.length,
-              " of ",
-              totalLenses,
-              " interactive optical cross-section diagrams.",
-            )}
+            {msg("library.showing", { shown: filteredEntries.length, total: totalLenses })}
           </p>
           <div
             style={{
@@ -424,28 +426,28 @@ export default function LensIndexPage() {
               style={toggleButtonStyle(groupMode === "maker")}
               onClick={() => setGroupMode("maker")}
             >
-              By Maker
+              {msg("library.group.maker")}
             </button>
             <button
               type="button"
               style={toggleButtonStyle(groupMode === "author")}
               onClick={() => setGroupMode("author")}
             >
-              By Inventor
+              {msg("library.group.author")}
             </button>
             <button
               type="button"
               style={toggleButtonStyle(groupMode === "assignee")}
               onClick={() => setGroupMode("assignee")}
             >
-              By Assignee
+              {msg("library.group.assignee")}
             </button>
             <button
               type="button"
               style={toggleButtonStyle(groupMode === "focal")}
               onClick={() => setGroupMode("focal")}
             >
-              By Focal Length
+              {msg("library.group.focal")}
             </button>
             <button
               type="button"
@@ -456,34 +458,33 @@ export default function LensIndexPage() {
                 )
               }
             >
-              {groupMode === "year-asc"
-                ? "By Patent Year ↑"
-                : groupMode === "year-desc"
-                  ? "By Patent Year ↓"
-                  : "By Patent Year"}
+              {textRun(
+                msg("library.group.year"),
+                groupMode === "year-asc" ? " ↑" : groupMode === "year-desc" ? " ↓" : "",
+              )}
             </button>
             <button
               type="button"
               style={toggleButtonStyle(groupMode === "mount")}
               onClick={() => setGroupMode("mount")}
             >
-              By Mount
+              {msg("library.group.mount")}
             </button>
             <button
               type="button"
               style={toggleButtonStyle(groupMode === "format")}
               onClick={() => setGroupMode("format")}
             >
-              By Format
+              {msg("library.group.format")}
             </button>
           </div>
           <div
             role="group"
-            aria-label="Library filters"
+            aria-label={msg("library.filters.label")}
             style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem 1rem", alignItems: "end", width: "100%" }}
           >
             <LibraryFilterSelect
-              label="Build source"
+              label={msg("library.filters.source")}
               options={toolbarSources}
               value={multipleSources ? "multiple" : (customFilter.sourceKinds[0] ?? "all")}
               onChange={(value) => {
@@ -493,7 +494,7 @@ export default function LensIndexPage() {
               theme={t}
             />
             <LibraryFilterSelect
-              label="Production match"
+              label={msg("library.filters.production")}
               options={PRODUCTION_MATCH_OPTIONS}
               value={customFilter.productionMatch}
               onChange={setProductionMatch}
@@ -509,7 +510,7 @@ export default function LensIndexPage() {
               aria-expanded={filterOpen}
               aria-controls="custom-filter-panel"
             >
-              Custom Filter
+              {msg("library.filters.custom")}
             </button>
           </div>
         </div>
@@ -553,9 +554,9 @@ export default function LensIndexPage() {
               color: t.body,
             }}
           >
-            <p style={{ marginTop: 0, marginBottom: "0.75rem" }}>No lenses match the current filters.</p>
+            <p style={{ marginTop: 0, marginBottom: "0.75rem" }}>{msg("library.noMatches")}</p>
             <button type="button" style={toggleButtonStyle(true)} onClick={clearFilters}>
-              Reset Filters
+              {msg("library.resetFilters")}
             </button>
           </div>
         )}
@@ -563,12 +564,7 @@ export default function LensIndexPage() {
         <SidebarLayout
           sidebar={
             groupNav.items.length > 0 ? (
-              <LinkListSidebar
-                title={groupNav.title}
-                ariaLabel={`Jump to ${groupNav.title.toLowerCase()}`}
-                items={groupNav.items}
-                theme={t}
-              />
+              <LinkListSidebar title={groupNav.title} ariaLabel={groupNav.jumpLabel} items={groupNav.items} theme={t} />
             ) : null
           }
         >

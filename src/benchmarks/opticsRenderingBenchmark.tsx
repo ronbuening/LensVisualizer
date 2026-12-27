@@ -39,7 +39,7 @@ export {
   formatRunFileName,
   serializeBenchmarkRecord,
 } from "./benchmarkReport.js";
-import { stopSemiDiameterForFNumber, wideOpenStopAtZoom } from "../optics/optics.js";
+import { fNumberAtStopdown, stopSemiDiameterForFNumber, wideOpenStopAtZoom } from "../optics/optics.js";
 import { buildLens } from "../optics/buildLens.js";
 import { createAnalysisComputationContext, type AnalysisSectionId } from "../optics/analysis.js";
 import { prepareRuntimeState } from "../optics/buildLens.js";
@@ -48,7 +48,6 @@ import {
   doLayoutForRuntimeLens as doLayout,
   paraxialWorkingFNumberForRuntimeLens,
   eflAtFocus,
-  fopenAtZoomClamped as fopenAtZoom,
   traceRay,
   traceRayChromatic,
   traceRayVector,
@@ -882,9 +881,7 @@ function buildScenarioSnapshot(L: RuntimeLens, scenario: ScenarioConfig): Scenar
     yExtent: movementViewportExtent?.y,
   });
   const shapes = computeElementShapes(L, zPos, sx, sy, movementTransform.point);
-  const currentFOPEN = fopenAtZoom(zoomT, L);
-  const rawFNumber = L.FOPEN * Math.pow(L.maxFstop / L.FOPEN, stopdownT);
-  const fNumber = Math.max(rawFNumber, currentFOPEN);
+  const fNumber = fNumberAtStopdown(stopdownT, zoomT, L);
   const wideOpenStopSD = wideOpenStopAtZoom(zoomT, L);
   const currentPhysStopSD = stopSemiDiameterForFNumber(fNumber, zoomT, L);
   const baseEPSD = fieldGeometry

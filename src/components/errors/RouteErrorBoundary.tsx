@@ -8,6 +8,7 @@ import { useEffect, useMemo } from "react";
 import { isRouteErrorResponse, useLocation, useRouteError } from "react-router";
 import { reportErrorBeacon } from "../../utils/errorBeacon.js";
 import { FullPageErrorDisplay } from "./ErrorBoundary.js";
+import { msg } from "../../i18n/msg.js";
 
 function describeRouteErrorData(data: unknown): string {
   if (typeof data === "string") return data;
@@ -56,7 +57,7 @@ export default function RouteErrorBoundary() {
         component: "React Router",
         extra: `- **Path:** ${path}`,
       }}
-      title="Page Error"
+      title={msg("common.error.page")}
       onRetry={() => window.location.reload()}
     />
   );

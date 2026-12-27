@@ -498,8 +498,16 @@ const LENS_DATA = {
       vd: 64.198,
       gapAfterMm: 1,
       source: "CN 120686438 A, Example 1, surfaces 28–29; plate glass placed on the 2.5 mm row as in Examples 2 and 3.",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent places a parallel glass plate acting as a filter between the last lens and the image plane without saying whose it is; it stands within 2 mm of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
   groups: [
     {
       text: "G1 · fixed front group",

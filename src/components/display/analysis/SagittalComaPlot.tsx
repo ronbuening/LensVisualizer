@@ -10,6 +10,7 @@ import { comaFanPolylines } from "./MeridionalComaPlot.js";
 import type { SagittalComaResult } from "../../hooks/analysisTransport.js";
 import type { Theme } from "../../../types/theme.js";
 import { centeredMmScale, fieldFractionScale, symmetricMmTicks } from "./charts/chartMath.js";
+import { msg } from "../../../i18n/viewerMsg.js";
 
 interface SagittalComaPlotProps {
   result: SagittalComaResult;
@@ -61,11 +62,7 @@ export default function SagittalComaPlot({
 
   return (
     <svg viewBox={`0 0 ${VB_W} ${VB_H}`} style={{ display: "block", width: "100%", maxWidth: VB_W, height: "auto" }}>
-      <title>
-        {annular
-          ? "Ray fan plotted relative to the mean image point of the annulus reference rays."
-          : "Sagittal ray fan. Dense off-axis sagittal pupil samples show chief-ray-relative x-intercept spread on the image plane."}
-      </title>
+      <title>{annular ? msg("coma.plot.annulus") : msg("coma.plot.sagittal")}</title>
       <rect x={ML} y={MT} width={PW} height={PH} rx={3} fill={t.panelBg} stroke={t.panelBorder} strokeWidth={0.75} />
 
       <line x1={ML} y1={zeroY} x2={ML + PW} y2={zeroY} stroke={t.axis} strokeWidth={0.75} strokeDasharray="3,3" />
@@ -79,10 +76,10 @@ export default function SagittalComaPlot({
         strokeDasharray="3,3"
       />
       <text x={ML + PW - 4} y={zeroY - 5} textAnchor="end" fill={t.muted} fontSize={8} fontFamily="inherit">
-        {annular ? "Annulus reference" : "Chief ray"}
+        {annular ? msg("charts.annulusReference") : msg("charts.chiefRay")}
       </text>
       <text x={ML + PW / 2 + 4} y={MT + 10} fill={t.muted} fontSize={8} fontFamily="inherit">
-        Pupil center
+        {msg("charts.pupilCenter")}
       </text>
 
       {tickValues.map((tick) => {
@@ -104,7 +101,7 @@ export default function SagittalComaPlot({
         fontFamily="inherit"
         transform={`rotate(-90) translate(${-(MT + PH / 2)}, 12)`}
       >
-        {annular ? "Annulus-relative image x (mm)" : "Chief-ray-relative image x (mm)"}
+        {annular ? msg("coma.plot.xAnnulus") : msg("coma.plot.x")}
       </text>
 
       {polylines.map((points) => (
@@ -147,7 +144,7 @@ export default function SagittalComaPlot({
           ))}
 
       <text x={ML + PW / 2} y={VB_H - 4} textAnchor="middle" fill={t.muted} fontSize={9.5} fontFamily="inherit">
-        Sagittal pupil coordinate (−1 to +1)
+        {msg("coma.plot.pupilS")}
       </text>
     </svg>
   );

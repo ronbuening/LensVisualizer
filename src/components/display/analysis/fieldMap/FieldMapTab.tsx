@@ -31,7 +31,6 @@ import {
   type FieldMapView,
 } from "../../../../utils/state/fieldMapUrlState.js";
 import { useFieldMapView } from "../../../../utils/state/useFieldMapView.js";
-import { textRun } from "../../../../utils/text.js";
 import type { AnalysisDrawerInputs } from "../../../layout/lensDiagram/analysisTabRenderers.js";
 import { AnalysisEmptyState } from "../analysisUi.js";
 import { formatCompactTick, formatTickAtSpacing } from "../charts/chartMath.js";
@@ -48,6 +47,7 @@ import {
   type FieldMapMetricId,
 } from "./fieldMapMetrics.js";
 import useFieldMapLayers, { type FieldMapLayer } from "./useFieldMapLayers.js";
+import { msg } from "../../../../i18n/viewerMsg.js";
 
 export interface FieldMapTabProps {
   L: RuntimeLens;
@@ -57,32 +57,34 @@ export interface FieldMapTabProps {
   inputs: AnalysisDrawerInputs;
 }
 
-const CYLINDER_NOTE =
-  "The field map is not available for a cylindrical image surface: its field is not the same in every direction around the axis.";
-const HELP =
-  "Each measure is its own tab's curve, revolved about the optical axis and cropped by the frame. Rings mark round values of the first measure; color shows the second, as a smooth ramp or in bands between round values. Detail sets how closely the rings and bands are spaced; Palette and Scale set the colors and how much of them this lens's range uses. Hatched areas have no sample.";
+const CYLINDER_NOTE = msg("fieldMap.cylinder");
+const HELP = msg("fieldMap.help");
 
 const DETAIL_LABELS: Record<FieldMapDetail, string> = {
-  coarse: "Coarse",
-  standard: "Standard",
-  fine: "Fine",
-  finest: "Finest",
+  coarse: msg("fieldMap.detail.coarse"),
+  standard: msg("fieldMap.detail.standard"),
+  fine: msg("fieldMap.detail.fine"),
+  finest: msg("fieldMap.detail.finest"),
 };
-const SHADING_LABELS: Record<FieldMapShading, string> = { smooth: "Smooth", bands: "Bands" };
+const SHADING_LABELS: Record<FieldMapShading, string> = {
+  smooth: msg("fieldMap.shading.smooth"),
+  bands: msg("fieldMap.shading.bands"),
+};
 const PALETTE_LABELS: Record<FieldMapPalette, string> = {
-  theme: "Theme",
-  viridis: "Viridis",
-  heat: "Heat",
-  gray: "Gray",
+  theme: msg("fieldMap.palette.theme"),
+  viridis: msg("fieldMap.palette.viridis"),
+  heat: msg("fieldMap.palette.heat"),
+  gray: msg("fieldMap.palette.gray"),
 };
-const SCALE_LABELS: Record<FieldMapScale, string> = { full: "Full scale", fit: "Fit to lens" };
-const SHIFT_CAPTION =
-  "Shift applied: values are the moved tabs' fixed-sensor results, drawn about the shifted optical axis.";
+const SCALE_LABELS: Record<FieldMapScale, string> = {
+  full: msg("fieldMap.scale.full"),
+  fit: msg("fieldMap.scale.fit"),
+};
 
 function frameCaption(frame: FieldMapFrame): string {
   return frame.rect
-    ? `${frame.rect.widthMm} × ${frame.rect.heightMm} mm frame`
-    : "No declared format: image circle to the last sampled field";
+    ? msg("fieldMap.frame", { width: frame.rect.widthMm, height: frame.rect.heightMm })
+    : msg("fieldMap.noFrame");
 }
 
 export default function FieldMapTab({ L, t, preparedState, analysisContext, inputs }: FieldMapTabProps) {
@@ -133,7 +135,7 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
         onChange={(event) => onChange(isFieldMapMetricId(event.target.value) ? event.target.value : null)}
         style={selectStyle}
       >
-        <option value="">None</option>
+        <option value="">{msg("fieldMap.none")}</option>
         {FIELD_MAP_METRICS.map((metric) => (
           <option key={metric.id} value={metric.id}>
             {fieldMapMetric(metric.id, obstructedStop).label}
@@ -165,10 +167,10 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
       </button>
     );
   };
-  const mapLabel = (shown: readonly (FieldMapLayer | null)[]) =>
-    `Field map of ${shown
-      .flatMap((layer) => (layer?.profile ? [layer.label] : []))
-      .join(" and ")} across the image frame`;
+  const mapLabel = (shown: readonly (FieldMapLayer | null)[]) => {
+    const [a = "", b] = shown.flatMap((layer) => (layer?.profile ? [layer.label] : []));
+    return b ? msg("fieldMap.labelBoth", { a, b }) : msg("fieldMap.label", { measure: a });
+  };
   const map = (mapLines: FieldMapLayer | null, mapFill: FieldMapLayer | null, caption?: string) => (
     <figure style={{ margin: 0, flex: "1 1 240px", minWidth: 0, maxWidth: layout === "side" ? 320 : 400 }}>
       <FieldMapSvg
@@ -189,19 +191,19 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
   );
 
   return (
-    <section style={{ color: t.value, fontSize: 12 }} aria-label="Field map">
-      <h3 style={{ margin: "0 0 4px", fontSize: 14 }}>Field map</h3>
+    <section style={{ color: t.value, fontSize: 12 }} aria-label={msg("fieldMap.title")}>
+      <h3 style={{ margin: "0 0 4px", fontSize: 14 }}>{msg("fieldMap.title")}</h3>
       <p style={{ color: t.muted, fontSize: 10.5, margin: "0 0 8px", lineHeight: 1.5 }}>{HELP}</p>
       {cylindrical ? (
         <AnalysisEmptyState t={t}>{CYLINDER_NOTE}</AnalysisEmptyState>
       ) : (
         <>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 14px", alignItems: "center", marginBottom: 8 }}>
-            {metricSelect("Lines", linesId, (lines) => updateView({ lines }))}
-            {metricSelect("Color", fillId, (fill) => updateView({ fill }))}
+            {metricSelect(msg("fieldMap.lines"), linesId, (lines) => updateView({ lines }))}
+            {metricSelect(msg("fieldMap.color"), fillId, (fill) => updateView({ fill }))}
             {fillId ? (
               <label style={labelStyle}>
-                <span>Shading</span>
+                <span>{msg("fieldMap.shading")}</span>
                 <select
                   value={shading}
                   onChange={(event) =>
@@ -219,7 +221,7 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
             ) : null}
             {fillId ? (
               <label style={labelStyle}>
-                <span>Palette</span>
+                <span>{msg("fieldMap.palette")}</span>
                 <select
                   value={palette}
                   onChange={(event) =>
@@ -238,7 +240,7 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
             {/* Only a bounded measure has a full scale to fit inside; the others already span their own range. */}
             {fill?.metric.domain ? (
               <label style={labelStyle}>
-                <span>Scale</span>
+                <span>{msg("fieldMap.scale")}</span>
                 <select
                   value={scale}
                   onChange={(event) =>
@@ -256,7 +258,7 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
             ) : null}
             {linesId || (fillId && shading === "bands") ? (
               <label style={labelStyle}>
-                <span>Detail</span>
+                <span>{msg("fieldMap.detail")}</span>
                 <select
                   value={detail}
                   onChange={(event) =>
@@ -274,7 +276,7 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
             ) : null}
             {usesMtf ? (
               <label style={labelStyle}>
-                <span>MTF at</span>
+                <span>{msg("fieldMap.mtfAt")}</span>
                 <select
                   value={mtfFrequency}
                   onChange={(event) => updateView({ mtfFrequency: Number(event.target.value) as MtfChartFrequency })}
@@ -286,16 +288,20 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
                 </select>
               </label>
             ) : null}
-            <div role="group" aria-label="Map layout" style={{ display: "flex", gap: 4, marginLeft: "auto" }}>
-              {layoutButton("overlay", "OVERLAY")}
-              {layoutButton("side", "SIDE BY SIDE")}
+            <div
+              role="group"
+              aria-label={msg("fieldMap.layout")}
+              style={{ display: "flex", gap: 4, marginLeft: "auto" }}
+            >
+              {layoutButton("overlay", msg("fieldMap.layout.overlay"))}
+              {layoutButton("side", msg("fieldMap.layout.side"))}
             </div>
           </div>
 
           {layers.map((layer) =>
             layer.note || (layer.pending && !layer.profile) ? (
               <p key={layer.metric.id} style={{ color: t.muted, fontSize: 10.5, margin: "0 0 6px" }}>
-                {textRun(layer.label, ": ", layer.note ?? "Calculating…")}
+                {msg("fieldMap.note", { measure: layer.label, note: layer.note ?? msg("charts.calculating") })}
               </p>
             ) : null,
           )}
@@ -314,8 +320,8 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
                     map(lines, fill)
                   ) : (
                     <>
-                      {map(lines, null, `Lines: ${lines.label}`)}
-                      {map(null, fill, `Color: ${fill.label}`)}
+                      {map(lines, null, msg("fieldMap.captionLines", { measure: lines.label }))}
+                      {map(null, fill, msg("fieldMap.captionColor", { measure: fill.label }))}
                     </>
                   )}
                 </div>
@@ -323,7 +329,9 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
                 <FieldMapReadout layers={layers} probe={probe} onClear={() => setProbe(null)} t={t} />
               </MtfDataWarning>
               <p style={{ color: t.muted, fontSize: 10, margin: "6px 0 0" }}>
-                {shiftAxis ? `${frameCaption(frame)}. ${SHIFT_CAPTION}` : frameCaption(frame)}
+                {shiftAxis
+                  ? msg("fieldMap.frameShift", { frame: frameCaption(frame), shift: msg("fieldMap.shift") })
+                  : frameCaption(frame)}
               </p>
             </>
           ) : null}
@@ -331,6 +339,18 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
       )}
     </section>
   );
+}
+
+function bandsLabel(measure: string, step: string | null, fitted: boolean): string {
+  if (step) return msg(fitted ? "fieldMap.key.bandsFitted" : "fieldMap.key.bands", { measure, step });
+  return fitted ? msg("fieldMap.key.fitted", { measure }) : measure;
+}
+
+function contoursLabel(measure: string, step: string | null, fine: string | null): string {
+  if (!step) return msg("fieldMap.key.contours", { measure });
+  return fine
+    ? msg("fieldMap.key.contoursFiner", { measure, step, fine })
+    : msg("fieldMap.key.contoursEvery", { measure, step });
 }
 
 /** Colour scale and contour key for the layers on screen. */
@@ -377,25 +397,17 @@ function FieldMapLegend({
             }}
           />
           <span>{formatFieldMapValue(fill.metric, domain.max, true)}</span>
-          <span>
-            {textRun(
-              fill.label,
-              banding?.step ? `, bands every ${step(fill, banding.step)}` : "",
-              fitted ? ", colors fitted to this lens" : "",
-            )}
-          </span>
+          <span>{bandsLabel(fill.label, banding?.step ? step(fill, banding.step) : null, fitted)}</span>
         </span>
       ) : null}
       {lines?.profile ? (
         <span style={itemStyle}>
           <span aria-hidden="true" style={{ width: 18, borderTop: `2px solid ${t.value}` }} />
           <span>
-            {textRun(
+            {contoursLabel(
               lines.label,
-              spacing?.indexStep ? ` contours every ${step(lines, spacing.indexStep, true)}` : " contours",
-              spacing && spacing.lineStep < spacing.indexStep
-                ? `, finer lines every ${step(lines, spacing.lineStep, true)}`
-                : "",
+              spacing?.indexStep ? step(lines, spacing.indexStep, true) : null,
+              spacing && spacing.lineStep < spacing.indexStep ? step(lines, spacing.lineStep, true) : null,
             )}
           </span>
         </span>
@@ -436,17 +448,17 @@ function FieldMapReadout({
       }}
     >
       {probeMm === null ? (
-        <span style={{ color: t.muted }}>
-          Hover or tap the map to read values. A click or tap pins the reading; the arrow keys move it.
-        </span>
+        <span style={{ color: t.muted }}>{msg("fieldMap.read.help")}</span>
       ) : (
         <>
-          <span>{`${probeMm.toFixed(1)} mm from axis`}</span>
-          {typeof angle === "number" ? <span>{`${angle.toFixed(1)}° field`}</span> : null}
+          <span>{msg("fieldMap.read.distance", { distance: probeMm.toFixed(1) })}</span>
+          {typeof angle === "number" ? <span>{msg("fieldMap.read.angle", { angle: angle.toFixed(1) })}</span> : null}
           {readings.map(({ layer, reading }) => (
             <span key={layer.metric.id}>
               <span style={{ color: t.muted }}>{`${layer.label}: `}</span>
-              <strong>{reading ? formatFieldMapValue(layer.metric, reading.value, true) : "no sample"}</strong>
+              <strong>
+                {reading ? formatFieldMapValue(layer.metric, reading.value, true) : msg("fieldMap.read.noSample")}
+              </strong>
             </span>
           ))}
           {probe?.pinned ? (
@@ -465,7 +477,7 @@ function FieldMapReadout({
                 color: t.muted,
               }}
             >
-              CLEAR PIN
+              {msg("fieldMap.read.clear")}
             </button>
           ) : null}
         </>

@@ -30,13 +30,16 @@ Tags: `[policy]` how we work · `[recipe]` steps for one change type · `[archit
 - [architecture] [`architecture/optics-engine.md`](architecture/optics-engine.md) — tracing, launch conventions, folded paths, aberrations, diffractive surfaces, validation
 - [architecture] [`architecture/mount-diagrams.md`](architecture/mount-diagrams.md) — mount data, polar geometry renderer, `/mounts` pages, SVG generator
 - [architecture] [`architecture/state-and-utilities.md`](architecture/state-and-utilities.md) — reducer state, preferences, URL sync, themes, utilities
+- [architecture] [`architecture/localization.md`](architecture/localization.md) — interface messages, translations, plural and worker rules, adding a language
 - [architecture] [`architecture/comparison.md`](architecture/comparison.md) — comparison mode, shared sliders, compare URLs
+- [architecture] [`architecture/prescription-export.md`](architecture/prescription-export.md) — the export link and dialog, the syntax of each file format, the field-by-field translation and how sure each rule is
 - [architecture] [`architecture/testing.md`](architecture/testing.md) — test layout, regression anchors, optics architecture guards, and the per-lens test retention policy
 
 ## Recipes
 
 - [recipe] [`adding_a_lens.md`](adding_a_lens.md) — lens data workflow and validation troubleshooting; field rules live in `src/lens-data/LENS_DATA_SPEC.md`
 - [recipe] [`adding_a_teleconverter.md`](adding_a_teleconverter.md) — detachable teleconverter workflow; field rules live in `src/lens-data/TELECONVERTER_DATA_SPEC.md`
+- [recipe] [`adding_a_sensor_stack_profile.md`](adding_a_sensor_stack_profile.md) — evidence and steps for a camera sensor-glass profile or a mount default
 - [recipe] [`lens-data-integration-handoff.md`](lens-data-integration-handoff.md) — copy-ready AI handoff for constructing data/analysis pairs
 - [recipe] [`lens-patent-audit.md`](lens-patent-audit.md) — four-phase patent audit and the per-lens `*.audit.md` log format
 - [record] [`lens-review-coverage.md`](lens-review-coverage.md) — patent review log for element heights, concave trimming and glass, with coverage and per-lens audit links
@@ -59,8 +62,11 @@ Tags: `[policy]` how we work · `[recipe]` steps for one change type · `[archit
 - [queue] [`../GENERATED_REPORTS_PLAN.md`](../GENERATED_REPORTS_PLAN.md) — open follow-ups to the post-merge report refresh: first-run checks, open-PR migration, MTF runtime, remaining conflict hotspots
 - [queue] [`../SLIDER_RESPONSIVENESS_PLAN.md`](../SLIDER_RESPONSIVENESS_PLAN.md) — slider-drag responsiveness: current measurements, targets still missed and open items
 - [queue] [`../COMPARISON_ANALYSIS_PLAN.md`](../COMPARISON_ANALYSIS_PLAN.md) — comparison-mode analysis workspace: remaining items and open questions, with mockups of the intended end state in `agent_docs/mockups/comparison-analysis/`
+- [queue] [`../PRESCRIPTION_EXPORT_PLAN.md`](../PRESCRIPTION_EXPORT_PLAN.md) — prescription export: decisions, the stages still open after the first release, and open questions
+- [queue] [`prescription-export-handoff.md`](prescription-export-handoff.md) — cloud-session setup, prompts and gates for the export stages, with sample files in `agent_docs/prescription-export/samples/`
 - [queue] [`sd-audit-queue.md`](sd-audit-queue.md) — semi-diameter floor failures, shape deviations, source blockers, MTF field and image-plane censuses, traced field-coverage shortfalls, prescription errors found in passing, stops still opened to the marketed f-number, stations whose stated axial beam does not pass, mirror-lens obstruction and source mismatches, the in-progress diagram sweep
 - [queue] [`lens-mount-format-backfill.md`](lens-mount-format-backfill.md) — mount/format metadata coverage and review queue
+- [queue] [`sensor-stack-review-queue.md`](sensor-stack-review-queue.md) — plates and lenses whose relation to camera sensor glass is unresolved or unreviewed, and mounts without a default
 - [queue] [`finite-conjugate-backfill.md`](finite-conjugate-backfill.md) — published close-focus states without `focus.conjugates`, by what the source prints and why it could not be declared
 - [queue] [`patent-example-queue.md`](patent-example-queue.md) — patent-backed lenses without `source.example`, and the schema decision each needs
 - [queue] [`glass-relabel-followup.md`](glass-relabel-followup.md) — catalog-mismatch relabel status and closed families

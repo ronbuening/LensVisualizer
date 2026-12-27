@@ -103,5 +103,37 @@ No user-visible data correction, so no changelog entry.
 
 `focus.closeFocusM` 0.25 → 0.182 m. The close-focus distance now records where the authored close row focuses — its paraxial in-focus object-to-image distance — so the close-focus label and `closeFocusM` agree within 2 %. The old value was up to -27.2 % from that row. No gap, keyframe, published flag or other optical value changed.
 
-- Why the old value differed: printed close state states no distance; 0.25 m is the old (production) value.
+- Why the old value differed: 0.25 m is the old (production) value. The printed close state does state its distance:
+  d0 = 136.5 mm from the first surface in the column headed 249 mm ([可変間隔データ]). (Corrected 2026-11-03 by the
+  image-plane entry below; this line first said the state printed no distance.)
 - `catalog.closeFocusM.marketing` 0.25 m keeps the maker's figure; the focus readout names it beside the close-focus label where the two differ by more than 2 %.
+
+## 2026-12-24 — Variable-spacing block of Examples 1 and 2 swapped in the source
+
+Source: local `patents/JP2023074094A.pdf`, [可変間隔データ] of Example 1 (PDF p. 16) and Example 2 (PDF p. 18), read on
+the page images. This replaces the 2026-11-03 re-solve, which had recorded the same misfit as an unresolved
+contradiction.
+
+| | f | Track | Paraxial back focus against BF |
+|---|---|---|---|
+| Example 1, block as printed | 24.004 (stated 23.86) | 116.762 (stated 113.95) | 21.9873 / 23.0355 |
+| Example 1, Example 2's block | 23.861 | 113.950 | 21.7798 / 21.7787 |
+| Example 2, block as printed | 27.28 (stated 27.50) | 110.69 (stated 113.50) | 22.85 / 21.7787 |
+| Example 2, Example 1's block | 27.501 | 113.500 | 23.0366 / 23.0355 |
+
+The column headings (249mm, 250mm) stayed with their own examples: 134.7 + 113.95 = 248.65 and 136.5 + 113.5 = 250.0.
+Evidence kinds: `source-summary` and `sibling-example`.
+
+| Field | Before | After | Justification |
+|---|---|---|---|
+| `gaps["10A"]` | 3.7171 / 7.682694 | 3.9697 / 7.9748 | Example 1's own block, printed under Example 2 |
+| `gaps["12"]` | 8.1632 / 4.197606 | 6.3557 / 2.3506 | Same |
+| S32A `d` (BF) | 21.987349 | 21.7787 | Same |
+| `focus.closeFocusM` | 0.2522 | 0.2487 | 134.7 mm + 113.95 mm track |
+| `focus.conjugates` | none | 134.7 mm, `first-surface` | d0 row of the block, object to surface 1 |
+| `source.errata` | one `unresolved` entry | three `corrected` entries | d10, d12 and BF |
+| `sensorStack.source` | `unresolved` | `air` | The last gap now ends at paraxial focus and the source lists no plate |
+
+- Residual: infinity +0.0011 mm, near row +0.0011 mm at the printed distance (0.4 depths). EFL 24.0037 → 23.8610 mm.
+- G2 travel 4.0051 mm; near magnification −0.1405 (Sigma: 1:7.1).
+- No radius, thickness, index, asphere or semi-diameter changed.

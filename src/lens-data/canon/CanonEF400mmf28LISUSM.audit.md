@@ -145,3 +145,44 @@ The patent names no spectral line for its index and Abbe columns, and the 2026-1
 | L3c positive 2 | 1.6779 / 55.3 | S-LAL12 | -0.000000 | +0.041 |
 | L3c negative | 1.882997 / 40.8 | S-LAH58 | -0.000000 | -0.035 |
 | Drop-in filter FL | 1.51633 / 64.1 | S-BSL7 | -0.000000 | +0.042 |
+
+## 2026-12-22 — R32, defer
+
+US 6,115,188 A, Numerical Example 25. R32 is a rear FC after the integral filter. The 15.28 mm interval fixes
+a candidate location. A radial dimension is still needed. Keep the filter and D31 + D32.
+
+Wide-open exact traces at 15.28 mm after S31 give peak sampled axial / all-field radii of 6.64 / 20.07 mm.
+Illustrative circular limits of 14.50 / 15.21 mm reject at most 83.5% / 75.2% of otherwise passing off-axis
+cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+## 2026-12-22 — R32 source check
+
+[US 6,115,188 A](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6115188), Fig. 88 and
+Numerical Example 25 (PDF 59, 79). FC about 18.7 mm. FC sits 15.28 mm after R31 and 38.95 mm before the image,
+behind the fixed integral FL. The 300 px crop gives about 119 px tip separation and 125 px from FC to IP.
+Allow ±1 mm or more for drawing scale. The illustration spans materially different outer pupil cuts. No bore
+is tabulated.
+
+## 2026-12-23 — Fixed stop FC at R32, adopted
+
+Split the space behind FL at R32: 15.28 mm to FC, then 38.95 mm to the image. FC takes `sd: 19`.
+
+[US 6,115,188 A](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6115188), Numerical Example 25
+(PDF 79), prints both spacings. Fig. 88 (PDF 59) draws and labels FC. Column 32, item (c-10), calls for “a fixed stop …
+in the air space between the rearmost lens surface and the image plane.” The size is not printed, so it comes from
+the drawn opening. The iris strokes SP in the same figure supply a check on scale.
+
+| Figure (lens) | FC from image, mm | SP half gap, px | FC half gap, px | FC by the iris, mm | FC by axial scale, mm |
+|---|---:|---:|---:|---:|---:|
+| 88 (EF 400mm f/2.8 L IS) | 38.95 | 120.5 | 116.0 | 19.2 | 18.9 |
+| 87 (EF 500mm f/4 L IS) | 38.94 | 101.0 | 111.5 | 19.6 | 19.0 |
+| 85 (EF 600mm f/4 L IS) | 39.01 | 99.5 | 94.5 | 19.0 | 18.5 |
+
+FC stands 39 mm before the film in all three lenses, about 5 mm inside the EF flange, and the six readings average
+19.0 mm (18.5–19.6 mm). One stroke pixel is 0.16–0.20 mm. A shared rear baffle is the simplest reading, so the three
+prescriptions use one radius. The figures are not dimensioned. A measured rear baffle would settle the last 0.5 mm.
+
+The stop acts only at the edge of the field. At infinity it leaves the sampled pupil unchanged through 90% of the
+21.63 mm height and lowers the corner from 0.480 to 0.425 of the iris area, and corner illumination from 0.490 to 0.431. At the
+closest focus, traced from the finite object, the corner falls from 0.468 to 0.410. At 30 lp/mm the corner S/T moves from .900/.688 to .900/.695 against .85/.82 read from Canon's archived
+full-aperture chart. The other compared heights do not move. Vertices, iris, image plane and drawing paths are unchanged, and no state loses axial light.

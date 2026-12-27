@@ -160,7 +160,7 @@ describe("qualified spectral MTF", () => {
     const choice = resolveMtfSpectrum(state, "single", 532);
     expect(choice).toEqual({
       spectrum: "reference",
-      note: "Single-wavelength MTF is unavailable because a glass has no Abbe number; showing the reference wavelength.",
+      note: { code: "spectrum-fallback", spectrum: "single", gap: { class: "no-abbe" } },
     });
     expect(assessMtfSupport(...mtfInputs(state, { ...options, spectrum: "single", wavelengthNm: 532 })).reason).toBe(
       "spectral-data-unavailable",
@@ -177,7 +177,7 @@ describe("qualified spectral MTF", () => {
       }),
     ).toMatchObject([{ kind: "reference-only", blocking: true }]);
     const estimated = withGlass({ vd: 60 });
-    expect(resolveMtfSpectrum(estimated, "single", 532).note).toContain("estimated");
+    expect(resolveMtfSpectrum(estimated, "single", 532).note).toMatchObject({ code: "dispersion-estimated" });
     expect(
       assessMtfDataLimitations(estimated, {
         preferredSpectrum: "single",
@@ -196,7 +196,7 @@ describe("qualified spectral MTF", () => {
       const settings = { ...options, spectrum: "single", wavelengthNm } as MtfOptions;
       const result = computeMtf(...mtfInputs(state, settings));
       expect(result.support.reason).toBe("invalid-input");
-      expect(result.support.message).toContain("435.8 to 656.3 nm");
+      expect(result.support.message).toEqual([{ code: "invalid-wavelength" }]);
       expect(result.fields).toEqual([]);
       expect(result.support.spectralLines).toEqual([]);
       expect(JSON.parse(JSON.stringify(result))).toEqual(result);
@@ -401,18 +401,21 @@ describe("qualified spectral MTF", () => {
   it("estimates nd/νd-only glass dispersion, says so, and identifies compatible catalog substitution", () => {
     const estimated = prepareRuntimeState(buildSimplePositiveElementLens(), 0, 0);
     expect(estimated.lens.dispersion[1].quality).toBe("abbe");
-    expect(assessMtfSupport(...mtfInputs(estimated, options)).limitations.join(" ")).toContain(
-      "One glass has only nd and νd",
-    );
+    expect(assessMtfSupport(...mtfInputs(estimated, options)).limitations).toContainEqual({
+      code: "glasses-estimated",
+      glasses: 1,
+      partialLine: 0,
+      references: ["d"],
+    });
     expect(resolveMtfSpectrum(estimated, "photopic")).toEqual({
       spectrum: "photopic",
-      note: "Dispersion of one glass is estimated from nd and νd.",
+      note: { code: "dispersion-estimated", glasses: 1, partialLine: 0, references: ["d"] },
     });
     const resolved = prepareRuntimeState(buildChromaticPositiveElementLens(), 0, 0);
     const support = assessMtfSupport(...mtfInputs(resolved, options));
     expect(support.available).toBe(true);
     expect(support.spectralLines.map((line) => line.weight)).toEqual([1 / 3, 1 / 3, 1 / 3]);
-    expect(support.limitations.join(" ")).toContain("spectral proxies");
+    expect(support.limitations).toContainEqual({ code: "catalog-proxies" });
     const estimatedSupport = assessMtfSupport(...mtfInputs(estimated, { ...options, spectrum: "photopic" }));
     expect(estimatedSupport.available).toBe(true);
     for (const line of estimatedSupport.spectralLines)
@@ -423,7 +426,9 @@ describe("qualified spectral MTF", () => {
       "spectral-data-unavailable",
     );
     const fluoriteLike = withGlass({ nd: 1.497, vd: 81.6 });
-    expect(assessMtfSupport(...mtfInputs(fluoriteLike, options)).message).toContain("low-dispersion glass (νd 81.6)");
+    expect(assessMtfSupport(...mtfInputs(fluoriteLike, options)).message).toMatchObject([
+      { code: "spectrum-unavailable", gap: { class: "high-vd-no-partial", reference: "d", vd: 81.6 } },
+    ]);
     expect(assessMtfSupport(...mtfInputs(fluoriteLike, { ...options, spectrum: "reference" })).available).toBe(true);
     expect(assessMtfSupport(...mtfInputs(withGlass({ nd: 1.497, vd: 81.6, dPgF: 0.03 }), options)).available).toBe(
       true,
@@ -441,16 +446,15 @@ describe("qualified spectral MTF", () => {
       0,
     );
     expect(collectMtfSpectralBlockers(state)).toEqual([
-      { elementId: 1, class: "no-abbe", message: "a glass has no Abbe number", surfaceIndices: [1] },
+      { elementId: 1, gap: { class: "no-abbe" }, surfaceIndices: [1] },
       {
         elementId: 2,
-        class: "high-vd-no-partial",
-        message: "a low-dispersion glass (νd 81.6) has no partial-dispersion data",
+        gap: { class: "high-vd-no-partial", reference: "d", vd: 81.6 },
         surfaceIndices: [3],
       },
     ]);
     expect(assessMtfSpectralData(state)).toEqual({
-      blocker: "a glass has no Abbe number",
+      blocker: { class: "no-abbe" },
       estimatedGlasses: 0,
       estimatedElementIds: [],
       partialLineElementIds: [],
@@ -576,7 +580,7 @@ describe("qualified spectral MTF", () => {
     const support = assessMtfSupport(...mtfInputs(state, photopic));
     expect(support).toMatchObject({ available: true, referenceWavelengthNm: 560, useResolvedReference: true });
     expect(support.spectralLines).toEqual(MTF_PHOTOPIC_LINES);
-    expect(support.limitations.join(" ")).toContain("V(λ)");
+    expect(support.limitations).toContainEqual({ code: "photopic-estimate" });
     // Every photopic line lies inside the C-g range that line-index glasses tabulate.
     for (const line of MTF_PHOTOPIC_LINES) {
       expect(line.wavelengthNm).toBeGreaterThanOrEqual(LINE_NM.g);
@@ -591,7 +595,7 @@ describe("qualified spectral MTF", () => {
     for (const spectrum of ["photopic", "cdf"] as const) {
       const choice = resolveMtfSpectrum(unresolved, spectrum);
       expect(choice.spectrum).toBe("reference");
-      expect(choice.note).toContain("because a glass has no Abbe number; showing the reference wavelength");
+      expect(choice.note).toEqual({ code: "spectrum-fallback", spectrum, gap: { class: "no-abbe" } });
       expect(assessMtfSupport(...mtfInputs(unresolved, { ...options, spectrum })).reason).toBe(
         "spectral-data-unavailable",
       );
@@ -640,7 +644,11 @@ describe("native sodium D", () => {
       elements: data.elements.map((e) => ({ ...e, indexReference: "D", glass: undefined, nC: 1.514, nF: 1.523 })),
     });
     const state = prepareRuntimeState(native, 0, 0);
-    expect(resolveMtfSpectrum(state, "photopic").note).toContain("measured red/blue indices with an estimated g index");
+    expect(resolveMtfSpectrum(state, "photopic").note).toMatchObject({
+      code: "dispersion-estimated",
+      glasses: 1,
+      partialLine: 1,
+    });
     const support = assessMtfSupport(...mtfInputs(state, { ...options, spectrum: "photopic" }));
     expect(support.available).toBe(true);
     for (const line of support.spectralLines) {
@@ -654,9 +662,7 @@ describe("native sodium D", () => {
       referenceWavelengthNm: 560,
       result: null,
     });
-    expect(notes[0]).toMatchObject({ kind: "estimated-dispersion", blocking: true });
-    expect(notes[0].text).toContain("no measured g index");
-    expect(notes[0].text).not.toContain("only by nd and νd");
+    expect(notes[0]).toMatchObject({ kind: "estimated-dispersion", blocking: true, partialLine: 1, glasses: 1 });
   });
 });
 
@@ -781,7 +787,9 @@ describe("partial measured dispersion", () => {
           0,
           0,
         );
-        expect(assessMtfSupport(...mtfInputs(state, options)).message).toContain("low-dispersion glass");
+        expect(assessMtfSupport(...mtfInputs(state, options)).message).toMatchObject([
+          { gap: { class: "high-vd-no-partial" } },
+        ]);
         const allowed = prepareRuntimeState(
           build({
             ...base,
@@ -814,6 +822,6 @@ describe("partial measured dispersion", () => {
       referenceWavelengthNm: 560,
       result: null,
     });
-    expect(notes[0].text).toContain("Every glass is known only by nD and νD, so all dispersion is estimated.");
+    expect(notes[0]).toMatchObject({ kind: "estimated-dispersion", references: ["D"], partialLine: 0 });
   });
 });

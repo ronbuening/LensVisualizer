@@ -11,8 +11,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * active. Product fluorite/UD associations remain qualified correlations, not a source bill of materials or
  * historical supplier/melt identification.
  *
- * The model has 17 elements / 13 groups including source HG and required drawn FL. The inactive FC is omitted;
- * D31+D32=54.23 mm remains behind FL. Existing D29=15.016884094 mm retains the documented +0.016884094 mm
+ * The model has 17 elements / 13 groups including source HG and required drawn FL. Fixed stop FC (R32) splits the
+ * 54.23 mm behind FL into D31 and D32. Existing D29=15.016884094 mm retains the documented +0.016884094 mm
  * paraxial-focus normalization of printed 15.00 mm. Source f = 392.15 mm, F/2.9 remains separate from 400 mm f/2.8 marketing.
  *
  * Figure heights and five resolved concave shoulders replace oversized inferred rims. rimExtensionSd
@@ -305,9 +305,11 @@ const LENS_DATA = {
     { label: "29", R: 259.489, d: 15.016884094, sd: 20 },
     // Drop-in filter FL (US 6,115,188 A, Numerical Example 25 surfaces R30–R31), drawn as a plane-parallel plate.
     // Its sd follows original Fig. 88; the numerical table lists no clear aperture.
-    // Gap to the image: FC plane R32 omitted; D31 15.28 to the inactive FC plane + D32 38.95 to IP
+    // R32 is the fixed stop FC in Fig. 88, 38.95 mm before the image. The radius follows its drawn opening, scaled
+    // by the iris strokes; Figs. 85 and 87 draw the same stop on the 600 and 500 mm.
     { label: "30", R: "flat", d: 2.2, sd: 25, medium: 17 },
-    { label: "31", R: "flat", d: 54.23, sd: 25 }, // drop-in filter → image plane
+    { label: "31", R: "flat", d: 15.28, sd: 25 }, // drop-in filter → FC
+    { label: "32", R: "flat", d: 38.95, sd: 19 }, // FC → image plane
   ],
 
   focus: {

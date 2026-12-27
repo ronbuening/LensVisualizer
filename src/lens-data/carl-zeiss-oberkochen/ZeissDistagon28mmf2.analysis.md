@@ -75,7 +75,7 @@ The corrected patent reading for its front radius is $R_{4a} = +1.10591F$, not t
 
 ### L4b — Biconcave Negative, rear element of the cemented doublet
 
-nd = 1.60562, νd = 43.92. Glass: BAF4 / N-BAF4 class (Schott, catalog-near equivalent). f = -31.25 mm.
+nd = 1.60562, νd = 43.92. Glass: SCHOTT BAF4 catalog equivalent; production supplier unspecified. f = -31.25 mm.
 
 L4b is cemented to L4a at the shared surface $R_{4a}' = R_{4b} = -0.75526F$. It reduces the excessive power that L4a would otherwise contribute, while helping control Petzval curvature and chromatic balance inside the pre-stop positive group.
 
@@ -107,7 +107,7 @@ In the later aspherical examples of the same patent family, the corresponding fr
 
 ### L7 — Positive Meniscus, final element (Group VII)
 
-nd = 1.78831, νd = 47.37. Glass: LAF21 / N-LAF21 class (Schott, catalog-near equivalent). f = +48.31 mm.
+nd = 1.78831, νd = 47.37. Glass: SCHOTT LAFN21 catalog equivalent; production supplier unspecified. f = +48.31 mm.
 
 L7 is the final positive meniscus. Its front surface is very weak and its rear surface supplies most of the element power. The L6-L7 rear pair has a verified combined focal length of +26.56 mm at the production scale.
 
@@ -115,18 +115,18 @@ The patent table gives the final rear radius as $R_7' = -1.25886F$. This value i
 
 ## Glass Identification and Selection
 
-The patent gives refractive index and Abbe number values but does not print Schott glass names. Because the patent is a Carl Zeiss German filing and the values correspond closely to Schott legacy or later N-series glass families, the data file uses Schott class labels while preserving the exact patent nd and νd values. These labels should be read as catalog-near identifications, not as explicit names printed in the patent.
+The patent gives refractive index and Abbe number values but does not print Schott glass names. Because the patent is a Carl Zeiss German filing and the values correspond closely to Schott legacy or later N-series glass families, the data file uses Schott names for every element except L2 (HIKARI) and L4c (HOYA) while preserving the exact patent nd and νd values. These labels should be read as catalog-near identifications, not as explicit names printed in the patent.
 
 | Element | Patent nd | Patent νd | Catalog-near glass label | Optical use |
 |---|---:|---:|---|---|
 | L1 | 1.63854 | 55.38 | SK18A / N-SK18 class | relaxed front negative meniscus |
 | L2 | 1.66446 | 35.84 | HIKARI J-BASF2 equivalent | weak thick front collector |
 | L3, L4a | 1.74400 | 44.77 | LAF2 / N-LAF2 class | negative meniscus plus strong positive doublet member |
-| L4b | 1.60562 | 43.92 | BAF4 / N-BAF4 class | negative cemented partner |
+| L4b | 1.60562 | 43.92 | SCHOTT BAF4 equivalent | negative cemented partner |
 | L4c | 1.72000 | 50.42 | HOYA LAC10 equivalent | pre-stop positive collector |
 | L5 | 1.80518 | 25.43 | SF6 legacy | strong dense-flint post-stop negative |
 | L6 | 1.71300 | 53.85 | LAK8 / N-LAK8 class | rear positive meniscus |
-| L7 | 1.78831 | 47.37 | LAF21 / N-LAF21 class | final positive meniscus |
+| L7 | 1.78831 | 47.37 | SCHOTT LAFN21 equivalent | final positive meniscus |
 
 The chromatic correction is distributed. The strongest dispersive contribution is the SF6 element L5, while the positive power is spread across multiple lanthanum and barium glass elements. The L4a/L4b cemented pair is not a simple classical achromat: the Abbe-number separation between LAF2-class and BAF4-class glasses is too small for that interpretation. Its role is better understood as a combined monochromatic, Petzval, and partial chromatic balancing element within the larger system.
 

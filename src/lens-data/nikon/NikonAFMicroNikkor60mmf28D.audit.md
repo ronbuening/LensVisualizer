@@ -55,3 +55,10 @@ Surface, image-circle and infinity aperture checks pass. Nine actual renderer st
 The patent prints a magnification and no object distance for these states. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-24 — L7 glass label
+
+- Printed pair: 1.64831 / 33.75. Label is now SUMITA SF12 (1.64831 / 33.77; Δnd 0.00000, Δνd +0.02). The previous row, OHARA S-TIM22, missed by Δnd −0.00062 and Δνd +0.04.
+- The patent's Fourth Embodiment (Table 4, PDF p. 28) prints n(G) = 1.67323 for 1.64831 / 33.75. With the index held at the printed nd, SF12 gives 1.67320 and S-TIM22 gives 1.67327. Scaled to the printed Abbe number as well, the misses are −0.00002 and +0.00009.
+- Axial colour at the paraxial focus, g from d: −0.012 → −0.008 mm; C and F move by 0.001 mm.
+- The patent has lens sections only and no aberration plots. The label is a catalog equivalent; the production supplier stays unproven.

@@ -279,9 +279,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 51.35, label: "51 mm" },
-      { focalLengthMm: 90 },
-      { focalLengthMm: 131.5, label: "135 mm" },
+      { focalLengthMm: 51.35, published: true, label: "51 mm" },
+      { focalLengthMm: 90, published: true },
+      { focalLengthMm: 131.5, published: true, label: "135 mm" },
     ],
     apertureModel: "fixed-iris",
     step: 0.004,

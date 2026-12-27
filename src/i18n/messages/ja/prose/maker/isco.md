@@ -1,0 +1,12 @@
+---
+translatedFrom: 6464b09c
+notableDesigns: Westanar 50mm f/2.8、Westagon 50mm f/2、Westrogon 24mm f/4、Westron 35mm f/2.8、Tele-Iscaron 135mm f/2.8、映写用レンズKiptar、アナモルフィックアタッチメントIscorama
+---
+
+ISCOは、1936年3月30日にゲッティンゲンで、Jos. Schneider & Co., Optische Werke, Göttingenとして設立された。バート・クロイツナハのレンズメーカーが設けた合資会社で、ドイツ帝国航空省の委託を受けた第二の生産拠点だった。設立を1939年とする文献もある。Schneiderの主任設計者Albrecht Wilhelm Tronnierがレンズの生産体制を整え、生産は設立と同じ年に始まった。1941年にはReichsstraßeに新工場が開設された。第二次世界大戦中は、ドイツ空軍の航空偵察用レンズの主要な供給元として約4万5000本を製造し、その一部は強制労働によるものだった。
+
+戦後、連合国が工場設備の多くを撤去した。同社は1946年に最初の映画映写用レンズを、1947年からは眼鏡レンズを製造した。ISCOの名を使えなかったため、1953年まではOptische Werke Göttingenの名で営業した。1953年にはワイドスクリーン映写用の最初のアナモルフィックアタッチメントが続き、KiptarとSuper-Kiptarが映写用レンズの中心となった。
+
+カメラ用レンズは1951年に始まった。最初は他社のカメラに組み込むIsconarやWestanarなどで、供給先にはBalda、Bilora、Franka、Wirginがあった。1952年からは、エキザクタ、Edixa、M42のカメラ用の交換レンズが続いた。標準レンズのWestarとWestanar、Westagon 50mm f/2、広角レンズのWestron、1958年のWestrogon 24mm f/4、1957年からのTele-Iscaronシリーズである。1960年代のISCOは従業員が約600人で、レンズに専念し、主要メーカーの中でも早くからプラスチック製のレンズマウントを採用した。エキザクタとM42のカメラ用のアナモルフィックアタッチメントIscoramaは1967～68年に登場し、その後Iscorama 36とIscorama 54、1982年にIscorama 42が続いた。
+
+1982年に親会社のSchneiderが破産すると、ISCOは再編された。Kurt Lindstedtと2人の共同経営者が会社を引き継ぎ、社名をIsco-Optikに改めた。1980年代後半にゲッティンゲンのAnna-Vandenhoeck-Ringへ移転し、1990年にデジタルプロジェクター用レンズの製造を始め、1995年からはTexas Instrumentsとデジタルシネマの分野で協力した。2003年に2度目の経営破綻に陥り、2004年にスイスの投資家が事業を引き継いだ。その後、Schneider Kreuznach ISCO DivisionとしてSchneiderグループに戻り（資料により2008年または2009年）、2011年にISK Optics GmbHと改称し、2014年にJos. Schneider Optische Werke GmbHに合併された。Schneiderは2022年にISCO4allでISCOの名を復活させた。これは、新しいアナモルフィックアダプターISCORAMA 54 CU-1.5xと、シネ用単焦点レンズISCOsphericalを組み合わせたものである。Rudolf SolischによるIsco Optische WerkeのUS 2,972,285が、このカタログにあるTele-Iscaronの出典である。

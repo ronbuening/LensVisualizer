@@ -114,7 +114,7 @@ the intervening L2 and the large air separations, not on addition of standalone 
 
 ### L4–L5 — Cemented Positive Doublet D1
 
-**L4: nd = 1.68273, νd = 44.5. Glass: BAF22 (683445 barium-flint coordinate; catalog equivalent, vendor undetermined). f = −34.3316 mm.**\
+**L4: nd = 1.68273, νd = 44.5. Glass: BAF50 (SCHOTT barium flint; catalog equivalent, vendor undetermined). f = −34.3316 mm.**\
 **L5: nd = 1.69895, νd = 30.1. Glass: 699301 dense-flint coordinate class; vendor undetermined. f = +26.9812 mm.**
 
 L4 is a plano-concave negative element cemented directly to the positive biconvex L5. The r8 cemented interface is
@@ -183,7 +183,7 @@ equivalents, but the patent does not establish which maker supplied the producti
 | L1 | 1.62280 | 56.9 | S-BSM10 (623569 crown coordinate; catalog equivalent, vendor undetermined) | Front negative meniscus |
 | L2 | 1.51823 | 59.0 | 518590 crown coordinate class; vendor undetermined | Weak positive member of front assembly |
 | L3 | 1.62299 | 58.1 | 623581/582 crown coordinate class; vendor undetermined | Negative front member |
-| L4 | 1.68273 | 44.5 | BAF22 (683445 barium-flint coordinate; catalog equivalent, vendor undetermined) | Negative member of D1 |
+| L4 | 1.68273 | 44.5 | BAF50 (SCHOTT barium flint; catalog equivalent, vendor undetermined) | Negative member of D1 |
 | L5 | 1.69895 | 30.1 | 699301 dense-flint coordinate class; vendor undetermined | Positive member of D1 |
 | L6 | 1.64000 | 60.2 | J-LAK01 (640602 lanthanum-crown coordinate; catalog equivalent, vendor undetermined) | Strong positive pre-stop element |
 | L7 | 1.76182 | 26.5 | 762265/266 dense-flint coordinate class; vendor undetermined | Strong negative post-stop element |
@@ -261,7 +261,7 @@ $A_{p,\mathrm{scaled}}=A_{p,\mathrm{patent}}/s^{p-1}$.
 
 ### Catalog-resolution review — 2026-09-12 UTC
 
-L1, L4, and L6 now name qualified S-BSM10, BAF22, and J-LAK01 catalog equivalents. Their catalog-minus-patent coordinate differences are approximately (−0.0000011, +0.15), (−0.0002341, +0.1717), and (+0.000000013, 0) in nd/νd. These labels repair unresolved shorthand code ranges; they do not identify the historical supplier. All nine elements resolve through the existing catalog, with no invented spectral measurements.
+L1, L4, and L6 name qualified S-BSM10, BAF50, and J-LAK01 catalog equivalents. Their catalog-minus-patent coordinate differences are approximately (−0.0000011, +0.15), (−0.000004, 0), and (+0.000000013, 0) in nd/νd. These labels repair unresolved shorthand code ranges; they do not identify the historical supplier. All nine elements resolve through the existing catalog, with no invented spectral measurements.
 
 ### Patent-rim review — 2026-09-12 UTC
 

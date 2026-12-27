@@ -23,7 +23,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║ and the spherical domain. Live SVG and 41-state render diagnostics verified; see audit log.      ║
  * ║                                                                                                              ║
  * ║ No uniform scale is applied. Marketing 45-100 mm remains separate from the unscaled 48-96 mm design states. ║
- * ║ Historical glass supplier/melts are unresolved; glass strings use coordinate classes or Unmatched labels.   ║
+ * ║ Historical glass supplier/melts are unresolved; labels are coordinate classes, named proxies or Unmatched.  ║
  * ║ No catalog candidate nC/nF/ng/dPgF values are promoted into this patent prescription.                        ║
  * ║                                                                                                              ║
  * ║ Preserved source discrepancies: Table I prints the r24 surface-power sign incorrectly; data retain            ║
@@ -158,7 +158,7 @@ const LENS_DATA = {
       vd: 28.66,
       indexReference: "d",
       focalLengthMm: 48.975,
-      glass: "S-TIH10 — coordinate-compatible spectral proxy (supplier unresolved)",
+      glass: "SF53 — coordinate-compatible spectral proxy (supplier unresolved)",
       apd: false,
       role: "Positive cemented partner completing moving component II.",
       diagramLabel: "L6",
@@ -261,7 +261,7 @@ const LENS_DATA = {
       vd: 33.77,
       indexReference: "d",
       focalLengthMm: -31.718,
-      glass: "648338 coordinate class (supplier unresolved)",
+      glass: "SF12 — coordinate-compatible spectral proxy (supplier unresolved)",
       apd: false,
       role: "Negative singlet in the rear basic objective.",
       diagramLabel: "L13",

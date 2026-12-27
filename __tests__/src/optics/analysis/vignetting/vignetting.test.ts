@@ -26,15 +26,25 @@ import {
   prepareAimedPupilTrace,
   prepareAimedStopLattice,
 } from "../../../../../src/optics/analysis/pupils/aimedPupil.js";
+import {
+  finiteObjectFieldForChief,
+  isFocusedNear,
+} from "../../../../../src/optics/analysis/pupils/finiteObjectField.js";
+import { getGroupMovementAvailability } from "../../../../../src/optics/analysis/summary/groupMovement.js";
 import { computeOffAxisFieldGeometry } from "../../../../../src/optics/analysis/aberration/offAxis.js";
 import type { OffAxisFieldGeometry } from "../../../../../src/optics/analysis/aberration/offAxis.js";
 import { annularReferenceImageHeight } from "../../../../../src/optics/field/imageHeight.js";
 import { computeAnalysisFieldGeometryAtState } from "../../../../../src/optics/state/fieldAdapters.js";
-import { doLayoutForRuntimeLens as doLayout } from "../../../../../src/optics/state/runtimeAdapters.js";
+import { paraxialObjectVergence } from "../../../../../src/optics/field/geometry.js";
+import {
+  doLayoutForRuntimeLens as doLayout,
+  prepareRuntimeState,
+} from "../../../../../src/optics/state/runtimeAdapters.js";
 import MinoltaSTFRaw from "../../../../../src/lens-data/minolta/MinoltaSTF135mmf28T45.data.js";
 import CanonEF135Raw from "../../../../../src/lens-data/canon/CanonEF135mmf2LUSM.data.js";
 import FisheyeRaw from "../../../../../src/lens-data/olympus/OlympusMZuiko8mmf18FisheyePRO.data.js";
 import AnnularMirrorRaw from "../../../../../src/lens-data/reference/ReferenceAnnularObscuredMirror.data.js";
+import MovingCassegrainRaw from "../../../../../src/lens-data/reference/ReferenceCassegrainMovingFocus.data.js";
 import SonyFE20Raw from "../../../../../src/lens-data/sony/SonyFE20mmf18G.data.js";
 import SonnarRaw from "../../../../../src/lens-data/carl-zeiss-jena/ZeissSonnar50f15.data.js";
 import { CATALOG_CONSTRUCTION_FIXTURES } from "../../constructionFixtures.js";
@@ -42,6 +52,7 @@ import {
   analysisRequestAt,
   apertureAt,
   build,
+  buildImageGapFocusLens,
   buildSimplePositiveElementLens,
   sharedNikkorZ70200,
   sharedSonnar50f15,
@@ -393,6 +404,84 @@ describe("computeVignettingCurve", () => {
       if (overlap > 0.05 && overlap < 0.95) partial++;
     }
     expect(partial).toBeGreaterThan(1);
+  });
+
+  it("launches a near-focused field from its object point, not as a parallel beam", () => {
+    // A rim of radius r sits a = 60 mm ahead of the stop, which is on a thin lens of focal length f imaging 1:1 from 2f.
+    // The rays of an object point s = 2f − a ahead of the rim cross it scaled by s/(s + a) = 1/m about that point, so on
+    // the stop the rim is a disc of radius m·r centred m·a·tanθ off the axis: m = 2f/(2f − a), against m = 1 collimated.
+    const [r, a, t] = [2, 60, 0.06];
+    const f = 100 / (2 * 0.5168);
+    const L = lensWith(
+      "test-vignetting-near-object",
+      [
+        { label: "A", R: 1e15, nd: 1, sd: r, d: a, elemId: 0 },
+        { label: "STO", R: 1e15, nd: 1, sd: r, d: 0.001, elemId: 0 },
+        { label: "1", R: 100, nd: 1.5168, sd: 2.2, d: t, elemId: 1 },
+        { label: "2", R: -100, nd: 1, sd: 2.2, d: f, elemId: 0 },
+      ],
+      { var: { "2": [f, 2 * f] } },
+    );
+    const lattice = vignettingStopLattice(64);
+    const inside = (m: number, fieldAngleDeg: number, margin: number) => {
+      const shift = (m * a * Math.tan(radians(fieldAngleDeg))) / r;
+      return lattice.filter((cell) => Math.hypot(cell.xFraction, cell.yFraction - shift) < m + margin).length;
+    };
+    const m = (2 * f) / (2 * f - a);
+    for (const [focusT, scale] of [
+      [0, 1],
+      [1, m],
+    ]) {
+      const curve = computeVignettingCurve(analysisRequestAt(L, { focusT, currentEPSD: r, currentPhysStopSD: r }));
+      expect(curve.infinityObjectReason).toBeUndefined();
+      for (const sample of curve.samples) {
+        // The element's 0.06 mm moves the object plane, and with it the disc, by less than 1e-3 of the stop.
+        expect(sample.transmittedCount).toBeGreaterThanOrEqual(inside(scale, sample.fieldAngleDeg, -1e-3));
+        expect(sample.transmittedCount).toBeLessThanOrEqual(inside(scale, sample.fieldAngleDeg, 1e-3));
+        expect(sample.unaimedCount).toBe(0);
+        expect(sample.relativeIllumination).not.toBeNull();
+      }
+      const middle = curve.samples[3].fieldAngleDeg;
+      expect(inside(m, middle, 0) - inside(1, middle, 0)).toBeGreaterThan(0.1 * lattice.length);
+    }
+  });
+
+  it("keeps the infinity launch without focus travel, where the solved conjugate is only rounding", () => {
+    // The image plane sits past the rear focus with no focus gap declared, so a real object plane solves at any focus.
+    const L = lensWith("test-vignetting-no-travel", [
+      { label: "STO", R: 1e15, nd: 1, sd: 2, d: 1, elemId: 0 },
+      { label: "1", R: 50, nd: 1.5168, sd: 20, d: 5, elemId: 1 },
+      { label: "2", R: 1e15, nd: 1, sd: 20, d: 100, elemId: 0 },
+    ]);
+    const at = (focusT: number) =>
+      computeVignettingCurve(analysisRequestAt(L, { focusT, currentEPSD: 2, currentPhysStopSD: 2 }));
+    expect(paraxialObjectVergence(prepareRuntimeState(L, 1, 0))).toBeGreaterThan(0);
+    expect(at(1)).toEqual(at(0));
+  });
+
+  it("launches from a near object only on a lens whose focus control is offered", () => {
+    // The image plane is far behind the rear focus, so any travel at all solves a near object.
+    for (const [travelMm, offered] of [
+      [1e-7, false],
+      [1e-5, true],
+    ] as const) {
+      const L = buildImageGapFocusLens([80, 80 + travelMm]);
+      expect(getGroupMovementAvailability(L).focus).toBe(offered);
+      const state = prepareRuntimeState(L, 1, 0);
+      expect(isFocusedNear(state)).toBe(offered);
+      expect(finiteObjectFieldForChief(state, { uField: 0, yChief: 0 }) !== null).toBe(offered);
+    }
+  });
+
+  it("says when a close-focus state has no real object to launch from", () => {
+    // The paraxial back focus is about 47.54 mm: a longer gap focuses on a real object, a shorter one beyond infinity.
+    const at = (closeGapMm: number, focusT: number) =>
+      computeVignettingCurve(analysisRequestAt(buildImageGapFocusLens([47.54, closeGapMm]), { focusT }));
+    expect(at(60, 1).infinityObjectReason).toBeUndefined();
+    expect(at(46, 0).infinityObjectReason).toBeUndefined();
+    const virtual = at(46, 1);
+    expect(virtual.infinityObjectReason).toBe("no-real-object");
+    expect(virtual.samples.map((sample) => sample.unvignettedFraction)).not.toContain(null);
   });
 
   it("reports a field whose cell map folds in cosine space as unavailable, never a number", () => {
@@ -945,6 +1034,16 @@ describe("vignetting on a folded or obstructed path", () => {
     const lens = build(data);
     return analysisRequestAt(lens, { currentEPSD: lens.EP.epSD, currentPhysStopSD: lens.stopPhysSD });
   };
+
+  it("says when a near-focused mirror is still traced with an object at infinity", () => {
+    const L = build(MovingCassegrainRaw);
+    const at = (focusT: number) =>
+      computeVignettingCurve(
+        analysisRequestAt(L, { focusT, sampling: { vignettingPupilSampleCount: 8, vignettingFieldSampleCount: 3 } }),
+      );
+    expect(at(0).infinityObjectReason).toBeUndefined();
+    expect(at(1).infinityObjectReason).toBe("design-path");
+  });
 
   it("normalizes the axial share and relative illumination after reporting the authored obstruction", () => {
     const request = foldedRequest(annularData);

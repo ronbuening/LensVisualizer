@@ -226,8 +226,8 @@ describe("MTF on curved image surfaces", () => {
       }
       const result = computeMtf(...mtfInputs(state, { ...options, focus: "best-axial" }));
       expect(result.focus!.appliedShiftMm).toBeCloseTo(best.shiftMm, 5);
-      expect(result.support.limitations.join(" ")).toContain(
-        cylinder ? "measured on the unrolled film" : "field heights are lateral heights",
+      expect(result.support.limitations.map(({ code }) => code)).toContain(
+        cylinder ? "cylindrical-image" : "curved-image",
       );
     },
   );
@@ -260,7 +260,7 @@ describe("MTF on curved image surfaces", () => {
     const support = assessMtfSupport(...mtfInputs(flatState, options));
     const bundle = traceMtfFieldPupil(flatState, options, support, 0, 16, support.spectralLines[0])!;
     expect(bundle).not.toHaveProperty("imageSurface");
-    expect(support.limitations.join(" ")).not.toContain("Curved image surface");
+    expect(support.limitations.map(({ code }) => code)).not.toContain("curved-image");
     expect(landingPoints({ ...bundle, imageSurface: createImageSurfaceShape({ R: -30, sd: 10 }) }, -100)).toEqual([]);
   });
 });
@@ -279,16 +279,14 @@ describe("MTF support", () => {
   const folded = prepareRuntimeState(buildFacingFlatMirrorsLens(), 0, 0);
   const diffractive = prepareRuntimeState(build(FIXTURE_PAIRS.find((pair) => pair.family === "diffractive")!.v2), 0, 0);
   const pathCases = [
-    { reason: "fisheye-projection", state: fisheye, message: /fisheye projections;.*projection mapping/i },
+    { reason: "fisheye-projection", state: fisheye },
     {
       reason: "annular-aperture",
       state: { ...state, surfaces: state.surfaces.map((s, i) => (i === 1 ? { ...s, innerSd: 1 } : s)) },
-      message: /annular apertures;.*optical-path differences.*central obstruction/i,
     },
     {
       reason: "diffractive-surface",
       state: diffractive,
-      message: /diffractive surfaces;.*wavelength-dependent.*order/i,
     },
     {
       reason: "blocking-surface",
@@ -298,27 +296,23 @@ describe("MTF support", () => {
           i === 1 ? { ...s, interaction: { ...s.interaction, type: "block" as const } } : s,
         ),
       },
-      message: /blocking surfaces;.*pupil model.*sequential refractive path/i,
     },
     {
       reason: "tilted-image-plane",
       state: { ...state, imagePlane: { ...state.imagePlane, normal: [0, 0.1, 1] as const } },
-      message: /perpendicular.*optical axis;.*direction cosines.*not modeled/i,
     },
     {
       reason: "non-forward-image-plane",
       state: { ...state, imagePlane: { ...state.imagePlane, normal: [0, 0, -1] as const } },
-      message: /forward-facing image plane;.*positive axial normal/i,
     },
   ];
 
   // These gates qualify the model, so neither MTF method can silently approximate a missing prerequisite.
-  it.each(pathCases)("names the missing prerequisite for $reason", ({ reason, state: target, message }) => {
+  it.each(pathCases)("names the missing prerequisite for $reason", ({ reason, state: target }) => {
     for (const method of ["geometric", "diffraction"] as const) {
       const support = assessMtfSupport(...mtfInputs(target, { ...mtfTestOptions, method }));
       expect(support).toMatchObject({ available: false, reason: "unsupported-path", pathReasons: [reason] });
-      expect(support.message).toMatch(message);
-      expect(support.message.length).toBeLessThan(160);
+      expect(support.message).toEqual([{ code: reason }]);
       expect(computeMtf(...mtfInputs(target, { ...mtfTestOptions, method })).fields).toEqual([]);
     }
   });
@@ -340,12 +334,7 @@ describe("MTF support", () => {
       reason: "unsupported-path",
       pathReasons: ["fisheye-projection", "diffractive-surface", "tilted-image-plane", "non-forward-image-plane"],
     });
-    expect(support.message).toBe(
-      pathCases
-        .filter(({ reason }) => reason !== "annular-aperture" && reason !== "blocking-surface")
-        .map(({ state: target }) => assessMtfSupport(...mtfInputs(target, mtfTestOptions)).message)
-        .join(" "),
-    );
+    expect(support.message).toEqual(support.pathReasons!.map((code) => ({ code })));
   });
 
   it("keeps movement precedence for an otherwise sequential lens with a tilted image plane", () => {
@@ -605,7 +594,7 @@ describe("geometric MTF", () => {
       expect(field.reason).toBeNull();
       expect(field.validRays).toBeGreaterThan(16);
       expect(field.imageHeightMm).toBeCloseTo(fraction * cornerMm, 3);
-      expect(field.notes.join(" ")).toContain("chief ray");
+      expect(field.notes).toContainEqual({ code: "chief-ray-clipped" });
     }
     // Past the last transmitted ray the field is outside the model, as before.
     const dark = computeMtf(...mtfInputs(prepare(600), options));
@@ -921,27 +910,30 @@ describe("MTF pupil sampling", () => {
       // 2 of the 812 cells, each counted at full transmission.
       expect(one.unknownFluxFraction).toBeCloseTo(2 / 812, 12);
       expect(one.sagittal.length).toBeGreaterThan(0);
-      expect(one.notes).toContain(
-        method === "geometric"
-          ? "2 pupil samples could not be aimed or traced: 2 beside the transmitted beam carry 0.25% of flux and are omitted; MTF error ≤ 0.005."
-          : "2 pupil samples could not be aimed or traced: 2 beside the transmitted beam carry 0.25% of flux and are omitted; the diffraction estimate does not account for this flux.",
-      );
+      const share = one.unknownFluxFraction;
+      expect(one.notes).toContainEqual({
+        code: "unresolved-samples",
+        samples: 2,
+        inBeam: 2,
+        fluxFraction: share,
+        errorBound: method === "geometric" ? 2 * share : null,
+        folded: false,
+      });
       const stopped = fieldWith([1, 2, 3], method);
       expect(stopped.status).toBe("unconverged");
       expect(stopped.gridSize).toBe(16);
       expect([stopped.unaimedRays, stopped.unresolvedInBeamRays]).toEqual([0, 0]);
-      expect(
-        stopped.notes.some((note) =>
-          /^No grid finer than 16 cells gave a curve; at 32 cells: 6 pupil samples beside the transmitted beam/.test(
-            note,
-          ),
-        ),
-      ).toBe(true);
+      expect(stopped.notes).toContainEqual({
+        code: "no-finer-curve",
+        gridSize: 16,
+        failedSize: 32,
+        failure: [expect.objectContaining({ code: "too-much-unresolved", inBeam: 6 })],
+      });
       const none = fieldWith([1, 2, 3], method, [16, 32]);
       expect(none.status).toBe("unavailable");
       expect(none.reason).toBe("trace-failed");
       expect(none.sagittal).toEqual([]);
-      expect(none.message).toMatch(/^6 pupil samples beside the transmitted beam could not be aimed or traced/);
+      expect(none.message).toEqual([expect.objectContaining({ code: "too-much-unresolved", inBeam: 6 })]);
       // Failing the share on the coarsest grid only, the field refines past it and converges (at 128 cells, as it does
       // with no unaimed cell at all).
       const refined = fieldWith([1, 2, 3], method, [16], 128);
@@ -1015,8 +1007,8 @@ describe("MTF pupil sampling", () => {
         expect(field.gridSize).toBe(clean.gridSize);
         expect(field.unaimedRays).toBeGreaterThan(0.1 * field.validRays);
         expect([field.unresolvedInBeamRays, field.unknownFluxFraction]).toEqual([0, 0]);
-        expect(field.notes).toContain(
-          `${field.unaimedRays} pupil samples could not be aimed or traced: ${field.unaimedRays} touch no transmitted cell and are not counted.`,
+        expect(field.notes).toContainEqual(
+          expect.objectContaining({ code: "unresolved-samples", samples: field.unaimedRays, inBeam: 0 }),
         );
         if (method === "geometric") expect(field.sagittal).toEqual(clean.sagittal);
       }
@@ -1040,9 +1032,15 @@ describe("MTF pupil sampling", () => {
         ]);
         expect(field.unaimedRays).toBeGreaterThan(0);
         expect(field.sagittal).toEqual([]);
-        expect(field.message).toBe(
-          `No sample of the 16-cell stop lattice could be aimed at 587.6 nm (${field.unaimedRays} aim-not-converged).`,
-        );
+        expect(field.message).toEqual([
+          {
+            code: "aim-failed",
+            cells: 16,
+            wavelengthNm: LINE_NM.d,
+            samples: { "aim-not-converged": field.unaimedRays },
+            chief: null,
+          },
+        ]);
       }
     } finally {
       unaimedCells.where = null;
@@ -1152,19 +1150,24 @@ describe("MTF refinement and focus", () => {
   it.each(["geometric", "diffraction"] as const)(
     "reports unresolved flux for %s and rejects it beyond the cap",
     (method) => {
-      expect(assessUnresolvedFlux(0, 0, method)).toEqual({ acceptable: true, note: null });
-      const qualification =
-        method === "geometric" ? "MTF error ≤ 0.004" : "the diffraction estimate does not account for this flux";
-      expect(assessUnresolvedFlux(3, 0.002, method)).toEqual({
-        acceptable: true,
-        note: `3 pupil samples that could not be aimed or traced (0.20% of flux) are omitted; ${qualification}.`,
+      expect(assessUnresolvedFlux(0, 0, method, 0)).toEqual({ acceptable: true, note: null });
+      const note = {
+        code: "unresolved-samples",
+        samples: 5,
+        inBeam: 3,
+        fluxFraction: 0.00201,
+        errorBound: method === "geometric" ? 0.00402 : null,
+        folded: false,
+      };
+      expect(assessUnresolvedFlux(5, 0.00201, method, 3)).toEqual({ acceptable: true, note });
+      // A folded path rounds its bound up.
+      expect(assessUnresolvedFlux(5, 0.00201, method, 3, true).note).toEqual({
+        ...note,
+        errorBound: method === "geometric" ? 0.005 : null,
+        folded: true,
       });
-      expect(assessUnresolvedFlux(5, 0.002, method, 3)).toEqual({
-        acceptable: true,
-        note: `5 pupil samples could not be aimed or traced: 3 beside the transmitted beam carry 0.20% of flux and are omitted; ${qualification}. 2 touch no transmitted cell and are not counted.`,
-      });
-      expect(assessUnresolvedFlux(3, MTF_MAX_UNKNOWN_FLUX, method).acceptable).toBe(true);
-      expect(assessUnresolvedFlux(40, MTF_MAX_UNKNOWN_FLUX * 1.01, method).acceptable).toBe(false);
+      expect(assessUnresolvedFlux(3, MTF_MAX_UNKNOWN_FLUX, method, 3).acceptable).toBe(true);
+      expect(assessUnresolvedFlux(40, MTF_MAX_UNKNOWN_FLUX * 1.01, method, 40).acceptable).toBe(false);
     },
   );
   it("does not transfer the geometric omission bound to scalar pupil autocorrelation", () => {
@@ -1344,10 +1347,12 @@ describe("MTF refinement and focus", () => {
   it("refuses nonfinite held shifts and held planes ahead of the last surface", () => {
     const state = prepareRuntimeState(buildSimplePositiveElementLens(), 0, 0);
     for (const heldFocusShiftMm of [NaN, Infinity, -Infinity])
-      expect(() => computeMtf(...mtfInputs(state, { ...mtfTestOptions, heldFocusShiftMm }))).toThrow(/must be finite/);
+      expect(() => computeMtf(...mtfInputs(state, { ...mtfTestOptions, heldFocusShiftMm }))).toThrow(
+        "held-plane-not-finite",
+      );
     const nearest = mtfNearestImagePlaneZ(state) - state.imgZ;
     expect(() => computeMtf(...mtfInputs(state, { ...mtfTestOptions, heldFocusShiftMm: nearest - 0.001 }))).toThrow(
-      /in front of the last surface/,
+      "held-plane-before-last-surface",
     );
     expect(computeMtf(...mtfInputs(state, { ...mtfTestOptions, heldFocusShiftMm: nearest }))).toMatchObject({
       focus: { mode: "held", appliedShiftMm: nearest },
@@ -1439,49 +1444,16 @@ describe("MTF data limitations", () => {
     referenceWavelengthNm: LINE_NM.d,
   } as const;
   it.each([
-    {
-      kind: "asphere-coefficients",
-      note: "No coefficients are published; the model traces a sphere.",
-      blocking: true,
-      description: "The source omits aspheric coefficients",
-      consequence: "These curves describe the modeled stand-in, not the lens itself.",
-    },
-    {
-      kind: "asphere-term",
-      note: "A10 and A12 are blank; the model takes both terms as zero.",
-      blocking: false,
-      description: "The source leaves individual aspheric terms blank",
-      consequence: "These curves rest on taking those terms as zero.",
-    },
-    {
-      kind: "asphere-equation",
-      note: "The model uses the sibling patent's documented equation.",
-      blocking: false,
-      description: "The source's aspheric equation is absent or ambiguous",
-      consequence: "These curves rest on that documented interpretation.",
-    },
-  ] as const)(
-    "grades a declared $kind omission and names its assumption",
-    ({ kind, note, blocking, description, consequence }) => {
-      const declared = build({
-        ...constructionFixtureData(base),
-        sourceOmissions: [
-          {
-            kind,
-            surfaces: ["1", "2"],
-            note,
-          },
-        ],
-      });
-      expect(assessMtfDataLimitations(prepareRuntimeState(declared, 0, 0), { ...reference, result: null })).toEqual([
-        {
-          kind: "incomplete-prescription",
-          blocking,
-          text: `${description} for surfaces 1, 2: ${note} ${consequence}`,
-        },
-      ]);
-    },
-  );
+    { kind: "asphere-coefficients", note: "No coefficients are published; the model traces a sphere.", blocking: true },
+    { kind: "asphere-term", note: "A10 and A12 are blank; the model takes both terms as zero.", blocking: false },
+    { kind: "asphere-equation", note: "The model uses the sibling patent's documented equation.", blocking: false },
+  ] as const)("grades a declared $kind omission", ({ kind, note, blocking }) => {
+    const omissions = [{ kind, surfaces: ["1", "2"], note }];
+    const declared = build({ ...constructionFixtureData(base), sourceOmissions: omissions });
+    expect(assessMtfDataLimitations(prepareRuntimeState(declared, 0, 0), { ...reference, result: null })).toEqual([
+      { kind: "incomplete-prescription", blocking, omissions },
+    ]);
+  });
   it("does not infer omissions from spherical terms", () => {
     expect(assessMtfDataLimitations(state, { ...reference, result: null })).toEqual([]);
   });
@@ -1494,12 +1466,7 @@ describe("MTF data limitations", () => {
       sourceOmissions.push({ kind: "asphere-coefficients", surfaces: ["2"], note: "A spherical stand-in is traced." });
     const lens = build({ ...constructionFixtureData(base), sourceOmissions });
     const notes = assessMtfDataLimitations(prepareRuntimeState(lens, 0, 0), { ...reference, result: null });
-    expect(notes).toEqual([{ kind: "incomplete-prescription", blocking, text: expect.any(String) }]);
-    for (const omission of sourceOmissions)
-      expect(notes[0].text).toContain(`surface ${omission.surfaces[0]}: ${omission.note}`);
-    expect(notes[0].text).toContain("These curves rest on taking those terms as zero.");
-    expect(notes[0].text).toContain("These curves rest on that documented interpretation.");
-    expect(notes[0].text.includes("These curves describe the modeled stand-in, not the lens itself.")).toBe(blocking);
+    expect(notes).toEqual([{ kind: "incomplete-prescription", blocking, omissions: sourceOmissions }]);
   });
   it.each([undefined, "source-table", "figure-measured", "heuristic"] as const)(
     "qualifies clear apertures only when their declared source is %s",
@@ -1507,12 +1474,10 @@ describe("MTF data limitations", () => {
       const lens = build({ ...constructionFixtureData(base), sdSource });
       const notes = assessMtfDataLimitations(prepareRuntimeState(lens, 0, 0), { ...reference, result: null });
       if (sdSource === undefined || sdSource === "source-table") expect(notes).toEqual([]);
-      else {
-        expect(notes).toEqual([{ kind: "estimated-apertures", blocking: false, text: expect.any(String) }]);
-        expect(notes[0].text).toContain(
-          sdSource === "heuristic" ? "estimated or reconstructed" : "measurement uncertainty",
-        );
-      }
+      else
+        expect(notes).toEqual([
+          { kind: "estimated-apertures", blocking: false, measured: sdSource === "figure-measured" },
+        ]);
     },
   );
   it("carries converter omissions and aperture uncertainty into the single system warning", () => {
@@ -1539,7 +1504,9 @@ describe("MTF data limitations", () => {
       ["incomplete-prescription", true],
       ["estimated-apertures", false],
     ]);
-    expect(notes[0].text).toContain(`surface ${lens.attachedTeleconverter!.firstSurfaceLabel}:`);
+    expect(notes[0]).toMatchObject({
+      omissions: [{ surfaces: [lens.attachedTeleconverter!.firstSurfaceLabel] }],
+    });
   });
   it.each([
     [undefined, undefined, undefined],
@@ -1561,8 +1528,14 @@ describe("MTF data limitations", () => {
   it("ties glass gaps to the charted spectrum and names the estimated glasses", () => {
     // An nd/νd-only glass is a gap in a spectral chart, not in a single-wavelength chart the reader asked for.
     const [estimated] = assessMtfDataLimitations(state, photopic);
-    expect(estimated.kind).toBe("estimated-dispersion");
-    expect(estimated.text).toContain("Every glass is known only by nd and νd");
+    expect(estimated).toMatchObject({
+      kind: "estimated-dispersion",
+      lensElements: [base.elements[0].name],
+      converterMounted: false,
+      partialLine: 0,
+      glasses: 1,
+      references: ["d"],
+    });
     expect(assessMtfDataLimitations(state, { ...reference, result: null })).toEqual([]);
     // A glass that blocks spectral sampling leaves the reference line alone on the chart.
     const noAbbe = build({
@@ -1574,8 +1547,13 @@ describe("MTF data limitations", () => {
       preferredSpectrum: "photopic",
       result: null,
     });
-    expect(fallback.kind).toBe("reference-only");
-    expect(fallback.text).toContain("a glass has no Abbe number. The chart shows the 587.6 nm reference wavelength");
+    expect(fallback).toEqual({
+      kind: "reference-only",
+      blocking: true,
+      spectrum: "photopic",
+      gap: { class: "no-abbe" },
+      referenceWavelengthNm: LINE_NM.d,
+    });
     // An estimated rear plate is not a gap; an estimated converter glass is named as the converter's.
     const resolved = buildChromaticPositiveElementLens();
     const plated = build({
@@ -1589,7 +1567,13 @@ describe("MTF data limitations", () => {
     const hostData = { ...host, elements: host.elements.map((e) => ({ ...e, glass: "N-BK7" })) };
     const composed = build(attachTeleconverter(hostData, teleconverterFixture()));
     const [converter] = assessMtfDataLimitations(prepareRuntimeState(composed, 0, 0), photopic);
-    expect(converter.text).toContain("1 of 2 glasses (TL1 in the converter) is known only by nd and νd");
+    expect(converter).toMatchObject({
+      kind: "estimated-dispersion",
+      lensElements: [],
+      converterElements: ["TL1"],
+      converterMounted: true,
+      glasses: 2,
+    });
   });
   it("reports the image plane, the field and the scale only where the chart depends on them", () => {
     const options = { ...mtfTestOptions, fieldFractions: [0, 1], pupilSemiDiameterMm: 0.1, stopSemiDiameterMm: 0.1 };
@@ -1600,9 +1584,8 @@ describe("MTF data limitations", () => {
       });
     // The fixture's image plane contradicts its paraxial focus: a gap unless best axial focus was requested.
     expect(gaps(state, "best-axial")).toEqual([]);
-    expect(gaps(state, "auto")[0].text).toContain("refocused to best axial focus");
-    expect(gaps(state, "design")[0]).toMatchObject({ kind: "image-plane" });
-    expect(gaps(state, "design")[0].text).toContain("out of focus");
+    expect(gaps(state, "auto")[0]).toMatchObject({ kind: "image-plane", refocused: true });
+    expect(gaps(state, "design")[0]).toMatchObject({ kind: "image-plane", refocused: false });
     // Format heights beyond the modeled edge are counted, and a rescaled prescription is flagged.
     const edge = computeMtf(...mtfInputs(state, options)).geometry!.modeledEdgeHeightMm;
     const wide = build({
@@ -1612,10 +1595,8 @@ describe("MTF data limitations", () => {
       focalLengthMarketing: 58,
     });
     const [field, scale] = gaps(prepareRuntimeState(wide, 0, 0), "best-axial");
-    expect(field.kind).toBe("short-field");
-    expect(field.text).toContain("1 of 2 field positions lies beyond it and is not charted");
-    expect(scale.kind).toBe("scale");
-    expect(scale.text).toContain("differs from the marketed 58 mm by 14%");
+    expect(field).toMatchObject({ kind: "short-field", uncharted: 1, fields: 2, annular: false });
+    expect(scale).toMatchObject({ kind: "scale", designMm: 50, marketingMm: 58 });
   });
   it.each([
     { edge: 9.606291, uncharted: 1 },
@@ -1637,8 +1618,7 @@ describe("MTF data limitations", () => {
       const restricted = { ...result, geometry };
       const notes = assessMtfDataLimitations(state, { ...reference, result: restricted, fieldFractions });
       if (uncharted) {
-        expect(notes).toMatchObject([{ kind: "short-field", blocking: true }]);
-        expect(notes[0].text).toContain("1 of 11 field positions lies beyond it and is not charted");
+        expect(notes).toMatchObject([{ kind: "short-field", blocking: true, uncharted: 1, fields: 11 }]);
         const ordinary = {
           ...result,
           geometry,
@@ -1673,8 +1653,7 @@ describe("MTF data limitations", () => {
       const result = computeMtf(...mtfInputs(state, { ...mtfTestOptions, focus, heldFocusShiftMm: 0 }));
       expect(result.focus).toMatchObject({ mode: "held", appliedShiftMm: 0, imagePlaneInconsistent: true });
       const [note] = assessMtfDataLimitations(state, { ...reference, result });
-      expect(note).toMatchObject({ kind: "image-plane", blocking: true });
-      expect(note.text).toContain("These curves are taken at the authored plane and are out of focus.");
+      expect(note).toMatchObject({ kind: "image-plane", blocking: true, refocused: false });
     },
   );
   it("compares the charted zoom endpoint for scale notes and the extreme-scale guard", () => {
@@ -1730,19 +1709,20 @@ describe("MTF data limitations", () => {
         const scale = notes.find((note) => note.kind === "scale");
         expect(!!scale).toBe(warned[endpoint]);
         if (scale) {
-          expect(scale.blocking).toBe(true);
-          expect(scale.text).toContain(`(${design[endpoint].toFixed(1)} mm)`);
-          expect(scale.text).toContain(`marketed ${marketing[endpoint]} mm`);
+          expect(scale).toMatchObject({
+            blocking: true,
+            designMm: design[endpoint],
+            marketingMm: marketing[endpoint],
+          });
         }
         const support = assessMtfSupport(...mtfInputs(target, mtfTestOptions));
         expect(support.available).toBe(!rejected[endpoint]);
         if (rejected[endpoint]) expect(support.reason).toBe("unverified-scale");
         else {
-          const note = support.limitations.find((text) => text.includes("prescription focal length"));
+          const note = support.limitations.find(({ code }) => code === "scale");
           expect(!!note).toBe(warned[endpoint]);
           if (note) {
-            expect(note).toContain(`(${design[endpoint].toFixed(1)} mm)`);
-            expect(note).toContain(`marketed ${marketing[endpoint]} mm`);
+            expect(note).toEqual({ code: "scale", designMm: design[endpoint], marketingMm: marketing[endpoint] });
           }
         }
       }
@@ -1794,26 +1774,10 @@ describe("MTF data limitations", () => {
       ["source-erratum", false],
       ["source-inconsistent", false],
     ]);
-    expect(notes[0].text).toContain(`surface 1, R) contradicts the source's own data`);
-    expect(notes[0].text).toContain(`the source prints ${-front.R}, this prescription uses ${front.R}`);
-    expect(notes[1].text).toContain("these curves describe the printed table: The table traces to a shorter");
-    // A plane is authored as a huge radius; the note names it rather than printing the sentinel.
-    const flattened = build({
-      ...constructionFixtureData(base),
-      sourceErrata: [
-        {
-          status: "corrected",
-          surface: "1",
-          field: "R",
-          printed: 1e15,
-          applied: front.R,
-          evidence: ["source-summary", "sibling-example"],
-          note: "One table prints the surface flat; the other prints its curvature.",
-        },
-      ],
+    expect(notes[0]).toMatchObject({ errata: [{ surface: "1", field: "R", printed: -front.R, applied: front.R }] });
+    expect(notes[1]).toMatchObject({
+      notes: ["The table traces to a shorter focal length than the summary states."],
     });
-    const planeNote = assessMtfDataLimitations(prepareRuntimeState(flattened, 0, 0), { ...reference, result: null })[0];
-    expect(planeNote.text).toContain(`the source prints a plane (infinite radius), this prescription uses ${front.R}`);
     expect(assessMtfDataLimitations(state, photopic).every(({ blocking }) => blocking)).toBe(true);
   });
 });

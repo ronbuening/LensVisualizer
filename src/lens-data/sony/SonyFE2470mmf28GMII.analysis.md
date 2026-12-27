@@ -110,7 +110,7 @@ L33 is cemented to L32 and serves as the achromatizing flint partner. The double
 
 ### Gr4 — Second Middle-Group Relay (f = +26.64 mm)
 
-Gr4 carries the strongest positive power in the system at +26.64 mm and contains 5 elements in 3 sub-groups. A flare-cutter aperture (surface 21) of variable diameter may be placed on its object side, according to the patent (¶0143), accounting for the distinctive R = ∞, d = −1.10 mm entry in the prescription table.
+Gr4 carries the strongest positive power in the system at +26.64 mm and contains 5 elements in 3 sub-groups. A flare-cutter aperture (surface 21) of variable diameter may be placed on its object side, according to the patent (¶0143), accounting for the distinctive R = ∞, d = −1.10 mm entry in the prescription table. The model includes it with radii of 9.58, 10.53 and 13.0 mm at the wide, middle and tele settings. The patent prints only the largest opening (φ 26.00 mm). The other two are read from its lateral aberration curves, whose lower ends show where the cutter stops the light.
 
 **L41 — Negative Meniscus (convex to object, cemented to L42)**
 nd = 2.00100, νd = 29.1. Glass: S-LAH99 (OHARA) — ultra-high-index dense flint. f = −52.6 mm.

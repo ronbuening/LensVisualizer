@@ -614,14 +614,14 @@ const LENS_DATA = {
     stations: [
       {
         focalLengthMm: 24.72,
-        label: "24.72 mm",
+        published: true, label: "24.72 mm",
       },
       {
-        focalLengthMm: 44.86,
+        focalLengthMm: 44.86, published: true
       },
       {
         focalLengthMm: 67.89,
-        label: "67.89 mm",
+        published: true, label: "67.89 mm",
       },
     ],
     step: 0.004,
@@ -694,6 +694,8 @@ const LENS_DATA = {
     fStops: [2.91, 4, 5.6, 8, 11, 16, 22],
     maxFNumber: 22,
   },
+  sensorStack: { source: "air", note: "The source table lists no cover glass or filter behind the last lens surface." },
+
   groups: [
     {
       text: "L1 (+)",

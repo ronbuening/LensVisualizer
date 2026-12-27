@@ -18,7 +18,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  *   current edge-thickness/rim-slope/cross-gap rules, and representative off-axis containment.
  * - Focus status is NO_INTERNAL_RECONSTRUCTION. The patent supplies one optical state only. closeFocusM is historical
  *   product metadata (1.0 m from a 1987 Leica M-system catalog) and does not imply authored focus spacings or motion.
- * - Glass strings are coordinate-compatible e-line classes only; supplier/melt identity and line-index data are unproven.
+ * - Glass strings are coordinate-compatible e-line classes or catalog equivalents; supplier/melt identity and line-index
+ *   data are unproven.
  */
 const LENS_DATA = {
   schema: 2,
@@ -79,7 +80,7 @@ const LENS_DATA = {
       vd: 26.8,
       indexReference: "e",
       focalLengthMm: -25.411928448195,
-      glass: "Equivalent dense-flint class (S-TIH14 / N-SF14 / J-SF14; supplier/melt unproven)",
+      glass: "SF55 (Schott catalog equivalent; dense flint, supplier/melt unproven)",
       apd: false,
     },
     {

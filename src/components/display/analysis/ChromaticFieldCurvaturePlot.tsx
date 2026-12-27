@@ -21,6 +21,8 @@ import {
   symmetricMmTicks,
 } from "./charts/chartMath.js";
 import { chromaticChannelColor } from "./chromaticChartUtils.js";
+import { msg } from "../../../i18n/viewerMsg.js";
+import { displayList } from "../../../i18n/lists.js";
 
 interface ChromaticFieldCurvaturePlotProps {
   result: NonNullable<FieldCurvatureBundleResult["chromaticFieldCurvature"]>;
@@ -77,19 +79,16 @@ export default function ChromaticFieldCurvaturePlot({ result, t }: ChromaticFiel
 
   return (
     <svg viewBox={`0 0 ${VB_W} ${VB_H}`} style={{ display: "block", width: "100%", maxWidth: VB_W, height: "auto" }}>
-      {annular ? (
-        <title>{`Annulus-zone chromatic field curvature. ${channels.join(", ")} tangential (solid) and sagittal (dashed) foci relative to the common axial zone datum.`}</title>
-      ) : (
-        <title>
-          Chromatic field curvature. {channels.join(", ")} tangential (solid) and sagittal (dashed) parabasal field
-          curves show how dispersion shifts the best-focus surface per wavelength across the field.
-        </title>
-      )}
+      <title>
+        {annular
+          ? msg("aberrations.chroma.labelZone", { channels: displayList(channels) })
+          : msg("aberrations.chroma.label", { channels: displayList(channels) })}
+      </title>
       <rect x={ML} y={MT} width={PW} height={PH} rx={3} fill={t.panelBg} stroke={t.panelBorder} strokeWidth={0.75} />
 
       <line x1={ML} y1={zeroY} x2={ML + PW} y2={zeroY} stroke={t.axis} strokeWidth={0.75} strokeDasharray="3,3" />
       <text x={ML + PW - 4} y={zeroY - 5} textAnchor="end" fill={t.muted} fontSize={8} fontFamily="inherit">
-        {annular ? "Axial zone datum" : curved ? "Image surface" : "Current image plane"}
+        {annular ? msg("charts.axialZoneDatum") : curved ? msg("charts.imageSurface") : msg("charts.currentImagePlane")}
       </text>
 
       {tickValues.map((tick) => {
@@ -123,20 +122,16 @@ export default function ChromaticFieldCurvaturePlot({ result, t }: ChromaticFiel
         fontFamily="inherit"
         transform={`rotate(-90) translate(${-(MT + PH / 2)}, 12)`}
       >
-        {annular
-          ? "Annulus-zone focus shift (mm)"
-          : curved
-            ? "Focus shift from image surface (mm)"
-            : "Focus shift from image plane (mm)"}
+        {annular ? msg("charts.focusFromZone") : curved ? msg("charts.focusFromSurface") : msg("charts.focusFromPlane")}
       </text>
       <text x={ML + PW - 4} y={MT - 6} textAnchor="end" fill={t.muted} fontSize={8} fontFamily="inherit">
-        Toward sensor
+        {msg("charts.towardSensor")}
       </text>
       <text x={ML + PW - 4} y={MT + PH + 18} textAnchor="end" fill={t.muted} fontSize={8} fontFamily="inherit">
-        Toward lens
+        {msg("charts.towardLens")}
       </text>
       <text x={ML + PW / 2} y={VB_H - 16} textAnchor="middle" fill={t.muted} fontSize={9.5} fontFamily="inherit">
-        Field position across current half-field
+        {msg("charts.fieldPosition")}
       </text>
 
       {/* Tangential traces (solid) and sagittal traces (dashed) per channel */}
@@ -213,11 +208,11 @@ export default function ChromaticFieldCurvaturePlot({ result, t }: ChromaticFiel
       <g transform={`translate(${ML + 6}, ${MT + 26})`}>
         <line x1={0} y1={0} x2={12} y2={0} stroke={t.muted} strokeWidth={1.5} />
         <text x={18} y={3} fill={t.muted} fontSize={8} fontFamily="inherit">
-          Solid = tangential
+          {msg("aberrations.chroma.solid")}
         </text>
         <line x1={100} y1={0} x2={112} y2={0} stroke={t.muted} strokeWidth={1.5} strokeDasharray="5,3" />
         <text x={118} y={3} fill={t.muted} fontSize={8} fontFamily="inherit">
-          Dashed = sagittal
+          {msg("aberrations.chroma.dashed")}
         </text>
       </g>
     </svg>

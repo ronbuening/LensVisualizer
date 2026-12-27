@@ -75,13 +75,13 @@ Dense-flint negative element of the fixed rear group GR3. Condition (5) requires
 
 ### G10: Biconvex Positive
 
-nd = 1.696732, νd = 56.42017. Glass: Unmatched (patent nd 1.696732 / νd 56.42). f = +24.6 mm.
+nd = 1.696732, νd = 56.42017. Glass: LAK31 (Schott) catalog equivalent. f = +24.6 mm.
 
 Last element. Its rear vertex sits 17.56 mm from the image including the 2 mm plate, inside the 13–19 mm range of condition (6) set for mirrorless mounts (¶0059–0061).
 
 ## Glass Identification and Selection
 
-The patent prints d-line nd/νd only, with no glass names. Six glasses match catalog rows within 1 × 10⁻⁴ in nd and 0.15 in νd: M-LAF81 (G1), TAFD35 (G6) and HOYA's discontinued ADF455 (G7) reproduce the printed values to the last digit, and TAC8P (G2), H-FK61 (G3) and S-TIH14 (G9) lie within 0.04 in νd. G4, G5, G8 and G10 have no exact row and keep the patent values. The plate keeps nd 1.516330 and νd 64.15015. The printed values of G3, G9 and the plate (Table 4 prints G9's νd as 26.553651) equal OHARA's discontinued FPL51, PBH14 and BSL7 to every printed digit, so the design file probably used an older OHARA catalog beside HOYA's.
+The patent prints d-line nd/νd only, with no glass names. Seven glasses are labeled with catalog rows that match within 1 × 10⁻⁴ in nd and 0.15 in νd: M-LAF81 (G1), TAFD35 (G6), HOYA's discontinued ADF455 (G7) and Schott's discontinued LaK31 (G10) reproduce the printed values to the last digit, and TAC8P (G2), H-FK61 (G3) and S-TIH14 (G9) lie within 0.04 in νd. G4, G5 and G8 have no exact row and keep the patent values. The ADF455 and LaK31 labels identify matching data, not the production supplier. The plate keeps nd 1.516330 and νd 64.15015. The printed values of G3, G9 and the plate (Table 4 prints G9's νd as 26.553651) equal OHARA's discontinued FPL51, PBH14 and BSL7 to every printed digit, so the design file probably used an older OHARA catalog beside HOYA's.
 
 Yongnuo's catalog legend marks low-dispersion, extra-low-dispersion, high-index and aspherical elements. G3 (νd 81.6) and G5 (νd 90.7) are the only low-dispersion glasses in the prescription, both in the front group that the patent makes responsible for lateral colour (¶0052); G4 and G6 (nd 1.90 and 1.91) are the high-index elements.
 
@@ -106,7 +106,7 @@ The model is the Table 1 infinity state at the patent's scale: EFL 16.351 mm aga
 
 The patent prints no clear apertures, so all semi-diameters are inferred from Figure 1, which is drawn close to scale. S7 (9.11 mm) and S9 (9.19 mm) are just large enough to pass the full axial bundle at the model's f/1.78 stop, which is set from the paraxial entrance pupil; Figure 1 draws that doublet at about 9.3 mm. Figure 1 also draws G2, G3 and G8 as square blanks in which the shorter face ends in a flat land at the edge, and the model draws them the same way; G8's aspheric front face ends at 7.5 mm, inside its 9.5 mm edge. Off axis the lens vignettes strongly: about 89% of the axial bundle reaches 20.75° and about 30% reaches the 41.5° field edge. The 41.5° chief ray lands at 13.87 mm (−4.1% distortion), about 98% of the 14.18 mm APS-C half-diagonal the site uses.
 
-G4, G5, G8 and G10 carry only the patent's nd/νd. G5's partial dispersion, the one that matters most for colour correction, is unknown. With Abbe-number dispersion for those four, the model's paraxial C and F foci fall 13 and 28 µm behind the d focus, against about 12 and 26 µm in Figure 2, and its d-line spherical aberration matches Figure 2 within about 2 µm at 50% and 70% of the pupil.
+G4, G5 and G8 carry only the patent's nd/νd. G5's partial dispersion, the one that matters most for colour correction, is unknown. With Abbe-number dispersion for those three, the model's paraxial C and F foci fall 14 and 29 µm behind the d focus, against about 12 and 26 µm in Figure 2, and its d-line spherical aberration matches Figure 2 within about 2 µm at 50% and 70% of the pupil.
 
 ## Sources
 

@@ -32,3 +32,10 @@ Surface, image-circle, nominal f/1.4 aperture and direct field checks pass (≥9
 
 - `catalog.fNumber.design` = 1.4: `patents/US3560079.pdf` PDF p3, col. 3, Example 1 header "[f=1; F=1.4]" (claim 1, col. 4 line ~21, repeats "f=1.00; F:1.4"). Stop `nominalFNumber` 1.4 is not faster.
 - `catalog.focalLengthMm.design` = 49.99: the same Example 1 header states f = 1, multiplied by the ×49.99 scale the data header and analysis document. (The stored radii divide out to ×49.9885, within 0.003 % of the documented factor.)
+
+## 2026-12-24 — L3 glass label
+
+- Printed pair: 1.64831 / 33.8 (d line). New label row: SF12 (SUMITA), 1.64831 / 33.77, Δnd 0.00000, Δνd −0.03.
+- The previous label's row, E-FD2 (HOYA), missed by Δnd −0.00062, Δνd +0.04. PgF changes from 0.5924 to 0.5887.
+- Axial colour at infinity: C, F and g foci all move by 0.003 mm at most.
+- Figure 2 (PDF p. 1, Example 1) draws one spherical-aberration curve and the sine condition, with no second wavelength, so the patent gives no colour check. The production supplier stays open.

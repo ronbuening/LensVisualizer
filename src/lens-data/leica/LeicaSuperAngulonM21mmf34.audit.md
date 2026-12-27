@@ -94,3 +94,12 @@ The first-order values are EFL 21.021 mm, f/3.40, paraxial back focus 8.193 mm, 
 - L2's material identity and all historical glass suppliers remain unknown. The catalog curves do not prove supplier or melt identity.
 - No finite-focus prescription or manufacturer confirmation of the exact factory prescription is available. Product references disagree about designer and patent attribution.
 - No measured image-circle diameter or numerical blade-roundedness value was found, so neither is added.
+
+## 2026-12-24 — L2 glass label
+
+- L2 (printed nd 1.72372, νd 38.09) now names the discontinued Schott BaSF51, whose row was added to the catalog today:
+  Δnd +8×10⁻⁶, Δνd +0.02. It was `Unmatched` because the nearest rows, at nd 1.72342, were 3×10⁻⁴ off.
+- Axial colour moves by at most 0.003 mm: g against d goes from +0.025 to +0.023 mm near the axis and from +0.196 to
+  +0.193 mm at full pupil.
+- Fig. 2 draws one line only, so it does not test colour. The label is a catalog equivalent; the production supplier is
+  not established.

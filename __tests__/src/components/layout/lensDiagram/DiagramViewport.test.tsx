@@ -244,6 +244,16 @@ describe("DiagramViewport", () => {
 
   /* ── Desktop analysis dock ── */
 
+  it("lays the pill and the buttons beside ZOOM out in one row that can wrap", () => {
+    render(<DiagramViewport {...baseProps} />);
+    const row = screen.getByRole("button", { name: /ABERRATIONS & DISTORTIONS/i }).parentElement!;
+    expect(row.contains(screen.getByRole("button", { name: "Open the field map" }))).toBe(true);
+    expect(row.contains(screen.getByRole("button", { name: "Enter zoom and pan mode" }))).toBe(true);
+    expect(row.style.flexWrap).toBe("wrap");
+    // The row covers the diagram's full width, so touches between its buttons must reach the diagram.
+    expect(row.style.pointerEvents).toBe("none");
+  });
+
   it("replaces the pill and zoom button with a dock under the diagram stage in dock mode", () => {
     render(<DiagramViewport {...baseProps} analysisControls="dock" fillAvailableHeight />);
 

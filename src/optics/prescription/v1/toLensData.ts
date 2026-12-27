@@ -105,6 +105,7 @@ export const V1_PRINT_ORDER = {
     "elements",
     "surfaces",
     "rearPlates",
+    "sensorStack",
     "asph",
     "var",
     "varLabels",
@@ -320,6 +321,7 @@ function rearPlateView(plate: CanonicalRearPlate, index: number, view: ViewConte
   out.gapAfterMm = plate.gapAfterMm;
   put(out, "sd", plate.sd);
   put(out, "source", plate.source);
+  put(out, "identity", plate.identity);
   return out as unknown as RearPlateData;
 }
 
@@ -357,6 +359,8 @@ function surfaceView(
   out.elemId = elemId;
   put(out, "sd", surface.sd ?? ignoredAt(view, `${at}.sd`) ?? view.stopRadius);
   put(out, "innerSd", surface.innerSd);
+  put(out, "clearSd", surface.clearSd);
+  put(out, "airAperture", surface.airAperture);
   put(out, "rimCutDepthMm", surface.rimCutDepthMm);
   put(out, "rimCutDepthSource", surface.rimCutDepthSource);
   put(out, "rimExtensionSd", surface.rimExtensionSd);
@@ -481,7 +485,22 @@ function aberrationControlView(lens: CanonicalLens, view: ViewContext): Aberrati
   return out as unknown as AberrationControlConfig;
 }
 
-export const V1_FINITE_FOCUS_REFUSAL = "V1 cannot represent a finite focus range";
+export const V1_REFUSALS = {
+  finiteFocus: "V1 cannot represent a finite focus range",
+  zoomSmallestAperture: "V1 cannot represent a smallest aperture that changes with zoom",
+} as const;
+
+/**
+ * Why V1 has no spelling for a lens.
+ *
+ * @param lens - canonical lens
+ * @returns the refusal, or undefined when V1 can hold every field
+ */
+export function v1Refusal(lens: CanonicalLens): string | undefined {
+  if (lens.focus.range) return V1_REFUSALS.finiteFocus;
+  if (Array.isArray(lens.aperture.maxFNumber)) return V1_REFUSALS.zoomSmallestAperture;
+  return undefined;
+}
 
 function buildLensView(
   ingested: IngestedPrescription<CanonicalLens>,
@@ -489,7 +508,8 @@ function buildLensView(
   options?: V1FileOptions,
 ): Untyped {
   const { prescription: lens, provenance } = ingested;
-  if (lens.focus.range) throw new Error(V1_FINITE_FOCUS_REFUSAL);
+  const refusal = v1Refusal(lens);
+  if (refusal) throw new Error(refusal);
   const view = viewContext(provenance, mergeCatalogDefaults, options);
   const { catalog, source, zoom, focus, aperture } = lens;
   const out: Untyped = {};
@@ -526,6 +546,7 @@ function buildLensView(
   put(out, "perspectiveControl", lens.perspectiveControl);
   put(out, "projection", lens.projection);
   put(out, "opticalPath", lens.opticalPath);
+  put(out, "sensorStack", lens.sensorStack);
   put(out, "imageSurface", lens.imageSurface);
   put(out, "aberrationControl", aberrationControlView(lens, view));
 

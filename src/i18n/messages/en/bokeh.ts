@@ -1,0 +1,50 @@
+import type { Message } from "../../types.js";
+
+/** The Bokeh tab: defocused images of a point. */
+export const bokeh = {
+  "bokeh.title": "Bokeh / Defocused Point Image",
+  "bokeh.unavailable": "Movement-aware bokeh analysis is unavailable.",
+  "bokeh.intro":
+    "Circularized blur disks show spherical-aberration brightness character at 0%, 25%, 50%, and 75% field height. The small inset in each tile shows the surviving pupil footprint, separating mechanical vignetting from the main SA readout. Brighter rims indicate edge-bright blur; brighter centers indicate center-bright blur. Rays sample positions on the real aperture stop evenly, as in OpticStudio with ray aiming and in CODE V, so behind a front group the brightness also carries how the stop maps onto the entrance pupil.",
+  "bokeh.ratioNote":
+    "C/R estimates the center-to-rim brightness ratio. A range shows the spread between two sampling patterns.",
+  "bokeh.noInfinity": "Infinity preview unavailable for this optical configuration.",
+  "bokeh.noRange": "Insufficient focus range to compute bokeh preview for this lens.",
+  "bokeh.infinitySource": "INFINITY SOURCE",
+  "bokeh.infinityNote": "Point source at infinity, intercepted at the current focus plane",
+  "bokeh.noCloseFocus": "Close-focus travel is not modelled for this lens.",
+  "bokeh.closeConfiguration": "CLOSE-FOCUS CONFIGURATION",
+  "bokeh.nearSource": "NEAR FOCUS SOURCE",
+  "bokeh.closeNote": "Distant point source traced through the close-focus optical configuration",
+  "bokeh.nearNote": "Point source at minimum focus distance, intercepted at the current focus plane",
+  "bokeh.planeUnreachable":
+    "Preview unavailable. The reference rays cannot reach the preview plane after their final optical encounter.",
+  "bokeh.noFootprint": "Preview unavailable. No field produced a usable footprint at the preview plane.",
+  /* Under each small disk; keep these short. T is transmission, C/R the center-to-rim ratio. */
+  "bokeh.tile.edgeBright": "EDGE-BRIGHT",
+  "bokeh.tile.centerBright": "CENTER-BRIGHT",
+  "bokeh.tile.neutral": "NEUTRAL",
+  "bokeh.tile.onAxis": "on-axis",
+  "bokeh.tile.angle": "{angle}°",
+  "bokeh.tile.shift": "{percent}% shift",
+  "bokeh.tile.noShift": "shift --",
+  "bokeh.tile.unaimed": "{ratio} · {count} unaimed",
+  "bokeh.tile.noBrightness": "Brightness unavailable",
+  "bokeh.tile.tooFewRays": "Too few profile rays",
+  "bokeh.tile.pairIncomplete": "Reference pair incomplete",
+  "bokeh.tile.noReference": "Field reference unavailable",
+  "bokeh.tile.missesPlane": "Reference rays miss preview plane",
+  "bokeh.tile.notConverged": "Sampling did not converge",
+  "bokeh.tile.boundary1": "Brightness is too close to a",
+  "bokeh.tile.boundary2": "class boundary to call",
+  "bokeh.tile.mechanical": "MECH",
+  "bokeh.defocus.none": "Focus fit unavailable",
+  "bokeh.defocus.focus": "Near focus plane",
+  "bokeh.defocus.rear": "Rear defocus",
+  "bokeh.defocus.front": "Front defocus",
+  "bokeh.key.disk": "Main disk: SA brightness",
+  "bokeh.key.inset": "Inset: mechanical vignette",
+  "bokeh.key.scale": "Scale: ±{range} mm",
+  "bokeh.key.defocus": "Defocus: {distance} mm",
+  "bokeh.key.noDefocus": "Defocus unavailable",
+} as const satisfies Record<`bokeh.${string}`, Message>;

@@ -44,6 +44,16 @@ Single-lens mode keeps the fallback path where `useLensComputation` builds from 
 Both panes' prescriptions are fetched before the comparison view names them: the compare route preloads the pair, and
 a pane switch or entering comparison waits in `useAfterLensLoad` (`routing-and-content.md`, Prescription Loading).
 
+## Pane B On Entry
+
+`compareEntryLensB` (`comparisonReducer.ts`) decides the lens pane B opens with, for both the reducer and the toggle
+that has to load it first. A mounted converter or simulated camera is compared against its own bare lens. Otherwise,
+until the reader or the URL has named a lens for pane B (`LensSlice.lensBChosen`), it is the lens
+`suggestComparisonPartner` (`src/utils/catalog/comparisonPartner.ts`) picks from the lens summaries: same image
+format and kind, then nearest focal length, aperture and patent year. The focal length is the marketed one; a lens
+with none (a patent design, a historical reconstruction) is matched by `focalLengthDesign`, which the summaries carry
+for those lenses alone.
+
 ## Shared Slider Flow
 
 Shared sliders represent a normalized comparison control surface. `comparisonSliders.ts` maps shared positions into each
@@ -51,7 +61,8 @@ lens' actual focus, aperture, zoom, and optional perspective-control movement ra
 preserving each lens' real optical limits; lenses without `perspectiveControl` clamp shared shift/tilt to zero.
 
 The aperture request scale stays fixed across zoom so a selected f-number and saved URL keep their meaning.
-`fNumberAtStopdown` supplies the current-zoom aperture limit for both the diagrams and comparison readouts; the
+`fNumberAtStopdown` supplies the current-zoom aperture limits for both the diagrams and comparison readouts; the slider's
+end label and stop buttons end at `attainableMaxFstop`, the smallest aperture either lens reaches at its zoom. The
 optional readout under the shared aperture slider is each side's paraxial working f-number at the stop
 `stopSemiDiameterForFNumber` sets, or that it is unavailable and why (a folded path).
 When either lens cannot reach the request, the slider labels it "Requested" and shows both actual A/B apertures;
@@ -94,12 +105,19 @@ the visible catalog plus those group members; unrelated hidden debug/reference f
 configurations such as TC OUT versus TC IN directly comparable without an ambiguous pane-specific `cfg` query.
 
 Each pane can also carry a detachable teleconverter (`teleconverterKeyA` / `teleconverterKeyB`, URL `a_tc` / `b_tc`).
-`useComparisonMode` builds each pane through `resolveLensSystemData()`, and `ComparisonLayout` reads the converter back
+`useComparisonMode` builds each pane through `resolveCameraSystem()`, and `ComparisonLayout` reads the converter back
 from the built lens so pane identity follows the built system. Both panes may hold the same lens: pressing COMPARE
 with a converter mounted opens lens + converter against the bare lens. Changing a pane's lens clears that pane's
-converter, and a swap carries each converter with its lens. A compare-route lens switch replaces the path and drops
-the query, so `LensViewer` reschedules the URL writer after it; otherwise the other pane's `a_tc` / `b_tc` would be
-missing from the address bar until some unrelated view state changed.
+converter, and a swap carries each converter with its lens.
+
+Each pane also has its own camera glass (`sensorStackA` / `sensorStackB`, URL `a_ss` / `b_ss`), so one lens can be
+compared on two mounts. It follows the same rules: a lens change clears it and a swap carries it. COMPARE with a
+simulated camera opens the simulation against the lens's own source prescription; with a converter mounted too, both
+panes keep the camera, so the converter is the only difference.
+
+A compare-route lens switch or swap replaces the path and query. The panes' converters and cameras travel in that
+navigation, because the debounced URL writer can run before the router applies it and its query would then be lost;
+`LensViewer` also reschedules the writer for the rest of the view state.
 
 ## Analysis Workspace
 
@@ -119,7 +137,11 @@ in its own column while the other lens keeps its tab.
 
 A tab registered in `COMPARISON_TABS` lays out both lenses itself. MTF is the first: its settings render once in the
 frame's settings band, offering only what both lenses support (the zoom sweep when both are zooms, the comparison
-f-numbers both can reach). Its rows are lens state, chart, actions, details and assumptions. With Shared axes on
+f-numbers both can reach), with one diagnostic-estimates toggle that sets both lenses and one Copy MTF link. Its rows
+are lens state, chart, details and assumptions. What stays per lens (Copy CSV and the CSV, SVG and PNG exports) is a
+menu in that lens's column header, passed to the frame as `headerActions`; the stacked narrow layout has no column
+headers and keeps an actions row. A lens whose chart needs infinity focus offers a button that returns the shared
+focus there. With Shared axes on
 (the default), both charts use the union of the two lenses' x ranges, and a crosshair on one chart reads the nearest
 sample on the other. Column markers use `compareSeries` with a round marker for A and a square one for B.
 

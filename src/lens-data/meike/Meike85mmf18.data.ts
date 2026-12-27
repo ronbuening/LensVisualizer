@@ -27,8 +27,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * rear faces reaching the front rims; S2 and S4 carry lands to 24.1 and 22.02 mm to match. The lands lie outside the
  * printed clear apertures and do not change the trace.
  * Stop: the radius follows the design F/1.8 (diameter 29.49 mm) under the prime stop rule, not the printed 29.75 mm.
- * Image plane: the final gap is the printed 42.53 mm; the paraxial back focus is 42.262 mm, so the stored image plane
- * lies 0.268 mm beyond paraxial focus.
+ * Image plane re-solved for paraxial focus (LENS_DATA_SPEC Image-Plane Consistency): S19 d 42.53 -> 42.261994 mm
+ * (offset -0.268006 -> 0). Fig. 3 plots all five paraxial foci within -0.050 to +0.141 mm of the image plane.
  * Focus: claim 2 moves the cemented L5-L6 pair to focus from infinity to 1 m but no close-range spacings are printed,
  * so no gap varies. Meike's 0.85 m minimum focus is not modeled.
  */
@@ -275,7 +275,7 @@ const LENS_DATA = {
     {
       label: "19",
       R: -142.56,
-      d: 42.53,
+      d: 42.261994, // printed 42.53; re-solved for paraxial focus
       sd: 17.0,
     },
   ],

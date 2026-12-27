@@ -39,3 +39,10 @@ Patent: US 4,806,000, Tables 1-2 / FIG. 15
 The patent prints a magnification and no object distance for this state. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-24 — L10 glass label
+
+- Printed pair: 1.7847 / 26.1. Label is now SCHOTT SF56A (1.78470 / 26.08; Δnd 0.00000, Δνd −0.02). The previous row, OHARA S-TIH11, missed by Δnd +0.00002 and Δνd −0.42.
+- SF56A also has the lower partial dispersion (P_g,F 0.6098 against 0.6162), so the g line moves most.
+- Axial colour at the paraxial focus: at 28 mm F from d −0.106 → −0.085 mm and g −0.093 → −0.042 mm; at 85 mm F −0.085 → −0.050 mm and g −0.069 → +0.014 mm. C moves by about 0.01 mm.
+- The patent has no aberration plots (mechanism drawings and the Figure 15 section only), so there is no figure to check this move against. The label is a catalog equivalent; the production supplier stays unspecified.

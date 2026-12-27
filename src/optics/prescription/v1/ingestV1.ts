@@ -136,6 +136,7 @@ const LENS_FIELDS: Readonly<Record<keyof LensDataInput, true>> = {
   elements: true,
   surfaces: true,
   rearPlates: true,
+  sensorStack: true,
   asph: true,
   var: true,
   varLabels: true,
@@ -229,6 +230,8 @@ const SURFACE_FIELDS: Readonly<Record<Exclude<keyof SurfaceData, "synthetic" | "
   nd: true,
   sd: true,
   innerSd: true,
+  clearSd: true,
+  airAperture: true,
   rimCutDepthMm: true,
   rimCutDepthSource: true,
   rimExtensionSd: true,
@@ -369,6 +372,8 @@ const SURFACE_READ_FIELDS = [
   "d",
   "sd",
   "innerSd",
+  "clearSd",
+  "airAperture",
   "rimCutDepthMm",
   "rimCutDepthSource",
   "rimExtensionSd",
@@ -439,6 +444,8 @@ function ingestSurfaces(
       put(out, "sd", surface.sd);
     }
     put(out, "innerSd", surface.innerSd);
+    put(out, "clearSd", surface.clearSd);
+    put(out, "airAperture", surface.airAperture);
     put(out, "rimCutDepthMm", surface.rimCutDepthMm);
     put(out, "rimCutDepthSource", surface.rimCutDepthSource);
     put(out, "rimExtensionSd", surface.rimExtensionSd);
@@ -1027,6 +1034,7 @@ export function ingestLensV1(input: LensDataInput, request?: IngestRequest): Ing
   for (const field of ["projection", "opticalPath", "perspectiveControl", "imageSurface"])
     put(lens, field, data[field]);
   put(lens, "rearPlates", rearPlates);
+  put(lens, "sensorStack", data.sensorStack);
   put(lens, "groups", data.groups);
   put(lens, "doublets", data.doublets);
   lens.layout = layout;
@@ -1070,6 +1078,7 @@ function recordLensReads(sources: SourcePaths, lens: Untyped): void {
     "projection",
     "opticalPath",
     "perspectiveControl",
+    "sensorStack",
     "imageSurface",
     "groups",
     "doublets",

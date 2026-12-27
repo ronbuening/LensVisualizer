@@ -1,24 +1,44 @@
 /**
- * Reproducible metadata and readable captions for MTF downloads.
+ * Reproducible metadata and readable captions for MTF downloads. The metadata is in English on every page, like the CSV
+ * files it heads; the caption is drawn into a picture beside the chart's own labels, so it follows the page's language.
+ *
  * Each context CSV record is one field: decode optional CSV quoting, strip the
  * leading `# `, then split `key: value` at the first `: `. Embedded newlines stay
  * inside quoted fields. Keys use snake_case, dates are UTC, and measurements name
  * their units. Data starts at the first decoded non-comment record.
  */
 import type { RuntimeLens } from "../../../../types/optics.js";
-import type { MtfSweepSample, MtfResult } from "../../../../types/mtf.js";
+import type { MtfDataLimitation, MtfNote, MtfResult, MtfSweepSample } from "../../../../types/mtf.js";
+import { displayList } from "../../../../i18n/lists.js";
+import { ENGLISH_WORDS, msg } from "../../../../i18n/viewerMsg.js";
 import type { MtfPreferences } from "../../../../utils/state/mtfPreferences.js";
-import { mtfSweepLabel } from "./mtfPresentation.js";
+import { mtfErrorText, mtfLimitationText, mtfNoteText, mtfNotesText } from "./mtfNoteText.js";
+import { mtfShiftLabel, mtfSweepCaption, mtfSweepLabel, type MtfSweepPolicy } from "./mtfPresentation.js";
+import type { SensorStackSimulation } from "../../../../types/sensorStack.js";
 import { SITE_NAME } from "../../../../utils/catalog/lensMetadata.js";
 import { literatureCitation } from "../../../../utils/catalog/lensPatentMetadata.js";
 import { fopenAtZoomClamped, formatFNumber, isFiniteOnlyFocus } from "../../../../optics/optics.js";
 
-export const MTF_EXPORT_DISCLAIMER =
-  "Prescription estimate, not manufacturer MTF. Modeled rear cover/filter plates are included; any omitted sensor optics can substantially change these curves.";
+/** Shown under every MTF chart. */
+export const MTF_DISCLAIMER = msg("mtf.disclaimer");
 
 export type MtfExportContext = Readonly<Record<string, string>>;
 
-interface MtfExportContextInput {
+/** Readable lines of an exported picture; the renderer fits them to its width. */
+export interface MtfExportCaption {
+  title: string;
+  lines: string[];
+  link: string;
+  date: string;
+}
+
+/** Everything a download says about the chart it was made from. */
+export interface MtfExportInfo {
+  context: MtfExportContext;
+  caption: MtfExportCaption;
+}
+
+export interface MtfExportInput {
   lens: RuntimeLens;
   result: MtfResult;
   preferences: MtfPreferences;
@@ -26,9 +46,9 @@ interface MtfExportContextInput {
   fNumber?: number;
   zoomT: number;
   focusT: number;
-  spectrumNote?: string | null;
-  limitations?: readonly string[];
-  diffractionUnavailable?: string | null;
+  spectrumNote?: MtfNote | null;
+  limitations?: readonly MtfDataLimitation[];
+  diffractionUnavailable?: MtfNote | null;
   link: string;
   date: Date;
   partial?: boolean;
@@ -37,7 +57,7 @@ interface MtfExportContextInput {
   comparisonFNumber?: number;
   comparisonRequested?: boolean;
   sweepSamples?: readonly MtfSweepSample[];
-  sweepCaption?: string;
+  sweep?: MtfSweepPolicy;
 }
 
 function marketedFNumberAtZoom(value: number | readonly number[] | undefined, zoomT: number): number | undefined {
@@ -47,20 +67,55 @@ function marketedFNumberAtZoom(value: number | readonly number[] | undefined, zo
   return value[index];
 }
 
+/** The simulated camera glass a chart was traced through, which its source does not list. */
+function simulatedGlass(simulation: SensorStackSimulation): string {
+  const { profileId, profile, glassMm, imagePlane, focusShiftMm, imagePlaneShiftMm } = simulation;
+  const plane =
+    imagePlane === "refocused"
+      ? `image plane moved ${imagePlaneShiftMm} mm to hold paraxial focus`
+      : `image plane kept, paraxial focus ${focusShiftMm} mm from it`;
+  return `simulated, ${profile.name} (${profileId}, ${profile.kind}); ${glassMm} mm in ${profile.layers.length} layer(s); ${plane}`;
+}
+
+/** Facts of the charted state that both the metadata and the caption name. */
+function exportFacts(input: MtfExportInput) {
+  const { lens, result, preferences, comparison } = input;
+  const { patentNumber, example, issuer, literature } = lens.source.source;
+  const aperture = lens.source.catalog.fNumber;
+  const design = lens.isZoom ? fopenAtZoomClamped(input.zoomT, lens) : (aperture?.design ?? lens.FOPEN);
+  const marketed = marketedFNumberAtZoom(aperture?.marketing, input.zoomT);
+  return {
+    source: [patentNumber, example?.label, issuer, literature ? literatureCitation(literature) : undefined].filter(
+      (part) => !!part,
+    ),
+    designFNumber: design,
+    /** Named only where it differs from the design value. */
+    marketedFNumber: marketed === design ? undefined : marketed,
+    marketedWholeRange: lens.isZoom && typeof aperture?.marketing === "number",
+    comparisonAperture: `f/${input.comparisonFNumber ?? preferences.comparisonFNumber}`,
+    zoomSweep: preferences.view === "zoom" && !isFiniteOnlyFocus(lens),
+    placementWavelengthNm:
+      lens.isFoldedOptics && (result.spectrum === "photopic" || result.spectrum === "cdf")
+        ? result.support.referenceWavelengthNm
+        : null,
+    diffractionLimit: preferences.diffractionLimit && result.method === "diffraction",
+    pixelPitchUm: preferences.view === "frequency" ? preferences.pixelPitchUm : null,
+    partial: input.partial || [result, comparison].some((r) => r?.fields.some((f) => f.status === "pending")),
+    date: input.date.toISOString().slice(0, 10),
+  };
+}
+
 /**
  * Describe the result actually displayed, including an incomplete worker result.
  * @param input - optical station, displayed results, settings and explicit generation time
- * @returns ordered machine-readable keys shared by CSV and SVG descriptions
+ * @returns ordered machine-readable keys shared by CSV and SVG descriptions, in English
  */
-export function buildMtfExportContext(input: MtfExportContextInput): MtfExportContext {
+export function buildMtfExportContext(input: MtfExportInput): MtfExportContext {
   const { lens, result, preferences, comparison } = input;
-  const comparisonAperture = `f/${input.comparisonFNumber ?? preferences.comparisonFNumber}`;
-  const source = lens.source.source;
-  const aperture = lens.source.catalog.fNumber;
-  const designFNumber = lens.isZoom ? fopenAtZoomClamped(input.zoomT, lens) : (aperture?.design ?? lens.FOPEN);
-  const marketedFNumber = marketedFNumberAtZoom(aperture?.marketing, input.zoomT);
-  const marketedLabel =
-    lens.isZoom && typeof aperture?.marketing === "number" ? "catalog marketed" : "marketed wide-open";
+  const facts = exportFacts(input);
+  const { comparisonAperture, designFNumber, marketedFNumber } = facts;
+  const marketedLabel = facts.marketedWholeRange ? "catalog marketed" : "marketed wide-open";
+  const sweepCaption = input.sweep && mtfSweepCaption(input.sweep, ENGLISH_WORDS);
   const conjugate = result.support.conjugate;
   const finiteOnly = isFiniteOnlyFocus(lens);
   const stationDistance = conjugate
@@ -72,27 +127,25 @@ export function buildMtfExportContext(input: MtfExportContextInput): MtfExportCo
     value.focus
       ? `${value.focus.mode}; shift ${value.focus.appliedShiftMm} mm from authored plane (requested ${value.focus.requestedMode})`
       : `not yet available (requested ${preferences.focus})`;
-  const partial = input.partial || [result, comparison].some((r) => r?.fields.some((f) => f.status === "pending"));
+  const sampleState = ({ result, blocked, error }: MtfSweepSample) =>
+    blocked
+      ? "withheld pending data acknowledgement"
+      : error
+        ? mtfErrorText(error, ENGLISH_WORDS)
+        : result
+          ? focus(result)
+          : "pending";
   return {
     site_name: SITE_NAME,
     lens_name: lens.source.name,
     lens_key: lens.source.key,
-    source:
-      [
-        source.patentNumber,
-        source.example?.label,
-        source.issuer,
-        source.literature ? literatureCitation(source.literature) : undefined,
-      ]
-        .filter(Boolean)
-        .join("; ") || "not recorded",
+    source: facts.source.join("; ") || "not recorded",
+    ...(lens.sensorStackSimulation ? { sensor_glass: simulatedGlass(lens.sensorStackSimulation) } : {}),
     station: `${input.focalLengthMm} mm; ${stationDistance}; zoom ${input.zoomT}; focus ${input.focusT}`,
     aperture: [
       input.fNumber ? `selected f/${input.fNumber}` : "selected f-number not recorded",
       `design wide-open f/${designFNumber}`,
-      ...(marketedFNumber !== undefined && marketedFNumber !== designFNumber
-        ? [`${marketedLabel} f/${marketedFNumber}`]
-        : []),
+      ...(marketedFNumber !== undefined ? [`${marketedLabel} f/${marketedFNumber}`] : []),
     ].join("; "),
     working_f_number: result.workingFNumber === null ? "unavailable" : String(result.workingFNumber),
     ...(result.conjugate?.kind === "finite"
@@ -103,18 +156,24 @@ export function buildMtfExportContext(input: MtfExportContextInput): MtfExportCo
       : {}),
     method: result.method === "diffraction" ? "Diffraction-corrected" : "Geometric",
     spectrum: `${result.spectrum}; ${result.support.spectralLines.map((line) => `${line.wavelengthNm} nm (weight ${line.weight})`).join("; ")}`,
-    ...(lens.isFoldedOptics && (result.spectrum === "photopic" || result.spectrum === "cdf")
-      ? { field_placement_wavelength: `${result.support.referenceWavelengthNm} nm` }
+    ...(facts.placementWavelengthNm !== null
+      ? { field_placement_wavelength: `${facts.placementWavelengthNm} nm` }
       : {}),
     ...(result.spectrum !== preferences.spectrum
       ? {
           preferred_spectrum:
             preferences.spectrum === "single" ? `single; ${preferences.wavelengthNm} nm` : preferences.spectrum,
-          spectrum_fallback_reason: input.spectrumNote ?? "not recorded",
+          spectrum_fallback_reason: input.spectrumNote
+            ? mtfNoteText(input.spectrumNote, ENGLISH_WORDS)
+            : "not recorded",
         }
       : {}),
-    ...(input.diffractionUnavailable ? { diffraction_unavailable: input.diffractionUnavailable } : {}),
-    ...(input.limitations?.length ? { model_limits: input.limitations.join(" ") } : {}),
+    ...(input.diffractionUnavailable
+      ? { diffraction_unavailable: mtfNoteText(input.diffractionUnavailable, ENGLISH_WORDS) }
+      : {}),
+    ...(input.limitations?.length
+      ? { model_limits: input.limitations.map((item) => mtfLimitationText(item, ENGLISH_WORDS)).join(" ") }
+      : {}),
     ...(lens.isFoldedOptics
       ? {
           shift_sign: "Positive follows the +z image-plane normal and shortens the final leg of a returning beam.",
@@ -135,115 +194,159 @@ export function buildMtfExportContext(input: MtfExportContextInput): MtfExportCo
             : "spatial frequency",
     ...(preferences.view === "aperture"
       ? {
-          aperture_sweep: input.sweepCaption ?? preferences.comparisonFocus,
+          aperture_sweep: sweepCaption ?? preferences.comparisonFocus,
           aperture_planes: (input.sweepSamples ?? [])
-            .map(
-              ({ fNumber, result, blocked, error }) =>
-                `f/${fNumber}: ${blocked ? "withheld pending data acknowledgement" : (error ?? (result ? focus(result) : "pending"))}`,
-            )
+            .map((sample) => `f/${sample.fNumber}: ${sampleState(sample)}`)
             .join("; "),
         }
       : {}),
-    ...(preferences.view === "zoom" && !finiteOnly
+    ...(facts.zoomSweep
       ? {
           station: `${(input.sweepSamples ?? []).map((sample) => `${sample.focalLengthMm} mm`).join(" / ")}; infinity`,
           aperture: "each station's own wide-open aperture",
           focus: "selected image-plane policy independently per station",
           working_f_number: "per station",
           reference_image_height: "per station; see sampled image heights",
-          zoom_sweep:
-            input.sweepCaption ?? "Published infinity stations, each wide open; focus independently per station.",
+          zoom_sweep: sweepCaption ?? "Published infinity stations, each wide open; focus independently per station.",
           zoom_stations: (input.sweepSamples ?? [])
-            .map(
-              (sample) =>
-                `${mtfSweepLabel(sample)}; zoom ${sample.zoomT}; f/${sample.fNumber}; ${sample.blocked ? "withheld pending data acknowledgement" : (sample.error ?? (sample.result ? focus(sample.result) : "pending"))}; ${sample.result?.support.message ?? ""}; ${[...(sample.limitations ?? []).map(({ text }) => text), ...(sample.notes ?? [])].join("; ")}`,
+            .map((sample) =>
+              [
+                mtfSweepLabel(sample),
+                `zoom ${sample.zoomT}`,
+                `f/${sample.fNumber}`,
+                sampleState(sample),
+                mtfNotesText(sample.result?.support.message ?? [], ENGLISH_WORDS),
+                [
+                  ...(sample.limitations ?? []).map((item) => mtfLimitationText(item, ENGLISH_WORDS)),
+                  ...(sample.notes ?? []).map((note) => mtfNoteText(note, ENGLISH_WORDS)),
+                ].join("; "),
+              ].join("; "),
             )
             .join(" | "),
         }
       : {}),
     values: input.diagnostic ? "diagnostic estimates included" : "converged band only",
-    diffraction_limit: preferences.diffractionLimit && result.method === "diffraction" ? "shown" : "off",
-    pixel_pitch:
-      preferences.view === "frequency" && preferences.pixelPitchUm ? `${preferences.pixelPitchUm} µm` : "off",
+    diffraction_limit: facts.diffractionLimit ? "shown" : "off",
+    pixel_pitch: facts.pixelPitchUm ? `${facts.pixelPitchUm} µm` : "off",
     comparison: comparison
       ? `${comparisonAperture}; ${focus(comparison)}`
       : input.comparisonRequested
         ? `${comparisonAperture} not available`
         : "off",
     shared_link: input.link,
-    generation_date: input.date.toISOString().slice(0, 10),
-    status: partial ? "partial" : "complete",
-    disclaimer: MTF_EXPORT_DISCLAIMER,
+    generation_date: facts.date,
+    status: facts.partial ? "partial" : "complete",
+    disclaimer: ENGLISH_WORDS.msg("mtf.disclaimer"),
   };
 }
 
-function captionPlane(focus: string): string {
-  const [mode, shift] = focus.split("; shift ");
-  if (mode === "design") return "design plane";
-  if (!shift) return "image plane not yet available";
-  const mm = Number.parseFloat(shift);
-  return `${mode === "held" ? "held plane" : "best axial focus estimate"}, ${mm >= 0 ? "+" : "−"}${Math.abs(mm).toFixed(3)} mm`;
+function captionPlane(focus: MtfResult["focus"]): string {
+  if (!focus) return msg("mtfImage.noPlane");
+  if (focus.mode === "design") return msg("mtfImage.designPlane");
+  return msg(focus.mode === "held" ? "mtfImage.heldPlane" : "mtfImage.bestPlane", {
+    shift: mtfShiftLabel(focus.appliedShiftMm),
+  });
+}
+
+function captionSpectrum({ spectrum, support }: MtfResult): string {
+  const wavelengths = support.spectralLines.map(({ wavelengthNm }) => wavelengthNm);
+  switch (spectrum) {
+    case "reference":
+      return msg("mtfImage.reference", { wavelength: wavelengths[0].toFixed(1) });
+    case "single":
+      return msg("mtfImage.single", { wavelength: wavelengths[0] });
+    case "cdf":
+      return msg("mtfImage.cdf", {
+        lines: wavelengths.length,
+        min: Math.min(...wavelengths).toFixed(0),
+        max: Math.max(...wavelengths).toFixed(0),
+      });
+    case "photopic":
+      /* The integration range, which its outermost samples lie inside. */
+      return msg("mtfImage.photopic", { lines: wavelengths.length, min: 470, max: 650 });
+  }
+}
+
+/** What a picture's caption says about the aperture, the focal length, the object and the image height. */
+function captionStation(input: MtfExportInput, facts: ReturnType<typeof exportFacts>): string[] {
+  if (facts.zoomSweep)
+    return [
+      msg("mtfImage.zoomAperture"),
+      (input.sweepSamples ?? []).map((sample) => `${sample.focalLengthMm} mm`).join(" / "),
+      msg("mtfImage.infinity"),
+    ];
+  const { conjugate } = input.result.support;
+  const marketed = facts.marketedFNumber;
+  return [
+    msg("mtfImage.aperture", {
+      aperture: input.fNumber ? `f/${formatFNumber(input.fNumber)}` : msg("mtfImage.noAperture"),
+      details: displayList([
+        msg("mtfImage.designAperture", { fNumber: formatFNumber(facts.designFNumber) }),
+        ...(marketed !== undefined
+          ? [
+              msg(facts.marketedWholeRange ? "mtfImage.catalogAperture" : "mtfImage.marketedAperture", {
+                fNumber: formatFNumber(marketed),
+              }),
+            ]
+          : []),
+      ]),
+    }),
+    `${input.focalLengthMm.toFixed(1)} mm`,
+    conjugate
+      ? msg(conjugate.distanceReference === "image-plane" ? "mtfImage.fromImagePlane" : "mtfImage.fromFirstSurface", {
+          distance: conjugate.objectDistanceMm.toFixed(1),
+        })
+      : msg(!isFiniteOnlyFocus(input.lens) && input.focusT === 0 ? "mtfImage.infinity" : "mtfImage.noDistance"),
+    ...(input.result.geometry
+      ? [msg("mtfImage.referenceHeight", { height: input.result.geometry.referenceHeightMm.toFixed(2) })]
+      : []),
+  ];
 }
 
 /**
- * Summarize the stable context fields without exposing metadata keys or spectral weights.
- * @param context - full CSV/SVG metadata from buildMtfExportContext
- * @param maxLineLength - character budget for the shared link and date
- * @returns short logical lines; the image renderer wraps them to its available width
+ * Summarize the charted state for a picture, without metadata keys or spectral weights.
+ * @param input - same values as `buildMtfExportContext`
+ * @returns short logical lines in the page's language
  */
-export function mtfCaptionLines(context: MtfExportContext, maxLineLength: number): string[] {
-  const [focalLength, distance] = context.station.split("; ");
-  const aperture =
-    context.aperture
-      .replaceAll(/f\/([\d.e+-]+)/g, (_, value: string) => `f/${formatFNumber(Number(value))}`)
-      .replace("selected ", "")
-      .replace("; design wide-open ", " (design ")
-      .replace("; marketed wide-open ", ", marketed ")
-      .replace("; catalog marketed ", ", catalog marketed ") + ")";
-  const [spectrum, ...lines] = context.spectrum.split("; ");
-  const wavelengths = lines.map(Number.parseFloat);
-  const spectrumLabel =
-    spectrum === "reference" || spectrum === "single"
-      ? `${spectrum === "single" ? "single wavelength" : "reference"}, ${spectrum === "single" ? wavelengths[0] : wavelengths[0].toFixed(1)} nm`
-      : `${spectrum === "cdf" ? "C/d/F" : spectrum}, ${lines.length} lines ${spectrum === "photopic" ? "470–650" : `${Math.min(...wavelengths).toFixed(0)}–${Math.max(...wavelengths).toFixed(0)}`} nm`;
-  const [comparisonAperture, ...comparisonFocus] = context.comparison.split("; ");
+export function buildMtfExportCaption(input: MtfExportInput): MtfExportCaption {
+  const { lens, result, preferences, comparison } = input;
+  const facts = exportFacts(input);
   const options = [
-    ...(context.field_placement_wavelength ? [`field placement at ${context.field_placement_wavelength}`] : []),
-    ...(context.aperture_sweep ? [context.aperture_sweep] : []),
-    ...(context.zoom_sweep ? [context.zoom_sweep] : []),
-    ...(context.comparison === "off"
-      ? []
-      : [
-          comparisonFocus.length
-            ? `${comparisonAperture} comparison: ${captionPlane(comparisonFocus.join("; "))}`
-            : context.comparison,
-        ]),
-    ...(context.diffraction_limit === "shown" ? ["diffraction-limit reference"] : []),
-    ...(context.pixel_pitch === "off" ? [] : [`Nyquist marker, ${context.pixel_pitch} pixels`]),
-    ...(context.values === "diagnostic estimates included" ? ["diagnostic estimates shown"] : []),
-    ...(context.status === "partial" ? ["partial result"] : []),
-  ];
-  const linkLength = maxLineLength - context.generation_date.length - 3;
-  const link =
-    context.shared_link.length > linkLength ? `${context.shared_link.slice(0, linkLength - 1)}…` : context.shared_link;
-  return [
-    `${context.lens_name} — ${context.source.replaceAll("; ", ", ")}`,
-    [
-      context.view === "zoom" ? context.aperture : aperture,
-      context.view === "zoom" ? focalLength : `${Number.parseFloat(focalLength).toFixed(1)} mm`,
-      distance
-        .replace(/^[\d.e+-]+ mm/, (value) => `${Number.parseFloat(value).toFixed(1)} mm`)
-        .replace("image-plane", "image plane")
-        .replace("first-surface", "first surface"),
-      ...(context.reference_image_height === "not yet available" || context.view === "zoom"
-        ? []
-        : [`reference height ${Number.parseFloat(context.reference_image_height).toFixed(2)} mm`]),
-    ].join(" · "),
-    `${context.method} · ${spectrumLabel} · ${context.view === "zoom" ? "focus independently per station" : captionPlane(context.focus)} · grid cap ${context.grid_cap.split(" ")[0]}`,
-    ...(options.length ? [options.join(" · ")] : []),
-    `${link} · ${context.generation_date}`,
-    context.disclaimer,
-  ];
+    facts.placementWavelengthNm !== null && msg("mtfImage.placement", { wavelength: facts.placementWavelengthNm }),
+    input.sweep && mtfSweepCaption(input.sweep),
+    comparison
+      ? msg("mtfImage.compared", { aperture: facts.comparisonAperture, plane: captionPlane(comparison.focus) })
+      : input.comparisonRequested && msg("mtfImage.notCompared", { aperture: facts.comparisonAperture }),
+    facts.diffractionLimit && msg("mtfImage.limit"),
+    !!facts.pixelPitchUm && msg("mtfImage.nyquist", { pitch: facts.pixelPitchUm }),
+    input.diagnostic && msg("mtfImage.diagnostic"),
+    facts.partial && msg("mtfImage.partial"),
+  ].filter((option) => !!option);
+  return {
+    title: msg("mtfImage.title", { lens: lens.source.name }),
+    lines: [
+      `${lens.source.name} — ${facts.source.join(", ") || msg("mtfImage.noSource")}`,
+      captionStation(input, facts).join(" · "),
+      [
+        msg(result.method === "diffraction" ? "mtf.method.diffraction" : "mtf.method.geometric"),
+        captionSpectrum(result),
+        facts.zoomSweep ? msg("mtfImage.zoomPlane") : captionPlane(result.focus),
+        msg("mtfImage.gridCap", { cells: preferences.maxGridSize }),
+      ].join(" · "),
+      ...(options.length ? [options.join(" · ")] : []),
+    ],
+    link: input.link,
+    date: facts.date,
+  };
+}
+
+/**
+ * Describe a chart once for every kind of download.
+ * @param input - optical station, displayed results, settings and explicit generation time
+ * @returns English metadata, and a caption in the page's language
+ */
+export function buildMtfExportInfo(input: MtfExportInput): MtfExportInfo {
+  return { context: buildMtfExportContext(input), caption: buildMtfExportCaption(input) };
 }
 
 /**

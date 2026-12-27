@@ -55,3 +55,19 @@ Labels: the doublet brackets and element `cemented` values became D1–D4 (corpu
 Focus: Table 2 (p. 7) prints D7 0.87 → 11.31, D12 12.16 → 1.72, D14 11.65 → 1.22 and D19 3.28 → 13.72 mm, and the file's keyframe 0 is infinity and keyframe 1 the −1.0× state. G1 and the iris stay fixed; G2 moves 10.44 mm toward the image, G3 10.43 mm toward the object, and G4 0.01 mm toward the image. The motion view shows the G2 centre moving from about −88 to −77 mm from the image plane, G3 from about −51 to −62 mm, and G1 and G4 fixed, with 10.44 mm maximum travel; the close-focus page matches Fig. 2 (B), with G2 and G3 closing on the iris from both sides. The slider runs from ∞ to 20 cm.
 
 Remaining limitations: L2 and L11 have thin edges (0.18 mm and 0.25 mm) because Fig. 2 draws their cemented faces shallower than the printed radii; group 2 stays stepped, as described above.
+
+## 2026-12-22 — S13 and S14, retain
+
+JP 2006-153942 A, Numerical Example 2. Paragraph 0027 draws SP across flat rows 13 and 14, 2.62 mm apart. The
+midpoint iris is already present. The two bracket probes do not establish a second stop.
+
+Wide-open exact traces on a 24 × 24 pupil grid. Loss is the largest extra rejection among passing
+off-axis cells at either illustrative radius. The existing transcription supplies no measured openings.
+
+| Test location | Peak axial / all rays, mm | Trial radii, mm | Extra loss, % |
+| --- | ---: | ---: | ---: |
+| -1.31 mm from vertex after S12 | 8.74 / 8.74 | 9.00 / 9.44 | 0.0 / 0.0 |
+| 1.31 mm after STO | 8.89 / 9.27 | 9.16 / 9.61 | 0.0 / 0.0 |
+
+The field solve fell back to a modeled angle for one point. The achieved height was 13.608 mm.
+The loss comparison excludes that field.

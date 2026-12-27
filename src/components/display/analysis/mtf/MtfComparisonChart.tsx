@@ -7,6 +7,8 @@
  */
 import { useState } from "react";
 import type { Theme } from "../../../../types/theme.js";
+import { displayList } from "../../../../i18n/lists.js";
+import { msg } from "../../../../i18n/viewerMsg.js";
 import { createPlotArea, gapPath, linearScale, nearestSampleIndex, niceTicks } from "../charts/chartMath.js";
 import { SvgChartFrame } from "../charts/SvgChartFrame.js";
 import { useChartCrosshair } from "../charts/useChartCrosshair.js";
@@ -34,9 +36,9 @@ const MAX_MARKED_FIELDS = 21;
 const AREA = createPlotArea(560, 300, { top: 16, right: 52, bottom: 36, left: 40 });
 
 const X_LABELS: Record<MtfOverlayModel["unit"], string> = {
-  mm: "Image height (mm)",
-  percent: "Image height (% of each lens's reference height)",
-  lpmm: "Spatial frequency (lp/mm)",
+  mm: msg("mtf.axis.field"),
+  percent: msg("mtf.axis.fieldPercent"),
+  lpmm: msg("mtf.axis.frequency"),
 };
 
 export default function MtfComparisonChart({ model, t }: MtfComparisonChartProps) {
@@ -55,7 +57,7 @@ export default function MtfComparisonChart({ model, t }: MtfComparisonChartProps
   return (
     <figure
       style={{ margin: "12px 0" }}
-      aria-label={`Simulated MTF of both lenses versus ${model.view === "frequency" ? "spatial frequency" : "image height"}`}
+      aria-label={msg(model.view === "frequency" ? "mtf.bothOverFrequency" : "mtf.bothOverField")}
     >
       <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 24px" }}>
         {plots.map((keys, plot) => (
@@ -85,12 +87,12 @@ export default function MtfComparisonChart({ model, t }: MtfComparisonChartProps
             label={`${lens.side.toUpperCase()} · ${lens.name}`}
           />
         ))}
-        <LegendItem t={t} color={t.value} label="Sagittal" />
-        <LegendItem t={t} color={t.value} dash={TANGENTIAL_DASH} label="Tangential (meridional)" />
+        <LegendItem t={t} color={t.value} label={msg("mtf.sagittal")} />
+        <LegendItem t={t} color={t.value} dash={TANGENTIAL_DASH} label={msg("mtf.tangential")} />
         {model.unit === "percent" ? (
-          <span>{`The lenses cover different image heights (${heights.join(", ")}), so each is placed by its share of its own.`}</span>
+          <span>{msg("mtf.differentHeights", { heights: displayList(heights) })}</span>
         ) : null}
-        <span>Gaps mark unavailable or unconverged values.</span>
+        <span>{msg("mtf.gaps")}</span>
       </figcaption>
     </figure>
   );
@@ -120,7 +122,7 @@ function OverlayPlot({ model, t, keys, samples, linkedX, onCrosshairChange }: Ov
   );
   const labels = endLabels(drawn, xScale, yScale, plotTop, plotBottom);
   const title = keys.map(({ label }, weight) =>
-    keys.length > 1 ? `${label} (${weight ? "light" : "heavy"} lines)` : label,
+    keys.length > 1 ? msg(weight ? "mtf.lightLines" : "mtf.heavyLines", { label }) : label,
   );
 
   return (
@@ -129,7 +131,11 @@ function OverlayPlot({ model, t, keys, samples, linkedX, onCrosshairChange }: Ov
       <div
         tabIndex={0}
         role="group"
-        aria-label={`MTF values for ${keys.map(({ label }) => label).join(" and ")}: hover, or focus and use the arrow keys`}
+        aria-label={
+          keys.length > 1
+            ? msg("mtf.chartValuesForTwo", { first: keys[0].label, second: keys[1].label })
+            : msg("mtf.chartValuesFor", { series: keys[0].label })
+        }
         {...handlers}
         style={{ outlineOffset: 2, touchAction: "pan-y" }}
       >
@@ -300,8 +306,7 @@ function overlayReadout(model: MtfOverlayModel, x: number): string {
     const name = curve.lens.side.toUpperCase();
     if (index === null) return `${name} —`;
     const height = model.view === "field" ? curve.heightsMm[index] : null;
-    const where = model.unit === "percent" && typeof height === "number" ? ` at ${height.toFixed(2)} mm` : "";
-    const values = curve.series.map((series) => {
+    const readings = curve.series.map((series) => {
       const sagittal = series.sagittal[index];
       const tangential = series.tangential[index];
       const label = model.keys.find(({ key }) => key === series.key)?.label ?? series.label;
@@ -309,7 +314,10 @@ function overlayReadout(model: MtfOverlayModel, x: number): string {
         ? `${label} S ${sagittal.toFixed(3)} T ${tangential.toFixed(3)}`
         : `${label} —`;
     });
-    return `${name}${where}: ${values.join(" · ")}`;
+    const values = readings.join(" · ");
+    return model.unit === "percent" && typeof height === "number"
+      ? msg("mtf.readout.valuesAt", { label: name, height: height.toFixed(2), values })
+      : msg("mtf.readout.values", { label: name, values });
   });
   return `${at} — ${lenses.join(" | ")}`;
 }

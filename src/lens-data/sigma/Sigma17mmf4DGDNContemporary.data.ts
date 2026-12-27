@@ -392,8 +392,16 @@ const LENS_DATA = {
       gapAfterMm: 1.0,
       source:
         "JP 2024-062005 A, Numerical Example 2, S19/S20; the printed BF of 1.0 mm lies behind this plate. The patent gives no plate diameter.",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent lists a filter between the last lens group and the image plane without saying whose it is; it stands 1 to 2 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
   groups: [
     {
       text: "G1",

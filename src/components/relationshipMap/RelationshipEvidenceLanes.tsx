@@ -13,7 +13,7 @@ import {
   ViewSelect,
   type RelationshipViewProps,
 } from "./RelationshipViewShared.js";
-import { textRun } from "../../utils/text.js";
+import { msg } from "../../i18n/mapMsg.js";
 
 export default function RelationshipEvidenceLanes(
   props: RelationshipViewProps & { inventorId?: string; selectedInventorId?: string | null },
@@ -28,15 +28,14 @@ export default function RelationshipEvidenceLanes(
     insights.inventorById.get(inventorId ?? params.get("inventor") ?? selectedInventorId ?? "") ??
     insights.inventors.find((entry) => entry.affiliations.length > 1) ??
     insights.inventors[0];
-  if (!record)
-    return <ViewPanel title="Evidence lanes" theme={t} description="No inventor patent evidence is available." />;
+  if (!record) return <ViewPanel title={msg("maps.view.evidence")} theme={t} description={msg("maps.lanes.empty")} />;
   const links = record.affiliations;
   const companies = insights.assignees.filter((company) => links.some((link) => link.assigneeId === company.id));
   const left = links.find((link) => link.assigneeId === params.get("left")) ?? links[0];
   const right =
     links.find((link) => link.assigneeId === params.get("right") && link.assigneeId !== left?.assigneeId) ??
     links.find((link) => link !== left);
-  const name = (id?: string) => insights.assigneeById.get(id ?? "")?.name ?? "No named assignee";
+  const name = (id?: string) => insights.assigneeById.get(id ?? "")?.name ?? msg("maps.noAssignee");
   const joint = left?.patentIds.filter((id) => right?.patentIds.includes(id)) ?? [];
   const leftOnly = left?.patentIds.filter((id) => !joint.includes(id)) ?? [];
   const rightOnly = right?.patentIds.filter((id) => !joint.includes(id)) ?? [];
@@ -48,7 +47,7 @@ export default function RelationshipEvidenceLanes(
   const patentNode = (id: string, x: number, y: number) => (
     <ChartButton
       key={id}
-      label={`Inspect ${insights.patents.get(id)?.patentNumber}`}
+      label={msg("maps.lanes.inspect", { patent: insights.patents.get(id)?.patentNumber ?? id })}
       onClick={(keyboard) => props.onSelectPatent(id, keyboard)}
     >
       <rect x={x - 83} y={y - 21} width={166} height={42} rx={4} fill={t.panelBg} stroke={t.sliderAccent} />
@@ -56,20 +55,16 @@ export default function RelationshipEvidenceLanes(
         {truncateLabel(insights.patents.get(id)?.patentNumber ?? id, 24)}
       </text>
       <text x={x} y={y + 13} textAnchor="middle" fill={t.muted} fontSize={10}>
-        {insights.patents.get(id)?.patentYear ?? "Year unknown"}
+        {insights.patents.get(id)?.patentYear ?? msg("maps.yearUnknown")}
       </text>
     </ChartButton>
   );
   return (
-    <ViewPanel
-      title="Evidence lanes"
-      theme={t}
-      description="Follow an inventor’s recorded patents to their named assignees. The lanes organize source evidence; their reading order does not indicate influence or a job move."
-    >
+    <ViewPanel title={msg("maps.view.evidence")} theme={t} description={msg("maps.lanes.description")}>
       <div style={controlRow}>
         {!inventorId && (
           <ViewSelect
-            label="Inventor"
+            label={msg("maps.label.inventor")}
             theme={t}
             value={record.inventor.id}
             onChange={(inventor) => onParamsChange({ inventor, left: null, right: null })}
@@ -83,7 +78,7 @@ export default function RelationshipEvidenceLanes(
         )}
         {left && (
           <CompanySelect
-            label="Left assignee"
+            label={msg("maps.lanes.left")}
             companies={companies}
             theme={t}
             value={left.assigneeId}
@@ -97,7 +92,7 @@ export default function RelationshipEvidenceLanes(
         )}
         {right && (
           <CompanySelect
-            label="Right assignee"
+            label={msg("maps.lanes.right")}
             companies={companies.filter((company) => company.id !== left?.assigneeId)}
             theme={t}
             value={right.assigneeId}
@@ -106,24 +101,18 @@ export default function RelationshipEvidenceLanes(
         )}
       </div>
       {links.length > 2 && (
-        <p style={{ color: t.muted, fontSize: "0.76rem" }}>
-          {textRun(
-            "Comparing two of ",
-            links.length,
-            " recorded assignees. Use the selectors to explore the other connections.",
-          )}
-        </p>
+        <p style={{ color: t.muted, fontSize: "0.76rem" }}>{msg("maps.lanes.comparing", { count: links.length })}</p>
       )}
       {!left ? (
-        <p style={{ color: t.body }}>No named assignee is recorded for this inventor’s patents.</p>
+        <p style={{ color: t.body }}>{msg("maps.lanes.noAssignee")}</p>
       ) : (
         <>
-          <ChartFrame label="Patent evidence lanes" height={height}>
+          <ChartFrame label={msg("maps.lanes.chart")} height={height}>
             <text x={110} y={28} textAnchor="middle" fill={t.title} fontSize={13}>
               {truncateLabel(name(left.assigneeId), 26)}
             </text>
             <text x={110} y={48} textAnchor="middle" fill={t.muted} fontSize={11}>
-              {left.patentIds.length} patents
+              {msg("maps.lanes.patents", { count: left.patentIds.length })}
             </text>
             {right && (
               <>
@@ -131,7 +120,7 @@ export default function RelationshipEvidenceLanes(
                   {truncateLabel(name(right.assigneeId), 26)}
                 </text>
                 <text x={890} y={48} textAnchor="middle" fill={t.muted} fontSize={11}>
-                  {right.patentIds.length} patents
+                  {msg("maps.lanes.patents", { count: right.patentIds.length })}
                 </text>
               </>
             )}
@@ -177,21 +166,18 @@ export default function RelationshipEvidenceLanes(
               {truncateLabel(record.inventor.name, 19)}
             </text>
             <text x={500} y={midY + 16} textAnchor="middle" fill={t.label} fontSize={11}>
-              inventor
+              {msg("maps.kind.author")}
             </text>
             {leftOnly.slice(0, 6).map((id, i) => patentNode(id, 280, 100 + i * 66))}
             {rightOnly.slice(0, 6).map((id, i) => patentNode(id, 720, 100 + i * 66))}
             {joint.length > 0 && (
               <text x={500} y={jointY + 3} textAnchor="middle" fill={t.label} fontSize={11}>
-                Jointly assigned — one patent node
+                {msg("maps.lanes.joint")}
               </text>
             )}
             {joint.slice(0, 3).map((id, i) => patentNode(id, 500, jointY + 35 + i * 55))}
           </ChartFrame>
-          <p style={{ color: t.muted, fontSize: "0.74rem" }}>
-            Diagram shows up to six patents in each exclusive lane and three jointly assigned patents. The lists below
-            contain every supporting patent.
-          </p>
+          <p style={{ color: t.muted, fontSize: "0.74rem" }}>{msg("maps.lanes.note")}</p>
           <div
             style={{
               display: "grid",
@@ -210,10 +196,10 @@ export default function RelationshipEvidenceLanes(
               </div>
             )}
           </div>
-          {joint.length > 0 && <PatentEvidence {...props} ids={joint} label="Jointly assigned patents" />}
+          {joint.length > 0 && <PatentEvidence {...props} ids={joint} label={msg("maps.evidence.joint")} />}
         </>
       )}
-      {unassigned.length > 0 && <PatentEvidence {...props} ids={unassigned} label="Patents without named assignees" />}
+      {unassigned.length > 0 && <PatentEvidence {...props} ids={unassigned} label={msg("maps.evidence.unassigned")} />}
       {!inventorId && (
         <p style={{ fontSize: "0.78rem" }}>
           <InventorLink
@@ -223,7 +209,7 @@ export default function RelationshipEvidenceLanes(
             left={left?.assigneeId}
             right={right?.assigneeId}
           />{" "}
-          — open this inventor’s focused evidence view
+          {msg("maps.lanes.openFocused")}
         </p>
       )}
       <EvidenceNote theme={t} />

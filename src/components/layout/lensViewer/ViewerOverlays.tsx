@@ -12,6 +12,7 @@ import DescriptionPanel from "../DescriptionPanel.js";
 import OverlayModal from "../OverlayModal.js";
 import PrimerToggleButton from "../PrimerToggleButton.js";
 import type { Theme } from "../../../types/theme.js";
+import { msg } from "../../../i18n/viewerMsg.js";
 
 interface ViewerOverlaysProps {
   theme: Theme;
@@ -78,13 +79,13 @@ function ViewerOverlays({
       />
 
       {showAboutSite && (
-        <OverlayModal onClose={onCloseAboutSite} theme={t} ariaLabel="About this site">
+        <OverlayModal onClose={onCloseAboutSite} theme={t} ariaLabel={msg("viewer.about.siteDialog")}>
           <DescriptionPanel markdown={aboutSiteMarkdown} theme={t} />
         </OverlayModal>
       )}
 
       {showAbout && (
-        <OverlayModal onClose={onCloseAboutAuthor} theme={t} ariaLabel="About the author">
+        <OverlayModal onClose={onCloseAboutAuthor} theme={t} ariaLabel={msg("viewer.about.authorDialog")}>
           <DescriptionPanel markdown={aboutAuthorMarkdown} theme={t} />
         </OverlayModal>
       )}
@@ -95,7 +96,7 @@ function ViewerOverlays({
           theme={t}
           maxWidth={isWide ? 640 : 480}
           scrollKey={primerLevel}
-          ariaLabel="Optics primer"
+          ariaLabel={msg("viewer.about.opticsDialog")}
         >
           <DescriptionPanel
             markdown={primerLevel === "simple" ? opticsPrimerSimpleMarkdown : opticsPrimerIntermediateMarkdown}
@@ -111,7 +112,7 @@ function ViewerOverlays({
           theme={t}
           maxWidth={isWide ? 640 : 480}
           scrollKey={aberrationsLevel}
-          ariaLabel="Aberrations primer"
+          ariaLabel={msg("viewer.about.aberrationsDialog")}
         >
           <DescriptionPanel
             markdown={

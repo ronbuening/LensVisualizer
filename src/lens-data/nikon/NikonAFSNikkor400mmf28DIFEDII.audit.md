@@ -45,3 +45,31 @@ Patent: US 6,239,919 B1, Example 4, Fig. 10 (PDF page 11)
 - All original powered R/d, source Bf, internal focus-gap values, stop/aperture controls, old media coordinates and check tolerances remain unchanged. Every original material's C/d/F/g runtime channels are invariant. Both filters use qualified compatible J-BK7A curves; source indices remain authoritative and do not establish production suppliers/melts. No individual C/F/g or partial-dispersion datum is printed, and none is invented. All convex/concave/cemented/filter faces were inspected; apparent short straight ends cannot be separated reliably from ordinary shallow profiles/ink (and Fig. 10 ray contamination), so no inferred cut or extension is adopted. Geometry passing is not treated as source evidence.
 - Source-complete comparison: infinity EFL391.998755 mm and rear-filter BFL83.538620 mm invariant; fulltrack 377.767563→383.767563 mm. Existing reconstructed G2 travel12.3331402826 mm is retained; full physical finite endpoint3400.681435→3402.385021 mm, magnification−.133899198 unchanged. This remains qualified reconstructed focus, not a source 3.4 m row. Source focus-label errata d13/d18 versus actualvariable d11/d16 are preserved as previously disclosed. No aspheres.
 - Verification: surface/image-circle/aperture pass; independent batch checks confirm source 13 pairs, curve compatibility, exact added rows and unchanged controls. All9 focus/zoom SVG states finite/hidden trimzero and viewed. Public powered/fulltrack, plate-count, finite-conjugate and approximate-glass provenance synchronized. Shared dispersion/resolver parity2 files/93 tests pass.
+
+## 2026-12-22 — S24, defer
+
+US 6,239,919 B1, Example 4. S24 is a field stop within D23 + D24. Probe the 22 mm leg without changing the
+small reference-plane allowance. The source position gives no usable radius.
+
+Wide-open exact traces at 22 mm after S23 give peak sampled axial / all-field radii of 15.87 / 19.21 mm.
+Illustrative circular limits of 16.35 / 17.14 mm reject at most 24.2% / 15.8% of otherwise passing off-axis
+cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+## 2026-12-22 — S24 source check
+
+[US 6,239,919 B1](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6239919), Fig. 10 and Table
+4 (PDF 11, 20). S2 is labelled field stop at S24. D23 to S2 is 22 mm and D24 is 7.2 mm to the plate, in the
+fixed rear group. The transverse marker and traced pencils do not dimension a clear bore. Leave filter
+thickness, reference allowance and both axial legs intact.
+
+## 2026-12-23 — S24 against the printed coma curves, no change
+
+[US 6,239,919 B1](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6239919), Figs. 11E–11I and 12E–12I
+(PDF 12 and 13), plots coma at five image heights at infinity and at the closest distance. Vignetting shortens the
+curves. The upper ends at infinity meet the first powered surface at 65.6–67.1 mm against the catalog's 68.1 mm rim,
+which confirms how the curves are drawn.
+
+Traced from the finite object at close focus and without rims, the lower ends at Y = 21.6 and 15.1 mm cross S24 at 19.26 and
+19.70 mm at infinity and at 18.98 and 19.23 mm close up (mean 19.3 mm). The curves therefore support one fixed opening of about 19.3 mm near S24 at both
+distances. The modeled filter rim just behind it is 19.0 mm and already stops those rays. Adding S24 would change nothing, so it
+stays omitted.

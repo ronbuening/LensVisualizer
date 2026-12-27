@@ -10,6 +10,7 @@
 import type { MeridionalComaResult } from "../../hooks/analysisTransport.js";
 import type { Theme } from "../../../types/theme.js";
 import { centeredMmScale, fieldFractionScale, symmetricMmTicks } from "./charts/chartMath.js";
+import { msg } from "../../../i18n/viewerMsg.js";
 
 interface MeridionalComaPlotProps {
   result: MeridionalComaResult;
@@ -86,11 +87,7 @@ export default function MeridionalComaPlot({
 
   return (
     <svg viewBox={`0 0 ${VB_W} ${VB_H}`} style={{ display: "block", width: "100%", maxWidth: VB_W, height: "auto" }}>
-      <title>
-        {annular
-          ? "Ray fan plotted relative to the mean image point of the annulus reference rays."
-          : "Tangential ray fan. Dense off-axis pupil samples are projected onto the image plane and plotted relative to the chief ray to show asymmetric spread, not a full 2D spot diagram."}
-      </title>
+      <title>{annular ? msg("coma.plot.annulus") : msg("coma.plot.tangential")}</title>
       <rect x={ML} y={MT} width={PW} height={PH} rx={3} fill={t.panelBg} stroke={t.panelBorder} strokeWidth={0.75} />
 
       <line x1={ML} y1={zeroY} x2={ML + PW} y2={zeroY} stroke={t.axis} strokeWidth={0.75} strokeDasharray="3,3" />
@@ -104,10 +101,10 @@ export default function MeridionalComaPlot({
         strokeDasharray="3,3"
       />
       <text x={ML + PW - 4} y={zeroY - 5} textAnchor="end" fill={t.muted} fontSize={8} fontFamily="inherit">
-        {annular ? "Annulus reference" : "Chief ray"}
+        {annular ? msg("charts.annulusReference") : msg("charts.chiefRay")}
       </text>
       <text x={ML + PW / 2 + 4} y={MT + 10} fill={t.muted} fontSize={8} fontFamily="inherit">
-        Pupil center
+        {msg("charts.pupilCenter")}
       </text>
 
       {tickValues.map((tick) => {
@@ -129,7 +126,7 @@ export default function MeridionalComaPlot({
         fontFamily="inherit"
         transform={`rotate(-90) translate(${-(MT + PH / 2)}, 12)`}
       >
-        {annular ? "Annulus-relative image y (mm)" : "Chief-ray-relative image y (mm)"}
+        {annular ? msg("coma.plot.yAnnulus") : msg("coma.plot.y")}
       </text>
 
       {polylines.map((points) => (
@@ -162,7 +159,7 @@ export default function MeridionalComaPlot({
           ))}
 
       <text x={ML + PW / 2} y={VB_H - 4} textAnchor="middle" fill={t.muted} fontSize={9.5} fontFamily="inherit">
-        Tangential pupil coordinate (−1 to +1)
+        {msg("coma.plot.pupilT")}
       </text>
     </svg>
   );

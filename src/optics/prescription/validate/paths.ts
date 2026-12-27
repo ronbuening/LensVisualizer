@@ -19,6 +19,7 @@ export function authoredMessages(
     closeFocusM: "focus.closeFocusM",
     closeFocusMarketing: "catalog.closeFocusM.marketing",
     fstopSeries: "aperture.fStops",
+    maxFstopRange: "aperture.maxFNumber",
     lensMounts: "catalog.lensMounts",
     imageFormat: "catalog.imageFormat",
     imageCircleMm: "catalog.imageCircleMm",

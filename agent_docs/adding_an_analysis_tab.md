@@ -10,15 +10,15 @@ enforced by the type system — if `npm run typecheck` passes, the wiring is com
    guard, which also makes the tab automatically URL-shareable via the existing `tab` query param —
    no URL-state work needed.
 2. **Tab label** — `src/components/layout/lensDiagram/analysisTabs.ts`: add
-   `{ id: "yourTab", label: "YOUR TAB", description: "…" }` to `ANALYSIS_TABS` (labels are ALL
-   CAPS; order in this array is display order). `description` is the one-sentence tooltip on the
+   `{ id: "yourTab", label: msg("analysis.yourTab.label"), description: msg("analysis.yourTab.description") }` to
+   `ANALYSIS_TABS`, with the text in `src/i18n/messages/en/analysis.ts` (labels are ALL CAPS; order in this array is display order). `description` is the one-sentence tooltip on the
    desktop dock button. The dock distributes analysis tabs across two rows and reserves the final
    column for ZOOM (currently five analysis columns plus that column). A tab with `dock: "zoom-column"` sits under
    ZOOM instead of in the rows, as FIELD MAP does; only one tab can, and the one-row `strip` lists it with the rest.
 3. **Display component** — new file `src/components/display/analysis/YourTab.tsx`. Copy the
    structure of an existing simple tab (`FocusBreathingTab.tsx` or `VignettingTab.tsx` are good
    models; `OpticalSummaryTab.tsx` shows the metric-row pattern via `AnalysisMetricRow` from
-   `analysisUi.tsx`).
+   `analysisUi.tsx`). Its text goes in a message area of its own (`agent_docs/architecture/localization.md`).
 4. **Renderer** — `src/components/layout/lensDiagram/analysisTabRenderers.tsx`: add an entry to
    `ANALYSIS_TAB_RENDERERS`. It is a `Record<AnalysisTabId, AnalysisTabRenderer>`, so typecheck
    FAILS until you add your entry — this is the safety net.

@@ -135,3 +135,11 @@ The patent names no spectral line for its index and Abbe columns, and the 2026-1
 | Element 16 | 1.806098 / 40.9 | S-LAH53 | -0.000000 | +0.026 |
 
 The other medium has no exact catalog match and stays `Unmatched`: Hybrid replica layer (1.51421 / 51.4).
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2001350095A.pdf`, Numerical Example 1, PDF page 6.
+- The source tabulates all three infinity states. The focal lengths match (28.92 / 80 / 193.14 mm).
+- The zoom gaps after S5, S15, S21 and S24 match the print at every station.
+- The gap after S30 is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

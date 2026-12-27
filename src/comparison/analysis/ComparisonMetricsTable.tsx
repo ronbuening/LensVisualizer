@@ -1,6 +1,7 @@
 /** A metric | lens A | lens B | difference table for the comparison workspace. */
 import { useContext, type CSSProperties } from "react";
 import type { Theme } from "../../types/theme.js";
+import { msg } from "../../i18n/viewerMsg.js";
 import { ComparisonFrameLayoutContext } from "./ComparisonTabFrame.js";
 import {
   formatScorecardDelta,
@@ -80,7 +81,7 @@ export default function ComparisonMetricsTable({ rows, lensA, lensB, caption, t 
         <thead>
           <tr>
             <th scope="col" style={{ ...head, textAlign: "left" }}>
-              Metric
+              {msg("compare.table.metric")}
             </th>
             <th scope="col" style={head}>
               {marker("a")}

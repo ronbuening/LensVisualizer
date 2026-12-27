@@ -5,6 +5,7 @@ import { comaExclusionLabels } from "../ComaPreviewGrid.js";
 import type { Theme } from "../../../../types/theme.js";
 import { formatComaSpanUm } from "./format.js";
 import SectionHeader from "./SectionHeader.js";
+import { msg } from "../../../../i18n/viewerMsg.js";
 
 interface SagittalComaSectionProps {
   result: SagittalComaResult | null;
@@ -39,13 +40,9 @@ export default function SagittalComaSection({
       }}
     >
       <SectionHeader
-        title="Sagittal Ray Fan"
-        helpLabel="Sagittal ray fan help"
-        helpText={
-          annular
-            ? "Sagittal image x relative to the annulus reference, plotted against real aperture-stop position."
-            : "Sagittal ray fan at the selected off-axis field. This is a 1D transverse ray-aberration view: chief-ray-relative image x versus sagittal pupil coordinate. Compare it with the tangential fan to see directional asymmetry. Pupil coordinates are positions on the real aperture stop, sampled evenly, as in OpticStudio with ray aiming and in CODE V."
-        }
+        title={msg("coma.fanS.title")}
+        helpLabel={msg("coma.fanS.helpLabel")}
+        helpText={annular ? msg("coma.fanS.helpAnnulus") : msg("coma.fanS.help")}
         expanded={expanded}
         onToggle={onToggle}
         theme={theme}
@@ -54,9 +51,7 @@ export default function SagittalComaSection({
       {expanded ? (
         <>
           <span style={{ fontSize: 9, color: theme.muted, lineHeight: 1.4, transition: "color 0.3s" }}>
-            {annular
-              ? "Sagittal intercepts relative to the mean image point of the annulus reference rays."
-              : "Sagittal ray fan using a dense off-axis sagittal pupil sweep at the selected field. Values are plotted relative to the traced chief ray, orthogonal to the tangential plane."}
+            {annular ? msg("coma.fanS.introAnnulus") : msg("coma.fanS.intro")}
           </span>
 
           {result ? (
@@ -70,41 +65,33 @@ export default function SagittalComaSection({
                   fontSize: 9.5,
                 }}
               >
-                <div
-                  title={
-                    annular
-                      ? "Sagittal fan span across valid samples."
-                      : "Sagittal fan span: maximum minus minimum chief-ray-relative x-intercept across valid samples."
-                  }
-                >
-                  <AberrationValueDisplay label="FAN SPAN" value={formatComaSpanUm(result.spanUm)} t={theme} />
-                </div>
-                <div
-                  title={
-                    annular
-                      ? "Signed right-minus-left difference of the outermost surviving equal-radius pair."
-                      : "Signed right-minus-left outer ray delta, still measured relative to the chief ray."
-                  }
-                >
+                <div title={annular ? msg("coma.fanS.spanAnnulus") : msg("coma.fanS.span")}>
                   <AberrationValueDisplay
-                    label="OUTER DELTA"
+                    label={msg("coma.fan.span")}
+                    value={formatComaSpanUm(result.spanUm)}
+                    t={theme}
+                  />
+                </div>
+                <div title={annular ? msg("coma.fanS.deltaAnnulus") : msg("coma.fanS.delta")}>
+                  <AberrationValueDisplay
+                    label={msg("coma.fan.delta")}
                     value={result.signedOuterDeltaUm === null ? "—" : formatComaSpanUm(result.signedOuterDeltaUm)}
                     t={theme}
                   />
                 </div>
                 {result.evenOuterDeltaMm !== undefined ? (
-                  <div title="Mean intercept of the outermost surviving equal-radius pair relative to the annulus reference.">
+                  <div title={msg("coma.fan.evenTitle")}>
                     <AberrationValueDisplay
-                      label="EVEN OUTER DELTA"
+                      label={msg("coma.fan.even")}
                       value={result.evenOuterDeltaMm === null ? "—" : formatComaSpanUm(result.evenOuterDeltaMm * 1000)}
                       t={theme}
                     />
                   </div>
                 ) : null}
                 {result.outerPairPupilFraction !== undefined ? (
-                  <div title="Signed pupil coordinates of the pair, in fractions of the real stop radius.">
+                  <div title={msg("coma.fan.pairTitle")}>
                     <AberrationValueDisplay
-                      label="PUPIL PAIR"
+                      label={msg("coma.fan.pair")}
                       value={
                         result.outerPairPupilFraction === null ? "—" : `±${result.outerPairPupilFraction.toFixed(2)}`
                       }
@@ -112,9 +99,9 @@ export default function SagittalComaSection({
                     />
                   </div>
                 ) : null}
-                <AberrationValueDisplay label="FIELD" value={formatField(result)} t={theme} />
+                <AberrationValueDisplay label={msg("charts.field")} value={formatField(result)} t={theme} />
                 <AberrationValueDisplay
-                  label="VALID"
+                  label={msg("charts.valid")}
                   value={`${result.validSampleCount}/${result.sampleCount}`}
                   t={theme}
                 />
@@ -123,7 +110,7 @@ export default function SagittalComaSection({
             </>
           ) : (
             <div style={{ color: theme.muted, fontSize: 10, lineHeight: 1.5, transition: "color 0.3s" }}>
-              Unable to compute a usable sagittal ray-fan view for this lens state.
+              {msg("coma.fanS.unusable")}
             </div>
           )}
         </>
