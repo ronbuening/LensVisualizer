@@ -2,6 +2,20 @@ import type { Message } from "../../types.js";
 
 /** The MTF tab: controls, chart, tables, focus details and export buttons. */
 export const mtf = {
+  "mtf.sensor": "Sensor height",
+  "mtf.axis.sensor": "Sensor height (mm)",
+  "mtf.overSensor": "Simulated MTF versus sensor height",
+  "mtf.axisMark": "Lens axis",
+  "mtf.centerline": "Shift {shift} mm · Sensor centerline from top (−) through center (0) to bottom (+).",
+  "mtf.top": "Top",
+  "mtf.bottom": "Bottom",
+  "mtf.radius": "Axis distance (mm)",
+  "mtf.table.bySensor": "MTF by sensor height, sagittal / tangential — {values}",
+  "mtf.tilt": "MTF is unavailable while tilt is active. Set tilt to 0° to analyze shift.",
+  "mtf.physicalFocus":
+    "All fields share one focus plane. The signed chart runs from the top to the bottom of the sensor. Maps sample radii from the lens axis to the farthest frame corner.",
+  "mtf.extent":
+    "The modeled field ends at {edge} mm from the lens axis. The frame extends to {corner} mm along this scan.",
   "mtf.title": "Simulated MTF",
   "mtf.disclaimer":
     "Prescription estimate, not manufacturer MTF. Modeled rear cover/filter plates are included; any omitted sensor optics can substantially change these curves.",

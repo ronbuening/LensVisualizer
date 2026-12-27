@@ -20,6 +20,7 @@ export function mtfJobForRequest(request: AnalysisRequest, options: MtfRequestOp
     focusT: request.preparedGeometry.focusT,
     zoomT: request.preparedGeometry.zoomT,
     aberrationT: request.preparedGeometry.aberrationT,
+    ...(request.pose?.active && request.pose.movement.tiltDeg === 0 ? { shiftMm: request.pose.movement.shiftMm } : {}),
     options: {
       ...options,
       pupilSemiDiameterMm: request.aperture.entrancePupilSemiDiameterMm,
@@ -33,6 +34,8 @@ export interface MtfJob {
   focusT: number;
   zoomT: number;
   aberrationT: number;
+  /** Pure transverse translation, serialized separately from the immutable optical state. */
+  shiftMm?: number;
   options: MtfOptions;
   /** Restrict a zoom station's fields after its modeled edge is known on the worker. */
   sweep?: { candidates: readonly number[]; field: "overview" | number };

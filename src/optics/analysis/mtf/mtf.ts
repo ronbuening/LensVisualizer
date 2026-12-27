@@ -121,6 +121,7 @@ interface MtfJobContext {
 export function emptyMtfField(fraction: number, target?: MtfFieldTarget): MtfFieldResult {
   return {
     fieldFraction: fraction,
+    ...(target?.sensorHeightMm !== undefined ? { sensorHeightMm: target.sensorHeightMm } : {}),
     targetImageHeightMm: target?.targetImageHeightMm ?? null,
     fieldAngleDeg: target?.fieldAngleDeg ?? null,
     imageHeightMm: null,
@@ -860,7 +861,7 @@ function outsideModelNote(state: PreparedGeometry, geometry: MtfFieldGeometry): 
 }
 
 /**
- * Field axis of a request without tracing its pupils, for charts and audits. Past the chief ray's own clip each probe
+ * Field axis for charts and audits. Physical frame requests first resolve the axial focus. Past the chief ray's own clip each probe
  * of the edge runs the coarse footprint scan.
  *
  * @param request - prepared geometry and current physical aperture
@@ -872,17 +873,78 @@ export function resolveMtfGeometry(request: AnalysisRequest, settings: MtfReques
   const options = resolveMtfOptions(request, settings);
   const support = assessMtfSupport(request, settings);
   if (!support.available) return null;
-  return resolveMtfFieldGeometry(
+  const context = mtfContext(state, options, support, options.frequenciesPerMm ?? MTF_FREQUENCIES);
+  if (support.shiftedSensor || support.fieldMap) {
+    const focus = focusForFields(context, resolveAxialBeam(context));
+    while (!focus.next().done) {
+      /* drain the focus search */
+    }
+  }
+  return fieldAxis(context).geometry;
+}
+
+function mtfContext(
+  state: PreparedGeometry,
+  options: MtfOptions,
+  support: MtfSupport,
+  frequencies: readonly number[],
+): MtfJobContext {
+  const cap = options.maxGridSize ?? MTF_DEFAULT_GRID_CAP;
+  return {
     state,
-    mtfModeledHalfField(state),
-    mtfChiefHeight(state, options, support),
-    mtfUsesDesignReference(state)
-      ? undefined
-      : {
-          reference: mtfChiefHeight(state, options, support, false),
-          beam: mtfBeamHeight(state, options, support),
-        },
-  );
+    options,
+    support,
+    frequencies: [...frequencies],
+    ladder: MTF_GRID_LADDER.filter((size) => size <= cap),
+    imagePlaneZ: state.imgZ,
+    achromaticStopAim: state.traceGeometry.traversal.kind === "generalized" && mtfStopAimIsAchromatic(state),
+  };
+}
+
+function* focusForFields(
+  context: MtfJobContext,
+  axial: MtfAxialBeam | null,
+  cache?: MtfJobCache,
+): Generator<MtfProgress, MtfFocus> {
+  const { support, state } = context;
+  yield { phase: { kind: "focus", lineIndex: 0, lineCount: support.spectralLines.length } };
+  let focus = cache?.focus;
+  if (!focus) {
+    const steps = resolveMtfFocus(context, axial);
+    let next = steps.next();
+    while (!next.done) {
+      yield { phase: next.value };
+      next = steps.next();
+    }
+    focus = next.value;
+    if (cache) cache.focus = focus;
+  }
+  context.imagePlaneZ = state.imgZ + focus.appliedShiftMm;
+  return focus;
+}
+
+function fieldAxis(context: MtfJobContext, cache?: MtfJobCache) {
+  const { state, options, support, imagePlaneZ } = context;
+  // Heights past the chief's own clip are placed by the chief traced through every surface.
+  const referenceHeight = mtfChiefHeight(state, options, support, false, imagePlaneZ);
+  // The field axis does not depend on the field list, so a cached job already holds it.
+  const geometry =
+    cache?.geometry !== undefined
+      ? cache.geometry
+      : resolveMtfFieldGeometry(
+          state,
+          mtfModeledHalfField(state),
+          mtfChiefHeight(state, options, support, true, imagePlaneZ),
+          mtfUsesDesignReference(state)
+            ? undefined
+            : {
+                reference: referenceHeight,
+                beam: mtfBeamHeight(state, options, support, imagePlaneZ),
+              },
+          support,
+        );
+  if (cache) cache.geometry = geometry;
+  return { geometry, referenceHeight };
 }
 
 /**
@@ -902,7 +964,16 @@ export function* computeMtfSteps(
   const options = resolveMtfOptions(request, settings);
   const support = assessMtfSupport(request, settings);
   const frequencies = [...(options.frequenciesPerMm ?? MTF_FREQUENCIES)];
-  const fractions = options.fieldFractions ?? MTF_FIELDS;
+  const fractions =
+    options.fieldFractions ??
+    (support.shiftedSensor
+      ? [
+          ...MTF_FIELDS.slice(1)
+            .reverse()
+            .map((f) => -f),
+          ...MTF_FIELDS,
+        ]
+      : MTF_FIELDS);
   const result: MtfResult = {
     method: options.method,
     spectrum: options.spectrum,
@@ -925,43 +996,23 @@ export function* computeMtfSteps(
         distanceReference: support.conjugate.distanceReference,
       }
     : { kind: "infinity" };
-  const cap = options.maxGridSize ?? MTF_DEFAULT_GRID_CAP;
-  const context: MtfJobContext = {
-    state,
-    options,
-    support,
-    frequencies,
-    ladder: MTF_GRID_LADDER.filter((size) => size <= cap),
-    imagePlaneZ: state.imgZ,
-    achromaticStopAim: state.traceGeometry.traversal.kind === "generalized" && mtfStopAimIsAchromatic(state),
-  };
-  // Heights past the chief's own clip are placed by the chief traced through every surface.
-  const referenceHeight = mtfChiefHeight(state, options, support, false);
-  // The field axis does not depend on the field list, so a cached job already holds it.
-  const geometry =
-    cache?.geometry !== undefined
-      ? cache.geometry
-      : resolveMtfFieldGeometry(
-          state,
-          mtfModeledHalfField(state),
-          mtfChiefHeight(state, options, support),
-          mtfUsesDesignReference(state)
-            ? undefined
-            : {
-                reference: referenceHeight,
-                beam: mtfBeamHeight(state, options, support),
-              },
-        );
-  if (cache) cache.geometry = geometry;
+  const context = mtfContext(state, options, support, frequencies);
+  const physical = support.shiftedSensor || support.fieldMap;
+  // On a physical frame, position the chief on the actual selected plane, including any refocus.
+  const axial = cache?.focus && cache.axial ? null : resolveAxialBeam(context);
+  if (physical) result.focus = yield* focusForFields(context, axial, cache);
+  const { geometry, referenceHeight } = fieldAxis(context, cache);
   result.geometry = geometry;
   yield { phase: { kind: "geometry" } };
   if (!geometry) {
-    result.fields = fractions.map((fraction) =>
-      markUnavailable(emptyMtfField(fraction), "chief-ray-failed", [noImageReferenceNote(state)]),
-    );
+    result.fields = fractions.map((fraction) => {
+      const field = emptyMtfField(fraction);
+      if (support.shiftedSensor) field.sensorHeightMm = fraction * support.shiftedSensor.halfHeightMm;
+      return markUnavailable(field, "chief-ray-failed", [noImageReferenceNote(state)]);
+    });
     return result;
   }
-  const targets = resolveMtfFieldTargets(state, geometry, fractions, referenceHeight, !support.conjugate);
+  const targets = resolveMtfFieldTargets(state, geometry, fractions, referenceHeight, support);
   result.fields = targets.map((target) =>
     target.outsideModel
       ? markUnavailable(emptyMtfField(target.fraction, target), "outside-modeled-field", [
@@ -969,22 +1020,7 @@ export function* computeMtfSteps(
         ])
       : emptyMtfField(target.fraction, target),
   );
-  yield { phase: { kind: "focus", lineIndex: 0, lineCount: support.spectralLines.length } };
-  // Every field shares one image plane, so the axial focus search runs before any field.
-  const axial = cache?.focus && cache.axial ? null : resolveAxialBeam(context);
-  if (cache?.focus) {
-    result.focus = cache.focus;
-  } else {
-    const steps = resolveMtfFocus(context, axial);
-    let next = steps.next();
-    while (!next.done) {
-      yield { phase: next.value };
-      next = steps.next();
-    }
-    result.focus = next.value;
-    if (cache) cache.focus = result.focus;
-  }
-  context.imagePlaneZ = state.imgZ + result.focus.appliedShiftMm;
+  result.focus ??= yield* focusForFields(context, axial, cache);
   yield { phase: { kind: "aperture" } };
   const readout = cache?.axial ?? resolveMtfAxialReadout(request, context, axial);
   Object.assign(result, readout);

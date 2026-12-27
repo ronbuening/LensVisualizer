@@ -29,8 +29,14 @@ export function mtfCsv(
     diffractionLimit && result.method === "diffraction"
       ? [{ result, prefix: "" }, ...(comparison ? [{ result: comparison, prefix: comparisonPrefix }] : [])]
       : [];
+  const sensor = result.support.shiftedSensor;
+  const map = result.support.fieldMap;
   const header = [
-    "Image height (mm)",
+    ...(map
+      ? ["Frame width (mm)", "Frame height (mm)", "Shift (mm)", "Axis distance (mm)"]
+      : sensor
+        ? ["Shift (mm)", "Sensor height (mm)", "Axis distance (mm)"]
+        : ["Image height (mm)"]),
     "Field (%)",
     ...columns.flatMap((f) => [`${f} lp/mm sagittal`, `${f} lp/mm tangential`]),
     "Status",
@@ -84,6 +90,11 @@ export function mtfCsv(
         ]
       : [];
     return [
+      ...(map
+        ? [map.widthMm, map.heightMm, map.shiftMm]
+        : sensor
+          ? [sensor.shiftMm.toFixed(3), field.sensorHeightMm?.toFixed(3) ?? ""]
+          : []),
       height !== null ? height.toFixed(3) : "",
       (field.fieldFraction * 100).toFixed(0),
       ...values,

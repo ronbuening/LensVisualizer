@@ -2,6 +2,21 @@ import type { TranslationOf } from "../../types.js";
 import type { mtf as source } from "../en/mtf.js";
 
 export const mtf = {
+  "mtf.sensor": "Sensorhöhe",
+  "mtf.axis.sensor": "Sensorhöhe (mm)",
+  "mtf.overSensor": "Simulierte MTF über der Sensorhöhe",
+  "mtf.axisMark": "Optische Achse",
+  "mtf.centerline": "Shift {shift} mm · Sensormittellinie von oben (−) über die Mitte (0) nach unten (+).",
+  "mtf.top": "Oben",
+  "mtf.bottom": "Unten",
+  "mtf.radius": "Achsabstand (mm)",
+  "mtf.table.bySensor": "MTF nach Sensorhöhe, sagittal / tangential — {values}",
+  "mtf.tilt":
+    "Bei aktiver Verschwenkung ist keine MTF verfügbar. Für die Shift-Analyse die Verschwenkung auf 0° setzen.",
+  "mtf.physicalFocus":
+    "Alle Felder haben eine gemeinsame Fokusebene. Das Diagramm verläuft von oben nach unten über den Sensor. Karten verwenden Radien von der optischen Achse bis zur entferntesten Bildecke.",
+  "mtf.extent":
+    "Das modellierte Feld endet {edge} mm von der optischen Achse entfernt. Der Bildrand liegt entlang dieser Messung bei {corner} mm.",
   "mtf.title": "Simulierte MTF",
   "mtf.disclaimer":
     "Schätzung aus den Konstruktionsdaten, keine MTF des Herstellers. Modellierte Deckglas- und Filterplatten hinter dem Objektiv sind berücksichtigt; nicht erfasste Optik vor dem Sensor kann diese Kurven erheblich verändern.",

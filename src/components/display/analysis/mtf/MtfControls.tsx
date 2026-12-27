@@ -37,6 +37,13 @@ interface MtfControlsProps {
   comparisonFNumber: MtfComparisonFNumber;
   result?: MtfResult | null;
   isZoom?: boolean;
+  shifted?: boolean;
+  map?: {
+    active: boolean;
+    open: () => void;
+    frequency: MtfChartFrequency;
+    select: (frequency: MtfChartFrequency) => void;
+  };
 }
 
 const METHODS: ReadonlyArray<[MtfMethod, string]> = [
@@ -99,12 +106,14 @@ export default function MtfControls({
   comparisonFNumber,
   result = null,
   isZoom = false,
+  shifted = false,
+  map,
 }: MtfControlsProps) {
   const view = preferences.view;
   const isSweep = view === "aperture" || view === "zoom";
   const comparisonAvailable = comparisonFNumbers.includes(comparisonFNumber);
   const views: ReadonlyArray<[MtfChartView, string]> = [
-    ["field", msg("mtf.chart.field")],
+    ["field", msg(shifted ? "mtf.sensor" : "mtf.chart.field")],
     ["frequency", msg("mtf.chart.frequency")],
     ...(preferences.advanced ? [["aperture", msg("mtf.chart.aperture")] as [MtfChartView, string]] : []),
     ...(preferences.advanced && isZoom ? [["zoom", msg("mtf.chart.zoom")] as [MtfChartView, string]] : []),
@@ -197,14 +206,19 @@ export default function MtfControls({
             <Toggle
               key={choice}
               t={t}
-              active={view === choice}
-              last={i === 1 || i === views.length - 1}
+              active={!map?.active && view === choice}
+              last={i === 1 || (!map && i === views.length - 1)}
               separator={choice === "aperture"}
               onClick={() => onChange({ view: choice })}
             >
               {text}
             </Toggle>
           ))}
+          {map && (
+            <Toggle t={t} active={map.active} last onClick={map.open}>
+              {msg("fieldMap.title")}
+            </Toggle>
+          )}
         </ToggleGroup>
         <ToggleGroup label={msg("mtf.fieldStep")} t={t}>
           {MTF_FIELD_STEPS.map((step, i) => (
@@ -252,7 +266,8 @@ export default function MtfControls({
                     field.fieldFraction,
                     msg("mtf.fieldsAt", {
                       percent: (field.fieldFraction * 100).toFixed(0),
-                      height: (field.imageHeightMm ?? field.targetImageHeightMm)?.toFixed(2) ?? "—",
+                      height:
+                        (field.sensorHeightMm ?? field.imageHeightMm ?? field.targetImageHeightMm)?.toFixed(2) ?? "—",
                     }),
                   ]),
               ]}
@@ -340,9 +355,9 @@ export default function MtfControls({
               <Toggle
                 key={frequency}
                 t={t}
-                active={preferences.frequencies.includes(frequency)}
+                active={map?.active ? map.frequency === frequency : preferences.frequencies.includes(frequency)}
                 last={i === MTF_CHART_FREQUENCIES.length - 1}
-                onClick={() => toggleFrequency(frequency)}
+                onClick={() => (map?.active ? map.select(frequency) : toggleFrequency(frequency))}
               >
                 {frequency}
               </Toggle>

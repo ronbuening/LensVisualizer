@@ -347,6 +347,8 @@ describe("analysis computation context", () => {
     expect(shifted.perspectiveTraceContext).toBe(shiftedTrace);
     expect(shifted.perspectiveCacheKey).toBe(shiftedTrace.cacheKey);
     expect(new Set([centered.cacheKey, shifted.cacheKey, tilted.cacheKey]).size).toBe(3);
+    expect(shifted.sectionAvailability("mtf")).toMatchObject({ available: true, mode: "perspective" });
+    expect(tilted.sectionAvailability("mtf").available).toBe(false);
     expect(shifted.sectionAvailability("summary")).toMatchObject({ available: true, mode: "intrinsic" });
     expect(shifted.sectionAvailability("spherical-aberration")).toMatchObject({ available: true, mode: "intrinsic" });
     expect(shifted.sectionAvailability("distortion")).toMatchObject({ available: true, mode: "perspective" });

@@ -140,6 +140,18 @@ export function buildMtfExportContext(input: MtfExportInput): MtfExportContext {
     lens_name: lens.source.name,
     lens_key: lens.source.key,
     source: facts.source.join("; ") || "not recorded",
+    ...(result.support.shiftedSensor
+      ? {
+          lens_shift_mm: String(result.support.shiftedSensor.shiftMm),
+          sensor_half_height_mm: String(result.support.shiftedSensor.halfHeightMm),
+        }
+      : {}),
+    ...(result.support.fieldMap
+      ? {
+          lens_shift_mm: String(result.support.fieldMap.shiftMm),
+          frame_mm: `${result.support.fieldMap.widthMm} x ${result.support.fieldMap.heightMm}`,
+        }
+      : {}),
     ...(lens.sensorStackSimulation ? { sensor_glass: simulatedGlass(lens.sensorStackSimulation) } : {}),
     station: `${input.focalLengthMm} mm; ${stationDistance}; zoom ${input.zoomT}; focus ${input.focusT}`,
     aperture: [
@@ -190,7 +202,11 @@ export function buildMtfExportContext(input: MtfExportInput): MtfExportContext {
         : preferences.view === "aperture"
           ? "aperture"
           : preferences.view === "field"
-            ? "image height"
+            ? result.support.fieldMap
+              ? "field map"
+              : result.support.shiftedSensor
+                ? "sensor height"
+                : "image height"
             : "spatial frequency",
     ...(preferences.view === "aperture"
       ? {
@@ -297,9 +313,11 @@ function captionStation(input: MtfExportInput, facts: ReturnType<typeof exportFa
           distance: conjugate.objectDistanceMm.toFixed(1),
         })
       : msg(!isFiniteOnlyFocus(input.lens) && input.focusT === 0 ? "mtfImage.infinity" : "mtfImage.noDistance"),
-    ...(input.result.geometry
-      ? [msg("mtfImage.referenceHeight", { height: input.result.geometry.referenceHeightMm.toFixed(2) })]
-      : []),
+    ...(input.result.support.shiftedSensor
+      ? [msg("mtf.centerline", { shift: String(input.result.support.shiftedSensor.shiftMm) })]
+      : input.result.geometry
+        ? [msg("mtfImage.referenceHeight", { height: input.result.geometry.referenceHeightMm.toFixed(2) })]
+        : []),
   ];
 }
 

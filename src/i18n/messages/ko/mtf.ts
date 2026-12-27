@@ -2,6 +2,19 @@ import type { TranslationOf } from "../../types.js";
 import type { mtf as source } from "../en/mtf.js";
 
 export const mtf = {
+  "mtf.sensor": "센서 높이",
+  "mtf.axis.sensor": "센서 높이 (mm)",
+  "mtf.overSensor": "센서 높이에 따른 시뮬레이션 MTF",
+  "mtf.axisMark": "광축",
+  "mtf.centerline": "시프트 {shift} mm · 센서 중심선을 따라 위쪽(−)에서 중앙(0)을 거쳐 아래쪽(+)까지 측정합니다.",
+  "mtf.top": "위쪽",
+  "mtf.bottom": "아래쪽",
+  "mtf.radius": "광축 거리 (mm)",
+  "mtf.table.bySensor": "센서 높이별 MTF, 새지털 / 탄젠셜 — {values}",
+  "mtf.tilt": "틸트 중에는 MTF를 사용할 수 없습니다. 시프트를 분석하려면 틸트를 0°로 설정하세요.",
+  "mtf.physicalFocus":
+    "모든 지점에서 동일한 초점면을 사용합니다. 부호가 있는 차트는 센서 위쪽에서 아래쪽까지 표시합니다. 지도는 광축에서 가장 먼 모서리까지의 반경을 사용합니다.",
+  "mtf.extent": "모델의 범위는 광축에서 {edge} mm까지입니다. 이 측정에서 프레임은 {corner} mm까지 이어집니다.",
   "mtf.title": "MTF 시뮬레이션",
   "mtf.disclaimer":
     "렌즈 데이터로 계산한 추정값이며, 제조사가 발표한 MTF가 아닙니다. 모델링한 뒤쪽 커버 유리와 필터는 계산에 포함됩니다. 데이터에 빠진 센서 앞 광학 부재가 있으면 곡선이 크게 달라질 수 있습니다.",
