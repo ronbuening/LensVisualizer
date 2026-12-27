@@ -7,8 +7,24 @@ import type {
   MtfFocusMode,
   MtfResult,
   MtfSweepSample,
+  MtfTargetPlane,
+  MtfTilt,
 } from "../../../../types/mtf.js";
 import { msg, PAGE_WORDS, type Words } from "../../../../i18n/viewerMsg.js";
+
+/** The same target identification appears above the chart and in its image export. */
+export function mtfTiltLabel(tilt: MtfTilt): string {
+  return msg("mtf.target.header", {
+    tilt: tilt.tiltDeg,
+    target: msg(tilt.mode === "scheimpflug" ? "mtf.target.scheimpflug" : "mtf.target.parallel"),
+  });
+}
+
+export function mtfTargetLabel(target: MtfTargetPlane): string {
+  if (target.kind === "infinity") return msg("mtf.conjugate.atInfinity");
+  if (target.kind === "unavailable") return msg("mtf.target.undefined");
+  return msg("mtf.target.plane", { angle: target.angleDeg.toFixed(2), distance: target.distanceMm.toFixed(1) });
+}
 
 /** Numerical status of a field, or of one point of a sweep. */
 export const MTF_STATUS_LABEL = {

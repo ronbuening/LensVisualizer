@@ -490,8 +490,59 @@ describe("MTF tab", () => {
     const worker = vi.fn();
     vi.stubGlobal("Worker", worker);
     render(<MtfTab L={L} t={mockTheme} preparedState={state} currentEPSD={1} currentPhysStopSD={1} movementActive />);
-    expect(screen.getByRole("status").textContent).toContain("known lens position with zero tilt");
+    expect(screen.getByRole("status").textContent).toContain("known lens position");
     expect(worker).not.toHaveBeenCalled();
+  });
+  it("switches tilted targets without mixing results or overwriting the preferred method", async () => {
+    const lens = build({ ...constructionFixtureData(focusedL), imageFormat: "135-full-frame" });
+    const target = prepareRuntimeState(lens, 0, 0);
+    const { calls } = stubWorker({
+      resultForJob: ({ options, perspective }) => {
+        const [request, settings] = mtfInputs(target, { ...options, maxGridSize: 32 });
+        if (!perspective) return computeMtf(request, settings);
+        const trace = createPerspectiveTraceContext({ preparedState: target, ...perspective });
+        return computeMtf({ ...request, pose: trace.pose, perspectiveTraceContext: trace }, settings);
+      },
+    });
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
+    localStorage.setItem(MTF_PREFERENCES_KEY, JSON.stringify({ spectrum: "reference", method: "diffraction" }));
+    const analysisContext = createAnalysisComputationContext({
+      preparedState: target,
+      dynamicEFL: 0,
+      currentEPSD: 1,
+      currentPhysStopSD: 1,
+      perspectiveTraceContext: createPerspectiveTraceContext({
+        preparedState: target,
+        movement: { shiftMm: 0, tiltDeg: 3 },
+        tiltPivot: { frame: "camera", basis: "rear-vertex-fallback", zOffsetFromImagePlaneMm: -30 },
+      }),
+    });
+    const props = { L: lens, t: mockTheme, preparedState: target, currentEPSD: 1, currentPhysStopSD: 1 };
+    const { rerender } = render(<MtfTab {...props} analysisContext={analysisContext} />);
+    await screen.findByRole("figure", { name: /sensor height/ });
+    const selector = screen.getByRole("combobox", { name: "Target plane" }) as HTMLSelectElement;
+    expect(selector.value).toBe("sensor-parallel");
+    expect(calls.jobs[0].perspective?.movement).toEqual({ shiftMm: 0, tiltDeg: 3 });
+    expect(calls.jobs[0].options).toMatchObject({ targetMode: "sensor-parallel", method: "geometric" });
+    expect(screen.queryByRole("button", { name: "Field map" })).toBeNull();
+    fireEvent.change(selector, { target: { value: "scheimpflug" } });
+    expect(screen.queryByRole("figure")).toBeNull();
+    await screen.findByRole("figure", { name: /sensor height/ });
+    expect(calls.jobs.at(-1)?.options.targetMode).toBe("scheimpflug");
+    expect(screen.getAllByText(/Perpendicular distance from the original sensor center/).length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole("button", { name: "Copy CSV" }));
+    await screen.findByText("Copied");
+    expect(writeText.mock.calls[0][0]).toContain("Target mode,Target geometry,Target angle (deg)");
+    expect(writeText.mock.calls[0][0]).toContain(",scheimpflug,plane,");
+    expect(JSON.parse(localStorage.getItem(MTF_PREFERENCES_KEY)!)).toMatchObject({
+      method: "diffraction",
+      targetMode: "scheimpflug",
+    });
+    rerender(<MtfTab {...props} />);
+    expect(screen.queryByRole("combobox", { name: "Target plane" })).toBeNull();
+    expect((screen.getByRole("combobox", { name: "MTF method" }) as HTMLSelectElement).value).toBe("diffraction");
+    await screen.findByRole("figure");
   });
   it("sends signed sensor samples and shows the shifted axis, export and frequency cuts", async () => {
     const lens = build({ ...constructionFixtureData(focusedL), imageFormat: "135-full-frame" });
@@ -3224,9 +3275,7 @@ describe("MTF aperture sweeps", () => {
         movementActive
       />,
     );
-    expect(
-      screen.getByText("MTF needs a known lens position with zero tilt.", { selector: '[role="status"]' }),
-    ).toBeTruthy();
+    expect(screen.getByText("MTF needs a known lens position.", { selector: '[role="status"]' })).toBeTruthy();
     expect(screen.queryByText(/Aperture sweep: waiting/)).toBeNull();
     expect(calls.compute).toBe(0);
   });

@@ -43,15 +43,20 @@ export default function MtfTab({ t, ...input }: MtfTabProps) {
         diffractionUnavailable={model.diffractionUnavailable}
         folded={input.L.isFoldedOptics}
         shifted={!!model.support.shiftedSensor || !!model.support.fieldMap?.shiftMm}
-        map={{
-          active: map,
-          frequency,
-          select: setFrequency,
-          open: () => {
-            setFieldMap(true);
-            if (model.view !== "field") model.updatePreferences({ view: "field" });
-          },
-        }}
+        tilted={!!model.support.tilt}
+        map={
+          model.support.tilt
+            ? undefined
+            : {
+                active: map,
+                frequency,
+                select: setFrequency,
+                open: () => {
+                  setFieldMap(true);
+                  if (model.view !== "field") model.updatePreferences({ view: "field" });
+                },
+              }
+        }
         onChange={(patch) => {
           if (patch.view) setFieldMap(false);
           model.updatePreferences(patch);

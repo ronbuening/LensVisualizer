@@ -2,6 +2,28 @@
 import { mtfLimitValue, mtfValueVisible } from "./mtfPresentation.js";
 import type { MtfResult } from "../../../../types/mtf.js";
 
+export const TILT_COLUMNS = [
+  "Tilt (deg)",
+  "Axis height (mm)",
+  "Target mode",
+  "Target geometry",
+  "Target angle (deg)",
+  "Perpendicular distance from original sensor center (mm)",
+];
+
+/** A refocused overlay or sweep station may have a different predicted plane. */
+export function mtfTiltCells(result?: MtfResult | null) {
+  const target = result?.tiltedScan?.target;
+  return [
+    result?.support.tilt?.tiltDeg ?? "",
+    result?.tiltedScan?.axisHeightMm ?? "",
+    result?.support.tilt?.mode ?? "",
+    target?.kind ?? "",
+    target?.kind === "plane" ? target.angleDeg : "",
+    target?.kind === "plane" ? target.distanceMm : "",
+  ];
+}
+
 /**
  * CSV of sagittal and tangential MTF per field at the displayed frequencies.
  *
@@ -32,6 +54,8 @@ export function mtfCsv(
   const sensor = result.support.shiftedSensor;
   const map = result.support.fieldMap;
   const header = [
+    ...(result.support.tilt ? TILT_COLUMNS : []),
+    ...(comparison?.support.tilt ? TILT_COLUMNS.map((col) => comparisonPrefix + col) : []),
     ...(map
       ? ["Frame width (mm)", "Frame height (mm)", "Shift (mm)", "Axis distance (mm)"]
       : sensor
@@ -90,6 +114,8 @@ export function mtfCsv(
         ]
       : [];
     return [
+      ...(result.support.tilt ? mtfTiltCells(result) : []),
+      ...(comparison?.support.tilt ? mtfTiltCells(comparison) : []),
       ...(map
         ? [map.widthMm, map.heightMm, map.shiftMm]
         : sensor

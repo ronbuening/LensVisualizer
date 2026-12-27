@@ -126,7 +126,8 @@ export function useMtfChartRequest(
     () => resolveMtfSpectrum(preparedState, preferences.spectrum, preferences.wavelengthNm),
     [preparedState, preferences.spectrum, preferences.wavelengthNm],
   );
-  const resolved = resolveMtfMethod(preparedState, preferences.method);
+  const tilted = !!request.pose?.movement.tiltDeg;
+  const resolved = resolveMtfMethod(preparedState, preferences.method, tilted);
   const diffractionUnavailable = comparisonDiffractionUnavailable ?? resolved.diffractionUnavailable;
   const method = diffractionUnavailable ? "geometric" : resolved.method;
   const options: MtfRequestOptions = useMemo(
@@ -135,6 +136,7 @@ export function useMtfChartRequest(
       ...(spectrum.spectrum === "single"
         ? { spectrum: "single" as const, wavelengthNm: preferences.wavelengthNm }
         : { spectrum: spectrum.spectrum }),
+      ...(tilted ? { targetMode: preferences.targetMode } : {}),
       focus: preferences.focus,
       maxGridSize: preferences.maxGridSize,
       ...(fieldMap ? { fieldMap: true } : {}),
@@ -143,6 +145,8 @@ export function useMtfChartRequest(
     }),
     [
       method,
+      tilted,
+      preferences.targetMode,
       preferences.focus,
       preferences.maxGridSize,
       preferences.fieldStepPercent,
@@ -198,7 +202,7 @@ export default function useMtfTabModel({
     {
       movementActive,
       comparisonDiffractionUnavailable: shared?.diffractionUnavailable,
-      fieldMap: fieldMap && view === "field",
+      fieldMap: fieldMap && view === "field" && !request.pose?.movement.tiltDeg,
     },
   );
   const comparisonFNumbers = shared?.comparisonFNumbers ?? mtfComparisonFNumbers(fNumber, L, preparedState.zoomT);
@@ -232,9 +236,13 @@ export default function useMtfTabModel({
   const { result, stale, running, error, phase } = useMtfComputation(L, job, options);
   // Never place a stale centerline or map on the current sensor frame.
   const matchesFrame = (data: MtfResult | null) =>
+    data?.support.tilt?.mode === support.tilt?.mode &&
+    data?.support.tilt?.tiltDeg === support.tilt?.tiltDeg &&
+    data?.support.tilt?.pivotOffsetMm === support.tilt?.pivotOffsetMm &&
     data?.support.shiftedSensor?.shiftMm === support.shiftedSensor?.shiftMm &&
     data?.support.fieldMap?.shiftMm === support.fieldMap?.shiftMm;
-  const mainShown = support.available && matchesFrame(result) && !(support.fieldMap && stale) ? result : null;
+  const mainShown =
+    support.available && matchesFrame(result) && !((support.fieldMap || support.tilt) && stale) ? result : null;
   const dataLimitations = useMemo(
     () =>
       assessMtfDataLimitations(preparedState, {

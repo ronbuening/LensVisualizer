@@ -11,7 +11,17 @@ export const mtf = {
   "mtf.bottom": "下端",
   "mtf.radius": "光軸からの距離 (mm)",
   "mtf.table.bySensor": "センサー高別のMTF、サジタル / タンジェンシャル — {values}",
-  "mtf.tilt": "ティルト中はMTFを表示できません。シフトを解析するにはティルトを0°にしてください。",
+  "mtf.tilt": "ティルト時は幾何光学的MTFのみ使用できます。回折補正や像面マップを使うにはティルトを0°にしてください。",
+  "mtf.target.label": "被写体面",
+  "mtf.target.parallel": "センサーに平行",
+  "mtf.target.scheimpflug": "シャインプルーフの法則に準拠",
+  "mtf.target.help":
+    "センサーに平行な面では、資料に記載された距離または無限遠に被写体を置きます。シャインプルーフでは近軸光学で予測した合焦面を使います。どちらも画面全体で共通の像面を使います。",
+  "mtf.target.header": "ティルト {tilt}° · {target}",
+  "mtf.target.plane": "センサーに対する被写体面の角度 {angle}° · 元のセンサー中心からの垂直距離 {distance} mm",
+  "mtf.target.coincide": "ティルトが0°のとき、両方の被写体面は一致します。",
+  "mtf.target.unreachable": "一部のセンサー高さでは、この面に実物体を置けないため測定点を省略しています。",
+  "mtf.target.undefined": "予測した被写体面を確定できません。「センサーに平行」をお試しください。",
   "mtf.physicalFocus":
     "すべての像高で同じ焦点面を使用します。符号付きグラフはセンサー上端から下端まで、マップは光軸から最も遠い隅までを測定します。",
   "mtf.extent": "モデルの範囲は光軸から{edge} mmまでです。この測定では画面が{corner} mmまで広がります。",

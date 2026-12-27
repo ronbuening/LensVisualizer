@@ -166,7 +166,7 @@ export default function MtfChart({
   const ownMaxX = ownDomain?.max ?? 1;
   const minX = isSweep ? 0 : (domain?.min ?? ownDomain?.min ?? 0);
   const sensor = view === "field" ? result.support.shiftedSensor : undefined;
-  const axis = -(sensor?.shiftMm ?? 0);
+  const axis = result.tiltedScan?.axisHeightMm ?? -(sensor?.shiftMm ?? 0);
   const maxX = isSweep ? ownMaxX : (domain?.max ?? ownMaxX);
   const sweepDomain = isSweep ? (domain ?? ownDomain) : null;
   const apertureStart = sweepDomain?.min ?? 1;

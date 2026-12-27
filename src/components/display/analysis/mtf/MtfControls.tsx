@@ -27,6 +27,7 @@ interface MtfControlsProps {
   /** Effective settings from resolveMtfPreferences, including lens-specific view fallback. */
   preferences: MtfPreferences;
   method: MtfMethod;
+  tilted?: boolean;
   diffractionUnavailable?: MtfNote | null;
   folded?: boolean | "mixed";
   onChange: (patch: Partial<MtfPreferences>) => void;
@@ -98,6 +99,7 @@ export default function MtfControls({
   t,
   preferences,
   method,
+  tilted,
   diffractionUnavailable,
   folded = false,
   onChange,
@@ -160,6 +162,21 @@ export default function MtfControls({
           options={FOCUS}
           onChange={(focus) => onChange({ focus })}
         />
+        {tilted ? (
+          <Select<MtfPreferences["targetMode"]>
+            t={t}
+            label={msg("mtf.target.label")}
+            help={msg("mtf.target.help")}
+            touchHelp={touchHelp}
+            style={selectStyle}
+            value={preferences.targetMode}
+            options={[
+              ["sensor-parallel", msg("mtf.target.parallel")],
+              ["scheimpflug", msg("mtf.target.scheimpflug")],
+            ]}
+            onChange={(targetMode) => onChange({ targetMode })}
+          />
+        ) : null}
         <Select
           t={t}
           label={msg("mtf.sampling")}

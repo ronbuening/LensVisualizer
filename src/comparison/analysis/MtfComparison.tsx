@@ -52,6 +52,7 @@ interface LinkedCrosshair {
 }
 
 /** Why neither lens is charted with diffraction when only one of them could be. */
+const TILT_GEOMETRIC: MtfNote = { code: "tilt-diffraction" };
 const BOTH_GEOMETRIC: MtfNote = { code: "both-geometric" };
 
 export default function MtfComparison({ a, b, t, presentation }: ComparisonTabProps) {
@@ -61,9 +62,14 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
   const fNumberB = b.session.renderer.inputs.fNumber;
   const stateA = a.session.renderer.preparedState;
   const stateB = b.session.renderer.preparedState;
-  const diffractionUnavailable =
-    resolveMtfMethod(stateA, "diffraction").diffractionUnavailable ||
-    resolveMtfMethod(stateB, "diffraction").diffractionUnavailable
+  const tilted = !!(
+    a.session.renderer.analysisContext?.request.pose?.movement.tiltDeg ||
+    b.session.renderer.analysisContext?.request.pose?.movement.tiltDeg
+  );
+  const diffractionUnavailable = tilted
+    ? TILT_GEOMETRIC
+    : resolveMtfMethod(stateA, "diffraction").diffractionUnavailable ||
+      resolveMtfMethod(stateB, "diffraction").diffractionUnavailable
       ? BOTH_GEOMETRIC
       : null;
   const shared = useMemo(
@@ -248,6 +254,7 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
           ) : null}
           <MtfControls
             t={t}
+            tilted={tilted}
             shifted={shifted}
             preferences={modelA.preferences}
             method={modelA.options.method ?? modelA.preferences.method}

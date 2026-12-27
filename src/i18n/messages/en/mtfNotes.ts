@@ -56,7 +56,7 @@ export const mtfNotes = {
     "MTF requires a forward-facing image plane; the image-space direction-cosine model assumes a positive axial normal.",
   "mtfNotes.physicalFrame":
     "MTF field maps and shifted scans require a known frame size, a flat sensor perpendicular to the optical axis and a rotationally symmetric refractive lens.",
-  "mtfNotes.movement": "MTF needs a known lens position with zero tilt.",
+  "mtfNotes.movement": "MTF needs a known lens position.",
   "mtfNotes.foldedDiffraction":
     "Diffraction-corrected MTF is unavailable here. The sheared-ray estimator reads phase from landings along the shear, which gives incorrect phase across a central obstruction. The estimator still needs validation on folded paths and optical-path capture through reflections.",
   "mtfNotes.obstructedDiffraction":

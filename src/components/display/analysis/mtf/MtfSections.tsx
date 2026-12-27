@@ -22,7 +22,14 @@ import { publishedFocusStations, publishedZoomStations } from "../../../../optic
 import { LensDispatchContext, LensStateContext } from "../../../../utils/state/LensContext.js";
 import { SET_FOCUS_T, SET_PATENT_STATION, SET_SHARED_FOCUS_T } from "../../../../utils/state/lensReducer.js";
 import { mtfErrorText, mtfLimitationText, mtfNoteText, mtfNotesText } from "./mtfNoteText.js";
-import { MTF_PLANE_LABEL, mtfShiftLabel, mtfSweepLabel, mtfVignettedLabel } from "./mtfPresentation.js";
+import {
+  mtfTargetLabel,
+  mtfTiltLabel,
+  MTF_PLANE_LABEL,
+  mtfShiftLabel,
+  mtfSweepLabel,
+  mtfVignettedLabel,
+} from "./mtfPresentation.js";
 import type { MtfProgress } from "../../../hooks/mtfWorkerClient.js";
 import { buildMtfLink } from "../../../../utils/state/mtfUrlState.js";
 import { AnalysisEmptyState } from "../analysisUi.js";
@@ -106,6 +113,17 @@ export function MtfLensHeader({ model, t }: MtfSectionProps) {
           ? msg("mtf.header.zoom")
           : headerLine(options, support.referenceWavelengthNm, fNumber, focalLengthMm, shown, vignetting)}
       </p>
+      {support.tilt ? (
+        <p style={muted}>
+          {mtfTiltLabel(support.tilt)}
+          {shown?.tiltedScan && <> · {mtfTargetLabel(shown.tiltedScan.target)}</>}
+          {shown?.fields.some((field) => field.message.some((note) => note.code === "target-unreachable")) && (
+            <> {msg("mtf.target.unreachable")}</>
+          )}
+        </p>
+      ) : model.preferences.targetMode === "scheimpflug" && L.perspectiveControl ? (
+        <p style={muted}>{msg("mtf.target.coincide")}</p>
+      ) : null}
       {support.shiftedSensor ? (
         <p style={muted}>
           {msg("mtf.centerline", {
@@ -483,7 +501,8 @@ export function MtfAssumptions({ model, t }: MtfSectionProps) {
     <details style={{ color: t.muted, fontSize: 11 }}>
       <summary style={{ cursor: "pointer" }}>{msg("mtf.assumptions")}</summary>
       <p>{mtfNotesText(displaySupport.message)}</p>
-      {displaySupport.conjugate ? (
+      {displaySupport.tilt ? <p>{msg("mtf.target.help")}</p> : null}
+      {displaySupport.conjugate && displaySupport.tilt?.mode !== "scheimpflug" ? (
         <p>
           <span>
             {msg(
@@ -587,15 +606,19 @@ function ConjugateReadout({
   const rows = [
     [
       msg("mtf.conjugate.object"),
-      ({ conjugate }) =>
-        conjugate?.kind === "infinity"
-          ? msg("mtf.conjugate.atInfinity")
-          : conjugate?.kind === "finite"
-            ? msg(
-                conjugate.distanceReference === "image-plane" ? "mtf.conjugate.fromImage" : "mtf.conjugate.fromSurface",
-                { distance: conjugate.objectDistanceMm.toFixed(1) },
-              )
-            : unavailable,
+      ({ conjugate, tiltedScan }) =>
+        tiltedScan
+          ? mtfTargetLabel(tiltedScan.target)
+          : conjugate?.kind === "infinity"
+            ? msg("mtf.conjugate.atInfinity")
+            : conjugate?.kind === "finite"
+              ? msg(
+                  conjugate.distanceReference === "image-plane"
+                    ? "mtf.conjugate.fromImage"
+                    : "mtf.conjugate.fromSurface",
+                  { distance: conjugate.objectDistanceMm.toFixed(1) },
+                )
+              : unavailable,
     ],
     [
       msg("mtf.conjugate.aperture"),

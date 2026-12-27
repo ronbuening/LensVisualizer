@@ -11,7 +11,18 @@ export const mtf = {
   "mtf.bottom": "Bottom",
   "mtf.radius": "Axis distance (mm)",
   "mtf.table.bySensor": "MTF by sensor height, sagittal / tangential — {values}",
-  "mtf.tilt": "MTF is unavailable while tilt is active. Set tilt to 0° to analyze shift.",
+  "mtf.tilt": "Tilt supports geometric MTF only. Set tilt to 0° for diffraction and field maps.",
+  "mtf.target.label": "Target plane",
+  "mtf.target.parallel": "Sensor-parallel",
+  "mtf.target.scheimpflug": "Scheimpflug-aligned",
+  "mtf.target.help":
+    "Sensor-parallel keeps the subject at the documented distance or at infinity. Scheimpflug uses the plane of focus predicted by first-order optics. Both use one image plane across the frame.",
+  "mtf.target.header": "Tilt {tilt}° · {target}",
+  "mtf.target.plane":
+    "Target angle relative to sensor {angle}° · Perpendicular distance from the original sensor center {distance} mm",
+  "mtf.target.coincide": "At zero tilt the two target planes coincide.",
+  "mtf.target.unreachable": "The target has no real subject at some sensor heights. Those samples are omitted.",
+  "mtf.target.undefined": "The predicted target plane is undefined. Try Sensor-parallel.",
   "mtf.physicalFocus":
     "All fields share one focus plane. The signed chart runs from the top to the bottom of the sensor. Maps sample radii from the lens axis to the farthest frame corner.",
   "mtf.extent":

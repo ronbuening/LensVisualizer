@@ -11,7 +11,17 @@ export const mtf = {
   "mtf.bottom": "아래쪽",
   "mtf.radius": "광축 거리 (mm)",
   "mtf.table.bySensor": "센서 높이별 MTF, 새지털 / 탄젠셜 — {values}",
-  "mtf.tilt": "틸트 중에는 MTF를 사용할 수 없습니다. 시프트를 분석하려면 틸트를 0°로 설정하세요.",
+  "mtf.tilt": "틸트 시에는 기하광학 MTF만 지원합니다. 회절 보정과 필드 맵을 사용하려면 틸트를 0°로 설정하세요.",
+  "mtf.target.label": "피사체 평면",
+  "mtf.target.parallel": "센서와 평행",
+  "mtf.target.scheimpflug": "샤임플루크 정렬",
+  "mtf.target.help":
+    "센서와 평행한 평면은 문헌에 명시된 거리 또는 무한대에 피사체를 둡니다. 샤임플루크 정렬은 근축 광학으로 예측한 초점면을 사용합니다. 두 모드 모두 화면 전체에 하나의 상면을 사용합니다.",
+  "mtf.target.header": "틸트 {tilt}° · {target}",
+  "mtf.target.plane": "센서 기준 피사체 평면 각도 {angle}° · 원래 센서 중심에서의 수직 거리 {distance} mm",
+  "mtf.target.coincide": "틸트가 0°이면 두 피사체 평면이 일치합니다.",
+  "mtf.target.unreachable": "일부 센서 높이에서는 이 평면에 실제 피사체가 존재할 수 없어 해당 측정점을 생략합니다.",
+  "mtf.target.undefined": "예측한 피사체 평면을 결정할 수 없습니다. ‘센서와 평행’을 선택하세요.",
   "mtf.physicalFocus":
     "모든 지점에서 동일한 초점면을 사용합니다. 부호가 있는 차트는 센서 위쪽에서 아래쪽까지 표시합니다. 지도는 광축에서 가장 먼 모서리까지의 반경을 사용합니다.",
   "mtf.extent": "모델의 범위는 광축에서 {edge} mm까지입니다. 이 측정에서 프레임은 {corner} mm까지 이어집니다.",

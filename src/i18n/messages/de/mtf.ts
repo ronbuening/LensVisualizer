@@ -11,8 +11,19 @@ export const mtf = {
   "mtf.bottom": "Unten",
   "mtf.radius": "Achsabstand (mm)",
   "mtf.table.bySensor": "MTF nach Sensorhöhe, sagittal / tangential — {values}",
-  "mtf.tilt":
-    "Bei aktiver Verschwenkung ist keine MTF verfügbar. Für die Shift-Analyse die Verschwenkung auf 0° setzen.",
+  "mtf.tilt": "Bei Tilt ist nur die geometrische MTF verfügbar. Für Beugung und Feldkarten Tilt auf 0° setzen.",
+  "mtf.target.label": "Objektebene",
+  "mtf.target.parallel": "Sensorparallel",
+  "mtf.target.scheimpflug": "Nach Scheimpflug",
+  "mtf.target.help":
+    "Sensorparallel hält das Objekt im dokumentierten Abstand oder im Unendlichen. Scheimpflug verwendet die paraxial berechnete Schärfeebene. Beide verwenden eine gemeinsame Bildebene für das gesamte Bild.",
+  "mtf.target.header": "Tilt {tilt}° · {target}",
+  "mtf.target.plane":
+    "Winkel der Objektebene zum Sensor {angle}° · Lotabstand von der ursprünglichen Sensormitte {distance} mm",
+  "mtf.target.coincide": "Bei 0° Tilt fallen beide Objektebenen zusammen.",
+  "mtf.target.unreachable":
+    "Für einige Sensorhöhen gibt es kein reelles Objekt auf dieser Ebene. Diese Messpunkte entfallen.",
+  "mtf.target.undefined": "Die berechnete Objektebene ist unbestimmt. Versuchen Sie es mit „Sensorparallel“.",
   "mtf.physicalFocus":
     "Alle Felder haben eine gemeinsame Fokusebene. Das Diagramm verläuft von oben nach unten über den Sensor. Karten verwenden Radien von der optischen Achse bis zur entferntesten Bildecke.",
   "mtf.extent":

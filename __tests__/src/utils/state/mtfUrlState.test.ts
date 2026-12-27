@@ -19,6 +19,7 @@ const settings: Required<MtfPreferences> = {
   spectrum: "cdf",
   regularSpectrum: "cdf",
   wavelengthNm: DEFAULT_MTF_PREFERENCES.wavelengthNm,
+  targetMode: "scheimpflug",
   focus: "design",
   maxGridSize: 128,
   view: "frequency",
@@ -36,6 +37,11 @@ const settings: Required<MtfPreferences> = {
 const payload = (raw: unknown) => `1.${btoa(JSON.stringify(raw)).replace(/=+$/, "")}`;
 
 describe("MTF URL state", () => {
+  it("defaults legacy links to sensor-parallel and rejects unknown target modes", () => {
+    expect(decodeMtfSettings("1")?.targetMode).toBe("sensor-parallel");
+    expect(decodeMtfSettings(payload({ t: "unrecognized" }))).toBeNull();
+    expect(decodeMtfSettings(encodeMtfSettings(settings))?.targetMode).toBe("scheimpflug");
+  });
   it.each([false, true])("copies only effective settings with Advanced %s", (advanced) => {
     const remembered = {
       ...settings,
