@@ -824,8 +824,8 @@ What is hidden, and where:
   diagnostics, element numbering, the inspector, the Abbe diagram and fallback construction groups.
   `CompiledLens.elements` keeps every traced medium for dispersion lookup, including generated plates.
 - `maxSD` ignores synthetic surfaces, whose generated rims are deliberately non-clipping.
-- `RuntimeLens.lastLensSurfaceIdx` is the last authored surface. Cardinal BFD is measured from it, while the matrix
-  vertex (`rearVertexZ`) stays at the plate's rear face. The Summary tab counts authored surfaces and lists plates
+- `RuntimeLens.lastLensSurfaceIdx` is the last authored surface. Cardinal BFD is measured from it, or from the last lens
+  vertex ahead of it when the lens ends in a stop, while the matrix vertex (`rearVertexZ`) stays at the plate's rear face. The Summary tab counts authored surfaces and lists plates
   separately. A gap readout includes "to plate" when its next surface is a rear plate.
 - Rays are drawn exactly as traced, including the small refraction at the invisible plate faces.
 
@@ -2033,8 +2033,8 @@ coverage. The engine refactor gate is recorded in [Decisions](../decisions.md).
 
 `analysis.ts` exposes `computeCardinalElements` and `computeCardinalElementsFromState` for the Tier 1 first-order overlay from the current focus and zoom state. It uses current
 surface spacings, receives the visible `zPos`/image-plane positions from the diagram computation pipeline, and returns
-all six cardinal points atomically plus EFL, BFD, FFD, Hiatus, and Total track spans. BFD starts at the last authored
-lens vertex, so modeled rear plates count as back focus. For ordinary same-index
+all six cardinal points atomically plus EFL, BFD, FFD, Hiatus, and Total track spans. BFD starts at the last lens
+vertex, so modeled rear plates count as back focus and a terminal aperture or flare stop does not move it. For ordinary same-index
 photographic lenses, H/N and H′/N′ are marked coincident explicitly; non-unity image-side systems compute N/N′
 independently. Axial folded reflective systems share the same paraxial transfer/interaction stepper with an enabled
 reflect branch; folded systems with tilted image planes still return no cardinal result until a rotated-frame reporting
