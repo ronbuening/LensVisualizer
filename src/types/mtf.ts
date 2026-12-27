@@ -29,6 +29,22 @@ export type MtfApertureSample = MtfSweepSample;
  * rays' landing errors, which adds the diffraction of the actual aperture.
  */
 export type MtfMethod = "geometric" | "diffraction";
+export type MtfTargetMode = "sensor-parallel" | "scheimpflug";
+
+export interface MtfTilt {
+  tiltDeg: number;
+  /** Signed mechanical pivot depth from the original sensor plane. */
+  pivotOffsetMm: number;
+  mode: MtfTargetMode;
+}
+
+/** Camera coordinates relative to the authored sensor center, y down and z imageward.
+ * Finite points satisfy normalY*y + normalZ*z + distanceMm = 0. */
+export type MtfTargetPlane =
+  | { kind: "infinity" }
+  | { kind: "unavailable" }
+  | { kind: "plane"; normalY: number; normalZ: number; distanceMm: number; angleDeg: number };
+
 export type MtfSpectrum = "reference" | "cdf" | "photopic" | "single";
 /**
  * `auto` keeps the authored image plane unless it is inconsistent with the prescription's own paraxial focus, then
@@ -87,6 +103,7 @@ interface MtfCommonOptions {
   pupilSemiDiameterMm: number;
   stopSemiDiameterMm: number;
   movementActive?: boolean;
+  targetMode?: MtfTargetMode;
   /** Sample lens-relative radii to the farthest corner of the physical frame. */
   fieldMap?: boolean;
   /** Radial fractions 0..1, including map radii, or signed fractions −1..1 for a shifted centerline. */
@@ -117,6 +134,10 @@ export type MtfPlainNoteCode =
   /* Refused requests. */
   | "active-movement"
   | "physical-frame"
+  | "tilt-diffraction"
+  | "tilt-map"
+  | "target-undefined"
+  | "target-unreachable"
   | "folded-diffraction"
   | "obstructed-diffraction"
   | "both-geometric"
@@ -232,6 +253,7 @@ export interface MtfSupport {
   /** Actual wavelengths used, reference line first; incident weights precede throughput normalization. */
   spectralLines: MtfSpectralLine[];
   conjugate?: FiniteConjugate;
+  tilt?: MtfTilt;
   /** Signed vertical scan. Positive shift moves the lens up, positive sensor height runs down. */
   shiftedSensor?: { shiftMm: number; halfHeightMm: number };
   fieldMap?: MtfMapFrame;
@@ -393,6 +415,7 @@ export interface MtfResult {
   method: MtfMethod;
   spectrum: MtfSpectrum;
   support: MtfSupport;
+  tiltedScan?: { axisHeightMm: number; target: MtfTargetPlane };
   frequenciesPerMm: number[];
   fields: MtfFieldResult[];
   geometry: MtfFieldGeometry | null;

@@ -41,6 +41,9 @@ import {
 export interface MtfFieldTarget {
   fraction: number;
   sensorHeightMm?: number;
+  /** The reference chief determines a unique direction or object point for all wavelengths. */
+  launch?: MtfFieldLaunch;
+  targetFailure?: "target-undefined" | "target-unreachable";
   targetImageHeightMm: number;
   /** Chief-ray field angle in degrees; null when the height is outside the modeled field or unsolved. */
   fieldAngleDeg: number | null;
