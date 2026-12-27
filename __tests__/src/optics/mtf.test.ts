@@ -1,3 +1,4 @@
+import nikonPce45 from "../../../src/lens-data/nikon/NikonMicroNikkorPCE45mmf28D.data.js";
 import { constructionFixtureData } from "./constructionFixtures.js";
 import { mtfObjectPlane, tiltedMtfTargets } from "../../../src/optics/analysis/mtf/mtfTilt.js";
 import { mtfSensorPlane } from "../../../src/optics/analysis/mtf/mtfTiltPlane.js";
@@ -288,6 +289,46 @@ describe("MTF on the physical frame", () => {
       }
     },
   );
+  it.each([11.5, 0, -6.1])("samples the real PC-E 45 mm target up to infinity at %s mm shift", (shiftMm) => {
+    const pce = build(nikonPce45);
+    const preparedState = prepareRuntimeState(pce, 0, 0);
+    const aperture = apertureAt(pce, 0);
+    const moved = createAnalysisRequest({
+      preparedState,
+      ...aperture,
+      dynamicEFL: 0,
+      perspectiveTraceContext: createPerspectiveTraceContext({
+        preparedState,
+        movement: { shiftMm, tiltDeg: -4.4 },
+        tiltPivot: pce.perspectiveControl!.tiltPivot,
+      }),
+    });
+    const fractions = Array.from({ length: 21 }, (_, i) => (i - 10) / 10);
+    const options: MtfOptions = {
+      ...mtfTestOptions,
+      spectrum: "photopic",
+      pupilSemiDiameterMm: aperture.currentEPSD,
+      stopSemiDiameterMm: aperture.currentPhysStopSD,
+      targetMode: "scheimpflug",
+      sampleTargetBoundary: true,
+      fieldFractions: fractions,
+    };
+    const support = assessMtfSupport(moved, options);
+    // Hold the measured wide-open photopic best focus to isolate target geometry.
+    const plane = mtfSensorPlane(support.tilt!, shiftMm, preparedState.imgZ, -0.300587777);
+    const target = mtfObjectPlane(preparedState, support, plane);
+    const { targets, targetSpan } = tiltedMtfTargets(preparedState, options, support, plane, target, fractions);
+    expect(targetSpan?.min).toBeCloseTo(5.680525 - shiftMm, 4);
+    expect(targetSpan?.max).toBe(12);
+    expect(targets.map((point) => point.fraction)).toEqual(expect.arrayContaining(fractions));
+    const real = targets.filter((point) => point.launch);
+    expect(real.length).toBeGreaterThanOrEqual(5);
+    expect(real[0].sensorHeightMm).toBeCloseTo(targetSpan!.min, 7);
+    expect(real[0].launch!.objectPoint).toBeUndefined();
+    expect(real.slice(1).every((point) => point.launch!.objectPoint)).toBe(true);
+    expect(real.at(-1)!.sensorHeightMm).toBe(12);
+  });
+
   it.each(["sensor-parallel", "scheimpflug"] as const)(
     "uses one %s target for a finite station and held aperture",
     (targetMode) => {
@@ -308,7 +349,7 @@ describe("MTF on the physical frame", () => {
         expect(computeMtf(request(-3, -4, finite), options).tiltedScan?.target).toEqual(target);
       } else expect(Math.abs(target.angleDeg)).toBeGreaterThan(4);
       const plane = mtfSensorPlane(result.support.tilt!, 3, finite.imgZ, 0);
-      const targets = tiltedMtfTargets(finite, options, result.support, plane, target, options.fieldFractions);
+      const { targets } = tiltedMtfTargets(finite, options, result.support, plane, target, options.fieldFractions);
       for (const point of targets) {
         const launch = point.launch!;
         const camera = moved.pose!.lensToCameraPoint(launch.objectPoint!);
@@ -1328,6 +1369,27 @@ describe("MTF refinement and focus", () => {
       frequencies,
     ),
   ];
+
+  it("certifies only stable tilted frequencies resolved by both final grids", () => {
+    const pair = (lastValue: number) => [
+      ...refineMtfField(
+        [32, 64],
+        (size) => {
+          const curve = [1, 0.8, 0.4, size === 32 ? 0.15 : lastValue];
+          return {
+            kind: "curves",
+            field: { ...emptyMtfField(0), sensorHeightMm: 12, sagittal: curve, tangential: curve },
+            maxLandingStepMm: size === 32 ? 0.008 : 0.004,
+          };
+        },
+        [0, 10, 30, 50],
+      ),
+    ];
+    const [coarse, fine] = pair(0.15);
+    expect(coarse.partialConvergence).toBeUndefined();
+    expect(fine).toMatchObject({ status: "unconverged", partialConvergence: true, convergedThroughLpMm: 30 });
+    expect(pair(0.35)[1].partialConvergence).toBeUndefined();
+  });
 
   it.each([{ frequencies: [0, 100] }, { frequencies: [100] }])(
     "judges positive frequencies above the band for $frequencies lp/mm",

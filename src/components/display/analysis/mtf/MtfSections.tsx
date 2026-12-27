@@ -172,7 +172,8 @@ export function MtfStatus({ model, t, diagnosticToggle = true }: MtfSectionProps
   } = model;
   const muted = mutedStyle(t);
   const compared = (text: string) => msg("mtf.progress.compared", { aperture: comparisonAperture, text });
-  const comparedUnconverged = comparisonShown?.fields.filter((field) => field.status === "unconverged").length ?? 0;
+  const comparedUnconverged =
+    comparisonShown?.fields.filter((field) => field.status === "unconverged" && !field.partialConvergence).length ?? 0;
   return (
     <>
       {isSweep ? (
@@ -243,7 +244,7 @@ export function MtfStatus({ model, t, diagnosticToggle = true }: MtfSectionProps
             <div role="note" aria-label={msg("mtf.limits")} style={{ margin: "8px 0", color: t.value }}>
               <p>
                 {sentences([
-                  msg("mtf.limits.normal"),
+                  msg(support.tilt ? "mtf.target.verified" : "mtf.limits.normal"),
                   unconvergedCount > 0 &&
                     msg(view === "zoom" ? "mtf.limits.sweep" : "mtf.limits.main", { count: unconvergedCount }),
                   comparedUnconverged > 0 &&

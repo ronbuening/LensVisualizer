@@ -509,13 +509,16 @@ export function assessMtfSupport(
   }
   const fields = options.fieldFractions ?? MTF_FIELDS;
   const frequencies = options.frequenciesPerMm ?? MTF_FREQUENCIES;
+  // Aperture comparisons can repeat the main scan's boundary and three extra interior points.
+  const maxSignedFields =
+    2 * MTF_MAX_FIELDS - 1 + (support.tilt?.mode === "scheimpflug" && !options.sampleTargetBoundary ? 4 : 0);
   if (
     !Number.isFinite(options.pupilSemiDiameterMm) ||
     options.pupilSemiDiameterMm <= 0 ||
     !Number.isFinite(options.stopSemiDiameterMm) ||
     options.stopSemiDiameterMm <= 0 ||
     !fields.length ||
-    fields.length > (support.shiftedSensor ? 2 * MTF_MAX_FIELDS - 1 : MTF_MAX_FIELDS) ||
+    fields.length > (support.shiftedSensor ? maxSignedFields : MTF_MAX_FIELDS) ||
     fields.some((f) => !Number.isFinite(f) || f < (support.shiftedSensor ? -1 : 0) || f > 1) ||
     !frequencies.length ||
     frequencies.length > MTF_MAX_FREQUENCIES ||

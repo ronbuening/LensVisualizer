@@ -1,6 +1,12 @@
 /** Plain-text export of the MTF value table, in English on every page (see `mtfExportCsv.ts`). */
 import { mtfLimitValue, mtfValueVisible } from "./mtfPresentation.js";
-import type { MtfResult } from "../../../../types/mtf.js";
+import type { MtfFieldResult, MtfResult } from "../../../../types/mtf.js";
+
+/** Partial bands still carry the full-field failure in the numerical diagnostics. */
+export function mtfCsvStatus(field?: MtfFieldResult): string {
+  if (field?.partialConvergence) return "partially converged";
+  return field?.reason ?? field?.status ?? "";
+}
 
 export const TILT_COLUMNS = [
   "Tilt (deg)",
@@ -106,7 +112,7 @@ export function mtfCsv(
               ? [compared.sagittal[j].toFixed(4), compared.tangential[j].toFixed(4)]
               : ["", ""];
           }),
-          compared?.reason ?? compared?.status ?? "",
+          mtfCsvStatus(compared),
           diagnostic ? "diagnostic estimates included" : "converged band only",
           compared?.convergedThroughLpMm ?? "",
           comparison.focus?.mode ?? "",
@@ -122,9 +128,9 @@ export function mtfCsv(
           ? [sensor.shiftMm.toFixed(3), field.sensorHeightMm?.toFixed(3) ?? ""]
           : []),
       height !== null ? height.toFixed(3) : "",
-      (field.fieldFraction * 100).toFixed(0),
+      (field.fieldFraction * 100).toFixed(result.tiltedScan?.targetSpan ? 4 : 0),
       ...values,
-      field.reason ?? field.status,
+      mtfCsvStatus(field),
       diagnostic ? "diagnostic estimates included" : "converged band only",
       field.convergedThroughLpMm ?? "",
       ...appended,

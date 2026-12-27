@@ -104,6 +104,8 @@ interface MtfCommonOptions {
   stopSemiDiameterMm: number;
   movementActive?: boolean;
   targetMode?: MtfTargetMode;
+  /** Add the infinity boundary and resolve narrow real-subject intervals on a full signed scan. */
+  sampleTargetBoundary?: boolean;
   /** Sample lens-relative radii to the farthest corner of the physical frame. */
   fieldMap?: boolean;
   /** Radial fractions 0..1, including map radii, or signed fractions −1..1 for a shifted centerline. */
@@ -402,6 +404,8 @@ export interface MtfFieldResult {
   maxDelta: number | null;
   /** Highest reported frequency through which every change stays within tolerance. */
   convergedThroughLpMm: number | null;
+  /** The final two grids verify a lower band, though the full phase check failed at higher frequencies. */
+  partialConvergence?: true;
   /**
    * Response the same traced pupil would give with no aberration, per frequency and weighted across the spectrum
    * like the curves; null for geometric MTF, which has no diffraction limit.
@@ -415,7 +419,12 @@ export interface MtfResult {
   method: MtfMethod;
   spectrum: MtfSpectrum;
   support: MtfSupport;
-  tiltedScan?: { axisHeightMm: number; target: MtfTargetPlane };
+  tiltedScan?: {
+    axisHeightMm: number;
+    target: MtfTargetPlane;
+    /** Real side of a Scheimpflug plane that crosses infinity in the frame, in signed sensor mm. */
+    targetSpan?: { min: number; max: number };
+  };
   frequenciesPerMm: number[];
   fields: MtfFieldResult[];
   geometry: MtfFieldGeometry | null;

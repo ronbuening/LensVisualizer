@@ -46,8 +46,9 @@ export default function MtfFieldSummary({
   const count = (test: (field: MtfResult["fields"][number]) => boolean) => result.fields.filter(test).length;
   const parts = [
     [count((f) => f.status === "converged"), MTF_STATUS_LABEL.converged],
-    [count((f) => f.status === "unconverged"), MTF_STATUS_LABEL.unconverged],
+    [count((f) => f.status === "unconverged" && !f.partialConvergence), MTF_STATUS_LABEL.unconverged],
     [count((f) => f.status === "unavailable" && f.reason !== "outside-modeled-field"), MTF_STATUS_LABEL.unavailable],
+    [count((f) => !!f.partialConvergence), msg("mtf.target.partial")],
     [count((f) => f.reason === "outside-modeled-field"), msg("mtf.status.outsideModel")],
     [count((f) => f.status === "pending"), MTF_STATUS_LABEL.pending],
   ] as const;

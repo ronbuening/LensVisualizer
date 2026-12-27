@@ -111,7 +111,7 @@ export function tiltedMtfTargets(
   plane: MtfSensorPlane,
   target: MtfTargetPlane,
   fractions: readonly number[],
-): MtfFieldTarget[] {
+): { targets: MtfFieldTarget[]; targetSpan?: { min: number; max: number } } {
   const collimated = { ...support, conjugate: undefined };
   const line = support.spectralLines[0];
   const spectrum = mtfAimSpectrum(state, support, line);
@@ -132,11 +132,28 @@ export function tiltedMtfTargets(
   };
   const scale = solve(1)?.y;
   const bound = MAX_FIELD_LAUNCH_DEG - 1e-6;
-  return fractions.map((fraction): MtfFieldTarget => {
-    const sensorHeightMm = fraction * support.shiftedSensor!.halfHeightMm;
+  const half = support.shiftedSensor!.halfHeightMm;
+  // The limiting chief runs parallel to the target. For a rectilinear launch
+  // dy/dz = -tan(angle). Trace this direction to place infinity on the sensor.
+  const horizon = () => {
+    if (target.kind !== "plane" || support.tilt?.mode !== "scheimpflug") return null;
+    const ny = target.normalY * plane.cos + target.normalZ * plane.sin;
+    const nz = target.normalZ * plane.cos - target.normalY * plane.sin;
+    if (Math.abs(ny) < 1e-12) return null;
+    const angle = (Math.atan(nz / ny) * 180) / Math.PI;
+    const hit = Math.abs(angle) < bound && solve(angle);
+    if (!hit || !sourceOnPlane(state, support, plane, target, hit.chief, hit.launch)) return null;
+    return { angle, height: plane.axisHeightMm + hit.y, launch: hit.launch };
+  };
+  const limit = horizon();
+  const sample = (fraction: number): MtfFieldTarget => {
+    const sensorHeightMm = fraction * half;
     const y = sensorHeightMm - plane.axisHeightMm;
     const base = { fraction, sensorHeightMm, targetImageHeightMm: Math.abs(y), outsideModel: false };
     if (target.kind === "unavailable") return { ...base, fieldAngleDeg: null, targetFailure: "target-undefined" };
+    // Inverting the limit again can put a collimated source just across infinity.
+    if (limit && Math.abs(sensorHeightMm - limit.height) < 1e-9)
+      return { ...base, fieldAngleDeg: limit.angle, launch: limit.launch };
     const guess = scale ? (Math.atan(((y / scale) * Math.PI) / 180) * 180) / Math.PI : 0;
     const solution = solveScalarRoot(
       (angle) => {
@@ -159,5 +176,37 @@ export function tiltedMtfTargets(
     return launch
       ? { ...base, fieldAngleDeg: solution.root, launch }
       : { ...base, fieldAngleDeg: null, targetFailure: "target-unreachable" };
-  });
+  };
+  const targets = fractions.map(sample);
+  if (!limit || !options.sampleTargetBoundary || Math.abs(limit.height) >= half - 1e-6) return { targets };
+  const top = targets.find((field) => field.fraction === -1);
+  const bottom = targets.find((field) => field.fraction === 1);
+  const realTop = top?.launch && bottom?.targetFailure === "target-unreachable";
+  const realBottom = bottom?.launch && top?.targetFailure === "target-unreachable";
+  if (!realTop && !realBottom) return { targets };
+  const targetSpan = realTop ? { min: -half, max: limit.height } : { min: limit.height, max: half };
+
+  // Keep every requested position. Bisect the largest real interval until a
+  // sliver narrower than the normal field step has five actual measurements.
+  const add = (fraction: number) => {
+    if (targets.some((field) => Math.abs(field.fraction - fraction) < 1e-10)) return false;
+    const point = sample(fraction);
+    if (!point.launch) return false;
+    targets.push(point);
+    return true;
+  };
+  add(limit.height / half);
+  const real = targets.filter((field) => field.launch).map((field) => field.fraction);
+  while (real.length >= 2 && real.length < 5) {
+    real.sort((a, b) => a - b);
+    let widest = 1;
+    for (let i = 2; i < real.length; i++) {
+      if (real[i] - real[i - 1] > real[widest] - real[widest - 1]) widest = i;
+    }
+    const midpoint = (real[widest - 1] + real[widest]) / 2;
+    if (!add(midpoint)) break;
+    real.push(midpoint);
+  }
+  targets.sort((a, b) => a.fraction - b.fraction);
+  return { targets, targetSpan };
 }

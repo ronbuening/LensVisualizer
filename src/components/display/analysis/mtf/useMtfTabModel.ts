@@ -136,7 +136,9 @@ export function useMtfChartRequest(
       ...(spectrum.spectrum === "single"
         ? { spectrum: "single" as const, wavelengthNm: preferences.wavelengthNm }
         : { spectrum: spectrum.spectrum }),
-      ...(tilted ? { targetMode: preferences.targetMode } : {}),
+      ...(tilted
+        ? { targetMode: preferences.targetMode, sampleTargetBoundary: preferences.targetMode === "scheimpflug" }
+        : {}),
       focus: preferences.focus,
       maxGridSize: preferences.maxGridSize,
       ...(fieldMap ? { fieldMap: true } : {}),
@@ -265,20 +267,30 @@ export default function useMtfTabModel({
   );
   const holdComparison = preferences.comparisonFocus === "hold";
   const mainShift = !stale ? mainShown?.focus?.appliedShiftMm : undefined;
-  const comparisonOptions = useMemo(
-    () => (holdComparison && mainShift !== undefined ? { ...options, heldFocusShiftMm: mainShift } : options),
-    [options, holdComparison, mainShift],
-  );
+  // The main scan owns any extra positions near infinity. Compare exactly those
+  // sensor heights even if the second aperture's focus moves its own boundary.
+  const targetFields = options.sampleTargetBoundary ? mainShown?.fields.map((f) => f.fieldFraction).join(",") : null;
+  const comparisonOptions = useMemo(() => {
+    const sampling = options.sampleTargetBoundary
+      ? {
+          ...options,
+          sampleTargetBoundary: false,
+          fieldFractions: targetFields ? targetFields.split(",").map(Number) : options.fieldFractions,
+        }
+      : options;
+    return holdComparison && mainShift !== undefined ? { ...sampling, heldFocusShiftMm: mainShift } : sampling;
+  }, [options, holdComparison, mainShift, targetFields]);
   const comparisonJob = useMemo(() => {
     if (
       !job ||
       !comparisonEnabled ||
+      targetFields === undefined ||
       (holdComparison && mainShift === undefined) ||
       !(job.aperture.stopSemiDiameterMm > 0)
     )
       return null;
     return mtfRequestAtAperture(L, job, comparisonFNumber);
-  }, [job, comparisonEnabled, comparisonFNumber, holdComparison, mainShift, L]);
+  }, [job, comparisonEnabled, comparisonFNumber, holdComparison, mainShift, L, targetFields]);
   const sweepFieldKey = mtfSweepFields(mainShown, preferences.frequencyField).join(",");
   const sweepOptions = useMemo(
     () => ({ ...comparisonOptions, fieldFractions: sweepFieldKey.split(",").map(Number) }),
@@ -416,7 +428,7 @@ export default function useMtfTabModel({
     : null;
   const unconvergedCount = (
     view === "zoom" ? sweepSamples.flatMap((sample) => sample.result?.fields ?? []) : (shown?.fields ?? [])
-  ).filter((field) => field.status === "unconverged").length;
+  ).filter((field) => field.status === "unconverged" && !field.partialConvergence).length;
   const chartResult = shown && (view === "zoom" || (support.available && !error)) ? shown : null;
   const warningBlocked = !isSweep && !warningAcknowledged && dataLimitations.some(({ blocking }) => blocking);
   const hasSweepResult = sweep.samples.some((sample) => sample.result !== null);

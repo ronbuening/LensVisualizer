@@ -7,7 +7,7 @@
  * crosshair (pointer or arrow keys) reads exact values, and an optional comparison result, such
  * as the lens at f/8, is drawn in the same slots with thin lines.
  */
-import { useId, type Ref } from "react";
+import { useId, useState, type Ref } from "react";
 import type { MtfSweepSample, MtfFieldResult, MtfResult } from "../../../types/mtf.js";
 import type { Theme } from "../../../types/theme.js";
 import { sentences } from "../../../i18n/lists.js";
@@ -51,6 +51,7 @@ import {
 } from "./mtf/MtfChartMarks.js";
 import { STATION_COORDINATE_TOLERANCE } from "../../../optics/publishedStations.js";
 import { formatFNumber } from "../../../optics/optics.js";
+import { toggleBtn } from "../../../utils/style/styles.js";
 import { SvgChartFrame } from "./charts/SvgChartFrame.js";
 import { useChartCrosshair } from "./charts/useChartCrosshair.js";
 import { formatAnnulusCoverage } from "./vignettingCoverage.js";
@@ -159,15 +160,33 @@ export default function MtfChart({
   const plotRight = plotLeft + area.plotW;
   const plotTop = area.margin.top;
   const plotBottom = plotTop + area.plotH;
-  const fields = sortedFields(result);
   const isSweep = view === "aperture" || view === "zoom";
   const ownDomain = mtfChartDomain(result, view, sweepSamples);
   /** This lens's own extent; a shared axis may run further. */
   const ownMaxX = ownDomain?.max ?? 1;
-  const minX = isSweep ? 0 : (domain?.min ?? ownDomain?.min ?? 0);
   const sensor = view === "field" ? result.support.shiftedSensor : undefined;
+  // Only share a shaded region or cropped axis with an overlay on the same image plane.
+  const samePlane = !comparison || comparison.focus?.appliedShiftMm === result.focus?.appliedShiftMm;
+  const span = sensor && samePlane ? result.tiltedScan?.targetSpan : undefined;
+  const [fitTarget, setFitTarget] = useState<boolean | null>(null);
+  const canFit = !!span && !domain && !onCrosshairChange;
+  // Start zoomed in when the real subject covers less than a tenth of the sensor.
+  const narrow = span && span.max - span.min < 0.2 * ownMaxX;
+  const fitted = canFit && (fitTarget ?? narrow);
+  const chartFields = (source: MtfResult) => {
+    const sorted = sortedFields(source);
+    if (!fitted) return sorted;
+    return sorted.filter(({ sensorHeightMm: y }) => y !== undefined && y >= span.min - 1e-9 && y <= span.max + 1e-9);
+  };
+  const fields = chartFields(result);
+  const minX = fitted ? span.min : isSweep ? 0 : (domain?.min ?? ownDomain?.min ?? 0);
   const axis = result.tiltedScan?.axisHeightMm ?? -(sensor?.shiftMm ?? 0);
-  const maxX = isSweep ? ownMaxX : (domain?.max ?? ownMaxX);
+  const maxX = fitted ? span.max : isSweep ? ownMaxX : (domain?.max ?? ownMaxX);
+  const tickDigits = fitted ? Math.max(2, Math.ceil(-Math.log10((maxX - minX) / 4))) : 1;
+  const digits = Math.max(2, tickDigits);
+  const sensorTicks = fitted
+    ? Array.from({ length: 5 }, (_, i) => minX + (i / 4) * (maxX - minX))
+    : [minX, minX / 2, 0, maxX / 2, maxX];
   const sweepDomain = isSweep ? (domain ?? ownDomain) : null;
   const apertureStart = sweepDomain?.min ?? 1;
   const apertureEnd = sweepDomain?.max ?? apertureStart;
@@ -186,7 +205,7 @@ export default function MtfChart({
   const buildSeries = (source: MtfResult, limit = false) =>
     view === "frequency"
       ? frequencySeries(sortedFields(source), source, t, diagnostic, selectedField, limit, labelActualField)
-      : fieldSeries(sortedFields(source), source, frequencies, t, diagnostic, limit);
+      : fieldSeries(chartFields(source), source, frequencies, t, diagnostic, limit);
   const series = isSweep
     ? sweepSeries(sweepSamples, sweepFields, frequencies, t, diagnostic, false)
     : buildSeries(result);
@@ -208,14 +227,26 @@ export default function MtfChart({
       ? result.frequenciesPerMm
       : fields.map((f) => fieldHeight(f));
   const edge = view === "field" ? result.geometry?.modeledEdgeHeightMm : undefined;
-  const outside =
-    edge === undefined
-      ? []
-      : [
-          [ownDomain?.min ?? 0, Math.min(ownMaxX, axis - edge)],
-          [Math.max(ownDomain?.min ?? 0, axis + edge), ownMaxX],
-        ].filter(([from, to]) => to - from > 1e-6);
-  const hatched = edge !== undefined && outside.length > 0;
+  const noRealTarget =
+    sensor &&
+    samePlane &&
+    result.support.tilt?.mode === "scheimpflug" &&
+    fields.length > 0 &&
+    fields.every((field) => field.message.some((note) => note.code === "target-unreachable"));
+  const virtual = !!noRealTarget || (!!span && !fitted);
+  let outside: number[][] = [];
+  if (sensor && noRealTarget) outside = [[-sensor.halfHeightMm, sensor.halfHeightMm]];
+  else if (sensor && span && !fitted) {
+    if (span.min > -sensor.halfHeightMm) outside.push([-sensor.halfHeightMm, span.min]);
+    if (span.max < sensor.halfHeightMm) outside.push([span.max, sensor.halfHeightMm]);
+  } else if (edge !== undefined) {
+    outside = [
+      [ownDomain?.min ?? 0, Math.min(ownMaxX, axis - edge)],
+      [Math.max(ownDomain?.min ?? 0, axis + edge), ownMaxX],
+    ].filter(([from, to]) => to - from > 1e-6);
+  }
+  const hatched = outside.length > 0;
+  const hatchLabel = msg(virtual ? "mtf.target.virtual" : "mtf.outside");
   let annularEdgeNote: string | null = null;
   if (hatched && result.geometry?.annularPlateScaleMm !== undefined) {
     const last = fields.findLast((_, i) =>
@@ -226,7 +257,12 @@ export default function MtfChart({
       completePairLimitDeg: result.geometry.modeledEdgeAngleDeg,
     });
   }
-  const marked = view !== "field" || fields.length <= MAX_MARKED_FIELDS;
+  const hatchReason =
+    edge === undefined
+      ? msg("mtf.target.unreachable")
+      : (annularEdgeNote ??
+        msg(obstructedStop ? "mtf.outsideAnnulus" : "mtf.outsideAperture", { edge: edge.toFixed(1) }));
+  const marked = view !== "field" || fields.length <= MAX_MARKED_FIELDS + (span ? 4 : 0);
   const pending =
     fields.some((field) => field.status === "pending") ||
     comparison?.fields.some((field) => field.status === "pending");
@@ -247,6 +283,31 @@ export default function MtfChart({
   const activeX = active !== null ? samples[active] : null;
   return (
     <figure ref={exportRef} style={{ margin: "12px 0" }} aria-label={sensor ? msg("mtf.overSensor") : VIEW_NAME[view]}>
+      {span ? (
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 8,
+            flexWrap: "wrap",
+            justifyContent: "space-between",
+            fontSize: 11,
+          }}
+        >
+          <span>{msg("mtf.target.span", { min: span.min.toFixed(digits), max: span.max.toFixed(digits) })}</span>
+          {canFit ? (
+            <button
+              type="button"
+              style={toggleBtn(t, false, { padding: "5px 8px" })}
+              onClick={() => setFitTarget(!fitted)}
+            >
+              {msg(fitted ? "mtf.target.full" : "mtf.target.fit")}
+            </button>
+          ) : null}
+        </div>
+      ) : noRealTarget ? (
+        <p style={{ fontSize: 11 }}>{msg("mtf.target.none")}</p>
+      ) : null}
       <div
         tabIndex={0}
         role="group"
@@ -257,13 +318,7 @@ export default function MtfChart({
         <SvgChartFrame
           area={area}
           t={t}
-          xTicks={
-            isSweep
-              ? sweepSamples.map(mtfSweepX)
-              : sensor
-                ? [minX, minX / 2, 0, maxX / 2, maxX]
-                : niceTicks(minX, maxX, 5)
-          }
+          xTicks={isSweep ? sweepSamples.map(mtfSweepX) : sensor ? sensorTicks : niceTicks(minX, maxX, 5)}
           yTicks={[0, 0.2, 0.4, 0.6, 0.8, 1]}
           xScale={xScale}
           yScale={yScale}
@@ -274,7 +329,7 @@ export default function MtfChart({
                 ? String(v)
                 : Number.isInteger(v)
                   ? String(v)
-                  : v.toFixed(1)
+                  : v.toFixed(tickDigits)
           }
           yTickLabel={(v) => v.toFixed(1)}
           xLabel={sensor ? msg("mtf.axis.sensor") : AXIS_LABEL[view]}
@@ -314,10 +369,7 @@ export default function MtfChart({
                     height={area.plotH}
                     fill={`url(#${patternId})`}
                   >
-                    <title>
-                      {annularEdgeNote ??
-                        msg(obstructedStop ? "mtf.outsideAnnulus" : "mtf.outsideAperture", { edge: edge.toFixed(1) })}
-                    </title>
+                    <title>{hatchReason}</title>
                   </rect>
                   {xScale(to) - xScale(from) >= 44 ? (
                     <text
@@ -328,7 +380,7 @@ export default function MtfChart({
                       fontSize={7.5}
                       fontFamily="inherit"
                     >
-                      {msg("mtf.outside")}
+                      {hatchLabel}
                     </text>
                   ) : null}
                 </g>
@@ -539,7 +591,7 @@ export default function MtfChart({
               compared,
               comparisonLabel,
               fields[active],
-              view === "field" && comparison ? fieldHeight(sortedFields(comparison)[active]) : null,
+              view === "field" && comparison ? fieldHeight(chartFields(comparison)[active]) : null,
               diagnostic,
               limits,
               comparedLimits,
@@ -580,7 +632,7 @@ export default function MtfChart({
             ])}
           </span>
         ) : null}
-        {hatched ? <LegendItem t={t} color={t.muted} hatch label={msg("mtf.outside")} /> : null}
+        {hatched ? <LegendItem t={t} color={t.muted} hatch label={hatchLabel} /> : null}
         {view === "frequency" && diagnostic ? <span>{msg("mtf.faded")}</span> : null}
         {view === "field" && pending ? <span>{msg("mtf.bridged")}</span> : null}
         <span>{msg(diagnostic ? "mtf.diagnosticNote" : "mtf.gaps")}</span>
@@ -665,7 +717,7 @@ function readout(
             : `${x.toFixed(2)} mm`;
   /** Name a position or a series, with its field's status in the advanced view. */
   const detailed = (name: string, field: MtfFieldResult | undefined) =>
-    advanced && field
+    (advanced || field?.partialConvergence) && field
       ? msg("mtf.readout.detail", { at: name, status: mtfFieldStatusLabel(field), band: mtfStableThroughLabel(field) })
       : name;
   if (view === "field" && field && field.status !== "converged" && field.status !== "unconverged")
@@ -711,7 +763,7 @@ function readout(
   const position =
     view !== "field"
       ? at
-      : advanced
+      : advanced || field?.partialConvergence
         ? detailed(at, field)
         : field?.status === "unconverged"
           ? msg("mtf.readout.unconverged", { at })

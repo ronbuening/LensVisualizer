@@ -50,6 +50,7 @@ export const MTF_PLANE_LABEL: Record<MtfFocusMode | "held", string> = {
  * @returns status label shared by detailed field readouts
  */
 export function mtfFieldStatusLabel(field: MtfFieldResult): string {
+  if (field.partialConvergence) return msg("mtf.target.partial");
   return field.reason === "outside-modeled-field" ? msg("mtf.status.outsideModel") : MTF_STATUS_LABEL[field.status];
 }
 
@@ -66,7 +67,11 @@ export function mtfStableThroughLabel(field: MtfFieldResult): string {
 export function mtfValueVisible(field: MtfFieldResult, frequency: number, diagnostic = false): boolean {
   if (field.status !== "converged" && field.status !== "unconverged") return false;
   if (diagnostic) return true;
-  return field.status === "converged" && field.convergedThroughLpMm !== null && frequency <= field.convergedThroughLpMm;
+  return (
+    (field.status === "converged" || field.partialConvergence === true) &&
+    field.convergedThroughLpMm !== null &&
+    frequency <= field.convergedThroughLpMm
+  );
 }
 
 export const MTF_DIFFRACTION_LIMIT_LABEL = msg("mtf.limitLabel");
@@ -165,7 +170,8 @@ export function mtfSweepPointStatus(
       : sample.result.support.available
         ? "pending"
         : "unavailable";
-  if (field.status === "converged" && !mtfValueVisible(field, frequency)) return "unconverged";
+  if (field.status === "converged" || field.partialConvergence)
+    return mtfValueVisible(field, frequency) ? "converged" : "unconverged";
   return field.status;
 }
 

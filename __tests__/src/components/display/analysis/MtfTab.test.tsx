@@ -1632,6 +1632,58 @@ describe("MTF chart", () => {
     );
     expect(limitCells()[1]).toEqual(["0.950 / 0.960", "0.850 / 0.880"]);
   });
+  it("fits a narrow Scheimpflug target and shows only the verified band on the full sensor", () => {
+    const scan: MtfResult = {
+      ...result,
+      support: {
+        ...result.support,
+        shiftedSensor: { halfHeightMm: 12, shiftMm: -6.1 },
+        tilt: { mode: "scheimpflug", tiltDeg: -4.4, pivotOffsetMm: -56.5 },
+      },
+      tiltedScan: {
+        axisHeightMm: 10.42,
+        target: { kind: "plane", normalY: 0.994, normalZ: -0.109, distanceMm: 520, angleDeg: 83.72 },
+        targetSpan: { min: 11.78, max: 12 },
+      },
+      fields: [
+        {
+          ...result.fields[0],
+          fieldFraction: -1,
+          sensorHeightMm: -12,
+          status: "unavailable",
+          message: [{ code: "target-unreachable" }],
+        },
+        ...[11.78, 11.835, 11.89, 11.945, 12].map((height) => ({
+          ...result.fields[0],
+          fieldFraction: height / 12,
+          sensorHeightMm: height,
+          status: "unconverged" as const,
+          partialConvergence: true as const,
+          convergedThroughLpMm: 30,
+        })),
+      ],
+    };
+    const { rerender } = render(<MtfChart result={scan} view="field" frequencies={[10, 30, 50]} t={mockTheme} />);
+    expect(screen.getByText("Real target from 11.78 to 12.00 mm")).toBeTruthy();
+    expect(screen.getByText("11.89")).toBeTruthy();
+    expect(screen.queryByText("Lens axis")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Full sensor" }));
+    expect(screen.getByText("Lens axis")).toBeTruthy();
+    expect(screen.getAllByText("No real target").length).toBeGreaterThan(0);
+    fireEvent.keyDown(screen.getByRole("group", { name: /MTF chart values/ }), { key: "End" });
+    const readout = screen.getByText(/10 lp\/mm S/);
+    expect(readout.textContent).toContain("30 lp/mm S");
+    expect(readout.textContent).not.toContain("50 lp/mm S");
+    expect(readout.textContent).toContain("partially converged");
+    fireEvent.click(screen.getByRole("button", { name: "Fit target" }));
+    expect(screen.getByText("11.89")).toBeTruthy();
+
+    const missed = { ...scan, tiltedScan: { ...scan.tiltedScan!, targetSpan: undefined }, fields: [scan.fields[0]] };
+    rerender(<MtfChart result={missed} view="field" frequencies={[10]} t={mockTheme} />);
+    expect(screen.getByText(/No real target falls on the sensor/)).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Fit target" })).toBeNull();
+  });
+
   it("withholds unconverged frequency readouts and values beyond the converged band", () => {
     const uncertain: MtfResult = {
       ...result,

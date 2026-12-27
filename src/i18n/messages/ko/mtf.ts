@@ -21,6 +21,14 @@ export const mtf = {
   "mtf.target.plane": "센서 기준 피사체 평면 각도 {angle}° · 원래 센서 중심에서의 수직 거리 {distance} mm",
   "mtf.target.coincide": "틸트가 0°이면 두 피사체 평면이 일치합니다.",
   "mtf.target.unreachable": "일부 센서 높이에서는 이 평면에 실제 피사체가 존재할 수 없어 해당 측정점을 생략합니다.",
+  "mtf.target.virtual": "실물체 없음",
+  "mtf.target.span": "실물체 범위 {min}~{max} mm",
+  "mtf.target.full": "센서 전체",
+  "mtf.target.fit": "피사체에 맞춤",
+  "mtf.target.none": "센서에 실물체가 맺히지 않습니다. 초점, 틸트 또는 시프트를 변경하거나 ‘센서와 평행’을 선택하세요.",
+  "mtf.target.partial": "부분 수렴",
+  "mtf.target.verified":
+    "각 곡선은 해당 주파수에서 수렴이 확인된 센서 높이까지 표시됩니다. 높은 주파수는 표시 범위가 더 좁을 수 있습니다.",
   "mtf.target.undefined": "예측한 피사체 평면을 결정할 수 없습니다. ‘센서와 평행’을 선택하세요.",
   "mtf.physicalFocus":
     "모든 지점에서 동일한 초점면을 사용합니다. 부호가 있는 차트는 센서 위쪽에서 아래쪽까지 표시합니다. 지도는 광축에서 가장 먼 모서리까지의 반경을 사용합니다.",

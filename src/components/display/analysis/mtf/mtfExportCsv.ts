@@ -5,7 +5,7 @@
 import { ENGLISH_WORDS } from "../../../../i18n/viewerMsg.js";
 import type { MtfSweepSample, MtfFieldResult, MtfResult } from "../../../../types/mtf.js";
 import type { MtfChartView, MtfFrequencyField } from "../../../../utils/state/mtfPreferences.js";
-import { mtfCsv, mtfTiltCells, TILT_COLUMNS } from "./mtfCsv.js";
+import { mtfCsv, mtfCsvStatus, mtfTiltCells, TILT_COLUMNS } from "./mtfCsv.js";
 import { mtfErrorText, mtfLimitationText, mtfNoteText, mtfNotesText } from "./mtfNoteText.js";
 import {
   mtfFrequencyFields,
@@ -218,9 +218,7 @@ function sampledCsv(options: MtfCsvExportOptions, all: boolean): string {
           field?.imageHeightMm ?? field?.targetImageHeightMm,
           visible ? field.sagittal[index]?.toFixed(4) : "",
           visible ? field.tangential[index]?.toFixed(4) : "",
-          textCell(
-            field ? `${field.reason ?? field.status}${diagnostic ? "; diagnostic estimates included" : ""}` : "",
-          ),
+          textCell(field ? `${mtfCsvStatus(field)}${diagnostic ? "; diagnostic estimates included" : ""}` : ""),
           field?.convergedThroughLpMm,
           textCell(notes(field)),
         ];

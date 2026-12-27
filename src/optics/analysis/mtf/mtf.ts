@@ -622,7 +622,21 @@ function* refineMtfFieldSteps(
     failed = null;
     applyConvergence(outcome.field, previous, frequencies, boundedBand);
     if (outcome.maxLandingStepMm !== undefined) {
-      applyPhaseSampling(outcome.field, frequencies, outcome.maxLandingStepMm, previousLandingStep);
+      const { field } = outcome;
+      const stable = field.status === "converged";
+      applyPhaseSampling(field, frequencies, outcome.maxLandingStepMm, previousLandingStep);
+      // Only a complete, adjacent pair on the last tilted grid can certify a partial band.
+      // Retain the full-band failure and the phase cutoff for diagnostics and exports.
+      if (
+        field.sensorHeightMm !== undefined &&
+        size === ladder.at(-1) &&
+        adjacent &&
+        !sparseBand &&
+        stable &&
+        field.message.some((note) => note.code === "phase-unresolved") &&
+        (field.convergedThroughLpMm ?? 0) > 0
+      )
+        field.partialConvergence = true;
       previousLandingStep = outcome.maxLandingStepMm;
       if (sparseBand) {
         const passed = adjacent && outcome.field.status === "converged";
@@ -979,7 +993,7 @@ export function* computeMtfSteps(
   const options = resolveMtfOptions(request, settings);
   const support = assessMtfSupport(request, settings);
   const frequencies = [...(options.frequenciesPerMm ?? MTF_FREQUENCIES)];
-  const fractions =
+  let fractions =
     options.fieldFractions ??
     (support.shiftedSensor
       ? [
@@ -1021,10 +1035,12 @@ export function* computeMtfSteps(
     const sensor = mtfSensorPlane(support.tilt, support.shiftedSensor.shiftMm, state.imgZ, result.focus.appliedShiftMm);
     context.sensor = sensor;
     const target = mtfObjectPlane(state, support, sensor);
-    result.tiltedScan = { axisHeightMm: sensor.axisHeightMm, target };
+    const scan = tiltedMtfTargets(state, options, support, sensor, target, fractions);
+    result.tiltedScan = { axisHeightMm: sensor.axisHeightMm, target, targetSpan: scan.targetSpan };
     // The documented station still sets axial focus, even when measuring an inclined subject.
     if (support.tilt.mode === "scheimpflug") result.conjugate = null;
-    targets = tiltedMtfTargets(state, options, support, sensor, target, fractions);
+    targets = scan.targets;
+    fractions = targets.map((point) => point.fraction);
   } else {
     const { geometry, referenceHeight } = fieldAxis(context, cache);
     result.geometry = geometry;

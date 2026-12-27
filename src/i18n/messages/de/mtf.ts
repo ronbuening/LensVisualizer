@@ -23,6 +23,15 @@ export const mtf = {
   "mtf.target.coincide": "Bei 0° Tilt fallen beide Objektebenen zusammen.",
   "mtf.target.unreachable":
     "Für einige Sensorhöhen gibt es kein reelles Objekt auf dieser Ebene. Diese Messpunkte entfallen.",
+  "mtf.target.virtual": "Kein reales Objekt",
+  "mtf.target.span": "Reales Objekt von {min} bis {max} mm",
+  "mtf.target.full": "Ganzer Sensor",
+  "mtf.target.fit": "Objektbereich",
+  "mtf.target.none":
+    "Kein reales Objekt fällt auf den Sensor. Fokus, Tilt oder Shift ändern oder „Sensorparallel“ wählen.",
+  "mtf.target.partial": "teilweise konvergiert",
+  "mtf.target.verified":
+    "Jede Kurve endet bei der letzten Sensorhöhe, für die diese Frequenz bestätigt ist. Höhere Frequenzen können früher enden.",
   "mtf.target.undefined": "Die berechnete Objektebene ist unbestimmt. Versuchen Sie es mit „Sensorparallel“.",
   "mtf.physicalFocus":
     "Alle Felder haben eine gemeinsame Fokusebene. Das Diagramm verläuft von oben nach unten über den Sensor. Karten verwenden Radien von der optischen Achse bis zur entferntesten Bildecke.",

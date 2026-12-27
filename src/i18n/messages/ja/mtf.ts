@@ -21,6 +21,15 @@ export const mtf = {
   "mtf.target.plane": "センサーに対する被写体面の角度 {angle}° · 元のセンサー中心からの垂直距離 {distance} mm",
   "mtf.target.coincide": "ティルトが0°のとき、両方の被写体面は一致します。",
   "mtf.target.unreachable": "一部のセンサー高さでは、この面に実物体を置けないため測定点を省略しています。",
+  "mtf.target.virtual": "実物体なし",
+  "mtf.target.span": "実物体の範囲 {min}～{max} mm",
+  "mtf.target.full": "センサー全体",
+  "mtf.target.fit": "範囲を拡大",
+  "mtf.target.none":
+    "センサー内に実物体がありません。フォーカス、ティルト、シフトを変更するか、「センサーに平行」を選択してください。",
+  "mtf.target.partial": "一部収束",
+  "mtf.target.verified":
+    "曲線はその周波数で収束が確認されたセンサー高さまで表示されます。高い周波数ほど表示範囲が狭くなることがあります。",
   "mtf.target.undefined": "予測した被写体面を確定できません。「センサーに平行」をお試しください。",
   "mtf.physicalFocus":
     "すべての像高で同じ焦点面を使用します。符号付きグラフはセンサー上端から下端まで、マップは光軸から最も遠い隅までを測定します。",

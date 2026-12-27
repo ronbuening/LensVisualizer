@@ -22,6 +22,14 @@ export const mtf = {
     "Target angle relative to sensor {angle}° · Perpendicular distance from the original sensor center {distance} mm",
   "mtf.target.coincide": "At zero tilt the two target planes coincide.",
   "mtf.target.unreachable": "The target has no real subject at some sensor heights. Those samples are omitted.",
+  "mtf.target.virtual": "No real target",
+  "mtf.target.span": "Real target from {min} to {max} mm",
+  "mtf.target.full": "Full sensor",
+  "mtf.target.fit": "Fit target",
+  "mtf.target.none": "No real target falls on the sensor. Change focus, tilt or shift, or choose Sensor-parallel.",
+  "mtf.target.partial": "partially converged",
+  "mtf.target.verified":
+    "Each curve stops at the last sensor height where that frequency is verified. Higher frequencies may stop sooner.",
   "mtf.target.undefined": "The predicted target plane is undefined. Try Sensor-parallel.",
   "mtf.physicalFocus":
     "All fields share one focus plane. The signed chart runs from the top to the bottom of the sensor. Maps sample radii from the lens axis to the farthest frame corner.",

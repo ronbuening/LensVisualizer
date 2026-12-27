@@ -128,7 +128,9 @@ With shift or tilt, the MTF chart shows signed sensor heights and marks the opti
 the frame. The frequency overview compares top, center and bottom. Tilt restricts MTF to geometric curves
 and adds a target plane selector alongside the focus control. The sensor-parallel default and the optional
 Scheimpflug prediction share one focus across the frame. Preferences and shared links retain the selection
-when tilt returns to zero. With zero tilt the single-lens Field map control pairs
+when tilt returns to zero. The signed chart shades heights with no real target. When the real target covers
+less than 10% of the sensor height, the chart fits that interval automatically. Full sensor restores the
+whole frame. With zero tilt the single-lens Field map control pairs
 sagittal and tangential MTF at one frequency with an optional comparison aperture. Both it and the separate
 Field Map tab use `FieldMapSvg` to clip the radial profiles to the declared rectangle. Photo orientation
 rotates the projected sensor image by 180° and Sensor orientation matches the signed chart. Switching

@@ -138,8 +138,12 @@ The worker rebuilds the shift from the job and separates cache entries by shift 
 Axial focus sets one common translation along the sensor normal. `mtfTilt.ts` resolves a sensor-parallel
 subject at the documented distance or infinity, or conjugates the sensor through the reference-wavelength
 system matrix to predict the Scheimpflug plane. At each sensor height the incoming chief through the
-real stop fixes one point or direction for all wavelengths. A virtual subject leaves a gap. The worker
-keeps the full pose and target choice in the cache key. The zero-tilt paths ignore the target preference.
+real stop fixes one point or direction for all wavelengths. A virtual subject leaves a gap. The chart traces
+one collimated chief parallel to the target to find the boundary at infinity. When this boundary falls
+inside the frame, the scan keeps the requested samples and bisects the widest real interval until it has
+at least five positions. On the final pair of adjacent grids, a stable tilted field that fails the phase
+check only at higher frequencies can still report its verified lower band. The worker keeps
+the full pose and target choice in the cache key. The zero-tilt paths ignore the target preference.
 
 Generalized paths and obstructed sequential stops use an aperture-checked reference for the edge walk and height
 inversions. An obstructed stop uses the whole annulus pair's mean landing. The curve ends when the reference
