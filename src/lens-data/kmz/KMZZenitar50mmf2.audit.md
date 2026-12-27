@@ -44,11 +44,11 @@ The axial fan uses the surviving rays at f/2. The off-axis fans use a 23° half-
 | Sagittal focus shift | −0.097 mm | −0.08712 mm |
 | Distortion | −2.1% | −2.1466% |
 
-The focal length and the Table 3 differences remain unresolved. The calculated focal length rounds to 52.3 mm at the precision of the summary. The two off-axis fan maxima exceed the printed limits by 0.00157 and 0.01957 mm. A change of reference ray to the midpoint of the surviving meridional bundle gives focus shifts of −0.3064 and −0.0924 mm. The patent leaves the precise fan sampling and reference ray unspecified. No single digit change accounts for the first-order and aberration figures together.
+The focal length and the Table 3 differences remain unresolved. The calculated focal length rounds to 52.3 mm at the precision of the summary. The two off-axis fan maxima exceed the printed limits by 0.00157 and 0.01957 mm. Using the ray halfway between the two surviving meridional limits at the iris gives focus shifts of −0.3064 and −0.0924 mm. The patent leaves the precise fan sampling and reference ray unspecified. No single digit change accounts for the first-order and aberration figures together.
 
 ## Values Not Printed in the Patent
 
-The clear radii are half the printed diameters. Fig. 1 shows square edges on the outer singlets. The model infers flat lands from the difference between each singlet’s two printed clear radii. Surface 2 extends from 12.85 to 13.00 mm and surface 9 from 11.80 to 12.10 mm. Neither land changes the clear opening. The drawing exaggerates the curvature of the cemented faces and the gap between the rear doublet and the last singlet. The section follows Table 1 for both.
+The clear radii are half the printed diameters. Fig. 1 shows square edges on the outer singlets. The model infers flat lands from the difference between each singlet’s two printed clear radii. Surface 2 extends from 12.85 to 13.00 mm and surface 9 from 11.80 to 12.10 mm. Neither land changes the clear opening. Fig. 1 and the KMZ section also show both doublets with a square outer edge that runs past the cemented face. Surface 4 is therefore drawn to 12.10 mm and surface 7 to 10.35 mm, with their printed clear radii of 11.25 and 9.80 mm unchanged. The drawings also show a bevel on the two iris-facing faces, which the model approximates with a sloping edge. The drawing exaggerates the curvature of the cemented faces and the gap between the rear doublet and the last singlet. The section follows Table 1 for both.
 
 The iris radius of 9.07197 mm follows from the paraxial ray height at the stop for a 13.06607 mm entrance pupil radius at f/2. The six blades and later f/16 limit come from the KMZ sheet.
 
@@ -60,7 +60,7 @@ The offset rounds to 0.00204 mm at all nine settings. Between settings the large
 
 The family link is strong and the identification of Example 1 is probable. KMZ credits Byshkin and gives six elements in four groups, f/2, a 26.0 mm first clear diameter, 52.24 mm focal length, 38.12 mm back focus and a 36.3 mm vertex span. Example 1 reproduces that span exactly. Example 2 spans 37.72 mm. The patent was filed in 2005, ten years after production began in 1995.
 
-With one axial scale and origin for each example, the ten vertices in the KMZ section differ from Example 1 by 0.72 mm RMS and 1.17 mm at most. The corresponding differences for Example 2 are 1.19 and 2.54 mm. The production drawing shows straight cemented joins, as in Example 2. In Example 1 the two joins depart from a plane by only 0.29 and 0.15 mm at their clear edges. The dimensions and overall vertex positions favor Example 1.
+With one axial scale and origin for each example, the ten vertices in the KMZ section differ from Example 1 by about 0.7 mm RMS and 1.2 mm at most. The corresponding differences for Example 2 are about 1.2 and 2.5 mm. The small printed section limits each reading to about 0.2 mm. The production drawing shows straight cemented joins, as in Example 2. In Example 1 the two joins depart from a plane by only 0.29 and 0.15 mm at their clear edges. The dimensions and overall vertex positions favor Example 1.
 
 ## Corrections, 2026-12-26
 
@@ -68,7 +68,7 @@ The first version listed the Abbe numbers only in the glass labels and used the 
 
 Rim, glass and data review:
 
-- Kept all ten printed openings and both singlet lands.
+- Kept all ten printed openings and both singlet lands. Extended the drawn cemented faces to the outer edges of the doublets.
 - Labeled L3 and L4 by their optical values and distinguished the published BF24 data from the estimate used here.
 - Recorded the air space behind the lens, the f/2 design aperture, the 46° field and the 190 g weight for K2 and M2.
 

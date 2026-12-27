@@ -197,6 +197,7 @@ const LENS_DATA = {
     "8": {
       label: "Back focus",
       values: [
+        // printed 74.07 at infinity (41.15 × 1.8); re-solved for paraxial focus
         [73.9115, 76.4006, 78.9134, 81.424, 83.9228, 86.4698, 88.9897, 91.5478, 94.0864, 96.6522],
       ]
     },

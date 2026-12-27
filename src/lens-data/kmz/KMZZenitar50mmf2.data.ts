@@ -17,7 +17,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * The patent describes anomalous dispersion in F19 without quantifying it.
  *
  * The clear radii are half the printed diameters. Short inferred lands on surfaces 2 and 9
- * give the singlets the square edges shown in Fig. 1. The patent places the iris 4.3 mm behind
+ * give the singlets the square edges shown in Fig. 1. The cemented faces, surfaces 4 and 7, are
+ * drawn to the edge of each doublet with their printed openings kept. The iris is 4.3 mm behind
  * surface 5. Its 9.072 mm radius follows from f/2. Surface 5 limits the axial beam to about f/2.03.
  * Example 1 lists no glass in the 38.15 mm air space between the last surface and the image.
  * The aperture scale follows the later six-blade f/16 version. Infinity is the only printed state.
@@ -104,11 +105,11 @@ const LENS_DATA = {
     { label: "1", R: 44.264, d: 2.7, sd: 13, medium: 1 },
     { label: "2", R: 143.56, d: 2.2, sd: 12.85, rimExtensionSd: 13 },
     { label: "3", R: 23.879, d: 5.8, sd: 12.1, medium: 2 },
-    { label: "4", R: 220.274, d: 4.45, sd: 11.25, medium: 3 },
+    { label: "4", R: 220.274, d: 4.45, sd: 12.1, clearSd: 11.25, medium: 3 },
     { label: "5", R: 15.74, d: 4.3, sd: 9.05 },
     { label: "STO", R: "flat", d: 5.05 },
     { label: "6", R: -15.17, d: 2.25, sd: 8.75, medium: 4 },
-    { label: "7", R: 311.937, d: 5.6, sd: 9.8, medium: 5 },
+    { label: "7", R: 311.937, d: 5.6, sd: 10.35, clearSd: 9.8, medium: 5 },
     { label: "8", R: -21.23, d: 0.2, sd: 10.35 },
     { label: "9", R: 115.61, d: 3.75, sd: 11.8, rimExtensionSd: 12.1, medium: 6 },
     { label: "10", R: -44.264, sd: 12.1 },

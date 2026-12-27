@@ -15,7 +15,7 @@ The link to the MC Zenitar 2/50 family is strong. Example 1 is a probable match 
 
 1. The KMZ data sheet credits Byshkin with the optical design. Its section shows six elements in four groups, with a cemented pair on each side of the iris. Both patent examples share that arrangement and the f/2 aperture.
 2. The sheet gives a focal length of 52.24 mm for the nominal 50 mm lens, a back focus of 38.12 mm and a 26.0 mm front clear diameter. Example 1 specifies 52.2 mm, 38.15 mm and 26.0 mm. The sheet gives a 45° field with 46° in parentheses. The patent gives 46°.
-3. The distance from the first to the last surface distinguishes the two examples. The sheet gives 36.3 mm. The spacings in Table 1 sum to 36.30 mm and those in Table 2 to 37.72 mm. The drawing also favors Example 1, though its straight cemented interfaces leave the precise curvatures uncertain.
+3. The distance from the first to the last surface distinguishes the two examples. The sheet gives 36.3 mm. The spacings in Table 1 sum to 36.30 mm and those in Table 2 to 37.72 mm. In the drawing, the cemented interface in the front doublet lies about two-thirds of the way from its front to its back on the axis. The corresponding fractions are 57% in Example 1 and 86% in Example 2. The drawing shows both cemented interfaces as straight lines, so their precise curvatures remain uncertain.
 
 The K, M, K2, M2 and M2s versions cover the 24 × 36 mm frame. KMZ lists M42 × 1 and Pentax K mounts, an M46 × 0.75 filter thread and a six-blade diaphragm. The first aperture scale ran from f/2 to f/22. The model follows the later f/2 to f/16 scale. The sheet lists a weight of 190 g for the K2 and M2 variants. [2, pp. 1–2]
 

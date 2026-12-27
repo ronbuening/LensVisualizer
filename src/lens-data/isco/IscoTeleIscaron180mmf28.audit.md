@@ -77,7 +77,7 @@ The link is strong. [ISCO’s catalog, page 6](https://www.pacificrimcamera.com/
 
 ## Corrections, 2026-12-26
 
-The first version used the printed 74.07 mm back focus and carried its 0.15849 mm residual through the finite settings. The two tables agree, and no single transcription change accounts for both the stated focal length and back focus. The infinity gap was re-solved to 73.9115 mm and the nine finite gaps recalculated to 1.8 m. Travel changed from 22.7706 to 22.7407 mm. The effective focal length changed by 0 mm.
+The first version used the printed 74.07 mm back focus and carried its 0.15849 mm residual through the finite settings. The two tables agree, and no single transcription change accounts for both the stated focal length and back focus. The infinity gap was re-solved to 73.9115 mm and the nine finite gaps recalculated to 1.8 m. The earlier travel of 22.7706 mm corresponds to 5.9 ft (1,798.32 mm) with the residual carried through. The recalculated travel is 22.7407 mm at 1,800 mm. The effective focal length changed by 0 mm.
 
 The first version also used the catalog angle as a fixed field limit. The model now derives coverage from the full-frame format and the traced rays.
 

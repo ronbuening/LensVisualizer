@@ -75,7 +75,7 @@ The two dense flints use older glass types appropriate to the 1957 design. The c
 
 ## Focus Mechanism
 
-The patent gives the infinity prescription alone. The calculation assumes that all three components and the iris move together toward the subject. It takes the catalog’s 5.9 ft minimum distance, approximately 1.8 m, from the film plane.
+The patent gives the infinity prescription alone. The calculation assumes that all three components and the iris move together toward the subject. It uses 1.8 m from the film plane, the catalog’s 5.9 ft minimum distance rounded.
 
 | Setting | Last surface to film | Travel from infinity | Paraxial magnification |
 | --- | ---: | ---: | ---: |
