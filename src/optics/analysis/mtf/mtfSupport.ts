@@ -333,6 +333,7 @@ const OBSTRUCTED_DIFFRACTION: MtfNote = { code: "obstructed-diffraction" };
  *
  * @param state - prepared optical state
  * @param preferred - reader's preferred MTF method
+ * @param tilted - a nonzero lens tilt requires geometric MTF
  * @returns the usable method and the reason to disable diffraction, when applicable
  */
 export function resolveMtfMethod(
@@ -522,13 +523,13 @@ export function assessMtfSupport(
     !MTF_GRID_CAPS.includes(options.maxGridSize ?? MTF_DEFAULT_GRID_CAP)
   )
     return reject("invalid-input", { code: "invalid-request" });
-  // Untyped callers (audit scripts) must name the plane too: no silent default exists.
   if (
     options.targetMode !== undefined &&
     options.targetMode !== "sensor-parallel" &&
     options.targetMode !== "scheimpflug"
   )
     return reject("invalid-input", { code: "invalid-request" });
+  // Untyped callers (audit scripts) must name the image plane. Only the target mode has a default.
   if (!MTF_FOCUS_MODES.includes(options.focus)) return reject("invalid-input", { code: "focus-mode-required" });
   // Untyped callers can still pass a retired method name, which would otherwise compute as geometric.
   if (options.method !== "geometric" && options.method !== "diffraction")

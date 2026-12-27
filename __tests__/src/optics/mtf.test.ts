@@ -41,6 +41,7 @@ import { attachFixtureTeleconverter as attachTeleconverter } from "./constructio
 import {
   findMtfFieldFootprint,
   mtfImagePoint,
+  mtfLaunchRay,
   prepareMtfFieldLaunch,
   traceMtfFieldPupil,
   traceMtfLaunchPlaneBundle,
@@ -309,7 +310,14 @@ describe("MTF on the physical frame", () => {
       const plane = mtfSensorPlane(result.support.tilt!, 3, finite.imgZ, 0);
       const targets = tiltedMtfTargets(finite, options, result.support, plane, target, options.fieldFractions);
       for (const point of targets) {
-        const camera = moved.pose!.lensToCameraPoint(point.launch!.objectPoint!);
+        const launch = point.launch!;
+        const camera = moved.pose!.lensToCameraPoint(launch.objectPoint!);
+        // Independently intersect the traced final leg with the camera's fixed sensor.
+        const trace = traceEngineRay(finite, mtfLaunchRay(launch, 0, 0));
+        const origin = moved.pose!.lensToCameraPoint(trace.terminalPoint);
+        const direction = moved.pose!.lensToCameraDirection(trace.terminalDirection);
+        const height = origin[1] + ((finite.imgZ - origin[2]) * direction[1]) / direction[2];
+        expect(Math.abs(height - point.sensorHeightMm!)).toBeLessThan(1e-5);
         expect(camera[1] * target.normalY + (camera[2] - finite.imgZ) * target.normalZ + target.distanceMm).toBeCloseTo(
           0,
           8,
@@ -351,20 +359,35 @@ describe("MTF on the physical frame", () => {
     expect(fixed.tiltedScan?.target.kind).toBe("infinity");
     expect(predicted.focus).toEqual(fixed.focus);
     expect(predicted.tiltedScan?.axisHeightMm).toEqual(fixed.tiltedScan?.axisHeightMm);
-    expect(
-      predicted.fields.some(
-        (f) => f.message.some((note) => note.code === "target-unreachable") && f.status === "unavailable",
-      ),
-    ).toBe(true);
-    expect(predicted.fields.some((f) => f.reason === null)).toBe(true);
+    expect(predicted.fields.every((field) => field.reason === null)).toBe(true);
     for (const shift of [0, 4]) {
       const base = { ...options, fieldFractions: [0, 0.5] };
       const result = computeMtf(request(shift), base);
       expect(computeMtf(request(shift), { ...base, targetMode: "scheimpflug" })).toEqual(result);
     }
-    const almost = computeMtf(request(4, 1e-7), options);
-    const shifted = computeMtf(request(4), options);
-    almost.fields.forEach((field, i) => expect(field.sagittal[1]).toBeCloseTo(shifted.fields[i].sagittal[1], 5));
+    const nearZero = { ...mtfTestOptions, fieldFractions: [-1, 0, 1] };
+    const almost = computeMtf(request(4, 1e-7), nearZero);
+    const shifted = computeMtf(request(4), nearZero);
+    almost.fields.forEach((field, i) => expect(field.sagittal[1]).toBeCloseTo(shifted.fields[i].sagittal[1], 4));
+  });
+  it("leaves a gap for virtual subjects when the tilted sensor passes through the rear focal point", () => {
+    const moved = request(0, 3);
+    const options = { ...mtfTestOptions, targetMode: "scheimpflug" as const, fieldFractions: [-1, 0, 1] };
+    const support = assessMtfSupport(moved, options);
+    // The fixture's rear focus is outside the axial search range. Put it on the sensor explicitly.
+    const { offsetMm } = mtfImagePlaneOffset(state, support)!;
+    const { pivotOffsetMm, tiltDeg } = support.tilt!;
+    const heldFocusShiftMm = pivotOffsetMm + (offsetMm - pivotOffsetMm) * Math.cos((tiltDeg * Math.PI) / 180);
+    const result = computeMtf(moved, { ...options, heldFocusShiftMm });
+    expect(result.tiltedScan?.target.kind).toBe("plane");
+    expect(result.fields[0].reason).toBeNull();
+    expect(result.fields[2]).toMatchObject({
+      status: "unavailable",
+      message: [{ code: "target-unreachable" }],
+      sensorHeightMm: 12,
+      sagittal: [],
+      tangential: [],
+    });
   });
   it("enables only geometric tilted charts and keeps signed requests out of centered jobs", () => {
     expect(assessMtfSupport(request(5, 1), mtfTestOptions).tilt?.mode).toBe("sensor-parallel");

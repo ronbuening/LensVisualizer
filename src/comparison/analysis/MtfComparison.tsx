@@ -66,12 +66,10 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
     a.session.renderer.analysisContext?.request.pose?.movement.tiltDeg ||
     b.session.renderer.analysisContext?.request.pose?.movement.tiltDeg
   );
-  const diffractionUnavailable = tilted
-    ? TILT_GEOMETRIC
-    : resolveMtfMethod(stateA, "diffraction").diffractionUnavailable ||
-      resolveMtfMethod(stateB, "diffraction").diffractionUnavailable
-      ? BOTH_GEOMETRIC
-      : null;
+  const needsGeometric =
+    resolveMtfMethod(stateA, "diffraction").diffractionUnavailable ||
+    resolveMtfMethod(stateB, "diffraction").diffractionUnavailable;
+  const diffractionUnavailable = tilted ? TILT_GEOMETRIC : needsGeometric ? BOTH_GEOMETRIC : null;
   const shared = useMemo(
     () => ({
       ...mtfSharedOptions([

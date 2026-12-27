@@ -28,6 +28,7 @@ import { traceEngineRay } from "../../trace/rayAdapters.js";
 import { annularStopZoneForState } from "../../field/geometry.js";
 import type { PreparedGeometry } from "../../types.js";
 import {
+  type MtfFieldLaunch,
   findMtfFieldFootprint,
   mtfAimSpectrum,
   mtfImagePoint,
