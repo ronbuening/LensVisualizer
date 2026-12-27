@@ -50,6 +50,7 @@ const LENS_DATA = {
     {
       id: 1,
       name: "L1",
+      diagramLabel: "L1",
       label: "Element 1",
       type: "Negative Meniscus",
       nd: 1.903658,
@@ -63,6 +64,7 @@ const LENS_DATA = {
     {
       id: 2,
       name: "L2",
+      diagramLabel: "L2",
       label: "Element 2",
       type: "Biconvex Positive",
       nd: 1.496997,
@@ -78,6 +80,7 @@ const LENS_DATA = {
     {
       id: 3,
       name: "L3",
+      diagramLabel: "L3",
       label: "Element 3",
       type: "Positive Meniscus",
       nd: 1.593493,
@@ -90,6 +93,7 @@ const LENS_DATA = {
     {
       id: 4,
       name: "L4 resin",
+      diagramLabel: "L4r",
       label: "Element 4 resin",
       type: "Aspheric Resin Layer (1× Asph)",
       nd: 1.5184,
@@ -103,8 +107,9 @@ const LENS_DATA = {
     {
       id: 5,
       name: "L4",
+      diagramLabel: "L4",
       label: "Element 4",
-      type: "Negative Meniscus (1× Asph)",
+      type: "Negative Meniscus",
       nd: 1.883,
       indexReference: "d",
       glass: "TAFD30 (Hoya)",
@@ -116,6 +121,7 @@ const LENS_DATA = {
     {
       id: 6,
       name: "L5",
+      diagramLabel: "L5",
       label: "Element 5",
       type: "Biconcave Negative",
       nd: 1.7725,
@@ -128,6 +134,7 @@ const LENS_DATA = {
     {
       id: 7,
       name: "L6",
+      diagramLabel: "L6",
       label: "Element 6",
       type: "Biconvex Positive",
       nd: 1.846664,
@@ -140,6 +147,7 @@ const LENS_DATA = {
     {
       id: 8,
       name: "L7",
+      diagramLabel: "L7",
       label: "Element 7",
       type: "Biconcave Negative",
       nd: 1.7725,
@@ -152,6 +160,7 @@ const LENS_DATA = {
     {
       id: 9,
       name: "L8",
+      diagramLabel: "L8",
       label: "Element 8",
       type: "Biconvex Positive",
       nd: 1.48749,
@@ -164,6 +173,7 @@ const LENS_DATA = {
     {
       id: 10,
       name: "L9",
+      diagramLabel: "L9",
       label: "Element 9",
       type: "Biconvex Positive",
       nd: 1.496997,
@@ -173,10 +183,13 @@ const LENS_DATA = {
       focalLengthMm: 24.9312,
       vd: 81.6,
       role: "Low-dispersion positive member of the G3A doublet",
+      apd: "inferred",
+      apdNote: "The FCD1 catalog curve gives PgF 0.5389 and ΔPgF +0.0323 at νd 81.60. Sigma marks only L2 as SLD.",
     },
     {
       id: 11,
       name: "L10",
+      diagramLabel: "L10",
       label: "Element 10",
       type: "Negative Meniscus",
       nd: 1.910823,
@@ -190,6 +203,7 @@ const LENS_DATA = {
     {
       id: 12,
       name: "L11",
+      diagramLabel: "L11",
       label: "Element 11",
       type: "Biconcave Negative (1× Asph)",
       nd: 1.772502,
@@ -203,6 +217,7 @@ const LENS_DATA = {
     {
       id: 13,
       name: "L12",
+      diagramLabel: "L12",
       label: "Element 12",
       type: "Positive Meniscus",
       nd: 1.846664,
@@ -216,6 +231,7 @@ const LENS_DATA = {
     {
       id: 14,
       name: "L13",
+      diagramLabel: "L13",
       label: "Element 13",
       type: "Positive Meniscus",
       nd: 1.48749,
@@ -228,6 +244,7 @@ const LENS_DATA = {
     {
       id: 15,
       name: "L14",
+      diagramLabel: "L14",
       label: "Element 14",
       type: "Biconvex Positive (2× Asph)",
       nd: 1.592014,
@@ -240,6 +257,7 @@ const LENS_DATA = {
     {
       id: 16,
       name: "L15",
+      diagramLabel: "L15",
       label: "Element 15",
       type: "Biconcave Negative",
       nd: 1.910823,
@@ -252,6 +270,7 @@ const LENS_DATA = {
     {
       id: 17,
       name: "L16",
+      diagramLabel: "L16",
       label: "Element 16",
       type: "Positive Meniscus",
       nd: 1.56732,
@@ -636,7 +655,7 @@ const LENS_DATA = {
   },
   sensorStack: {
     source: "unresolved",
-    note: "The patent specifies an air gap from surface 31 to the image plane.",
+    note: "The patent lists only back focus after surface 31. It gives no sensor glass and does not say whether the distance is an air equivalent.",
   },
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "5" },

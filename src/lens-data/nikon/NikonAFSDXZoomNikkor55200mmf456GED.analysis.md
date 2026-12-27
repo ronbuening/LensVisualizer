@@ -89,7 +89,7 @@ The front surface does most of the bending. L10 directs the beam across a 16.5 m
 **L11, negative meniscus.** nd = 1.8348, νd = 42.7. Glass: J-LASF05 (Hikari). f = −29.84 mm.\
 **L12, biconvex positive.** nd = 1.6200, νd = 36.2. Glass: S-TIM2 (Ohara). f = +16.51 mm.
 
-The steepest surface in the lens is the shared face at +12.93 mm radius. L12 dominates the doublet’s power, giving the pair a focal length of +36.45 mm. The negative meniscus moderates the convergence before the final singlet.
+The steepest surface in the lens is the shared face at +12.93 mm radius. L12 dominates the doublet’s power, giving the pair a focal length of +36.45 mm. L11 reduces the doublet’s net positive power. Its front face increases convergence, and the cemented interface reduces it.
 
 ### L13 — Biconcave negative
 
@@ -116,12 +116,6 @@ Table 5 gives the d-line index and Abbe number for each element. The model keeps
 | S-TIM2 (Ohara) | L12 | 1.6200 | 36.2 |
 | TAF4 (Hoya) | L13 | 1.7880 | 47.4 |
 
-## Chromatic Correction Strategy
-
-The patent recommends anomalous dispersion in at least one of G1’s positive elements to help limit lateral color at telephoto. The ED assignments to L2 and L7 follow from the two highlighted positions in Nikon’s drawing and their unusually high Abbe numbers. The J-FKH1 curve gives both elements a relative partial dispersion $P_{g,F}$ of 0.5386. Pairing L2 with the more dispersive negative L1 helps control color as G1 moves. [Patent, discussion of condition (5)](https://patents.google.com/patent/US7274519B2/en) · [Nikon optical section](https://www.nikonusa.com/fileuploads/pdfs/Nikkor%20lens%20Broch_061017.pdf#page=6)
-
-Figure 10 shows how the correction changes with zoom. At the edge of the pupil the g line focuses behind the d line at wide angle and in front of it at telephoto. The calculated separations are about +0.29 mm and −0.53 mm, respectively, compared with about +0.27 mm and −0.52 mm in the plots. Several combinations of catalog glasses reproduce this change within the precision of the drawing. [Figures 10A–C](https://patents.google.com/patent/US7274519B2/en)
-
 ## Focus Mechanism and Diaphragm
 
 Example 5 specifies that the entire first group advances toward the subject as the lens focuses closer. At any given zoom setting, G2, G3 and the iris stay in place. Only d5 changes. Nikon specifies a compact Silent Wave Motor for autofocus and a minimum distance of 0.95 m. [Example 5](https://patents.google.com/patent/US7274519B2/en) · [Nikon specifications](https://www.nikonusa.com/fileuploads/pdfs/2156_specs.pdf)
@@ -137,6 +131,12 @@ The patent gives no finite-distance spacings. The model calculates travel at 24 
 The stop is surface 11. Its calculated radius changes from 9.900 mm at wide to 9.204 mm at middle and 9.160 mm at telephoto. Nikon specifies nine rounded blades, a smallest aperture of f/22 at wide and f/32 at telephoto, and a 52 mm filter thread. [Nikon specifications](https://www.nikonusa.com/fileuploads/pdfs/2156_specs.pdf)
 
 The clear radii follow Figure 9, with L6 limited by the gap to L5. They admit the full on-axis beam at infinity. At 0.95 m and telephoto, the front group clips the outer part of the beam. About 93.2% of the sampled iris area then transmits on axis and 52.7% at the APS-C corner. The drawing’s precision limits these estimates.
+
+## Chromatic Correction Strategy
+
+The patent recommends anomalous dispersion in at least one of G1’s positive elements to help limit lateral color at telephoto. The ED assignments to L2 and L7 follow from the two highlighted positions in Nikon’s drawing and their unusually high Abbe numbers. The J-FKH1 curve gives both elements a relative partial dispersion $P_{g,F}$ of 0.5386. Pairing L2 with the more dispersive negative L1 helps control color as G1 moves. [Patent, discussion of condition (5)](https://patents.google.com/patent/US7274519B2/en) · [Nikon optical section](https://www.nikonusa.com/fileuploads/pdfs/Nikkor%20lens%20Broch_061017.pdf#page=6)
+
+Figure 10 shows how the correction changes with zoom. At the edge of the pupil the g line focuses behind the d line at wide angle and in front of it at telephoto. The calculated separations are about +0.29 mm and −0.53 mm, respectively, compared with about +0.27 mm and −0.52 mm in the plots. Several combinations of catalog glasses reproduce this change within the precision of the drawing. [Figures 10A–C](https://patents.google.com/patent/US7274519B2/en)
 
 ## Conditional Expressions
 

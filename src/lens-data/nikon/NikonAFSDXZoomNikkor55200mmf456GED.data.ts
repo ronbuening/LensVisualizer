@@ -6,7 +6,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * middle and telephoto spacings at infinity. The printed back focus stays
  * at each of those settings. The middle f-number comes from Fig. 10B.
  * The 18 intermediate zoom settings interpolate d10, back focus and
- * f-number, with d5 solved for infinity focus. All near settings use
+ * f-number, with d5 solved for infinity focus. G2 moves toward the
+ * image up to the middle setting, then toward the subject. Only d5
+ * changes with both zoom and focus. d10 and back focus change only
+ * with zoom. All near settings use
  * calculated travel of G1 toward the subject, down to 0.95 m.
  * The clear radii come from Fig. 9, with L6 limited by clearance to L5.
  * The front rims clip part of the close telephoto beam. The iris radii
@@ -352,7 +355,7 @@ const LENS_DATA = {
     { text: "C3", fromSurface: "14", toSurface: "16" },
     { text: "C4", fromSurface: "19", toSurface: "21" },
   ],
-  sensorStack: { source: "unresolved", note: "Table 5 gives the back focus in air." },
+  sensorStack: { source: "unresolved", note: "Table 5 lists back focus without specifying sensor glass or whether the distance is air-equivalent." },
   layout: { scFill: 0.6, yScFill: 0.5 },
   checks: { gapSagFrac: 0.97 },
 } satisfies LensDataV2Input;

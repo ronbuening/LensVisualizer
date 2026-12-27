@@ -7,7 +7,7 @@
 **Inventors:** Yutaka Kamimura\
 **Assignee:** Sigma Corporation\
 **Filed:** June 14, 2012\
-**Published:** July 20, 2016 (grant). The application appeared on December 26, 2013.\
+**Published:** July 20, 2016 (grant, registered on June 24, 2016). The application appeared on December 26, 2013.\
 **Example details:** 数値実施例1, ¶0126, pp. 19–20, Figs. 1–10 and the conditions in ¶0132.
 
 The prescription uses the patent's dimensions without scaling. Example 1 is a strong match for Sigma's APS-C Macro zoom. Three observations support the identification.
@@ -125,7 +125,7 @@ The positive flint shares S22 with L11. Together they form G3B1, with a focal le
 
 nd = 1.487490, νd = 70.44. Glass: FC5 (Hoya). f = +141.17 mm.
 
-This weak positive singlet forms G3B2. It reduces the net negative power of G3B to a focal length of −52.61 mm.
+This weak positive singlet forms G3B2. It reduces the magnitude of G3B's negative power. Paragraph 0101 describes G3B as positive, but the prescription gives −52.61 mm, agreeing with the table on page 20.
 
 ### G4 — Rear correction
 

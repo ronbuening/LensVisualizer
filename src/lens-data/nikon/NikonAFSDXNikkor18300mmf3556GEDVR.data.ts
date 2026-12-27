@@ -44,8 +44,8 @@ const LENS_DATA = {
       "19 ELEMENTS / 14 GROUPS",
       "3 ASPHERICAL ELEMENTS",
       "3 ED ELEMENTS",
-      "DESIGN f = 18.52363–291.21725 mm",
-      "DESIGN F/3.60558–5.89616",
+      "DESIGN f = 18.52–291.22 mm",
+      "DESIGN F/3.61–5.90",
       "VIBRATION REDUCTION",
       "77 mm FILTER",
       "APPROX. 830 g"
@@ -90,6 +90,7 @@ const LENS_DATA = {
     {
       id: 1,
       name: "L11",
+      diagramLabel: "L11",
       label: "L11 — Negative Meniscus",
       type: "Negative Meniscus",
       nd: 1.834,
@@ -103,6 +104,7 @@ const LENS_DATA = {
     {
       id: 2,
       name: "L12",
+      diagramLabel: "L12",
       label: "L12 — Biconvex Positive",
       type: "Biconvex Positive",
       nd: 1.49782,
@@ -118,6 +120,7 @@ const LENS_DATA = {
     {
       id: 3,
       name: "L13",
+      diagramLabel: "L13",
       label: "L13 — Positive Meniscus",
       type: "Positive Meniscus",
       nd: 1.59319,
@@ -132,6 +135,7 @@ const LENS_DATA = {
     {
       id: 4,
       name: "L21r",
+      diagramLabel: "L21r",
       label: "L21r — Aspheric Resin Layer",
       type: "Aspheric Resin Layer",
       nd: 1.55389,
@@ -145,19 +149,21 @@ const LENS_DATA = {
     {
       id: 5,
       name: "L21",
-      label: "L21 — Negative Meniscus (1× Asph)",
-      type: "Negative Meniscus (1× Asph)",
+      diagramLabel: "L21",
+      label: "L21 — Negative Meniscus",
+      type: "Negative Meniscus",
       nd: 1.83481,
       vd: 42.72,
       indexReference: "d",
       focalLengthMm: -26.890029,
       glass: "J-LASF05 (Hikari)",
       cemented: "H1",
-      role: "Negative meniscus at the entrance to G2."
+      role: "Negative meniscus at the entrance to G2 with the aspheric resin layer L21r on its front face."
     },
     {
       id: 6,
       name: "L22",
+      diagramLabel: "L22",
       label: "L22 — Biconcave Negative",
       type: "Biconcave Negative",
       nd: 1.816,
@@ -170,6 +176,7 @@ const LENS_DATA = {
     {
       id: 7,
       name: "L23",
+      diagramLabel: "L23",
       label: "L23 — Biconvex Positive",
       type: "Biconvex Positive",
       nd: 1.78472,
@@ -182,6 +189,7 @@ const LENS_DATA = {
     {
       id: 8,
       name: "L24",
+      diagramLabel: "L24",
       label: "L24 — Biconcave Negative",
       type: "Biconcave Negative",
       nd: 1.816,
@@ -195,6 +203,7 @@ const LENS_DATA = {
     {
       id: 9,
       name: "L25",
+      diagramLabel: "L25",
       label: "L25 — Biconvex Positive",
       type: "Biconvex Positive",
       nd: 1.80809,
@@ -208,6 +217,7 @@ const LENS_DATA = {
     {
       id: 10,
       name: "L31",
+      diagramLabel: "L31",
       label: "L31 — Biconvex Positive",
       type: "Biconvex Positive",
       nd: 1.59319,
@@ -222,6 +232,7 @@ const LENS_DATA = {
     {
       id: 11,
       name: "L32",
+      diagramLabel: "L32",
       label: "L32 — Biconvex Positive",
       type: "Biconvex Positive",
       nd: 1.48749,
@@ -234,6 +245,7 @@ const LENS_DATA = {
     {
       id: 12,
       name: "L33",
+      diagramLabel: "L33",
       label: "L33 — Biconvex Positive",
       type: "Biconvex Positive",
       nd: 1.48749,
@@ -247,6 +259,7 @@ const LENS_DATA = {
     {
       id: 13,
       name: "L34",
+      diagramLabel: "L34",
       label: "L34 — Negative Meniscus",
       type: "Negative Meniscus",
       nd: 1.80809,
@@ -260,6 +273,7 @@ const LENS_DATA = {
     {
       id: 14,
       name: "L41r",
+      diagramLabel: "L41r",
       label: "L41r — Aspheric Resin Layer",
       type: "Aspheric Resin Layer",
       nd: 1.55389,
@@ -273,19 +287,21 @@ const LENS_DATA = {
     {
       id: 15,
       name: "L41",
-      label: "L41 — Biconcave Negative (1× Asph)",
-      type: "Biconcave Negative (1× Asph)",
+      diagramLabel: "L41",
+      label: "L41 — Biconcave Negative",
+      type: "Biconcave Negative",
       nd: 1.6968,
       vd: 55.52,
       indexReference: "d",
       focalLengthMm: -26.965942,
       glass: "J-LAK14 (Hikari)",
       cemented: "H2",
-      role: "Negative lens at the entrance to G32."
+      role: "Negative lens at the entrance to G32 with the aspheric resin layer L41r on its front face."
     },
     {
       id: 16,
       name: "L42",
+      diagramLabel: "L42",
       label: "L42 — Positive Meniscus",
       type: "Positive Meniscus",
       nd: 1.72825,
@@ -299,6 +315,7 @@ const LENS_DATA = {
     {
       id: 17,
       name: "L43",
+      diagramLabel: "L43",
       label: "L43 — Negative Meniscus",
       type: "Negative Meniscus",
       nd: 1.72916,
@@ -311,6 +328,7 @@ const LENS_DATA = {
     {
       id: 18,
       name: "L51",
+      diagramLabel: "L51",
       label: "L51 — Positive Meniscus (1× Asph)",
       type: "Positive Meniscus (1× Asph)",
       nd: 1.58913,
@@ -323,6 +341,7 @@ const LENS_DATA = {
     {
       id: 19,
       name: "L52",
+      diagramLabel: "L52",
       label: "L52 — Biconvex Positive",
       type: "Biconvex Positive",
       nd: 1.48749,
@@ -335,6 +354,7 @@ const LENS_DATA = {
     {
       id: 20,
       name: "L53",
+      diagramLabel: "L53",
       label: "L53 — Biconcave Negative",
       type: "Biconcave Negative",
       nd: 1.883,
@@ -348,6 +368,7 @@ const LENS_DATA = {
     {
       id: 21,
       name: "L54",
+      diagramLabel: "L54",
       label: "L54 — Biconvex Positive",
       type: "Biconvex Positive",
       nd: 1.54814,
@@ -759,11 +780,11 @@ const LENS_DATA = {
     ]
   },
   groups: [
-    { text: "G1 (+)", fromSurface: "1", toSurface: "5" },
-    { text: "G2 (−) / Focus", fromSurface: "6A", toSurface: "15" },
-    { text: "G31 (+)", fromSurface: "STO", toSurface: "23" },
-    { text: "G32 (−) / VR", fromSurface: "24A", toSurface: "29" },
-    { text: "G33 (+)", fromSurface: "30A", toSurface: "36" }
+    { text: "G1", fromSurface: "1", toSurface: "5" },
+    { text: "G2", fromSurface: "6A", toSurface: "15" },
+    { text: "G31", fromSurface: "STO", toSurface: "23" },
+    { text: "G32", fromSurface: "24A", toSurface: "29" },
+    { text: "G33", fromSurface: "30A", toSurface: "36" }
   ],
   doublets: [
     { text: "D1", fromSurface: "1", toSurface: "3" },
