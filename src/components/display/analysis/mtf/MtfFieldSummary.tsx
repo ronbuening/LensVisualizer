@@ -44,10 +44,16 @@ export default function MtfFieldSummary({
 }: MtfFieldSummaryProps) {
   const isSweep = view === "aperture" || view === "zoom";
   const count = (test: (field: MtfResult["fields"][number]) => boolean) => result.fields.filter(test).length;
+  const noSubject = (field: MtfResult["fields"][number]) =>
+    field.message.some((note) => note.code === "target-unreachable");
   const parts = [
     [count((f) => f.status === "converged"), MTF_STATUS_LABEL.converged],
     [count((f) => f.status === "unconverged" && !f.partialConvergence), MTF_STATUS_LABEL.unconverged],
-    [count((f) => f.status === "unavailable" && f.reason !== "outside-modeled-field"), MTF_STATUS_LABEL.unavailable],
+    [
+      count((f) => f.status === "unavailable" && f.reason !== "outside-modeled-field" && !noSubject(f)),
+      MTF_STATUS_LABEL.unavailable,
+    ],
+    [count(noSubject), msg("mtf.status.noSubject")],
     [count((f) => !!f.partialConvergence), msg("mtf.target.partial")],
     [count((f) => f.reason === "outside-modeled-field"), msg("mtf.status.outsideModel")],
     [count((f) => f.status === "pending"), MTF_STATUS_LABEL.pending],

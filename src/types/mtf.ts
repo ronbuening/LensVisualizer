@@ -43,7 +43,17 @@ export interface MtfTilt {
 export type MtfTargetPlane =
   | { kind: "infinity" }
   | { kind: "unavailable" }
-  | { kind: "plane"; normalY: number; normalZ: number; distanceMm: number; angleDeg: number };
+  | {
+      kind: "plane";
+      normalY: number;
+      normalZ: number;
+      distanceMm: number;
+      angleDeg: number;
+      /** Scheimpflug only: f / sin(tilt), from the lens to the line the plane of focus pivots about. */
+      hingeDistanceMm?: number;
+      /** Scheimpflug with the axial object at infinity: the plane runs parallel to the lens axis. */
+      parallelToAxis?: true;
+    };
 
 export type MtfSpectrum = "reference" | "cdf" | "photopic" | "single";
 /**

@@ -51,7 +51,6 @@ import {
 } from "./mtf/MtfChartMarks.js";
 import { STATION_COORDINATE_TOLERANCE } from "../../../optics/publishedStations.js";
 import { formatFNumber } from "../../../optics/optics.js";
-import { toggleBtn } from "../../../utils/style/styles.js";
 import { graphemes, textWidth, wrap } from "../../../utils/svgExport.js";
 import { SvgChartFrame } from "./charts/SvgChartFrame.js";
 import { useChartCrosshair } from "./charts/useChartCrosshair.js";
@@ -304,21 +303,25 @@ export default function MtfChart({
   return (
     <figure ref={exportRef} style={{ margin: "12px 0" }} aria-label={sensor ? msg("mtf.overSensor") : VIEW_NAME[view]}>
       {span ? (
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 8,
-            flexWrap: "wrap",
-            justifyContent: "space-between",
-            fontSize: 11,
-          }}
-        >
-          <span>{msg("mtf.target.span", { min: span.min.toFixed(digits), max: span.max.toFixed(digits) })}</span>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", fontSize: 11 }}>
+          <span>
+            {msg("mtf.target.span", {
+              min: span.min.toFixed(digits).replace("-", "−"),
+              max: span.max.toFixed(digits).replace("-", "−"),
+            })}
+          </span>
           {canFit ? (
             <button
               type="button"
-              style={toggleBtn(t, false, { padding: "5px 8px" })}
+              style={{
+                background: "none",
+                border: `1px solid ${t.panelBorder}`,
+                borderRadius: 4,
+                color: t.value,
+                cursor: "pointer",
+                font: "inherit",
+                padding: "2px 8px",
+              }}
               onClick={() => setFitTarget(!fitted)}
             >
               {msg(fitted ? "mtf.target.full" : "mtf.target.fit")}

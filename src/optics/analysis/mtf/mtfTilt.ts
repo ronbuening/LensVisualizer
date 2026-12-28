@@ -71,6 +71,8 @@ export function mtfObjectPlane(state: PreparedGeometry, support: MtfSupport, pla
     normalZ: sign * z,
     distanceMm: Math.abs(constant),
     angleDeg: angleDeg > 90 ? angleDeg - 180 : angleDeg < -90 ? angleDeg + 180 : angleDeg,
+    hingeDistanceMm: Math.abs(1 / (c * sin)),
+    ...(objectZ === null ? { parallelToAxis: true as const } : {}),
   };
 }
 

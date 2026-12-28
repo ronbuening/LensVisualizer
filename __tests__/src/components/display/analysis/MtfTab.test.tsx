@@ -521,16 +521,19 @@ describe("MTF tab", () => {
     const props = { L: lens, t: mockTheme, preparedState: target, currentEPSD: 1, currentPhysStopSD: 1 };
     const { rerender } = render(<MtfTab {...props} analysisContext={analysisContext} />);
     await screen.findByRole("figure", { name: /sensor height/ });
-    const selector = screen.getByRole("combobox", { name: "Target plane" }) as HTMLSelectElement;
+    const selector = screen.getByRole("combobox", { name: "Subject plane" }) as HTMLSelectElement;
     expect(selector.value).toBe("sensor-parallel");
     expect(calls.jobs[0].perspective?.movement).toEqual({ shiftMm: 0, tiltDeg: 3 });
     expect(calls.jobs[0].options).toMatchObject({ targetMode: "sensor-parallel", method: "geometric" });
     expect(screen.queryByRole("button", { name: "Field map" })).toBeNull();
+    // Tilt offers no diffraction method, so its overlay and hint are not shown.
+    expect(screen.queryByRole("button", { name: "Diffraction limit" })).toBeNull();
+    expect(screen.queryByText("Requires diffraction method.")).toBeNull();
     fireEvent.change(selector, { target: { value: "scheimpflug" } });
     expect(screen.queryByRole("figure")).toBeNull();
     await screen.findByRole("figure", { name: /sensor height/ });
     expect(calls.jobs.at(-1)?.options.targetMode).toBe("scheimpflug");
-    expect(screen.getAllByText(/Perpendicular distance from the original sensor center/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Hinge distance J/).length).toBeGreaterThan(0);
     fireEvent.click(screen.getByRole("button", { name: "Copy CSV" }));
     await screen.findByText("Copied");
     expect(writeText.mock.calls[0][0]).toContain("Target mode,Target geometry,Target angle (deg)");
@@ -540,7 +543,7 @@ describe("MTF tab", () => {
       targetMode: "scheimpflug",
     });
     rerender(<MtfTab {...props} />);
-    expect(screen.queryByRole("combobox", { name: "Target plane" })).toBeNull();
+    expect(screen.queryByRole("combobox", { name: "Subject plane" })).toBeNull();
     expect((screen.getByRole("combobox", { name: "MTF method" }) as HTMLSelectElement).value).toBe("diffraction");
     await screen.findByRole("figure");
   });
@@ -1651,7 +1654,7 @@ describe("MTF chart", () => {
     };
     const { rerender } = render(chart(-8));
     const marker = () => screen.getByText("Lens axis").parentElement!.querySelector("line")!;
-    const boundary = "Beyond target plane’s infinity boundary";
+    const boundary = "Past infinity: no subject";
     const label = screen.getByLabelText(boundary);
     const lines = Array.from(label.querySelectorAll("tspan"));
     expect(lines.length).toBeGreaterThan(1);
@@ -1698,24 +1701,26 @@ describe("MTF chart", () => {
       ],
     };
     const { rerender } = render(<MtfChart result={scan} view="field" frequencies={[10, 30, 50]} t={mockTheme} />);
-    expect(screen.getByText("Real target from 11.78 to 12.00 mm")).toBeTruthy();
+    expect(screen.getByText("The plane of focus is imaged from 11.78 to 12.00 mm.")).toBeTruthy();
     expect(screen.getByText("11.89")).toBeTruthy();
     expect(screen.queryByText("Lens axis")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Full sensor" }));
+    fireEvent.click(screen.getByRole("button", { name: "Show full sensor" }));
     expect(screen.getByText("Lens axis")).toBeTruthy();
-    expect(screen.getByLabelText("Beyond target plane’s infinity boundary").querySelectorAll("tspan")).toHaveLength(1);
+    expect(screen.getByLabelText("Past infinity: no subject").querySelectorAll("tspan")).toHaveLength(1);
     fireEvent.keyDown(screen.getByRole("group", { name: /MTF chart values/ }), { key: "End" });
     const readout = screen.getByText(/10 lp\/mm S/);
     expect(readout.textContent).toContain("30 lp/mm S");
     expect(readout.textContent).not.toContain("50 lp/mm S");
     expect(readout.textContent).toContain("partially converged");
-    fireEvent.click(screen.getByRole("button", { name: "Fit target" }));
+    fireEvent.click(screen.getByRole("button", { name: "Zoom to this range" }));
     expect(screen.getByText("11.89")).toBeTruthy();
 
     const missed = { ...scan, tiltedScan: { ...scan.tiltedScan!, targetSpan: undefined }, fields: [scan.fields[0]] };
     rerender(<MtfChart result={missed} view="field" frequencies={[10]} t={mockTheme} />);
-    expect(screen.getByText(/The entire frame lies beyond the target plane’s infinity boundary/)).toBeTruthy();
-    expect(screen.queryByRole("button", { name: "Fit target" })).toBeNull();
+    expect(
+      screen.getByText(/The whole frame looks past the point where the plane of focus reaches infinity/),
+    ).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Zoom to this range" })).toBeNull();
   });
 
   it("withholds unconverged frequency readouts and values beyond the converged band", () => {

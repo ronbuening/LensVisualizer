@@ -251,21 +251,24 @@ export default function MtfControls({
             </Toggle>
           ))}
         </ToggleGroup>
-        <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-          <ToggleGroup label={msg("mtf.limit")} t={t}>
-            <Toggle
-              t={t}
-              active={preferences.diffractionLimit && method === "diffraction"}
-              disabled={method === "geometric"}
-              title={method === "geometric" ? msg("mtf.limitNeedsDiffraction") : undefined}
-              last
-              onClick={() => onChange({ diffractionLimit: !preferences.diffractionLimit })}
-            >
-              {msg("mtf.limitButton")}
-            </Toggle>
-          </ToggleGroup>
-          {method === "geometric" ? <span style={{ color: t.muted }}>{msg("mtf.limitNeedsDiffraction")}</span> : null}
-        </span>
+        {/* Tilt has no diffraction method to switch to, so the overlay and its hint would lead nowhere. */}
+        {tilted ? null : (
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+            <ToggleGroup label={msg("mtf.limit")} t={t}>
+              <Toggle
+                t={t}
+                active={preferences.diffractionLimit && method === "diffraction"}
+                disabled={method === "geometric"}
+                title={method === "geometric" ? msg("mtf.limitNeedsDiffraction") : undefined}
+                last
+                onClick={() => onChange({ diffractionLimit: !preferences.diffractionLimit })}
+              >
+                {msg("mtf.limitButton")}
+              </Toggle>
+            </ToggleGroup>
+            {method === "geometric" ? <span style={{ color: t.muted }}>{msg("mtf.limitNeedsDiffraction")}</span> : null}
+          </span>
+        )}
         {view !== "field" ? (
           <>
             <Select<MtfFrequencyField>

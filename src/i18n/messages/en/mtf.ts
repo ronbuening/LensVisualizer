@@ -12,26 +12,28 @@ export const mtf = {
   "mtf.radius": "Axis distance (mm)",
   "mtf.table.bySensor": "MTF by sensor height, sagittal / tangential — {values}",
   "mtf.tilt": "Tilt supports geometric MTF only. Set tilt to 0° for diffraction and field maps.",
-  "mtf.target.label": "Target plane",
+  "mtf.target.label": "Subject plane",
   "mtf.target.parallel": "Sensor-parallel",
   "mtf.target.scheimpflug": "Scheimpflug-aligned",
   "mtf.target.help":
-    "Sensor-parallel keeps the subject at the documented distance or at infinity. Scheimpflug uses the plane of focus predicted by first-order optics. Both use one image plane across the frame.",
+    "Sensor-parallel measures a flat subject facing the camera, so tilt leaves only a band of it in focus. Scheimpflug-aligned measures the tilted plane the lens focuses on, which pivots about a hinge line J = f / sin(tilt) from the lens. Both pass through the focused point on the lens axis and use one sensor position for the whole frame.",
   "mtf.target.header": "Tilt {tilt}° · {target}",
-  "mtf.target.plane":
-    "Target angle relative to sensor {angle}° · Perpendicular distance from the original sensor center {distance} mm",
-  "mtf.target.coincide": "At zero tilt the two target planes coincide.",
-  "mtf.target.unreachable": "The target has no real subject at some sensor heights. Those samples are omitted.",
-  "mtf.target.virtual": "Beyond target plane’s infinity boundary",
-  "mtf.target.span": "Real target from {min} to {max} mm",
-  "mtf.target.full": "Full sensor",
-  "mtf.target.fit": "Fit target",
+  "mtf.target.facing": "Subject plane {distance} in front of the sensor",
+  "mtf.target.alongAxis": "Plane of focus parallel to the lens axis · Hinge distance J {hinge}",
+  "mtf.target.inclined": "Plane of focus {angle}° from the sensor plane · Hinge distance J {hinge}",
+  "mtf.target.coincide": "At zero tilt the two subject planes are the same.",
+  "mtf.target.unreachable":
+    "Past the point where the plane of focus reaches infinity. No subject exists there, so no MTF is drawn.",
+  "mtf.target.virtual": "Past infinity: no subject",
+  "mtf.target.span": "The plane of focus is imaged from {min} to {max} mm.",
+  "mtf.target.full": "Show full sensor",
+  "mtf.target.fit": "Zoom to this range",
   "mtf.target.none":
-    "The entire frame lies beyond the target plane’s infinity boundary. Change focus, tilt or shift, or choose Sensor-parallel.",
+    "The whole frame looks past the point where the plane of focus reaches infinity, so there is no subject to measure. Focus closer, change tilt or shift, or choose Sensor-parallel.",
   "mtf.target.partial": "partially converged",
   "mtf.target.verified":
     "Each curve stops at the last sensor height where that frequency is verified. Higher frequencies may stop sooner.",
-  "mtf.target.undefined": "The predicted target plane is undefined. Try Sensor-parallel.",
+  "mtf.target.undefined": "No plane of focus could be predicted here. Try Sensor-parallel.",
   "mtf.physicalFocus":
     "All fields share one focus plane. The signed chart runs from the top to the bottom of the sensor. Maps sample radii from the lens axis to the farthest frame corner.",
   "mtf.extent":
@@ -59,6 +61,7 @@ export const mtf = {
   "mtf.status.withheld": "withheld",
   "mtf.status.error": "error",
   "mtf.status.outsideModel": "outside model",
+  "mtf.status.noSubject": "no subject",
   "mtf.statusCount": "{count} {status}",
   "mtf.statusPoints": "{counts} points (one sagittal/tangential pair each)",
   "mtf.statusError": "error: {error}",

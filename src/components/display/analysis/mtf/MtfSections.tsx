@@ -107,7 +107,6 @@ export function MtfLensHeader({ model, t }: MtfSectionProps) {
   const { L, view, options, support, fNumber, focalLengthMm, shown, vignetting, spectrum, updatePreferences } = model;
   const muted = mutedStyle(t);
   const target = shown?.tiltedScan?.target;
-  const unreachable = shown?.fields.some((field) => field.message.some((note) => note.code === "target-unreachable"));
   return (
     <>
       <p style={muted}>
@@ -117,9 +116,7 @@ export function MtfLensHeader({ model, t }: MtfSectionProps) {
       </p>
       {support.tilt ? (
         <p style={muted}>
-          {[mtfTiltLabel(support.tilt), target && mtfTargetLabel(target), unreachable && msg("mtf.target.unreachable")]
-            .filter(Boolean)
-            .join(" · ")}
+          {[mtfTiltLabel(support.tilt), target && mtfTargetLabel(target)].filter(Boolean).join(" · ")}
         </p>
       ) : model.preferences.targetMode === "scheimpflug" && L.perspectiveControl ? (
         <p style={muted}>{msg("mtf.target.coincide")}</p>

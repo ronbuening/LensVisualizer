@@ -16,23 +16,24 @@ export const mtf = {
   "mtf.target.parallel": "Sensorparallel",
   "mtf.target.scheimpflug": "Nach Scheimpflug",
   "mtf.target.help":
-    "Sensorparallel hält das Objekt im dokumentierten Abstand oder im Unendlichen. Scheimpflug verwendet die paraxial berechnete Schärfeebene. Beide verwenden eine gemeinsame Bildebene für das gesamte Bild.",
+    "„Sensorparallel“ misst ein ebenes Motiv parallel zum Sensor. Durch den Tilt bleibt davon nur ein Streifen scharf. „Nach Scheimpflug“ misst die geneigte Ebene, auf die das Objektiv scharfstellt. Sie dreht sich um eine Scharnierlinie im Abstand J = f / sin(Tilt) vom Objektiv. Beide Ebenen gehen durch den scharfgestellten Punkt auf der Objektivachse und verwenden eine Sensorlage für das gesamte Bild.",
   "mtf.target.header": "Tilt {tilt}° · {target}",
-  "mtf.target.plane":
-    "Winkel der Objektebene zum Sensor {angle}° · Lotabstand von der ursprünglichen Sensormitte {distance} mm",
-  "mtf.target.coincide": "Bei 0° Tilt fallen beide Objektebenen zusammen.",
+  "mtf.target.facing": "Objektebene {distance} vor dem Sensor",
+  "mtf.target.alongAxis": "Schärfeebene parallel zur Objektivachse · Scharnierabstand J {hinge}",
+  "mtf.target.inclined": "Schärfeebene {angle}° zur Sensorebene · Scharnierabstand J {hinge}",
+  "mtf.target.coincide": "Bei 0° Tilt sind beide Objektebenen gleich.",
   "mtf.target.unreachable":
-    "Für einige Sensorhöhen gibt es kein reelles Objekt auf dieser Ebene. Diese Messpunkte entfallen.",
-  "mtf.target.virtual": "Jenseits der Unendlichgrenze der Objektebene",
-  "mtf.target.span": "Reales Objekt von {min} bis {max} mm",
-  "mtf.target.full": "Ganzer Sensor",
-  "mtf.target.fit": "Objektbereich",
+    "Jenseits des Punkts, an dem die Schärfeebene das Unendliche erreicht. Dort gibt es kein Motiv, daher wird keine MTF gezeichnet.",
+  "mtf.target.virtual": "Jenseits von Unendlich: kein Motiv",
+  "mtf.target.span": "Die Schärfeebene wird von {min} bis {max} mm abgebildet.",
+  "mtf.target.full": "Ganzen Sensor zeigen",
+  "mtf.target.fit": "Auf diesen Bereich zoomen",
   "mtf.target.none":
-    "Das gesamte Bild liegt jenseits der Unendlichgrenze der Objektebene. Fokus, Tilt oder Shift ändern oder „Sensorparallel“ wählen.",
+    "Das gesamte Bild liegt jenseits des Punkts, an dem die Schärfeebene das Unendliche erreicht. Es gibt also kein Motiv zum Messen. Näher fokussieren, Tilt oder Shift ändern oder „Sensorparallel“ wählen.",
   "mtf.target.partial": "teilweise konvergiert",
   "mtf.target.verified":
     "Jede Kurve endet bei der letzten Sensorhöhe, für die diese Frequenz bestätigt ist. Höhere Frequenzen können früher enden.",
-  "mtf.target.undefined": "Die berechnete Objektebene ist unbestimmt. Versuchen Sie es mit „Sensorparallel“.",
+  "mtf.target.undefined": "Hier ließ sich keine Schärfeebene bestimmen. Versuchen Sie es mit „Sensorparallel“.",
   "mtf.physicalFocus":
     "Alle Felder haben eine gemeinsame Fokusebene. Das Diagramm verläuft von oben nach unten über den Sensor. Karten verwenden Radien von der optischen Achse bis zur entferntesten Bildecke.",
   "mtf.extent":
@@ -58,6 +59,7 @@ export const mtf = {
   "mtf.status.withheld": "zurückgehalten",
   "mtf.status.error": "Fehler",
   "mtf.status.outsideModel": "außerhalb des Modells",
+  "mtf.status.noSubject": "kein Motiv",
   "mtf.statusCount": "{count} {status}",
   "mtf.statusPoints": "Punkte: {counts} (je ein Wertepaar sagittal/tangential)",
   "mtf.statusError": "Fehler: {error}",

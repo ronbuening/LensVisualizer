@@ -11,11 +11,12 @@ import type {
   MtfTilt,
 } from "../../../../types/mtf.js";
 import { msg, PAGE_WORDS, type Words } from "../../../../i18n/viewerMsg.js";
+import { formatDistanceM } from "../../../../optics/optics.js";
 
 /** The same target identification appears above the chart and in its image export. */
 export function mtfTiltLabel(tilt: MtfTilt): string {
   return msg("mtf.target.header", {
-    tilt: tilt.tiltDeg,
+    tilt: `${tilt.tiltDeg < 0 ? "−" : "+"}${Math.abs(tilt.tiltDeg)}`,
     target: msg(tilt.mode === "scheimpflug" ? "mtf.target.scheimpflug" : "mtf.target.parallel"),
   });
 }
@@ -23,7 +24,13 @@ export function mtfTiltLabel(tilt: MtfTilt): string {
 export function mtfTargetLabel(target: MtfTargetPlane): string {
   if (target.kind === "infinity") return msg("mtf.conjugate.atInfinity");
   if (target.kind === "unavailable") return msg("mtf.target.undefined");
-  return msg("mtf.target.plane", { angle: target.angleDeg.toFixed(2), distance: target.distanceMm.toFixed(1) });
+  // A sensor-parallel subject has no hinge. Its distance is the camera's own depth.
+  if (target.hingeDistanceMm === undefined)
+    return msg("mtf.target.facing", { distance: formatDistanceM(target.distanceMm / 1000) });
+  const hinge = formatDistanceM(target.hingeDistanceMm / 1000);
+  return target.parallelToAxis
+    ? msg("mtf.target.alongAxis", { hinge })
+    : msg("mtf.target.inclined", { angle: Math.abs(target.angleDeg).toFixed(1), hinge });
 }
 
 /** Numerical status of a field, or of one point of a sweep. */
