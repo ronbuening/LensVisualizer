@@ -476,6 +476,8 @@ export default function useMtfTabModel({
     setDiagnostic: (next: boolean) => setPresentation({ request, options, comparisonPolicy, diagnostic: next }),
     stale,
     running,
+    /** True while any of this lens's results is being recalculated (see `HeldHeight`). */
+    busy: running || stale || comparison.running || sweep.running,
     error,
     phase,
     sweep,

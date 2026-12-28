@@ -13,6 +13,7 @@ import { unionDomains } from "../../components/display/analysis/charts/chartMath
 import { mtfChartDomain } from "../../components/display/analysis/mtf/mtfChartSeries.js";
 import { MtfCopyLinkButton } from "../../components/display/analysis/mtf/MtfActions.js";
 import MtfControls from "../../components/display/analysis/mtf/MtfControls.js";
+import HeldHeight from "../../components/display/analysis/mtf/HeldHeight.js";
 import MtfDataWarning, {
   MtfWarningCover,
   mtfWarningShowsNotes,
@@ -135,8 +136,12 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
         <AnalysisNotice t={t}>{column.session.guard.text}</AnalysisNotice>
       ) : (
         <>
-          <MtfLensHeader model={model} t={t} />
-          <MtfStatus model={model} t={t} diagnosticToggle={false} />
+          <HeldHeight hold={model.busy}>
+            <MtfLensHeader model={model} t={t} />
+          </HeldHeight>
+          <HeldHeight hold={model.busy}>
+            <MtfStatus model={model} t={t} diagnosticToggle={false} />
+          </HeldHeight>
         </>
       )}
     </>
@@ -148,13 +153,15 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
       /* Keeps both charts on one line when only the other lens lists data notes. */
       reserveNotes={mtfWarningShowsNotes(warningProps(other))}
     >
-      <MtfModelChart
-        model={model}
-        t={t}
-        domain={domain}
-        crosshairX={!mixedAxes && crosshair && crosshair.side !== column.side ? crosshair.x : null}
-        onCrosshairChange={onCrosshair(column.side)}
-      />
+      <HeldHeight hold={model.busy}>
+        <MtfModelChart
+          model={model}
+          t={t}
+          domain={domain}
+          crosshairX={!mixedAxes && crosshair && crosshair.side !== column.side ? crosshair.x : null}
+          onCrosshairChange={onCrosshair(column.side)}
+        />
+      </HeldHeight>
     </MtfDataWarning>
   ));
   /* Sweeps place each lens's stations on its own axis, so they are compared side by side whatever is chosen. */
@@ -195,6 +202,7 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
           { fNumber: modelA.comparisonFNumber },
         )
       : null;
+  const overlayBusy = lenses.some(({ column, model }) => !column.session.guard && model.busy);
   const overlayRows: ComparisonRow[] = overlayModel
     ? [
         /* Each lens's own chart stays mounted, out of view, so its warning and its SVG and PNG export keep working. */
@@ -207,17 +215,23 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
         )),
         {
           id: "overlay",
-          full: overlayModel.curves.length ? (
-            <>
-              {sideOnly ? (
-                <p role="note" style={{ color: t.muted, margin: "0 0 4px" }}>
-                  {sideOnly}
-                </p>
-              ) : null}
-              <MtfComparisonChart model={overlayModel} t={t} />
-              <MtfComparisonTable model={overlayModel} t={t} />
-            </>
-          ) : null,
+          /* The row stays while either lens recalculates, so the overlay keeps its place. */
+          full:
+            overlayModel.curves.length || overlayBusy ? (
+              <HeldHeight hold={overlayBusy}>
+                {overlayModel.curves.length ? (
+                  <>
+                    {sideOnly ? (
+                      <p role="note" style={{ color: t.muted, margin: "0 0 4px" }}>
+                        {sideOnly}
+                      </p>
+                    ) : null}
+                    <MtfComparisonChart model={overlayModel} t={t} />
+                    <MtfComparisonTable model={overlayModel} t={t} />
+                  </>
+                ) : null}
+              </HeldHeight>
+            ) : null,
         },
       ]
     : [];
@@ -228,7 +242,9 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
     ...(stacked ? [row("actions", ({ model }) => <MtfModelActions model={model} t={t} link={false} />)] : []),
     row("details", ({ model }) => (
       <MtfWarningCover {...warningProps(model)}>
-        <MtfDetails model={model} t={t} />
+        <HeldHeight hold={model.busy}>
+          <MtfDetails model={model} t={t} />
+        </HeldHeight>
       </MtfWarningCover>
     )),
     row("assumptions", ({ model }) => <MtfAssumptions model={model} t={t} />),

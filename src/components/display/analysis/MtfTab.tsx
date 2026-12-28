@@ -35,7 +35,7 @@ export default function MtfTab({ t, ...input }: MtfTabProps) {
   const display = map ? { ...model, preferences: { ...model.preferences, frequencies: [frequency] } } : model;
   const { preferences, spectrum, isSweep, chartResult } = model;
   // A tilted chart or a map is withdrawn while its replacement is calculated; keep its place meanwhile.
-  const busy = model.running || model.stale || model.comparison.running || model.sweep.running;
+  const { busy } = model;
   return (
     <section style={{ color: t.value, fontSize: 12 }} aria-label={msg("mtf.title")}>
       <h3 style={{ margin: "0 0 4px", fontSize: 14 }}>{msg("mtf.title")}</h3>
