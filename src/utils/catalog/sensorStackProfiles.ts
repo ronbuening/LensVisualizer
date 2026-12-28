@@ -20,13 +20,63 @@ const CROWN_5163 = { nd: 1.51633, vd: 64.14, glass: "S-BSL7 (OHARA)" } as const;
 
 /**
  * The window bonded to the sensor, where nobody has measured the body's own. Caldwell's non-contact optical readings of
- * eight other cameras run from 0.46 to 1.01 mm at an assumed index of 1.523 and cluster at 0.71 mm.
+ * eleven cameras run from 0.46 to 1.01 mm at an assumed index of 1.523 and cluster at 0.71 mm.
  */
 const TYPICAL_BONDED_WINDOW = { role: "coverGlass", thicknessMm: 0.71, nd: 1.523, vd: 58.6 } as const;
-const CALDWELL =
-  "B. Caldwell, bonded cover-glass table (air-equivalent thickness and air gap by autostigmatic microscope), comment of 10 June 2014 on R. Cicala, “Sensor Stack Thickness: When Does It Matter?”, Lensrentals blog, https://www.lensrentals.com/blog/2014/06/sensor-stack-thickness-when-does-it-matter/";
+const LENSRENTALS =
+  "R. Cicala, “Sensor Stack Thickness: When Does It Matter?”, Lensrentals, June 2014, https://www.lensrentals.com/blog/2014/06/sensor-stack-thickness-when-does-it-matter/";
+const CALDWELL = `B. Caldwell, bonded cover-glass table (air-equivalent thickness and air gap by autostigmatic microscope), comment of 10 June 2014 on ${LENSRENTALS}`;
 const KOLARI_SCOPE =
-  "Kolari Vision states that its figures count the removable filter layers and leave out the window bonded to the sensor (quoted by L. Chambers, 28 August 2021, https://www.diglloyd.com/blog/2021/20210828_1200-sensor-cover-glass-thickness.html)";
+  "Kolari Vision states that its figures count the removable filter layers and leave out the window bonded to the sensor (quoted by L. Chambers, 28 August 2021, https://diglloyd.com/blog/2021/20210828_1200-sensor-cover-glass-thickness.html)";
+
+/** A removable filter pack of known total thickness in front of an unmeasured sensor window. */
+function filterAndWindow(
+  thicknessMm: number,
+  role: "infraredCutFilter" | "opticalFilter" | "lowPassFilter",
+): SensorStackLayer[] {
+  return [
+    { role, thicknessMm, ...CROWN_5168, gapAfterMm: 0.5 },
+    { ...TYPICAL_BONDED_WINDOW, gapAfterMm: 0.9 },
+  ];
+}
+
+/** The Canon conversion measurements distinguish two filters from the glass still on the sensor. */
+function canonCropStack(windowMm: number): SensorStackLayer[] {
+  return [
+    { role: "opticalFilter", thicknessMm: 0.6, ...CROWN_5168, gapAfterMm: 0.3 },
+    { role: "opticalFilter", thicknessMm: 0.6, ...CROWN_5168, gapAfterMm: 0.3 },
+    { ...TYPICAL_BONDED_WINDOW, thicknessMm: windowMm, gapAfterMm: 0.9 },
+  ];
+}
+
+const WINDOW_ASSUMPTION =
+  "The removable glass is modeled as one clear crown plate. The 0.71 mm bonded window, air gaps and glass indices are assumed.";
+
+/**
+ * The Lensrentals optical column gives a single equivalent plate for the entire path at n = 1.52.
+ * Only the air behind the window comes from Caldwell's separate cover-glass table.
+ */
+function opticalEquivalent<Id extends string>(
+  id: Id,
+  camera: string,
+  mounts: LensMountId[],
+  thicknessMm: number,
+  gapAfterMm: number,
+) {
+  return {
+    id,
+    name: `${camera} optical equivalent`,
+    kind: "estimated",
+    mounts,
+    layers: [{ role: "sensorStack", thicknessMm, nd: 1.52, vd: 64.2, gapAfterMm }],
+    sources: [
+      `B. Caldwell measured ${thicknessMm} mm of equivalent glass for the ${camera} at index 1.52. See the Optical mm column in ${LENSRENTALS}`,
+      CALDWELL,
+    ],
+    assumptions:
+      "One plate includes the bonded window. Its thickness represents the optical effect of the glass. The physical layers and internal gaps can differ. The final air gap is measured and the dispersion is assumed.",
+  } satisfies SensorStackProfile;
+}
 
 const designPlate = (
   thicknessMm: number,
@@ -139,6 +189,21 @@ export const SENSOR_STACK_PROFILES = [
       "The filter and the window were measured on different models of the same sensor generation. The filter's index and the air gap between the layers are assumed.",
   },
   {
+    id: "sony-a7r-iv-teardown-v1",
+    name: "Sony A7R IV teardown",
+    kind: "estimated",
+    mounts: ["sony-fe"],
+    layers: filterAndWindow(1.75, "opticalFilter"),
+    sources: [
+      "Kolari Vision measured the original removable filter pack at 1.75 mm before conversion. https://kolarivision.com/the-sony-a7r-iv-disassembly-and-teardown/",
+      CALDWELL,
+      KOLARI_SCOPE,
+    ],
+    assumptions: WINDOW_ASSUMPTION,
+  },
+  opticalEquivalent("sony-a7r-optical-v1", "Sony A7R", ["sony-fe"], 2.55, 0.896),
+  opticalEquivalent("sony-nex-5-optical-v1", "Sony NEX-5", ["sony-fe"], 2, 1.143),
+  {
     id: "fujifilm-x-design-v1",
     name: "Fujifilm X design plate",
     kind: "patentEquivalent",
@@ -190,6 +255,11 @@ export const SENSOR_STACK_PROFILES = [
     assumptions:
       "One plate stands for the whole stack; it is a design value. Bodies differ: Blackmagic cameras for this mount are reported at about 2.4 mm.",
   },
+  opticalEquivalent("olympus-e-m5-optical-v1", "Olympus OM-D E-M5", ["micro-four-thirds"], 4, 0.664),
+  opticalEquivalent("panasonic-gf1-optical-v1", "Panasonic GF1", ["micro-four-thirds"], 4.2, 0.627),
+  opticalEquivalent("panasonic-g6-optical-v1", "Panasonic G6", ["micro-four-thirds"], 4.1, 0.721),
+  opticalEquivalent("panasonic-gh4-optical-v1", "Panasonic GH4", ["micro-four-thirds"], 4.15, 0.705),
+  opticalEquivalent("blackmagic-2-5k-optical-v1", "Blackmagic 2.5K", ["micro-four-thirds", "canon-ef"], 2.4, 1.29),
   {
     id: "hasselblad-xcd-design-v1",
     name: "Hasselblad X design plate",
@@ -215,8 +285,9 @@ export const SENSOR_STACK_PROFILES = [
       "Filter group FL, three plates and their air gaps: WO 2014/061226 A1, Example 1 (1 NIKKOR 32mm f/1.2); JP 2011-248340 A (1 NIKKOR 10mm f/2.8) prints the same three thicknesses",
     ],
     assumptions:
-      "The patents say the group holds a low-pass and an infrared-cut filter without saying which plate is which. No independent measurement was found.",
+      "The patents say the group holds a low-pass and an infrared-cut filter without saying which plate is which. The J1 optical measurement supports the total thickness only.",
   },
+  opticalEquivalent("nikon-j1-optical-v1", "Nikon J1", ["nikon-1"], 2.8, 0.793),
   {
     id: "panasonic-lumix-s-design-v1",
     name: "Panasonic Lumix S design plate",
@@ -228,6 +299,19 @@ export const SENSOR_STACK_PROFILES = [
       "Independent check: 1.45 mm of removable glass measured on the S1R (Kolari Vision, https://kolarivision.com/the-panasonic-s1r-disassembly-and-teardown/) plus a bonded window of typically 0.7 mm",
     ],
     assumptions: `${DESIGN_ASSUMPTION} It stands for Panasonic bodies, not for every L-Mount camera.`,
+  },
+  {
+    id: "panasonic-s1r-teardown-v1",
+    name: "Panasonic Lumix S1R teardown",
+    kind: "estimated",
+    mounts: ["l-mount"],
+    layers: filterAndWindow(1.45, "infraredCutFilter"),
+    sources: [
+      "Kolari Vision measured about 1.45 mm for the two removable UV/IR filters together. https://kolarivision.com/the-panasonic-s1r-disassembly-and-teardown/",
+      CALDWELL,
+      KOLARI_SCOPE,
+    ],
+    assumptions: `${WINDOW_ASSUMPTION} Kolari estimates about 2.4 mm in all with a thicker window.`,
   },
   {
     id: "leica-sl-design-v1",
@@ -245,10 +329,7 @@ export const SENSOR_STACK_PROFILES = [
     name: "Canon EOS R teardown",
     kind: "estimated",
     mounts: ["canon-rf"],
-    layers: [
-      { role: "lowPassFilter", thicknessMm: 1.6, ...CROWN_5168, gapAfterMm: 0.5 },
-      { ...TYPICAL_BONDED_WINDOW, gapAfterMm: 0.9 },
-    ],
+    layers: filterAndWindow(1.6, "lowPassFilter"),
     sources: [
       "Low-pass filter and dust-reduction glass “about 1.6 mm” together: Kolari Vision, Canon EOS R teardown, https://kolarivision.com/unbiased-canon-eos-r-disassembly-teardown/",
       CALDWELL,
@@ -261,16 +342,27 @@ export const SENSOR_STACK_PROFILES = [
     name: "Canon EOS R6 teardown",
     kind: "estimated",
     mounts: ["canon-rf"],
-    layers: [
-      { role: "infraredCutFilter", thicknessMm: 1.25, ...CROWN_5168, gapAfterMm: 0.5 },
-      { ...TYPICAL_BONDED_WINDOW, gapAfterMm: 0.9 },
-    ],
+    layers: filterAndWindow(1.25, "infraredCutFilter"),
     sources: [
       "Filter 1.25 mm: Kolari Vision, Canon EOS R6 teardown, https://kolarivision.com/the-canon-eos-r6-disassembly-and-teardown/",
       CALDWELL,
       KOLARI_SCOPE,
     ],
     assumptions: "The bonded window, every air gap and the index of the filter are assumed.",
+  },
+  {
+    id: "kolari-ultra-thin-conversion-v1",
+    name: "Kolari Ultra-Thin conversion",
+    kind: "estimated",
+    mounts: ["sony-fe", "nikon-z", "canon-rf", "l-mount"],
+    layers: filterAndWindow(0.2, "opticalFilter"),
+    sources: [
+      "Kolari Vision specifies a 0.2 mm replacement filter and lists Sony A7, Nikon Z, Canon R and Panasonic S1 conversions. https://kolarivision.com/product/sony-a7-series-thin-filter-legacy-lens-upgrade/",
+      "Kolari Vision describes replacing the original Sony A7R IV filter pack. https://kolarivision.com/the-sony-a7r-iv-disassembly-and-teardown/",
+      CALDWELL,
+      KOLARI_SCOPE,
+    ],
+    assumptions: `For modified bodies only. ${WINDOW_ASSUMPTION} The conversion service also recalibrates focus. Choose the refocused image plane to compensate for the glass change.`,
   },
   {
     id: "canon-ef-m-zoom-design-v1",
@@ -388,6 +480,75 @@ export const SENSOR_STACK_PROFILES = [
     assumptions:
       "A representative value for digital SLRs of any maker, which differ by about half a millimetre. It does not describe film cameras for these mounts.",
   },
+  opticalEquivalent("canon-5d-optical-v1", "Canon EOS 5D", ["canon-ef"], 2, 0.33),
+  {
+    id: "canon-650d-teardown-v1",
+    name: "Canon EOS 650D / Rebel T4i teardown",
+    kind: "measured",
+    mounts: ["canon-ef", "canon-ef-s"],
+    layers: canonCropStack(0.6),
+    sources: [
+      `In his June 10 reply to Wiebe, Cicala reports breaking a T4i sensor open and finding three 0.6 mm pieces. The two front filters alone account for the table's 1.2 mm. ${LENSRENTALS}`,
+      "Canon Camera Museum lists EF and EF-S lenses for this body. https://global.canon/en/c-museum/product/dslr811.html",
+    ],
+    assumptions: "The last piece is treated as the sensor window. All air gaps and glass indices are assumed.",
+  },
+  {
+    id: "canon-50d-teardown-v1",
+    name: "Canon EOS 50D / 450D–550D teardown",
+    kind: "estimated",
+    mounts: ["canon-ef", "canon-ef-s"],
+    layers: canonCropStack(TYPICAL_BONDED_WINDOW.thicknessMm),
+    sources: [
+      `Camera converter Wiebe reports two removable 0.6 mm plates for the 50D, 450D, 500D and 550D in a June 10 comment on ${LENSRENTALS}`,
+      CALDWELL,
+    ],
+    assumptions:
+      "The 0.71 mm bonded window, air gaps and glass indices are assumed. The converter measured only the two removable filters.",
+  },
+  {
+    id: "nikon-d70-teardown-v1",
+    name: "Nikon D70 teardown",
+    kind: "estimated",
+    mounts: ["nikon-f"],
+    layers: filterAndWindow(1.33, "infraredCutFilter"),
+    sources: [
+      "C. Buil, Nikon D70 IR cut filter removal, part three (f). The removable IR filter is about 1.33 mm thick. https://buil.astrosurf.com/d70/ircut.htm",
+      `Shane Elen reports a similar D70 physical measurement of 1.4 mm in ${LENSRENTALS}`,
+      CALDWELL,
+    ],
+    assumptions: WINDOW_ASSUMPTION,
+  },
+  {
+    id: "leica-m8-ccd-v1",
+    name: "Leica M8 CCD",
+    kind: "measured",
+    mounts: ["leica-m"],
+    layers: [{ role: "coverGlass", thicknessMm: 0.5, nd: 1.523, vd: 58.6, gapAfterMm: 0.86 }],
+    sources: [
+      `The Leica M8 physical measurement is 0.5 mm in ${LENSRENTALS}`,
+      "Kodak identifies the KAF-10500 as the M8 sensor. https://www.dpreview.com/articles/2149713980/kodakccdleicam8/",
+      "Leica M8 Product Information, p. 3, specifies a 0.5 mm cover. https://www.photoxels.com/images/Leica/m8/M8%20Product%20Information_en.pdf#page=3",
+      "Kodak KAF-10500, MTD/PS-0962 rev. 4, Figs. 17–19. The Kyocera B-7 IR-absorbing cover is 0.50 mm thick and the distance from its front to the die is 1.36 mm. https://www.photo-lovers.org/pdf/kaf-10500longspec.pdf#page=26",
+    ],
+    assumptions:
+      "The 0.86 mm air gap uses the nominal package dimensions. The index and dispersion are assumed. The model omits coatings and any external lens filter.",
+  },
+  {
+    id: "leica-m9-ccd-v1",
+    name: "Leica M9 CCD",
+    kind: "measured",
+    mounts: ["leica-m"],
+    layers: [{ role: "coverGlass", thicknessMm: 0.8, nd: 1.54021, vd: 64.51, gapAfterMm: 0.76 }],
+    sources: [
+      `The Leica M9 physical measurement is 0.8 mm in ${LENSRENTALS}`,
+      "Kodak identifies the KAF-18500 as the M9 sensor. https://www.dpnow.com/articles/6353.html",
+      "ON Semiconductor KAF-18500, ordering information and Figs. 17–18. The sealed Schott S8612 cover is 0.8 mm thick. The seat and die are nominally 2.70 and 1.94 mm above the package base. https://www.onsemi.com/download/data-sheet/pdf/kaf-18500-d.pdf",
+      "Schott S8612 data sheet, 3 May 2023. The d-line index and Abbe number use the published Sellmeier coefficients at the d, F and C lines. https://media.schott.com/api/public/content/914ce28285c148de9c3388aae9b343b5?download=true&v=bd9564de#page=55",
+    ],
+    assumptions:
+      "For the original CCD cover. The 0.76 mm gap uses the nominal package dimensions. Dispersion is approximated from the Abbe number. Coatings and absorption are omitted.",
+  },
   {
     id: "leica-m-representative-v1",
     name: "Representative digital Leica M stack",
@@ -443,7 +604,7 @@ export const SENSOR_STACK_MOUNTS_WITHOUT_DEFAULT: Readonly<Partial<Record<LensMo
   "canon-ef-m": "Canon patents print 1.0, 1.5 and 1.75 mm.",
   "four-thirds": "Olympus patents print 4.0, 4.6 and 4.63 mm.",
   "pentax-q": "The Q designs differ in the separation and thickness of the filter and cover glass.",
-  "canon-ef-s": "The representative DSLR estimate is not specific to an EF-S camera.",
+  "canon-ef-s": "The 650D has a measured window, but the window thickness on earlier bodies remains uncertain.",
   "canon-ef": "The mount spans film and digital bodies, and digital bodies differ.",
   "nikon-f": "The mount spans film and digital bodies, and digital bodies differ.",
   "pentax-k": "The mount spans film and digital bodies.",
