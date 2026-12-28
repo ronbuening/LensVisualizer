@@ -222,6 +222,10 @@ const LENS_DATA = {
       "sd": 11.1
     }
   ],
+  "sensorStack": {
+    "source": "none",
+    "note": "This enlarging lens projects onto photographic paper. The prescription has no camera stack.",
+  },
   // Enlarger use, following the Rogonar-S 50mm f/2.8 file: 0.055 m is the approximate negative-side conjugate at 10×,
   // not a camera minimum-focus distance. No gap varies, so it moves nothing and the focus control stays inactive.
   "focus": {

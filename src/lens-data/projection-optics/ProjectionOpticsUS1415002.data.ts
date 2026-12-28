@@ -189,6 +189,10 @@ const LENS_DATA = {
       sd: 23
     }
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a projection lens with no camera sensor at the image plane.",
+  },
   focus: {
     closeFocusM: 1e15,
     description: "Infinity focus only; the patent gives no close-focus data. Light enters from the screen side and focuses on the film plane."

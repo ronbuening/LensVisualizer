@@ -243,6 +243,10 @@ const LENS_DATA = {
       "sd": 16.5
     }
   ],
+  "sensorStack": {
+    "source": "none",
+    "note": "The source describes a projection lens with no camera sensor at the image plane.",
+  },
   "focus": {
     "closeFocusM": 1000000.0,
     "description": "Projection lens modeled at the patent's infinity conjugate only, with no focusing movement modeled. Schneider publishes no minimum projection distance; the projectionist sets the throw with the lens's FOCUS screw."

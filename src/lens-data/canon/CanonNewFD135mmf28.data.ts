@@ -161,6 +161,11 @@ const LENS_DATA = {
       "sd": 14.715
     }
   ],
+  "sensorStack": {
+    "source": "none",
+    "note": "The source describes a film system with no sensor glass at the image plane.",
+    "comparisonAir": true,
+  },
   "focus": {
     "closeFocusM": 1e15,
     "description": "Infinity focus only; the production lens uses helicoid focusing to 1.3 m. The patent provides no finite-focus travel."

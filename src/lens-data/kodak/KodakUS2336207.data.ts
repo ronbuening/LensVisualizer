@@ -261,6 +261,10 @@ const LENS_DATA = {
     fullFieldDeg: 44,
     maxTraceFieldDeg: 22,
   },
+  sensorStack: {
+    source: "none",
+    note: "This historical prescription specifies no digital camera or sensor glass at the image plane. The printed prescription misses its focal length and image plane, so the final air distance is uncertain.",
+  },
   focus: {
     closeFocusM: 1e15,
     description: "The patent describes the objective at infinity and gives no focusing travel.",

@@ -116,6 +116,10 @@ const LENS_DATA = {
     { label: "6", R: 18.9055, d: 4.62739, sd: 9.6, medium: 4 },
     { label: "7", R: -25.9332, d: 39.28839, sd: 10.2 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This enlarging lens projects onto photographic paper. The prescription has no camera stack.",
+  },
 
   // Enlarger use: approximate object-side conjugate at 10×, not a camera minimum-focus distance.
   focus: {

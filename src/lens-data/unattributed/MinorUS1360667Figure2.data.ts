@@ -135,6 +135,11 @@ const LENS_DATA = {
     { label: "7", R: 80.0, d: 7.24, sd: 17.6, medium: 4 },
     { label: "8", R: -72.0, sd: 17.6 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This historical prescription specifies no digital camera or sensor glass at the image plane.",
+    comparisonAir: true,
+  },
   focus: {
     closeFocusM: 2,
     description: "Illustrative unit focus to 2 m; the patent supplies no close-focus prescription.",

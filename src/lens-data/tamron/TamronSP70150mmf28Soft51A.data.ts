@@ -410,6 +410,11 @@ const LENS_DATA = {
     { "text": "D3", "fromSurface": "11", "toSurface": "13" },
     { "text": "D4", "fromSurface": "16", "toSurface": "18" }
   ],
+  "sensorStack": {
+    "source": "none",
+    "note": "This historical prescription specifies no digital camera or sensor glass at the image plane.",
+    "comparisonAir": true,
+  },
   "focus": {
     "closeFocusM": 0.98,
     "description": "The model covers infinity only. Tamron's 0.98 m minimum focus distance is catalog metadata; the patent gives no finite-focus travel. The zoom path between the three printed states is interpolated with fixed total length and paraxial image-plane constraints. The soft control moves the rear relay elements while holding the sensor fixed, without refocusing the soft image."

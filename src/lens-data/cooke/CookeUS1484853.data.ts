@@ -162,6 +162,10 @@ const LENS_DATA = {
     fStops: [3.1274],
     maxFNumber: 3.1274,
   },
+  sensorStack: {
+    source: "none",
+    note: "The source describes a projection lens with no camera sensor at the image plane.",
+  },
   focus: {
     closeFocusM: 1e15,
     description:

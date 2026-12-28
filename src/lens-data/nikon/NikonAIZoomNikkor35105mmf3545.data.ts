@@ -282,6 +282,10 @@ const LENS_DATA = {
       { focalLengthMm: 103, nominalFNumber: 4.5, published: true, label: "Tele" },
     ],
   },
+  sensorStack: {
+    source: "unresolved",
+    note: "The published back focus and the paraxial focus disagree by more than 0.9 mm. The prescription preserves the published spacing, so a camera stack cannot be located reliably.",
+  },
 
   focus: {
     closeFocusM: 1.4,

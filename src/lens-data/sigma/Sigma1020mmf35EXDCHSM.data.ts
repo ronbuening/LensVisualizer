@@ -892,6 +892,10 @@ const LENS_DATA = {
     fStops: [3.611, 4, 5.6, 8, 11, 16, 22],
     maxFNumber: 22,
   },
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The final air gap ends within 0.025 mm of paraxial focus across the modeled zoom stations.",
+  },
   focus: {
     closeFocusM: 0.24,
     keyframes: [0, 1],

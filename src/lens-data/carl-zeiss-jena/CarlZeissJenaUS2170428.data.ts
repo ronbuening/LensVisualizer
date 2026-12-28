@@ -178,6 +178,10 @@ const LENS_DATA = {
     fStops: [1.9],
     maxFNumber: 1.9,
   },
+  sensorStack: {
+    source: "none",
+    note: "The source describes a projection lens with no camera sensor at the image plane.",
+  },
   focus: {
     closeFocusM: 1e15,
     description: "Infinity focus only; the patent gives no close-focus data.",

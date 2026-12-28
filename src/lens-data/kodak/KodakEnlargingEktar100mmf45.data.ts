@@ -113,6 +113,10 @@ const LENS_DATA = {
     { label: "7", R: 40.5, d: 5.19, sd: 15.4, medium: 5 },
     { label: "8", R: -68.0, sd: 15.8 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This enlarging lens projects onto photographic paper. The prescription has no camera stack.",
+  },
 
   focus: {
     closeFocusM: 0.539,

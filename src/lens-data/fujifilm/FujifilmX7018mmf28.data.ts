@@ -284,6 +284,10 @@ const LENS_DATA = {
     { label: "12", R: 124.77, d: 4.32, sd: 11.7, medium: 7 }, // L32 front
     { label: "13", R: -31.869, d: 5.093, sd: 12.7 }, // L32 rear → image (air-equiv BFD, cover glass folded)
   ],
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The last gap includes the air-equivalent thickness of the cover glass after L32. The source view omits its aberrations.",
+  },
 
   /* ── Focus configuration ── */
   focus: {

@@ -258,6 +258,10 @@ const LENS_DATA = {
     { label: "15", R: "flat", d: 4.86, sd: 21.5, medium: 9 },
     { label: "16", R: -62.542, d: 22.01, sd: 22.0 },
   ],
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The last gap includes the air-equivalent thickness of PP at surfaces 17–18. The source view omits its aberrations.",
+  },
 
   focus: {
     conjugates: [

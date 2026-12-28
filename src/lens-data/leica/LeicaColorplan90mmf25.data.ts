@@ -139,6 +139,10 @@ const LENS_DATA = {
     { label: "8", R: 204.03, d: 6.291, sd: 15.2, medium: 5 },
     { label: "9", R: -47.16, sd: 15.6 }, // computed paraxial BFD (a9 x 90 = 52.11)
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a projection lens with no camera sensor at the image plane.",
+  },
 
   focus: {
     closeFocusM: 1.0,

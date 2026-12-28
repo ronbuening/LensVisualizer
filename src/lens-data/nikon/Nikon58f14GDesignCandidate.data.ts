@@ -221,6 +221,10 @@ const LENS_DATA = {
       },
     }, // Ldp2 rear (aspherical) → air; d = BFD
   ],
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source expresses back focus as an air-equivalent distance. The model has no separate sensor plate.",
+  },
 
   /* ── Focus configuration ── */
   focus: {

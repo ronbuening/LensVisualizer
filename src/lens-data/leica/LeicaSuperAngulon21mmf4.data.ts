@@ -261,6 +261,10 @@ const LENS_DATA = {
       sd: 11.3,
     },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 7.728 mm air gap after surface 13 ends within 0.010 mm of paraxial focus.",
+  },
   focus: {
     closeFocusM: 1e15,
     description: "Infinity focus only; the patent gives no close-focus spacings. The production lens focuses to 0.4 m.",
