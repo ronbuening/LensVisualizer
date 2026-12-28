@@ -19,7 +19,6 @@ When revisiting a patent, check its back-focus definition even when the table li
 | `canon-efm-28mm-f35-macro-is-stm` | A 1 mm plate 12.28 mm ahead of the image that the text never mentions. | A teardown of the lens |
 | `sony-sonnar-fe-35-f28-za`, `sony-fe-70-200mm-f4-g-oss` | No plate listed, and as printed the last gap misses the prescription's own paraxial focus by +0.47 and −0.81 mm. The files are re-solved to focus, but nobody can say what the printed gap counts. | The source error behind the printed offset; see each lens's `*.audit.md` |
 | `meike-50mm-f095` | The tabulated gap falls 0.87 mm short of focus. Fig. 1 suggests an unlisted plate. | The datum for the 13.89 mm spacing and the sensor window prescription |
-| `nikon-ai-zoom-nikkor-35-105mm-f3-5-4-5s` | The printed image plane and focal lengths disagree with the traced table. | A consistent example or a supported correction to the spacings |
 | `sony-epz1650mmf3556oss` | Paragraph 0168 mentions a cover glass without dimensions and the printed D18 misses focus by up to 0.17 mm. | The glass dimensions and the reference plane of D18 |
 | `viltrox-af-75mm-f12-pro` | The text calls GL plane-parallel but Table 1 prints a curved first face. | A reliable table or drawing resolving R29 |
 

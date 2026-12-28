@@ -263,7 +263,8 @@ const LENS_DATA = {
   },
   sensorStack: {
     source: "none",
-    note: "This historical prescription specifies no digital camera or sensor glass at the image plane. The printed prescription misses its focal length and image plane, so the final air distance is uncertain.",
+    comparisonAir: true,
+    note: "Example 1 shows no plate after R12. Glass comparisons use the printed 48.7 mm air gap. Paraxial focus falls 0.40 mm behind that plane in the source model.",
   },
   focus: {
     closeFocusM: 1e15,

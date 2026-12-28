@@ -192,6 +192,31 @@ describe("simulateSensorStack", () => {
     expect(imageZ(buildLens(lens))).toBeCloseTo(imageZ(buildLens(file)), 10);
   });
 
+  it("keeps a film lens's protective window and adds optional sensor glass only behind it", () => {
+    const film = lensFile({
+      sensorStack: { source: "none", comparisonAir: true, note: "Synthetic film plane" },
+      rearPlates: [
+        {
+          thicknessMm: 1.3,
+          nd: 1.5168,
+          vd: 64.1,
+          gapAfterMm: 20,
+          identity: { role: "protectiveWindow", owner: "lens", basis: "stated", evidence: "Synthetic" },
+        },
+      ],
+    });
+    expect(sensorStackEligibility(film)).toEqual({ ok: false, reason: "no-sensor" });
+    const result = simulateSensorStack(film, { ...request([PLATE]), mountId: null, glassOnly: true });
+    if (!result.ok) throw new Error(result.reason);
+    expect(result.simulation.sourceGlassMm).toBe(0);
+    expect(result.lens.rearPlates).toMatchObject([
+      { thicknessMm: 1.3, gapAfterMm: 17, identity: { owner: "lens" } },
+      { thicknessMm: 2, gapAfterMm: 1, identity: { owner: "camera" } },
+    ]);
+    expect(imageZ(buildLens(result.lens))).toBeCloseTo(imageZ(buildLens(film)), 10);
+    expect(film.rearPlates?.[0].gapAfterMm).toBe(20);
+  });
+
   it("reads a gap that already counts glass as air by its optical length, whatever the image plane asked for", () => {
     const file = lensFile({ sensorStack: { source: "airEquivalent", note: "Synthetic fold." } });
     for (const plane of ["fixed", "refocused"] as const) {

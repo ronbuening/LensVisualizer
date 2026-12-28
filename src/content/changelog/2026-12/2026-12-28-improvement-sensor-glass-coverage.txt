@@ -1,1 +1,1 @@
-Reviewed sensor glass for every lens. Compare the optical effect of different glass on film lenses with a known air gap, or choose from new Canon EF-M, Samsung NX, Four Thirds and Pentax Q profiles
+Film lenses start without sensor glass. Choose Compare glass to try a sensor stack where the optical model allows it. Added Canon EF-M, Samsung NX, Four Thirds and Pentax Q profiles

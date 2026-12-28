@@ -1866,7 +1866,7 @@ sensorStack: { source: "assembly", plates: 1 },
 | `source` | see below | ✓ | What stands between the last lens surface and the image in the source prescription. |
 | `plates` | `number` | with `"assembly"` | How many trailing `rearPlates` make up the complete assembly. Each needs `owner: "camera"` and a role that can be sensor glass. Plates ahead of them stay in every simulation. |
 | `note` | `string` | without `"assembly"` | What the review rests on, in plain English. |
-| `comparisonAir` | `true` | only with `"none"` and no rear plates | The final gap is verified air. A reader can explicitly compare glass at that image plane without selecting a camera. |
+| `comparisonAir` | `true` | only with `"none"` | The final gap is verified air. The only permitted rear plates are lens-owned protective windows. A comparison adds glass behind them, leaving the windows in place. |
 | `defaultMount` | mount id | | The mount a simulation starts from on a multi-mount lens. Left out, the reader is asked. |
 | `profile` | profile | | A default for this lens on every mount; see below. |
 | `byMount` | `{ [mountId]: profile }` | | A default for one mount, ahead of `profile` and of the shared default. |
@@ -1888,6 +1888,9 @@ the paraxial focus at the authored zoom stations. Look for cover glass, filters 
 source. A filter in the lens stays in the trace. Where a printed image plane differs from paraxial focus, establish
 what it represents or keep the gap unresolved. For a mixed film/digital mount, describe the source gap independently
 of the camera a reader might choose. A reviewed film-only source stays `"none"`, even with `comparisonAir`.
+Film-era lenses and film-only mounts or formats start without sensor glass. A comparison requires an explicit
+profile choice. A published film plane can be clear even when the prescription misses focus. Keep its printed
+position and document the residual separately from the evidence for the air gap.
 
 A `profile` or a `byMount` entry is one of three things:
 

@@ -118,7 +118,8 @@ const LENS_DATA = {
   ],
   sensorStack: {
     source: "none",
-    note: "This enlarging lens projects onto photographic paper. The prescription has no camera stack.",
+    comparisonAir: true,
+    note: "This enlarging lens has no sensor glass. The model gives 39.288 mm of air after surface 7 at infinity focus.",
   },
 
   // Enlarger use: approximate object-side conjugate at 10×, not a camera minimum-focus distance.

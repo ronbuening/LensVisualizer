@@ -6,13 +6,15 @@ export const sensorStack = {
   "sensorStack.labelA": "Sensorglas für Objektiv A",
   "sensorStack.labelB": "Sensorglas für Objektiv B",
   "sensorStack.button.source": "SENSOR: QUELLE",
+  "sensorStack.button.none": "SENSOR: OHNE GLAS",
   "sensorStack.button.simulated": "SENSOR: {thickness}\u00a0mm",
   "sensorStack.button.choose": "SENSOR: WÄHLEN",
   "sensorStack.button.problem": "SENSOR: QUELLE (!)",
   "sensorStack.intro":
-    "Vor dem Sensor einer Digitalkamera liegt Glas, und Objektive werden für eine bestimmte Dicke davon gerechnet. Hier wählen Sie das Glas, durch das die Strahlen laufen.",
+    "Wählen Sie ein Kameraprofil, um zu sehen, wie das Glas vor dem Sensor die Fokuslage und die Abbildungsfehler beeinflusst.",
   "sensorStack.view": "Gezeigte Konstruktionsdaten",
   "sensorStack.view.source": "Daten der Quelle",
+  "sensorStack.view.none": "Kein Sensorglas",
   "sensorStack.view.compare": "Glas vergleichen",
   "sensorStack.compareNote":
     "Vergleichen Sie die optische Wirkung eines Glasstapels vor der Bildebene. Ob Kamera oder Adapter passen, wird dabei nicht geprüft.",
@@ -60,9 +62,10 @@ export const sensorStack = {
   "sensorStack.role.prism": "Prisma",
   "sensorStack.role.unresolved": "Platte mit unbekanntem Zweck",
   "sensorStack.role.unreviewed": "Platte, nicht geprüft",
-  "sensorStack.focus.behind": "Der paraxiale Fokus liegt {shift}\u00a0mm hinter der Bildebene.",
-  "sensorStack.focus.ahead": "Der paraxiale Fokus liegt {shift}\u00a0mm vor der Bildebene.",
-  "sensorStack.focus.held": "Der paraxiale Fokus bleibt auf der Bildebene.",
+  "sensorStack.focus.behind":
+    "Relativ zur Bildebene verschiebt sich der paraxiale Fokus um {shift}\u00a0mm nach hinten.",
+  "sensorStack.focus.ahead": "Relativ zur Bildebene verschiebt sich der paraxiale Fokus um {shift}\u00a0mm nach vorn.",
+  "sensorStack.focus.held": "Die Lage des paraxialen Fokus relativ zur Bildebene bleibt gleich.",
   "sensorStack.planeMoved.back": "Die Bildebene ist um {shift}\u00a0mm vom Objektiv weggerückt.",
   "sensorStack.planeMoved.forward": "Die Bildebene ist um {shift}\u00a0mm zum Objektiv hin gerückt.",
   "sensorStack.conjugates":

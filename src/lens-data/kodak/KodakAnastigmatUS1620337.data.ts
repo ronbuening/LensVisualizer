@@ -176,7 +176,8 @@ const LENS_DATA = {
   },
   sensorStack: {
     source: "none",
-    note: "The source describes a projection lens with no camera sensor at the image plane.",
+    comparisonAir: true,
+    note: "This projection lens has no sensor glass. The model gives 74.339 mm of air after surface 8 at infinity focus.",
   },
   projection: { kind: "rectilinear", fullFieldDeg: 14, maxTraceFieldDeg: 7 },
   focus: {

@@ -58,7 +58,7 @@ function open(token: string | null, data = lens()) {
 describe("SensorStackControl", () => {
   it("starts at the source prescription and asks for a mount before simulating anything", () => {
     const source = open(null);
-    expect(source.trigger.textContent).toBe("SENSOR: SOURCE");
+    expect(source.trigger.textContent).toBe("SENSOR: NO GLASS");
     expect(source.panel.queryByLabelText("Camera mount")).toBeNull();
     fireEvent.click(source.panel.getByRole("button", { name: "Camera simulation" }));
     expect(source.onChange).toHaveBeenCalledWith("auto.auto");
@@ -83,7 +83,7 @@ describe("SensorStackControl", () => {
     panel.getByText(/It does not say whether the design allows for any/);
     panel.getByText("Assumptions");
     panel.getByText("Sources");
-    panel.getByText(/Paraxial focus falls 0\.\d{3} mm behind the image plane/);
+    panel.getByText(/Paraxial focus shifts back by 0\.\d{3} mm relative to the image plane/);
     fireEvent.click(panel.getByRole("button", { name: "Refocus" }));
     expect(onChange).toHaveBeenLastCalledWith("sony-fe.auto.r");
     fireEvent.click(panel.getByRole("button", { name: "Reset to source" }));
@@ -100,9 +100,20 @@ describe("SensorStackControl", () => {
     expect(onChange).toHaveBeenCalledWith(null);
   });
 
+  it("lets an air prescription go directly to a glass comparison without assuming a camera", () => {
+    const { panel, onChange } = open(null);
+    expect(panel.getByRole("button", { name: "No sensor glass" }).getAttribute("aria-pressed")).toBe("true");
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.click(panel.getByRole("button", { name: "Compare glass" }));
+    expect(onChange).toHaveBeenCalledWith("glass.auto");
+  });
+
   it("requires an explicit profile for a glass-only comparison and resets to film", () => {
     const film = lens({ source: "none", comparisonAir: true });
     const source = open(null, film);
+    expect(source.trigger.textContent).toBe("SENSOR: NO GLASS");
+    expect(source.panel.getByRole("button", { name: "No sensor glass" }).getAttribute("aria-pressed")).toBe("true");
+    expect(source.onChange).not.toHaveBeenCalled();
     fireEvent.click(source.panel.getByRole("button", { name: "Compare glass" }));
     expect(source.onChange).toHaveBeenCalledWith("glass.auto");
     cleanup();
@@ -113,6 +124,8 @@ describe("SensorStackControl", () => {
     cleanup();
     const selected = open("glass.nikon-z-design-v1", film);
     expect(selected.trigger.textContent).toContain("1.60 mm");
+    fireEvent.click(selected.panel.getByRole("button", { name: "No sensor glass" }));
+    expect(selected.onChange).toHaveBeenCalledWith(null);
     fireEvent.click(selected.panel.getByRole("button", { name: "Reset to source" }));
     expect(selected.onChange).toHaveBeenCalledWith(null);
   });

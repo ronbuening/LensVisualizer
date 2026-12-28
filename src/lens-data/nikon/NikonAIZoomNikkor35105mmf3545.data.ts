@@ -283,8 +283,9 @@ const LENS_DATA = {
     ],
   },
   sensorStack: {
-    source: "unresolved",
-    note: "The published back focus and the paraxial focus disagree by more than 0.9 mm. The prescription preserves the published spacing, so a camera stack cannot be located reliably.",
+    source: "none",
+    comparisonAir: true,
+    note: "Figure 14 shows air from L16 to film. Comparisons use the three printed back-focus distances in Table 7. The source model still focuses 0.94 to 1.68 mm behind those planes.",
   },
 
   focus: {

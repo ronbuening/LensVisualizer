@@ -135,6 +135,7 @@ describe("sensorStackOptions", () => {
 
   it("compares glass in verified film-plane air without implying a camera mount", () => {
     const film = lens({ source: "none", comparisonAir: true }, ["canon-fd"]);
+    expect(outcome(film, null)).toBe("source");
     expect(sensorStackOptions(film, ["canon-fd"])).toMatchObject({ comparisonOnly: true, refusal: null });
     expect(outcome(film, "auto.auto")).toBe("no-sensor");
     expect(outcome(film, "glass.auto")).toBe("choose-glass");
@@ -142,6 +143,15 @@ describe("sensorStackOptions", () => {
     expect(outcome(film, "glass.retired-v1")).toBe("unknown-profile");
     expect(outcome(lens({ source: "none" }), "glass.nikon-z-design-v1")).toBe("no-sensor");
     expect(outcome(lens({ source: "unresolved" }), "glass.nikon-z-design-v1")).toBe("unresolved");
+  });
+
+  it("keeps film-era air on a shared mount until the reader chooses glass", () => {
+    const film = lens({ source: "air" }, ["nikon-f"]);
+    expect(outcome(film, null)).toBe("source");
+    expect(outcome(film, "auto.auto")).toBe("no-default");
+    expect(outcome(film, "nikon-f.dslr-representative-v1")).toBe("dslr-representative-v1");
+    expect(outcome(film, "glass.nikon-z-design-v1")).toBe("nikon-z-design-v1");
+    expect(resolveSensorStack(film, ["nikon-f"], null).lens.rearPlates ?? []).toEqual([]);
   });
 
   it("marks the profile that camera simulation would pick for each mount", () => {
@@ -207,6 +217,12 @@ describe("authored sensor-stack validation", () => {
 
   it.each([
     ["comparison air on a camera lens", { source: "air", note: "x", comparisonAir: true }, undefined, /comparisonAir/],
+    [
+      "comparison air behind a plate of unknown ownership",
+      { source: "none", note: "x", comparisonAir: true },
+      [{ ...plate, identity: { ...camera, role: "protectiveWindow", owner: "unknown" } }],
+      /comparisonAir/,
+    ],
     ["an unknown source", { source: "maybe", note: "x" }, undefined, /sensorStack\.source must be one of/],
     ["an unknown field", { source: "air", note: "x", extra: 1 }, undefined, /sensorStack\.extra is not a known field/],
     ["a review without its grounds", { source: "air" }, undefined, /sensorStack\.note is required/],

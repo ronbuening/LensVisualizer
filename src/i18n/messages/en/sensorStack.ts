@@ -8,15 +8,17 @@ export const sensorStack = {
   "sensorStack.labelB": "Sensor glass for lens B",
   /* The button in the top bar, in capitals: keep these short. */
   "sensorStack.button.source": "SENSOR: SOURCE",
+  "sensorStack.button.none": "SENSOR: NO GLASS",
   "sensorStack.button.simulated": "SENSOR: {thickness} mm",
   /* A camera simulation that still needs a mount or a glass. */
   "sensorStack.button.choose": "SENSOR: CHOOSE",
   /* The choice cannot be honoured, so the source prescription is shown. */
   "sensorStack.button.problem": "SENSOR: SOURCE (!)",
   "sensorStack.intro":
-    "A digital camera has glass in front of its sensor, and lenses are designed for a certain thickness of it. Choose the glass the rays pass through.",
+    "Choose a camera profile to see how the glass in front of its sensor affects focus and aberrations.",
   "sensorStack.view": "Prescription shown",
   "sensorStack.view.source": "Source prescription",
+  "sensorStack.view.none": "No sensor glass",
   "sensorStack.view.compare": "Compare glass",
   "sensorStack.compareNote":
     "Compare the optical effect of a sensor stack at the image plane. This does not establish camera or adapter compatibility.",
@@ -67,9 +69,9 @@ export const sensorStack = {
   "sensorStack.role.prism": "Prism",
   "sensorStack.role.unresolved": "Plate of unknown purpose",
   "sensorStack.role.unreviewed": "Plate, not reviewed",
-  "sensorStack.focus.behind": "Paraxial focus falls {shift} mm behind the image plane.",
-  "sensorStack.focus.ahead": "Paraxial focus falls {shift} mm ahead of the image plane.",
-  "sensorStack.focus.held": "Paraxial focus stays on the image plane.",
+  "sensorStack.focus.behind": "Paraxial focus shifts back by {shift} mm relative to the image plane.",
+  "sensorStack.focus.ahead": "Paraxial focus shifts forward by {shift} mm relative to the image plane.",
+  "sensorStack.focus.held": "Paraxial focus is unchanged relative to the image plane.",
   "sensorStack.planeMoved.back": "The image plane moved {shift} mm away from the lens.",
   "sensorStack.planeMoved.forward": "The image plane moved {shift} mm toward the lens.",
   "sensorStack.conjugates":

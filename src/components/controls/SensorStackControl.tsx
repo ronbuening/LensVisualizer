@@ -59,6 +59,12 @@ const SHOWN_SHIFT_MM = 0.0005;
 
 const mm = (value: number, decimals = 2) => value.toFixed(decimals);
 
+/** A simulation carries its own assembly, so read the original gap from its descriptor. */
+function sourceHasNoSensorGlass({ policy, resolution }: SensorStackControlState): boolean {
+  const source = resolution.status === "simulated" ? resolution.simulation.sourceState : policy?.source;
+  return source === "none" || source === "air";
+}
+
 /** Whether a simulation only waits for the reader to pick something, which is no error. */
 const awaitsChoice = (resolution: SensorStackResolution) =>
   resolution.status === "unavailable" &&
@@ -91,7 +97,7 @@ export default function SensorStackControl({ theme: t, isWide, state, onChange, 
       ? msg("sensorStack.button.choose")
       : failed
         ? msg("sensorStack.button.problem")
-        : msg("sensorStack.button.source");
+        : msg(sourceHasNoSensorGlass(state) ? "sensorStack.button.none" : "sensorStack.button.source");
   const accent = failed ? t.error : t.sliderAccent;
 
   return (
@@ -140,6 +146,8 @@ function SensorStackPanel({
   const refusal = options ? options.refusal : "unreviewed";
   const canSimulate = refusal === null;
   const compare = options?.comparisonOnly || selection?.mountId === GLASS_ONLY;
+  const noGlass = sourceHasNoSensorGlass(state);
+  const offerComparison = noGlass && canSimulate && !compare && selection === null;
   const change = (part: Partial<SensorStackSelection>) =>
     onChange(sensorStackToken({ ...(selection ?? AUTOMATIC_SENSOR_STACK), ...part }));
   const text: CSSProperties = { margin: 0, fontSize: 11.5, lineHeight: 1.5, color: t.body };
@@ -157,7 +165,7 @@ function SensorStackPanel({
             onClick={() => onChange(null)}
             style={toggleBtn(t, selection === null, { hasRightBorder: true, padding: "6px 9px" })}
           >
-            {msg("sensorStack.view.source")}
+            {msg(noGlass ? "sensorStack.view.none" : "sensorStack.view.source")}
           </button>
           <button
             type="button"
@@ -172,10 +180,10 @@ function SensorStackPanel({
             {msg(compare ? "sensorStack.view.compare" : "sensorStack.view.camera")}
           </button>
         </div>
-        {selection !== null && (
+        {(selection !== null || offerComparison) && (
           <button
             type="button"
-            onClick={() => onChange(null)}
+            onClick={() => (offerComparison ? change({ mountId: GLASS_ONLY }) : onChange(null))}
             style={{
               background: "none",
               border: "none",
@@ -187,7 +195,7 @@ function SensorStackPanel({
               textDecoration: "underline",
             }}
           >
-            {msg("sensorStack.reset")}
+            {msg(offerComparison ? "sensorStack.view.compare" : "sensorStack.reset")}
           </button>
         )}
       </div>
@@ -481,11 +489,7 @@ function SourceDetails({ theme: t, state: { plates, policy } }: { theme: Theme; 
       <Details
         theme={t}
         title={
-          policy.source === "unresolved"
-            ? msg("sensorStack.view.source")
-            : policy.source === "airEquivalent"
-              ? msg("sensorStack.shown.sourceAsAir")
-              : msg("sensorStack.shown.sourceNoGlass")
+          policy.source === "airEquivalent" ? msg("sensorStack.shown.sourceAsAir") : msg("sensorStack.view.source")
         }
       >
         {policy.note && <span lang={ENGLISH_CONTENT_LANG}>{policy.note}</span>}

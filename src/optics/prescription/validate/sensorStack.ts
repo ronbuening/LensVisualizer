@@ -129,9 +129,13 @@ export function validateSensorStackPolicy(data: UntrustedLensData, errors: strin
 
   if (
     policy.comparisonAir !== undefined &&
-    (policy.comparisonAir !== true || policy.source !== "none" || plates.length)
+    (policy.comparisonAir !== true ||
+      policy.source !== "none" ||
+      plates.some((plate) => plate?.identity?.owner !== "lens" || plate.identity.role !== "protectiveWindow"))
   ) {
-    errors.push('sensorStack.comparisonAir requires true, source "none" and no rear plates');
+    errors.push(
+      'sensorStack.comparisonAir requires true, source "none" and no rear plates except lens-owned protective windows',
+    );
   }
   let ahead = plates;
   if (policy.source === "assembly") {
