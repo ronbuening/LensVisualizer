@@ -259,6 +259,9 @@ export default function MtfChart({
     return { x, width, labelX: x + width / 2, lines };
   });
   const axisX = sensor && axis >= minX && axis <= maxX ? xScale(axis) : null;
+  // Anchor by place in the visible range: a zoomed chart puts the lens axis on its edge.
+  const axisPlace = (axis - minX) / (maxX - minX);
+  const axisAnchor = axisPlace < 0.25 ? "start" : axisPlace > 0.75 ? "end" : "middle";
   // Leave the dashed line uninterrupted unless it would cross the label.
   const axisLabel =
     axisX === null
@@ -420,13 +423,7 @@ export default function MtfChart({
                 stroke={t.muted}
                 strokeDasharray="2,3"
               />
-              <text
-                x={axisX}
-                y={plotTop - 5}
-                fontSize={8}
-                textAnchor={axis < minX / 2 ? "start" : axis > maxX / 2 ? "end" : "middle"}
-                fill={t.muted}
-              >
+              <text x={axisX} y={plotTop - 5} fontSize={8} textAnchor={axisAnchor} fill={t.muted}>
                 {msg("mtf.axisMark")}
               </text>
             </g>

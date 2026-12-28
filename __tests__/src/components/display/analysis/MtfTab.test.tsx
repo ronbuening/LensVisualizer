@@ -1736,6 +1736,10 @@ describe("MTF chart", () => {
     expect(readout.textContent).toContain("partially converged");
     fireEvent.click(screen.getByRole("button", { name: "Zoom to this range" }));
     expect(screen.getByText("11.89")).toBeTruthy();
+    // At infinity focus the range starts on the lens axis, so the label has to run into the plot.
+    const onAxis = { ...scan, tiltedScan: { ...scan.tiltedScan!, axisHeightMm: 11.78 } };
+    rerender(<MtfChart result={onAxis} view="field" frequencies={[10, 30, 50]} t={mockTheme} />);
+    expect(screen.getByText("Lens axis").getAttribute("text-anchor")).toBe("start");
 
     const missed = { ...scan, tiltedScan: { ...scan.tiltedScan!, targetSpan: undefined }, fields: [scan.fields[0]] };
     rerender(<MtfChart result={missed} view="field" frequencies={[10]} t={mockTheme} />);
