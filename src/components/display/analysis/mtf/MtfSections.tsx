@@ -178,6 +178,8 @@ export function MtfStatus({ model, t, diagnosticToggle = true }: MtfSectionProps
     [shown, comparisonShown, ...model.sweepSamples.map((sample) => sample.result)].some((scan) =>
       scan?.fields.some((field) => field.partialConvergence),
     );
+  // Fields count as unconverged until their last grid is in, so the counts wait for the finished result.
+  const finished = !running && !comparison.running && !sweep.running;
   return (
     <>
       {isSweep ? (
@@ -243,17 +245,20 @@ export function MtfStatus({ model, t, diagnosticToggle = true }: MtfSectionProps
         <MtfProgressStatus color={t.muted} text={progressText(phase)} />
       ) : (
         <>
-          {view !== "zoom" && running ? <MtfProgressStatus color={t.muted} text={progressText(phase)} /> : null}
+          {/* The row keeps its place between calculations, so the note and chart below do not move. */}
+          {view !== "zoom" ? <MtfProgressStatus color={t.muted} text={running ? progressText(phase) : null} /> : null}
           {!displayStale ? (
             <div role="note" aria-label={msg("mtf.limits")} style={{ margin: "8px 0", color: t.value }}>
               <p>
                 {sentences([
                   msg(support.tilt ? "mtf.target.verified" : "mtf.limits.normal"),
-                  unconvergedCount > 0 &&
+                  finished &&
+                    unconvergedCount > 0 &&
                     msg(view === "zoom" ? "mtf.limits.sweep" : "mtf.limits.main", { count: unconvergedCount }),
-                  comparedUnconverged > 0 &&
+                  finished &&
+                    comparedUnconverged > 0 &&
                     msg("mtf.limits.compared", { aperture: comparisonAperture, count: comparedUnconverged }),
-                  unverified && msg("mtf.limits.meaning", { tolerance: formatMtfTolerance() }),
+                  finished && unverified && msg("mtf.limits.meaning", { tolerance: formatMtfTolerance() }),
                 ])}
               </p>
               {/* The comparison workspace offers one toggle for both lenses in its settings. */}
@@ -883,7 +888,8 @@ function progressText(phase: MtfProgress["phase"] | null): string {
 }
 
 interface MtfProgressStatusProps {
-  text: string;
+  /** Null between calculations: an empty row of the same height. */
+  text: string | null;
   color: string;
 }
 
@@ -891,13 +897,19 @@ interface MtfProgressStatusProps {
 function MtfProgressStatus({ text, color }: MtfProgressStatusProps) {
   const [announcement, setAnnouncement] = useState({ text: "", at: Date.now() });
   useEffect(() => {
-    if (text === announcement.text) return;
+    if (text === null || text === announcement.text) return;
     const timer = setTimeout(
       () => setAnnouncement({ text, at: Date.now() }),
       Math.max(0, 3000 - (Date.now() - announcement.at)),
     );
     return () => clearTimeout(timer);
   }, [text, announcement]);
+  if (text === null)
+    return (
+      <p aria-hidden="true" style={{ fontSize: 12, visibility: "hidden" }}>
+        {"\u00a0"}
+      </p>
+    );
   return (
     <>
       <p role="status" aria-live="off" style={{ color, fontSize: 12 }}>

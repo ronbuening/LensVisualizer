@@ -127,7 +127,12 @@ and falls back to the main thread when no worker is available.
 With shift or tilt, the MTF chart shows signed sensor heights along the frame's longer side and marks the
 optical axis where it crosses the frame. The frequency overview compares top, center and bottom. The MTF
 tab's own field map of a shifted lens offers a Shift direction choice, along the short side (the default) or
-the long side; the choice is tab state like the map switch itself, not a preference or link field. Tilt restricts MTF to geometric curves,
+the long side; the choice is tab state like the map switch itself, not a preference or link field.
+
+A tilted chart or a map is withdrawn while its replacement is calculated. `mtf/HeldHeight.tsx` keeps the
+header, the status note, the chart and the details at their last finished height until the new result is in,
+the progress row keeps its place between calculations, and the status note states unconverged counts only
+for a finished result. Wrap any new block that appears with the result the same way. Tilt restricts MTF to geometric curves,
 hides the diffraction-limit overlay and adds a Subject plane selector alongside the focus control. The
 sensor-parallel default and the optional Scheimpflug prediction share one focus across the frame. The header
 names a Scheimpflug plane by its angle to the sensor and its hinge distance J = f / sin(tilt)
