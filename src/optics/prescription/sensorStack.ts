@@ -130,7 +130,7 @@ function sameOptics(plates: readonly CanonicalRearPlate[], layers: readonly Sens
         plate.gapAfterMm === layer.gapAfterMm &&
         plate.sd === layer.sd &&
         plate.indexReference === "d" &&
-        plate.dPgF === undefined &&
+        plate.dPgF === layer.dPgF &&
         plate.nC === undefined &&
         plate.nF === undefined &&
         plate.ng === undefined

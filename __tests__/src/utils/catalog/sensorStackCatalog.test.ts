@@ -267,6 +267,12 @@ describe("authored sensor-stack validation", () => {
       /is not a registered sensor-stack profile/,
     ],
     [
+      "non-finite partial dispersion in an inline profile",
+      { source: "air", note: "x", profile: { ...INLINE, layers: [{ ...INLINE.layers[0], dPgF: Infinity }] } },
+      undefined,
+      /layers\[0\]\.dPgF must be finite/,
+    ],
+    [
       "a profile of another mount",
       { source: "air", note: "x", byMount: { "sony-fe": "fujifilm-x-design-v1" } },
       undefined,

@@ -19,6 +19,7 @@ import {
 import type { SensorStackRequest } from "../../../../src/optics/sensorStack.js";
 import { paraxialTrace } from "../../../../src/optics/optics.js";
 import { computeMtf } from "../../../../src/optics/analysis/mtf/mtf.js";
+import { collectMtfSpectralBlockers } from "../../../../src/optics/analysis/mtf/mtfSupport.js";
 import { assessMtfDataLimitations } from "../../../../src/optics/analysis/mtf/mtfDataLimitations.js";
 import { mtfInputs } from "../testLensFixtures.js";
 import type { LensDataV2Input, TeleconverterDataV2Input } from "../../../../src/types/lensDataV2.js";
@@ -163,6 +164,16 @@ describe("simulateSensorStack", () => {
     expect(result.identical).toBe(true);
     expect(result.lens).toBe(source);
     expect(result.simulation.focusShiftMm).toBeCloseTo(0, 12);
+  });
+
+  it("traces a change in partial dispersion even when the plates otherwise match", () => {
+    const layer = { ...PLATE, glass: undefined, vd: 70 };
+    const { role, ...plate } = layer;
+    const source = platedFile({ rearPlates: [{ ...plate, identity: camera(role) }] });
+    const result = simulate(source, [{ ...layer, dPgF: 0.002 }]);
+    expect(result.identical).toBe(false);
+    expect(collectMtfSpectralBlockers(prepareRuntimeState(buildLens(source), 0, 0))).toHaveLength(1);
+    expect(collectMtfSpectralBlockers(prepareRuntimeState(buildLens(result.lens), 0, 0))).toEqual([]);
   });
 
   it("never changes its input", () => {

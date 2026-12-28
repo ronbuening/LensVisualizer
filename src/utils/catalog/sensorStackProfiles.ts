@@ -52,6 +52,44 @@ function canonCropStack(windowMm: number): SensorStackLayer[] {
 const WINDOW_ASSUMPTION =
   "The removable glass is modeled as one clear crown plate. The 0.71 mm bonded window, air gaps and glass indices are assumed.";
 
+const ICX413AQ_WINDOW: SensorStackLayer = {
+  role: "coverGlass",
+  thicknessMm: 0.7,
+  nd: 1.5,
+  vd: 58.6,
+  gapAfterMm: 0.5,
+};
+const ICX413AQ_SOURCES = [
+  "DPReview identifies the Sony ICX413AQ CCD in the Pentax *ist D and Nikon D100. https://www.dpreview.com/reviews/3032658243/pentaxistd/",
+  "Sony ICX413AQ package outline, p. 18, notes 6 and 8. The 0.70 mm cover has index 1.5. Its front is 1.20 mm above the image area, leaving 0.50 mm of air nominally. https://www.mallincam.net/uploads/2/6/9/1/26913006/icx413aq.pdf#page=18",
+];
+const ICX413AQ_ASSUMPTION =
+  "The model assumes the standard CCD package, uses the published index at the d line and estimates dispersion. The removable glass is modeled as clear crown with an assumed gap to the window.";
+
+/** Scalar refraction through a crystal plate. The tracer does not split the ray by polarization. */
+const QUARTZ = { nd: 1.54428, vd: 69.69, dPgF: 0.000688 } as const;
+const QUARTZ_SOURCE =
+  "G. Ghosh, Optics Communications 163 (1999), 95–102, ordinary ray in alpha quartz. The C, d, F and g indices give an Abbe number of 69.69 and relative partial dispersion of 0.52727. https://doi.org/10.1016/S0030-4018(99)00091-7";
+const NIKON_FILTER_ASSUMPTION =
+  "The model assumes a 0.71 mm window and estimates the air gaps. The low-pass plates use ordinary quartz and the other filters use clear crown. It omits absorption, adhesive thickness and polarization splitting.";
+
+/** Olympus bodies 11A and 11B share the same dust filter, IR glass and window. Only the crystal cuts change. */
+function olympusDslrStack(diagonalMm: number, axialMm: number): SensorStackLayer[] {
+  const crystal = { role: "lowPassFilter", ...QUARTZ, nd: 1.544 } as const;
+  return [
+    { role: "opticalFilter", thicknessMm: 1, nd: 1.52, vd: 64.2, gapAfterMm: 0.5 },
+    { ...crystal, thicknessMm: diagonalMm, gapAfterMm: 0 },
+    { role: "infraredCutFilter", thicknessMm: 0.5, nd: 1.542, vd: 58.6, gapAfterMm: 0 },
+    { ...crystal, thicknessMm: diagonalMm, gapAfterMm: 0 },
+    { ...crystal, thicknessMm: axialMm, gapAfterMm: 0.3 },
+    { role: "coverGlass", thicknessMm: 0.6, nd: 1.52, vd: 58.6, gapAfterMm: 0.9 },
+  ];
+}
+const OLYMPUS_DSLR_SOURCE =
+  "Olympus US 7,753,603 B2, Figs. 1A–1B, gives the thicknesses and indices of the dust filter, cemented four-part low-pass filter and protective window. https://patents.google.com/patent/US7753603B2/en";
+const OLYMPUS_DSLR_ASSUMPTION =
+  "This is a Four Thirds DSLR design example. Published indices are treated as d-line values. Air gaps and dispersion are estimated. The model omits adhesive thickness, absorption and the polarization splitting of the three crystal plates.";
+
 /**
  * The Lensrentals optical column gives a single equivalent plate for the entire path at n = 1.52.
  * Only the air behind the window comes from Caldwell's separate cover-glass table.
@@ -438,6 +476,30 @@ export const SENSOR_STACK_PROFILES = [
     assumptions: DESIGN_ASSUMPTION,
   },
   {
+    id: "olympus-four-thirds-7um-design-v1",
+    name: "Olympus Four Thirds 7 µm pixel design",
+    kind: "patentEquivalent",
+    mounts: ["four-thirds"],
+    layers: olympusDslrStack(0.84, 1.19),
+    sources: [
+      `Body 11A with 7 µm pixels uses 0.84, 0.84 and 1.19 mm crystal plates. ${OLYMPUS_DSLR_SOURCE}`,
+      QUARTZ_SOURCE,
+    ],
+    assumptions: OLYMPUS_DSLR_ASSUMPTION,
+  },
+  {
+    id: "olympus-four-thirds-5um-design-v1",
+    name: "Olympus Four Thirds 5 µm pixel design",
+    kind: "patentEquivalent",
+    mounts: ["four-thirds"],
+    layers: olympusDslrStack(0.6, 0.85),
+    sources: [
+      `Body 11B with 5 µm pixels uses 0.60, 0.60 and 0.85 mm crystal plates. ${OLYMPUS_DSLR_SOURCE}`,
+      QUARTZ_SOURCE,
+    ],
+    assumptions: OLYMPUS_DSLR_ASSUMPTION,
+  },
+  {
     id: "pentax-q-prime-design-v1",
     name: "Pentax Q 01 Standard Prime design stack",
     kind: "patentEquivalent",
@@ -482,6 +544,50 @@ export const SENSOR_STACK_PROFILES = [
   },
   opticalEquivalent("canon-5d-optical-v1", "Canon EOS 5D", ["canon-ef"], 2, 0.33),
   {
+    id: "canon-6d-teardown-v1",
+    name: "Canon EOS 6D teardown",
+    kind: "estimated",
+    mounts: ["canon-ef"],
+    layers: [
+      { role: "opticalFilter", thicknessMm: 0.78, ...CROWN_5168, gapAfterMm: 0.3 },
+      { role: "infraredCutFilter", thicknessMm: 0.45, ...CROWN_5168, gapAfterMm: 0.3 },
+      { ...TYPICAL_BONDED_WINDOW, gapAfterMm: 0.9 },
+    ],
+    sources: [
+      "Conversion vendor asanmax gives factory dimensions for the two 6D filters, 0.78 mm and 0.45 mm. Cloudy Nights, 27 July 2022, post 6. https://www.cloudynights.com/forums/topic/833783-need-help-about-mod/",
+      "G. Honis, Canon 6D full spectrum conversion, steps 38–39, identifies LPF1 as the front filter. https://garyhonislegacy.com/6Dmod/Canon6Dmod4.html",
+      "Step 40 shows the separate IR-cut LPF2 and the cover that remains on the sensor. https://www.garyhonislegacy.com/6Dmod/Canon6Dmod5.html",
+      CALDWELL,
+    ],
+    assumptions:
+      "The 0.71 mm window, gaps and indices are assumed. The two measured filter dimensions describe the removable assemblies. Both are treated as clear crown without polarization splitting.",
+  },
+  {
+    id: "canon-300d-teardown-v1",
+    name: "Canon EOS 300D / Digital Rebel teardown",
+    kind: "estimated",
+    mounts: ["canon-ef", "canon-ef-s"],
+    layers: filterAndWindow(2.7, "infraredCutFilter"),
+    sources: [
+      "G. Honis, Canon Digital Rebel 300D modification. The original IR-cut filter measures 27 × 19.6 × 2.7 mm. https://www.garyhonislegacy.com/rebelmod.html",
+      CALDWELL,
+    ],
+    assumptions: WINDOW_ASSUMPTION,
+  },
+  {
+    id: "canon-350d-teardown-v1",
+    name: "Canon EOS 350D / Rebel XT teardown",
+    kind: "estimated",
+    mounts: ["canon-ef", "canon-ef-s"],
+    layers: filterAndWindow(2.48, "infraredCutFilter"),
+    sources: [
+      "C. Buil, Canon EOS 350D filter removal. The original IR rejection filter is 2.48 mm thick. https://buil.astrosurf.com/350d/350d.htm",
+      "M. Keinath measured 2.46 mm on another 350D. https://www.4photos.de/camera-diy/exchangeable-filter-dslr.html",
+      CALDWELL,
+    ],
+    assumptions: `This profile uses Buil's reading. ${WINDOW_ASSUMPTION}`,
+  },
+  {
     id: "canon-650d-teardown-v1",
     name: "Canon EOS 650D / Rebel T4i teardown",
     kind: "measured",
@@ -501,10 +607,29 @@ export const SENSOR_STACK_PROFILES = [
     layers: canonCropStack(TYPICAL_BONDED_WINDOW.thicknessMm),
     sources: [
       `Camera converter Wiebe reports two removable 0.6 mm plates for the 50D, 450D, 500D and 550D in a June 10 comment on ${LENSRENTALS}`,
+      "Wiebe also gives a combined 1.2 mm for the 550D in the conversion guide. https://www.ir-photo.net/ir_mod.html",
       CALDWELL,
     ],
     assumptions:
-      "The 0.71 mm bonded window, air gaps and glass indices are assumed. The converter measured only the two removable filters.",
+      "The 0.71 mm bonded window, air gaps and glass indices are assumed. For the 450D, the alternate Honis profile uses a thicker front filter.",
+  },
+  {
+    id: "canon-450d-honis-v1",
+    name: "Canon EOS 450D / Rebel XSi (Honis)",
+    kind: "estimated",
+    mounts: ["canon-ef", "canon-ef-s"],
+    layers: [
+      { role: "opticalFilter", thicknessMm: 0.73, ...CROWN_5168, gapAfterMm: 0.3 },
+      { role: "infraredCutFilter", thicknessMm: 0.6, ...CROWN_5168, gapAfterMm: 0.3 },
+      { ...TYPICAL_BONDED_WINDOW, gapAfterMm: 0.9 },
+    ],
+    sources: [
+      "G. Honis reports 0.73 mm for LPF1 and 0.60 mm for LPF2 in the stock 450D, 1.33 mm combined. Cloudy Nights, 21 January 2015, post 5. https://www.cloudynights.com/forums/topic/488823-ability-to-reach-infinity-with-lens-self-mod-cam/",
+      `Wiebe reports 1.20 mm combined for several bodies including the 450D in a June 10 comment on ${LENSRENTALS}`,
+      CALDWELL,
+    ],
+    assumptions:
+      "This uses Honis’s 450D-specific dimensions. The 0.71 mm window, gaps and glass indices are assumed. Both filters are treated as clear crown without polarization splitting.",
   },
   {
     id: "nikon-d70-teardown-v1",
@@ -518,6 +643,125 @@ export const SENSOR_STACK_PROFILES = [
       CALDWELL,
     ],
     assumptions: WINDOW_ASSUMPTION,
+  },
+  {
+    id: "nikon-d90-teardown-v1",
+    name: "Nikon D90 teardown",
+    kind: "estimated",
+    mounts: ["nikon-f"],
+    layers: [
+      { role: "infraredCutFilter", thicknessMm: 0.72, ...CROWN_5168, gapAfterMm: 0.3 },
+      { role: "opticalFilter", thicknessMm: 0.318, ...CROWN_5168, gapAfterMm: 0 },
+      { role: "infraredCutFilter", thicknessMm: 0.318, ...CROWN_5168, gapAfterMm: 0 },
+      { role: "lowPassFilter", thicknessMm: 0.737, ...QUARTZ, gapAfterMm: 0.3 },
+      { ...TYPICAL_BONDED_WINDOW, gapAfterMm: 0.9 },
+    ],
+    sources: [
+      "T. J. Nelson, Nikon D90 infrared conversion. The front dust filter is 0.72 mm. The cemented pack measures 1.374 ± 0.002 mm, with clear, color correction and low-pass layers of 0.318, 0.318 and 0.737 mm. https://www.randombio.com/d90infrared.html",
+      "T. Lombry gives a different pair of figures, 0.7 and 1 mm, in the D90 filter photograph caption. https://www.astrosurf.com/luxorion/photo-ir-uv.htm",
+      QUARTZ_SOURCE,
+      CALDWELL,
+    ],
+    assumptions: `Nelson’s individual readings sum to 1.373 mm for the cemented pack, within his measurement tolerance. ${NIKON_FILTER_ASSUMPTION}`,
+  },
+  {
+    id: "nikon-d100-ccd-v1",
+    name: "Nikon D100 CCD",
+    kind: "estimated",
+    mounts: ["nikon-f"],
+    layers: [{ role: "infraredCutFilter", thicknessMm: 0.75, ...CROWN_5168, gapAfterMm: 0.5 }, ICX413AQ_WINDOW],
+    sources: [
+      `S. Elen reports 0.75 mm for the D100 in the physical measurements column of ${LENSRENTALS}`,
+      "Life Pixel shows the D100 hot mirror lifting out of its retainer. https://www.lifepixel.com/tutorials/infrared-diy-tutorials/nikon-d100",
+      ...ICX413AQ_SOURCES,
+    ],
+    assumptions: `The 0.75 mm reading is attributed to the removable filter because the CCD alone carries a 0.70 mm window. The table leaves this distinction open. ${ICX413AQ_ASSUMPTION}`,
+  },
+  {
+    id: "nikon-d600-teardown-v1",
+    name: "Nikon D600 teardown",
+    kind: "estimated",
+    mounts: ["nikon-f"],
+    layers: [
+      { role: "lowPassFilter", thicknessMm: 0.8, ...QUARTZ, gapAfterMm: 0.3 },
+      { role: "infraredCutFilter", thicknessMm: 0.484, ...CROWN_5168, gapAfterMm: 0.3 },
+      { ...TYPICAL_BONDED_WINDOW, gapAfterMm: 0.9 },
+    ],
+    sources: [
+      "The Landingfield, 1 March 2017. The D600 color filter measured 0.484 mm by micrometer. A roughly 5 µm beam separation through the front UV/IR filter suggested a 0.8 mm crystal. The photo shows a separate sensor cover. https://landingfield.wordpress.com/2017/03/01/no-aa-filter-more-of-a-marketing-hype/",
+      QUARTZ_SOURCE,
+      CALDWELL,
+    ],
+    assumptions: `The front plate thickness is inferred from the author's microscope observation. ${NIKON_FILTER_ASSUMPTION}`,
+  },
+  {
+    id: "nikon-d7000-teardown-v1",
+    name: "Nikon D7000 teardown",
+    kind: "estimated",
+    mounts: ["nikon-f"],
+    layers: [
+      { role: "lowPassFilter", thicknessMm: 0.538, ...QUARTZ, gapAfterMm: 0.3 },
+      { role: "infraredCutFilter", thicknessMm: 0.644, ...CROWN_5168, gapAfterMm: 0 },
+      { role: "lowPassFilter", thicknessMm: 0.538, ...QUARTZ, gapAfterMm: 0.3 },
+      { ...TYPICAL_BONDED_WINDOW, gapAfterMm: 0.9 },
+    ],
+    sources: [
+      "The Landingfield, Nikon D7000 H-Alpha Conversion, 25 April 2012. Micrometer readings give 1.182 mm for the rear pack and 0.538 mm for its crystal. The front dust filter is described as similar in thickness to that crystal. https://landingfield.wordpress.com/2012/04/25/nikon-d7000-h-alpha-conversion/",
+      QUARTZ_SOURCE,
+      CALDWELL,
+    ],
+    assumptions: `The front plate is assumed to match the rear crystal. The wave plate and color filter share the remaining 0.644 mm of the rear pack and are traced together. ${NIKON_FILTER_ASSUMPTION}`,
+  },
+  {
+    id: "nikon-d5300-teardown-v1",
+    name: "Nikon D5300 teardown",
+    kind: "estimated",
+    mounts: ["nikon-f"],
+    layers: filterAndWindow(0.72, "infraredCutFilter"),
+    sources: [
+      "Conversion vendor asanmax reports 0.72 ± 0.01 mm for the factory pack. Cloudy Nights, 17 February 2021, post 13. https://www.cloudynights.com/forums/topic/705820-diy-astromoding-a-nikon-d5300-camera/",
+      "Mike in Rancho measured 0.75 mm with digital calipers. Cloudy Nights, post 16. https://www.cloudynights.com/forums/topic/761679-nikon-d5300-modification-how-to/",
+      "Night Sky Camera shows the D5300 double filter and explains the remaining protective glass. https://nightskycamera.com/services_full_spectrum/",
+      CALDWELL,
+    ],
+    assumptions: `The model uses the converter's 0.72 mm reading. ${WINDOW_ASSUMPTION}`,
+  },
+  {
+    id: "nikon-d5500-teardown-v1",
+    name: "Nikon D5500 teardown",
+    kind: "estimated",
+    mounts: ["nikon-f"],
+    layers: filterAndWindow(0.7, "infraredCutFilter"),
+    sources: [
+      "Conversion vendor asanmax gives 0.70 mm for the factory filter pack and describes at least two bonded components. Cloudy Nights, September 2021, posts 3 and 7. https://www.cloudynights.com/forums/topic/786806-ha-modding-a-nikon-d5500-what-are-my-options/",
+      "Life Pixel shows the removable D5500 filter. https://www.lifepixel.com/tutorials/infrared-diy-tutorials/life-pixel-nikon-d5500-diy-digital-infrared-conversion-tutorial",
+      CALDWELL,
+    ],
+    assumptions: WINDOW_ASSUMPTION,
+  },
+  {
+    id: "pentax-ist-d-ccd-v1",
+    name: "Pentax *ist D CCD",
+    kind: "estimated",
+    mounts: ["pentax-k"],
+    layers: [{ role: "opticalFilter", thicknessMm: 1.2, ...CROWN_5168, gapAfterMm: 0.5 }, ICX413AQ_WINDOW],
+    sources: [
+      "V. Miceli, Pentax *ist D IR Mod, 2009, before Fig. 14. The original infrared and anti-aliasing plates together measure 1.20 mm. https://sites.google.com/site/vincenzomiceli/pentax-ist-d-ir-mod-2009",
+      ...ICX413AQ_SOURCES,
+    ],
+    assumptions: `The two removable plates are traced together because the individual thicknesses are unknown. ${ICX413AQ_ASSUMPTION}`,
+  },
+  {
+    id: "pentax-k110d-teardown-v1",
+    name: "Pentax K110D teardown",
+    kind: "estimated",
+    mounts: ["pentax-k"],
+    layers: filterAndWindow(1.6, "infraredCutFilter"),
+    sources: [
+      "Nico reports dimensions of 28 × 22 × 1.6 mm for a removed K110D filter. PentaxForums, 21 July 2008, post 2. The thread title refers to the K100D, whose filter the author could not confirm. https://www.pentaxforums.com/forums/6-pentax-dslr-discussion/32702-size-k100d-hot-filter.html",
+      CALDWELL,
+    ],
+    assumptions: `This treats the reported K110D part as the full removable pack. ${WINDOW_ASSUMPTION}`,
   },
   {
     id: "leica-m8-ccd-v1",
@@ -602,7 +846,7 @@ export const SENSOR_STACK_MOUNTS_WITHOUT_DEFAULT: Readonly<Partial<Record<LensMo
   "l-mount": "Panasonic patents print 2.1 mm and Leica patents 1.4, 1.41 and 2.1 mm for bodies on one mount.",
   "samsung-nx": "Samsung patents print 2.24 mm and 2.8 mm.",
   "canon-ef-m": "Canon patents print 1.0, 1.5 and 1.75 mm.",
-  "four-thirds": "Olympus patents print 4.0, 4.6 and 4.63 mm.",
+  "four-thirds": "Olympus lens patents differ and the DSLR body patent varies the low-pass plates with pixel pitch.",
   "pentax-q": "The Q designs differ in the separation and thickness of the filter and cover glass.",
   "canon-ef-s": "The 650D has a measured window, but the window thickness on earlier bodies remains uncertain.",
   "canon-ef": "The mount spans film and digital bodies, and digital bodies differ.",

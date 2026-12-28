@@ -1,1 +1,1 @@
-Expanded sensor glass comparisons to 45 profiles and kept glass off by default for film lenses
+Expanded sensor glass comparisons to 59 profiles, with glass off by default for film lenses

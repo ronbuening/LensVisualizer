@@ -1896,7 +1896,7 @@ A `profile` or a `byMount` entry is one of three things:
 
 - a string: the id of a shared profile in `src/utils/catalog/sensorStackProfiles.ts`, whose mounts must fit the lens;
 - an object: a profile for this lens alone, `{ name, kind, layers, sources, assumptions? }`, with the layers in order
-  from lens to image, each `{ role, thicknessMm, nd, vd, glass?, gapAfterMm, sd? }`. Give a fixed-lens camera with known
+  from lens to image, each `{ role, thicknessMm, nd, vd, dPgF?, glass?, gapAfterMm, sd? }`. Give a fixed-lens camera with known
   sensor glass this form;
 - `null`: no automatic default, although shared ones exist.
 

@@ -80,6 +80,8 @@ export interface SensorStackLayer {
   /** d-line index and Abbe number. */
   nd: number;
   vd: number;
+  /** Relative partial dispersion deviation from the engine's d-line normal line. */
+  dPgF?: number;
   /** Catalog glass whose dispersion the trace uses; left out, dispersion is estimated from the Abbe number. */
   glass?: string;
   /** Physical air after the layer in mm; the last layer's reaches the image. */

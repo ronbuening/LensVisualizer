@@ -15,7 +15,7 @@ import type { UntrustedLensData } from "./context.js";
 const IDENTITY_FIELDS = ["role", "owner", "basis", "evidence"];
 const POLICY_FIELDS = ["source", "plates", "comparisonAir", "note", "defaultMount", "profile", "byMount"];
 const PROFILE_FIELDS = ["name", "kind", "layers", "sources", "assumptions"];
-const LAYER_FIELDS = ["role", "thicknessMm", "nd", "vd", "glass", "gapAfterMm", "sd"];
+const LAYER_FIELDS = ["role", "thicknessMm", "nd", "vd", "dPgF", "glass", "gapAfterMm", "sd"];
 const STACK_ROLES: readonly string[] = SENSOR_STACK_LAYER_ROLES;
 
 const isRecord = (value: unknown): value is UntrustedLensData =>
@@ -80,6 +80,7 @@ function validateProfile(profile: UntrustedLensData, at: string, errors: string[
     if (!isFiniteNumber(layer.thicknessMm) || layer.thicknessMm <= 0) errors.push(`${path}.thicknessMm must be > 0`);
     if (!isFiniteNumber(layer.nd) || layer.nd <= 1) errors.push(`${path}.nd must be a finite index > 1`);
     if (!isFiniteNumber(layer.vd) || layer.vd <= 0) errors.push(`${path}.vd must be a finite Abbe number > 0`);
+    if (layer.dPgF !== undefined && !isFiniteNumber(layer.dPgF)) errors.push(`${path}.dPgF must be finite`);
     if (!isFiniteNumber(layer.gapAfterMm) || layer.gapAfterMm < 0) errors.push(`${path}.gapAfterMm must be >= 0`);
     if (layer.sd !== undefined && (!isFiniteNumber(layer.sd) || layer.sd <= 0)) errors.push(`${path}.sd must be > 0`);
     if (layer.glass !== undefined && !isText(layer.glass)) errors.push(`${path}.glass must be a non-empty string`);

@@ -308,7 +308,7 @@ const sensorStackDefault = either(
         object(
           {
             role: literal(...SENSOR_STACK_LAYER_ROLES),
-            ...numericFields("thicknessMm", "nd", "vd", "gapAfterMm", "sd"),
+            ...numericFields("thicknessMm", "nd", "vd", "dPgF", "gapAfterMm", "sd"),
             glass: string("glass"),
           },
           ["role", "thicknessMm", "nd", "vd", "gapAfterMm"],
