@@ -132,6 +132,8 @@ describe("MTF URL state", () => {
     for (const patch of [
       { focus: "auto", spectrum: "reference", fieldStepPercent: 1, pixelPitchUm: 3, frequencyField: 0 },
       { fieldStepPercent: 5, pixelPitchUm: 4, frequencyField: 1 },
+      { frequencyField: -1 },
+      { frequencyField: -0.1 },
       { pixelPitchUm: 6, frequencyField: 0.003000000001 },
       { pixelPitchUm: 8, frequencyField: "overview" },
     ] satisfies Partial<MtfPreferences>[]) {
@@ -169,7 +171,7 @@ describe("MTF URL state", () => {
     payload({ c: 1 }),
     payload({ o: "auto" }),
     payload({ d: "true" }),
-    payload({ r: -0.1 }),
+    payload({ r: -1.1 }),
     payload({ r: 1.1 }),
     payload({ r: "0.5" }),
     payload({ r: null }),

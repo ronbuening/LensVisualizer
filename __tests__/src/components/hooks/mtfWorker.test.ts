@@ -642,3 +642,30 @@ it.each([20, 100])("posts phases with a %i ms clock step and a 100 ms progress t
   for (let i = 1; i < times.length; i++) expect(times[i] - times[i - 1]).toBeGreaterThanOrEqual(100);
   expect(replies().at(-1)?.type).toBe("result");
 });
+
+it("keeps opposite shifts separate when reusing finished MTF fields", async () => {
+  const { send, finished } = await loadWorker();
+  const lens = build({
+    ...constructionFixtureData(buildChromaticPositiveElementLens()),
+    imageFormat: "135-full-frame",
+  });
+  send({ type: "init", input: structuredClone(canonicalLensFromRuntime(lens)) });
+  const options: MtfOptions = {
+    method: "diffraction",
+    spectrum: "reference",
+    focus: "design",
+    pupilSemiDiameterMm: 1,
+    stopSemiDiameterMm: 1,
+    movementActive: true,
+    fieldFractions: [-1, 0, 1],
+    maxGridSize: 32,
+  };
+  for (const [id, shiftMm] of [6, -6].entries()) {
+    send({ type: "compute", id, job: { focusT: 0, zoomT: 0, aberrationT: 0, shiftMm, options } });
+    const reply = await finished(id);
+    expect(reply.type).toBe("result");
+    if (reply.type !== "result") return;
+    expect(reply.result.fields.map((f) => f.targetImageHeightMm)).toEqual([12 - shiftMm, 6, 12 + shiftMm]);
+    expect(reply.result.fields[1].diffractionLimit).not.toBeNull();
+  }
+});

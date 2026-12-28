@@ -58,6 +58,7 @@ export interface MtfTabModelInput {
   fNumber?: number;
   focalLengthMm?: number;
   movementActive?: boolean;
+  fieldMap?: boolean;
   /** Comparison workspace: the options both lenses can honour, in place of this lens's own. */
   shared?: MtfSharedOptions;
   /** False while a guard replaces this lens's tab; nothing is requested from the worker. */
@@ -70,11 +71,13 @@ export type MtfTabModel = ReturnType<typeof useMtfTabModel>;
  * Evenly spaced fractions of the reference image height.
  *
  * @param stepPercent - spacing in percent
- * @returns fractions from 0 to 1 inclusive
+ * @param signed - include the upper half of a shifted sensor scan
+ * @returns fractions through 1 inclusive
  */
-export function mtfFieldFractions(stepPercent: number): number[] {
+export function mtfFieldFractions(stepPercent: number, signed = false): number[] {
   const count = Math.round(100 / stepPercent);
-  return Array.from({ length: count + 1 }, (_, i) => i / count);
+  const start = signed ? -count : 0;
+  return Array.from({ length: count - start + 1 }, (_, i) => (start + i) / count);
 }
 
 /**
@@ -96,20 +99,28 @@ export function mtfSharedOptions(
 /**
  * The charted MTF request's spectrum, options and support, from the reader's stored settings.
  *
- * The MTF tab and the field map both build their request here, so they ask the worker for the same result.
+ * The MTF tab and field map share these settings. Under shift the chart scans the sensor
+ * centreline, while both maps need a radial profile out to the farthest corner.
  *
  * @param preparedState - prepared lens state of the request
  * @param request - analysis snapshot the options belong to
  * @param preferences - resolved MTF settings
- * @param movementActive - tilt or shift is applied, when the request carries no pose
+ * @param settings - map geometry, movement fallback for requests without a pose, and shared method constraint
  * @returns resolved spectrum, worker options and whether the state can be charted
  */
 export function useMtfChartRequest(
   preparedState: PreparedOpticalState,
   request: AnalysisRequest,
   preferences: MtfPreferences,
-  movementActive = false,
-  comparisonDiffractionUnavailable?: MtfNote | null,
+  {
+    movementActive = false,
+    comparisonDiffractionUnavailable,
+    fieldMap = false,
+  }: {
+    movementActive?: boolean;
+    comparisonDiffractionUnavailable?: MtfNote | null;
+    fieldMap?: boolean;
+  } = {},
 ) {
   const spectrum = useMemo(
     () => resolveMtfSpectrum(preparedState, preferences.spectrum, preferences.wavelengthNm),
@@ -126,7 +137,8 @@ export function useMtfChartRequest(
         : { spectrum: spectrum.spectrum }),
       focus: preferences.focus,
       maxGridSize: preferences.maxGridSize,
-      fieldFractions: mtfFieldFractions(preferences.fieldStepPercent),
+      ...(fieldMap ? { fieldMap: true } : {}),
+      fieldFractions: mtfFieldFractions(preferences.fieldStepPercent, request.pose?.active && !fieldMap),
       movementActive: request.pose?.active ?? movementActive,
     }),
     [
@@ -138,6 +150,7 @@ export function useMtfChartRequest(
       preferences.wavelengthNm,
       movementActive,
       request.pose?.active,
+      fieldMap,
     ],
   );
   const support = useMemo(() => assessMtfSupport(request, options), [request, options]);
@@ -157,6 +170,7 @@ export default function useMtfTabModel({
   fNumber,
   focalLengthMm,
   movementActive = false,
+  fieldMap = false,
   shared,
   enabled = true,
 }: MtfTabModelInput) {
@@ -181,8 +195,11 @@ export default function useMtfTabModel({
     preparedState,
     request,
     preferences,
-    movementActive,
-    shared?.diffractionUnavailable,
+    {
+      movementActive,
+      comparisonDiffractionUnavailable: shared?.diffractionUnavailable,
+      fieldMap: fieldMap && view === "field",
+    },
   );
   const comparisonFNumbers = shared?.comparisonFNumbers ?? mtfComparisonFNumbers(fNumber, L, preparedState.zoomT);
   const comparisonFNumber = preferences.comparisonFNumber;
@@ -213,7 +230,11 @@ export default function useMtfTabModel({
     presentation.diagnostic;
   const job = enabled && support.available && view !== "zoom" ? request : null;
   const { result, stale, running, error, phase } = useMtfComputation(L, job, options);
-  const mainShown = support.available ? result : null;
+  // Never place a stale centerline or map on the current sensor frame.
+  const matchesFrame = (data: MtfResult | null) =>
+    data?.support.shiftedSensor?.shiftMm === support.shiftedSensor?.shiftMm &&
+    data?.support.fieldMap?.shiftMm === support.fieldMap?.shiftMm;
+  const mainShown = support.available && matchesFrame(result) && !(support.fieldMap && stale) ? result : null;
   const dataLimitations = useMemo(
     () =>
       assessMtfDataLimitations(preparedState, {
@@ -373,7 +394,8 @@ export default function useMtfTabModel({
       : { view: "aperture", held: holdComparison };
   const sweepCaption = mtfSweepCaption(sweepPolicy);
   const comparison = useMtfComputation(L, comparisonJob, comparisonOptions, "comparison");
-  const comparisonShown = comparisonJob && !comparison.stale && !stale ? comparison.result : null;
+  const comparisonShown =
+    comparisonJob && !comparison.stale && !stale && matchesFrame(comparison.result) ? comparison.result : null;
   // A result kept from an earlier request says nothing about the label on screen.
   const vignettingOf = (result: MtfResult | null, superseded: boolean) =>
     superseded ? null : (result?.axialVignetting ?? null);

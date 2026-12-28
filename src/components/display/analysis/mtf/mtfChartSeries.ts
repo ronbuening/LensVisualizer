@@ -70,6 +70,8 @@ export function mtfChartDomain(
     return { min: mtfSweepX(sweepSamples[0]), max: mtfSweepX(sweepSamples.at(-1)!) };
   }
   if (view === "frequency") return { min: 0, max: Math.max(1, ...result.frequenciesPerMm) };
+  const sensor = result.support.shiftedSensor;
+  if (sensor) return { min: -sensor.halfHeightMm, max: sensor.halfHeightMm };
   const reference = result.geometry?.referenceHeightMm;
   return { min: 0, max: reference ?? Math.max(0.01, ...sortedFields(result).map((f) => fieldHeight(f) ?? 0)) };
 }
@@ -103,7 +105,7 @@ export function sortedFields(result: MtfResult): MtfFieldResult[] {
 }
 
 export function fieldHeight(field: MtfFieldResult | undefined): number | null {
-  return field?.imageHeightMm ?? field?.targetImageHeightMm ?? null;
+  return field?.sensorHeightMm ?? field?.imageHeightMm ?? field?.targetImageHeightMm ?? null;
 }
 
 /** A charted value, or null where the field's result is withheld at that frequency. */
@@ -178,9 +180,11 @@ export function frequencySeries(
   return mtfFrequencyFields(fields, selectedField).flatMap((field, slot) => {
     if (!field) return [];
     const name =
-      selectedField === "overview" && slot === 2 && !labelActualField
-        ? msg("mtf.edge")
-        : mtfFrequencyFieldLabel(field.fieldFraction, selectedField === "overview");
+      result.support.shiftedSensor && selectedField === "overview"
+        ? [msg("mtf.top"), msg("charts.center"), msg("mtf.bottom")][slot]
+        : selectedField === "overview" && slot === 2 && !labelActualField
+          ? msg("mtf.edge")
+          : mtfFrequencyFieldLabel(field.fieldFraction, selectedField === "overview");
     const value = (axis: "sagittal" | "tangential", i: number) =>
       limit
         ? mtfLimitValue(field, axis, i, result.frequenciesPerMm[i], diagnostic)
@@ -194,7 +198,8 @@ export function frequencySeries(
         const y = value(axis, i);
         return keep && y !== null ? { x, y } : null;
       });
-    const height = field.imageHeightMm !== null ? ` · ${field.imageHeightMm.toFixed(1)} mm` : "";
+    const mm = field.sensorHeightMm ?? field.imageHeightMm;
+    const height = mm !== null ? ` · ${mm.toFixed(1)} mm` : "";
     return [
       {
         key: labelActualField ? String(field.fieldFraction) : name,

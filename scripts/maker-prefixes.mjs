@@ -55,6 +55,7 @@ export const MAKER_PREFIXES = [
   { prefix: "P. ANGÉNIEUX", display: "P. Angénieux", slug: "angenieux" },
   { prefix: "PETRI", display: "Petri", slug: "petri" },
   { prefix: "PENTAX", display: "Pentax", slug: "pentax" },
+  { prefix: "POLAROID", display: "Polaroid", slug: "polaroid" },
   { prefix: "PROJECTION OPTICS", display: "Projection Optics", slug: "projection-optics" },
   { prefix: "RICOH", display: "Ricoh", slug: "ricoh" },
   { prefix: "G. RODENSTOCK", display: "Rodenstock", slug: "rodenstock" },

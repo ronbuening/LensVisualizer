@@ -164,6 +164,9 @@ export default function MtfChart({
   const ownDomain = mtfChartDomain(result, view, sweepSamples);
   /** This lens's own extent; a shared axis may run further. */
   const ownMaxX = ownDomain?.max ?? 1;
+  const minX = isSweep ? 0 : (domain?.min ?? ownDomain?.min ?? 0);
+  const sensor = view === "field" ? result.support.shiftedSensor : undefined;
+  const axis = -(sensor?.shiftMm ?? 0);
   const maxX = isSweep ? ownMaxX : (domain?.max ?? ownMaxX);
   const sweepDomain = isSweep ? (domain ?? ownDomain) : null;
   const apertureStart = sweepDomain?.min ?? 1;
@@ -177,7 +180,7 @@ export default function MtfChart({
   );
   const xScale = isSweep
     ? (value: number) => apertureScale(Math.log2(value))
-    : linearScale(0, maxX, plotLeft, plotRight);
+    : linearScale(minX, maxX, plotLeft, plotRight);
   const yScale = linearScale(0, 1, plotBottom, plotTop);
   const selectedField = resolveMtfFrequencyField(result, frequencyField);
   const buildSeries = (source: MtfResult, limit = false) =>
@@ -205,7 +208,14 @@ export default function MtfChart({
       ? result.frequenciesPerMm
       : fields.map((f) => fieldHeight(f));
   const edge = view === "field" ? result.geometry?.modeledEdgeHeightMm : undefined;
-  const hatched = edge !== undefined && edge < ownMaxX - 1e-6;
+  const outside =
+    edge === undefined
+      ? []
+      : [
+          [ownDomain?.min ?? 0, Math.min(ownMaxX, axis - edge)],
+          [Math.max(ownDomain?.min ?? 0, axis + edge), ownMaxX],
+        ].filter(([from, to]) => to - from > 1e-6);
+  const hatched = edge !== undefined && outside.length > 0;
   let annularEdgeNote: string | null = null;
   if (hatched && result.geometry?.annularPlateScaleMm !== undefined) {
     const last = fields.findLast((_, i) =>
@@ -229,14 +239,14 @@ export default function MtfChart({
     samples,
     area,
     // Sweeps are spaced by log2(N), so the nearest station is found on the drawn scale.
-    locate: (fraction) => (isSweep ? plotLeft + fraction * (plotRight - plotLeft) : fraction * maxX),
+    locate: (fraction) => (isSweep ? plotLeft + fraction * (plotRight - plotLeft) : minX + fraction * (maxX - minX)),
     position: isSweep ? xScale : undefined,
     linkedX: crosshairX,
     onChange: onCrosshairChange,
   });
   const activeX = active !== null ? samples[active] : null;
   return (
-    <figure ref={exportRef} style={{ margin: "12px 0" }} aria-label={VIEW_NAME[view]}>
+    <figure ref={exportRef} style={{ margin: "12px 0" }} aria-label={sensor ? msg("mtf.overSensor") : VIEW_NAME[view]}>
       <div
         tabIndex={0}
         role="group"
@@ -247,7 +257,13 @@ export default function MtfChart({
         <SvgChartFrame
           area={area}
           t={t}
-          xTicks={isSweep ? sweepSamples.map(mtfSweepX) : niceTicks(0, maxX, 5)}
+          xTicks={
+            isSweep
+              ? sweepSamples.map(mtfSweepX)
+              : sensor
+                ? [minX, minX / 2, 0, maxX / 2, maxX]
+                : niceTicks(minX, maxX, 5)
+          }
           yTicks={[0, 0.2, 0.4, 0.6, 0.8, 1]}
           xScale={xScale}
           yScale={yScale}
@@ -261,7 +277,7 @@ export default function MtfChart({
                   : v.toFixed(1)
           }
           yTickLabel={(v) => v.toFixed(1)}
-          xLabel={AXIS_LABEL[view]}
+          xLabel={sensor ? msg("mtf.axis.sensor") : AXIS_LABEL[view]}
           yLabel="MTF"
         >
           {view === "zoom"
@@ -289,30 +305,55 @@ export default function MtfChart({
                   <line x1={0} y1={0} x2={0} y2={6} stroke={t.muted} strokeWidth={1} opacity={0.45} />
                 </pattern>
               </defs>
-              <rect
-                x={xScale(edge)}
-                y={plotTop}
-                width={xScale(ownMaxX) - xScale(edge)}
-                height={area.plotH}
-                fill={`url(#${patternId})`}
+              {outside.map(([from, to]) => (
+                <g key={from}>
+                  <rect
+                    x={xScale(from)}
+                    y={plotTop}
+                    width={xScale(to) - xScale(from)}
+                    height={area.plotH}
+                    fill={`url(#${patternId})`}
+                  >
+                    <title>
+                      {annularEdgeNote ??
+                        msg(obstructedStop ? "mtf.outsideAnnulus" : "mtf.outsideAperture", { edge: edge.toFixed(1) })}
+                    </title>
+                  </rect>
+                  {xScale(to) - xScale(from) >= 44 ? (
+                    <text
+                      x={(xScale(from) + xScale(to)) / 2}
+                      y={plotTop + 10}
+                      textAnchor="middle"
+                      fill={t.muted}
+                      fontSize={7.5}
+                      fontFamily="inherit"
+                    >
+                      {msg("mtf.outside")}
+                    </text>
+                  ) : null}
+                </g>
+              ))}
+            </g>
+          ) : null}
+          {sensor && axis >= minX && axis <= maxX ? (
+            <g>
+              <line
+                x1={xScale(axis)}
+                x2={xScale(axis)}
+                y1={plotTop}
+                y2={plotBottom}
+                stroke={t.muted}
+                strokeDasharray="2,3"
+              />
+              <text
+                x={xScale(axis)}
+                y={plotTop - 5}
+                fontSize={8}
+                textAnchor={axis < minX / 2 ? "start" : axis > maxX / 2 ? "end" : "middle"}
+                fill={t.muted}
               >
-                <title>
-                  {annularEdgeNote ??
-                    msg(obstructedStop ? "mtf.outsideAnnulus" : "mtf.outsideAperture", { edge: edge.toFixed(1) })}
-                </title>
-              </rect>
-              {xScale(ownMaxX) - xScale(edge) >= 44 ? (
-                <text
-                  x={(xScale(edge) + xScale(ownMaxX)) / 2}
-                  y={plotTop + 10}
-                  textAnchor="middle"
-                  fill={t.muted}
-                  fontSize={7.5}
-                  fontFamily="inherit"
-                >
-                  {msg("mtf.outside")}
-                </text>
-              ) : null}
+                {msg("mtf.axisMark")}
+              </text>
             </g>
           ) : null}
           {nyquist !== null ? (
@@ -619,7 +660,9 @@ function readout(
         ? `f/${formatFNumber(x)}`
         : view === "frequency"
           ? `${x} lp/mm`
-          : `${x.toFixed(2)} mm`;
+          : field?.sensorHeightMm !== undefined && field.targetImageHeightMm !== null
+            ? `${x.toFixed(2)} mm · ${msg("fieldMap.read.distance", { distance: field.targetImageHeightMm.toFixed(2) })}`
+            : `${x.toFixed(2)} mm`;
   /** Name a position or a series, with its field's status in the advanced view. */
   const detailed = (name: string, field: MtfFieldResult | undefined) =>
     advanced && field

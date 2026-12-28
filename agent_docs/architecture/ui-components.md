@@ -124,6 +124,13 @@ thin container over the section components and data hooks in `src/components/dis
 every tab except MTF reads its results through `useAnalysisJob`, which runs the accessor in the panel's analysis worker
 and falls back to the main thread when no worker is available.
 
+With pure shift, the MTF chart shows signed sensor heights and marks the optical axis where it crosses
+the frame. The frequency overview compares top, center and bottom. The single-lens Field map control pairs
+sagittal and tangential MTF at one frequency with an optional comparison aperture. Both it and the separate
+Field Map tab use `FieldMapSvg` to clip the radial profiles to the declared rectangle. Photo orientation
+rotates the projected sensor image by 180° and Sensor orientation matches the signed chart. Switching
+orientation or frequency reuses the same worker result.
+
 `MtfTab` renders one lens's `useMtfTabModel` through the section components in `mtf/MtfSections.tsx`; the comparison
 workspace renders two models through the same sections. `MtfChart` and the two-lens `MtfComparisonChart` build their
 curves with `mtf/mtfChartSeries.ts` and share marks from `mtf/MtfChartMarks.tsx`; `charts/useChartCrosshair.ts` holds

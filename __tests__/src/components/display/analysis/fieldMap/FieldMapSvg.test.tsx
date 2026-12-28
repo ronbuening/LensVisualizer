@@ -292,6 +292,25 @@ describe("FieldMapSvg", () => {
     expect(onProbe).toHaveBeenLastCalledWith(null);
   });
 
+  it.each([-12.4, 12.4])("starts keyboard readings on the frame when the axis is at %s mm", (yMm) => {
+    const onProbe = vi.fn();
+    render(
+      <FieldMapSvg
+        frame={fieldMapFrame("135-full-frame", { xMm: 0, yMm })}
+        lines={layer("illumination", [1, 0.7, 0.3])}
+        fill={null}
+        t={themes.dark}
+        probe={null}
+        onProbe={onProbe}
+        ariaLabel="Shifted map"
+      />,
+    );
+    fireEvent.keyDown(screen.getByRole("group", { name: /Shifted map/ }), { key: "ArrowLeft" });
+    const { radiusMm, angleRad } = onProbe.mock.calls[0][0] as FieldMapProbe;
+    expect(yMm + radiusMm * Math.sin(angleRad)).toBeCloseTo(Math.sign(yMm) * 12);
+    expect(Math.abs(radiusMm * Math.cos(angleRad))).toBeLessThan(18);
+  });
+
   it("labels the probed point with this map's values and keeps a pinned reading when the pointer leaves", () => {
     const onProbe = vi.fn();
     const map = (probe: FieldMapProbe | null) => (

@@ -1,4 +1,6 @@
 import { constructionFixtureData } from "./constructionFixtures.js";
+import { createAnalysisRequest } from "../../../src/optics/analysis/request.js";
+import { createPerspectiveTraceContext } from "../../../src/optics/perspective/trace.js";
 import { mtfInputs } from "./testLensFixtures.js";
 import { createTraceGeometry } from "../../../src/optics/trace/geometry.js";
 import { describe, expect, it, vi } from "vitest";
@@ -143,6 +145,117 @@ export const mtfTestOptions: MtfOptions = {
   frequenciesPerMm: [0, 10, 20, 40],
   maxGridSize: 32,
 };
+
+describe("MTF on the physical frame", () => {
+  const lens = build({ ...constructionFixtureData(buildSimplePositiveElementLens()), imageFormat: "135-full-frame" });
+  const state = prepareRuntimeState(lens, 0, 0);
+  const request = (shiftMm: number, tiltDeg = 0, preparedState = state) =>
+    createAnalysisRequest({
+      preparedState,
+      dynamicEFL: 0,
+      currentEPSD: 1,
+      currentPhysStopSD: 1,
+      perspectiveTraceContext: createPerspectiveTraceContext({
+        preparedState,
+        movement: { shiftMm, tiltDeg },
+        tiltPivot: { frame: "camera", basis: "rear-vertex-fallback", zOffsetFromImagePlaneMm: -30 },
+      }),
+    });
+  it.each(["geometric", "diffraction"] as const)("matches radial %s MTF and reverses with shift", (method) => {
+    const settings = { ...mtfTestOptions, method, fieldFractions: [-1, 0, 1] };
+    const up = computeMtf(request(12), settings);
+    const down = computeMtf(request(-12), settings);
+    expect(up.geometry).toMatchObject({ basis: "shifted-sensor", referenceHeightMm: 24 });
+    expect(up.fields.map((f) => f.sensorHeightMm)).toEqual([-12, 0, 12]);
+    expect(up.fields.map((f) => f.targetImageHeightMm)).toEqual([0, 12, 24]);
+    const centered = computeMtf(request(0), { ...settings, fieldFractions: [0, 12 / 21.65] });
+    up.fields.forEach((field, i) => {
+      expect(field.reason).toBeNull();
+      expect(field.imageHeightMm).toBeCloseTo(12 * i, 3);
+      expect(field.diffractionLimit !== null).toBe(method === "diffraction");
+      for (const axis of ["sagittal", "tangential"] as const) {
+        expect(field[axis]).toEqual(down.fields[2 - i][axis]);
+        if (i < 2) field[axis].forEach((v, j) => expect(v).toBeCloseTo(centered.fields[i][axis][j], 4));
+      }
+    });
+  });
+  it.each(["geometric", "diffraction"] as const)(
+    "samples %s maps to the actual far corner, including shifted frames",
+    (method) => {
+      const settings = { ...mtfTestOptions, method, fieldMap: true, fieldFractions: [0, 0.4, 1] };
+      const centered = computeMtf(request(0), settings);
+      expect(centered.geometry?.referenceHeightMm).toBeCloseTo(Math.hypot(18, 12), 10);
+      expect(centered.support.fieldMap).toEqual({ widthMm: 36, heightMm: 24, shiftMm: 0 });
+      const up = computeMtf(request(12), settings);
+      const down = computeMtf(request(-12), settings);
+      expect(up.fields.map((f) => f.targetImageHeightMm)).toEqual([0, 12, 30]);
+      expect(up.fields[2].imageHeightMm).toBeCloseTo(30, 3);
+      expect(up.fields).toEqual(down.fields);
+      expect(up.support.fieldMap?.shiftMm).toBe(12);
+      expect(down.support.fieldMap?.shiftMm).toBe(-12);
+      expect(up.support.shiftedSensor).toBeUndefined();
+      const center = computeMtf(request(12), { ...settings, fieldMap: false, fieldFractions: [0] });
+      // Solving the same height with a different outer bracket can change the last digits.
+      for (const axis of ["sagittal", "tangential"] as const) {
+        up.fields[1][axis].forEach((v, j) => expect(v).toBeCloseTo(center.fields[0][axis][j], 9));
+      }
+    },
+  );
+  it("uses format dimensions even with a larger image circle and refuses unknown frame shapes and tilt", () => {
+    const data = constructionFixtureData(buildSimplePositiveElementLens());
+    const settings = { ...mtfTestOptions, fieldMap: true };
+    const aps = prepareRuntimeState(build({ ...data, imageFormat: "aps-c", imageCircleMm: 80 }), 0, 0);
+    const map = computeMtf(request(4, 0, aps), settings);
+    expect(map.support.fieldMap).toEqual({ widthMm: 23.6, heightMm: 15.7, shiftMm: 4 });
+    expect(map.geometry?.referenceHeightMm).toBeCloseTo(Math.hypot(11.8, 7.85 + 4), 10);
+    const circleOnly = prepareRuntimeState(build({ ...data, imageCircleMm: 80 }), 0, 0);
+    expect(assessMtfSupport(request(0, 0, circleOnly), settings).reason).toBe("unsupported-path");
+    expect(assessMtfSupport(request(3, 1), settings).reason).toBe("active-movement");
+  });
+  it("places samples on the refocused plane, including both sides of the lens axis", () => {
+    const result = computeMtf(request(6), { ...mtfTestOptions, focus: "best-axial", fieldFractions: [-1, -0.5, 0, 1] });
+    expect(Math.abs(result.focus!.appliedShiftMm)).toBeGreaterThan(1);
+    expect(result.fields.map((f) => f.targetImageHeightMm)).toEqual([6, 0, 6, 18]);
+    for (const field of result.fields) expect(field.imageHeightMm).toBeCloseTo(field.targetImageHeightMm!, 3);
+  });
+  it("aims the photopic reference through the stop behind dispersive glass", () => {
+    const data = constructionFixtureData(buildChromaticPositiveElementLens());
+    const [stop, front, rear] = data.surfaces;
+    const rearStop = build({
+      ...data,
+      imageFormat: "135-full-frame",
+      surfaces: [front, { ...rear, d: 12 }, { ...stop, d: 68 }],
+    });
+    const result = computeMtf(request(6, 0, prepareRuntimeState(rearStop, 0, 0)), {
+      ...mtfTestOptions,
+      spectrum: "photopic",
+      fieldFractions: [1],
+    });
+    expect(result.fields[0].reason).toBeNull();
+    expect(Math.abs(result.fields[0].imageHeightMm! - 18)).toBeLessThan(1e-4);
+  });
+  it("keeps the signed sensor coordinate when only the far end falls outside the model", () => {
+    const data = constructionFixtureData(lens);
+    const [stop, ...rest] = data.surfaces;
+    const baffle = { label: "B", R: 1e15, nd: 1, sd: 0.3, d: 0.5, elemId: 0 };
+    const clipped = build({ ...data, surfaces: [{ ...stop, d: 10 }, baffle, ...rest] });
+    const result = computeMtf(request(-12, 0, prepareRuntimeState(clipped, 0, 0)), {
+      ...mtfTestOptions,
+      fieldFractions: [-1, 1],
+    });
+    expect(result.fields[0]).toMatchObject({
+      sensorHeightMm: -12,
+      targetImageHeightMm: 24,
+      reason: "outside-modeled-field",
+      gridSize: 0,
+    });
+    expect(result.fields[1]).toMatchObject({ sensorHeightMm: 12, targetImageHeightMm: 0, reason: null });
+  });
+  it("rejects tilt even with a shift, and keeps signed requests out of centered jobs", () => {
+    expect(assessMtfSupport(request(5, 1), mtfTestOptions).reason).toBe("active-movement");
+    expect(assessMtfSupport(request(0), { ...mtfTestOptions, fieldFractions: [-1] }).reason).toBe("invalid-input");
+  });
+});
 
 describe("MTF on curved image surfaces", () => {
   const base = buildSimplePositiveElementLens();
