@@ -485,7 +485,13 @@ export function assessMtfSupport(
         mode: options.targetMode ?? "sensor-parallel",
       };
     }
-    if (options.fieldMap) support.fieldMap = { widthMm: format.widthMm, heightMm: format.heightMm, shiftMm };
+    if (options.fieldMap)
+      support.fieldMap = {
+        widthMm: format.widthMm,
+        heightMm: format.heightMm,
+        shiftMm,
+        ...(options.mapShiftSide === "long" ? { shiftSide: "long" as const } : {}),
+      };
     // The movement acts along the frame's longer side, the camera turned so that side is upright.
     else support.shiftedSensor = { shiftMm, halfHeightMm: Math.max(format.widthMm, format.heightMm) / 2 };
   }
@@ -532,6 +538,8 @@ export function assessMtfSupport(
     options.targetMode !== "sensor-parallel" &&
     options.targetMode !== "scheimpflug"
   )
+    return reject("invalid-input", { code: "invalid-request" });
+  if (options.mapShiftSide !== undefined && options.mapShiftSide !== "short" && options.mapShiftSide !== "long")
     return reject("invalid-input", { code: "invalid-request" });
   // Untyped callers (audit scripts) must name the image plane. Only the target mode has a default.
   if (!MTF_FOCUS_MODES.includes(options.focus)) return reject("invalid-input", { code: "focus-mode-required" });

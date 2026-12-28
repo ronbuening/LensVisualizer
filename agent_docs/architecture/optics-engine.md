@@ -128,10 +128,11 @@ Fields run center, corner, then coarse to fine.
 **Shifted MTF.** A pure shift preserves rotational symmetry about the translated lens axis. Both geometric
 and diffraction-corrected MTF use the signed sensor centerline for a shifted chart. The centerline runs along
 the frame's longer side (±18 mm on a 36 × 24 mm frame), as if the camera were turned so the movement acts along
-that side; the other moved analyses and the shifted field map keep the short side upright. Fractions run from −1 at
+that side; the other moved analyses and the Field Map tab keep the short side upright. Fractions run from −1 at
 the top through zero at the center to +1 at the bottom. For an upward shift `s`, `sensorHeightMm` stays signed
 and the radial target is `abs(sensorHeightMm + s)`. A `fieldMap` request samples radii from zero to the farthest
-corner, `hypot(widthMm / 2, heightMm / 2 + abs(s))`. Both physical scans solve the chief at the bundle's
+corner, `hypot(widthMm / 2, heightMm / 2 + abs(s))`. With `mapShiftSide: "long"` the shift acts along the long
+side instead and the corner is `hypot(widthMm / 2 + abs(s), heightMm / 2)`; `mtfMapAxis` places the axis for both. Both physical scans solve the chief at the bundle's
 reference wavelength on the selected focus plane. They require a known format and flat axial sensor.
 The worker rebuilds the shift from the job and separates cache entries by shift and scan type.
 

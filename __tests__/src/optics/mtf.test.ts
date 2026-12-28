@@ -202,6 +202,9 @@ describe("MTF on the physical frame", () => {
       expect(up.support.fieldMap?.shiftMm).toBe(12);
       expect(down.support.fieldMap?.shiftMm).toBe(-12);
       expect(up.support.shiftedSensor).toBeUndefined();
+      const along = computeMtf(request(12), { ...settings, mapShiftSide: "long" });
+      expect(along.support.fieldMap).toEqual({ widthMm: 36, heightMm: 24, shiftMm: 12, shiftSide: "long" });
+      expect(along.geometry?.referenceHeightMm).toBeCloseTo(Math.hypot(30, 12), 10);
       const center = computeMtf(request(12), { ...settings, fieldMap: false, fieldFractions: [0] });
       // Solving the same height with a different outer bracket can change the last digits.
       for (const axis of ["sagittal", "tangential"] as const) {

@@ -118,6 +118,8 @@ interface MtfCommonOptions {
   sampleTargetBoundary?: boolean;
   /** Sample lens-relative radii to the farthest corner of the physical frame. */
   fieldMap?: boolean;
+  /** Frame side a field-map shift acts along; the short side when omitted. */
+  mapShiftSide?: MtfMapShiftSide;
   /** Radial fractions 0..1, including map radii, or signed fractions −1..1 for a shifted centerline. */
   fieldFractions?: readonly number[];
   frequenciesPerMm?: readonly number[];
@@ -242,11 +244,18 @@ export type MtfErrorCode =
   | "held-plane-before-last-surface"
   | "worker-failed";
 
-/** Physical capture rectangle. The optical axis is at sensor y = −shiftMm. */
+/** Frame side a shift acts along: the short side is rise and fall with the camera level. */
+export type MtfMapShiftSide = "short" | "long";
+
+/**
+ * Physical capture rectangle. The optical axis is −shiftMm from the centre along the short side, or along
+ * the long side when stated (see `mtfMapAxis`).
+ */
 export interface MtfMapFrame {
   widthMm: number;
   heightMm: number;
   shiftMm: number;
+  shiftSide?: "long";
 }
 
 export interface MtfSupport {

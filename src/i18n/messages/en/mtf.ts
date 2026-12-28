@@ -53,6 +53,9 @@ export const mtf = {
   "mtf.notEstablished": "Not established",
   /* The aperture on screen, beside a comparison at another one. */
   "mtf.mainAperture": "Main aperture",
+  "mtf.mapShift.label": "Shift direction",
+  "mtf.mapShift.short": "Along short side",
+  "mtf.mapShift.long": "Along long side",
   "mtf.mainAt": "f/{fNumber} (main)",
   /* Outcome at one image height. Also set after a number, as in "3 converged". */
   "mtf.status.converged": "converged",

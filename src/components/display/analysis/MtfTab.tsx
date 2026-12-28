@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { MtfChartFrequency } from "../../../utils/state/mtfPreferences.js";
 import MtfFieldMap from "./mtf/MtfFieldMap.js";
 import type { Theme } from "../../../types/theme.js";
+import type { MtfMapShiftSide } from "../../../types/mtf.js";
 import { msg } from "../../../i18n/viewerMsg.js";
 import MtfControls from "./mtf/MtfControls.js";
 import MtfDataWarning from "./mtf/MtfDataWarning.js";
@@ -27,7 +28,8 @@ interface MtfTabProps extends Omit<MtfTabModelInput, "shared" | "enabled"> {
 export default function MtfTab({ t, ...input }: MtfTabProps) {
   const [fieldMap, setFieldMap] = useState(false);
   const [frequency, setFrequency] = useState<MtfChartFrequency>(30);
-  const model = useMtfTabModel({ ...input, fieldMap });
+  const [mapShiftSide, setMapShiftSide] = useState<MtfMapShiftSide>("short");
+  const model = useMtfTabModel({ ...input, fieldMap, mapShiftSide });
   const map = !!model.options.fieldMap;
   const display = map ? { ...model, preferences: { ...model.preferences, frequencies: [frequency] } } : model;
   const { preferences, spectrum, isSweep, chartResult } = model;
@@ -77,7 +79,17 @@ export default function MtfTab({ t, ...input }: MtfTabProps) {
         actions={<MtfModelActions model={display} t={t} link={!map} />}
         details={<MtfDetails model={display} t={t} />}
       >
-        {map ? <MtfFieldMap model={model} frequency={frequency} t={t} /> : <MtfModelChart model={model} t={t} />}
+        {map ? (
+          <MtfFieldMap
+            model={model}
+            frequency={frequency}
+            shiftSide={mapShiftSide}
+            onShiftSide={setMapShiftSide}
+            t={t}
+          />
+        ) : (
+          <MtfModelChart model={model} t={t} />
+        )}
       </MtfDataWarning>
       <p style={{ color: t.muted, margin: "4px 0" }}>{MTF_DISCLAIMER}</p>
       <MtfAssumptions model={model} t={t} />

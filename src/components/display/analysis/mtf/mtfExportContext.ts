@@ -180,6 +180,9 @@ export function buildMtfExportContext(input: MtfExportInput): MtfExportContext {
       ? {
           lens_shift_mm: String(result.support.fieldMap.shiftMm),
           frame_mm: `${result.support.fieldMap.widthMm} x ${result.support.fieldMap.heightMm}`,
+          ...(result.support.fieldMap.shiftMm
+            ? { shift_along: result.support.fieldMap.shiftSide === "long" ? "long side" : "short side" }
+            : {}),
         }
       : {}),
     ...(lens.sensorStackSimulation ? { sensor_glass: simulatedGlass(lens.sensorStackSimulation) } : {}),

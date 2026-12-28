@@ -677,6 +677,18 @@ describe("MTF tab", () => {
     fireEvent.click(screen.getByRole("button", { name: "Compare f/8" }));
     await vi.waitFor(() => expect(within(map).getAllByRole("img")).toHaveLength(4));
     expect(calls.jobs.at(-1)).toMatchObject({ shiftMm: 12, options: { fieldMap: true } });
+    expect(calls.jobs.at(-1)?.options.mapShiftSide).toBeUndefined();
+    // A shift along the long side puts the axis on the horizontal centre line, 12 mm from the centre.
+    fireEvent.click(screen.getByRole("button", { name: "Along long side" }));
+    await vi.waitFor(() => expect(calls.jobs.at(-1)?.options.mapShiftSide).toBe("long"));
+    await vi.waitFor(() => {
+      const svg = within(screen.getByRole("figure", { name: "Field map" })).getAllByRole("img")[0];
+      const clip = (name: string) => Number(svg.querySelector("clipPath rect")!.getAttribute(name));
+      const gradient = (name: string) => Number(svg.querySelector("radialGradient")!.getAttribute(name));
+      expect(gradient("cx")).toBeCloseTo(clip("x") + clip("width") / 6, 9);
+      expect(gradient("cy")).toBeCloseTo(clip("y") + clip("height") / 2, 9);
+      expect(gradient("r")).toBeCloseTo((clip("width") * Math.hypot(30, 12)) / 36, 9);
+    });
     const layers = renderHook(() =>
       useFieldMapLayers(
         {

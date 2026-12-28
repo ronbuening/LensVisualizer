@@ -6,7 +6,7 @@
  */
 import { useMemo, useRef, useState } from "react";
 import type { RuntimeLens } from "../../../../types/optics.js";
-import type { MtfNote, MtfRequestOptions, MtfResult } from "../../../../types/mtf.js";
+import type { MtfMapShiftSide, MtfNote, MtfRequestOptions, MtfResult } from "../../../../types/mtf.js";
 import { msg } from "../../../../i18n/viewerMsg.js";
 import { createAnalysisRequest } from "../../../../optics/analysis.js";
 import type { AnalysisComputationContext, AnalysisRequest } from "../../../../optics/analysis.js";
@@ -59,6 +59,8 @@ export interface MtfTabModelInput {
   focalLengthMm?: number;
   movementActive?: boolean;
   fieldMap?: boolean;
+  /** Frame side the field map's shift acts along; the short side when omitted. */
+  mapShiftSide?: MtfMapShiftSide;
   /** Comparison workspace: the options both lenses can honour, in place of this lens's own. */
   shared?: MtfSharedOptions;
   /** False while a guard replaces this lens's tab; nothing is requested from the worker. */
@@ -116,10 +118,12 @@ export function useMtfChartRequest(
     movementActive = false,
     comparisonDiffractionUnavailable,
     fieldMap = false,
+    mapShiftSide = "short",
   }: {
     movementActive?: boolean;
     comparisonDiffractionUnavailable?: MtfNote | null;
     fieldMap?: boolean;
+    mapShiftSide?: MtfMapShiftSide;
   } = {},
 ) {
   const spectrum = useMemo(
@@ -141,7 +145,7 @@ export function useMtfChartRequest(
         : {}),
       focus: preferences.focus,
       maxGridSize: preferences.maxGridSize,
-      ...(fieldMap ? { fieldMap: true } : {}),
+      ...(fieldMap ? { fieldMap: true, ...(mapShiftSide === "long" ? { mapShiftSide } : {}) } : {}),
       fieldFractions: mtfFieldFractions(preferences.fieldStepPercent, request.pose?.active && !fieldMap),
       movementActive: request.pose?.active ?? movementActive,
     }),
@@ -157,6 +161,7 @@ export function useMtfChartRequest(
       movementActive,
       request.pose?.active,
       fieldMap,
+      mapShiftSide,
     ],
   );
   const support = useMemo(() => assessMtfSupport(request, options), [request, options]);
@@ -177,6 +182,7 @@ export default function useMtfTabModel({
   focalLengthMm,
   movementActive = false,
   fieldMap = false,
+  mapShiftSide,
   shared,
   enabled = true,
 }: MtfTabModelInput) {
@@ -205,6 +211,7 @@ export default function useMtfTabModel({
       movementActive,
       comparisonDiffractionUnavailable: shared?.diffractionUnavailable,
       fieldMap: fieldMap && view === "field" && !request.pose?.movement.tiltDeg,
+      mapShiftSide,
     },
   );
   const comparisonFNumbers = shared?.comparisonFNumbers ?? mtfComparisonFNumbers(fNumber, L, preparedState.zoomT);
@@ -242,7 +249,8 @@ export default function useMtfTabModel({
     data?.support.tilt?.tiltDeg === support.tilt?.tiltDeg &&
     data?.support.tilt?.pivotOffsetMm === support.tilt?.pivotOffsetMm &&
     data?.support.shiftedSensor?.shiftMm === support.shiftedSensor?.shiftMm &&
-    data?.support.fieldMap?.shiftMm === support.fieldMap?.shiftMm;
+    data?.support.fieldMap?.shiftMm === support.fieldMap?.shiftMm &&
+    data?.support.fieldMap?.shiftSide === support.fieldMap?.shiftSide;
   const mainShown =
     support.available && matchesFrame(result) && !((support.fieldMap || support.tilt) && stale) ? result : null;
   const dataLimitations = useMemo(

@@ -1,1 +1,1 @@
-Extended MTF charts for shifted and tilted lenses to the long side of the frame
+Extended MTF charts for shifted and tilted lenses to the long side of the frame, and added a shift-direction choice to the MTF field map
