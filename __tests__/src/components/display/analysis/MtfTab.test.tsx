@@ -1632,8 +1632,8 @@ describe("MTF chart", () => {
     );
     expect(limitCells()[1]).toEqual(["0.950 / 0.960", "0.850 / 0.880"]);
   });
-  it("leaves room for the no-target label only when the lens axis crosses it", () => {
-    const chart = (axisHeightMm: number) => {
+  it("clears the wrapped infinity boundary label only when the lens axis crosses it", () => {
+    const chart = (axisHeightMm: number, min = -6) => {
       const scan: MtfResult = {
         ...result,
         support: {
@@ -1644,19 +1644,26 @@ describe("MTF chart", () => {
         tiltedScan: {
           axisHeightMm,
           target: { kind: "plane", normalY: 1, normalZ: 0, distanceMm: 500, angleDeg: 90 },
-          targetSpan: { min: -6, max: 12 },
+          targetSpan: { min, max: 12 },
         },
       };
       return <MtfChart result={scan} view="field" frequencies={[10, 30]} t={mockTheme} />;
     };
     const { rerender } = render(chart(-8));
     const marker = () => screen.getByText("Lens axis").parentElement!.querySelector("line")!;
-    const label = screen.getByText("No real target", { selector: "text" });
+    const boundary = "Beyond target plane’s infinity boundary";
+    const label = screen.getByLabelText(boundary);
+    const lines = Array.from(label.querySelectorAll("tspan"));
+    expect(lines.length).toBeGreaterThan(1);
+    expect(lines.map((line) => line.textContent).join(" ")).toBe(boundary);
     const top = label.parentElement!.querySelector("rect")!.getAttribute("y");
-    expect(Number(marker().getAttribute("y1"))).toBeGreaterThan(Number(label.getAttribute("y")));
+    expect(Number(marker().getAttribute("y1"))).toBeGreaterThan(Number(lines.at(-1)!.getAttribute("y")));
     expect(marker().getAttribute("x1")).toBe(screen.getByText("Lens axis").getAttribute("x"));
     rerender(chart(1));
     expect(marker().getAttribute("y1")).toBe(top);
+    rerender(chart(1, -11));
+    expect(screen.queryByLabelText(boundary)).toBeNull();
+    expect(screen.getByText(boundary)).toBeTruthy();
   });
 
   it("fits a narrow Scheimpflug target and shows only the verified band on the full sensor", () => {
@@ -1696,7 +1703,7 @@ describe("MTF chart", () => {
     expect(screen.queryByText("Lens axis")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Full sensor" }));
     expect(screen.getByText("Lens axis")).toBeTruthy();
-    expect(screen.getAllByText("No real target").length).toBeGreaterThan(0);
+    expect(screen.getByLabelText("Beyond target plane’s infinity boundary").querySelectorAll("tspan")).toHaveLength(1);
     fireEvent.keyDown(screen.getByRole("group", { name: /MTF chart values/ }), { key: "End" });
     const readout = screen.getByText(/10 lp\/mm S/);
     expect(readout.textContent).toContain("30 lp/mm S");
@@ -1707,7 +1714,7 @@ describe("MTF chart", () => {
 
     const missed = { ...scan, tiltedScan: { ...scan.tiltedScan!, targetSpan: undefined }, fields: [scan.fields[0]] };
     rerender(<MtfChart result={missed} view="field" frequencies={[10]} t={mockTheme} />);
-    expect(screen.getByText(/No real target falls on the sensor/)).toBeTruthy();
+    expect(screen.getByText(/The entire frame lies beyond the target plane’s infinity boundary/)).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Fit target" })).toBeNull();
   });
 

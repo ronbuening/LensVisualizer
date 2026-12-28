@@ -226,8 +226,8 @@ export default function DiagramViewport({
     return () => window.removeEventListener("keydown", handler);
   }, [zoomPanActive, onZoomPanToggle, onZoomReset, onZoomIn, onZoomOut, onPanBy]);
 
-  // The phone drawer overlays the diagram. Reserve room for its tab strip, a wrapped
-  // target row and the full 245px chart. Keep the sliders still as tilt crosses zero.
+  // Leave room for the tabs, target controls, full chart and wrapped boundary legend.
+  // Reserve it for the lens so the sliders stay still as tilt crosses zero.
   const reserveTargetRow =
     showPillControls &&
     analysisDrawerOpen &&
@@ -245,7 +245,7 @@ export default function DiagramViewport({
       }
     : useSideLayout
       ? { flex: 1, minWidth: 0, position: "relative" as const }
-      : { position: "relative" as const, minHeight: reserveTargetRow ? 360 : undefined };
+      : { position: "relative" as const, minHeight: reserveTargetRow ? 400 : undefined };
 
   const diagram = (
     <DiagramSVG

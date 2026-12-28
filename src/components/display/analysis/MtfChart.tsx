@@ -52,7 +52,7 @@ import {
 import { STATION_COORDINATE_TOLERANCE } from "../../../optics/publishedStations.js";
 import { formatFNumber } from "../../../optics/optics.js";
 import { toggleBtn } from "../../../utils/style/styles.js";
-import { graphemes, textWidth } from "../../../utils/svgExport.js";
+import { graphemes, textWidth, wrap } from "../../../utils/svgExport.js";
 import { SvgChartFrame } from "./charts/SvgChartFrame.js";
 import { useChartCrosshair } from "./charts/useChartCrosshair.js";
 import { formatAnnulusCoverage } from "./vignettingCoverage.js";
@@ -101,6 +101,9 @@ interface MtfChartProps {
 
 /** Markers stay readable up to this many fields (5 % steps). */
 const MAX_MARKED_FIELDS = 21;
+const HATCH_LINE_HEIGHT = 10;
+// A 7.5px monospace column plus a small allowance for font variation.
+const HATCH_COLUMN_WIDTH = 4.65;
 
 const VIEW_NAME: Record<MtfChartView, string> = {
   field: msg("mtf.overField"),
@@ -248,17 +251,22 @@ export default function MtfChart({
   }
   const hatched = outside.length > 0;
   const hatchLabel = msg(virtual ? "mtf.target.virtual" : "mtf.outside");
-  // Allow five SVG units per monospace column plus padding. Narrow strips still
-  // have a legend entry. Start the axis below the text only where they overlap.
-  const labelWidth = virtual ? textWidth(graphemes(hatchLabel)) * 5 + 4 : 44;
+  // Keep the full wording in the legend even when the strip is too narrow for a word.
   const hatchBands = outside.map(([from, to]) => {
     const x = xScale(from);
     const width = xScale(to) - x;
-    return { x, width, labelX: width >= labelWidth ? x + width / 2 : null };
+    const columns = Math.floor((width - 4) / HATCH_COLUMN_WIDTH);
+    const lines = width < 44 ? [] : virtual ? wrap(hatchLabel, columns, 0) : [hatchLabel];
+    return { x, width, labelX: x + width / 2, lines };
   });
   const axisX = sensor && axis >= minX && axis <= maxX ? xScale(axis) : null;
-  const axisUnderLabel =
-    axisX !== null && hatchBands.some(({ labelX }) => labelX !== null && Math.abs(labelX - axisX) < labelWidth / 2);
+  // Leave the dashed line uninterrupted unless it would cross the label.
+  const axisLabel =
+    axisX === null
+      ? undefined
+      : hatchBands.find(({ labelX, lines }) =>
+          lines.some((line) => Math.abs(labelX - axisX) < (textWidth(graphemes(line)) * HATCH_COLUMN_WIDTH) / 2 + 2),
+        );
   let annularEdgeNote: string | null = null;
   if (hatched && result.geometry?.annularPlateScaleMm !== undefined) {
     const last = fields.findLast((_, i) =>
@@ -372,15 +380,14 @@ export default function MtfChart({
                   <line x1={0} y1={0} x2={0} y2={6} stroke={t.muted} strokeWidth={1} opacity={0.45} />
                 </pattern>
               </defs>
-              {hatchBands.map(({ x, width, labelX }) => (
+              {hatchBands.map(({ x, width, labelX, lines }) => (
                 <g key={x}>
                   <rect x={x} y={plotTop} width={width} height={area.plotH} fill={`url(#${patternId})`}>
                     <title>{hatchReason}</title>
                   </rect>
-                  {labelX !== null ? (
+                  {lines.length ? (
                     <text
-                      x={labelX}
-                      y={plotTop + 10}
+                      aria-label={hatchLabel}
                       textAnchor="middle"
                       fill={t.muted}
                       stroke={t.panelBg}
@@ -389,7 +396,11 @@ export default function MtfChart({
                       fontSize={7.5}
                       fontFamily="inherit"
                     >
-                      {hatchLabel}
+                      {lines.map((line, i) => (
+                        <tspan key={i} x={labelX} y={plotTop + (i + 1) * HATCH_LINE_HEIGHT}>
+                          {line}
+                        </tspan>
+                      ))}
                     </text>
                   ) : null}
                 </g>
@@ -401,7 +412,7 @@ export default function MtfChart({
               <line
                 x1={axisX}
                 x2={axisX}
-                y1={plotTop + (axisUnderLabel ? 15 : 0)}
+                y1={plotTop + (axisLabel ? axisLabel.lines.length * HATCH_LINE_HEIGHT + 5 : 0)}
                 y2={plotBottom}
                 stroke={t.muted}
                 strokeDasharray="2,3"

@@ -21,12 +21,12 @@ export const mtf = {
   "mtf.target.plane": "センサーに対する被写体面の角度 {angle}° · 元のセンサー中心からの垂直距離 {distance} mm",
   "mtf.target.coincide": "ティルトが0°のとき、両方の被写体面は一致します。",
   "mtf.target.unreachable": "一部のセンサー高さでは、この面に実物体を置けないため測定点を省略しています。",
-  "mtf.target.virtual": "実物体なし",
+  "mtf.target.virtual": "被写体面の無限遠境界を越えた領域",
   "mtf.target.span": "実物体の範囲 {min}～{max} mm",
   "mtf.target.full": "センサー全体",
   "mtf.target.fit": "範囲を拡大",
   "mtf.target.none":
-    "センサー内に実物体がありません。フォーカス、ティルト、シフトを変更するか、「センサーに平行」を選択してください。",
+    "画面全体が被写体面の無限遠境界を越えています。フォーカス、ティルト、シフトを変更するか、「センサーに平行」を選択してください。",
   "mtf.target.partial": "一部収束",
   "mtf.target.verified":
     "曲線はその周波数で収束が確認されたセンサー高さまで表示されます。高い周波数ほど表示範囲が狭くなることがあります。",

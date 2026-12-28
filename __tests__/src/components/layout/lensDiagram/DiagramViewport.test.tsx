@@ -238,8 +238,8 @@ describe("DiagramViewport", () => {
     const phone = { ...baseProps, L, isWide: false, analysisDrawerOpen: true, analysisDrawerTab: "mtf" as const };
     const { rerender } = render(<DiagramViewport {...phone} />);
     const height = () => screen.getByTestId("diagram-svg").parentElement!.style.minHeight;
-    // Tab strip, borders, padding, a two-line control row and the full chart.
-    expect(parseFloat(height())).toBeGreaterThanOrEqual(36 + 2 + 24 + 50 + 245);
+    // Tab strip, borders, top padding, controls, chart, readout and three legend rows.
+    expect(parseFloat(height())).toBeGreaterThanOrEqual(36 + 2 + 12 + 28 + 245 + 22 + 52);
     rerender(<DiagramViewport {...phone} analysisDrawerOpen={false} />);
     expect(height()).toBe("");
     rerender(<DiagramViewport {...phone} analysisDrawerTab="aberrations" />);
