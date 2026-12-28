@@ -501,6 +501,7 @@ const schema = object(
     sensorStack: object(
       {
         source: literal(...SENSOR_STACK_SOURCES),
+        comparisonAir: literal(true),
         plates: range(1, 10, true),
         note: freeText,
         defaultMount: taxonomy(LENS_MOUNT_BY_ID),

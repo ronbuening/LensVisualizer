@@ -13,7 +13,7 @@ import { sensorStackProfile } from "../../../utils/catalog/sensorStackProfiles.j
 import type { UntrustedLensData } from "./context.js";
 
 const IDENTITY_FIELDS = ["role", "owner", "basis", "evidence"];
-const POLICY_FIELDS = ["source", "plates", "note", "defaultMount", "profile", "byMount"];
+const POLICY_FIELDS = ["source", "plates", "comparisonAir", "note", "defaultMount", "profile", "byMount"];
 const PROFILE_FIELDS = ["name", "kind", "layers", "sources", "assumptions"];
 const LAYER_FIELDS = ["role", "thicknessMm", "nd", "vd", "glass", "gapAfterMm", "sd"];
 const STACK_ROLES: readonly string[] = SENSOR_STACK_LAYER_ROLES;
@@ -127,6 +127,12 @@ export function validateSensorStackPolicy(data: UntrustedLensData, errors: strin
   const isStackLayer = (plate: UntrustedLensData) =>
     isRecord(plate?.identity) && plate.identity.owner === "camera" && STACK_ROLES.includes(plate.identity.role);
 
+  if (
+    policy.comparisonAir !== undefined &&
+    (policy.comparisonAir !== true || policy.source !== "none" || plates.length)
+  ) {
+    errors.push('sensorStack.comparisonAir requires true, source "none" and no rear plates');
+  }
   let ahead = plates;
   if (policy.source === "assembly") {
     if (!Number.isInteger(policy.plates) || policy.plates < 1 || policy.plates > plates.length) {

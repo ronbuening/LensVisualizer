@@ -94,6 +94,28 @@ function paraxialDefocus(L: RuntimeLens): number {
 }
 
 describe("simulateSensorStack", () => {
+  it("checks a corrected final spacing against the source before placing glass", () => {
+    const source = lensFile({
+      source: {
+        errata: [
+          {
+            status: "corrected",
+            surface: "2",
+            field: "d",
+            printed: 85,
+            applied: 86,
+            evidence: ["source-summary", "claims"],
+            note: "Synthetic correction.",
+          },
+        ],
+      },
+    });
+    const result = simulate(source, [PLATE]);
+    expect(buildLens(result.lens).source.source.errata).toEqual(source.source?.errata);
+    const wrong = lensFile({ source: source.source, gaps: { "2": { values: [[84, 100]] } } });
+    expect(() => buildLens(simulate(wrong, [PLATE]).lens)).toThrow(/applied value/);
+  });
+
   it("keeps the physical image plane and every upstream vertex, and reports the focus shift", () => {
     const source = lensFile();
     const S = buildLens(source);

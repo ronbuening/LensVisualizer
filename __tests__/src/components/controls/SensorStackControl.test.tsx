@@ -100,6 +100,23 @@ describe("SensorStackControl", () => {
     expect(onChange).toHaveBeenCalledWith(null);
   });
 
+  it("requires an explicit profile for a glass-only comparison and resets to film", () => {
+    const film = lens({ source: "none", comparisonAir: true });
+    const source = open(null, film);
+    fireEvent.click(source.panel.getByRole("button", { name: "Compare glass" }));
+    expect(source.onChange).toHaveBeenCalledWith("glass.auto");
+    cleanup();
+    const choose = open("glass.auto", film);
+    expect(choose.panel.queryByLabelText("Camera mount")).toBeNull();
+    fireEvent.change(choose.panel.getByLabelText("Sensor glass"), { target: { value: "nikon-z-design-v1" } });
+    expect(choose.onChange).toHaveBeenCalledWith("glass.nikon-z-design-v1");
+    cleanup();
+    const selected = open("glass.nikon-z-design-v1", film);
+    expect(selected.trigger.textContent).toContain("1.60 mm");
+    fireEvent.click(selected.panel.getByRole("button", { name: "Reset to source" }));
+    expect(selected.onChange).toHaveBeenCalledWith(null);
+  });
+
   it("explains a lens that no camera can be simulated behind", () => {
     const { panel } = open(null, lens({ source: "unresolved" }));
     expect((panel.getByRole("button", { name: "Camera simulation" }) as HTMLButtonElement).disabled).toBe(true);

@@ -13,6 +13,11 @@ export const sensorStack = {
     "Vor dem Sensor einer Digitalkamera liegt Glas, und Objektive werden für eine bestimmte Dicke davon gerechnet. Hier wählen Sie das Glas, durch das die Strahlen laufen.",
   "sensorStack.view": "Gezeigte Konstruktionsdaten",
   "sensorStack.view.source": "Daten der Quelle",
+  "sensorStack.view.compare": "Glas vergleichen",
+  "sensorStack.compareNote":
+    "Vergleichen Sie die optische Wirkung eines Glasstapels vor der Bildebene. Ob Kamera oder Adapter passen, wird dabei nicht geprüft.",
+  "sensorStack.profile.choose": "Sensorglas wählen",
+  "sensorStack.problem.choose-glass": "Wählen Sie ein Glasprofil zum Vergleich mit der Quelle.",
   "sensorStack.view.camera": "Kamerasimulation",
   "sensorStack.reset": "Zurück zur Quelle",
   "sensorStack.mount": "Bajonett der Kamera",
@@ -38,7 +43,7 @@ export const sensorStack = {
   "sensorStack.shown.sourceNoGlass": "Die Quelle nennt kein Sensorglas.",
   "sensorStack.shown.designUnknown":
     "Ob die Rechnung welches vorsieht, sagt sie nicht; das Ergebnis kann daher besser oder schlechter ausfallen als beim echten Objektiv.",
-  "sensorStack.shown.sourceAsAir": "Die Quelle rechnet ihr Sensorglas als Luftweg.",
+  "sensorStack.shown.sourceAsAir": "Die Schnittweite ist als äquivalente Luftstrecke angegeben.",
   "sensorStack.glass": {
     one: "{thickness}\u00a0mm Glas in {count} Schicht",
     other: "{thickness}\u00a0mm Glas in {count} Schichten",
@@ -72,7 +77,7 @@ export const sensorStack = {
     "Die Schnittweite dieses Objektivs wurde noch nicht mit der Quelle abgeglichen, daher lässt sich keine Kamera simulieren.",
   "sensorStack.problem.unresolved":
     "Aus der Quelle geht nicht hervor, was das Glas hinter diesem Objektiv ist; es bleibt wie abgedruckt.",
-  "sensorStack.problem.no-sensor": "Dieses Objektiv wurde für Kameras ohne digitalen Sensor gebaut.",
+  "sensorStack.problem.no-sensor": "Die Quelle beschreibt ein System ohne digitalen Sensor.",
   "sensorStack.problem.folded":
     "Die Kamerasimulation unterstützt keine Spiegelsysteme und keine gefalteten Strahlengänge.",
   "sensorStack.problem.perspective-control": "Die Kamerasimulation unterstützt keine Objektive mit Shift oder Tilt.",

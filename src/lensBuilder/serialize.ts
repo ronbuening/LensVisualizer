@@ -166,7 +166,7 @@ const ORDERS: Record<string, string[]> = {
     "identity",
   ],
   identity: ["role", "owner", "basis", "evidence"],
-  sensorStack: ["source", "plates", "note", "defaultMount", "profile", "byMount"],
+  sensorStack: ["source", "plates", "comparisonAir", "note", "defaultMount", "profile", "byMount"],
   profile: ["name", "kind", "layers", "sources", "assumptions"],
   layers: ["role", "thicknessMm", "nd", "vd", "glass", "gapAfterMm", "sd"],
   imageSurface: ["R", "asphere", "cylindrical", "curvedAlong", "sd", "source"],

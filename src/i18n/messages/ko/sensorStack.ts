@@ -13,6 +13,11 @@ export const sensorStack = {
     "디지털카메라의 센서 앞에는 유리가 있으며, 렌즈는 정해진 두께의 유리를 전제로 설계됩니다. 광선이 지나갈 유리를 선택하세요.",
   "sensorStack.view": "표시할 데이터",
   "sensorStack.view.source": "원자료의 렌즈 데이터",
+  "sensorStack.view.compare": "유리 비교",
+  "sensorStack.compareNote":
+    "상면 앞에 센서 유리를 놓았을 때의 광학적 영향을 비교합니다. 카메라나 어댑터의 장착 가능 여부는 확인하지 않습니다.",
+  "sensorStack.profile.choose": "센서 유리 선택",
+  "sensorStack.problem.choose-glass": "원래 처방과 비교할 유리 프로필을 선택하세요.",
   "sensorStack.view.camera": "카메라 시뮬레이션",
   "sensorStack.reset": "원자료로 되돌리기",
   "sensorStack.mount": "카메라 마운트",
@@ -34,7 +39,7 @@ export const sensorStack = {
   "sensorStack.shown.sourceNoGlass": "원자료에는 센서 유리가 없습니다.",
   "sensorStack.shown.designUnknown":
     "설계가 유리를 감안했는지도 밝히지 않으므로, 결과는 실제 렌즈보다 좋을 수도 나쁠 수도 있습니다.",
-  "sensorStack.shown.sourceAsAir": "원자료는 센서 유리를 공기로 환산했습니다.",
+  "sensorStack.shown.sourceAsAir": "처방의 후초점 거리는 공기 환산값입니다.",
   "sensorStack.glass": { other: "유리 {count}장, 총 {thickness}\u00a0mm" },
   "sensorStack.replaces": "원자료의 유리 {thickness}\u00a0mm를 대체합니다.",
   "sensorStack.frontGap": "유리 앞의 공기: {gap}\u00a0mm(첫 번째 줌·초점 위치)",
@@ -64,7 +69,7 @@ export const sensorStack = {
   "sensorStack.problem.unreviewed":
     "이 렌즈의 백포커스를 아직 원자료와 대조하지 않아 카메라를 시뮬레이션할 수 없습니다.",
   "sensorStack.problem.unresolved": "원자료만으로는 이 렌즈 뒤의 유리가 무엇인지 알 수 없어 적힌 그대로 둡니다.",
-  "sensorStack.problem.no-sensor": "이 렌즈는 디지털 센서가 없는 카메라용입니다.",
+  "sensorStack.problem.no-sensor": "원자료의 광학계에는 디지털 이미지 센서가 없습니다.",
   "sensorStack.problem.folded": "카메라 시뮬레이션은 반사 광학계나 접힌 광학계를 지원하지 않습니다.",
   "sensorStack.problem.perspective-control": "카메라 시뮬레이션은 시프트나 틸트가 되는 렌즈를 지원하지 않습니다.",
   "sensorStack.problem.curved-image": "카메라 시뮬레이션은 휘어진 상면을 지원하지 않습니다.",

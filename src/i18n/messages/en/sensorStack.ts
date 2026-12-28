@@ -17,6 +17,11 @@ export const sensorStack = {
     "A digital camera has glass in front of its sensor, and lenses are designed for a certain thickness of it. Choose the glass the rays pass through.",
   "sensorStack.view": "Prescription shown",
   "sensorStack.view.source": "Source prescription",
+  "sensorStack.view.compare": "Compare glass",
+  "sensorStack.compareNote":
+    "Compare the optical effect of a sensor stack at the image plane. This does not establish camera or adapter compatibility.",
+  "sensorStack.profile.choose": "Choose sensor glass",
+  "sensorStack.problem.choose-glass": "Choose a glass profile to compare with the source.",
   "sensorStack.view.camera": "Camera simulation",
   "sensorStack.reset": "Reset to source",
   "sensorStack.mount": "Camera mount",
@@ -44,7 +49,7 @@ export const sensorStack = {
   /* Beside the sentence above, once glass is simulated. */
   "sensorStack.shown.designUnknown":
     "It does not say whether the design allows for any, so this result can be better or worse than the real lens.",
-  "sensorStack.shown.sourceAsAir": "The source counts its sensor glass as air.",
+  "sensorStack.shown.sourceAsAir": "The prescription gives an air-equivalent back focus.",
   "sensorStack.glass": {
     one: "{thickness} mm of glass in {count} layer",
     other: "{thickness} mm of glass in {count} layers",
@@ -81,7 +86,7 @@ export const sensorStack = {
     "Nobody has checked this lens's back focus against its source yet, so no camera can be simulated.",
   "sensorStack.problem.unresolved":
     "The source does not settle what the glass behind this lens is, so it is left as printed.",
-  "sensorStack.problem.no-sensor": "This lens was made for cameras without a digital sensor.",
+  "sensorStack.problem.no-sensor": "The source describes a system without a digital sensor.",
   "sensorStack.problem.folded": "Camera simulation does not support folded or mirror systems.",
   "sensorStack.problem.perspective-control": "Camera simulation does not support lenses with shift or tilt.",
   "sensorStack.problem.curved-image": "Camera simulation does not support a curved image surface.",

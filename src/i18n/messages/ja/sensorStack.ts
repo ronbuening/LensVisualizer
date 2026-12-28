@@ -13,6 +13,11 @@ export const sensorStack = {
     "デジタルカメラのセンサーの前にはガラスがあり、レンズは決まった厚さのガラスを前提に設計されています。光線が通るガラスを選んでください。",
   "sensorStack.view": "表示するデータ",
   "sensorStack.view.source": "原典のレンズデータ",
+  "sensorStack.view.compare": "ガラスを比較",
+  "sensorStack.compareNote":
+    "像面の手前にセンサーガラスを置いたときの光学的な影響を比較します。カメラやアダプターの装着可否は判定しません。",
+  "sensorStack.profile.choose": "センサーガラスを選択",
+  "sensorStack.problem.choose-glass": "元の処方と比較するガラスのプロファイルを選択してください。",
   "sensorStack.view.camera": "カメラのシミュレーション",
   "sensorStack.reset": "原典に戻す",
   "sensorStack.mount": "カメラのマウント",
@@ -34,7 +39,7 @@ export const sensorStack = {
   "sensorStack.shown.sourceNoGlass": "原典にはセンサーのガラスの記載がありません。",
   "sensorStack.shown.designUnknown":
     "設計がガラスを見込んでいるかどうかも書かれていないため、結果は実際のレンズより良くも悪くもなります。",
-  "sensorStack.shown.sourceAsAir": "原典ではセンサーのガラスを空気に換算しています。",
+  "sensorStack.shown.sourceAsAir": "バックフォーカスは空気換算値で示されています。",
   "sensorStack.glass": { other: "{count}枚、合計{thickness} mmのガラス" },
   "sensorStack.replaces": "原典の{thickness} mmのガラスと置き換えています。",
   "sensorStack.frontGap": "ガラスの前の空気：{gap} mm（最初のズーム位置とフォーカス位置）",
@@ -64,7 +69,7 @@ export const sensorStack = {
     "このレンズのバックフォーカスはまだ原典と照合していないため、カメラをシミュレーションできません。",
   "sensorStack.problem.unresolved":
     "このレンズの後ろのガラスが何かは原典からは決まらないため、記載どおりにしています。",
-  "sensorStack.problem.no-sensor": "このレンズは、デジタルセンサーのないカメラ用です。",
+  "sensorStack.problem.no-sensor": "原典の光学系にはデジタル撮像素子がありません。",
   "sensorStack.problem.folded": "カメラのシミュレーションは、反射光学系や折り曲げ光学系には対応していません。",
   "sensorStack.problem.perspective-control":
     "カメラのシミュレーションは、シフトやティルトができるレンズには対応していません。",

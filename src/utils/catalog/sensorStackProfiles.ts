@@ -39,6 +39,19 @@ const DESIGN_ASSUMPTION =
 
 export const SENSOR_STACK_PROFILES = [
   {
+    id: "mobile-ir-design-v1",
+    name: "Mobile camera infrared filter",
+    kind: "patentEquivalent",
+    // A comparison reference only. Fixed-lens cameras have no common interchangeable mount.
+    mounts: [],
+    layers: [{ role: "infraredCutFilter", thicknessMm: 0.15, nd: 1.516, vd: 64.1, gapAfterMm: 0.0971 }],
+    sources: [
+      "US 2016/0341934 A1, Example 11, Table 11A, surfaces 16–17 and the following air gap. https://patents.google.com/patent/US20160341934A1/en",
+    ],
+    assumptions:
+      "Only the infrared filter specified in this mobile camera example is included. Its dispersion is estimated from the printed Abbe number.",
+  },
+  {
     id: "nikon-z-design-v1",
     name: "Nikon Z design plate",
     kind: "patentEquivalent",
@@ -260,10 +273,113 @@ export const SENSOR_STACK_PROFILES = [
     assumptions: "The bonded window, every air gap and the index of the filter are assumed.",
   },
   {
+    id: "canon-ef-m-zoom-design-v1",
+    name: "Canon EF-M 55-200mm design plate",
+    kind: "patentEquivalent",
+    mounts: ["canon-ef-m"],
+    layers: [{ role: "sensorStack", thicknessMm: 1.5, nd: 1.544, vd: 60, gapAfterMm: 1.73 }],
+    sources: [
+      "JP 2014-219616 A Example 1, surfaces 30–31: the camera-side optical block GB (¶0023, ¶0064). https://patents.google.com/patent/JP2014219616A/en",
+    ],
+    assumptions: DESIGN_ASSUMPTION,
+  },
+  {
+    id: "canon-ef-m-prime-design-v1",
+    name: "Canon EF-M 32mm design plate",
+    kind: "patentEquivalent",
+    mounts: ["canon-ef-m"],
+    layers: [{ role: "sensorStack", thicknessMm: 1.75, nd: 1.544, vd: 60, gapAfterMm: 1.55 }],
+    sources: ["JP 2018-180366 A, Numerical Data 1 surfaces 24–25. https://patents.google.com/patent/JP2018180366A/en"],
+    assumptions: DESIGN_ASSUMPTION,
+  },
+  {
+    id: "samsung-nx-zoom-design-v1",
+    name: "Samsung NX 18-55mm design plate",
+    kind: "patentEquivalent",
+    mounts: ["samsung-nx"],
+    layers: [{ role: "lowPassFilter", thicknessMm: 2.24, nd: 1.51633, vd: 64.14, gapAfterMm: 0.1, glass: "S-BSL7" }],
+    sources: [
+      "US 8,385,002 B2, Embodiment 1, Table 1, surfaces 23–24. https://patents.google.com/patent/US8385002B2/en",
+    ],
+    assumptions: DESIGN_ASSUMPTION,
+  },
+  {
+    id: "samsung-nx-macro-design-v1",
+    name: "Samsung NX 60mm design plate",
+    kind: "patentEquivalent",
+    mounts: ["samsung-nx"],
+    layers: [{ role: "opticalFilter", thicknessMm: 2.8, nd: 1.5168, vd: 64.2, gapAfterMm: 1 }],
+    sources: [
+      "US 8,203,795 B2, Embodiment 5, Table 10 surfaces S23–S24 and Table 11 gap G. https://patents.google.com/patent/US8203795B2/en",
+    ],
+    assumptions: DESIGN_ASSUMPTION,
+  },
+  {
+    id: "four-thirds-tele-design-v1",
+    name: "Olympus Four Thirds 50-200mm design plate",
+    kind: "patentEquivalent",
+    mounts: ["four-thirds"],
+    layers: [{ role: "lowPassFilter", thicknessMm: 4, nd: 1.51633, vd: 64.14, gapAfterMm: 1, glass: "S-BSL7" }],
+    sources: [
+      "US 2004/0042087 A1, Numerical data 3, r33-r34: 4 mm low-pass filter followed by 1 mm of air. https://patents.google.com/patent/US20040042087A1/en",
+    ],
+    assumptions: DESIGN_ASSUMPTION,
+  },
+  {
+    id: "four-thirds-standard-design-v1",
+    name: "Olympus Four Thirds 12-60mm design plate",
+    kind: "patentEquivalent",
+    mounts: ["four-thirds"],
+    layers: [{ role: "coverGlass", thicknessMm: 4.6, nd: 1.51633, vd: 64.14, gapAfterMm: 1.0586, glass: "S-BSL7" }],
+    sources: ["US 7,583,450 B2, Example 4 surfaces 27–28. https://patents.google.com/patent/US7583450B2/en"],
+    assumptions: DESIGN_ASSUMPTION,
+  },
+  {
+    id: "four-thirds-compact-design-v1",
+    name: "Olympus Four Thirds 40-150mm design plate",
+    kind: "patentEquivalent",
+    mounts: ["four-thirds"],
+    layers: [{ role: "sensorStack", thicknessMm: 4.63, nd: 1.5163, vd: 64.1, gapAfterMm: 2.5, glass: "S-BSL7" }],
+    sources: [
+      "US 2008/0062534 A1, Example 1, r23-r24: camera-side filter block F, separate from the 12 lens elements. https://patents.google.com/patent/US20080062534A1/en",
+    ],
+    assumptions: DESIGN_ASSUMPTION,
+  },
+  {
+    id: "pentax-q-prime-design-v1",
+    name: "Pentax Q 01 Standard Prime design stack",
+    kind: "patentEquivalent",
+    mounts: ["pentax-q"],
+    layers: [
+      { role: "opticalFilter", thicknessMm: 0.55, nd: 1.5168, vd: 64.2, gapAfterMm: 2.02, glass: "BSC7 (HOYA)" },
+      { role: "coverGlass", thicknessMm: 0.5, nd: 1.5168, vd: 64.2, gapAfterMm: 0.53, glass: "BSC7 (HOYA)" },
+    ],
+    sources: [
+      "US 2012/0268834 A1, Numerical Embodiment 1 Table 1 surfaces 15–16 and 17–18; Table 3 dB = 0.53. https://patents.google.com/patent/US20120268834A1/en",
+    ],
+    assumptions:
+      "The two plates stand for the body filter and cover glass. Their separation comes from this design example.",
+  },
+  {
+    id: "pentax-q-zoom-design-v1",
+    name: "Pentax Q 02 Standard Zoom design stack",
+    kind: "patentEquivalent",
+    mounts: ["pentax-q"],
+    layers: [
+      { role: "opticalFilter", thicknessMm: 0.5, nd: 1.51633, vd: 64.1, gapAfterMm: 0.62, glass: "S-BSL7" },
+      { role: "coverGlass", thicknessMm: 0.5, nd: 1.51633, vd: 64.1, gapAfterMm: 0.53, glass: "S-BSL7" },
+    ],
+    sources: [
+      "US 8,824,059 B2, Numerical Embodiment 1 Table 1 surfaces 18–19 and 20–21; Table 2 fB = 0.53. https://patents.google.com/patent/US8824059B2/en",
+    ],
+    assumptions:
+      "The two plates stand for the body filter and cover glass. Their separation comes from this design example.",
+  },
+  {
     id: "dslr-representative-v1",
     name: "Representative DSLR stack",
     kind: "estimated",
-    mounts: ["canon-ef", "nikon-f", "pentax-k", "sony-a", "sigma-sa"],
+    mounts: ["canon-ef", "canon-ef-s", "nikon-f", "pentax-k", "sony-a", "sigma-sa"],
     layers: [designPlate(2, 1)],
     sources: [
       "“Most SLRs are around 2 mm”; three Canon bodies ranged from 1.8 to 2.45 mm: R. Cicala, “Sensor Stack Thickness Part III: The Summary”, Lensrentals blog, July 2014, https://www.lensrentals.com/blog/2014/07/sensor-stack-thickness-part-iii-the-summary/",
@@ -326,6 +442,8 @@ export const SENSOR_STACK_MOUNTS_WITHOUT_DEFAULT: Readonly<Partial<Record<LensMo
   "samsung-nx": "Samsung patents print 2.24 mm and 2.8 mm.",
   "canon-ef-m": "Canon patents print 1.0, 1.5 and 1.75 mm.",
   "four-thirds": "Olympus patents print 4.0, 4.6 and 4.63 mm.",
+  "pentax-q": "The Q designs differ in the separation and thickness of the filter and cover glass.",
+  "canon-ef-s": "The representative DSLR estimate is not specific to an EF-S camera.",
   "canon-ef": "The mount spans film and digital bodies, and digital bodies differ.",
   "nikon-f": "The mount spans film and digital bodies, and digital bodies differ.",
   "pentax-k": "The mount spans film and digital bodies.",

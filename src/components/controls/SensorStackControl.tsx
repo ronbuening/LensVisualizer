@@ -1,7 +1,7 @@
 /**
  * SensorStackControl — chooses which camera sensor glass stands behind a lens, and says what the choice came to.
  *
- * Rendered by TopBar once per pane, for lenses whose source lists rear plates or whose sensor glass has been reviewed.
+ * Rendered by TopBar once per pane, including when the source cannot support substitution.
  * The button always names what is on screen; the panel holds the choices, the physical glass, where its numbers come
  * from and what they assume. The source prescription is one click away in every state, a failed one included.
  */
@@ -11,10 +11,19 @@ import type { CSSProperties, ReactNode } from "react";
 import type { Theme } from "../../types/theme.js";
 import type { CanonicalLens } from "../../optics/buildLens.js";
 import type { SensorStackLayer } from "../../types/sensorStack.js";
-import type { SensorStackOptions, SensorStackResolution } from "../../utils/catalog/sensorStackCatalog.js";
+import {
+  GLASS_COMPARISONS,
+  type SensorStackOptions,
+  type SensorStackResolution,
+} from "../../utils/catalog/sensorStackCatalog.js";
 import { isLensMountId } from "../../utils/catalog/lensTaxonomy.js";
 import type { LensMountId } from "../../utils/catalog/lensTaxonomy.js";
-import { AUTOMATIC_SENSOR_STACK, parseSensorStackToken, sensorStackToken } from "../../utils/state/sensorStackToken.js";
+import {
+  GLASS_ONLY,
+  AUTOMATIC_SENSOR_STACK,
+  parseSensorStackToken,
+  sensorStackToken,
+} from "../../utils/state/sensorStackToken.js";
 import type { SensorStackSelection } from "../../utils/state/sensorStackToken.js";
 import { labelStyle as makeLabelStyle, selector, toggleBtn, toggleGroup } from "../../utils/style/styles.js";
 import { ENGLISH_CONTENT_LANG } from "../../i18n/pageLocale.js";
@@ -27,7 +36,7 @@ import DropdownPanel from "../layout/DropdownPanel.js";
 export interface SensorStackControlState {
   /** The selection in state; null is the source prescription. */
   token: string | null;
-  /** What can be chosen; null for a lens with no plates and no review. */
+  /** What can be chosen once the lens is loaded. */
   options: SensorStackOptions | null;
   resolution: SensorStackResolution;
   /** Plates of the prescription on screen, simulated ones included. */
@@ -52,7 +61,10 @@ const mm = (value: number, decimals = 2) => value.toFixed(decimals);
 
 /** Whether a simulation only waits for the reader to pick something, which is no error. */
 const awaitsChoice = (resolution: SensorStackResolution) =>
-  resolution.status === "unavailable" && (resolution.problem === "choose-mount" || resolution.problem === "no-default");
+  resolution.status === "unavailable" &&
+  (resolution.problem === "choose-mount" ||
+    resolution.problem === "choose-glass" ||
+    resolution.problem === "no-default");
 
 export default function SensorStackControl({ theme: t, isWide, state, onChange, ariaLabel }: SensorStackControlProps) {
   const [open, setOpen] = useState(false);
@@ -127,13 +139,16 @@ function SensorStackPanel({
   const selection = parseSensorStackToken(token);
   const refusal = options ? options.refusal : "unreviewed";
   const canSimulate = refusal === null;
+  const compare = options?.comparisonOnly || selection?.mountId === GLASS_ONLY;
   const change = (part: Partial<SensorStackSelection>) =>
     onChange(sensorStackToken({ ...(selection ?? AUTOMATIC_SENSOR_STACK), ...part }));
   const text: CSSProperties = { margin: 0, fontSize: 11.5, lineHeight: 1.5, color: t.body };
 
   return (
     <div style={{ padding: 14, display: "grid", gap: 12 }}>
-      <p style={{ ...text, color: t.muted }}>{msg("sensorStack.intro")}</p>
+      {canSimulate && (
+        <p style={{ ...text, color: t.muted }}>{msg(compare ? "sensorStack.compareNote" : "sensorStack.intro")}</p>
+      )}
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
         <div role="group" aria-label={msg("sensorStack.view")} style={toggleGroup(t)}>
           <button
@@ -148,13 +163,13 @@ function SensorStackPanel({
             type="button"
             aria-pressed={selection !== null}
             disabled={!canSimulate && selection === null}
-            onClick={() => selection === null && change({})}
+            onClick={() => selection === null && change(compare ? { mountId: GLASS_ONLY } : {})}
             style={{
               ...toggleBtn(t, selection !== null, { hasRightBorder: false, padding: "6px 9px" }),
               ...(!canSimulate && selection === null ? { opacity: 0.5, cursor: "not-allowed" } : {}),
             }}
           >
-            {msg("sensorStack.view.camera")}
+            {msg(compare ? "sensorStack.view.compare" : "sensorStack.view.camera")}
           </button>
         </div>
         {selection !== null && (
@@ -222,21 +237,33 @@ function SensorStackChoices({
       : (resolution.mountId ??
         (selection.mountId !== null && isLensMountId(selection.mountId) ? selection.mountId : null));
   const listed = mountId !== null && options.mounts.includes(mountId);
-  const profiles = (listed && options.profiles[mountId]) || [];
+  const comparing = selection.mountId === GLASS_ONLY;
+  const profiles = comparing ? GLASS_COMPARISONS : (listed && options.profiles[mountId]) || [];
   const chosen = profiles.find((option) => option.id === selection.profileId);
   const defaultOption = profiles.find((option) => option.isDefault);
-  const autoLabel = defaultOption
-    ? msg("sensorStack.profile.autoNamed", { name: defaultOption.profile.name })
-    : resolution.status === "source-stack"
-      ? msg("sensorStack.profile.sourceStack")
-      : !listed || selection.profileId !== null
-        ? msg("sensorStack.profile.auto")
-        : msg("sensorStack.profile.none");
+  const autoLabel = comparing
+    ? msg("sensorStack.profile.choose")
+    : defaultOption
+      ? msg("sensorStack.profile.autoNamed", { name: defaultOption.profile.name })
+      : resolution.status === "source-stack"
+        ? msg("sensorStack.profile.sourceStack")
+        : !listed || selection.profileId !== null
+          ? msg("sensorStack.profile.auto")
+          : msg("sensorStack.profile.none");
   const asAir = resolution.status === "simulated" && resolution.simulation.sourceState === "airEquivalent";
 
   return (
     <div style={{ display: "grid", gap: 10 }}>
-      {options.mounts.length > 1 && (
+      {!comparing && (options.comparisonOnly || (listed && !profiles.length)) && (
+        <button
+          type="button"
+          style={toggleBtn(t, false, { hasRightBorder: false, padding: "6px 9px" })}
+          onClick={() => change({ mountId: GLASS_ONLY, profileId: null })}
+        >
+          {msg("sensorStack.view.compare")}
+        </button>
+      )}
+      {!comparing && !options.comparisonOnly && options.mounts.length > 1 && (
         <label style={{ display: "grid", gap: 4 }}>
           <span style={label}>{msg("sensorStack.mount")}</span>
           <select
@@ -250,31 +277,40 @@ function SensorStackChoices({
               </option>
             )}
             {options.mounts.map((mount) => (
-              <option key={mount} value={mount}>
+              <option key={mount} value={mount} disabled={!options.profiles[mount]?.length}>
                 {mountLabel(mount)}
               </option>
             ))}
           </select>
         </label>
       )}
-      {listed && (
+      {(comparing || (listed && profiles.length > 0)) && (
         <label style={{ display: "grid", gap: 4 }}>
           <span style={label}>{msg("sensorStack.profile")}</span>
           <select
             style={select}
             value={chosen ? chosen.id : ""}
-            onChange={(event) => change({ profileId: event.target.value || null })}
+            onChange={(event) =>
+              change(
+                event.target.value === GLASS_ONLY
+                  ? { mountId: GLASS_ONLY, profileId: null }
+                  : { profileId: event.target.value || null },
+              )
+            }
           >
-            <option value="">{autoLabel}</option>
+            <option value="" disabled={comparing}>
+              {autoLabel}
+            </option>
             {profiles.map((option) => (
               <option key={option.id} value={option.id} lang={ENGLISH_CONTENT_LANG}>
                 {`${option.profile.name} (${mm(option.profile.layers.reduce((sum, layer) => sum + layer.thicknessMm, 0))} mm)`}
               </option>
             ))}
+            {!comparing && <option value={GLASS_ONLY}>{msg("sensorStack.view.compare")}</option>}
           </select>
         </label>
       )}
-      {(listed || options.mounts.length === 0) && (
+      {((comparing && chosen) || (!comparing && (listed || options.mounts.length === 0))) && (
         <div style={{ display: "grid", gap: 4 }}>
           <span style={label}>{msg("sensorStack.plane")}</span>
           {asAir ? null : (
@@ -396,7 +432,9 @@ function SimulationDetails({
             {sourceState === "assembly"
               ? msg("sensorStack.replaces", { thickness: mm(simulation.sourceGlassMm) })
               : sourceState === "air"
-                ? sentences([msg("sensorStack.shown.sourceNoGlass"), msg("sensorStack.shown.designUnknown")])
+                ? simulation.mountId === null
+                  ? msg("sensorStack.shown.sourceNoGlass")
+                  : sentences([msg("sensorStack.shown.sourceNoGlass"), msg("sensorStack.shown.designUnknown")])
                 : msg("sensorStack.shown.sourceAsAir")}
           </span>
           <span>{msg("sensorStack.frontGap", { gap: mm(simulation.frontGapMm, 3) })}</span>
@@ -443,9 +481,11 @@ function SourceDetails({ theme: t, state: { plates, policy } }: { theme: Theme; 
       <Details
         theme={t}
         title={
-          policy.source === "airEquivalent"
-            ? msg("sensorStack.shown.sourceAsAir")
-            : msg("sensorStack.shown.sourceNoGlass")
+          policy.source === "unresolved"
+            ? msg("sensorStack.view.source")
+            : policy.source === "airEquivalent"
+              ? msg("sensorStack.shown.sourceAsAir")
+              : msg("sensorStack.shown.sourceNoGlass")
         }
       >
         {policy.note && <span lang={ENGLISH_CONTENT_LANG}>{policy.note}</span>}

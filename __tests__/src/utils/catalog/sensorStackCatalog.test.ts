@@ -126,9 +126,22 @@ describe("resolveSensorStack", () => {
 });
 
 describe("sensorStackOptions", () => {
-  it("offers nothing for an unreviewed lens without plates, and says why where a review found no way", () => {
-    expect(sensorStackOptions({ ...lens(), sensorStack: undefined }, FOUR_MOUNTS)).toBeNull();
+  it("explains an unreviewed lens without plates and a non-digital system", () => {
+    expect(sensorStackOptions({ ...lens(), sensorStack: undefined }, FOUR_MOUNTS)).toMatchObject({
+      refusal: "unreviewed",
+    });
     expect(sensorStackOptions(lens({ source: "none" }), FOUR_MOUNTS)).toMatchObject({ refusal: "no-sensor" });
+  });
+
+  it("compares glass in verified film-plane air without implying a camera mount", () => {
+    const film = lens({ source: "none", comparisonAir: true }, ["canon-fd"]);
+    expect(sensorStackOptions(film, ["canon-fd"])).toMatchObject({ comparisonOnly: true, refusal: null });
+    expect(outcome(film, "auto.auto")).toBe("no-sensor");
+    expect(outcome(film, "glass.auto")).toBe("choose-glass");
+    expect(outcome(film, "glass.nikon-z-design-v1.r")).toBe("nikon-z-design-v1");
+    expect(outcome(film, "glass.retired-v1")).toBe("unknown-profile");
+    expect(outcome(lens({ source: "none" }), "glass.nikon-z-design-v1")).toBe("no-sensor");
+    expect(outcome(lens({ source: "unresolved" }), "glass.nikon-z-design-v1")).toBe("unresolved");
   });
 
   it("marks the profile that camera simulation would pick for each mount", () => {
@@ -193,6 +206,7 @@ describe("authored sensor-stack validation", () => {
   };
 
   it.each([
+    ["comparison air on a camera lens", { source: "air", note: "x", comparisonAir: true }, undefined, /comparisonAir/],
     ["an unknown source", { source: "maybe", note: "x" }, undefined, /sensorStack\.source must be one of/],
     ["an unknown field", { source: "air", note: "x", extra: 1 }, undefined, /sensorStack\.extra is not a known field/],
     ["a review without its grounds", { source: "air" }, undefined, /sensorStack\.note is required/],
