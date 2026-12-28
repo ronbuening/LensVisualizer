@@ -2,7 +2,9 @@
 import { useState } from "react";
 import { msg } from "../../../../i18n/viewerMsg.js";
 import type { Theme } from "../../../../types/theme.js";
-import type { MtfResult } from "../../../../types/mtf.js";
+import type { MtfMapShiftSide, MtfResult } from "../../../../types/mtf.js";
+import { mtfMapAxis } from "../../../../optics/mtf.js";
+import { toggleBtn, toggleGroup } from "../../../../utils/style/styles.js";
 import type { MtfChartFrequency } from "../../../../utils/state/mtfPreferences.js";
 import { DEFAULT_FIELD_MAP_VIEW } from "../../../../utils/state/fieldMapUrlState.js";
 import FieldMapSvg, { type FieldMapProbe } from "../fieldMap/FieldMapSvg.js";
@@ -17,10 +19,15 @@ const view = { ...DEFAULT_FIELD_MAP_VIEW, palette: "viridis" as const };
 export default function MtfFieldMap({
   model,
   frequency,
+  shiftSide,
+  onShiftSide,
   t,
 }: {
   model: MtfTabModel;
   frequency: MtfChartFrequency;
+  /** Frame side the shift acts along, as last requested; the drawn map follows its own result. */
+  shiftSide: MtfMapShiftSide;
+  onShiftSide: (side: MtfMapShiftSide) => void;
   t: Theme;
 }) {
   const [photo, setPhoto] = useState(true);
@@ -28,7 +35,7 @@ export default function MtfFieldMap({
   const { chartResult, comparisonShown, comparisonLabel, diagnostic } = model;
   const rect = chartResult?.support.fieldMap;
   if (!rect || !chartResult) return null;
-  const frame = { rect, axis: mapAxis({ xMm: 0, yMm: -rect.shiftMm }, photo) };
+  const frame = { rect, axis: mapAxis(mtfMapAxis(rect), photo) };
   const layer = (result: MtfResult, axis: "sagittal" | "tangential"): FieldMapLayer => {
     const metric = fieldMapMetric(axis === "sagittal" ? "mtfSagittal" : "mtfTangential");
     return {
@@ -82,6 +89,24 @@ export default function MtfFieldMap({
         }}
       >
         <strong>{`${rect.widthMm} × ${rect.heightMm} mm · ${frequency} lp/mm`}</strong>
+        {rect.shiftMm !== 0 && rect.widthMm !== rect.heightMm && (
+          <div role="group" aria-label={msg("mtf.mapShift.label")} style={toggleGroup(t)}>
+            {(["short", "long"] as const).map((side) => (
+              <button
+                type="button"
+                key={side}
+                aria-pressed={shiftSide === side}
+                style={toggleBtn(t, shiftSide === side, { hasRightBorder: side === "short", padding: "5px 9px" })}
+                onClick={() => {
+                  onShiftSide(side);
+                  setProbe(null);
+                }}
+              >
+                {msg(side === "short" ? "mtf.mapShift.short" : "mtf.mapShift.long")}
+              </button>
+            ))}
+          </div>
+        )}
         {rect.shiftMm !== 0 && (
           <FieldMapOrientation
             t={t}

@@ -14,7 +14,7 @@
 import { fieldMapFrameReachMm } from "../fieldMap/frameGeometry.js";
 import { runtimeView } from "../../prescription/runtimeView.js";
 import { IMAGE_FORMAT_BY_ID, isImageFormatId } from "../../../utils/catalog/lensTaxonomy.js";
-import type { MtfFieldGeometry, MtfOptions, MtfSupport } from "../../../types/mtf.js";
+import type { MtfFieldGeometry, MtfMapFrame, MtfOptions, MtfSupport } from "../../../types/mtf.js";
 import {
   computeFieldGeometryAtState,
   solveFieldAnglesForImageHeightsAccurateForRuntimeLens,
@@ -28,6 +28,7 @@ import { traceEngineRay } from "../../trace/rayAdapters.js";
 import { annularStopZoneForState } from "../../field/geometry.js";
 import type { PreparedGeometry } from "../../types.js";
 import {
+  type MtfFieldLaunch,
   findMtfFieldFootprint,
   mtfAimSpectrum,
   mtfImagePoint,
@@ -41,6 +42,9 @@ import {
 export interface MtfFieldTarget {
   fraction: number;
   sensorHeightMm?: number;
+  /** The reference chief determines a unique direction or object point for all wavelengths. */
+  launch?: MtfFieldLaunch;
+  targetFailure?: "target-undefined" | "target-unreachable";
   targetImageHeightMm: number;
   /** Chief-ray field angle in degrees; null when the height is outside the modeled field or unsolved. */
   fieldAngleDeg: number | null;
@@ -105,6 +109,17 @@ export function declaredFormatRadiusMm(state: PreparedGeometry): number | null {
 }
 
 /**
+ * Where a shifted lens's axis lands on a field-map frame.
+ *
+ * @param frame - capture rectangle, its shift and the side the shift acts along
+ * @returns axis point relative to the frame centre in mm, x along the width and y down the height
+ */
+export function mtfMapAxis(frame: MtfMapFrame): { xMm: number; yMm: number } {
+  const alongWidth = (frame.shiftSide === "long") === frame.widthMm >= frame.heightMm;
+  return alongWidth ? { xMm: -frame.shiftMm, yMm: 0 } : { xMm: 0, yMm: -frame.shiftMm };
+}
+
+/**
  * Resolve the MTF field axis for one state.
  *
  * The edge is first the largest height whose chief ray passes every clear aperture. Where that
@@ -132,7 +147,7 @@ export function resolveMtfFieldGeometry(
   const { shiftedSensor: sensor, fieldMap } = scan;
   // Use the actual frame dimensions, including for formats whose catalog diagonal is rounded.
   const formatRadius = fieldMap
-    ? fieldMapFrameReachMm({ rect: fieldMap, axis: { xMm: 0, yMm: -fieldMap.shiftMm } })
+    ? fieldMapFrameReachMm({ rect: fieldMap, axis: mtfMapAxis(fieldMap) })
     : sensor
       ? sensor.halfHeightMm + Math.abs(sensor.shiftMm)
       : declaredFormatRadiusMm(state);

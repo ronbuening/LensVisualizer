@@ -5,7 +5,7 @@
 import { ENGLISH_WORDS } from "../../../../i18n/viewerMsg.js";
 import type { MtfSweepSample, MtfFieldResult, MtfResult } from "../../../../types/mtf.js";
 import type { MtfChartView, MtfFrequencyField } from "../../../../utils/state/mtfPreferences.js";
-import { mtfCsv } from "./mtfCsv.js";
+import { mtfCsv, mtfCsvStatus, mtfTiltCells, TILT_COLUMNS } from "./mtfCsv.js";
 import { mtfErrorText, mtfLimitationText, mtfNoteText, mtfNotesText } from "./mtfNoteText.js";
 import {
   mtfFrequencyFields,
@@ -106,7 +106,9 @@ export function mtfSweepCsv(
   );
   const frequencies = all && sampledFrequencies.length ? sampledFrequencies : options.frequencies;
   const zoom = sweepSamples.some((sample) => sample.focalLengthMm !== undefined);
+  const tilted = sweepSamples.some((sample) => sample.result?.support.tilt);
   const header = [
+    ...(tilted ? [...TILT_COLUMNS, "Shift (mm)", "Sensor height (mm)"] : []),
     ...(zoom ? ["Focal length (mm)", "Zoom position"] : []),
     "f-number",
     "Field (%)",
@@ -129,6 +131,9 @@ export function mtfSweepCsv(
         const index = result?.frequenciesPerMm.indexOf(frequency) ?? -1;
         const visible = field && index >= 0 && mtfValueVisible(field, frequency, diagnostic);
         return [
+          ...(tilted
+            ? [...mtfTiltCells(result), result?.support.shiftedSensor?.shiftMm ?? "", field?.sensorHeightMm ?? ""]
+            : []),
           ...(zoom ? [sample.focalLengthMm ?? "", sample.zoomT ?? ""] : []),
           sample.fNumber,
           (field?.fieldFraction ?? fraction) * 100,
@@ -213,9 +218,7 @@ function sampledCsv(options: MtfCsvExportOptions, all: boolean): string {
           field?.imageHeightMm ?? field?.targetImageHeightMm,
           visible ? field.sagittal[index]?.toFixed(4) : "",
           visible ? field.tangential[index]?.toFixed(4) : "",
-          textCell(
-            field ? `${field.reason ?? field.status}${diagnostic ? "; diagnostic estimates included" : ""}` : "",
-          ),
+          textCell(field ? `${mtfCsvStatus(field)}${diagnostic ? "; diagnostic estimates included" : ""}` : ""),
           field?.convergedThroughLpMm,
           textCell(notes(field)),
         ];

@@ -38,7 +38,7 @@ export const mtfNotes = {
     "MTFの計算には、前方を向いた像面が必要です。像空間の方向余弦のモデルは、光軸方向に正の法線を前提にしています。",
   "mtfNotes.physicalFrame":
     "MTF分布図とシフト時の測定には、既知の画面寸法、光軸に垂直な平面センサー、回転対称の屈折レンズが必要です。",
-  "mtfNotes.movement": "MTFには、レンズ位置が既知でティルトが0°であることが必要です。",
+  "mtfNotes.movement": "MTFにはレンズ位置が既知である必要があります。",
   "mtfNotes.foldedDiffraction":
     "この光学系では、回折を考慮したMTFを計算できません。この計算は、ずらした瞳どうしの光線の到達位置から位相を読み取るため、中心遮蔽をまたぐ位相が正しく求まりません。反射光路での検証と、反射を含む光路長の取得もまだ必要です。",
   "mtfNotes.obstructedDiffraction":

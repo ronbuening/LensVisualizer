@@ -27,6 +27,7 @@ interface MtfControlsProps {
   /** Effective settings from resolveMtfPreferences, including lens-specific view fallback. */
   preferences: MtfPreferences;
   method: MtfMethod;
+  tilted?: boolean;
   diffractionUnavailable?: MtfNote | null;
   folded?: boolean | "mixed";
   onChange: (patch: Partial<MtfPreferences>) => void;
@@ -98,6 +99,7 @@ export default function MtfControls({
   t,
   preferences,
   method,
+  tilted,
   diffractionUnavailable,
   folded = false,
   onChange,
@@ -160,6 +162,21 @@ export default function MtfControls({
           options={FOCUS}
           onChange={(focus) => onChange({ focus })}
         />
+        {tilted ? (
+          <Select<MtfPreferences["targetMode"]>
+            t={t}
+            label={msg("mtf.target.label")}
+            help={msg("mtf.target.help")}
+            touchHelp={touchHelp}
+            style={selectStyle}
+            value={preferences.targetMode}
+            options={[
+              ["sensor-parallel", msg("mtf.target.parallel")],
+              ["scheimpflug", msg("mtf.target.scheimpflug")],
+            ]}
+            onChange={(targetMode) => onChange({ targetMode })}
+          />
+        ) : null}
         <Select
           t={t}
           label={msg("mtf.sampling")}
@@ -234,21 +251,24 @@ export default function MtfControls({
             </Toggle>
           ))}
         </ToggleGroup>
-        <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-          <ToggleGroup label={msg("mtf.limit")} t={t}>
-            <Toggle
-              t={t}
-              active={preferences.diffractionLimit && method === "diffraction"}
-              disabled={method === "geometric"}
-              title={method === "geometric" ? msg("mtf.limitNeedsDiffraction") : undefined}
-              last
-              onClick={() => onChange({ diffractionLimit: !preferences.diffractionLimit })}
-            >
-              {msg("mtf.limitButton")}
-            </Toggle>
-          </ToggleGroup>
-          {method === "geometric" ? <span style={{ color: t.muted }}>{msg("mtf.limitNeedsDiffraction")}</span> : null}
-        </span>
+        {/* Tilt has no diffraction method to switch to, so the overlay and its hint would lead nowhere. */}
+        {tilted ? null : (
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+            <ToggleGroup label={msg("mtf.limit")} t={t}>
+              <Toggle
+                t={t}
+                active={preferences.diffractionLimit && method === "diffraction"}
+                disabled={method === "geometric"}
+                title={method === "geometric" ? msg("mtf.limitNeedsDiffraction") : undefined}
+                last
+                onClick={() => onChange({ diffractionLimit: !preferences.diffractionLimit })}
+              >
+                {msg("mtf.limitButton")}
+              </Toggle>
+            </ToggleGroup>
+            {method === "geometric" ? <span style={{ color: t.muted }}>{msg("mtf.limitNeedsDiffraction")}</span> : null}
+          </span>
+        )}
         {view !== "field" ? (
           <>
             <Select<MtfFrequencyField>

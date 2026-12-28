@@ -126,12 +126,32 @@ heights take the root solve too. Heights beyond the modeled edge are `outside-mo
 Fields run center, corner, then coarse to fine.
 
 **Shifted MTF.** A pure shift preserves rotational symmetry about the translated lens axis. Both geometric
-and diffraction-corrected MTF use the signed sensor centerline for a shifted chart. Fractions run from −1 at
+and diffraction-corrected MTF use the signed sensor centerline for a shifted chart. The centerline runs along
+the frame's longer side (±18 mm on a 36 × 24 mm frame), as if the camera were turned so the movement acts along
+that side; the other moved analyses and the Field Map tab keep the short side upright. Fractions run from −1 at
 the top through zero at the center to +1 at the bottom. For an upward shift `s`, `sensorHeightMm` stays signed
 and the radial target is `abs(sensorHeightMm + s)`. A `fieldMap` request samples radii from zero to the farthest
-corner, `hypot(widthMm / 2, heightMm / 2 + abs(s))`. Both physical scans solve the chief at the bundle's
+corner, `hypot(widthMm / 2, heightMm / 2 + abs(s))`. With `mapShiftSide: "long"` the shift acts along the long
+side instead and the corner is `hypot(widthMm / 2 + abs(s), heightMm / 2)`; `mtfMapAxis` places the axis for both. Both physical scans solve the chief at the bundle's
 reference wavelength on the selected focus plane. They require a known format and flat axial sensor.
 The worker rebuilds the shift from the job and separates cache entries by shift and scan type.
+
+**Tilted MTF.** Geometric scans with tilt use the same signed centerline, with an optional shift.
+`mtfTiltPlane.ts` intersects the moved lens axis and each transmitted ray with one fixed sensor plane.
+Axial focus sets one common translation along the sensor normal. Both targets in `mtfTilt.ts` pass through
+the chart's own axial object, so the field on the lens axis matches the untilted chart in every focus mode.
+A sensor-parallel subject keeps the camera's orientation at that point, or stays at infinity. The Scheimpflug
+target takes its orientation from the reference-wavelength system matrix at the paraxial image of that point.
+Never conjugate the refocused sensor itself: real-ray best focus is not the paraxial image. With the axial
+object at infinity the Scheimpflug target is parallel to the lens axis at f / tan(tilt) and its infinity
+boundary lies on the lens axis. At each sensor height the incoming chief through the
+real stop fixes one point or direction for all wavelengths. A virtual subject leaves a gap. The chart traces
+one collimated chief parallel to the target to find the boundary at infinity. When this boundary falls
+inside the frame, the scan keeps the requested samples and bisects the widest real interval until it has
+at least five positions. The tilted phase check asks a quarter cycle per cell of the reported grid and half
+a cycle of the grid it is compared with. On the final pair of adjacent grids, a stable tilted field that fails
+the phase check only at higher frequencies can still report its verified lower band. The worker keeps
+the full pose and target choice in the cache key. The zero-tilt paths ignore the target preference.
 
 Generalized paths and obstructed sequential stops use an aperture-checked reference for the edge walk and height
 inversions. An obstructed stop uses the whole annulus pair's mean landing. The curve ends when the reference
@@ -160,7 +180,7 @@ sampling: a field the aimed launch reaches only through the bounding sphere
 (`traceMtfLaunchPlaneBundle`), and reports `pupilSampling: "launch-plane"` with a note. No supported field uses it today.
 Geometric MTF accepts coaxial generalized paths with mirrors, annular surfaces or blockers, and sequential paths
 with a central hole at the stop. It refuses fisheye projections, diffractive or tilted optical surfaces, tilted or
-non-forward-facing image planes and active tilt. Only ordinary sequential paths support shift. `MtfSupport.pathReasons` lists the applicable
+non-forward-facing image planes. Only ordinary sequential paths support movement. `MtfSupport.pathReasons` lists the applicable
 optical-path refusals. Rectilinear fields stay below the 89° launch cap. For clear sequential paths, the field
 axis also keeps the lit-or-dark footprint probe past the chief's own clip (`mtfBeamHeight`). Full-beam results
 depend on authored clear apertures, so estimated semi-diameters that vignette less than the production lens
@@ -2155,7 +2175,7 @@ composition baseline between the zero-pose ideal and the exact traced intercept.
 | Field curvature, astigmatism, and coma | Sensor-locked tangential/sagittal focus and chief-relative spot metrics in fixed-sensor axes. |
 | Chromatic field analysis | Sensor-locked focus, transverse color, field blur, and retained channel-specific fans in the fixed sensor basis. |
 | Distortion | Scene-locked displacement in sensor `u/v`: composition = posed ideal - zero-pose ideal; optical residual = actual - posed ideal; total = actual - zero-pose ideal. |
-| MTF | Signed sensor centerline and radial frame maps for pure shift. Tilt stays unavailable. |
+| MTF | Signed sensor centerline along the frame's longer side for shift or tilt. Tilt requires geometric MTF. Only pure shift supports radial maps. |
 | Vignetting | Sensor-locked area-weighted aperture survival and transmitted flux. Active/zero comparisons use the same signed sensor coordinate and never renormalize to the active center. |
 | Pupils | Intrinsic EP/XP centers and sizes stay in the lens frame; their posed centers are rigid references. Field-dependent apparent pupils come from solved chief/bundle lines and report displacement in the fixed sensor basis. |
 

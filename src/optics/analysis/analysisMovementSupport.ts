@@ -192,10 +192,7 @@ export function analysisSectionAvailability(
   if (MOVEMENT_INVARIANT_SECTIONS.has(section)) {
     return { section, available: true, movementActive: true, mode: "intrinsic", reason: null };
   }
-  if (
-    MOVEMENT_AWARE_SECTIONS.has(section) &&
-    (section !== "mtf" || perspectiveTraceContext?.pose.movement.tiltDeg === 0)
-  ) {
+  if (MOVEMENT_AWARE_SECTIONS.has(section)) {
     return { section, available: true, movementActive: true, mode: "perspective", reason: null };
   }
   return {
