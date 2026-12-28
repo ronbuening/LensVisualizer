@@ -272,21 +272,31 @@ describe("MTF on the physical frame", () => {
       };
       const tilt = { tiltDeg: 4, pivotOffsetMm: 0, mode: "scheimpflug" as const };
       const sensor = mtfSensorPlane(tilt, 0, imgZ, 0);
-      const support = { ...assessMtfSupport(request(0, 4), mtfTestOptions), tilt };
-      const plane = mtfObjectPlane(testState, support, sensor);
-      expect(plane.kind).toBe("plane");
-      if (plane.kind !== "plane") return;
-      expect(Math.hypot(plane.normalY, plane.normalZ)).toBeCloseTo(1, 12);
-      // Rotate two independently predicted points into camera coordinates. At zero
-      // thickness the second is the intersection of the lens, object and image planes.
-      for (const [y, z] of [
+      const collimated = { ...assessMtfSupport(request(0, 4), mtfTestOptions), tilt };
+      const contains = (support: typeof collimated, points: number[][]) => {
+        const plane = mtfObjectPlane(testState, support, sensor);
+        expect(plane.kind).toBe("plane");
+        if (plane.kind !== "plane") return;
+        expect(Math.hypot(plane.normalY, plane.normalZ)).toBeCloseTo(1, 12);
+        // Rotate independently predicted points into camera coordinates.
+        for (const [y, z] of points) {
+          const cameraY = sensor.cos * y - sensor.sin * (z - imgZ);
+          const cameraZ = sensor.sin * y + sensor.cos * (z - imgZ);
+          expect(plane.normalY * cameraY + plane.normalZ * cameraZ + plane.distanceMm).toBeCloseTo(0, 8);
+        }
+      };
+      // The axial object 300 mm before H images on this sensor. At zero thickness the second
+      // point is the intersection of the lens, object and image planes.
+      contains({ ...collimated, conjugate: { ...FINITE_CONJUGATE, objectDistanceMm: 300 } }, [
         [0, -300],
         [(60 * sensor.cos) / sensor.sin, 0],
-      ]) {
-        const cameraY = sensor.cos * y - sensor.sin * (z - imgZ);
-        const cameraZ = sensor.sin * y + sensor.cos * (z - imgZ);
-        expect(plane.normalY * cameraY + plane.normalZ * cameraZ + plane.distanceMm).toBeCloseTo(0, 8);
-      }
+      ]);
+      // An axial object at infinity gives a plane parallel to the lens axis at f / tan(tilt).
+      const hinge = (50 * sensor.cos) / sensor.sin;
+      contains(collimated, [
+        [hinge, 0],
+        [hinge, -1000],
+      ]);
     },
   );
   it.each([11.5, 0, -6.1])("samples the real PC-E 45 mm target up to infinity at %s mm shift", (shiftMm) => {
@@ -314,11 +324,12 @@ describe("MTF on the physical frame", () => {
       fieldFractions: fractions,
     };
     const support = assessMtfSupport(moved, options);
-    // Hold the measured wide-open photopic best focus to isolate target geometry.
+    // At an infinite axial conjugate the boundary stays on the lens axis, even on a refocused sensor.
     const plane = mtfSensorPlane(support.tilt!, shiftMm, preparedState.imgZ, -0.300587777);
     const target = mtfObjectPlane(preparedState, support, plane);
     const { targets, targetSpan } = tiltedMtfTargets(preparedState, options, support, plane, target, fractions);
-    expect(targetSpan?.min).toBeCloseTo(5.680525 - shiftMm, 4);
+    expect(target).toMatchObject({ kind: "plane", angleDeg: expect.closeTo(90 - 4.4, 9) });
+    expect(targetSpan?.min).toBeCloseTo(plane.axisHeightMm, 6);
     expect(targetSpan?.max).toBe(12);
     expect(targets.map((point) => point.fraction)).toEqual(expect.arrayContaining(fractions));
     const real = targets.filter((point) => point.launch);
@@ -329,6 +340,39 @@ describe("MTF on the physical frame", () => {
     expect(real.at(-1)!.sensorHeightMm).toBe(12);
   });
 
+  it.each(["sensor-parallel", "scheimpflug"] as const)(
+    "matches the untilted axial curve where the lens axis meets a %s target",
+    (targetMode) => {
+      const pce = build(nikonPce45);
+      const preparedState = prepareRuntimeState(pce, 0, 0);
+      const aperture = apertureAt(pce, 0);
+      const at = (tiltDeg: number) =>
+        createAnalysisRequest({
+          preparedState,
+          ...aperture,
+          dynamicEFL: 0,
+          perspectiveTraceContext: createPerspectiveTraceContext({
+            preparedState,
+            movement: { shiftMm: 0, tiltDeg },
+            tiltPivot: pce.perspectiveControl!.tiltPivot,
+          }),
+        });
+      const options: MtfOptions = {
+        ...mtfTestOptions,
+        focus: "best-axial",
+        pupilSemiDiameterMm: aperture.currentEPSD,
+        stopSemiDiameterMm: aperture.currentPhysStopSD,
+        targetMode,
+      };
+      const centered = computeMtf(at(0), options).fields[0];
+      const scan = computeMtf(at(-4.4), { ...options, fieldFractions: [-1, 1] });
+      const axis = computeMtf(at(-4.4), { ...options, fieldFractions: [scan.tiltedScan!.axisHeightMm / 12] }).fields[0];
+      expect(axis.reason).toBeNull();
+      // Real-ray best focus differs from the paraxial image, so a target conjugate to the sensor would lose contrast.
+      for (const cut of ["sagittal", "tangential"] as const)
+        axis[cut].forEach((value, i) => expect(value).toBeCloseTo(centered.sagittal[i], 2));
+    },
+  );
   it.each(["sensor-parallel", "scheimpflug"] as const)(
     "uses one %s target for a finite station and held aperture",
     (targetMode) => {
@@ -345,9 +389,14 @@ describe("MTF on the physical frame", () => {
       if (target.kind !== "plane") return;
       if (targetMode === "sensor-parallel") {
         expect(target.angleDeg).toBe(0);
-        expect(target.distanceMm).toBeCloseTo(1000 + finite.imgZ - finite.z[0]);
         expect(computeMtf(request(-3, -4, finite), options).tiltedScan?.target).toEqual(target);
       } else expect(Math.abs(target.angleDeg)).toBeGreaterThan(4);
+      // Both targets pass through the untilted chart's axial object.
+      const object = moved.pose!.lensToCameraPoint([0, 0, finite.z[0] - 1000]);
+      expect(object[1] * target.normalY + (object[2] - finite.imgZ) * target.normalZ + target.distanceMm).toBeCloseTo(
+        0,
+        8,
+      );
       const plane = mtfSensorPlane(result.support.tilt!, 3, finite.imgZ, 0);
       const { targets } = tiltedMtfTargets(finite, options, result.support, plane, target, options.fieldFractions);
       for (const point of targets) {
@@ -376,14 +425,20 @@ describe("MTF on the physical frame", () => {
     "mirrors a %s scan with both movements reversed",
     (targetMode) => {
       const options = { ...mtfTestOptions, targetMode, fieldFractions: [-1, -0.5, 0, 0.5, 1] };
-      const up = computeMtf(request(11, 4), options);
-      const down = computeMtf(request(-11, -4), options);
-      expect(up.tiltedScan?.axisHeightMm).toBeCloseTo(-11 - 30 * Math.tan((4 * Math.PI) / 180), 10);
-      expect(up.tiltedScan!.axisHeightMm).toBeLessThan(-12);
+      // The infinity-focused Scheimpflug target is real on one side of the lens axis only.
+      const tiltDeg = targetMode === "scheimpflug" ? -4 : 4;
+      const up = computeMtf(request(11, tiltDeg), options);
+      const down = computeMtf(request(-11, -tiltDeg), options);
+      expect(up.tiltedScan?.axisHeightMm).toBeCloseTo(-11 - 30 * Math.tan((tiltDeg * Math.PI) / 180), 10);
+      if (targetMode === "sensor-parallel") expect(up.tiltedScan!.axisHeightMm).toBeLessThan(-12);
+      expect(up.fields.map((f) => f.reason)).toEqual(
+        targetMode === "scheimpflug" ? ["finite-conjugate-unavailable", null, null, null, null] : Array(5).fill(null),
+      );
       for (const [i, f] of up.fields.entries()) {
         const other = down.fields.at(-1 - i)!;
         expect(f.sensorHeightMm).toBe(options.fieldFractions[i] * 12);
-        expect(f.reason).toBeNull();
+        expect(other.reason).toBe(f.reason);
+        if (f.reason) continue;
         expect(Math.abs(f.imageHeightMm! - f.targetImageHeightMm!)).toBeLessThan(1e-5);
         expect(other.fieldAngleDeg).toBeCloseTo(-f.fieldAngleDeg!, 6);
         for (const axis of ["sagittal", "tangential"] as const)
@@ -400,7 +455,11 @@ describe("MTF on the physical frame", () => {
     expect(fixed.tiltedScan?.target.kind).toBe("infinity");
     expect(predicted.focus).toEqual(fixed.focus);
     expect(predicted.tiltedScan?.axisHeightMm).toEqual(fixed.tiltedScan?.axisHeightMm);
-    expect(predicted.fields.every((field) => field.reason === null)).toBe(true);
+    expect(predicted.fields.map((field) => field.message[0]?.code === "target-unreachable")).toEqual([
+      false,
+      true,
+      true,
+    ]);
     for (const shift of [0, 4]) {
       const base = { ...options, fieldFractions: [0, 0.5] };
       const result = computeMtf(request(shift), base);
@@ -411,16 +470,12 @@ describe("MTF on the physical frame", () => {
     const shifted = computeMtf(request(4), nearZero);
     almost.fields.forEach((field, i) => expect(field.sagittal[1]).toBeCloseTo(shifted.fields[i].sagittal[1], 4));
   });
-  it("leaves a gap for virtual subjects when the tilted sensor passes through the rear focal point", () => {
+  it("leaves a gap for virtual subjects beyond an infinity-focused Scheimpflug target", () => {
     const moved = request(0, 3);
     const options = { ...mtfTestOptions, targetMode: "scheimpflug" as const, fieldFractions: [-1, 0, 1] };
-    const support = assessMtfSupport(moved, options);
-    // The fixture's rear focus is outside the axial search range. Put it on the sensor explicitly.
-    const { offsetMm } = mtfImagePlaneOffset(state, support)!;
-    const { pivotOffsetMm, tiltDeg } = support.tilt!;
-    const heldFocusShiftMm = pivotOffsetMm + (offsetMm - pivotOffsetMm) * Math.cos((tiltDeg * Math.PI) / 180);
-    const result = computeMtf(moved, { ...options, heldFocusShiftMm });
-    expect(result.tiltedScan?.target.kind).toBe("plane");
+    // The authored plane is not at the fixture's rear focus. The target still follows the axial object.
+    const result = computeMtf(moved, options);
+    expect(result.tiltedScan?.target).toMatchObject({ kind: "plane", angleDeg: expect.closeTo(-87, 9) });
     expect(result.fields[0].reason).toBeNull();
     expect(result.fields[2]).toMatchObject({
       status: "unavailable",
@@ -1371,15 +1426,20 @@ describe("MTF refinement and focus", () => {
   ];
 
   it("certifies only stable tilted frequencies resolved by both final grids", () => {
-    const pair = (lastValue: number) => [
+    const pair = (lastValue: number, fineStepMm = 0.006, tilted = true) => [
       ...refineMtfField(
         [32, 64],
         (size) => {
           const curve = [1, 0.8, 0.4, size === 32 ? 0.15 : lastValue];
           return {
             kind: "curves",
-            field: { ...emptyMtfField(0), sensorHeightMm: 12, sagittal: curve, tangential: curve },
-            maxLandingStepMm: size === 32 ? 0.008 : 0.004,
+            field: {
+              ...emptyMtfField(0),
+              ...(tilted ? { sensorHeightMm: 12 } : {}),
+              sagittal: curve,
+              tangential: curve,
+            },
+            maxLandingStepMm: (size === 32 ? 2 : 1) * fineStepMm,
           };
         },
         [0, 10, 30, 50],
@@ -1389,6 +1449,9 @@ describe("MTF refinement and focus", () => {
     expect(coarse.partialConvergence).toBeUndefined();
     expect(fine).toMatchObject({ status: "unconverged", partialConvergence: true, convergedThroughLpMm: 30 });
     expect(pair(0.35)[1].partialConvergence).toBeUndefined();
+    // A quarter cycle on the finer grid leaves the coarser one below half a cycle, which is enough with tilt.
+    expect(pair(0.15, 0.004)[1]).toMatchObject({ status: "converged", convergedThroughLpMm: 50 });
+    expect(pair(0.15, 0.004, false)[1]).toMatchObject({ status: "unconverged", convergedThroughLpMm: 30 });
   });
 
   it.each([{ frequencies: [0, 100] }, { frequencies: [100] }])(

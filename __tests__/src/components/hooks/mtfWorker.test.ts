@@ -693,7 +693,8 @@ it("rebuilds tilted poses and separates target modes, pivot offsets and opposite
       stopSemiDiameterMm: 1,
       movementActive: true,
       targetMode,
-      fieldFractions: [0],
+      // The infinity-focused Scheimpflug target is real on one side of the lens axis only.
+      fieldFractions: [-Math.sign(tiltDeg) / 2],
       maxGridSize: 32,
     };
     send({ type: "compute", id, job: { focusT: 0, zoomT: 0, aberrationT: 0, perspective, options } });
@@ -703,6 +704,6 @@ it("rebuilds tilted poses and separates target modes, pivot offsets and opposite
     const axis = pivot * Math.tan((tiltDeg * Math.PI) / 180);
     expect(reply.result.tiltedScan?.axisHeightMm).toBeCloseTo(axis, 9);
     expect(reply.result.tiltedScan?.target.kind).toBe(targetMode === "sensor-parallel" ? "infinity" : "plane");
-    expect(reply.result.fields[0].imageHeightMm).toBeCloseTo(Math.abs(axis), 5);
+    expect(reply.result.fields[0].imageHeightMm).toBeCloseTo(Math.abs(-6 * Math.sign(tiltDeg) - axis), 5);
   }
 });

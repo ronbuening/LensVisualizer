@@ -17,7 +17,7 @@ export const TILT_COLUMNS = [
   "Perpendicular distance from original sensor center (mm)",
 ];
 
-/** A refocused overlay or sweep station may have a different predicted plane. */
+/** A sweep station has its own predicted plane, so every row states it. */
 export function mtfTiltCells(result?: MtfResult | null) {
   const target = result?.tiltedScan?.target;
   return [

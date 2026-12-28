@@ -529,12 +529,16 @@ function applyConvergence(
   field.message = [{ code: field.status }];
 }
 
-/** Require four samples per phase cycle on both grids used to confirm convergence. */
+/**
+ * Require four samples per phase cycle on the grid that reports the curve, and on the grid it is
+ * compared with unless `previousLimit` allows more.
+ */
 function applyPhaseSampling(
   field: MtfFieldResult,
   frequencies: readonly number[],
   currentStep: number,
   previousStep: number,
+  previousLimit = Math.PI / 2,
 ) {
   // Use the unwrapped phase 2πνΔx (or 2πνΔy), including steps that are whole cycles.
   // The quarter-cycle threshold leaves room for curvature between cell centers.
@@ -542,7 +546,7 @@ function applyPhaseSampling(
   let firstUnconfirmed = Infinity;
   for (const frequency of frequencies) {
     if (2 * Math.PI * frequency * currentStep > Math.PI / 2) firstUnderSampled = Math.min(firstUnderSampled, frequency);
-    if (frequency <= MTF_CONVERGENCE_BAND_LPMM && 2 * Math.PI * frequency * previousStep > Math.PI / 2)
+    if (frequency <= MTF_CONVERGENCE_BAND_LPMM && 2 * Math.PI * frequency * previousStep > previousLimit)
       firstUnconfirmed = Math.min(firstUnconfirmed, frequency);
   }
   const first = Math.min(firstUnderSampled, firstUnconfirmed);
@@ -624,11 +628,21 @@ function* refineMtfFieldSteps(
     if (outcome.maxLandingStepMm !== undefined) {
       const { field } = outcome;
       const stable = field.status === "converged";
-      applyPhaseSampling(field, frequencies, outcome.maxLandingStepMm, previousLandingStep);
+      const tilted = field.sensorHeightMm !== undefined;
+      // A doubled grid halves the landing step. On a tilted sensor the coarser grid only has to stay
+      // below one sample per half cycle, where its agreement with the finer grid cannot be an alias.
+      // A quarter cycle there would demand an eighth on the reported grid and two more doublings.
+      applyPhaseSampling(
+        field,
+        frequencies,
+        outcome.maxLandingStepMm,
+        previousLandingStep,
+        tilted ? Math.PI : undefined,
+      );
       // Only a complete, adjacent pair on the last tilted grid can certify a partial band.
       // Retain the full-band failure and the phase cutoff for diagnostics and exports.
       if (
-        field.sensorHeightMm !== undefined &&
+        tilted &&
         size === ladder.at(-1) &&
         adjacent &&
         !sparseBand &&

@@ -14,21 +14,28 @@ import {
   prepareMtfFieldLaunch,
   type MtfFieldLaunch,
 } from "./mtfTracing.js";
+import { mtfFiniteObjectPoint } from "./mtfConjugates.js";
 import { mtfSensorLanding, type MtfSensorPlane } from "./mtfTiltPlane.js";
 
 /**
- * Conjugate the entire image plane using the first-to-last vertex matrix.
- * Write the image transfer as t = t0 - tan(tilt)*y'. Eliminate y' from the Gaussian
- * imaging condition B + d*t = (A + c*t)*z and y' = (A + c*t)*y. The result is linear
- * in object coordinates y,z from the first vertex even at an infinite axial conjugate.
+ * Target plane through the chart's own axial object, so the lens-axis field matches the untilted chart
+ * in every focus mode. A sensor-parallel target keeps the camera's orientation there. The Scheimpflug
+ * target takes its orientation from the first-to-last vertex matrix: write the image transfer as
+ * t = t0 - tan(tilt)*y', with t0 the paraxial image of the axial object, and eliminate y' from the
+ * Gaussian imaging condition B + d*t = (A + c*t)*z and y' = (A + c*t)*y. The result is linear in
+ * object coordinates y,z from the first vertex. At an infinite axial conjugate it is parallel to the
+ * lens axis at f/tan(tilt).
  */
 export function mtfObjectPlane(state: PreparedGeometry, support: MtfSupport, plane: MtfSensorPlane): MtfTargetPlane {
   const { mode, pivotOffsetMm } = support.tilt!;
   const first = state.z[0] - state.imgZ;
+  const source = support.conjugate;
+  const object = source ? mtfFiniteObjectPoint(state, source, 0) : undefined;
+  if (object === null) return { kind: "unavailable" };
   if (mode === "sensor-parallel") {
-    const source = support.conjugate;
-    if (!source) return { kind: "infinity" };
-    const distanceMm = source.objectDistanceMm - (source.distanceReference === "first-surface" ? first : 0);
+    if (!object) return { kind: "infinity" };
+    // Camera depth of the lens-axis object point after rotation about the pivot.
+    const distanceMm = -(pivotOffsetMm + plane.cos * (object[2] - state.imgZ - pivotOffsetMm));
     return { kind: "plane", normalY: 0, normalZ: 1, distanceMm, angleDeg: 0 };
   }
   const index = mtfIndexResolver(state, support, support.spectralLines[0].wavelengthNm);
@@ -40,10 +47,13 @@ export function mtfObjectPlane(state: PreparedGeometry, support: MtfSupport, pla
   const { A, B, C, D, imageIndex } = matrix;
   const c = C / imageIndex;
   const d = D / imageIndex;
-  const { sin, cos, axisZ } = plane;
-  const t0 = axisZ - state.surfaces.at(-1)!.z;
+  const { sin, cos } = plane;
+  // The sensor's own refocus is common to every height, as it is without tilt.
+  const objectZ = object ? object[2] - state.z[0] : null;
+  const t0 = objectZ === null ? -A / c : (A * objectZ - B) / (d - c * objectZ);
+  if (!Number.isFinite(t0)) return { kind: "unavailable" };
   const ny = (sin / cos) * (A * d - B * c);
-  const nz = A + c * t0;
+  const nz = objectZ === null ? 0 : A + c * t0;
   const norm = Math.hypot(ny, nz);
   if (!(norm > 1e-14) || !Number.isFinite(norm)) return { kind: "unavailable" };
   // Express the plane relative to the authored sensor center in camera coordinates.

@@ -135,14 +135,19 @@ The worker rebuilds the shift from the job and separates cache entries by shift 
 
 **Tilted MTF.** Geometric scans with tilt use the same signed centerline, with an optional shift.
 `mtfTiltPlane.ts` intersects the moved lens axis and each transmitted ray with one fixed sensor plane.
-Axial focus sets one common translation along the sensor normal. `mtfTilt.ts` resolves a sensor-parallel
-subject at the documented distance or infinity, or conjugates the sensor through the reference-wavelength
-system matrix to predict the Scheimpflug plane. At each sensor height the incoming chief through the
+Axial focus sets one common translation along the sensor normal. Both targets in `mtfTilt.ts` pass through
+the chart's own axial object, so the field on the lens axis matches the untilted chart in every focus mode.
+A sensor-parallel subject keeps the camera's orientation at that point, or stays at infinity. The Scheimpflug
+target takes its orientation from the reference-wavelength system matrix at the paraxial image of that point.
+Never conjugate the refocused sensor itself: real-ray best focus is not the paraxial image. With the axial
+object at infinity the Scheimpflug target is parallel to the lens axis at f / tan(tilt) and its infinity
+boundary lies on the lens axis. At each sensor height the incoming chief through the
 real stop fixes one point or direction for all wavelengths. A virtual subject leaves a gap. The chart traces
 one collimated chief parallel to the target to find the boundary at infinity. When this boundary falls
 inside the frame, the scan keeps the requested samples and bisects the widest real interval until it has
-at least five positions. On the final pair of adjacent grids, a stable tilted field that fails the phase
-check only at higher frequencies can still report its verified lower band. The worker keeps
+at least five positions. The tilted phase check asks a quarter cycle per cell of the reported grid and half
+a cycle of the grid it is compared with. On the final pair of adjacent grids, a stable tilted field that fails
+the phase check only at higher frequencies can still report its verified lower band. The worker keeps
 the full pose and target choice in the cache key. The zero-tilt paths ignore the target preference.
 
 Generalized paths and obstructed sequential stops use an aperture-checked reference for the edge walk and height
