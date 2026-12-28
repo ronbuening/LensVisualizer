@@ -7,6 +7,7 @@
  */
 import type { MtfSweepSample, MtfFieldResult, MtfResult } from "../../../../types/mtf.js";
 import type { Theme } from "../../../../types/theme.js";
+import { msg } from "../../../../i18n/viewerMsg.js";
 import {
   MTF_CHART_FREQUENCIES,
   type MtfChartFrequency,
@@ -69,6 +70,8 @@ export function mtfChartDomain(
     return { min: mtfSweepX(sweepSamples[0]), max: mtfSweepX(sweepSamples.at(-1)!) };
   }
   if (view === "frequency") return { min: 0, max: Math.max(1, ...result.frequenciesPerMm) };
+  const sensor = result.support.shiftedSensor;
+  if (sensor) return { min: -sensor.halfHeightMm, max: sensor.halfHeightMm };
   const reference = result.geometry?.referenceHeightMm;
   return { min: 0, max: reference ?? Math.max(0.01, ...sortedFields(result).map((f) => fieldHeight(f) ?? 0)) };
 }
@@ -102,7 +105,7 @@ export function sortedFields(result: MtfResult): MtfFieldResult[] {
 }
 
 export function fieldHeight(field: MtfFieldResult | undefined): number | null {
-  return field?.imageHeightMm ?? field?.targetImageHeightMm ?? null;
+  return field?.sensorHeightMm ?? field?.imageHeightMm ?? field?.targetImageHeightMm ?? null;
 }
 
 /** A charted value, or null where the field's result is withheld at that frequency. */
@@ -177,9 +180,11 @@ export function frequencySeries(
   return mtfFrequencyFields(fields, selectedField).flatMap((field, slot) => {
     if (!field) return [];
     const name =
-      selectedField === "overview" && slot === 2 && !labelActualField
-        ? "Edge"
-        : mtfFrequencyFieldLabel(field.fieldFraction, selectedField === "overview");
+      result.support.shiftedSensor && selectedField === "overview"
+        ? [msg("mtf.top"), msg("charts.center"), msg("mtf.bottom")][slot]
+        : selectedField === "overview" && slot === 2 && !labelActualField
+          ? msg("mtf.edge")
+          : mtfFrequencyFieldLabel(field.fieldFraction, selectedField === "overview");
     const value = (axis: "sagittal" | "tangential", i: number) =>
       limit
         ? mtfLimitValue(field, axis, i, result.frequenciesPerMm[i], diagnostic)
@@ -193,7 +198,8 @@ export function frequencySeries(
         const y = value(axis, i);
         return keep && y !== null ? { x, y } : null;
       });
-    const height = field.imageHeightMm !== null ? ` · ${field.imageHeightMm.toFixed(1)} mm` : "";
+    const mm = field.sensorHeightMm ?? field.imageHeightMm;
+    const height = mm !== null ? ` · ${mm.toFixed(1)} mm` : "";
     return [
       {
         key: labelActualField ? String(field.fieldFraction) : name,
@@ -221,6 +227,12 @@ export function sweepSeries(
   diagnostic: boolean,
   limit: boolean,
 ): MtfSeries[] {
+  const fieldName = (fraction: number) => {
+    if (fraction === 0) return msg("charts.center");
+    if (fraction === 1 && samples.some((sample) => sample.edgeOverview)) return msg("mtf.edgeEachStation");
+    const percent = `${(fraction * 100).toFixed(0)} %`;
+    return samples.some((sample) => sample.stationFieldReference) ? msg("mtf.shareOfStation", { percent }) : percent;
+  };
   return MTF_CHART_FREQUENCIES.flatMap((frequency, slot) => {
     if (!frequencies.includes(frequency)) return [];
     return fields.map((fraction, fieldSlot) => {
@@ -242,7 +254,7 @@ export function sweepSeries(
         curve.map((y, i) => (y === null ? null : { x: mtfSweepX(samples[i]), y }));
       return {
         key: `${frequency}/${fraction}`,
-        label: `${frequency} lp/mm · ${fraction === 0 ? "Center" : fraction === 1 && samples.some((s) => s.edgeOverview) ? "Edge (each station)" : `${(fraction * 100).toFixed(0)} %${samples.some((s) => s.stationFieldReference) ? " of each station's modeled field" : ""}`}`,
+        label: `${frequency} lp/mm · ${fieldName(fraction)}`,
         color: t.chartSeries[slot],
         marker: MARKERS[fieldSlot % MARKERS.length],
         sampleFields,

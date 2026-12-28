@@ -616,6 +616,7 @@ describe("the V1 conversion direction", () => {
       "gapAfterMm",
       "sd",
       "source",
+      "identity",
     ]);
     expect(Object.keys(v1.aberrationControl)).toEqual([
       "label",

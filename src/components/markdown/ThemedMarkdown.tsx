@@ -28,7 +28,7 @@ import SpherochromatismDiagram from "../diagram/sphericalAberration/Spherochroma
 import LensBendingDiagram from "../diagram/sphericalAberration/LensBendingDiagram.js";
 import DesignGoalsDiagram from "../diagram/sphericalAberration/DesignGoalsDiagram.js";
 import type { Theme } from "../../types/theme.js";
-import { SITE_URL, canonicalPagePath, normalizeSitePageUrl } from "../../utils/seo/siteUrls.js";
+import { SITE_URL, canonicalPagePath, localizedPagePath, normalizeSitePageUrl } from "../../utils/seo/siteUrls.js";
 
 type MarkdownVariant = "article" | "description";
 
@@ -126,7 +126,7 @@ export default function ThemedMarkdown({
           return (
             <a
               id={id}
-              href={normalizeSitePageUrl(canonicalPagePath(href))}
+              href={normalizeSitePageUrl(localizedPagePath(href))}
               target="_blank"
               rel="noopener"
               style={linkStyle}

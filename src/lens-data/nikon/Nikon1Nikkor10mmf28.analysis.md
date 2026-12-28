@@ -81,7 +81,7 @@ L22 introduces useful converging power in a compact axial space, but its high di
 
 ### Aperture Stop Region — FS1, S, FS2
 
-The aperture stop is located between L22 and the rear cemented doublet. In the patent table, surface 7 is the first flare-cut stop, surface 8 is the aperture stop, and surface 9 is the second flare-cut stop. These mechanical flare stops are retained in the axial spacing but are not separate refracting surfaces in the data file. The optical aperture stop is represented as `STO`.
+The aperture stop is located between L22 and the rear cemented doublet. In the patent table, surface 7 is the first flare-cut stop, surface 8 is the aperture stop, and surface 9 is the second flare-cut stop. The model carries both flare stops at their tabulated distances. The patent prints no diameter for them, but its coma curves end where they cut the beam, which gives radii of 2.31 mm for FS1 and 2.34 mm for FS2. The optical aperture stop is represented as `STO`.
 
 The physical stop semi-diameter inferred from the patent design f-number is approximately 2.230 mm. This is obtained by tracing the stop-to-entrance-pupil magnification through the front optics and enforcing the patent's $F_{NO} = 2.92$. The production lens uses a seven-blade diaphragm and an f/2.8 to f/11 aperture range.
 
@@ -204,7 +204,7 @@ Conditions (1), (2), and (4) describe the unusual power split: G1 is very weak a
 
 Patent surfaces 15–20 form the sensor/filter stack: three plane plates of nd = 1.51633, νd = 64.14 (0.50, 1.59, and 0.70 mm thick, separated by 1.11 and 0.30 mm of air, with $d_{20} = 0.6644$ mm to the image). The data file stores them in `rearPlates`, so every analysis traces them, but they are not drawn. The last surface gap is the patent's physical $d_{14}$ (10.5166 mm at infinity, 10.7439 mm at 0.50 m), and the stored physical track is the patent's 37.9644 mm. The air-equivalent BFD of 14.4310 mm remains the paraxial equivalent of that stack.
 
-The flare-cut stops are non-refracting mechanical apertures. Their axial spaces are retained in the prescription, but the data file models only the single optical aperture stop at the patent's surface 8 position.
+The flare-cut stops are non-refracting mechanical apertures. The data file models them as fixed circular openings, sized from the patent's coma curves, on either side of the optical aperture stop at the patent's surface 8 position. Surface 10 carries the flat land that Fig. 1 draws around its concave curve, which leaves room for FS2.
 
 The patent does not publish semi-diameters. The delivered semi-diameters were estimated from entrance-pupil geometry, full-field ray envelopes, the patent figure proportions, edge-thickness limits, cross-gap sag intrusion, and the steep-surface renderer rim constraints. Surface 4A is the limiting surface; its delivered semi-diameter is deliberately conservative.
 

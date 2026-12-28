@@ -4,7 +4,12 @@
  * Cloudflare Pages serves `route/index.html` at `/route/`, so every page URL
  * exposed to crawlers must use a trailing slash. Static files keep their
  * filename form, and query/hash state is preserved after the normalized path.
+ *
+ * Absolute URLs name the page in the current language. Router paths carry no language: the basename adds it.
  */
+
+import { DEFAULT_LOCALE, localeOfPath, localePrefix } from "../../i18n/locales.js";
+import { LOCALE } from "../../i18n/pageLocale.js";
 
 export const SITE_URL = "https://surfaceandstop.com";
 
@@ -52,16 +57,24 @@ export function canonicalPagePath(value: string): string {
   return `${pathname}/${suffix}`;
 }
 
+/** A same-site page path in this page's language, for a plain `<a>`: the router does not add its basename there. */
+export function localizedPagePath(path: string): string {
+  const canonical = canonicalPagePath(path);
+  const pathname = canonical.split(/[?#]/, 1)[0];
+  const isPage = canonical.startsWith("/") && !canonical.startsWith("//") && !hasStaticFileExtension(pathname);
+  return isPage && localeOfPath(pathname) === DEFAULT_LOCALE ? `${localePrefix(LOCALE)}${canonical}` : canonical;
+}
+
 /** Build an absolute canonical URL for a prerendered page route. */
 export function canonicalPageUrl(path: string): string {
-  return `${SITE_URL}${canonicalPagePath(path)}`;
+  return `${SITE_URL}${localizedPagePath(path)}`;
 }
 
 /** Normalize an absolute same-site page URL while leaving external URLs unchanged. */
 export function normalizeSitePageUrl(url: string): string {
-  if (url === SITE_URL) return `${SITE_URL}/`;
+  if (url === SITE_URL) return canonicalPageUrl("/");
   if (!url.startsWith(`${SITE_URL}/`)) return url;
-  return `${SITE_URL}${canonicalPagePath(url.slice(SITE_URL.length))}`;
+  return canonicalPageUrl(url.slice(SITE_URL.length));
 }
 
 /** The element id a location hash points at: the fragment without `#`, percent-decoded when the escapes are valid. */

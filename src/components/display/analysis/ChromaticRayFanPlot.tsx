@@ -4,6 +4,7 @@ import type { Theme } from "../../../types/theme.js";
 import { SvgChartFrame, ChartLegend } from "./charts/SvgChartFrame.js";
 import { createPlotArea, gapPath, linearScale, niceTicks, symmetricDomain } from "./charts/chartMath.js";
 import { chromaticChannelColor } from "./chromaticChartUtils.js";
+import { msg } from "../../../i18n/viewerMsg.js";
 
 type FanResult = AnalysisResult<"computeChromaticRayFanAnalysis">;
 
@@ -12,6 +13,17 @@ interface ChromaticRayFanPlotProps {
   axis: "onAxis" | "offAxis";
   t: Theme;
 }
+
+type RayStatus = NonNullable<FanResult["samples"]>["onAxis"][number]["status"];
+
+const RAY_STATUS: Record<RayStatus, string> = {
+  transmitted: msg("chromatic.ray.transmitted"),
+  obstructed: msg("chromatic.ray.obstructed"),
+  "off-path": msg("chromatic.ray.offPath"),
+  vignetted: msg("chromatic.ray.vignetted"),
+  failed: msg("chromatic.ray.failed"),
+  unaimed: msg("chromatic.ray.unaimed"),
+};
 
 export default function ChromaticRayFanPlot({ result, axis, t }: ChromaticRayFanPlotProps) {
   const samples = result.samples?.[axis];
@@ -31,7 +43,7 @@ export default function ChromaticRayFanPlot({ result, axis, t }: ChromaticRayFan
   const { margin, plotW, plotH } = area;
   const xScale = linearScale(-1, 1, margin.left, margin.left + plotW);
   const yScale = linearScale(yMin, yMax, margin.top + plotH, margin.top);
-  const label = axis === "onAxis" ? "On-axis chromatic ray fan" : "Off-axis chromatic ray fan";
+  const label = axis === "onAxis" ? msg("chromatic.fans.onAxisLabel") : msg("chromatic.fans.offAxisLabel");
 
   return (
     <div role="img" aria-label={label}>
@@ -46,8 +58,14 @@ export default function ChromaticRayFanPlot({ result, axis, t }: ChromaticRayFan
         yTickLabel={(height) =>
           offAxis && reference === null ? String(Number(height.toPrecision(8))) : height.toPrecision(2)
         }
-        xLabel="Stop radius"
-        yLabel={offAxis ? (reference === null ? "Image height (µm)" : "Image displacement (µm)") : "Image height (mm)"}
+        xLabel={msg("chromatic.fans.xAxis")}
+        yLabel={
+          offAxis
+            ? reference === null
+              ? msg("chromatic.fans.heightUm")
+              : msg("chromatic.fans.displacement")
+            : msg("chromatic.fans.heightMm")
+        }
       >
         {result.channels.map((channel, index) => {
           const rays = samples.filter((sample) => sample.channel === channel).sort((a, b) => a.fraction - b.fraction);
@@ -71,7 +89,13 @@ export default function ChromaticRayFanPlot({ result, axis, t }: ChromaticRayFan
                     fill={color}
                     r={1.6}
                   >
-                    <title>{`${channel} at ${(ray.fraction * 100).toFixed(1)}%: ${ray.status}`}</title>
+                    <title>
+                      {msg("chromatic.fans.ray", {
+                        channel,
+                        fraction: (ray.fraction * 100).toFixed(1),
+                        status: RAY_STATUS[ray.status],
+                      })}
+                    </title>
                   </circle>
                 );
               })}

@@ -179,3 +179,9 @@ Directly inspected `JP_S4871634_A.pdf` PDF pages3–4, the explicitly named sphe
 No geometry change: Figure1 belongs to the separate aspheric embodiment. The selected spherical reference differs in its front/rear radii and thick positive components, and has no separately identified section figure. This prevents a new exact-embodiment claim for additional concave cuts or flat lands. Existing source/ray-constrained SDs, required physical1.2mm filter/gaps, and inherited70°/.95geometry settings are retained, with no further tolerance change. Front meniscus taper is not converted into a guessed flat land from a different embodiment.
 
 Current runtime iris is3.265408mm from the existingF5.6 rule; stale public prose describing an older3.326994mm exact calibration is updated. The one static source prescription has no quantitative finite motion. Surface/canonical/inferred-cut, image-circle/full-format corner and iris-limitedf5.6 checks pass. Nine actual SVG samples are finite/zero trim and viewed; they repeat the same static geometry rather than validate a finite focus law. Shared glass suites pass3files/94tests.
+
+## 2026-12-24 — L7 glass label
+
+- Printed pair: 1.548 / 45.9. Label is now SCHOTT LLF1 (1.54814 / 45.75; Δnd +0.00014, Δνd −0.15). The previous row, HIKARI J-LLF1, has the same index and missed by Δνd −0.39.
+- Axial colour at the paraxial focus: F from d −0.010 → −0.006 mm, g 0.085 → 0.095 mm, C 0.045 → 0.044 mm.
+- The patent's Figure 2 draws spherical aberration for one line only, and it belongs to the aspheric embodiment, so there is no figure to check the curve against. The label is a catalog equivalent; the production supplier stays unresolved.

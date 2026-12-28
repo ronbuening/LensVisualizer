@@ -269,8 +269,16 @@ const LENS_DATA = {
       glass: "J-BK7",
       gapAfterMm: 0.5596,
       source: "JP 2021-189351 A, Example 4 Table 4 surfaces 14–15",
+      identity: {
+        role: "infraredCutFilter",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent places the optical filter FL ahead of the image plane and gives an infrared-cut filter as the example.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Group and doublet annotations ── */
   groups: [

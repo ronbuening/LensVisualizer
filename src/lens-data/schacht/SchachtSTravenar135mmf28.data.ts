@@ -72,7 +72,7 @@ const LENS_DATA = {
       vd: 69.7,
       indexReference: "d",
       focalLengthMm: 133.77975749120597,
-      glass: "521697 — phosphate crown (J-PKH1 compatible dispersion proxy; supplier unconfirmed)",
+      glass: "PK50 — phosphate crown (SCHOTT catalog equivalent; supplier unconfirmed)",
       apd: false,
       role: "Front positive collector; standalone thick-element power is positive.",
       diagramLabel: "L1",

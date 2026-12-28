@@ -34,7 +34,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * IMAGE PLANE: the final spacing is the printed d18 = 17.3 mm against a paraxial back focus of 17.41 mm. This is not
  * a source error. The patent says the image forms in the plane of best setting, and the spherical aberration is
  * undercorrected: real d-line rays at pupil zones 0.5–0.85 cross the axis 17.28–17.32 mm behind the last surface.
- * The printed 17.3 mm is that best-focus plane and is kept.
+ * The printed 17.3 mm is that best-focus plane and is kept (LENS_DATA_SPEC Image-Plane Consistency): paraxial offset
+ * +0.110 mm (93.3 depths); real-ray axial best focus +0.024 mm, inside the ±0.05 mm of the printed decimal.
  *
  * FOCUS: the patent prints only the infinity state, so no focus movement is modeled; closeFocusM = 1e15 marks focus
  * as not modeled and is not a minimum focus distance. KMZ lists 0.8 m for the production lens

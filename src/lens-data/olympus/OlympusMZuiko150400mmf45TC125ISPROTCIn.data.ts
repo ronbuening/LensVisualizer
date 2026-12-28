@@ -3373,9 +3373,17 @@ const LENS_DATA = {
       "vd": 64.14,
       "glass": "S-BSL7 (OHARA catalog equivalent; production supplier unspecified)",
       "gapAfterMm": 2.045,
-      "source": "JP2021096331A Numerical Example6, surfaces48-49; physical camera-side plate traced, not drawn."
+      "source": "JP2021096331A Numerical Example6, surfaces48-49; physical camera-side plate traced, not drawn.",
+      "identity": {
+        "role": "coverGlass",
+        "owner": "camera",
+        "basis": "inferred",
+        "evidence":
+          "The patent labels the plate C, as this maker labels a cover glass, and speaks of an infrared-absorbing filter near the image plane. It stands 2.045 mm ahead of the image, inside the camera body.",
+      },
     }
   ],
+  "sensorStack": { "source": "assembly", "plates": 1 },
   "groups": [
     {
       "text": "G1 (+) Fixed",

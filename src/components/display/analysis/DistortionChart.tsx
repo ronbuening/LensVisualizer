@@ -17,6 +17,7 @@ import {
   symmetricDomain,
 } from "./charts/chartMath.js";
 import { AnalysisEmptyState } from "./analysisUi.js";
+import { msg } from "../../../i18n/viewerMsg.js";
 
 interface DistortionChartProps {
   samples: DistortionSample[];
@@ -34,7 +35,7 @@ export default function DistortionChart({
   height = 220,
 }: DistortionChartProps) {
   if (samples.length < 2) {
-    return <AnalysisEmptyState t={t}>Not enough data to plot distortion curve.</AnalysisEmptyState>;
+    return <AnalysisEmptyState t={t}>{msg("distortion.chart.noData")}</AnalysisEmptyState>;
   }
 
   const area = createPlotArea(width, height);
@@ -61,7 +62,8 @@ export default function DistortionChart({
 
   /* ── Edge distortion annotation ── */
   const edgeSample = samples[samples.length - 1];
-  const edgeLabel = `${partial ? "Last traced: " : ""}${edgeSample.distortionPercent >= 0 ? "+" : ""}${edgeSample.distortionPercent.toFixed(2)}%`;
+  const edgeValue = `${edgeSample.distortionPercent >= 0 ? "+" : ""}${edgeSample.distortionPercent.toFixed(2)}%`;
+  const edgeLabel = partial ? msg("distortion.chart.lastTraced", { value: edgeValue }) : edgeValue;
   const isProjectionResidual =
     edgeSample.referenceKind === "fisheye-equidistant" || edgeSample.referenceKind === "fisheye-equisolid";
 
@@ -71,12 +73,12 @@ export default function DistortionChart({
   const dominantDirection =
     edgeSample.distortionPercent > 0.01
       ? isProjectionResidual
-        ? "outward residual"
-        : "pincushion"
+        ? msg("distortion.outward")
+        : msg("distortion.pincushion")
       : edgeSample.distortionPercent < -0.01
         ? isProjectionResidual
-          ? "inward residual"
-          : "barrel"
+          ? msg("distortion.inward")
+          : msg("distortion.barrel")
         : "";
 
   /* ── Y-axis tick values ── */
@@ -95,9 +97,15 @@ export default function DistortionChart({
       yScale={yScale}
       xTickLabel={(tick) => `${tick.toFixed(0)}%`}
       yTickLabel={formatSignedCompactTick}
-      xLabel="Image height (% of edge)"
-      yLabel={isProjectionResidual ? "Residual (%)" : "Distortion (%)"}
-      referenceLines={[{ value: 0, label: isProjectionResidual ? "No residual" : "No distortion", opacity: 0.6 }]}
+      xLabel={msg("distortion.chart.xAxis")}
+      yLabel={isProjectionResidual ? msg("distortion.chart.yAxisResidual") : msg("distortion.chart.yAxis")}
+      referenceLines={[
+        {
+          value: 0,
+          label: isProjectionResidual ? msg("distortion.chart.zeroResidual") : msg("distortion.chart.zero"),
+          opacity: 0.6,
+        },
+      ]}
     >
       {/* ── Curve ── */}
       <path d={pathD} fill="none" stroke={t.sliderAccent} strokeWidth={1.5} strokeLinejoin="round" />

@@ -56,3 +56,8 @@ Patent: US 10,545,321 B2, Example 4, Figure 13
 | 2 / 1 | `focus.conjugates` | No entry | 2320.84 mm, `first-surface` | D(0) = 2320.84 (mm); Embodiment 4, Table 12, f = 582.5200 column; D(0)/D(29)/D(36) rows; PDF p. 31. Paraxial image minus authored plane +0.245571887 mm (+3.815815 diffraction depths); other reference +258.070552 depths; `consistent`, reference discriminated. Basis: patent-defined. |
 
 “the distance D (0) from the front surface of the first lens piece to the object.”
+
+## 2026-12-22 — S36, retain
+
+US 10,545,321 B2, Example 4. S36 is a zero-power reference. At the tested S35 vertex no finite-radius air
+crossing was found. Other missing row numbers include bonded contacts, which cannot accept an air diaphragm.

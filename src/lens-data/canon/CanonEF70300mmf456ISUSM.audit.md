@@ -29,3 +29,11 @@ The full65 × 21 grid has1,365 evaluations,200,655 aimed rays,66,885 axial passe
 Separate65-position aperture/first-order census: maximum+11.0816% aperture drift and+11.647874 mm Gaussian defocus at z=.796875;28/65 above 3%. The 62 interpolated positions are illustrative; printed source stations and their checks remain separate. Exact source 16.65°/4.25° chiefs clear at 20.710075/22.318335 mm (95.73%/103.17% format). Format-corner solves remain clear. No R/d or cam is tuned to align a drawing or remove interpolation drift.
 
 Older September2026/live-diagram records are preserved at their actual historical dates in the analysis. The source/data aperture correction and this new original inspection do not redate that coverage. Qualified production correlation and inferred apertures, D26, focus/IS limits remain explicit.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP_2007003600_A.pdf`, Numerical Example 1, PDF page 12.
+- The source tabulates all three infinity states. The focal lengths match (72.4 / 134.99 / 290 mm).
+- The zoom gaps after S5, S10, the stop, S18 and S23 match the print at every station.
+- The gap after S26 is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

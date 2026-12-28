@@ -5,7 +5,7 @@
 import { canonicalLensFromRuntime } from "../../optics/buildLens.js";
 import type { CanonicalLens, IngestedPrescription } from "../../optics/buildLens.js";
 import type { RuntimeLens } from "../../types/optics.js";
-import type { MtfOptions, MtfRequestOptions, MtfResult } from "../../types/mtf.js";
+import type { MtfErrorCode, MtfOptions, MtfRequestOptions, MtfResult } from "../../types/mtf.js";
 import type { computeMtfSteps } from "../../optics/mtf.js";
 import type { AnalysisRequest } from "../../optics/analysis.js";
 
@@ -20,6 +20,7 @@ export function mtfJobForRequest(request: AnalysisRequest, options: MtfRequestOp
     focusT: request.preparedGeometry.focusT,
     zoomT: request.preparedGeometry.zoomT,
     aberrationT: request.preparedGeometry.aberrationT,
+    ...(request.pose?.active && request.pose.movement.tiltDeg === 0 ? { shiftMm: request.pose.movement.shiftMm } : {}),
     options: {
       ...options,
       pupilSemiDiameterMm: request.aperture.entrancePupilSemiDiameterMm,
@@ -33,6 +34,8 @@ export interface MtfJob {
   focusT: number;
   zoomT: number;
   aberrationT: number;
+  /** Pure transverse translation, serialized separately from the immutable optical state. */
+  shiftMm?: number;
   options: MtfOptions;
   /** Restrict a zoom station's fields after its modeled edge is known on the worker. */
   sweep?: { candidates: readonly number[]; field: "overview" | number };
@@ -235,8 +238,7 @@ export class MtfWorkerClient {
           if (!this.worker) {
             this.worker = this.createWorker();
             this.worker.onmessage = ({ data }) => this.receive(data);
-            this.worker.onerror = () =>
-              this.failed(new Error("MTF background calculation failed. Try again or reduce sampling."));
+            this.worker.onerror = () => this.failed(new Error("worker-failed" satisfies MtfErrorCode));
             this.worker.postMessage({ type: "init", input: canonicalLensFromRuntime(this.lens) });
           }
           this.worker.postMessage({ type: "compute", id, job });

@@ -77,7 +77,7 @@ const LENS_DATA = {
       indexReference: "e",
       focalLengthMm: 56.7,
       glass:
-        "N-LAF21 (Schott; LaFN21-class lanthanum flint, e-line coordinate proxy ne 1.79195 / νe 47.25; supplier unconfirmed)",
+        "LAFN21 (Schott catalog equivalent; lanthanum flint, e-line coordinates ne 1.79226 / νe 47.23; supplier unconfirmed)",
       apd: false,
       role: "Front collector. High-index meniscus concave toward diaphragm; |r₁| = |r₁₁| symmetry pair.",
     },

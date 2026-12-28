@@ -35,6 +35,7 @@ import {
   formatFieldMapValue,
 } from "./fieldMapMetrics.js";
 import type { FieldMapLayer } from "./useFieldMapLayers.js";
+import { msg } from "../../../../i18n/viewerMsg.js";
 
 /** The point being read: where it is about the optical axis, and whether it stays when the pointer leaves. */
 export interface FieldMapProbe {
@@ -236,6 +237,16 @@ export default function FieldMapSvg({
       )
     : 0;
 
+  // The optical axis can lie beyond the sensor. Start at the point where the keyboard ray enters the frame.
+  const startMm = frame.rect
+    ? reachMm *
+      Math.max(
+        0,
+        (Math.abs(frame.axis.xMm) - widthMm / 2) / (Math.abs(frame.axis.xMm) + widthMm / 2),
+        (Math.abs(frame.axis.yMm) - heightMm / 2) / (Math.abs(frame.axis.yMm) + heightMm / 2),
+      )
+    : 0;
+
   const probeAt = (event: PointerEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.querySelector("svg")?.getBoundingClientRect();
     if (!rect || !(rect.width > 0)) return null;
@@ -262,15 +273,15 @@ export default function FieldMapSvg({
     const step = ({ ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 } as Record<string, number>)[event.key];
     if (!step) return;
     event.preventDefault();
-    const next = (probe?.radiusMm ?? 0) + (step * reachMm) / PROBE_STEPS;
-    onProbe({ radiusMm: Math.min(reachMm, Math.max(0, next)), angleRad: keyboardAngle, pinned: true });
+    const next = (probe?.radiusMm ?? startMm) + (step * (reachMm - startMm)) / PROBE_STEPS;
+    onProbe({ radiusMm: Math.min(reachMm, Math.max(startMm, next)), angleRad: keyboardAngle, pinned: true });
   };
 
   return (
     <div
       tabIndex={0}
       role="group"
-      aria-label={`${ariaLabel}. Arrow keys move the readout outward from the optical axis.`}
+      aria-label={msg("fieldMap.labelKeys", { label: ariaLabel })}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerLeave={() => (probe?.pinned ? undefined : onProbe(null))}
@@ -425,12 +436,19 @@ export default function FieldMapSvg({
           }}
         >
           <div style={{ color: t.muted, fontSize: 10 }}>
-            {`${probe.radiusMm.toFixed(1)} mm from axis${typeof probeAngleDeg === "number" ? ` · ${probeAngleDeg.toFixed(1)}°` : ""}`}
+            {typeof probeAngleDeg === "number"
+              ? msg("fieldMap.read.distanceAngle", {
+                  distance: probe.radiusMm.toFixed(1),
+                  angle: probeAngleDeg.toFixed(1),
+                })
+              : msg("fieldMap.read.distance", { distance: probe.radiusMm.toFixed(1) })}
           </div>
           {readings.map(({ layer, reading }) => (
             <div key={layer.metric.id}>
               <span style={{ color: t.muted }}>{`${layer.label}: `}</span>
-              <strong>{reading ? formatFieldMapValue(layer.metric, reading.value, true) : "no sample"}</strong>
+              <strong>
+                {reading ? formatFieldMapValue(layer.metric, reading.value, true) : msg("fieldMap.read.noSample")}
+              </strong>
             </div>
           ))}
         </div>

@@ -14,6 +14,8 @@ import type { BreathingSample } from "../../../optics/analysis.js";
 import usePreparedAnalysisState from "./usePreparedAnalysisState.js";
 import type { RuntimeLens } from "../../../types/optics.js";
 import type { Theme } from "../../../types/theme.js";
+import { msg } from "../../../i18n/viewerMsg.js";
+import { analysisReasonText } from "./analysisReasonText.js";
 
 interface FocusBreathingTabProps {
   L: RuntimeLens;
@@ -65,7 +67,7 @@ function FocusBreathingChart({
   const yTicks = generateTicks(yMin, yMax);
   const xTicks = [
     { focusT: 0, label: finiteOnly ? samples[0].distanceLabel : "∞" },
-    { focusT: 0.5, label: "mid" },
+    { focusT: 0.5, label: msg("distortion.breathing.middle") },
     { focusT: 1, label: samples[samples.length - 1].distanceLabel },
   ];
 
@@ -196,7 +198,7 @@ function FocusBreathingChart({
         fontFamily="inherit"
         letterSpacing="0.05em"
       >
-        Focus position
+        {msg("distortion.breathing.xAxis")}
       </text>
       <text
         x={10}
@@ -208,7 +210,7 @@ function FocusBreathingChart({
         letterSpacing="0.05em"
         transform={`rotate(-90, 10, ${MARGIN.top + plotH / 2})`}
       >
-        EFL change (%)
+        {msg("distortion.breathing.yAxis")}
       </text>
     </svg>
   );
@@ -237,20 +239,24 @@ export default function FocusBreathingTab({ L, t, focusT, zoomT, dynamicEFL }: F
   );
   const fixedFocus = isFixedFocus(L);
   const { data: samples } = useAnalysisJob("computeFocusBreathingSeries", fixedFocus ? undefined : request);
-  if (fixedFocus) return <AnalysisEmptyState t={t}>Fixed focus: no breathing to plot</AnalysisEmptyState>;
+  if (fixedFocus) return <AnalysisEmptyState t={t}>{msg("distortion.breathing.fixed")}</AnalysisEmptyState>;
   if (!samples) return <AnalysisPending t={t} />;
   const foldedBreathing = L.isFoldedOptics ? foldedBreathingAtState(preparedState) : null;
   if ("reason" in samples || (foldedBreathing && "reason" in foldedBreathing)) {
-    const note =
+    const reason =
       "reason" in samples
         ? samples.reason
         : foldedBreathing && "reason" in foldedBreathing
           ? foldedBreathing.reason
           : null;
+    const note = reason && analysisReasonText(reason);
     return (
       <AnalysisEmptyState t={t}>
         {foldedBreathing && "percent" in foldedBreathing
-          ? `Current breathing: ${foldedBreathing.percent.toFixed(1)}%. ${note}`
+          ? msg("distortion.breathing.currentWith", {
+              percent: foldedBreathing.percent.toFixed(1),
+              reason: note ?? "",
+            })
           : note}
       </AnalysisEmptyState>
     );
@@ -263,20 +269,19 @@ export default function FocusBreathingTab({ L, t, focusT, zoomT, dynamicEFL }: F
   const closeSample = samples[samples.length - 1];
   const breathingLabel =
     Math.abs(currentBreathingPercent) < 0.05
-      ? "negligible"
+      ? msg("charts.negligible")
       : currentBreathingPercent < 0
-        ? "narrower FOV"
-        : "wider FOV";
+        ? msg("charts.narrowerFov")
+        : msg("charts.widerFov");
 
   return (
     <div>
       <div style={{ marginBottom: 8, display: "grid", gap: 4 }}>
         <span style={{ fontSize: 10.5, color: t.muted, transition: "color 0.3s" }}>
-          Focus breathing — intrinsic / lens-local
+          {msg("distortion.breathing.title")}
         </span>
         <span style={{ fontSize: 9, color: t.muted, lineHeight: 1.4, transition: "color 0.3s" }}>
-          Effective focal length shift across the focus range at the current zoom position. Rigid lens tilt and shift do
-          not change this intrinsic curve.
+          {msg("distortion.breathing.intro")}
         </span>
       </div>
       <FocusBreathingChart samples={samples} currentFocusT={focusT} finiteOnly={finiteOnly} t={t} />
@@ -291,7 +296,7 @@ export default function FocusBreathingTab({ L, t, focusT, zoomT, dynamicEFL }: F
       >
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <span style={{ fontSize: 10, color: t.label, letterSpacing: "0.1em", transition: "color 0.3s" }}>
-            CURRENT
+            {msg("distortion.breathing.current")}
           </span>
           <span
             style={{
@@ -305,7 +310,9 @@ export default function FocusBreathingTab({ L, t, focusT, zoomT, dynamicEFL }: F
             {`${currentBreathingPercent >= 0 ? "+" : ""}${currentBreathingPercent.toFixed(1)}%`}
           </span>
           {L.isFoldedOptics ? null : (
-            <span style={{ fontSize: 9, color: t.muted, transition: "color 0.3s" }}>{`(${breathingLabel})`}</span>
+            <span style={{ fontSize: 9, color: t.muted, transition: "color 0.3s" }}>
+              {msg("charts.breathingNoted", { change: breathingLabel })}
+            </span>
           )}
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -323,7 +330,9 @@ export default function FocusBreathingTab({ L, t, focusT, zoomT, dynamicEFL }: F
           </span>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <span style={{ fontSize: 10, color: t.label, letterSpacing: "0.1em", transition: "color 0.3s" }}>FOCUS</span>
+          <span style={{ fontSize: 10, color: t.label, letterSpacing: "0.1em", transition: "color 0.3s" }}>
+            {msg("distortion.breathing.focus")}
+          </span>
           <span
             style={{
               fontSize: 13,
@@ -337,7 +346,9 @@ export default function FocusBreathingTab({ L, t, focusT, zoomT, dynamicEFL }: F
           </span>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <span style={{ fontSize: 10, color: t.label, letterSpacing: "0.1em", transition: "color 0.3s" }}>CLOSE</span>
+          <span style={{ fontSize: 10, color: t.label, letterSpacing: "0.1em", transition: "color 0.3s" }}>
+            {msg("distortion.breathing.close")}
+          </span>
           <span
             style={{
               fontSize: 13,

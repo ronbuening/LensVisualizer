@@ -5,6 +5,7 @@
 
 import type { Theme } from "../../types/theme.js";
 import { topBarBtn, labelStyle } from "../../utils/style/styles.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 interface AboutButtonRowProps {
   theme: Theme;
@@ -27,18 +28,18 @@ export default function AboutButtonRow({
 }: AboutButtonRowProps) {
   return (
     <>
-      {showLabel && <span style={labelStyle(t)}>ABOUT</span>}
+      {showLabel && <span style={labelStyle(t)}>{msg("viewer.about")}</span>}
       <button onClick={onOpenOpticsPrimer} style={topBarBtn(t, isWide)}>
-        Optics
+        {msg("viewer.about.optics")}
       </button>
       <button onClick={onOpenAberrationsPrimer} style={topBarBtn(t, isWide)}>
-        Aberrations
+        {msg("viewer.about.aberrations")}
       </button>
       <button onClick={onOpenAboutSite} style={topBarBtn(t, isWide)}>
-        Site
+        {msg("viewer.about.site")}
       </button>
       <button onClick={onOpenAboutAuthor} style={topBarBtn(t, isWide)}>
-        Author
+        {msg("viewer.about.author")}
       </button>
     </>
   );

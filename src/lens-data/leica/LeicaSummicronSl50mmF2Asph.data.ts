@@ -290,8 +290,16 @@ const LENS_DATA = {
       indexReference: "d",
       gapAfterMm: 1,
       source: "JP2022182997A Numerical Example 1, Table 1A surfaces 20–21; physical gaps retained",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent places a low-pass filter or cover glass CG between the last lens group and the image plane.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1 (+)", fromSurface: "1", toSurface: "13A" },

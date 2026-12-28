@@ -14,6 +14,9 @@ import { strokeForStatus } from "../../optics/mount/style.js";
 
 interface MountDiagramProps {
   doc: MountSvgDoc;
+  /** Accessible name and description, in the page's language; the document's own are for the exported file. */
+  title: string;
+  description: string;
 }
 
 function baseStrokeWidth(viewBox: string): number {
@@ -87,7 +90,7 @@ function renderElement(el: MountSvgElement, index: number, baseWidth: number) {
   );
 }
 
-export default function MountDiagram({ doc }: MountDiagramProps) {
+export default function MountDiagram({ doc, title, description }: MountDiagramProps) {
   const viewBox = doc.viewBox === "unknown" ? "0 0 100 100" : doc.viewBox;
   const baseWidth = baseStrokeWidth(doc.viewBox);
   return (
@@ -98,8 +101,8 @@ export default function MountDiagram({ doc }: MountDiagramProps) {
       width="100%"
       style={{ display: "block", maxHeight: "320px" }}
     >
-      <title id={doc.titleId}>{doc.title}</title>
-      <desc id={doc.descId}>{doc.desc}</desc>
+      <title id={doc.titleId}>{title}</title>
+      <desc id={doc.descId}>{description}</desc>
       {doc.layers.map((layer) => (
         <g key={layer.name} data-layer={layer.name}>
           {layer.elements.map((el, i) => renderElement(el, i, baseWidth))}

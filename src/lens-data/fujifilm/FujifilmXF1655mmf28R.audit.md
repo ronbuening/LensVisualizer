@@ -112,3 +112,10 @@ L41 10.9 and L42/L43 9.9 mm, all within about 15 % of the stored values. No stor
   physical values the analysis already quoted.
 - The derived close-focus gaps and Fujifilm's 0.30 / 0.40 m MFD are unchanged. The gaps were solved on the folded
   track, so the physical object-to-image distance at close focus is about 1 mm longer (about 300.7 / 300.1 / 401.0 mm).
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20160154221A1.pdf`, Example 1, PDF page 15.
+- The source tabulates all three infinity states. The focal lengths match (16.492 / 31.059 / 53.436 mm).
+- The zoom gaps after S5, S12, S23A and S28 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

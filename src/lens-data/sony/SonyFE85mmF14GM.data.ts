@@ -302,6 +302,11 @@ const LENS_DATA = {
   /* ── Aperture configuration ── */
   aperture: { nominalFNumber: 1.45, fStops: [1.45, 2, 2.8, 4, 5.6, 8, 11, 16], blades: 11 },
 
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source draws or implies a plate without tabulating it; the last gap is the calculated focus in air.",
+  },
+
   /* ── Group and doublet annotations ── */
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "8" },

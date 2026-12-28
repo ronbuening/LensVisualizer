@@ -1,13 +1,10 @@
 import type { Theme } from "../../types/theme.js";
 import { withAlpha } from "../../utils/style/styles.js";
-import {
-  CHANGELOG_TYPE_COLORS,
-  CHANGELOG_TYPE_LABELS,
-  changelogEntryId,
-  formatDisplayDate,
-  groupChangelogByDate,
-} from "../../utils/content/changelogHelpers.js";
+import { CHANGELOG_TYPE_COLORS, changelogEntryId, groupChangelogByDate } from "../../utils/content/changelogHelpers.js";
 import type { ChangelogEntry } from "../../utils/content/changelogHelpers.js";
+import { displayDate } from "../../i18n/dates.js";
+import { msg } from "../../i18n/msg.js";
+import { ENGLISH_CONTENT_LANG } from "../../i18n/pageLocale.js";
 
 interface ChangelogListProps {
   theme: Theme;
@@ -32,7 +29,7 @@ export default function ChangelogList({ theme: t, entries, maxHeight = "28rem" }
               marginBottom: "0.4rem",
             }}
           >
-            {formatDisplayDate(date)}
+            {displayDate(date)}
           </div>
 
           {dateEntries.map((entry) => {
@@ -66,9 +63,11 @@ export default function ChangelogList({ theme: t, entries, maxHeight = "28rem" }
                     marginTop: "0.15rem",
                   }}
                 >
-                  {CHANGELOG_TYPE_LABELS[entry.type]}
+                  {msg(`articles.changeType.${entry.type}`)}
                 </span>
-                <span style={{ fontSize: "0.8rem", color: t.body, lineHeight: 1.4 }}>{entry.summary}</span>
+                <span lang={ENGLISH_CONTENT_LANG} style={{ fontSize: "0.8rem", color: t.body, lineHeight: 1.4 }}>
+                  {entry.summary}
+                </span>
               </div>
             );
           })}

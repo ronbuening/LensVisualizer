@@ -261,7 +261,7 @@ describe("page-wide MTF resources", () => {
     const failed = broken.compute(job).catch((error: Error) => error.message);
     const done = next.compute(job);
     port.onerror?.({} as ErrorEvent);
-    expect(await pending).toContain("background calculation failed");
+    expect(await pending).toBe("worker-failed");
     expect(await failed).toBe("constructor failed");
     expect(nextPort.computes()).toHaveLength(1);
     next.dispose();

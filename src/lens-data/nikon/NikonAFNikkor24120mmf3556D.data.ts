@@ -327,9 +327,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 24.7, nominalFNumber: 3.6, label: "24 mm" },
-      { focalLengthMm: 50.0, nominalFNumber: 4.68 },
-      { focalLengthMm: 116.5, nominalFNumber: 5.9, label: "120 mm" },
+      { focalLengthMm: 24.7, nominalFNumber: 3.6, published: true, label: "24 mm" },
+      { focalLengthMm: 50.0, nominalFNumber: 4.68, published: true },
+      { focalLengthMm: 116.5, nominalFNumber: 5.9, published: true, label: "120 mm" },
     ],
     apertureModel: "fixed-iris",
     step: 0.004,

@@ -1,6 +1,7 @@
 import type { FieldCurvatureBundleResult } from "../../../optics/analysis.js";
 import type { Theme } from "../../../types/theme.js";
 import { formatShiftTick, svgPoints } from "./charts/chartMath.js";
+import { msg } from "../../../i18n/viewerMsg.js";
 
 type FieldCurvatureResult = NonNullable<FieldCurvatureBundleResult["fieldCurvature"]>;
 
@@ -52,7 +53,7 @@ export function fieldCurvaturePlotFields(
   };
 }
 
-export const FIELD_CURVATURE_UNAVAILABLE = "Unable to compute usable field-curve diagnostics for this lens state.";
+export const FIELD_CURVATURE_UNAVAILABLE = msg("aberrations.plot.unusable");
 
 /**
  * Describe the sampled endpoint of an annulus-zone curve.
@@ -65,11 +66,10 @@ export function annulusZoneCurveNote(
   reason: FieldCurvatureResult["annulusZoneEndReason"],
 ): string {
   const percent = Number((lastFraction * 100).toFixed(2));
-  if (lastFraction === 1) return "Curves reach 100% of the current half-field with a whole reference pair.";
-  const end = `Last plotted sample at ${percent}% of the current half-field.`;
-  if (reason === "incomplete-reference-pair") return `${end} The reference pair is incomplete at the next sample.`;
-  if (reason === "focus-unavailable") return `${end} The annulus-zone focus cannot be solved at the next sample.`;
-  return end;
+  if (lastFraction === 1) return msg("aberrations.plot.reachesEdge");
+  if (reason === "incomplete-reference-pair") return msg("aberrations.plot.pairIncomplete", { percent });
+  if (reason === "focus-unavailable") return msg("aberrations.plot.zoneUnsolved", { percent });
+  return msg("aberrations.plot.endsAt", { percent });
 }
 
 export default function FieldCurvaturePlot({ result, t, variant = "diagnostic" }: FieldCurvaturePlotProps) {
@@ -111,30 +111,38 @@ export default function FieldCurvaturePlot({ result, t, variant = "diagnostic" }
       )
     : null;
   const annular = variant === "annulus-zone";
-  const zeroLabel = annular ? "Axial zone datum" : curved ? "Image surface" : "Current image plane";
-  const shiftAxisLabel = annular
-    ? "Annulus-zone focus shift (mm)"
+  const zeroLabel = annular
+    ? msg("charts.axialZoneDatum")
     : curved
-      ? "Focus shift from image surface (mm)"
-      : "Focus shift from image plane (mm)";
-  const focusReference = curvedFields.some((field) => (field.imageSurfaceSagMm ?? 0) !== 0)
-    ? "image surface"
-    : "image plane";
+      ? msg("charts.imageSurface")
+      : msg("charts.currentImagePlane");
+  const shiftAxisLabel = annular
+    ? msg("charts.focusFromZone")
+    : curved
+      ? msg("charts.focusFromSurface")
+      : msg("charts.focusFromPlane");
+  const fromSurface = curvedFields.some((field) => (field.imageSurfaceSagMm ?? 0) !== 0);
   const title = annular
-    ? "Annulus-zone field curves. Tangential and sagittal focus shifts from the axial zone datum, with the Petzval reference."
+    ? msg("aberrations.plot.labelZone")
     : variant === "diagnostic"
-      ? `Real-ray field curves. The solid tangential trace and dashed sagittal trace show where each off-axis ray bundle reaches best focus relative to the ${focusReference}.`
-      : `Parabasal field-curvature plot. Tangential and sagittal field curves relative to the ${focusReference}, with Petzval reference overlay.`;
-  const tangentialLabel = variant === "diagnostic" ? "Tangential plane" : "Tangential field curve";
-  const sagittalLabel = variant === "diagnostic" ? "Sagittal plane" : "Sagittal field curve";
+      ? fromSurface
+        ? msg("aberrations.plot.labelRealSurface")
+        : msg("aberrations.plot.labelRealPlane")
+      : fromSurface
+        ? msg("aberrations.plot.labelParabasalSurface")
+        : msg("aberrations.plot.labelParabasalPlane");
+  const tangentialLabel =
+    variant === "diagnostic" ? msg("aberrations.plot.tangentialPlane") : msg("aberrations.plot.tangentialCurve");
+  const sagittalLabel =
+    variant === "diagnostic" ? msg("aberrations.plot.sagittalPlane") : msg("aberrations.plot.sagittalCurve");
   const sagittalLegendX = variant === "diagnostic" ? 86 : 102;
   const sagittalMarkerX = variant === "diagnostic" ? 104.5 : 120.5;
   const sagittalTextX = variant === "diagnostic" ? 114 : 130;
   const footer = annular
-    ? "Annulus-zone focus. Positive follows the final ray leg."
+    ? msg("aberrations.plot.noteZone")
     : variant === "diagnostic"
-      ? "Real-ray field curves with independent scale and checkpoint markers."
-      : "Parabasal field curves with independent scale.";
+      ? msg("aberrations.plot.noteReal")
+      : msg("aberrations.plot.noteParabasal");
 
   return (
     <svg viewBox={`0 0 ${VB_W} ${VB_H}`} style={{ display: "block", width: "100%", maxWidth: VB_W, height: "auto" }}>
@@ -156,7 +164,7 @@ export default function FieldCurvaturePlot({ result, t, variant = "diagnostic" }
             opacity={0.7}
           />
           <text x={ML + 4} y={MT + PH - 5} fill={t.muted} fontSize={7.5} fontFamily="inherit" opacity={0.85}>
-            Dotted: a flat plane at the vertex
+            {msg("aberrations.plot.flatPlane")}
           </text>
         </g>
       ) : null}
@@ -195,13 +203,13 @@ export default function FieldCurvaturePlot({ result, t, variant = "diagnostic" }
         {shiftAxisLabel}
       </text>
       <text x={ML + PW - 4} y={MT - 6} textAnchor="end" fill={t.muted} fontSize={8} fontFamily="inherit">
-        Toward sensor
+        {msg("charts.towardSensor")}
       </text>
       <text x={ML + PW - 4} y={MT + PH + 18} textAnchor="end" fill={t.muted} fontSize={8} fontFamily="inherit">
-        Toward lens
+        {msg("charts.towardLens")}
       </text>
       <text x={ML + PW / 2} y={VB_H - 16} textAnchor="middle" fill={t.muted} fontSize={9.5} fontFamily="inherit">
-        Field position across current half-field
+        {msg("charts.fieldPosition")}
       </text>
 
       {petzvalPoints ? (
@@ -276,7 +284,7 @@ export default function FieldCurvaturePlot({ result, t, variant = "diagnostic" }
       <g transform={`translate(${ML + 6}, ${MT + 26})`}>
         <line x1={0} y1={0} x2={12} y2={0} stroke={petzvalColor} strokeWidth={1.75} />
         <text x={18} y={3} fill={t.muted} fontSize={8} fontFamily="inherit">
-          Petzval reference
+          {msg("aberrations.plot.petzval")}
         </text>
       </g>
 

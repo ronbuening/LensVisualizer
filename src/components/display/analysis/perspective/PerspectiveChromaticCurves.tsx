@@ -6,6 +6,7 @@ import type {
 import type { ChromaticChannel } from "../../../../types/optics.js";
 import type { Theme } from "../../../../types/theme.js";
 import { formatSignedUm } from "./perspectiveAnalysisUi.js";
+import { msg } from "../../../../i18n/viewerMsg.js";
 
 interface PerspectiveChromaticCurvesProps {
   result: PerspectiveChromaticAnalysis;
@@ -25,13 +26,13 @@ export default function PerspectiveChromaticCurves({ result, t }: PerspectiveChr
       <ChromaticCurve
         result={result}
         metric="focus"
-        title={`Focus relative to ${result.referenceChannel} (um)`}
+        title={msg("perspective.chromatic.focusCurve", { channel: result.referenceChannel })}
         t={t}
       />
       <ChromaticCurve
         result={result}
         metric="transverse-v"
-        title={`Sensor-v transverse color from ${result.referenceChannel} (um)`}
+        title={msg("perspective.chromatic.transverseCurve", { channel: result.referenceChannel })}
         t={t}
       />
     </div>
@@ -65,7 +66,7 @@ function ChromaticCurve({
       width="100%"
       style={{ maxWidth: WIDTH, display: "block" }}
       role="img"
-      aria-label={`${title} from sensor top through center to bottom`}
+      aria-label={msg("perspective.chromatic.curveLabel", { title })}
     >
       <text x={MARGIN.left} y={10} fill={t.label} fontSize={8.5} fontFamily="inherit">
         {title}
@@ -90,7 +91,7 @@ function ChromaticCurve({
             fontSize={7.5}
             fontFamily="inherit"
           >
-            {formatSignedUm(tick, 0).replace(" um", "")}
+            {formatSignedUm(tick, 0).replace(" µm", "")}
           </text>
         </g>
       ))}
@@ -149,7 +150,7 @@ function ChromaticCurve({
         fontSize={8}
         fontFamily="inherit"
       >
-        Fixed sensor position · T top / C center / B bottom
+        {msg("perspective.axis")}
       </text>
       {result.channels.map((channel, index) => (
         <g key={`legend-${channel}`}>

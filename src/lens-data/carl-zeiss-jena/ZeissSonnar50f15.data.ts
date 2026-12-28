@@ -88,7 +88,7 @@ const LENS_DATA = {
       nd: 1.689,
       vd: 31.0,
       focalLengthMm: -14.7,
-      glass: "N-SF8 equivalent (catalog comparison; supplier unspecified, patent nd=1.6890, νd=31.0)",
+      glass: "PBM28 (OHARA catalog equivalent, leaded dense flint; supplier unspecified, patent nd=1.6890, νd=31.0)",
       apd: false,
       role: "Dominant negative element. High-index, high-dispersion glass provides chromatic overcorrection to balance L2–L3 undercorrection. Steep rear surface r6 gives largest negative Petzval contribution.",
       cemented: "T1",

@@ -19,7 +19,7 @@ Several independent features support the association:
 4. The second group moves imageward and the third reverses direction during zooming, as Nikon describes.
 5. The unaltered table reproduces its focal-length and group-power values. A closely related twelve-element alternative, US4223981A, uses different designers and approximately 2.5× focal ranges; uniform scaling cannot make those ratios equal to this design's approximately 2× range.
 
-Scaled to the patent's vertex track, Nikon's section also matches the printed wide-angle spacings closely (for example the 42.0mm relay air space) and draws the iris about 1.4mm ahead of L9 with an opening of about 13.7mm radius. A second, fixed mark about 20mm behind L10 has an opening of about 9.7mm radius, close to the f/3.5 axial beam at that point, and reads as a flare stop. The patent's table gives neither position nor any clear diameter. The model does not assert a serial-specific factory configuration.
+Scaled to the patent's vertex track, Nikon's section also matches the printed wide-angle spacings closely (for example the 42.0mm relay air space) and draws the iris about 1.4mm ahead of L9 with an opening of about 13.6mm radius. A second, fixed mark 20.15mm behind L10 has an opening of 9.56mm radius, close to the f/3.5 axial beam at that point, and reads as a flare stop. The patent's table gives neither position nor any clear diameter. Its lateral aberration curves do show the second stop at work. Their lower ends meet about 19.4mm behind L10 at a radius of about 9.6mm. The model includes it at 20.15mm with a 9.6mm radius. The model does not assert a serial-specific factory configuration.
 
 The contemporary brochure lists a full field of 31°40′–17°, while the patent's infinity plots extend to 33.2°–16.0°. Exact production field-of-view agreement is therefore not established. Measurement conventions or production revisions remain possible explanations, rather than verified reconciliations.
 
@@ -89,7 +89,7 @@ This weak biconcave singlet precedes the relay's long air space. The 1.0mm air g
 
 nd = 1.74950, νd = 34.96. Glass: source-only flint-type coordinate; supplier unverified. f = −93.087mm.
 
-This element begins the rear relay pair. The long preceding air space holds the fixed flare stop drawn in Nikon's production section; the model does not include it.
+This element begins the rear relay pair. The long preceding air space holds the fixed flare stop drawn in Nikon's production section, which darkens and sharpens the outer field in the model.
 
 ### L12 — Biconvex Positive
 

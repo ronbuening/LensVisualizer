@@ -31,6 +31,9 @@ import {
   readVignettingOverlay,
   type TabOverlayReading,
 } from "./tabOverlays.js";
+import { analysisReasonText } from "../../components/display/analysis/analysisReasonText.js";
+import { sentences } from "../../i18n/lists.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 export function DistortionComparison(props: ComparisonTabProps) {
   const a = useOverlayJob(props, "a", "computeDistortionCurve");
@@ -43,7 +46,7 @@ export function DistortionComparison(props: ComparisonTabProps) {
         ...DISTORTION_OVERLAY,
         charts: DISTORTION_OVERLAY.charts.map((chart) => ({
           ...chart,
-          caption: `${chart.caption} Zone-mean distortion includes coma from the two annulus rays. Clear stops use the real chief ray.`,
+          caption: sentences([chart.caption, msg("compare.caption.distortionZone")]),
         })),
         metrics: DISTORTION_OVERLAY.metrics.map((metric) =>
           metric.id === "edge" ? { ...metric, label: edgeDistortionLabel(true, [edge[0], edge[1]]) } : metric,
@@ -98,7 +101,7 @@ export function ChromaticComparison(props: ComparisonTabProps) {
         ...CHROMATIC_OVERLAY,
         charts: CHROMATIC_OVERLAY.charts.map((chart) => ({
           ...chart,
-          caption: `${chart.caption} Zone-mean lateral color includes the annulus pair's chromatic coma. Clear stops use the chief ray.`,
+          caption: sentences([chart.caption, msg("compare.caption.lateralZone")]),
         })),
       }
     : CHROMATIC_OVERLAY;
@@ -118,7 +121,7 @@ export function AberrationsComparison(props: ComparisonTabProps) {
         {...props}
         controls={
           <span role="note" style={{ color: props.t.muted, fontSize: 11 }}>
-            Annulus-zone and parabasal field focus use different definitions. Each lens is shown on separate scales.
+            {msg("compare.separateScales")}
           </span>
         }
       />
@@ -158,9 +161,12 @@ function useAberrationReading(props: ComparisonTabProps, side: "a" | "b"): TabOv
   return readAberrationsOverlay({
     spherical,
     profile,
-    sphericalReason: needsSphericalReason && blur && "unavailableReason" in blur ? blur.unavailableReason : undefined,
+    sphericalReason:
+      needsSphericalReason && blur && "unavailableReason" in blur
+        ? analysisReasonText(blur.unavailableReason)
+        : undefined,
     fieldCurvature: fieldCurvature ?? null,
-    fieldCurvatureReason: availability.reason ?? undefined,
+    fieldCurvatureReason: availability.reason ? analysisReasonText(availability.reason) : undefined,
   });
 }
 
@@ -188,7 +194,7 @@ export function ComaComparison(props: ComparisonTabProps) {
           <ComaDetailFieldControl
             value={detailField}
             onChange={setDetailField}
-            defaultLabel="each lens's own"
+            defaultLabel={msg("compare.eachOwn")}
             t={props.t}
           />
         }

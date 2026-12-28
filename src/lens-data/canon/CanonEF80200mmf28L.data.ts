@@ -8,6 +8,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Canon's service drawing places the fixed iris an estimated 0.9 mm ahead of R18 and supplies most rim heights.
  * E6's front rim stays close to Figure 2's square edge, and both drawings show the flat land behind E1.
  * The iris opening is calculated from the stated f/2.8.
+ * The same drawing labels a "Fixed aperture" behind E13. The patent does not mention it. Its 14.3 mm radius and its
+ * 5.2 mm distance from R23 are measured there. The production lens has more air between E13 and E14 than Example 2.
  */
 const LENS_DATA = {
   schema: 2,
@@ -254,7 +256,14 @@ const LENS_DATA = {
     { label: "20", R: 48.12, d: 3.04, sd: 17.2, medium: 12 },
     { label: "21", R: 80.63, d: 4.27, sd: 17.2 },
     { label: "22", R: -1129.31, d: 5.02, sd: 17.2, medium: 13 },
-    { label: "23", R: 41.68, d: 14.35, sd: 16.4, rimExtensionSd: 17.2 },
+    {
+      label: "23",
+      R: 41.68,
+      d: 14.35,
+      sd: 16.4,
+      rimExtensionSd: 17.2,
+      airAperture: { label: "FA", from: "current", offsetMm: 5.2, sd: 14.3 }, // Canon's "Fixed aperture"
+    },
     { label: "24", R: 160.36, d: 4.47, sd: 17.9, medium: 14 },
     { label: "25", R: -72.79, d: 21.53, sd: 17.9 },
     { label: "26", R: -41.18, d: 1.66, sd: 19, medium: 15 },

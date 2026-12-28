@@ -85,7 +85,7 @@ const LENS_DATA = {
       vd: 31.8,
       indexReference: "d",
       focalLengthMm: -180.725674,
-      glass: "757318 - E-LAF11 catalog equivalent (production supplier unspecified)",
+      glass: "NBFD9 catalog equivalent (HOYA; production supplier unspecified)",
       role: "Negative partner in the front cemented doublet.",
       cemented: "D1",
     },

@@ -36,6 +36,7 @@ const baseProps: ComponentProps<typeof TopBar> = {
     "lens-b": "Lens Two",
     "lens-c": "Lens Three",
   },
+  recentLensKeys: [],
   configurationOptions: [],
   activeConfigurationKey: "lens-a",
   onConfigurationChange: vi.fn(),
@@ -44,6 +45,9 @@ const baseProps: ComponentProps<typeof TopBar> = {
   teleconverterOptionsB: [],
   activeTeleconverterKeyB: null,
   onTeleconverterChange: vi.fn(),
+  sensorStackA: null,
+  sensorStackB: null,
+  onSensorStackChange: vi.fn(),
 };
 
 describe("TopBar", () => {

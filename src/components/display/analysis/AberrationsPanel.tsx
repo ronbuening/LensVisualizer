@@ -21,6 +21,8 @@ import SphericalAberrationSection from "./aberrations/SphericalAberrationSection
 import useSphericalAberrationData from "./aberrations/useSphericalAberrationData.js";
 import useFieldCurvatureData from "./aberrations/useFieldCurvatureData.js";
 import PerspectiveFieldCurves from "./perspective/PerspectiveFieldCurves.js";
+import { msg } from "../../../i18n/viewerMsg.js";
+import { analysisReasonText } from "./analysisReasonText.js";
 
 interface AberrationsPanelProps {
   L: RuntimeLens;
@@ -100,13 +102,10 @@ export default function AberrationsPanel({
             }}
           >
             <span style={{ color: t.label, fontSize: 10, fontWeight: 700, letterSpacing: "0.08em" }}>
-              Intrinsic Lens-Axis Spherical Aberration (Classical)
+              {msg("aberrations.sa.intrinsicTitle")}
             </span>
             <span style={{ color: t.muted, fontSize: 8.5, lineHeight: 1.4 }}>
-              {"This established SA result stays in the lens frame and describes the lens itself." +
-                (perspectiveFieldRequest
-                  ? " The fixed-sensor field result below is recomputed for the active tilt/shift pose."
-                  : "")}
+              {perspectiveFieldRequest ? msg("aberrations.sa.intrinsicWithField") : msg("aberrations.sa.intrinsic")}
             </span>
           </div>
         ) : null}
@@ -133,7 +132,7 @@ export default function AberrationsPanel({
           ) : perspectiveFieldResult ? (
             <PerspectiveFieldCurves result={perspectiveFieldResult} t={t} />
           ) : (
-            <div style={{ color: t.muted, fontSize: 10 }}>Movement-aware field analysis is unavailable.</div>
+            <div style={{ color: t.muted, fontSize: 10 }}>{msg("aberrations.fieldUnavailable")}</div>
           )
         ) : !fieldAvailability.available ? (
           <div
@@ -146,7 +145,7 @@ export default function AberrationsPanel({
               lineHeight: 1.5,
             }}
           >
-            {fieldAvailability.reason}
+            {fieldAvailability.reason && analysisReasonText(fieldAvailability.reason)}
           </div>
         ) : (
           <CenteredFieldSections

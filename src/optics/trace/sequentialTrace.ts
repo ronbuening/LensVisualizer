@@ -7,7 +7,7 @@
 
 import { FLAT_R_THRESHOLD } from "../geometry/surfaceProfile.js";
 import type { Ray3, Vec3 } from "../types.js";
-import { evaluateAperture } from "./aperture.js";
+import { airApertureClip, evaluateAperture } from "./aperture.js";
 import { createTraceRecorder } from "./capture.js";
 import type { TraceRecorder } from "./capture.js";
 import { interactRefractiveSurface } from "./interactions.js";
@@ -79,6 +79,7 @@ export function traceSequential<C extends TraceCapture = "diagnostics">(
   let n = 1;
   let opticalPathLengthMm = 0;
   let clipped = false;
+  let blockedByAperture: string | undefined;
   let terminalPoint: Vec3 = origin;
   let terminalSurfaceIndex = -1;
   let failureReason: TraceFailureReason | null = null;
@@ -99,6 +100,20 @@ export function traceSequential<C extends TraceCapture = "diagnostics">(
     }
 
     const point = hit.point;
+    const gap = checkSemiDiameter && i > 0 ? geometry.surfaces[i - 1].airAperture : undefined;
+    const blockedAt = gap && airApertureClip(gap, geometry.surfaces[i - 1].z, surface.z, origin, point);
+    if (blockedAt && stopOnClip && !ghost) {
+      // The next glass hit bounds the air segment but the ray never reaches it.
+      clipped = true;
+      terminalPoint = blockedAt;
+      blockedByAperture = gap.label;
+      capture.airClip(gap.label);
+      if (options.recordOpticalPath)
+        opticalPathLengthMm +=
+          n * Math.hypot(blockedAt[0] - origin[0], blockedAt[1] - origin[1], blockedAt[2] - origin[2]);
+      break;
+    }
+
     // A step backwards to a surface behind the last hit has a negative length, and is charged with its sign.
     if (options.recordOpticalPath) opticalPathLengthMm += hit.opticalPathLength ?? n * hit.segmentLength;
     const normal = hit.normal;
@@ -111,7 +126,10 @@ export function traceSequential<C extends TraceCapture = "diagnostics">(
 
     const aperture = evaluateAperture(geometry, surface, radius, stopSemiDiameter);
     let clipReason: TraceHit["clipReason"] | undefined;
-    if (checkSemiDiameter && aperture.state !== "inside") {
+    if (blockedAt) {
+      clipped = true;
+      clipReason = "air-aperture";
+    } else if (checkSemiDiameter && aperture.state !== "inside") {
       clipped = true;
       clipReason = aperture.state === "inside-hole" ? "inner-hole" : "semi-diameter";
       capture.clip(i, clipReason);
@@ -119,6 +137,7 @@ export function traceSequential<C extends TraceCapture = "diagnostics">(
 
     const hitClipped = clipped;
     capture.hit(i, hit, direction, hitClipped, clipReason);
+    if (blockedAt) capture.airClip(gap.label, blockedAt);
     if (hitClipped && stopOnClip && !ghost) break;
 
     /* Chromatic traces replace the physical d-line nd with channel-specific
@@ -165,6 +184,7 @@ export function traceSequential<C extends TraceCapture = "diagnostics">(
     terminationReason: "sequential-return",
     loopKey: null,
   });
+  if (blockedByAperture) result.blockedByAperture = blockedByAperture;
   return options.recordOpticalPath ? { ...result, opticalPathLengthMm } : result;
 }
 

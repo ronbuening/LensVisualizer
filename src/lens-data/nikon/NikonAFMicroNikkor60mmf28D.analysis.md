@@ -87,11 +87,11 @@ The rear surface of L6 borders the variable d11 air space leading to the fixed G
 
 ### L7 — Biconvex Positive
 
-nd = 1.64831, νd = 33.75. Glass: S-TIM22-class (coordinate-compatible spectral proxy; supplier unproven). f = +52.653 mm.
+nd = 1.64831, νd = 33.75. Glass: SF12 (coordinate-compatible spectral proxy; supplier unproven). f = +52.653 mm.
 
 L7 is the positive front singlet of G3. The source keeps G3 fixed axially during focusing, so L7 and L8 retain their internal relationship while G1 and G2 move. G3 as a complete group has negative power despite L7's positive standalone power.
 
-The 648338 coordinate is close to OHARA S-TIM22 and the HOYA E-FD2 family. The residual is small enough for class-level compatibility but not exact enough to justify a specific production glass or supplier.
+SUMITA SF12 computes to 1.64831 / 33.77 from its catalog coefficients, the patent's index with an Abbe number 0.02 higher. OHARA S-TIM22 and HOYA E-FD2 have nearly the same Abbe number but are 0.0006 lower in index. Table 1 prints no g-line index, but Table 4 of the same patent does for this index and Abbe number: n(G) = 1.67323. The SF12 curve gives 1.67320, within 0.00003 of the print. This does not identify the production glass or supplier.
 
 ### L8 — Biconcave Negative
 
@@ -113,10 +113,10 @@ Patent refractive indices and Abbe numbers are preserved. Named catalog glasses 
 | L4 | 1.69895 | 30.05 | E-FD15-class (coordinate-compatible spectral proxy; supplier unproven) |
 | L5 | 1.71300 | 53.89 | S-LAL8-class (coordinate-compatible spectral proxy; supplier unproven) |
 | L6 | 1.76684 | 46.79 | J-LASFH2-class (coordinate-compatible spectral proxy; supplier unproven) |
-| L7 | 1.64831 | 33.75 | S-TIM22-class (coordinate-compatible spectral proxy; supplier unproven) |
+| L7 | 1.64831 | 33.75 | SF12 (coordinate-compatible spectral proxy; supplier unproven) |
 | L8 | 1.79631 | 40.90 | NBFD2-class (coordinate-compatible spectral proxy; supplier unproven) |
 
-No patent C/F/g line indices or partial-dispersion measurements are supplied for these elements. Unresolved rows retain the Abbe fallback; compatible rows use the catalog curve. None of these assignments establishes apochromatic performance.
+Table 1 supplies no C/F/g line indices or partial-dispersion measurements; other tables of the patent print n(G) for some of the same index and Abbe pairs, and none is authored here. Unresolved rows retain the Abbe fallback; compatible rows use the catalog curve. None of these assignments establishes apochromatic performance.
 
 ## Focus Mechanism
 

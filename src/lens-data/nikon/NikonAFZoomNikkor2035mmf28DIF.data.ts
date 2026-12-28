@@ -315,7 +315,7 @@ const LENS_DATA = {
 
   zoom: {
     /* (moved from zoomPositions) ── Zoom states: infinity focus only; each close value equals its infinity value ── */
-    stations: [{ focalLengthMm: 20.5, label: "Wide" }, { focalLengthMm: 28 }, { focalLengthMm: 34, label: "Tele" }],
+    stations: [{ focalLengthMm: 20.5, published: true, label: "Wide" }, { focalLengthMm: 28, published: true }, { focalLengthMm: 34, published: true, label: "Tele" }],
   },
 
   focus: {

@@ -13,17 +13,18 @@ export function universalMapHash(hash: string, nodeId: string | null): string {
   return value ? `#${value}` : "";
 }
 
+/** Views of the universal map; `maps.view.*` names them. */
 export const UNIVERSAL_VIEWS = [
-  ["network", "Network"],
-  ["neighborhoods", "Neighborhoods"],
-  ["trace", "Trace connections"],
-  ["affiliations", "Inventor affiliations"],
-  ["bridge", "Company bridge"],
-  ["matrix", "Affiliation matrix"],
-  ["chords", "Company chords"],
-  ["evidence", "Evidence lanes"],
+  "network",
+  "neighborhoods",
+  "trace",
+  "affiliations",
+  "bridge",
+  "matrix",
+  "chords",
+  "evidence",
 ] as const;
-export type UniversalMapView = (typeof UNIVERSAL_VIEWS)[number][0];
+export type UniversalMapView = (typeof UNIVERSAL_VIEWS)[number];
 
 export interface UniversalMapExploreState {
   view: UniversalMapView;
@@ -35,7 +36,7 @@ export interface UniversalMapExploreState {
 /** True when the fragment names a known view or a selected node; such links open as shared, never a device default. */
 export function universalMapHashPinsView(hash: string, nodeIds: ReadonlySet<string>): boolean {
   const view = new URLSearchParams(hash.replace(/^#/, "")).get("view");
-  return UNIVERSAL_VIEWS.some(([id]) => id === view) || universalMapNodeFromHash(hash, nodeIds) !== null;
+  return UNIVERSAL_VIEWS.some((id) => id === view) || universalMapNodeFromHash(hash, nodeIds) !== null;
 }
 
 /** `defaultView` is the view a fragment without `view` opens: the network, or Neighborhoods on a bare phone visit. */
@@ -49,7 +50,7 @@ export function universalMapExploreFromHash(
   const from = params.get("from");
   const to = params.get("to");
   return {
-    view: UNIVERSAL_VIEWS.find(([id]) => id === view)?.[0] ?? defaultView,
+    view: UNIVERSAL_VIEWS.find((id) => id === view) ?? defaultView,
     from: from && nodeIds.has(from) ? from : null,
     to: to && nodeIds.has(to) ? to : null,
     includeCorporate: params.get("corporate") !== "0",

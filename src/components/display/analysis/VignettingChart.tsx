@@ -17,6 +17,7 @@ import {
 } from "./charts/chartMath.js";
 import type { ChartPoint } from "./charts/chartMath.js";
 import { AnalysisEmptyState } from "./analysisUi.js";
+import { msg } from "../../../i18n/viewerMsg.js";
 
 interface VignettingChartProps {
   samples: VignettingSample[];
@@ -34,7 +35,7 @@ export default function VignettingChart({
   height = 220,
 }: VignettingChartProps) {
   if (samples.length < 2) {
-    return <AnalysisEmptyState t={t}>Not enough data to plot vignetting curve.</AnalysisEmptyState>;
+    return <AnalysisEmptyState t={t}>{msg("vignetting.chart.noData")}</AnalysisEmptyState>;
   }
 
   const area = createPlotArea(width, height);
@@ -83,8 +84,8 @@ export default function VignettingChart({
       yScale={yScale}
       xTickLabel={(tick) => `${Number(tick.toFixed(xPrecision))}°`}
       yTickLabel={formatUnitIntervalTick}
-      xLabel="Field angle (°)"
-      yLabel="Illumination"
+      xLabel={msg("charts.fieldAngle")}
+      yLabel={msg("vignetting.chart.yAxis")}
       referenceLines={[{ value: 1, opacity: 0.5 }]}
     >
       {/* ── Unvignetted share curve (solid) ── */}
@@ -116,8 +117,8 @@ export default function VignettingChart({
         y={legendY}
         t={t}
         items={[
-          { label: "Unvignetted", color: t.chartSeries[0] },
-          { label: "Relative", color: t.chartSeries[1], dasharray: "4,3" },
+          { label: msg("vignetting.chart.unvignetted"), color: t.chartSeries[0] },
+          { label: msg("vignetting.chart.relative"), color: t.chartSeries[1], dasharray: "4,3" },
         ]}
       />
     </SvgChartFrame>

@@ -4,7 +4,13 @@
  * Callers retain control clamping and table fallbacks; interpolation preserves zoom-before-focus arithmetic.
  */
 
-import type { AberrationPositionRange, AberrationVarRange, VarRange, RuntimeLens } from "../../types/optics.js";
+import type {
+  AirAperture,
+  AberrationPositionRange,
+  AberrationVarRange,
+  VarRange,
+  RuntimeLens,
+} from "../../types/optics.js";
 import { lerp } from "../math/numerics.js";
 
 /** Implicit focus control positions for legacy infinity/close ranges. */
@@ -67,6 +73,13 @@ export function interpolateStationTable(
   if (values.length === 1) return values[0];
   const { fromIndex, toIndex, fraction } = stationSegment(controlT, values.length, endpoint);
   return lerp(values[fromIndex], values[toIndex], fraction);
+}
+
+/** Resolve a secondary diaphragm independently of the iris and its stop-down setting. */
+export function airApertureAtZoom(aperture: AirAperture | undefined, zoomT: number) {
+  if (!aperture) return undefined;
+  const sd = typeof aperture.sd === "number" ? aperture.sd : interpolateStationTable(zoomT, aperture.sd);
+  return Object.freeze({ ...aperture, sd });
 }
 
 /**

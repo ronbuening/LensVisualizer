@@ -8,8 +8,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * back gap) is scaled uniformly by 0.5.
  * Indices and Abbe numbers are the patent's sodium-line nD / νD (indexReference "D"); no conversion to the helium
  * d line is applied.
- * The back gap is the patent's printed near-axis image distance, 68.3 × 0.5 = 34.15 mm. It is kept as printed rather
- * than set to the computed paraxial back focus (34.099 mm); the 0.051 mm difference is the patent's own.
+ * Image plane re-solved for paraxial focus (LENS_DATA_SPEC Image-Plane Consistency): S10 d 34.15 -> 34.098727 mm
+ * (offset -0.051273 -> 0). The patent prints 68.3 mm as its near-axis (1:∞) image distance at f = 100 mm; its rounded
+ * table traces to 68.20 mm.
  * The stop is not printed. It sits at the midpoint of the central air space A2 (3.93 + 3.93 mm), an inference from
  * the symmetric Leitz sectional drawing. Semi-diameters are not printed; they are read from the patent drawing
  * (about 11.94 px/mm native at 300 dpi, set by the first-to-last vertex span and confirmed on the R5 arc and the R5/R6 rim corners) and
@@ -210,7 +211,7 @@ const LENS_DATA = {
     {
       "label": "10",
       "R": -36.525,
-      "d": 34.15,
+      "d": 34.098727, // printed 68.3 x 0.5 = 34.15; re-solved for paraxial focus
       "sd": 12.4
     }
   ],

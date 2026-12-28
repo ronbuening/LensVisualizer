@@ -31,3 +31,10 @@ The local wide/tele diagrams retain Example 1’s published effective radii and 
 ### Glass
 
 L5: HOYA BACD2 → Unmatched (nd 1.60602 / νd 57.44). BACD2's Abbe number is 0.72 below the printed value, outside the site's spectral-proxy tolerance of 0.25. Nikon's TC-E3ED patent, US 6,563,644 B2 (Table 1, surface 28), uses the same 1.60602 / 57.44 glass and prints its g-line index as 1.61910. The printed pair gives 1.61915 and BACD2 1.61936. Visible catalog coverage is now 8/9. The combined TC-E3ED page carries the same change.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP_2003177313_A.pdf`, Example 1, PDF page 6.
+- The source tabulates both infinity states. The focal lengths match (8.24 / 23.3 mm).
+- The zoom gaps after S8 and S16 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

@@ -45,7 +45,7 @@ The same glass appears again in L6. That reuse is consistent with the quasi-symm
 
 #### L2 — Negative Meniscus
 
-$n_e = 1.7343$, $\nu_e = 28.47$. Glass: unmatched legacy dense flint, with SF10-class context retained only as a comparison. Standalone $f = -50.48$ mm after scaling.
+$n_e = 1.7343$, $\nu_e = 28.47$. Glass: Schott SF53 equivalent, a discontinued dense flint; the catalog curve reproduces the patent pair at the e-line, and the production supplier is not established. Standalone $f = -50.48$ mm after scaling.
 
 L2 is the high-index, high-dispersion member of the front cemented group. Its negative meniscus form provides chromatic leverage without allowing the cemented group to become too strongly positive.
 
@@ -61,7 +61,7 @@ The doublet is not a simple crown-flint pair in the modern catalog sense; both g
 
 #### L4 — Biconvex Positive
 
-$n_e = 1.6541$, $\nu_e = 38.86$. Glass: unmatched BaSF4-class glass; the data file preserves the patent e-line value rather than resolving to a d-line catalog row. Standalone $f = +15.24$ mm after scaling.
+$n_e = 1.6541$, $\nu_e = 38.86$. Glass: Schott BaSF10 equivalent, a discontinued barium dense flint; the catalog curve reproduces the patent pair at the e-line, and the production supplier is not established. Standalone $f = +15.24$ mm after scaling.
 
 L4 is the strongest individual positive element in the system. Its very weak front radius and strongly curved cemented rear radius form a biconvex element that supplies most of the rear doublet's positive power. The patent places the second internal stray-light baffle, $b_2$, inside this element at $db_2 = 4.23$ normalized units behind $r_6$, with $b_2 = 14.94$ full diameter.
 
@@ -84,9 +84,9 @@ The patent gives $n_e$ and $\nu_e$, so direct comparison to current catalog $n_d
 | Element | Patent $n_e$ / $\nu_e$ | Catalog identification | Catalog $n_d$ / $\nu_d$ | Assessment |
 |---|---:|---|---:|---|
 | L1, L6 | 1.5246 / 59.22 | K5-class; K5 native-e-line spectral proxy | 1.52458 / 59.39 at e | Compatible C′/e/F′ curve; supplier unspecified. |
-| L2 | 1.7343 / 28.47 | Unmatched legacy dense flint; SF10-class comparison only | 1.72825 / 28.41 | Kept off the d-line catalog resolver because the stored prescription is $n_e/\nu_e$ and the current SF10 d-line row does not round-trip. |
+| L2 | 1.7343 / 28.47 | SF53 (Schott, discontinued) catalog equivalent | 1.73430 / 28.47 at e | Compatible C′/e/F′ curve; Hoya FDS2 fits equally, so the supplier is not established. |
 | L3 | 1.6269 / 46.71 | BaF8 class; E-BAF8 native-e-line spectral proxy | 1.62689 / 46.76 at e | Compatible C′/e/F′ curve; supplier unspecified. |
-| L4 | 1.6541 / 38.86 | Unmatched BaSF4-class comparison | about 1.6513 / 38.3 | BaSF4-class match; current public catalogs do not make a melt-identical d-line catalog assertion safe. |
+| L4 | 1.6541 / 38.86 | BaSF10 (Schott, discontinued) catalog equivalent | 1.65410 / 38.87 at e | Compatible C′/e/F′ curve; supplier unspecified. |
 | L5 | 1.7273 / 29.02 | SF18 class; S-TIH18 native-e-line spectral proxy | 1.72733 / 29.00 at e | Compatible C′/e/F′ curve; supplier unspecified. |
 
 The glass palette is economical. No ED, fluorite, lanthanum crown, or anomalous partial-dispersion glass is required. The front doublet has the larger dispersion separation; the rear doublet has a smaller separation but greater positive power.
@@ -125,7 +125,7 @@ The internal baffles $b_1$ and $b_2$ are a notable practical feature of this pat
 1. DE 26 35 415 B1 / DT 26 35 415 B1, *Sechslinsiges Weitwinkelobjektiv*, Optische Werke G. Rodenstock, announced 18 May 1977. Primary prescription source.
 2. Rodenstock/LINOS, *Lenses for Analog Professional Photography*, Grandagon-N and center-filter tables, <https://www.mr-alvandi.com/downloads/large-format/rodenstock-analog-lenses.pdf>.
 3. Photoscapes / large-format lens specification scan, *LargeFormatLenses*, Grandagon N specification table, <https://photoscapes.com/wp-content/uploads/LgFormatLenses.pdf>.
-4. Schott optical glass datasheets for N-K5 and SF10.
+4. Schott optical glass data for N-K5 and the discontinued SF53 and BaSF10.
 5. Hikari / Nikon optical-glass cross-reference and J-series glass tables for BaF8-class equivalents.
 6. Ohara S-TIH18 catalog/datasheet.
-7. Sumita optical glass data book, BaSF4/SF-series Schott-type equivalents.
+7. Sumita optical glass data book, Schott-type equivalents.

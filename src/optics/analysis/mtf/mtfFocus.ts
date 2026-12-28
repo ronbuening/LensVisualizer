@@ -73,7 +73,7 @@ const REFINE_ITERATIONS = 32;
 const CROSSING_TRIM = 0.02;
 /** Smallest margin beyond the crossings, and the farthest plane searched on either side, in mm. */
 const MIN_SEARCH_MARGIN_MM = 0.05;
-const MAX_SEARCH_SHIFT_MM = 10;
+export const MAX_SEARCH_SHIFT_MM = 10;
 /** Heights sampled across the last surface's clear aperture to find its rearmost point. */
 const REACH_SAMPLES = 32;
 

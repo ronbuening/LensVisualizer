@@ -8,11 +8,13 @@
 
 import { LENS_SUMMARIES, SUMMARY_KEYS } from "./lensSummaries.js";
 import type { LensSummary } from "./lensSummaries.js";
-import { catalogCollator } from "./collation.js";
 import type { PatentLensRef } from "../../types/catalog.js";
 import { groupByNamedParty } from "./groupByNamedParty.js";
 import { aggregatePatentRecords } from "./patentRecords.js";
 import type { PatentJurisdiction, PatentRecord } from "./patentRecords.js";
+import { msg } from "../../i18n/msg.js";
+import { jurisdictionLabel } from "../../i18n/taxonomyLabels.js";
+import { LOCALE } from "../../i18n/pageLocale.js";
 
 export {
   aggregatePatentRecords,
@@ -44,7 +46,10 @@ export interface PatentIndex {
   countries: readonly PatentCountryGroup[];
 }
 
-export const PATENT_ASSIGNEE_FALLBACK = "No named assignee or applicant";
+export const PATENT_ASSIGNEE_FALLBACK = msg("common.noNamedAssignee");
+
+/* Country names are written in the page's language, so they sort by it too. */
+const countryCollator = new Intl.Collator(LOCALE);
 
 /**
  * Build the unique patent records and their Country → Assignee hierarchy.
@@ -83,7 +88,7 @@ export function buildPatentIndex(summaries: readonly LensSummary[]): PatentIndex
           fallbackLabel: PATENT_ASSIGNEE_FALLBACK,
         }).map(({ id, label, items, isFallback }) => ({ id, label, patents: items, isFallback })),
       }))
-      .sort((a, b) => catalogCollator.compare(a.jurisdiction.label, b.jurisdiction.label)),
+      .sort((a, b) => countryCollator.compare(jurisdictionLabel(a.jurisdiction), jurisdictionLabel(b.jurisdiction))),
   };
 }
 

@@ -72,12 +72,17 @@ an FK-type glass. Chromatic behavior uses an Abbe-based approximation.
 
 ### L4 — Biconcave Negative, Front Triplet Exit
 
-nd = 1.6890, ν = 31.0. Glass: N-SF8 catalog comparison, supplier unspecified.
+nd = 1.6890, ν = 31.0. Glass: PBM28 (OHARA), a leaded SF8-type catalog
+equivalent; supplier unspecified.
 The authored isolated focal length is approximately −14.7 mm.
 
 The steep rear radius is +11.07 mm at this scale. It supplies substantial
 negative power. Its optical rim must be distinguished from the beveled shoulder
 in the patent drawing.
+
+PBM28 is at 1.68893 / 31.08. The lead-free N-SF8 has the same index, but its
+Abbe number is 31.31 and its partial dispersion P_g,F is 0.006 higher, so the
+leaded glass is the closer model for a flint of the 1930s.
 
 ### L5 — Weakly Curved Negative Meniscus
 
@@ -109,9 +114,9 @@ chromatic balance. High Abbe number does not mean zero chromatic contribution.
 The numerical example publishes reference index and Abbe number for each
 medium, but no exact partial-dispersion ratios or spectral-line table. Catalog
 comparisons are modeling aids and do not establish historical suppliers.
-Copied N-SF8 nC/nF/ng values were removed so catalog-derived numbers do not appear
-to be patent measurements or override the catalog curve. Other unresolved media
-use Abbe-based dispersion. No patent-backed APD identification is present.
+No C, F or g indices are stored, so catalog-derived numbers do not appear to be
+patent measurements. L4 and L5 use the dispersion curves of PBM28 and LLF1. The
+other media are unmatched and use Abbe-based dispersion. No patent-backed APD identification is present.
 
 ## Focus Mechanism
 

@@ -10,7 +10,7 @@ import type {
 } from "../types.js";
 import { foldedDesignPathForState } from "../field/geometry.js";
 import { buildStateSurfaces, sumSurfaceThicknesses, buildZPositions } from "../state/layout.js";
-import { zoomIndexToT } from "../state/stationTables.js";
+import { airApertureAtZoom, zoomIndexToT } from "../state/stationTables.js";
 import { fNumberRuleStop } from "../state/apertureStop.js";
 import { FLAT_R_THRESHOLD } from "../geometry/surfaceProfile.js";
 import { clearSemiDiameter, outlineSemiDiameter } from "../geometry/rimCut.js";
@@ -41,7 +41,6 @@ import type {
   ApertureStopRule,
 } from "../../types/optics.js";
 import { ENABLE_UNIFORM_SCALING } from "../../utils/featureFlags.js";
-import { diffractivePetzvalContribution } from "../math/diffractivePhase.js";
 
 /**
  * Signed Petzval sum along the current folded imaging path, in inverse mm.
@@ -287,13 +286,23 @@ function buildTraceGeometry(
   imagePlane?: ResolvedImagePlane,
   compiled?: readonly CompiledSurface[],
   imageSurface: ImageSurfaceShape | null = null,
+  zoomT = 0,
 ): TraceGeometry {
   const z = buildZPositions(S.map((surface) => surface.d));
   const surfaces = compiled
     ? compiled.map((surface, i) => Object.freeze({ ...surface, d: S[i].d, sd: S[i].sd }))
     : compileSurfaces(S, S, asphByIdx);
   return createTraceGeometry({
-    surfaces: Object.freeze(surfaces.map((surface, i) => Object.freeze({ ...surface, base: surface, z: z[i] }))),
+    surfaces: Object.freeze(
+      surfaces.map((surface, i) =>
+        Object.freeze({
+          ...surface,
+          base: surface,
+          z: z[i],
+          ...(surface.airApertureSchedule && { airAperture: airApertureAtZoom(surface.airApertureSchedule, zoomT) }),
+        }),
+      ),
+    ),
     z: Object.freeze(z),
     stopSurfaceIndex: stopIdx,
     imagePlane: resolvedImagePlaneToPlane3(
@@ -694,7 +703,7 @@ export function computeLensConstants(lens: CompiledPrescription): LensConstants 
     if (i === stopIdx || S[i].clips === false) continue;
     const c = Math.abs(hB[i] - r * hA[i]);
     if (c > 1e-8) {
-      const uMax = clearSemiDiameter(S[i].sd, lens.surfaces[i].rimCut) / c;
+      const uMax = clearSemiDiameter(S[i].clearSd ?? S[i].sd, lens.surfaces[i].rimCut) / c;
       if (uMax < minU) minU = uMax;
     }
   }
@@ -744,16 +753,24 @@ export function computeLensConstants(lens: CompiledPrescription): LensConstants 
 
   /* ── Petzval sum ──
    * P = Σ (n'−n) / (n'·n·R) over all refracting surfaces.
-   * Contribution is zero for flat surfaces (|R| ≥ FLAT_R_THRESHOLD). */
+   * Contribution is zero for flat surfaces (|R| ≥ FLAT_R_THRESHOLD).
+   *
+   * Phase data is skipped on purpose: only the refraction at the surface that carries
+   * it counts. In the Sweatt model [1] a phase surface is a thin lens with n → ∞, so
+   * its term φ/n → 0. Buralli and Morris give a diffractive lens, flat or bent, S_IV = 0
+   * (patent [2], Eq. 18d; their paper on the same lens is [3]).
+   *   [1] W. C. Sweatt, J. Opt. Soc. Am. 67(6), 803–808 (1977), doi:10.1364/JOSA.67.000803
+   *   [2] D. A. Buralli and G. M. Morris, US 5,013,133 (1991)
+   *   [3] D. A. Buralli and G. M. Morris, Appl. Opt. 28(18), 3950–3959 (1989),
+   *       doi:10.1364/AO.28.003950 */
   let petzvalSum = 0;
   let nPetz = 1.0;
   for (let i = 0; i < N; i++) {
-    const { R, nd, diffractive } = S[i];
+    const { R, nd } = S[i];
     const nNext = nd === 1.0 ? 1.0 : nd;
     if (nNext !== nPetz && Math.abs(R) < FLAT_R_THRESHOLD) {
       petzvalSum += (nNext - nPetz) / (nNext * nPetz * R);
     }
-    petzvalSum += diffractivePetzvalContribution(diffractive, nPetz, nNext);
     nPetz = nNext;
   }
 
@@ -883,7 +900,16 @@ export function computeLensConstants(lens: CompiledPrescription): LensConstants 
             ? fNumberRuleStop(lens, zNomFno, zZoomT)
             : S[stopIdx].sd;
       tmpS[stopIdx].sd = stationStopSD;
-      const stationGeometry = buildGeometry(tmpS, asphByIdx, stopIdx, opticalPath);
+      const stationGeometry = buildTraceGeometry(
+        tmpS,
+        asphByIdx,
+        stopIdx,
+        opticalPath,
+        undefined,
+        lens.surfaces,
+        lens.imageSurface,
+        zZoomT,
+      );
       zoomStopSDs?.push(stationStopSD);
       zoomEPs.push(zNomEP);
       zoomYRatios.push(epT.y);
@@ -933,7 +959,7 @@ export function computeLensConstants(lens: CompiledPrescription): LensConstants 
         if (j === stopIdx || tmpS[j].clips === false) continue;
         const coeff = Math.abs(zB2[j] - zr * zA[j]);
         if (coeff > 1e-8) {
-          const uMax = clearSemiDiameter(tmpS[j].sd, lens.surfaces[j].rimCut) / coeff;
+          const uMax = clearSemiDiameter(tmpS[j].clearSd ?? tmpS[j].sd, lens.surfaces[j].rimCut) / coeff;
           if (uMax < zMinU) zMinU = uMax;
         }
       }

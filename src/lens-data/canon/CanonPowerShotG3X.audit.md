@@ -32,3 +32,23 @@ Surface/image-circle audits and the source-station, dispersion, and render-clear
   air to the image plane. Glass label S-BSL7 (OHARA, as for the lens's other catalog proxies) resolves as compatible.
 - Paraxial check against the previous data: EFL identical and defocus unchanged at all three zoom stations, because the
   old last gap was the exact d33 + 0.80/1.51633 + 0.80. Physical track grows by 0.80 × (1 − 1/1.51633) = 0.272 mm.
+
+## 2026-12-22 — S12, retain
+
+JP 2016-148731 A, Numerical Example 6. S12 is a bookkeeping plane. The 0.10 mm interval is already in d11.
+Retain the spacing without a second clipping boundary.
+
+Wide-open exact traces at -0.1 mm from vertex after S11 give peak sampled axial / all-field radii of 5.49 /
+6.20 mm. Illustrative circular limits of 5.65 / 5.93 mm reject at most 5.0% / 1.8% of otherwise passing
+off-axis cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+The field solve fell back to a modeled angle for one point. The achieved height was 7.406 mm.
+The loss comparison excludes that field.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2016148731A.pdf`, Numerical Example 6, PDF pages 20-21.
+- The source tabulates all three infinity states. The focal lengths match (9.06 / 24.18 / 213.4 mm).
+- The zoom gaps after S5, the stop, S23, S30 and S33 match the print at every station.
+- The gap after S11 is the printed spacing plus a constant 0.100 mm.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

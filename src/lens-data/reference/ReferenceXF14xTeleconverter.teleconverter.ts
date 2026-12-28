@@ -136,6 +136,13 @@ const TELECONVERTER_DATA = {
       glass: "N-BK7",
       gapAfterMm: 1.1,
       source: "US 2017/0090163 A1, Example 1 Table 3 surfaces 51–52",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes PP, a plane-parallel optical member between the lens and the image plane, as standing for camera-side cover glass and filters.",
+      },
     },
   ],
 

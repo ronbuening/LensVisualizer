@@ -271,3 +271,10 @@ The 2026-10-30 review directly inspected local `US4641928.pdf`: Example 2 Figure
 Every other convex/concave face and cemented boundary was inspected. Figure 2A does not resolve an exposed cap-end land separate from the body rim. The G2 block cannot simply grow to the approximately 16.0 mm drawing height: the unchanged 4.5 mm S8–S9 gap has a 4.050 mm sag budget and a common-cap bound of 15.140437 mm. Its existing individual caps are retained, without a fabricated land or relaxed check. No additional concave cut is justified. The already documented R19 correction (printed 29.949, modeled 26.949), all other source radii/spacings, and the infinity-only focus model remain unchanged.
 
 All fourteen source d-line nd/νd pairs are exact and preserved, with fourteen available curves explicitly qualified as spectral proxies. The source supplies no C/F/g indices or partial dispersion and names no supplier or melt. No APD claim is made from the coordinate pairs. Current tracing gives iris-limited f/5.600000 and f/5.600076 with a fixed 11.387288 mm iris; the older 11.7515 mm scratch calibration is not active. Surface/circle checks pass, both catalog stations reach at least 99% of the format corner, and nine SVG states have fourteen finite paths with zero trim. The focus slider has no quantitative finite model, so duplicate focus drawings are not claimed as a finite-conjugate validation. Source/catalog checks and shared glass suites pass (94 tests).
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US4641928.pdf`, Example 2, PDF pages 22-23.
+- The source tabulates both infinity states. The focal lengths match (102 / 294.784 mm).
+- The zoom gaps after S5, S11 and S14 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

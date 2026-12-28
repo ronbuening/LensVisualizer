@@ -82,5 +82,31 @@ The infinity focal lengths at the printed zoom stations are 81.995, 135.297 and 
 ## Remaining Questions
 
 - The available sources leave the factory clear-aperture dimensions, iris blade curvature and production glass melts undetermined. The rim heights and iris opening are estimates.
-- The model omits the fixed flare stop that Canon draws between E13 and E14. The patent gives no opening for it. Its effect on corner illumination remains unknown. [Canon service manual, p. 7](https://phsc.ca/repair/Canon/canon_lens_80-200_20-35.pdf#page=9)
+- The fixed aperture between E13 and E14 is measured on Canon’s drawing (see the last entry). Its exact opening, and the production relay spacings around it, remain undocumented.
 - Figure 4(C) draws the 195 mm tangential and sagittal field curves within about 0.08 mm of the image plane at the 6° field edge. The printed prescription puts them 0.42 mm and 0.11 mm ahead of it there, with both about 0.06 mm ahead at 4.2°. At 135 mm and 9°, Figure 4(B) places the tangential focus about 0.27 mm ahead of the plane and the sagittal focus close to the plane. The model places them 0.40 and 0.04 mm ahead, respectively. The cause is undetermined. [Figure 4](https://patents.google.com/patent/US5059007A/en)
+
+## 2026-12-23 — Canon’s “Fixed aperture” added
+
+S23 gains an `airAperture` FA, 5.2 mm behind its vertex, with a 14.3 mm radius. The model had omitted this stop.
+
+[Canon’s service manual](https://phsc.ca/repair/Canon/canon_lens_80-200_20-35.pdf#page=9) CY8-1200-060, p. 7, labels a “Fixed aperture” behind E13 and draws it in four states: 80 mm at the closest distance, and 80, 135 and 200 mm at infinity. It stands in the same place in all four, so it moves with neither zoom nor focus. US 5,059,007 does not mention it.
+
+| Read at 13.45 px/mm, from the printed 188.7 mm span | 80 mm, close | 80 mm | 135 mm | 200 mm | Mean |
+| --------------------------------------------------- | -----------: | ----: | -----: | -----: | ---: |
+| Iris radius, mm (18.18 calculated)                  |        18.02 | 17.75 |  17.88 |  17.82 | 17.87 |
+| Fixed aperture radius, mm                           |        14.09 | 14.18 |  14.53 |  14.33 | 14.28 |
+
+The iris reads within 2% of its calculated size, so the strokes are to scale. Scaling the ring by the iris gives 14.5 mm. The f/2.8 beam needs 13.0–13.1 mm there at every zoom and focus setting.
+
+**Uncertainty.** The production relay is not Example 2’s. Canon draws 19.4 mm between E13 and E14 against 14.35 mm in the table, and 4.5 mm between E11 and E12 against 8.0 mm. The ring keeps its drawn distance from E13. It stands 25.8 mm behind the iris in the drawing and 31.9 mm behind it in the model. Placing it at the same share of the gap, 3.8 mm behind R23, changes the passed area by at most 2 points, and ±0.2 mm of radius by about 1.5 points. No measured falloff or MTF chart was found to test it against.
+
+**Effect.** Passed iris area at infinity, before → after:
+
+| Image height |          82 mm |         135 mm |         195 mm |
+| -----------: | -------------: | -------------: | -------------: |
+|      10.8 mm | 96.9 → 92.5%   | 91.8 → 87.5%   | 75.1 → 70.8%   |
+|      15.1 mm | 89.2 → 81.8%   | 74.3 → 66.9%   | 63.7 → 56.3%   |
+|      19.5 mm | 73.1 → 64.9%   | 52.2 → 43.7%   | 49.4 → 41.6%   |
+|      21.6 mm | 54.5 → 50.2%   | 36.5 → 32.5%   | 36.9 → 33.5%   |
+
+No state loses axial light. Vertices, iris, entrance pupil, image plane and drawing paths are unchanged.

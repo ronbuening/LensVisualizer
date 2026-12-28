@@ -509,9 +509,9 @@ const LENS_DATA = {
     /* (moved from zoomPositions) ── Zoom lens configuration ── */
     // design EFL at each position (wide / mid / tele)
     stations: [
-      { focalLengthMm: 16.497, label: "Wide" },
-      { focalLengthMm: 36.533 },
-      { focalLengthMm: 77.751, label: "Tele" },
+      { focalLengthMm: 16.497, published: true, label: "Wide" },
+      { focalLengthMm: 36.533, published: true },
+      { focalLengthMm: 77.751, published: true, label: "Tele" },
     ],
     // iris radii inferred per station; no diameters published
     step: 0.004,
@@ -585,8 +585,16 @@ const LENS_DATA = {
       dPgF: -0.00152, // θgF 0.53430
       gapAfterMm: 1.0,
       source: "US 2020/0166735 A1, Example 11 Table 31 surfaces 30–31",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes PP, a plane-parallel optical member between the lens and the image plane, as standing for camera-side cover glass and filters.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Group and doublet annotations (visual brackets) ── */
   groups: [

@@ -1,4 +1,5 @@
 /** Reader-facing description of a curved image surface, shared by the legend, inspector and Summary tab. */
+import { msg } from "../../i18n/viewerMsg.js";
 import type { ImageSurfaceShape } from "../../optics/types.js";
 
 /**
@@ -11,8 +12,12 @@ export function describeImageSurface(shape: ImageSurfaceShape): string {
   const radius = `R ${shape.radius < 0 ? "−" : ""}${Math.abs(shape.radius).toFixed(1)} mm`;
   if (shape.kind === "cylindrical") {
     const angle = shape.cylinderAngle ?? 0;
-    const section = angle === 0 ? "curved" : angle === Math.PI / 2 ? "straight" : "oblique";
-    return `cylinder ${radius}, ${section} in this section`;
+    if (angle === 0) return msg("diagram.imageShape.cylinderCurved", { radius });
+    return angle === Math.PI / 2
+      ? msg("diagram.imageShape.cylinderStraight", { radius })
+      : msg("diagram.imageShape.cylinderOblique", { radius });
   }
-  return `${shape.kind === "aspheric" ? "asphere" : "sphere"} ${radius}`;
+  return shape.kind === "aspheric"
+    ? msg("diagram.imageShape.asphere", { radius })
+    : msg("diagram.imageShape.sphere", { radius });
 }

@@ -162,7 +162,7 @@ const LENS_DATA = {
       vd: 37.85,
       indexReference: "e",
       focalLengthMm: 13.7,
-      glass: "LaF10 class; S-BAH28 catalog e-line spectral proxy (production supplier unspecified)",
+      glass: "BASF51 (Schott catalog equivalent; patent ne 1.72823 / νe 37.85; production supplier unspecified)",
       apd: false,
       role: "Positive member of the rear cemented doublet — nearly flat front, strongly curved cemented rear; the index step there is only 0.084, so the doublet's power arises at the L7 rear surface",
       cemented: "D2",
@@ -178,7 +178,7 @@ const LENS_DATA = {
       focalLengthMm: -20.2,
       glass: "SF6 (Schott catalog equivalent; patent ne 1.81265 / νe 25.24; production supplier unspecified)",
       apd: false,
-      role: "Rear-group achromatizer — SF6-class dense flint paired with the LaF10-class L6 (Δνₑ ≈ 13) for local chromatic correction",
+      role: "Rear-group achromatizer — SF6-class dense flint paired with the barium dense flint L6 (Δνₑ ≈ 13) for local chromatic correction",
       cemented: "D2",
     },
     {

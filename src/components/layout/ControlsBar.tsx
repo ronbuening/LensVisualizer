@@ -15,6 +15,7 @@ import { toggleGroup, toggleBtn, chromChannelBtn, headerStrip } from "../../util
 import type { Theme } from "../../types/theme.js";
 import type { BooleanRayField, LensAction, OffAxisMode, RayDensity } from "../../types/state.js";
 import type { Dispatch } from "react";
+import { msg } from "../../i18n/viewerMsg.js";
 
 interface ControlsBarProps {
   theme: Theme;
@@ -98,20 +99,20 @@ export default function ControlsBar({
         ? "EDGE"
         : showOffAxis === "trueAngle"
           ? "TRUE\u2220"
-          : "OFF"
-      : "OFF"
+          : msg("viewer.rays.offAxisShort")
+      : msg("viewer.rays.offAxisShort")
     : ENABLE_EDGE_PROJECTION
       ? showOffAxis === "edge"
         ? "EDGE PROJ"
         : showOffAxis === "trueAngle"
           ? "TRUE \u2220"
-          : "OFF-AXIS"
-      : "OFF-AXIS";
+          : msg("viewer.rays.offAxis")
+      : msg("viewer.rays.offAxis");
 
   /* ── Ray toggle descriptors ── */
   const rayToggles = [
     {
-      label: compact ? "ON" : "ON-AXIS",
+      label: compact ? msg("viewer.rays.onAxisShort") : msg("viewer.rays.onAxis"),
       active: showOnAxis,
       onClick: () => dispatch({ type: SET_RAY_TOGGLE, field: "showOnAxis", value: !showOnAxis }),
       dotA: t.rayWarm,
@@ -127,7 +128,7 @@ export default function ControlsBar({
   ];
 
   rayToggles.push({
-    label: "PUPILS",
+    label: msg("viewer.rays.pupils"),
     active: showPupils,
     onClick: () => dispatch({ type: SET_RAY_TOGGLE, field: "showPupils", value: !showPupils }),
     dotA: t.pupilEntrance,
@@ -141,20 +142,20 @@ export default function ControlsBar({
         { label: "\u27e9 F", val: true },
       ]
     : [
-        { label: "FROM \u221e", val: false, icon: "\u2225" },
-        { label: "TRACKS FOCUS", val: true, icon: "\u27e9" },
+        { label: msg("viewer.rays.fromInfinity"), val: false, icon: "\u2225" },
+        { label: msg("viewer.rays.tracksFocus"), val: true, icon: "\u27e9" },
       ];
 
   const rayDensities: ReadonlyArray<{ label: string; val: RayDensity }> = compact
     ? [
-        { label: "NORM", val: "normal" },
-        { label: "DENSE", val: "dense" },
-        { label: "DIAG", val: "diagnostic" },
+        { label: msg("viewer.rays.normalShort"), val: "normal" },
+        { label: msg("viewer.rays.denseShort"), val: "dense" },
+        { label: msg("viewer.rays.diagnosticShort"), val: "diagnostic" },
       ]
     : [
-        { label: "NORMAL", val: "normal" },
-        { label: "DENSE", val: "dense" },
-        { label: "DIAGNOSTIC", val: "diagnostic" },
+        { label: msg("viewer.rays.normal"), val: "normal" },
+        { label: msg("viewer.rays.dense"), val: "dense" },
+        { label: msg("viewer.rays.diagnostic"), val: "diagnostic" },
       ];
 
   /* ── Chromatic channel descriptors ── */
@@ -229,10 +230,10 @@ export default function ControlsBar({
       >
         {objectRaySource && (
           <span
-            title={objectRaySource === "some" ? "Ray source for the finite-focus pane" : undefined}
+            title={objectRaySource === "some" ? msg("viewer.rays.fromObjectTitle") : undefined}
             style={{ ...toggleBtn(t, true, { hasRightBorder: objectRaySource === "some" }), cursor: "default" }}
           >
-            FROM OBJECT
+            {msg("viewer.rays.fromObject")}
           </span>
         )}
         {objectRaySource !== "all" &&
@@ -306,7 +307,7 @@ export default function ControlsBar({
               strokeWidth="1.5"
             />
           </svg>
-          <span>COLOR</span>
+          <span>{msg("viewer.rays.color")}</span>
         </button>
         {showChromatic &&
           chromChannels.map(({ ch, active, field, color }, idx) => (
@@ -334,8 +335,8 @@ export default function ControlsBar({
         <div style={toggleGroup(t, inlineGroups ? undefined : { width: 190 })}>
           {(
             [
-              { label: "INDEPENDENT", val: "independent" as const },
-              { label: "NORMALIZED", val: "normalized" as const },
+              { label: msg("viewer.scale.independent"), val: "independent" as const },
+              { label: msg("viewer.scale.normalized"), val: "normalized" as const },
             ] as const
           ).map(({ label, val }, idx) => (
             <button

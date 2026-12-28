@@ -101,3 +101,10 @@ Actual complete source review remains Oct30; preserve May31/Sept24 history. Dire
 Reject E-FDS1 swap: rawθ error improves+0.000618159→+0.000170082, but rawnd residual worsens+0.000000088→−0.000000396 and effective runtimeν moves20.87974522→20.88039082 against source20.88. Source C–F span0.04419827586 is closer to current0.04419881518 than alternate0.04419744859; source override already controls runtimeθ identically. Tiny rounding-only alternatives do not establish an accuracy gain. Retained HOYA20260707 AGF row2586 confirms E-FDS1, without a need for a new row.
 
 Native Figure1 p31 bitmap1187×777 at402×403ppi confirms L7/L8 bonded source S13 and no separate cement/resin. Vector table read at220dpi; display enlargement is not source detail. All source R/d, shapes/cuts/shoulders, spectral/APD fields and controls stay exact; all curves/channels unchanged and data byte-identical. Only dated audit/analysis evidence is added, with no fresh whole-review count or new finite-field/production claim.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2018189733A.pdf`, Numerical Example 1, PDF page 18.
+- The source tabulates all three infinity states. The focal lengths match (14.5 / 17.98 / 23.15 mm).
+- The zoom gaps after S11, S17 and S29A match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

@@ -13,7 +13,7 @@
  */
 
 import { useMemo, useRef } from "react";
-import { resolveLensSystemData } from "../../utils/catalog/teleconverterCatalog.js";
+import { resolveCameraSystem } from "../../utils/catalog/teleconverterCatalog.js";
 import { stopSemiDiameterForFNumber, wideOpenStopAtZoom } from "../../optics/optics.js";
 import { fNumberAtStopdown } from "../../optics/optics.js";
 import { buildLens, withImageSurfaceSection } from "../../optics/buildLens.js";
@@ -37,11 +37,14 @@ import {
 import { computeFieldGeometryAtState, entrancePupilAtState } from "../../optics/fieldGeometry.js";
 import type { RuntimeLens, ElementShape, CoordinateTransforms, ImageSurfaceSection } from "../../types/optics.js";
 import type { LensMovementTransform, ResolvedLensMovement } from "../../optics/perspective.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 interface UseLensComputationParams {
   lensKey: string;
   /** Converter composed onto the catalog lens before building; ignored when `runtimeLens` is supplied. */
   teleconverterKey?: string | null;
+  /** Sensor-stack selection; null shows the source prescription. */
+  sensorStack?: string | null;
   runtimeLens?: RuntimeLens;
   focusT: number;
   zoomT: number;
@@ -106,6 +109,7 @@ interface UseLensComputationResult {
 export default function useLensComputation({
   lensKey,
   teleconverterKey = null,
+  sensorStack = null,
   runtimeLens,
   focusT: requestedFocusT,
   zoomT: requestedZoomT,
@@ -125,12 +129,12 @@ export default function useLensComputation({
   const buildResult = useMemo((): { L: RuntimeLens; error?: undefined } | { L?: undefined; error: unknown } => {
     if (runtimeLens) return { L: runtimeLens };
     try {
-      const system = resolveLensSystemData(lensKey, teleconverterKey);
+      const system = resolveCameraSystem(lensKey, teleconverterKey, sensorStack).lens;
       return { L: buildLens(withImageSurfaceSection(system, imageSection)) };
     } catch (e) {
       return { error: e };
     }
-  }, [lensKey, teleconverterKey, runtimeLens, imageSection]);
+  }, [lensKey, teleconverterKey, sensorStack, runtimeLens, imageSection]);
 
   const L = buildResult.L;
   const buildError = buildResult.error;
@@ -314,7 +318,7 @@ export default function useLensComputation({
         /* With modeled rear plates a lens gap can end at a plate rather than the sensor. That is the last lens
            gap for an ordinary lens, and the host's last gap when a lens-side plate sits ahead of a teleconverter. */
         const toPlate = L.S[idx + 1]?.synthetic !== undefined;
-        return { label: toPlate ? `${label} (to plate)` : label, val };
+        return { label: toPlate ? msg("viewer.gapToPlate", { gap: label }) : label, val };
       })
     : [];
   const aberrationReadouts: VarReadout[] = L?.aberrationControl

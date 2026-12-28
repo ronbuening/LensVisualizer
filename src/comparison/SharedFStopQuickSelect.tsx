@@ -8,6 +8,7 @@
 
 import type { CSSProperties } from "react";
 import { textRun } from "../utils/text.js";
+import { msg } from "../i18n/viewerMsg.js";
 
 interface SharedFStopQuickSelectProps {
   fstopSeriesA: number[];
@@ -51,7 +52,7 @@ export default function SharedFStopQuickSelect({
         <button
           key={label}
           onClick={() => onSelect(value)}
-          aria-label={`Set aperture to f/${label}`}
+          aria-label={msg("viewer.aperture.set", { value: label })}
           style={{
             background: "none",
             border: "none",

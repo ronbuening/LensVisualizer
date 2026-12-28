@@ -427,9 +427,9 @@ const LENS_DATA = {
     /* (moved from zoomPositions) ── Zoom ── */
     // (moved from zoomCloseFocusM) 0.25 / 0.20 m Canon MFDs (image-plane reference); 0.213 m interpolated
     stations: [
-      { focalLengthMm: 15.488, closeFocusM: 0.25, label: "Wide" },
-      { focalLengthMm: 24.114, closeFocusM: 0.213 },
-      { focalLengthMm: 27.16, closeFocusM: 0.2, label: "Tele" },
+      { focalLengthMm: 15.488, closeFocusM: 0.25, published: true, label: "Wide" },
+      { focalLengthMm: 24.114, closeFocusM: 0.213, published: true },
+      { focalLengthMm: 27.16, closeFocusM: 0.2, published: true, label: "Tele" },
     ],
   },
 
@@ -478,6 +478,8 @@ const LENS_DATA = {
 
   /* ── Aperture configuration ── */
   aperture: { nominalFNumber: 2.9, fStops: [2.9, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 9 },
+
+  sensorStack: { source: "air", note: "The source table lists no cover glass or filter behind the last lens surface." },
 
   /* ── Group and doublet annotations ── */
   groups: [

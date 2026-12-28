@@ -22,7 +22,7 @@ const oneOf =
   (value: unknown) =>
     choices.includes(value);
 const isField = (value: unknown) =>
-  value === "overview" || (typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 1);
+  value === "overview" || (typeof value === "number" && Number.isFinite(value) && value >= -1 && value <= 1);
 const isFrequencies = (value: unknown) =>
   Array.isArray(value) &&
   value.length > 0 &&

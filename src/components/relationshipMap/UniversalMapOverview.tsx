@@ -4,6 +4,7 @@ import type { ViewBoxState } from "../hooks/useViewBoxZoom.js";
 import { clientPointToSvg, type SvgBounds } from "../../utils/svgCoordinates.js";
 import { VISUALLY_HIDDEN } from "../../utils/style/styles.js";
 import type { UniversalRelationshipLayout } from "./universalLayout.js";
+import { msg } from "../../i18n/mapMsg.js";
 
 interface UniversalMapOverviewProps {
   id: string;
@@ -95,14 +96,13 @@ export default function UniversalMapOverview({
         overflow: "hidden",
       }}
     >
-      <div style={{ padding: "5px 8px", fontSize: "0.68rem", color: t.label }}>Overview</div>
+      <div style={{ padding: "5px 8px", fontSize: "0.68rem", color: t.label }}>{msg("maps.network.overview")}</div>
       <p id={instructionsId} style={VISUALLY_HIDDEN}>
-        Click or tap to center the map. Double-click or double-tap to zoom in there. Arrow keys pan. Home fits the full
-        map.
+        {msg("maps.overview.instructions")}
       </p>
       <svg
         role="group"
-        aria-label="Map overview"
+        aria-label={msg("maps.overview.label")}
         aria-describedby={instructionsId}
         tabIndex={0}
         viewBox={`0 0 ${layout.width} ${layout.height}`}
@@ -161,7 +161,7 @@ export default function UniversalMapOverview({
         )}
         <rect
           role="img"
-          aria-label="Visible map area"
+          aria-label={msg("maps.overview.visible")}
           x={x}
           y={y}
           width={width}

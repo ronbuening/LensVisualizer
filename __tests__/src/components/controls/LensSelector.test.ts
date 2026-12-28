@@ -42,4 +42,71 @@ describe("LensSelector", () => {
     expect(screen.queryByRole("option")).toBeNull();
     expect(map).not.toHaveBeenCalled();
   });
+
+  it("moves through the open list from the keyboard and hands focus back on close", () => {
+    const options = ["a", "b", "c"].map((key) => ({ key, label: `Lens ${key.toUpperCase()}` }));
+    const onChange = vi.fn();
+    render(createElement(LensSelector, { theme: themes.dark, isWide: true, options, value: "a", onChange }));
+    const trigger = screen.getByRole("button", { name: "Lens A" });
+
+    fireEvent.keyDown(trigger, { key: "ArrowDown" });
+    const listbox = screen.getByRole("listbox");
+    expect(document.activeElement).toBe(listbox);
+    const activeLabel = () => document.getElementById(listbox.getAttribute("aria-activedescendant") ?? "")?.textContent;
+    expect(activeLabel()).toBe("Lens A");
+
+    fireEvent.keyDown(listbox, { key: "End" });
+    expect(activeLabel()).toBe("Lens C");
+    fireEvent.keyDown(listbox, { key: "ArrowUp" });
+    expect(activeLabel()).toBe("Lens B");
+    fireEvent.keyDown(listbox, { key: "Enter" });
+    expect(onChange).toHaveBeenCalledWith("b");
+    expect(screen.queryByRole("listbox")).toBeNull();
+    expect(document.activeElement).toBe(trigger);
+
+    fireEvent.click(trigger);
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("listbox")).toBeNull();
+    expect(document.activeElement).toBe(trigger);
+  });
+
+  it("filters by lens name, selects the first match on Enter, and lists recent lenses on request", () => {
+    const options = [
+      { key: "n50", label: "NIKON NIKKOR Z 50mm f/1.8 S" },
+      { key: "n150", label: "NIKON NIKKOR 150mm f/2.8" },
+      { key: "c50", label: "CANON RF 50mm f/1.2 L" },
+      { key: "l35", label: "LEICA SUMMICRON 35mm f/2" },
+    ];
+    const onChange = vi.fn();
+    render(
+      createElement(LensSelector, {
+        theme: themes.dark,
+        isWide: true,
+        options,
+        value: "n50",
+        onChange,
+        filter: { placeholder: "Filter lenses", noMatches: "No lens matches." },
+        recent: { keys: ["l35", "gone", "n50", "c50"], label: "RECENT" },
+      }),
+    );
+    fireEvent.click(screen.getByRole("button", { name: options[0].label }));
+    const filter = screen.getByRole("combobox", { name: "Filter lenses" });
+    const labels = () => screen.queryAllByRole("option").map((option) => option.textContent);
+    expect(labels()).toHaveLength(4);
+
+    /* A number is a whole value: "50" must not find the 150mm. */
+    fireEvent.change(filter, { target: { value: "50 canon" } });
+    expect(labels()).toEqual(["CANON RF 50mm f/1.2 L"]);
+    fireEvent.change(filter, { target: { value: "zeiss" } });
+    expect(labels()).toEqual([]);
+    expect(screen.getByRole("status").textContent).toBe("No lens matches.");
+
+    /* Recent lenses keep their order and leave out the current lens and keys the list does not offer. */
+    fireEvent.change(filter, { target: { value: "" } });
+    fireEvent.click(screen.getByRole("button", { name: "RECENT" }));
+    expect(labels()).toEqual(["LEICA SUMMICRON 35mm f/2", "CANON RF 50mm f/1.2 L"]);
+    fireEvent.keyDown(filter, { key: "ArrowDown" });
+    fireEvent.keyDown(filter, { key: "Enter" });
+    expect(onChange).toHaveBeenCalledWith("c50");
+  });
 });

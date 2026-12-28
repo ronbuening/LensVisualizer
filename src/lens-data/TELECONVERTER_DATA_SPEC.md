@@ -55,11 +55,11 @@ converter file is converted like a lens file: `npm run convert:lens-data -- --in
 | `surfaces[].asphere` | | Sparse aspheric terms on the surface, as on a lens. |
 | `surfaces[].rimCutDepthMm`, `surfaces[].rimCutDepthSource` | `number`, `string` | Flat rim cuts and their depth provenance; see [Rim cuts](LENS_DATA_SPEC.md#rim-cuts-rimcutdepthmm). |
 | `surfaces[].rimExtensionSd` | `number` | Final drawn semi-diameter in mm of a vertical rim extension, greater than `sd`; use instead of a rim cut on that face. See [Rim extensions](LENS_DATA_SPEC.md#rim-extensions-rimextensionsd). |
-| `rearPlates` | `RearPlateData[]` | Plates the source lists behind the converter, with their physical gaps. |
+| `rearPlates` | `RearPlateData[]` | Plates the source lists behind the converter, with their physical gaps. Write their [`identity`](LENS_DATA_SPEC.md#rear-plate-identity) as on a lens. |
 | `groups`, `doublets` | | By the converter's own surface labels. Composition keeps the converter's doublets; it ignores its groups, and adds one group for the whole converter when the host authors groups. |
 
 Lens-only fields (`zoom`, `focus`, `gaps`, `aperture`, `aberrationControl`, `projection`, `opticalPath`,
-`perspectiveControl`, `layout`, `rays`, `checks`, and in `catalog` everything but `lensMounts`, `imageFormat`, `specs`,
+`perspectiveControl`, `sensorStack`, `layout`, `rays`, `checks`, and in `catalog` everything but `lensMounts`, `imageFormat`, `specs`,
 `elementCount` and `groupCount`) are refused: a converter has no moving groups, no stop and no drawing of its own.
 
 ## Geometry
@@ -83,8 +83,12 @@ plate and a host that folds it into its back focus resolve to the same system:
 
 - Junction gap = host back focus (air) − `masterImageDistanceMm`. It replaces the host's last gap in every focus,
   zoom and aberration-control state.
+- A fixed air stop at the rear of the host can stand behind the converter's first vertex. When every converter rim is
+  smaller than its opening, the glass passes through the ring, so the composed system leaves the stop out and closes
+  its gap. A wider converter fails the clearance rule below.
 - Final gap = converter back focus (air) − the host plates behind the converter (air). The converter's own
-  `rearPlates` only convert its authored last gap and are never emitted.
+  `rearPlates` only convert its authored last gap and are never emitted. They therefore never become the pair's sensor
+  glass: the pair takes over the host's [`sensorStack`](LENS_DATA_SPEC.md#sensor-stack).
 
 A host's required drop-in filter is a drawn element ([LENS_DATA_SPEC.md](LENS_DATA_SPEC.md) § Scope: What to
 Include), so it is simply

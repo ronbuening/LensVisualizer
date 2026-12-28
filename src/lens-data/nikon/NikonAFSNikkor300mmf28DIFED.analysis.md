@@ -23,7 +23,7 @@ than a manufacturer-published patent cross-reference.
    $n_d=1.497820$, $\nu_d=82.52$, at L11, L12, and L14b, which are active element positions 1, 2, and 5.
 4. Nikon specifies no aspherical elements; Example 1 and the data file are entirely spherical or plane.
 5. The marketed designation is 300mm f/2.8, whereas the patent gives $F=294.0$ mm and $F/2.88$. Independent tracing of
-   the final data arrays gives 294.129638 mm at infinity, so the patent prescription is retained without scaling and the
+   the final data arrays gives 294.001380 mm at infinity, so the patent prescription is retained without scaling and the
    marketed 300mm/f/2.8 values remain separate metadata.
 6. Nikon specifies a 2.5 m minimum focus distance and maximum reproduction ratio of 1/7. Example 1 publishes a closest
    state labeled $R=2500$ mm with $\beta=-0.1413$ and directly tabulates the internal focusing spacings used in the model.
@@ -64,7 +64,7 @@ G2 largely removes that convergence, and G3 receives a beam close to collimated 
 arrangement permits focusing by moving the relatively small negative G2 rather than translating the full optical system.
 
 The patent title and Nikon product literature use the word _telephoto_, but the project taxonomy applies that term only
-when normalized $TL/EFL<1$. With both source filters drawn and traced, the full S1-to-image track is 319.674700 mm and $TL/EFL=1.086850$ (the powered-S3-to-image span remains 315.074700 mm); it is therefore **not classified as telephoto under the project criterion**. Its back focal distance is
+when normalized $TL/EFL<1$. With both source filters drawn and traced, the full S1-to-image track is 304.374700 mm and $TL/EFL=1.035283$ (the powered-S3-to-image span is 299.774700 mm); it is therefore **not classified as telephoto under the project criterion**. Its back focal distance is
 also smaller than its EFL, so it is not retrofocus under the corresponding project test.
 
 The model now begins at source S1: the printed 4.0 mm front plane-glass filter at nd = 1.516800 / νd = 64.10, followed by its 0.6 mm air gap to powered S3. The original patent gives no optional-omission clause for this plate. Its unprinted 55.5 mm rim comes from the full-field/focus beam floor 52.413056 mm plus 5%, rounded upward to 0.5 mm. Both filter faces are drawn and traced. The catalog count remains 11 powered elements in eight groups; the complete model contains 13 optical pieces including the two filters.
@@ -72,7 +72,7 @@ The model now begins at source S1: the printed 4.0 mm front plane-glass filter a
 At the rear, inactive field-stop planes S23 and S26 remain folded out. S24–S25 is the printed 2.0 mm filter at the same source material pair, with 21.5 mm of air from S22 (d22 + d23), then 84.1335 mm to the image (d25 + Bf). Its 19.5 mm semi-diameter remains a ray-trace estimate. The air-equivalent S22-to-image spacing remains 106.9520654 mm; restoring the front plane changes neither infinity EFL nor rear BFL.
 
 The patent publishes the aperture-stop position at S16, retained as the single `STO`. It does **not** publish the physical
-stop diameter. The modeled stop semi-diameter, 19.356356 mm, is therefore an authoring quantity back-solved from the final
+stop diameter. The modeled stop semi-diameter, 19.347915 mm, is therefore an authoring quantity back-solved from the final
 prescription so that the infinity model evaluates to $F/2.88$; it is not a Nikon or patent aperture measurement.
 
 Likewise, Table 1 does not publish clear semi-diameters for the powered surfaces. The data file's semi-diameters are
@@ -229,14 +229,13 @@ opposite amounts, so G2 translates rigidly without changing its internal element
 | D10 + D15   | 48.8312 mm |            48.8312 mm | 0 within numerical precision |
 
 The group therefore moves **10.8239 mm imageward** from infinity to the published closest-distance state. Independent
-first-order tracing of the final data arrays gives EFL 294.129638 mm at infinity and 289.797144 mm at the close state, a
-change of -4.332494 mm in system power as G2 moves.
+first-order tracing of the final data arrays gives EFL 294.001380 mm at infinity and 275.826606 mm at the close state, a
+change of -18.174774 mm in system power as G2 moves.
 
 The data file uses Nikon's marketed 2.5 m minimum focus distance for `closeFocusM`, while the optical movement comes
-directly from Table 1. The patent labels the closest state $R=2500$ mm, but its exact published $D_0=2195.6253$ mm plus
-the full source-plane physical track sums to 2515.3000 mm. The finite-conjugate trace closes with the tabulated $D_0$ and
-spacings, so the table values are retained and the 2500 mm statement is treated as a nominal close-distance label rather
-than a value to force by altering the prescription.
+directly from Table 1. The patent labels the closest state $R=2500$ mm, measured from object to image, and its published
+$D_0=2195.6253$ mm plus the 304.3747 mm source-plane track sums to exactly 2500.0000 mm. The finite-conjugate trace closes
+with the tabulated $D_0$ and spacings.
 
 The production lens uses Nikon's built-in Silent Wave Motor autofocus system. That drive mechanism is manufacturer
 product metadata; it does not change the published optical focus spacings represented in the data file.
@@ -299,10 +298,10 @@ decenter is retained as design context rather than being promoted to a productio
 
 The final analysis is tied to the final TypeScript arrays rather than to a restated patent table. Fresh y–$\nu$ tracing
 and an independent ABCD matrix assembly agree for the sequential active system. At infinity the final arrays give EFL
-**294.129638 mm**, only +0.129638 mm from the patent's rounded 294.0 mm value. The modeled stop gives
-**F/2.879999968**, consistent with `nominalFno: 2.88`.
+**294.001380 mm**, against the patent's 294.0000 mm. The modeled stop gives
+**F/2.88**, consistent with `nominalFno: 2.88`.
 
-At the published close state, finite-conjugate tracing gives transverse magnification **-0.141397**, compared with the
+At the published close state, finite-conjugate tracing gives transverse magnification **-0.141336**, compared with the
 patent's $\beta=-0.1413$. The G2 focus translation remains 10.8239 mm and the two focus-adjacent gaps conserve their sum
 to numerical precision.
 
@@ -315,7 +314,7 @@ Fresh Fig. 1 review restores final L33 to 19.5/19.6 mm: its drawn height is comp
 
 Every convex, concave, cemented and filter face was inspected at 600 dpi (native raster 300 ppi). The apparent short straight ends remain within shallow-curve/ink uncertainty; no additional flat cap endpoint was established, so no inferred cut or extension is authored. The adopted continuous caps pass surface and image-circle audits. The traced infinity aperture is f/2.940733, within 3% of the stated f-number, with the remaining exact axial-radius shortage bounded by the unchanged G2 gap policy.
 
-Restoring the front plate leaves EFL/BFL and powered/internal spacings unchanged. At the unchanged published close spacings the full paraxial object-to-image distance is 2.515307 m (previously 2.513944 m), magnification −0.141397. The front-object distance 2195.632596 mm closely reproduces Table 1's 2195.6253 mm; the marketed 2.5 m remains a rounded product correlation.
+Restoring the front plate leaves EFL/BFL and powered/internal spacings unchanged. At the published close spacings the paraxial object-to-image distance is 2.500015 m, magnification −0.141336. The front-object distance 2195.640374 mm closely reproduces Table 1's 2195.6253 mm. The space between the iris and L31 is the printed 1.7000 mm. It was stored as 17 mm until December 2026, which left the focal length 0.13 mm long and the close distance 15.3 mm too great.
 
 ## Sources
 

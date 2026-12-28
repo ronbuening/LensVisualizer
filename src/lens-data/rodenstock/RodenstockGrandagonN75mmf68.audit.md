@@ -37,3 +37,16 @@ Patent: DE 26 35 415 B1 / DT 26 35 415 B1, Example 1
   supplier-neutral spectral proxies for L1/L6, L3, and L5.
 - The runtime evaluates the catalog curves at C′/e/F′ for this prescription; L2's other legacy dense-flint row
   remains unresolved because several catalog curves fit it.
+
+## 2026-12-24 — L2 and L4 glass labels
+
+- L2 (printed nₑ 1.7343, νₑ 28.47) now names the discontinued Schott SF53 and L4 (1.6541 / 38.86) the discontinued
+  Schott BaSF10. Both rows were added to the catalog today and reproduce the pairs: SF53 to 0.000002 and 0.004, BaSF10
+  to 0.000002 and 0.006. Both elements were `Unmatched` and traced from the Abbe number.
+- Other catalog curves fit L2: Hoya FDS2 equally (+0.00000 / −0.02, P_g,F 0.6015 against 0.6016), and at the same index
+  but 0.24–0.38 low in νₑ Schott SF10, Ohara S-TIH10, Hikari J-SF10, Hoya E-FD10 and CDGM H-ZF4A. SF53 was chosen for
+  the closest Abbe number and its maker family. For L4 the next curve is Hoya BAFD10 (−0.00002 / +0.21).
+- Axial colour against e: g moves from +0.086 to +0.115 mm near the axis and from +1.051 to +1.095 mm at full pupil; C′
+  and F′ move by 0.011 mm or less.
+- The patent's only figure is the section drawing, so there is no plot to check against. The labels are catalog
+  equivalents; the production supplier is not established.

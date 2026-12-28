@@ -5,6 +5,7 @@ import {
   obstructedConcentricMirror,
 } from "../../../optics/constructionFixtures.js";
 import { createAnalysisComputationContext } from "../../../../../src/optics/analysis/analysisContext.js";
+import { createPerspectiveTraceContext } from "../../../../../src/optics/perspective/trace.js";
 import { mtfInputs } from "../../../optics/testLensFixtures.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, renderHook, screen, within } from "@testing-library/react";
@@ -32,7 +33,8 @@ import { stopSemiDiameterForFNumber } from "../../../../../src/optics/state/aper
 import { assessMtfSupport } from "../../../../../src/optics/analysis/mtf/mtfSupport.js";
 import { computeMtf } from "../../../../../src/optics/analysis/mtf/mtf.js";
 import { mtfImagePlaneOffset } from "../../../../../src/optics/analysis/mtf/mtfFocus.js";
-import type { MtfResult } from "../../../../../src/types/mtf.js";
+import type { MtfNote, MtfResult } from "../../../../../src/types/mtf.js";
+import { mtfNoteText } from "../../../../../src/components/display/analysis/mtf/mtfNoteText.js";
 import type { MtfJob, MtfWorkerReply, MtfWorkerRequest } from "../../../../../src/components/hooks/mtfWorkerClient.js";
 import {
   DEFAULT_MTF_PREFERENCES,
@@ -53,7 +55,7 @@ import { createAnalysisRequest } from "../../../../../src/optics/analysis.js";
 import { mtfSweepFields } from "../../../../../src/components/display/analysis/mtf/mtfPresentation.js";
 import {
   buildMtfExportContext,
-  MTF_EXPORT_DISCLAIMER,
+  MTF_DISCLAIMER,
 } from "../../../../../src/components/display/analysis/mtf/mtfExportContext.js";
 import { createTemplate } from "../../../../../src/lensBuilder/draft.js";
 
@@ -79,13 +81,20 @@ const focusedState = prepareRuntimeState(focusedL, 0, 0);
 /* The stub worker runs the real engine; a coarse pupil grid and a per-state memo keep repeated
  * identical jobs across tests from recomputing. No assertion here depends on grid resolution. */
 const mtfMemo = new WeakMap<typeof state, Map<string, MtfResult>>();
-function memoizedMtf(target: typeof state, options: MtfJob["options"]): MtfResult {
+function memoizedMtf(target: typeof state, options: MtfJob["options"], shiftMm?: number): MtfResult {
   const byOptions = mtfMemo.get(target) ?? new Map<string, MtfResult>();
   mtfMemo.set(target, byOptions);
-  const key = JSON.stringify(options);
+  const key = JSON.stringify({ options, shiftMm });
   const cached = byOptions.get(key);
   if (cached) return cached;
-  const result = computeMtf(...mtfInputs(target, { ...options, maxGridSize: 32 }));
+  const [request, settings] = mtfInputs(target, { ...options, maxGridSize: 32 });
+  const perspectiveTraceContext = shiftMm
+    ? createPerspectiveTraceContext({ preparedState: target, movement: { shiftMm, tiltDeg: 0 } })
+    : null;
+  const result = computeMtf(
+    { ...request, perspectiveTraceContext, pose: perspectiveTraceContext?.pose ?? null },
+    settings,
+  );
   byOptions.set(key, result);
   return result;
 }
@@ -140,6 +149,7 @@ function stubWorker({
           memoizedMtf(
             target,
             heldFocusShiftMm === undefined ? message.job.options : { ...message.job.options, heldFocusShiftMm },
+            message.job.shiftMm,
           );
         if (progress) {
           const pending: MtfResult = {
@@ -476,12 +486,139 @@ describe("MTF tab", () => {
     await vi.waitFor(() => expect(calls.compute).toBe(computations + 1));
     expect(screen.queryByTestId("mtf-diffraction-limit")).toBeNull();
   });
-  it("blocks moved optics without starting background work", () => {
+  it("blocks movement without a known pose before starting background work", () => {
     const worker = vi.fn();
     vi.stubGlobal("Worker", worker);
     render(<MtfTab L={L} t={mockTheme} preparedState={state} currentEPSD={1} currentPhysStopSD={1} movementActive />);
-    expect(screen.getByRole("status").textContent).toContain("tilt or shift");
+    expect(screen.getByRole("status").textContent).toContain("known lens position with zero tilt");
     expect(worker).not.toHaveBeenCalled();
+  });
+  it("sends signed sensor samples and shows the shifted axis, export and frequency cuts", async () => {
+    const lens = build({ ...constructionFixtureData(focusedL), imageFormat: "135-full-frame" });
+    const target = prepareRuntimeState(lens, 0, 0);
+    const { calls } = stubWorker({ target });
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
+    localStorage.setItem(MTF_PREFERENCES_KEY, JSON.stringify({ spectrum: "reference" }));
+    const context = (shiftMm: number) =>
+      createAnalysisComputationContext({
+        preparedState: target,
+        dynamicEFL: 0,
+        currentEPSD: 1,
+        currentPhysStopSD: 1,
+        perspectiveTraceContext: createPerspectiveTraceContext({
+          preparedState: target,
+          movement: { shiftMm, tiltDeg: 0 },
+        }),
+      });
+    const props = { L: lens, t: mockTheme, preparedState: target, currentEPSD: 1, currentPhysStopSD: 1 };
+    const { rerender } = render(<MtfTab {...props} analysisContext={context(6)} />);
+    await screen.findByRole("figure", { name: /sensor height/ });
+    expect(calls.jobs[0].shiftMm).toBe(6);
+    expect(calls.jobs[0].options.fieldFractions).toHaveLength(21);
+    expect(screen.getByText("Lens axis")).toBeTruthy();
+    const chart = screen.getByRole("group", { name: /MTF chart values/ });
+    fireEvent.keyDown(chart, { key: "Home" });
+    expect(screen.getByText(/-12.00 mm · 6.00 mm from axis/)).toBeTruthy();
+    fireEvent.keyDown(chart, { key: "End" });
+    expect(screen.getByText(/12.00 mm · 18.00 mm from axis/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Copy CSV" }));
+    await screen.findByText("Copied");
+    expect(writeText.mock.calls[0][0]).toContain("Shift (mm),Sensor height (mm),Axis distance (mm)");
+    expect(writeText.mock.calls[0][0]).toContain("6.000,-12.000,6.000,-100,");
+    fireEvent.click(screen.getByRole("button", { name: "Frequency" }));
+    expect(screen.getByText(/^Top · -12\.0 mm/)).toBeTruthy();
+    expect(screen.getByText(/^Bottom · 12\.0 mm/)).toBeTruthy();
+    rerender(<MtfTab {...props} analysisContext={context(-6)} />);
+    expect(screen.queryByRole("figure")).toBeNull();
+    await screen.findByRole("figure");
+    expect(calls.jobs.at(-1)!.shiftMm).toBe(-6);
+  });
+  it("crops both field maps to the frame, flips orientation and changes frequency without tracing again", async () => {
+    const lens = build({ ...constructionFixtureData(focusedL), imageFormat: "135-full-frame" });
+    const target = prepareRuntimeState(lens, 0, 0);
+    // Keep the real worker's geometry but supply a stable band for this rendering test's coarse grid.
+    const { calls } = stubWorker({
+      resultForJob: ({ options, shiftMm }) => {
+        const result = memoizedMtf(target, options, shiftMm);
+        return {
+          ...result,
+          fields: result.fields.map((field) =>
+            field.sagittal.length ? { ...field, status: "converged" as const, convergedThroughLpMm: 100 } : field,
+          ),
+        };
+      },
+    });
+    localStorage.setItem(MTF_PREFERENCES_KEY, JSON.stringify({ spectrum: "reference" }));
+    const context = createAnalysisComputationContext({
+      preparedState: target,
+      dynamicEFL: 0,
+      currentEPSD: 1,
+      currentPhysStopSD: 1,
+      perspectiveTraceContext: createPerspectiveTraceContext({
+        preparedState: target,
+        movement: { shiftMm: 12, tiltDeg: 0 },
+      }),
+    });
+    render(
+      <MtfTab
+        L={lens}
+        t={mockTheme}
+        preparedState={target}
+        currentEPSD={1}
+        currentPhysStopSD={1}
+        analysisContext={context}
+        fNumber={2.8}
+      />,
+    );
+    await screen.findByRole("figure", { name: /sensor height/ });
+    fireEvent.click(screen.getByRole("button", { name: "Field map" }));
+    expect(screen.queryByRole("figure", { name: /sensor height/ })).toBeNull();
+    const map = await screen.findByRole("figure", { name: "Field map" });
+    expect(calls.jobs.at(-1)?.options.fieldMap).toBe(true);
+    expect(calls.jobs.at(-1)?.options.fieldFractions).toHaveLength(11);
+    const images = within(map).getAllByRole("img");
+    expect(images).toHaveLength(2);
+    for (const svg of images) {
+      const clip = svg.querySelector("clipPath rect")!;
+      const width = Number(clip.getAttribute("width"));
+      const height = Number(clip.getAttribute("height"));
+      expect(width / height).toBeCloseTo(1.5, 9);
+      const gradient = svg.querySelector("radialGradient")!;
+      expect(gradient.getAttribute("gradientUnits")).toBe("userSpaceOnUse");
+      expect(Number(gradient.getAttribute("cy"))).toBeCloseTo(height + Number(clip.getAttribute("y")), 9);
+      expect(Number(gradient.getAttribute("r"))).toBeCloseTo((width * 30) / 36, 9);
+    }
+    fireEvent.keyDown(images[0].parentElement!, { key: "ArrowRight" });
+    expect(map.textContent).toContain("mm from axis");
+    fireEvent.click(screen.getByRole("button", { name: "Sensor" }));
+    expect(images[0].querySelector("radialGradient")!.getAttribute("cy")).toBe(
+      images[0].querySelector("clipPath rect")!.getAttribute("y"),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "50" }));
+    expect(map.textContent).toContain("36 × 24 mm · 50 lp/mm");
+    expect(calls.compute).toBe(2);
+    fireEvent.click(screen.getByRole("button", { name: "Compare f/8" }));
+    await vi.waitFor(() => expect(within(map).getAllByRole("img")).toHaveLength(4));
+    expect(calls.jobs.at(-1)).toMatchObject({ shiftMm: 12, options: { fieldMap: true } });
+    const layers = renderHook(() =>
+      useFieldMapLayers(
+        {
+          L: lens,
+          preparedState: target,
+          analysisContext: context,
+          inputs: { currentEPSD: 1, currentPhysStopSD: 1, dynamicEFL: 0 } as Parameters<
+            typeof useFieldMapLayers
+          >[0]["inputs"],
+        },
+        ["mtfSagittal", "mtfTangential"],
+        30,
+      ),
+    );
+    await vi.waitFor(() => expect(layers.result.current.layers[0]?.pending).toBe(false));
+    expect(layers.result.current.shiftAxis?.yMm).toBe(-12);
+    expect(calls.jobs.at(-1)).toMatchObject({ shiftMm: 12, options: { fieldMap: true } });
+    expect(layers.result.current.layers[0]?.profile?.nodes.at(-1)?.radiusMm).toBeCloseTo(30, 6);
   });
   it("reuses the deferred request and recomputes only when its aperture changes", async () => {
     const { calls } = stubWorker();
@@ -814,6 +951,7 @@ describe("MTF chart", () => {
       },
     })),
   };
+  const ownNote = (field: number): MtfNote => ({ code: "phase-undersampled", frequency: field });
   // Supplied diagnostics isolate presentation from the engine's numerical decisions.
   const diagnostics: MtfResult = {
     ...result,
@@ -840,10 +978,13 @@ describe("MTF chart", () => {
       unaimedRays: i,
       failedRays: i * 2,
       pupilSampling: i === 1 ? "launch-plane" : "stop",
-      notes: i === 2 ? [] : ["Shared sampling note.", `Only field ${i}.`],
-      message: `Field ${i} message.`,
+      notes: i === 2 ? [] : [{ code: "chief-ray-clipped" }, ownNote(i)],
+      message: [{ code: "outside-annulus", edgeHeightMm: i }],
     })),
   };
+  const sharedText = mtfNoteText({ code: "chief-ray-clipped" });
+  const ownText = (field: number) => mtfNoteText(ownNote(field));
+  const messageText = (field: number) => mtfNoteText({ code: "outside-annulus", edgeHeightMm: field });
   const advancedHeaders = [
     "Grid size",
     "Max ΔMTF",
@@ -860,7 +1001,7 @@ describe("MTF chart", () => {
     const props = { result: diagnostics, frequencies: [10, 30] as const, t: mockTheme };
     const { container, rerender } = render(<MtfFieldSummary {...props} />);
     const original = container.innerHTML;
-    expect(screen.getAllByText("Shared sampling note.")).toHaveLength(1);
+    expect(screen.getAllByText(sharedText)).toHaveLength(1);
     expect(
       within(screen.getByRole("table"))
         .getAllByRole("columnheader")
@@ -892,8 +1033,8 @@ describe("MTF chart", () => {
       "0",
       "0",
       "",
-      "Shared sampling note.Only field 0.",
-      "Field 0 message.",
+      `${sharedText}${ownText(0)}`,
+      messageText(0),
     ]);
     expect(cells[1].slice(3)).toEqual([
       "unconverged",
@@ -904,8 +1045,8 @@ describe("MTF chart", () => {
       "1",
       "2",
       "Launch plane",
-      "Shared sampling note.Only field 1.",
-      "Field 1 message.",
+      `${sharedText}${ownText(1)}`,
+      messageText(1),
     ]);
     expect(cells[2].slice(3)).toEqual([
       "unavailable",
@@ -917,24 +1058,33 @@ describe("MTF chart", () => {
       "4",
       "",
       "",
-      "Field 2 message.",
+      messageText(2),
     ]);
     expect(cells[0][0]).not.toBe("—");
     expect(cells[1].slice(0, 2)).toEqual(["—", "—"]);
     expect(cells[2].slice(0, 2)).toEqual(["—", "—"]);
-    expect(within(rows[0]).queryByText("Only field 1.")).toBeNull();
-    expect(within(rows[1]).queryByText("Only field 0.")).toBeNull();
-    expect(screen.getAllByText("Shared sampling note.")).toHaveLength(2);
+    expect(within(rows[0]).queryByText(ownText(1))).toBeNull();
+    expect(within(rows[1]).queryByText(ownText(0))).toBeNull();
+    expect(screen.getAllByText(sharedText)).toHaveLength(2);
   });
 
   it.each(["geometric", "diffraction"] as const)(
     "uses each aperture's own %s notes and sampling diagnostics",
     (method) => {
-      const fluxNote =
-        method === "geometric"
-          ? "Unresolved flux 0.3%; MTF error ≤ 2ε."
-          : "Unresolved flux 0.3%; the diffraction estimate does not account for it.";
-      const main = { ...diagnostics, method, fields: diagnostics.fields.map((f) => ({ ...f, notes: [fluxNote] })) };
+      const unresolved: MtfNote = {
+        code: "unresolved-samples",
+        samples: 3,
+        inBeam: 3,
+        fluxFraction: 0.003,
+        errorBound: method === "geometric" ? 0.006 : null,
+        folded: false,
+      };
+      const fluxNote = mtfNoteText(unresolved);
+      const main: MtfResult = {
+        ...diagnostics,
+        method,
+        fields: diagnostics.fields.map((f) => ({ ...f, notes: [unresolved] })),
+      };
       const comparison: MtfResult = {
         ...main,
         fields: main.fields.map((field) => ({
@@ -945,8 +1095,8 @@ describe("MTF chart", () => {
           unknownFluxFraction: 0.001,
           unaimedRays: 5,
           failedRays: 7,
-          notes: ["Comparison sampling note."],
-          message: "Comparison message.",
+          notes: [{ code: "open-border" }],
+          message: [{ code: "too-little-pupil" }],
         })),
       };
       render(<MtfFieldSummary result={main} comparison={comparison} frequencies={[10]} t={mockTheme} advanced />);
@@ -967,8 +1117,8 @@ describe("MTF chart", () => {
           "5",
           "7",
           row === rows[1] ? "Launch plane" : "",
-          "Comparison sampling note.",
-          "Comparison message.",
+          "Transmitted rays reach the edge of the sampled pupil region; some flux may be missing.",
+          "Too little pupil remains to estimate MTF.",
         ]);
         expect(within(row).queryByText(fluxNote)).toBeNull();
       }
@@ -1142,6 +1292,39 @@ describe("MTF chart", () => {
         expect(dispatch).toHaveBeenCalledWith({ type: "SET_PATENT_STATION", focusT: 1, zoomT: 0 });
         expect(viewerState.sliders).toMatchObject({ focusT: 1, zoomT: 0, aberrationT: 0, stopdownT: 0 });
       }
+    },
+  );
+
+  it.each([false, true])(
+    "offers infinity focus where the chart needs it, on the slider the view uses (comparing=%s)",
+    (comparing) => {
+      const viewerState = makeTestLensState({ lens: { comparing } });
+      const dispatch = vi.fn();
+      const updateURLWithSliders = vi.fn();
+      stubWorker({ resultForJob: () => diagnostics });
+      const tab = (focusT: number) => (
+        <MtfTab
+          L={L}
+          t={mockTheme}
+          preparedState={prepareRuntimeState(L, focusT, 0)}
+          currentEPSD={1}
+          currentPhysStopSD={1}
+        />
+      );
+      /* Shown without a viewer, the note has no slider to move. */
+      const bare = render(tab(0.5));
+      expect(screen.getByRole("status").textContent).toMatch(/^Finite MTF requires/);
+      expect(screen.queryByRole("button", { name: "Focus at ∞" })).toBeNull();
+      bare.unmount();
+
+      render(
+        <LensStateContext.Provider value={{ state: viewerState, theme: mockTheme, isWide: true, updateURLWithSliders }}>
+          <LensDispatchContext.Provider value={dispatch}>{tab(0.5)}</LensDispatchContext.Provider>
+        </LensStateContext.Provider>,
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Focus at ∞" }));
+      expect(dispatch).toHaveBeenCalledWith({ type: comparing ? "SET_SHARED_FOCUS_T" : "SET_FOCUS_T", value: 0 });
+      expect(updateURLWithSliders).toHaveBeenCalledTimes(1);
     },
   );
 
@@ -2627,7 +2810,7 @@ describe("MTF download actions", () => {
     const viewCsv = await readBlob(blobs[0]);
     expect(viewCsv).toContain(`# lens_key: ${focusedL.source.key}`);
     expect(viewCsv).toContain("# aperture: selected f/2.8;");
-    expect(viewCsv).toContain(`# disclaimer: ${MTF_EXPORT_DISCLAIMER}`);
+    expect(viewCsv).toContain(`# disclaimer: ${MTF_DISCLAIMER}`);
     expect(viewCsv).toContain("# status: complete");
     const link = viewCsv
       .split("\n")
@@ -2684,7 +2867,7 @@ describe("MTF download actions", () => {
       await vi.waitFor(() => expect(clicks).toHaveLength(1));
       expect(clicks[0].filename).toMatch(/\.svg$/);
       const svg = await readBlob(blobs[0]);
-      expect(svg).toContain(MTF_EXPORT_DISCLAIMER);
+      expect(svg).toContain(MTF_DISCLAIMER);
       expect(svg).toContain('stroke-width="2"');
       expect(svg).toContain("font-family=");
       vi.stubGlobal(
@@ -3042,7 +3225,7 @@ describe("MTF aperture sweeps", () => {
       />,
     );
     expect(
-      screen.getByText("MTF is unavailable while tilt or shift is active.", { selector: '[role="status"]' }),
+      screen.getByText("MTF needs a known lens position with zero tilt.", { selector: '[role="status"]' }),
     ).toBeTruthy();
     expect(screen.queryByText(/Aperture sweep: waiting/)).toBeNull();
     expect(calls.compute).toBe(0);
@@ -3533,7 +3716,7 @@ describe("MTF zoom sweeps", () => {
           ? {
               ...result,
               fields: [],
-              support: { ...result.support, available: false, message: "Synthetic station unsupported" },
+              support: { ...result.support, available: false, message: [{ code: "unverified-scale" }] },
             }
           : result;
       },
@@ -3550,7 +3733,7 @@ describe("MTF zoom sweeps", () => {
     await screen.findByRole("figure", { name: "Simulated MTF versus focal length" });
     await vi.waitFor(() =>
       expect(screen.getByRole("list", { name: "Zoom station limitations" }).textContent).toContain(
-        "Synthetic station unsupported",
+        "Prescription scale needs verification before reporting lp/mm.",
       ),
     );
     expect(screen.getByRole("table", { name: /MTF by focal length/ }).textContent).toContain("unavailable");

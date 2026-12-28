@@ -240,3 +240,54 @@ Remove only the 15 exact positive source-citation `indexReferenceNote` values, p
 The patent prints a magnification and no object distance for this state. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-23 — S1A effective radius on G1
+
+Model `clearSd: 20.75` at the curved front face of G1. Keep the 21.3 mm drawing radius from
+Fig. 3 of [US 2019/0265441 A1](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20190265441#page=4).
+The opening travels with L1 as d19 grows from 1.95 to 16.11 mm. The prescription adds no
+separate diaphragm or air gap.
+
+The archived scan of [JP 2020-038295 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP002020038295A),
+Numerical Example 2, ¶0102, printed pp. 17–18, lists D = 41.50 mm on row 1* (R = 80.110 mm,
+d = 9.67 mm). The 25 rows, 15 glass coordinates, three aspheres and focus gaps match US
+Numerical Data 2. Table 1 on p. 25 repeats the 41.50 mm maximum. Although ¶0099 on p. 15
+uses half-width language, treating the entries as radii would put spherical S7 and S13 beyond
+their curvature radii (31.43 > 24.508 and 30.40 > 20.985 mm). Interpret the column as full
+widths and halve the S1A entry. The definition allows a ray footprint. A dimensioned G1 cell
+drawing or a calibrated measurement through the front opening would establish the actual
+production edge. The figure alone has about ±0.4 mm uncertainty on the glass outline.
+
+### Ray and chart checks
+
+The primary iris, entrance pupil, image plane, vertices and 21 drawing paths matched at
+21 focus positions. At f/1.25, 1,025 of 1,025 aimed d-line axial radial samples pass at
+infinity before and after the change. At the 0.4 m endpoint (274.83 mm from S1A), 1,008
+pass in both cases. S17 already clips the other 17. At f/1.4 all pass at both endpoints.
+At 560 nm the chief rays clear at 0, 25, 50, 75, 90 and 100% field at both endpoints.
+At 21.63 mm image height, transmitted samples out of 7,232 iris cells fall from 1,976 to
+1,856 at infinity and from 2,590 to 2,442 at close focus. Modeled relative illumination at
+the infinity corner falls from 20.90% to 19.64%.
+
+The radius comes from the table. As a separate check, compare exact photopic diffraction
+at infinity and f/1.25 with the archived [Canon chart](https://personal.canon.jp/-/media/Project/Canon/CanonJP/Personal/product/camera/rf/rf50-f12l/spec/spec-mtf.png).
+Mean absolute errors weight 21 heights from 0 to 21.63 mm equally at 10 and 30 lp/mm.
+The weaker value is the minimum of sagittal and tangential MTF at each height and frequency.
+Both models select the same axial optimum, −13.592 µm relative to the design plane.
+Each run holds its plane across the field. All fields converged on a 128-wide pupil grid.
+
+| Image plane | Opening | Full field | Off axis | 80–100% field | Sagittal | Tangential | Weaker |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Design | Before | 0.01750 | 0.01723 | 0.02184 | 0.01967 | 0.01534 | 0.01957 |
+| Design | S1A | 0.01611 | 0.01577 | 0.02345 | 0.01641 | 0.01581 | 0.01639 |
+| Best axial | Before | 0.02581 | 0.02542 | 0.03810 | 0.02748 | 0.02415 | 0.02798 |
+| Best axial | S1A | 0.02400 | 0.02352 | 0.03498 | 0.02228 | 0.02572 | 0.02256 |
+
+Tangential error rises on both planes. Allowing ±2 vertical pixels per shared chart reading
+puts the design-plane change in full-field error between −0.00276 and +0.00012. Canon’s
+focus criterion is unknown. The chart supplies no 45 lp/mm or close-focus comparison.
+
+**S19 remains deferred.** Row 19 gives D = 35.90 mm, but a separate rear opening on G11
+is unverified. Adding a 17.95 mm limit to S1A worsens design-plane error to 0.01820 while
+reducing best-axial error to 0.02332. Seek a dimensioned G11 retainer or calibrated pupil
+images that distinguish the two faces. Keep S19 at `sd: 18.7` with no independent limit.

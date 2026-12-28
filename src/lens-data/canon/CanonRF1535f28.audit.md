@@ -81,3 +81,64 @@ Reopened the previously omitted flare plane because its source dimensions are co
 The literal scratch restoration retained every R/d, published iris and aggregate gap, but validation rejects `gaps["21"].values[2][0]` and `[2][1]`: `thickness=-1.05 is negative`. Tele places the annular plane 1.05 mm beyond the next front vertex; it is not an ordinary non-overlapping axial interval. A second independent limitation is `SurfaceV2Input.sd:number`: only the primary stop accepts a station schedule, leaving no source-faithful secondary radius tuple. The wide-radius diagnostic was not adopted as a constant aperture. No refraction reordering, generalized-path reclassification, constant-diameter substitute or tolerance relaxation is used.
 
 Retain the current optical prescription and explicit source-model limitation, with complete source numbers in the data header and analysis. The original remains usable; source review has no blocker. Full source-illumination fidelity remains unavailable until a generic model supports the secondary aperture's crossing position and varying radius. Current actual geometry and all earlier reported aperture, pupil, SVG and working outcomes are revalidated separately from that missing physical clipping.
+
+## 2026-12-22 — Adopt S21 on the B4 air interval
+
+US 2020/0257181 A1, Numerical Example 1, PDF pp. 14–15. Reused the preceding original-table
+transcription and cross-checked the supplied station trials. No new scan measurement.
+This resolves the previous representation limit. S20 now carries a circular S21 mask at +3.52 mm,
+radii 12.965/11.245/10.955. Retain 10.56/4.79/2.47 mm to S22, hence d21 = 7.04/1.27/−1.05.
+At tele, R22 = +30.487 gives sag 2.03625 at r = 10.955. The opaque edge clears the cap by
+0.98625 mm. A negative sequential thickness, reordered glass or constant opening would misrepresent
+the source. The primary radii remain 8.26/10.465/13.325 mm.
+
+Across 65 zoom settings, all 1,820 SVG paths and the physical vertices match the baseline. The
+21.63 mm field solve succeeds throughout. A 316-point aimed pupil at 0/60/90/100% field, full
+and half iris, preserves every passing ray's terminal coordinates and optical path. Axial admission
+is unchanged. The 5,056 wide and middle trials agree in transmission with a separate flat S21
+in the positive gap, with surviving path lengths matching within 1e−8 mm. Raw intersection
+failures outside the admitted beam were excluded from the transmission counts. The published-iris
+aperture check still reports f/2.79 versus 2.91 at tele with S17 limiting, as before.
+
+The analysis gives the 7,232-sample infinity corner results. At half iris relative illumination is
+.361 → .361, .573 → .499 and .667 → .587. At full iris the +1 mm full-field defocus footprint
+passes 127 → 127, 205 → 154 and 187 → 140 of 337 rays. Photopic diffraction at the three
+stations selects identical before/after axial shifts of +16.512, −65.365 and −59.097 µm.
+At design focus the 90% lower 30 lp/mm values change .405 → .405, .237 → .359, .487 → .577.
+
+The archived Canon chart has sorted 30 lp/mm pairs at both zoom ends, without a middle reference.
+Mean absolute error over 0–100% / 50–90% field is .0234/.0259 unchanged at wide and
+.0363/.0266 → .0432/.0431 at tele. The tele lower curve alone changes .0424/.0413 → .0464/.0474.
+The chart penalty is retained because the source independently specifies both diameter and position.
+
+**Independent source check.** Directly inspected the [USPTO scan](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20200257181),
+PDF pp. 14–15, Numerical Example 1 ¶0063. The surface table fixes d20 at 3.52 mm.
+The three d21 entries read 7.04, 1.27 and −1.05 mm. The effective diameter table
+explicitly separates S21 “Flare cutting stop” (25.93, 22.49, 21.91 mm) from S14
+“Fno stop” (16.52, 20.93, 26.65 mm). Recomputing tele clearance as
+30.487 − √(30.487² − 10.955²) − 1.05 gives +0.98625 mm. These three stations
+confirm the existing schedule. Intermediate diameters remain interpolated.
+
+## 2026-12-22 — S21 travel and telephoto check
+
+[US 2020/0257181 A1](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20200257181), ¶0063,
+Numerical Example 1 and Fig. 1 (PDF 2, 14–15). S21 radii 12.965 / 11.245 / 10.955 mm. S21 follows B4 at S20 +
+3.52 mm. D21 is +7.04 / +1.27 / −1.05 mm. Printed diameters have 0.01 mm resolution. Intermediate openings are
+interpolated and finite spacing is unavailable. Retain the independently dimensioned flare stop. The telephoto
+annulus clears the next face by 0.98625 mm.
+
+The full opaque edge clears S22 by at least 0.98625 mm over 65 zoom samples. The three radii preserve the
+original SVG glass paths and axial beam. At the 90% tele field, optimized S/T at 30 lp/mm changes from
+.620/.516 to .654/.652. The surviving 21.63 mm corner pupil drops from .551 to .425 and relative illumination
+from .394 to .315. The [Canon
+chart](https://personal.canon.jp/-/media/Project/Canon/CanonJP/Personal/product/camera/rf/rf15-35-f28l/spec/image/spec-mtf.png)
+gives a weaker-direction tele 30 lp/mm MAE of about .043 before and after across 11 fields. The existing S17
+tele rim limit is unchanged.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20200257181A1.pdf`, Numerical Example 1, PDF page 15.
+- The source tabulates all three infinity states. The focal lengths match (15.45 / 24 / 33.95 mm).
+- The zoom gaps after S8, S13, the stop, S17 and S30 match the print at every station.
+- The gap after S20 is the printed spacing plus a constant 3.520 mm.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

@@ -63,7 +63,7 @@ The complete G1 focal length is +180.000532 mm. L13's standalone negative focal 
 
 ### L21a — Positive Meniscus, Cemented Front Member
 
-**nd = 1.79504, νd = 28.4. Glass: J-LAFH3 catalog-equivalent coefficient proxy. f = +229.602 mm.**
+**nd = 1.79504, νd = 28.4. Glass: LAF9 catalog-equivalent coefficient proxy. f = +229.602 mm.**
 
 L21a is the high-index, low-Abbe front member of the cemented component in the translating focus group. Its standalone power is positive, but it is cemented directly to the stronger negative L21b; the pair as a whole is weakly negative.
 
@@ -123,7 +123,7 @@ All ten index/Abbe pairs were freshly checked against the Second Embodiment tabl
 |---|---:|---:|---|---|
 | J-FKH1 coefficient proxy (patent 500819) | 1.50032 | 81.9 | L11, L12 | Nikon-supported ED position; production supplier unspecified |
 | E-FD4 coefficient proxy (patent 755275) | 1.75520 | 27.5 | L13 | High-index, low-Abbe negative front-group partner |
-| J-LAFH3 coefficient proxy (patent 795284) | 1.79504 | 28.4 | L21a | High-index, low-Abbe member of focus cemented pair |
+| LAF9 coefficient proxy (patent 795284) | 1.79504 | 28.4 | L21a | High-index, low-Abbe member of focus cemented pair |
 | FK3 coefficient proxy (patent 465658) | 1.46450 | 65.8 | L21b, L22, L33 | Lower-index, high-Abbe negative members in focus and rear groups |
 | H-LaK6A coefficient proxy (patent 694536) | 1.69350 | 53.6 | L31 | Positive rear-group glass |
 | FF5 coefficient proxy (patent 595356) | 1.59507 | 35.6 | L32a | Negative member of rear cemented pair |

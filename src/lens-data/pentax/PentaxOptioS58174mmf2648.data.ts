@@ -213,9 +213,17 @@ const LENS_DATA = {
       "vd": 64.1,
       "glass": "S-BSL7",
       "gapAfterMm": 0,
-      "source": "US 2003/0197949 A1, Embodiment 6, Table 6 surfaces 12–13; printed fB = 0.00"
+      "source": "US 2003/0197949 A1, Embodiment 6, Table 6 surfaces 12–13; printed fB = 0.00",
+      "identity": {
+        "role": "sensorStack",
+        "owner": "camera",
+        "basis": "stated",
+        "evidence":
+          "The patent places a cover glass, or filters, ahead of the image sensor behind the last lens group.",
+      },
     }
   ],
+  "sensorStack": { "source": "assembly", "plates": 1 },
   "aperture": {
     "fStops": [
       2.7,

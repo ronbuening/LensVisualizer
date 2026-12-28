@@ -171,6 +171,8 @@ const comaReply = {
       centroidSagittalImageHeight: true,
       rmsRadiusMm: true,
       rmsRadiusUm: true,
+      ee50RadiusUm: true,
+      ee80RadiusUm: true,
       tangentialSpanUm: true,
       sagittalSpanUm: true,
       tailDirection: true,
@@ -407,10 +409,7 @@ export function computeAnalysisResult<M extends AnalysisMethod>(
   const trace = context.perspectiveTraceContext;
   // Reopening a section for centered optics does not enable full moved-path tracing.
   if (combinedPerspectiveField && trace?.pose.active && trace.state.traceGeometry.traversal.kind === "generalized") {
-    throw new AnalysisSectionUnavailableError(
-      "field-curvature",
-      "Fixed-sensor field analysis is not available for this optical path while tilt or shift is active.",
-    );
+    throw new AnalysisSectionUnavailableError("field-curvature", "field-moved-path");
   }
   const accessors: AnalysisAccessors = context;
   return projectAnalysisResult(method, accessors[method]());

@@ -1,0 +1,333 @@
+/**
+ * Sensor-stack profile registry — the shared, sourced camera stacks a simulation can place behind a lens.
+ *
+ * An id is stable and versioned: when a profile's optics change, add a new id and leave the old one out, so a saved
+ * link falls back visibly instead of tracing different glass under the same name. A mount appears in
+ * `SENSOR_STACK_MOUNT_DEFAULTS` only when its evidence agrees; `SENSOR_STACK_MOUNTS_WITHOUT_DEFAULT` says why the
+ * others are left out. Never choose or adjust a thickness by comparing simulated MTF with a maker's chart.
+ *
+ * Teardown figures usually count the removable filters alone. The window bonded to the sensor is separate glass and is
+ * a layer of its own here. How the profiles were chosen: `agent_docs/architecture/optics-engine.md`
+ * § Sensor Stack Simulation; how to add one: `agent_docs/adding_a_sensor_stack_profile.md`.
+ */
+
+import type { SensorStackLayer, SensorStackProfile } from "../../types/sensorStack.js";
+import type { ImageFormatId, LensMountId } from "./lensTaxonomy.js";
+
+/** The borosilicate crown the makers' patents print for these plates. */
+const CROWN_5168 = { nd: 1.5168, vd: 64.2, glass: "N-BK7" } as const;
+const CROWN_5163 = { nd: 1.51633, vd: 64.14, glass: "S-BSL7 (OHARA)" } as const;
+
+/**
+ * The window bonded to the sensor, where nobody has measured the body's own. Caldwell's non-contact optical readings of
+ * eight other cameras run from 0.46 to 1.01 mm at an assumed index of 1.523 and cluster at 0.71 mm.
+ */
+const TYPICAL_BONDED_WINDOW = { role: "coverGlass", thicknessMm: 0.71, nd: 1.523, vd: 58.6 } as const;
+const CALDWELL =
+  "B. Caldwell, bonded cover-glass table (air-equivalent thickness and air gap by autostigmatic microscope), comment of 10 June 2014 on R. Cicala, “Sensor Stack Thickness: When Does It Matter?”, Lensrentals blog, https://www.lensrentals.com/blog/2014/06/sensor-stack-thickness-when-does-it-matter/";
+const KOLARI_SCOPE =
+  "Kolari Vision states that its figures count the removable filter layers and leave out the window bonded to the sensor (quoted by L. Chambers, 28 August 2021, https://www.diglloyd.com/blog/2021/20210828_1200-sensor-cover-glass-thickness.html)";
+
+const designPlate = (
+  thicknessMm: number,
+  gapAfterMm: number,
+  glass: Pick<SensorStackLayer, "nd" | "vd" | "glass"> = CROWN_5168,
+): SensorStackLayer => ({ role: "sensorStack", thicknessMm, ...glass, gapAfterMm });
+
+const DESIGN_ASSUMPTION =
+  "One plate stands for the whole of the cover glass and filters, as in the patents; it is a design value, not a measurement of a camera.";
+
+export const SENSOR_STACK_PROFILES = [
+  {
+    id: "nikon-z-design-v1",
+    name: "Nikon Z design plate",
+    kind: "patentEquivalent",
+    mounts: ["nikon-z"],
+    layers: [designPlate(1.6, 1)],
+    sources: [
+      "Patents for 13 Nikon Z lenses, 11 from Nikon and 2 from Konica Minolta, print a 1.6 mm plate of nd 1.5168, νd 63.88–64.2 ahead of the image, among them WO 2019/049372 A1 (Z 24-70mm f/4 S), WO 2019/229849 A1 (Z 58mm f/0.95 S) and JP 2020-173366 A (Z 85mm f/1.8 S)",
+      "Independent check: 1.1 mm of removable glass measured on the Z6 and Z7 (Kolari Vision, https://kolarivision.com/nikon-z6-disassembly-teardown/) plus a bonded window of typically 0.7 mm",
+    ],
+    assumptions:
+      "One plate stands for the whole stack; it is a design value, not a measurement of a camera. The final air gap is the value most of these patents print.",
+  },
+  {
+    id: "nikon-z6-teardown-v1",
+    name: "Nikon Z6 teardown",
+    kind: "estimated",
+    mounts: ["nikon-z"],
+    layers: [
+      { role: "opticalFilter", thicknessMm: 0.3, ...CROWN_5168, gapAfterMm: 0.3 },
+      { role: "lowPassFilter", thicknessMm: 0.8, ...CROWN_5168, gapAfterMm: 0.3 },
+      { ...TYPICAL_BONDED_WINDOW, gapAfterMm: 0.9 },
+    ],
+    sources: [
+      "Dust-reduction glass “a bit over 0.3 mm” and low-pass/IR-cut filter 0.8 mm: Kolari Vision, Nikon Z6 teardown, https://kolarivision.com/nikon-z6-disassembly-teardown/",
+      CALDWELL,
+      KOLARI_SCOPE,
+    ],
+    assumptions:
+      "The bonded window, every air gap and the index of the filters are assumed: the teardown measured only the two removable plates. One published estimate puts the whole stack at about 2.1 to 2.3 mm.",
+  },
+  {
+    id: "sony-e-full-frame-design-v1",
+    name: "Sony E full-frame design plate",
+    kind: "patentEquivalent",
+    mounts: ["sony-fe"],
+    layers: [designPlate(2.5, 1)],
+    sources: [
+      "Sony patents for 8 full-frame E-mount lenses print a 2.5 mm plate of nd 1.5168, νd 64.2 and 1.0 mm of air, among them WO 2019/187633 A1 (FE 135mm f/1.8 GM), JP 2022-140076 A (FE 50mm f/1.2 GM) and WO 2016/136352 A1 (FE 90mm f/2.8 Macro); US 2015/0092100 A1 (FE 55mm f/1.8 ZA) prints 2.0 mm",
+      "Tamron, Samyang and Zeiss Batis patents for the mount print the same 2.5 mm (JP 2021-43375 A, KR 10-1825708 B1, JP 2015-096915 A)",
+    ],
+    assumptions: DESIGN_ASSUMPTION,
+  },
+  {
+    id: "sony-e-aps-c-design-v1",
+    name: "Sony E APS-C design plate",
+    kind: "patentEquivalent",
+    mounts: ["sony-fe"],
+    layers: [designPlate(2, 1)],
+    sources: [
+      "Patents for every APS-C E-mount lens in the catalog that lists a plate print 2.0 mm: JP 2012-242690 A (Sony E 50mm f/1.8 OSS), CN 211826699 U and CN 211955965 U (Viltrox), CN 214795390 U and CN 220171327 U (Yongnuo)",
+      "Independent check: 1.25 mm of filter glass measured on the NEX-5N and NEX-6 plus a 0.71 mm bonded window measured on the a6000 (profile “Sony NEX-6 / a6000 teardown”)",
+    ],
+    assumptions: DESIGN_ASSUMPTION,
+  },
+  {
+    id: "sony-a7r-teardown-v1",
+    name: "Sony A7R teardown",
+    kind: "measured",
+    mounts: ["sony-fe"],
+    layers: [
+      { role: "opticalFilter", thicknessMm: 1.5, ...CROWN_5168, gapAfterMm: 0.3 },
+      { role: "coverGlass", thicknessMm: 0.711, nd: 1.523, vd: 58.6, gapAfterMm: 0.896 },
+    ],
+    sources: [
+      "Filter glass “about 1.5 mm”: R. Cicala and A. Closz, “The A7R teardown”, Lensrentals blog, January 2014, https://www.lensrentals.com/blog/2014/01/the-a7r-teardown-a-look-inside-sonys-awesome-full-frame-mirrorless-camera/",
+      CALDWELL,
+    ],
+    assumptions:
+      "The two readings are from different cameras of one model. The filter's index, the window's index (1.523, as its measurer assumed) and the air gap between them are assumed.",
+  },
+  {
+    id: "sony-e-aps-c-teardown-v1",
+    name: "Sony NEX-6 / a6000 teardown",
+    kind: "estimated",
+    mounts: ["sony-fe"],
+    layers: [
+      { role: "opticalFilter", thicknessMm: 1.25, ...CROWN_5168, gapAfterMm: 0.3 },
+      { role: "coverGlass", thicknessMm: 0.711, nd: 1.523, vd: 58.6, gapAfterMm: 1.114 },
+    ],
+    sources: [
+      "Filter glass 1.25 mm on the NEX-5N and NEX-6: measured by a camera converter (“Wiebe”), comment of 10 June 2014 on the Lensrentals article cited for the bonded window",
+      CALDWELL,
+    ],
+    assumptions:
+      "The filter and the window were measured on different models of the same sensor generation. The filter's index and the air gap between the layers are assumed.",
+  },
+  {
+    id: "fujifilm-x-design-v1",
+    name: "Fujifilm X design plate",
+    kind: "patentEquivalent",
+    mounts: ["fujifilm-x"],
+    layers: [designPlate(2.85, 1.1)],
+    sources: [
+      "Fujifilm patents for 30 X-mount lenses print a 2.85 mm optical member PP “assuming various filters and/or cover glass”, nd 1.5168, νd 64.2, among them US 2022/0011542 A1 (XF 18mm f/1.4) and US 2022/0276464 A1 (XF 33mm f/1.4); its earliest designs print 2.7–2.8 mm",
+      "Independent check: 2.5 mm reported for the X-Pro1 without a stated method (L. Chambers, 13 March 2012, https://www.diglloyd.com/blog/2012/20120313_2-FujiXPro1-sensor.html)",
+    ],
+    assumptions: DESIGN_ASSUMPTION,
+  },
+  {
+    id: "fujifilm-g-design-v1",
+    name: "Fujifilm GFX design plate",
+    kind: "patentEquivalent",
+    mounts: ["fujifilm-g"],
+    layers: [designPlate(3.2, 1)],
+    sources: [
+      "Fujifilm patents for 11 GF lenses and the GF1.4X converter print a 3.2 mm plate PP of nd 1.5168, νd 64.2, among them US 2018/0100988 A1 (GF 110mm f/2) and US 2021/0294073 A1 (GF 80mm f/1.7); two more print 3.25 mm",
+      "Independent check: 3.24 mm of glass measured in the GFX 100 (profile “Fujifilm GFX 100 teardown”)",
+    ],
+    assumptions: DESIGN_ASSUMPTION,
+  },
+  {
+    id: "fujifilm-gfx100-teardown-v1",
+    name: "Fujifilm GFX 100 teardown",
+    kind: "measured",
+    mounts: ["fujifilm-g"],
+    layers: [
+      { role: "opticalFilter", thicknessMm: 0.9, ...CROWN_5168, gapAfterMm: 0.5 },
+      { role: "opticalFilter", thicknessMm: 1.34, ...CROWN_5168, gapAfterMm: 0.5 },
+      { role: "coverGlass", thicknessMm: 1, nd: 1.523, vd: 58.6, gapAfterMm: 0.9 },
+    ],
+    sources: [
+      "Three pieces, 0.9 mm, 1.34 mm and 1 mm glued to the sensor, 3.24 mm in all: R. Cicala, “The Fujifilm GFX 100 vs Salt Water Teardown”, Lensrentals blog, August 2020, https://www.lensrentals.com/blog/2020/08/the-fujifilm-gfx-100-vs-salt-water-teardown/",
+    ],
+    assumptions: "The article notes two air gaps without giving them, so every air gap is assumed, as are the indices.",
+  },
+  {
+    id: "micro-four-thirds-design-v1",
+    name: "Micro Four Thirds design plate",
+    kind: "patentEquivalent",
+    mounts: ["micro-four-thirds"],
+    layers: [designPlate(4.11, 1, CROWN_5163)],
+    sources: [
+      "Olympus and OM System patents print 4.0–4.14 mm plates and Panasonic, Tamron and Cosina patents 4.2 mm; this is the plate of US 10,073,255 B2 (M.Zuiko 17mm f/1.2 PRO) and JP 2020-154139 A (M.Zuiko 12-200mm)",
+      "Independent check: “a bit over 4 mm” measured in a Panasonic GX1 (R. Cicala, “The Glass in the Path”, Lensrentals blog, June 2014, https://www.lensrentals.com/blog/2014/06/the-glass-in-the-path-sensor-stacks-and-adapted-lenses/)",
+    ],
+    assumptions:
+      "One plate stands for the whole stack; it is a design value. Bodies differ: Blackmagic cameras for this mount are reported at about 2.4 mm.",
+  },
+  {
+    id: "hasselblad-xcd-design-v1",
+    name: "Hasselblad X design plate",
+    kind: "patentEquivalent",
+    mounts: ["hasselblad-xcd"],
+    layers: [designPlate(1.8, 1)],
+    sources: [
+      "Patents for five XCD lenses, two from Nittoh and three from Panasonic, print 1.8 mm of cover glass, among them US 2020/0192060 A1 (XCD 120mm f/3.5), US 2024/0329362 A1 (XCD 25mm f/2.5 V) and US 2020/0319427 A1 (XCD 65mm f/2.8, as 0.8 + 1.0 mm)",
+    ],
+    assumptions: `${DESIGN_ASSUMPTION} No independent measurement was found.`,
+  },
+  {
+    id: "nikon-1-design-v1",
+    name: "Nikon 1 design stack",
+    kind: "patentEquivalent",
+    mounts: ["nikon-1"],
+    layers: [
+      { role: "opticalFilter", thicknessMm: 0.5, nd: 1.5168, vd: 63.88, glass: "J-BK7A", gapAfterMm: 1.11 },
+      { role: "opticalFilter", thicknessMm: 1.59, nd: 1.5168, vd: 63.88, glass: "J-BK7A", gapAfterMm: 0.3 },
+      { role: "opticalFilter", thicknessMm: 0.7, nd: 1.5168, vd: 63.88, glass: "J-BK7A", gapAfterMm: 0.7 },
+    ],
+    sources: [
+      "Filter group FL, three plates and their air gaps: WO 2014/061226 A1, Example 1 (1 NIKKOR 32mm f/1.2); JP 2011-248340 A (1 NIKKOR 10mm f/2.8) prints the same three thicknesses",
+    ],
+    assumptions:
+      "The patents say the group holds a low-pass and an infrared-cut filter without saying which plate is which. No independent measurement was found.",
+  },
+  {
+    id: "panasonic-lumix-s-design-v1",
+    name: "Panasonic Lumix S design plate",
+    kind: "patentEquivalent",
+    mounts: ["l-mount"],
+    layers: [designPlate(2.1, 1)],
+    sources: [
+      "Patents for eight Lumix S lenses print a 2.1 mm plate of nd 1.5168, νd 64.2, among them WO 2020/158622 A1 (S PRO 50mm f/1.4) and US 2021/0055531 A1 (S PRO 24-70mm f/2.8)",
+      "Independent check: 1.45 mm of removable glass measured on the S1R (Kolari Vision, https://kolarivision.com/the-panasonic-s1r-disassembly-and-teardown/) plus a bonded window of typically 0.7 mm",
+    ],
+    assumptions: `${DESIGN_ASSUMPTION} It stands for Panasonic bodies, not for every L-Mount camera.`,
+  },
+  {
+    id: "leica-sl-design-v1",
+    name: "Leica SL design plate",
+    kind: "patentEquivalent",
+    mounts: ["l-mount"],
+    layers: [designPlate(1.41, 0.8)],
+    sources: [
+      "EP 3 136 147 A1 (Summilux-SL 50mm f/1.4) prints a 1.41 mm plate PT “equivalent to the total optical thickness of the cover glass of the image sensor”; JP 2018-087903 A (Super-Vario-Elmar-SL 16-35mm) prints 1.4 mm",
+    ],
+    assumptions: `${DESIGN_ASSUMPTION} JP 2022-182997 A (Summicron-SL 50mm f/2) prints 2.1 mm instead, so Leica bodies are not settled by these patents.`,
+  },
+  {
+    id: "canon-eos-r-teardown-v1",
+    name: "Canon EOS R teardown",
+    kind: "estimated",
+    mounts: ["canon-rf"],
+    layers: [
+      { role: "lowPassFilter", thicknessMm: 1.6, ...CROWN_5168, gapAfterMm: 0.5 },
+      { ...TYPICAL_BONDED_WINDOW, gapAfterMm: 0.9 },
+    ],
+    sources: [
+      "Low-pass filter and dust-reduction glass “about 1.6 mm” together: Kolari Vision, Canon EOS R teardown, https://kolarivision.com/unbiased-canon-eos-r-disassembly-teardown/",
+      CALDWELL,
+      KOLARI_SCOPE,
+    ],
+    assumptions: "The bonded window, every air gap and the index of the filters are assumed.",
+  },
+  {
+    id: "canon-eos-r6-teardown-v1",
+    name: "Canon EOS R6 teardown",
+    kind: "estimated",
+    mounts: ["canon-rf"],
+    layers: [
+      { role: "infraredCutFilter", thicknessMm: 1.25, ...CROWN_5168, gapAfterMm: 0.5 },
+      { ...TYPICAL_BONDED_WINDOW, gapAfterMm: 0.9 },
+    ],
+    sources: [
+      "Filter 1.25 mm: Kolari Vision, Canon EOS R6 teardown, https://kolarivision.com/the-canon-eos-r6-disassembly-and-teardown/",
+      CALDWELL,
+      KOLARI_SCOPE,
+    ],
+    assumptions: "The bonded window, every air gap and the index of the filter are assumed.",
+  },
+  {
+    id: "dslr-representative-v1",
+    name: "Representative DSLR stack",
+    kind: "estimated",
+    mounts: ["canon-ef", "nikon-f", "pentax-k", "sony-a", "sigma-sa"],
+    layers: [designPlate(2, 1)],
+    sources: [
+      "“Most SLRs are around 2 mm”; three Canon bodies ranged from 1.8 to 2.45 mm: R. Cicala, “Sensor Stack Thickness Part III: The Summary”, Lensrentals blog, July 2014, https://www.lensrentals.com/blog/2014/07/sensor-stack-thickness-part-iii-the-summary/",
+      "Patents print 2.0 mm for the AF-S 20mm f/1.8G (JP 2016-021011 A) and for three Pentax K lenses (US 2010/0073777 A1, US 2019/0250367 A1, US 2020/0301101 A1)",
+    ],
+    assumptions:
+      "A representative value for digital SLRs of any maker, which differ by about half a millimetre. It does not describe film cameras for these mounts.",
+  },
+  {
+    id: "leica-m-representative-v1",
+    name: "Representative digital Leica M stack",
+    kind: "estimated",
+    mounts: ["leica-m"],
+    layers: [designPlate(0.8, 0.5)],
+    sources: [
+      "0.8 mm: L. Chambers, 28 August 2021, https://www.diglloyd.com/blog/2021/20210828_1200-sensor-cover-glass-thickness.html; “less than a 1 mm stack”: R. Cicala, Lensrentals blog, July 2014",
+      "Third-party M-mount patents print 0.85 mm: CN 118534627 A and CN 118244463 A (Thypoch)",
+    ],
+    assumptions: "A representative value; models differ, and it does not describe film M cameras.",
+  },
+] as const satisfies readonly SensorStackProfile[];
+
+export type SensorStackProfileId = (typeof SENSOR_STACK_PROFILES)[number]["id"];
+
+const PROFILE_BY_ID: ReadonlyMap<string, SensorStackProfile> = new Map(
+  SENSOR_STACK_PROFILES.map((profile) => [profile.id, profile]),
+);
+
+/** The registry profile of an id from data or a URL, or undefined for an unknown or retired one. */
+export function sensorStackProfile(id: string): SensorStackProfile | undefined {
+  return PROFILE_BY_ID.get(id);
+}
+
+/** Every registry profile that may stand for a camera of the mount, in registry order. */
+export function sensorStackProfilesForMount(mount: LensMountId): readonly SensorStackProfile[] {
+  return SENSOR_STACK_PROFILES.filter((profile) => (profile.mounts as readonly LensMountId[]).includes(mount));
+}
+
+/** A mount's automatic default; `byFormat` holds the image formats whose bodies carry a different stack. */
+export interface SensorStackMountDefault {
+  profile: SensorStackProfileId;
+  byFormat?: Readonly<Partial<Record<ImageFormatId, SensorStackProfileId>>>;
+}
+
+/** The reviewed automatic default of each mount whose evidence agrees. */
+export const SENSOR_STACK_MOUNT_DEFAULTS: Readonly<Partial<Record<LensMountId, SensorStackMountDefault>>> = {
+  "nikon-z": { profile: "nikon-z-design-v1" },
+  "sony-fe": { profile: "sony-e-full-frame-design-v1", byFormat: { "aps-c": "sony-e-aps-c-design-v1" } },
+  "fujifilm-x": { profile: "fujifilm-x-design-v1" },
+  "fujifilm-g": { profile: "fujifilm-g-design-v1" },
+  "micro-four-thirds": { profile: "micro-four-thirds-design-v1" },
+  "hasselblad-xcd": { profile: "hasselblad-xcd-design-v1" },
+  "nikon-1": { profile: "nikon-1-design-v1" },
+};
+
+/** Mounts reviewed and left without an automatic default, and why. */
+export const SENSOR_STACK_MOUNTS_WITHOUT_DEFAULT: Readonly<Partial<Record<LensMountId, string>>> = {
+  "canon-rf": "Canon's own patents print 1.0, 1.5, 1.96 and 2.0 mm, and two teardowns differ by 0.35 mm.",
+  "l-mount": "Panasonic patents print 2.1 mm and Leica patents 1.4, 1.41 and 2.1 mm for bodies on one mount.",
+  "samsung-nx": "Samsung patents print 2.24 mm and 2.8 mm.",
+  "canon-ef-m": "Canon patents print 1.0, 1.5 and 1.75 mm.",
+  "four-thirds": "Olympus patents print 4.0, 4.6 and 4.63 mm.",
+  "canon-ef": "The mount spans film and digital bodies, and digital bodies differ.",
+  "nikon-f": "The mount spans film and digital bodies, and digital bodies differ.",
+  "pentax-k": "The mount spans film and digital bodies.",
+  "leica-m": "The mount spans film and digital bodies.",
+};

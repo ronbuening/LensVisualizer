@@ -14,6 +14,7 @@ import type { AnalysisTabId } from "../../../types/state.js";
 import type { ChromaticRayFanSpreadByAxis } from "../../../types/optics.js";
 import type { AnalysisControlsMode } from "./panelModel.js";
 import { textRun } from "../../../utils/text.js";
+import { msg } from "../../../i18n/viewerMsg.js";
 
 interface DiagramViewportProps extends Omit<
   ComponentProps<typeof DiagramSVG>,
@@ -309,7 +310,7 @@ export default function DiagramViewport({
   const petzvalOverlay = useMemo(
     () =>
       !zoomPanActive && showPetzvalOverlay ? (
-        <PanelOverlay onClose={onClosePetzvalOverlay} theme={t} ariaLabel="Petzval field curvature detail">
+        <PanelOverlay onClose={onClosePetzvalOverlay} theme={t} ariaLabel={msg("viewer.overlay.petzval")}>
           <PetzvalOverlayContent L={L} t={t} />
         </PanelOverlay>
       ) : null,
@@ -318,7 +319,7 @@ export default function DiagramViewport({
   const movementOverlay = useMemo(
     () =>
       !zoomPanActive && showGroupMovement ? (
-        <PanelOverlay onClose={onGroupMovementClose} theme={t} ariaLabel="Group movement detail">
+        <PanelOverlay onClose={onGroupMovementClose} theme={t} ariaLabel={msg("viewer.overlay.movement")}>
           {groupMovementContent}
         </PanelOverlay>
       ) : null,
@@ -331,7 +332,7 @@ export default function DiagramViewport({
 
       {/* Overlays — hidden in zoom/pan mode */}
       {!zoomPanActive && showChromaticOverlay && showChromatic && (onAxisChromSpread || chromaticSpreadStale) ? (
-        <PanelOverlay onClose={onCloseChromaticOverlay} theme={t} ariaLabel="Chromatic aberration detail">
+        <PanelOverlay onClose={onCloseChromaticOverlay} theme={t} ariaLabel={msg("viewer.overlay.chromatic")}>
           <ChromaticOverlayContent
             chromaticSpreadStale={chromaticSpreadStale}
             chromaticRayFanSpread={onAxisChromSpread}
@@ -427,38 +428,9 @@ const ViewportControls = memo(function ViewportControls({
 }: ViewportControlsProps) {
   return (
     <>
-      {/* Analysis drawer toggle (mobile) — hidden in zoom/pan mode */}
-      {showPillControls && !zoomPanActive && !analysisDrawerOpen ? (
-        <button
-          onClick={() => onAnalysisDrawerToggle(true)}
-          style={{
-            position: "absolute",
-            bottom: 10,
-            left: 10,
-            zIndex: 5,
-            borderRadius: 10,
-            cursor: "pointer",
-            padding: "4px 10px",
-            display: "flex",
-            alignItems: "center",
-            gap: 5,
-            fontSize: 9,
-            fontFamily: "inherit",
-            letterSpacing: "0.08em",
-            transition: "all 0.25s",
-            background: t.toggleBg,
-            border: `1px solid ${t.toggleBorder}`,
-            color: t.muted,
-          }}
-        >
-          <span>ABERRATIONS &amp; DISTORTIONS</span>
-          <span style={{ fontSize: 11, lineHeight: 1 }}>{"\u25B8"}</span>
-        </button>
-      ) : null}
-
       {!zoomPanActive && selectedAsphericElementId !== null ? (
         <button
-          aria-label="Compare selected aspheric element to sphere"
+          aria-label={msg("viewer.tools.asphereLabel")}
           onClick={() => onOpenAsphericCompare?.(selectedAsphericElementId)}
           style={{
             position: "absolute",
@@ -480,25 +452,41 @@ const ViewportControls = memo(function ViewportControls({
             color: t.asphLabel,
           }}
         >
-          <span>ASPH COMPARE</span>
+          <span>{msg("viewer.tools.asphere")}</span>
           <span style={{ fontSize: 11, lineHeight: 1 }}>{"\u2197"}</span>
         </button>
       ) : null}
 
-      {/* Field map and zoom/pan buttons (mobile) — bottom-right, hidden when zoom mode active */}
+      {/* Analysis, field map and zoom/pan buttons (mobile) — hidden when zoom mode active. One row, so that on a phone
+          too narrow for all three the analysis button moves above the others instead of running under them. The row
+          spans the diagram, so it lets touches between the buttons through. */}
       {showZoomButton && !zoomPanActive ? (
-        <div style={{ position: "absolute", bottom: 10, right: 10, zIndex: 5, display: "flex", gap: 6 }}>
+        <div
+          style={{
+            position: "absolute",
+            bottom: 10,
+            left: 10,
+            right: 10,
+            zIndex: 5,
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "flex-end",
+            /* The full English row leaves 2 px at 360 px, a common phone width. */
+            gap: "6px 2px",
+            pointerEvents: "none",
+          }}
+        >
           {showPillControls && !analysisDrawerOpen ? (
             <button
-              aria-label="Open the field map"
-              onClick={() => {
-                onAnalysisTabChange("fieldMap");
-                onAnalysisDrawerToggle(true);
-              }}
+              onClick={() => onAnalysisDrawerToggle(true)}
               style={{
+                pointerEvents: "auto",
                 borderRadius: 10,
                 cursor: "pointer",
                 padding: "4px 10px",
+                display: "flex",
+                alignItems: "center",
+                gap: 5,
                 fontSize: 9,
                 fontFamily: "inherit",
                 letterSpacing: "0.08em",
@@ -508,31 +496,57 @@ const ViewportControls = memo(function ViewportControls({
                 color: t.muted,
               }}
             >
-              FIELD MAP
+              <span>{msg("viewer.tools.analysis")}</span>
+              <span style={{ fontSize: 11, lineHeight: 1 }}>{"\u25B8"}</span>
             </button>
           ) : null}
-          <button
-            aria-label="Enter zoom and pan mode"
-            onClick={() => onZoomPanToggle(true)}
-            style={{
-              borderRadius: 10,
-              cursor: "pointer",
-              padding: "4px 10px",
-              display: "flex",
-              alignItems: "center",
-              gap: 5,
-              fontSize: 9,
-              fontFamily: "inherit",
-              letterSpacing: "0.08em",
-              transition: "all 0.25s",
-              background: t.toggleBg,
-              border: `1px solid ${t.toggleBorder}`,
-              color: t.muted,
-            }}
-          >
-            <span style={{ fontSize: 12, lineHeight: 1 }}>{"\uD83D\uDD0D"}</span>
-            <span>ZOOM</span>
-          </button>
+          <div style={{ marginLeft: "auto", display: "flex", gap: 6, pointerEvents: "auto" }}>
+            {showPillControls && !analysisDrawerOpen ? (
+              <button
+                aria-label={msg("viewer.tools.fieldMapLabel")}
+                onClick={() => {
+                  onAnalysisTabChange("fieldMap");
+                  onAnalysisDrawerToggle(true);
+                }}
+                style={{
+                  borderRadius: 10,
+                  cursor: "pointer",
+                  padding: "4px 10px",
+                  fontSize: 9,
+                  fontFamily: "inherit",
+                  letterSpacing: "0.08em",
+                  transition: "all 0.25s",
+                  background: t.toggleBg,
+                  border: `1px solid ${t.toggleBorder}`,
+                  color: t.muted,
+                }}
+              >
+                {msg("viewer.tools.fieldMap")}
+              </button>
+            ) : null}
+            <button
+              aria-label={msg("viewer.tools.zoomLabel")}
+              onClick={() => onZoomPanToggle(true)}
+              style={{
+                borderRadius: 10,
+                cursor: "pointer",
+                padding: "4px 10px",
+                display: "flex",
+                alignItems: "center",
+                gap: 5,
+                fontSize: 9,
+                fontFamily: "inherit",
+                letterSpacing: "0.08em",
+                transition: "all 0.25s",
+                background: t.toggleBg,
+                border: `1px solid ${t.toggleBorder}`,
+                color: t.muted,
+              }}
+            >
+              <span style={{ fontSize: 12, lineHeight: 1 }}>{"\uD83D\uDD0D"}</span>
+              <span>{msg("viewer.tools.zoom")}</span>
+            </button>
+          </div>
         </div>
       ) : null}
 
@@ -540,7 +554,7 @@ const ViewportControls = memo(function ViewportControls({
       {zoomPanActive ? (
         <div
           role="toolbar"
-          aria-label="Zoom and pan controls"
+          aria-label={msg("viewer.tools.zoomControls")}
           style={{
             position: "absolute",
             bottom: 10,
@@ -558,7 +572,7 @@ const ViewportControls = memo(function ViewportControls({
             <span style={{ color: t.muted, fontSize: 10, marginRight: 2 }}>{textRun(zoomLevel.toFixed(1), "x")}</span>
           ) : null}
           <button
-            aria-label="Reset zoom"
+            aria-label={msg("viewer.tools.zoomReset")}
             onClick={onZoomReset}
             style={{
               borderRadius: 10,
@@ -572,10 +586,10 @@ const ViewportControls = memo(function ViewportControls({
               letterSpacing: "0.08em",
             }}
           >
-            RESET
+            {msg("viewer.reset")}
           </button>
           <button
-            aria-label="Exit zoom and pan mode"
+            aria-label={msg("viewer.tools.zoomCancelLabel")}
             onClick={() => onZoomPanToggle(false)}
             style={{
               borderRadius: 10,
@@ -589,7 +603,7 @@ const ViewportControls = memo(function ViewportControls({
               letterSpacing: "0.08em",
             }}
           >
-            CANCEL
+            {msg("viewer.tools.zoomCancel")}
           </button>
         </div>
       ) : null}

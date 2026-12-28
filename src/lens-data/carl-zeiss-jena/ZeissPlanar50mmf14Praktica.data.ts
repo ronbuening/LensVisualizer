@@ -70,7 +70,7 @@ const LENS_DATA = {
       vd: 54.7,
       indexReference: "e",
       focalLengthMm: 73.434,
-      glass: "K-LaK12 (coordinate-compatible dispersion proxy; historical supplier unconfirmed)",
+      glass: "LAKL12 (coordinate-compatible dispersion proxy; historical supplier unconfirmed)",
       diagramLabel: "L1",
     },
     {
@@ -94,7 +94,7 @@ const LENS_DATA = {
       vd: 27.9,
       indexReference: "e",
       focalLengthMm: -62.169,
-      glass: "S-TIH3 (coordinate-compatible dispersion proxy; historical supplier unconfirmed)",
+      glass: "FD3 (coordinate-compatible dispersion proxy; historical supplier unconfirmed)",
       diagramLabel: "L3",
     },
     {

@@ -14,10 +14,16 @@ covered by [`viewer-and-diagram.md`](viewer-and-diagram.md).
 
 - `src/components/search/CatalogSearchBox.tsx` navigates an exact lens-name/patent/author hit straight to its page and
   sends every other query to `/search?q=`. The homepage mounts it below the hero; `PageNavBar` and the viewer's
-  `BreadcrumbBar` provide a persistent Search link on every other route.
+  `BreadcrumbBar` provide a persistent Search link on every other route. `/search` focuses the box when it opens
+  without a query. The homepage suggestions stay a list of links: the arrow keys move focus through them and back to
+  the box, and a typed character returns there.
 - `SidebarLayout` is a sticky column on wide viewports (>= 1200 px) and stacks above the content on narrow ones; the
   stacked layout is the SSR/first-render default so crawlers see the links.
 - Maker, mount, format, and teleconverter indexes use `LinkListSidebar` for in-page jumps to their displayed entries.
+- `LensSelector` moves focus into its open panel and takes arrow keys, Enter and Escape there. Given a `filter` it puts
+  a filter box above the list, matched with the catalog search's lens-name rules (`src/utils/catalog/searchText.ts`, which
+  stays free of the search index so the control does not load it); given `recent` it adds a toggle that lists those
+  keys. The viewer's lens pickers pass both.
 - `DropdownPanel` (used by `LensSelector`) and `HelpTooltipButton` render through portals with viewport positioning and
   Escape handling; reuse them instead of adding inline dropdowns. `HelpTooltipButton` opens on mouse hover only (pointer
   events), so a tap's compatibility `mouseenter` cannot open it before the tap's click toggles it.
@@ -52,6 +58,13 @@ modeled group movement is available. Without modeled focus travel, the disabled 
 Shift/tilt sliders expose independent zero-reset actions through the shared
 `SliderResetButton`, which comparison mode's shared sliders reuse.
 
+`SensorStackControl` in `TopBar` chooses the camera glass behind a pane's lens (`optics-engine.md`, Sensor Stack
+Simulation). It is offered for a lens whose source lists rear plates or that has been reviewed. The button always names
+what is on screen: `SENSOR: SOURCE`, the simulated thickness, a request to choose, or a warning when a choice cannot be
+honoured. The panel shows thickness, layers, the basis of the numbers, assumptions, sources and the focus shift, and
+returns to the source in one click. Waiting for a mount or for a glass is not an error and is not shown as one. Profile
+names, evidence and sources are English data and carry `lang`.
+
 Patent-positions mode is the SLIDERS / PATENT POSITIONS group drawn by `PositionModeToggle` in `BreadcrumbBar`, ahead
 of the search link and theme toggles. Below the wide breakpoint it collapses to one PATENT on/off button so the
 breadcrumb trail keeps its room. It changes how the page's zoom and
@@ -83,7 +96,7 @@ viewport. How it is launched depends on `AnalysisControlsMode` (`lensDiagram/pan
 `LensDiagramPanel`:
 
 - `pill` (mobile, below the 900px `isWide` breakpoint): the "ABERRATIONS & DISTORTIONS" pill and the FIELD MAP and
-  ZOOM buttons float on the diagram (FIELD MAP opens the drawer on that tab); the drawer slides down with its own horizontal tab strip, which scrolls itself (never the page) to keep
+  ZOOM buttons float on the diagram in one row that wraps on narrow phones (FIELD MAP opens the drawer on that tab); the drawer slides down with its own horizontal tab strip, which scrolls itself (never the page) to keep
   the active tab in view with a margin, and marks it `aria-pressed`.
 - `dock` (desktop single-lens): `AnalysisDock` renders two rows of tab buttons and a final column holding ZOOM above
   the tab marked `dock: "zoom-column"` (FIELD MAP), in the bottom band of `DiagramViewport`, below a `position: relative` stage that holds the SVG, overlays, and drawer. The
@@ -110,6 +123,13 @@ To add a tab, follow the five registration points in `agent_docs/adding_an_analy
 thin container over the section components and data hooks in `src/components/display/analysis/aberrations/`; the
 every tab except MTF reads its results through `useAnalysisJob`, which runs the accessor in the panel's analysis worker
 and falls back to the main thread when no worker is available.
+
+With pure shift, the MTF chart shows signed sensor heights and marks the optical axis where it crosses
+the frame. The frequency overview compares top, center and bottom. The single-lens Field map control pairs
+sagittal and tangential MTF at one frequency with an optional comparison aperture. Both it and the separate
+Field Map tab use `FieldMapSvg` to clip the radial profiles to the declared rectangle. Photo orientation
+rotates the projected sensor image by 180° and Sensor orientation matches the signed chart. Switching
+orientation or frequency reuses the same worker result.
 
 `MtfTab` renders one lens's `useMtfTabModel` through the section components in `mtf/MtfSections.tsx`; the comparison
 workspace renders two models through the same sections. `MtfChart` and the two-lens `MtfComparisonChart` build their

@@ -1,0 +1,12 @@
+---
+translatedFrom: b915db78
+notableDesigns: Actinic Triplet、Actinic Doublet、Rapid Symmetrical、Portable Symmetrical、Concentric、Xpres、ライセンス生産のGoerz Double Anastigmat
+---
+
+Andrew Ross（1798～1859年）は、1813年からロンドンの光学職人John Corlessのもとで徒弟として学び、1830年にクラーケンウェルで自分の店を開いた。1837年ごろから1841年にかけて、Joseph Jackson Listerの新しい設計による顕微鏡対物レンズを製作し、1841年にはロンドン顕微鏡学会の創立会員となった。1840年ごろからは、2つのアクロマート群からなるカメラ用レンズも製造した。H. Collenのために製作したレンズは、目で見た焦点と感光材料に写る焦点（化学焦点）が一致するように補正された最初のレンズである。
+
+1859年にAndrew Rossが死去すると、息子のThomasが事業を継ぎ、会社はRoss & Co.となった。一方、娘婿のJohn Henry Dallmeyerは望遠鏡部門を相続し、自分の会社を設立した。Thomas Rossは1861年にActinic Triplet、1864年にActinic Doubletを発売した。Actinic DoubletはCollenのレンズを手本にした非対称型で、HarrisonのGlobeより明るかった。Thomas Rossは1870年に死去した。1888年にはH. L. H. Schroederが、像面が平坦で非点収差のない対称型ダブレットConcentricを同社のために設計し、1892年に発売された。
+
+1890年代、Rossはイギリス本国とその帝国領向けに、ZeissとGoerzのレンズをライセンス生産した。イギリスでの製造権は、Zeissのアナスチグマートについては1890年、GoerzのDoppel-Anastigmatについては1893年に取得した。1891年にクラパム・コモン・ノース・サイドに土地と建物を購入し、1897年にRoss Ltdとして株式を公開した。第一次世界大戦中は、政府が全生産を引き取り、ミル・ヒルにあったZeissの工場の管理も同社に任せた。1915～16年には、クラパムに新しい工場棟を建てた。その後のカメラ用レンズにはXpresシリーズがある。
+
+Rossは1948年にBarnet Ensignと合併してBarnet Ensign Rossとなり、1954年にRoss Ensignと改称した。1961年にカメラの製造をやめたが、双眼鏡などの光学製品は続けた。1975年に会社が売却されてクラパムでの製造は終わり、事業はAvimoに移った。AvimoはのちにThalesの一部となった。

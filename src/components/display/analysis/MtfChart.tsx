@@ -10,6 +10,9 @@
 import { useId, type Ref } from "react";
 import type { MtfSweepSample, MtfFieldResult, MtfResult } from "../../../types/mtf.js";
 import type { Theme } from "../../../types/theme.js";
+import { sentences } from "../../../i18n/lists.js";
+import type { MessageKey } from "../../../i18n/types.js";
+import { msg } from "../../../i18n/viewerMsg.js";
 import {
   type MtfChartFrequency,
   type MtfChartView,
@@ -25,6 +28,7 @@ import {
   mtfStableThroughLabel,
   resolveMtfFrequencyField,
 } from "./mtf/mtfPresentation.js";
+import { mtfNotesText } from "./mtf/mtfNoteText.js";
 import {
   endLabels,
   fieldHeight,
@@ -34,6 +38,7 @@ import {
   mtfChartDomain,
   sortedFields,
   sweepSeries,
+  type MarkerShape,
   type MtfSeries,
 } from "./mtf/mtfChartSeries.js";
 import {
@@ -95,6 +100,27 @@ interface MtfChartProps {
 /** Markers stay readable up to this many fields (5 % steps). */
 const MAX_MARKED_FIELDS = 21;
 
+const VIEW_NAME: Record<MtfChartView, string> = {
+  field: msg("mtf.overField"),
+  frequency: msg("mtf.overFrequency"),
+  aperture: msg("mtf.overAperture"),
+  zoom: msg("mtf.overZoom"),
+};
+const AXIS_LABEL: Record<MtfChartView, string> = {
+  field: msg("mtf.axis.field"),
+  frequency: msg("mtf.axis.frequency"),
+  aperture: msg("mtf.axis.aperture"),
+  zoom: msg("mtf.axis.zoom"),
+};
+/** Legend entry of a series, naming its marker. */
+const MARKER_LEGEND = {
+  circle: "mtf.marker.circle",
+  square: "mtf.marker.square",
+  triangle: "mtf.marker.triangle",
+  diamond: "mtf.marker.diamond",
+  cross: "mtf.marker.cross",
+} as const satisfies Record<MarkerShape, MessageKey>;
+
 interface LimitCurvesProps {
   series: readonly MtfSeries[];
   xScale: (value: number) => number;
@@ -113,7 +139,7 @@ export default function MtfChart({
   t,
   stale = false,
   comparison = null,
-  comparisonLabel = "Comparison",
+  comparisonLabel = msg("mtf.comparison"),
   diagnostic = false,
   advanced = false,
   diffractionLimit = false,
@@ -138,6 +164,9 @@ export default function MtfChart({
   const ownDomain = mtfChartDomain(result, view, sweepSamples);
   /** This lens's own extent; a shared axis may run further. */
   const ownMaxX = ownDomain?.max ?? 1;
+  const minX = isSweep ? 0 : (domain?.min ?? ownDomain?.min ?? 0);
+  const sensor = view === "field" ? result.support.shiftedSensor : undefined;
+  const axis = -(sensor?.shiftMm ?? 0);
   const maxX = isSweep ? ownMaxX : (domain?.max ?? ownMaxX);
   const sweepDomain = isSweep ? (domain ?? ownDomain) : null;
   const apertureStart = sweepDomain?.min ?? 1;
@@ -151,7 +180,7 @@ export default function MtfChart({
   );
   const xScale = isSweep
     ? (value: number) => apertureScale(Math.log2(value))
-    : linearScale(0, maxX, plotLeft, plotRight);
+    : linearScale(minX, maxX, plotLeft, plotRight);
   const yScale = linearScale(0, 1, plotBottom, plotTop);
   const selectedField = resolveMtfFrequencyField(result, frequencyField);
   const buildSeries = (source: MtfResult, limit = false) =>
@@ -179,7 +208,14 @@ export default function MtfChart({
       ? result.frequenciesPerMm
       : fields.map((f) => fieldHeight(f));
   const edge = view === "field" ? result.geometry?.modeledEdgeHeightMm : undefined;
-  const hatched = edge !== undefined && edge < ownMaxX - 1e-6;
+  const outside =
+    edge === undefined
+      ? []
+      : [
+          [ownDomain?.min ?? 0, Math.min(ownMaxX, axis - edge)],
+          [Math.max(ownDomain?.min ?? 0, axis + edge), ownMaxX],
+        ].filter(([from, to]) => to - from > 1e-6);
+  const hatched = edge !== undefined && outside.length > 0;
   let annularEdgeNote: string | null = null;
   if (hatched && result.geometry?.annularPlateScaleMm !== undefined) {
     const last = fields.findLast((_, i) =>
@@ -203,29 +239,31 @@ export default function MtfChart({
     samples,
     area,
     // Sweeps are spaced by log2(N), so the nearest station is found on the drawn scale.
-    locate: (fraction) => (isSweep ? plotLeft + fraction * (plotRight - plotLeft) : fraction * maxX),
+    locate: (fraction) => (isSweep ? plotLeft + fraction * (plotRight - plotLeft) : minX + fraction * (maxX - minX)),
     position: isSweep ? xScale : undefined,
     linkedX: crosshairX,
     onChange: onCrosshairChange,
   });
   const activeX = active !== null ? samples[active] : null;
   return (
-    <figure
-      ref={exportRef}
-      style={{ margin: "12px 0" }}
-      aria-label={`Simulated MTF versus ${view === "zoom" ? "focal length" : isSweep ? "aperture" : view === "frequency" ? "spatial frequency" : "image height"}`}
-    >
+    <figure ref={exportRef} style={{ margin: "12px 0" }} aria-label={sensor ? msg("mtf.overSensor") : VIEW_NAME[view]}>
       <div
         tabIndex={0}
         role="group"
-        aria-label="MTF chart values: hover, or focus and use the arrow keys"
+        aria-label={msg("mtf.chartValues")}
         {...handlers}
         style={{ outlineOffset: 2, touchAction: "pan-y" }}
       >
         <SvgChartFrame
           area={area}
           t={t}
-          xTicks={isSweep ? sweepSamples.map(mtfSweepX) : niceTicks(0, maxX, 5)}
+          xTicks={
+            isSweep
+              ? sweepSamples.map(mtfSweepX)
+              : sensor
+                ? [minX, minX / 2, 0, maxX / 2, maxX]
+                : niceTicks(minX, maxX, 5)
+          }
           yTicks={[0, 0.2, 0.4, 0.6, 0.8, 1]}
           xScale={xScale}
           yScale={yScale}
@@ -239,15 +277,7 @@ export default function MtfChart({
                   : v.toFixed(1)
           }
           yTickLabel={(v) => v.toFixed(1)}
-          xLabel={
-            view === "zoom"
-              ? "Focal length (mm)"
-              : isSweep
-                ? "f-number"
-                : view === "frequency"
-                  ? "Spatial frequency (lp/mm)"
-                  : "Image height (mm)"
-          }
+          xLabel={sensor ? msg("mtf.axis.sensor") : AXIS_LABEL[view]}
           yLabel="MTF"
         >
           {view === "zoom"
@@ -258,7 +288,7 @@ export default function MtfChart({
                 .map((sample) => (
                   <g key={sample.zoomT} data-testid="mtf-current-zoom">
                     <path d={`M${xScale(mtfSweepX(sample)) - 4},${plotBottom + 3}l8,0l-4,5Z`} fill={t.value} />
-                    <title>{`Current zoom: ${mtfSweepX(sample)} mm`}</title>
+                    <title>{msg("mtf.currentZoom", { focal: mtfSweepX(sample) })}</title>
                   </g>
                 ))
             : null}
@@ -275,32 +305,55 @@ export default function MtfChart({
                   <line x1={0} y1={0} x2={0} y2={6} stroke={t.muted} strokeWidth={1} opacity={0.45} />
                 </pattern>
               </defs>
-              <rect
-                x={xScale(edge)}
-                y={plotTop}
-                width={xScale(ownMaxX) - xScale(edge)}
-                height={area.plotH}
-                fill={`url(#${patternId})`}
+              {outside.map(([from, to]) => (
+                <g key={from}>
+                  <rect
+                    x={xScale(from)}
+                    y={plotTop}
+                    width={xScale(to) - xScale(from)}
+                    height={area.plotH}
+                    fill={`url(#${patternId})`}
+                  >
+                    <title>
+                      {annularEdgeNote ??
+                        msg(obstructedStop ? "mtf.outsideAnnulus" : "mtf.outsideAperture", { edge: edge.toFixed(1) })}
+                    </title>
+                  </rect>
+                  {xScale(to) - xScale(from) >= 44 ? (
+                    <text
+                      x={(xScale(from) + xScale(to)) / 2}
+                      y={plotTop + 10}
+                      textAnchor="middle"
+                      fill={t.muted}
+                      fontSize={7.5}
+                      fontFamily="inherit"
+                    >
+                      {msg("mtf.outside")}
+                    </text>
+                  ) : null}
+                </g>
+              ))}
+            </g>
+          ) : null}
+          {sensor && axis >= minX && axis <= maxX ? (
+            <g>
+              <line
+                x1={xScale(axis)}
+                x2={xScale(axis)}
+                y1={plotTop}
+                y2={plotBottom}
+                stroke={t.muted}
+                strokeDasharray="2,3"
+              />
+              <text
+                x={xScale(axis)}
+                y={plotTop - 5}
+                fontSize={8}
+                textAnchor={axis < minX / 2 ? "start" : axis > maxX / 2 ? "end" : "middle"}
+                fill={t.muted}
               >
-                <title>
-                  {annularEdgeNote ??
-                    (obstructedStop
-                      ? `Outside the model: beyond ${edge.toFixed(1)} mm the annulus reference pair is incomplete.`
-                      : `Outside the model: beyond ${edge.toFixed(1)} mm its clear apertures pass no light, or no chief ray to place it by.`)}
-                </title>
-              </rect>
-              {xScale(ownMaxX) - xScale(edge) >= 44 ? (
-                <text
-                  x={(xScale(edge) + xScale(ownMaxX)) / 2}
-                  y={plotTop + 10}
-                  textAnchor="middle"
-                  fill={t.muted}
-                  fontSize={7.5}
-                  fontFamily="inherit"
-                >
-                  Outside model
-                </text>
-              ) : null}
+                {msg("mtf.axisMark")}
+              </text>
             </g>
           ) : null}
           {nyquist !== null ? (
@@ -502,32 +555,35 @@ export default function MtfChart({
             t={t}
             color={s.color}
             marker={marked ? s.marker : undefined}
-            label={view !== "field" ? `${s.label} (${s.marker} markers)` : s.label}
+            label={view !== "field" && s.marker ? msg(MARKER_LEGEND[s.marker], { label: s.label }) : s.label}
           />
         ))}
-        <LegendItem t={t} color={t.value} label="Sagittal" />
-        <LegendItem t={t} color={t.value} dash={TANGENTIAL_DASH} label="Tangential (meridional)" />
+        <LegendItem t={t} color={t.value} label={msg("mtf.sagittal")} />
+        <LegendItem t={t} color={t.value} dash={TANGENTIAL_DASH} label={msg("mtf.tangential")} />
         {!isSweep && comparison ? (
-          <LegendItem t={t} color={t.value} thin label={`${comparisonLabel} (thin lines)`} />
+          <LegendItem t={t} color={t.value} thin label={msg("mtf.thinLines", { label: comparisonLabel })} />
         ) : null}
         {limits.length || comparedLimits.length ? (
           <>
             <span>{MTF_DIFFRACTION_LIMIT_LABEL}</span>
-            <LegendItem t={t} color={t.muted} thin dash="1,3" label="Limit S (dotted)" />
-            <LegendItem t={t} color={t.muted} thin dash="5,3,1,3" label="Limit T (dash-dot)" />
+            <LegendItem t={t} color={t.muted} thin dash="1,3" label={msg("mtf.limitS")} />
+            <LegendItem t={t} color={t.muted} thin dash="5,3,1,3" label={msg("mtf.limitT")} />
           </>
         ) : null}
         {nyquistLabel ? (
-          <span role="status">{`${nyquistLabel}${nyquist! > maxX ? " — beyond chart range" : ""}. ${MTF_NYQUIST_NOTE}`}</span>
+          <span role="status">
+            {sentences([
+              msg("charts.sentence", {
+                text: nyquist! > maxX ? msg("mtf.nyquistBeyond", { label: nyquistLabel }) : nyquistLabel,
+              }),
+              MTF_NYQUIST_NOTE,
+            ])}
+          </span>
         ) : null}
-        {hatched ? <LegendItem t={t} color={t.muted} hatch label="Outside model" /> : null}
-        {view === "frequency" && diagnostic ? <span>Faded: beyond the converged frequency band.</span> : null}
-        {view === "field" && pending ? <span>Lighter dotted spans bridge fields still calculating.</span> : null}
-        <span>
-          {diagnostic
-            ? "Diagnostic estimates include unconverged values; they are not reliable performance measurements."
-            : "Gaps mark unavailable or unconverged values."}
-        </span>
+        {hatched ? <LegendItem t={t} color={t.muted} hatch label={msg("mtf.outside")} /> : null}
+        {view === "frequency" && diagnostic ? <span>{msg("mtf.faded")}</span> : null}
+        {view === "field" && pending ? <span>{msg("mtf.bridged")}</span> : null}
+        <span>{msg(diagnostic ? "mtf.diagnosticNote" : "mtf.gaps")}</span>
       </figcaption>
     </figure>
   );
@@ -604,44 +660,61 @@ function readout(
         ? `f/${formatFNumber(x)}`
         : view === "frequency"
           ? `${x} lp/mm`
-          : `${x.toFixed(2)} mm`;
-  const detail = (field: MtfFieldResult | undefined) =>
-    advanced && field ? ` (${mtfFieldStatusLabel(field)}; stable through: ${mtfStableThroughLabel(field)})` : "";
-  const fieldDetail = view === "field" ? detail(field) : "";
+          : field?.sensorHeightMm !== undefined && field.targetImageHeightMm !== null
+            ? `${x.toFixed(2)} mm · ${msg("fieldMap.read.distance", { distance: field.targetImageHeightMm.toFixed(2) })}`
+            : `${x.toFixed(2)} mm`;
+  /** Name a position or a series, with its field's status in the advanced view. */
+  const detailed = (name: string, field: MtfFieldResult | undefined) =>
+    advanced && field
+      ? msg("mtf.readout.detail", { at: name, status: mtfFieldStatusLabel(field), band: mtfStableThroughLabel(field) })
+      : name;
   if (view === "field" && field && field.status !== "converged" && field.status !== "unconverged")
-    return `${at}${fieldDetail}: ${field.status === "pending" ? "still calculating" : field.message}`;
-  const format = (s: MtfSeries, status = "") => {
+    return msg("mtf.readout.state", {
+      at: detailed(at, field),
+      state: field.status === "pending" ? msg("mtf.readout.calculating") : mtfNotesText(field.message),
+    });
+  const format = (s: MtfSeries, name = s.label) => {
     const sagittal = s.sagittal[index];
     const tangential = s.tangential[index];
     return typeof sagittal !== "number" || typeof tangential !== "number"
-      ? `${s.label}${status} —`
-      : `${s.label}${status} S ${sagittal.toFixed(3)} T ${tangential.toFixed(3)}`;
+      ? `${name} —`
+      : `${name} S ${sagittal.toFixed(3)} T ${tangential.toFixed(3)}`;
   };
+  const formatAll = (list: readonly MtfSeries[]) => list.map((s) => format(s)).join(" · ");
   const main = series
-    .map((s) =>
-      format(
-        s,
-        view === "aperture" || view === "zoom"
-          ? (() => {
-              const sampled = s.sampleFields?.[index];
-              const height = fieldHeight(sampled);
-              return `${view === "zoom" && sampled ? ` (${(sampled.fieldFraction * 100).toFixed(0)} %${height !== null ? ` · ${height.toFixed(3)} mm` : ""})` : ""}${detail(sampled)}`;
-            })()
-          : view === "frequency"
-            ? detail(s.field)
-            : "",
-      ),
-    )
+    .map((s) => {
+      if (view === "field") return format(s);
+      if (view === "frequency") return format(s, detailed(s.label, s.field));
+      const sampled = s.sampleFields?.[index];
+      const height = fieldHeight(sampled);
+      const position =
+        view === "zoom" && sampled
+          ? ` (${(sampled.fieldFraction * 100).toFixed(0)} %${height !== null ? ` · ${height.toFixed(3)} mm` : ""})`
+          : "";
+      return format(s, detailed(`${s.label}${position}`, sampled));
+    })
     .join(" · ");
-  const comparisonPosition =
-    view === "field" ? ` at ${comparisonHeight === null ? "unknown height" : `${comparisonHeight.toFixed(2)} mm`}` : "";
-  const extra = compared.length
-    ? ` · ${comparisonLabel}${comparisonPosition}: ${compared.map((s) => format(s)).join(" · ")}`
-    : "";
-  const reference = limits.length ? ` · Diffraction limit: ${limits.map((s) => format(s)).join(" · ")}` : "";
-  const comparisonReference = comparedLimits.length
-    ? ` · ${comparisonLabel} diffraction limit: ${comparedLimits.map((s) => format(s)).join(" · ")}`
-    : "";
-  const status = fieldDetail || (view === "field" && field?.status === "unconverged" ? " (unconverged)" : "");
-  return `${at}${status}${diagnostic ? " — diagnostic estimates" : ""} — ${main}${extra}${reference}${comparisonReference}`;
+  const parts = [main];
+  if (compared.length) {
+    const values = formatAll(compared);
+    parts.push(
+      view !== "field"
+        ? msg("mtf.readout.values", { label: comparisonLabel, values })
+        : comparisonHeight === null
+          ? msg("mtf.readout.valuesUnknown", { label: comparisonLabel, values })
+          : msg("mtf.readout.valuesAt", { label: comparisonLabel, height: comparisonHeight.toFixed(2), values }),
+    );
+  }
+  if (limits.length) parts.push(msg("mtf.readout.limit", { values: formatAll(limits) }));
+  if (comparedLimits.length)
+    parts.push(msg("mtf.readout.limitOf", { label: comparisonLabel, values: formatAll(comparedLimits) }));
+  const position =
+    view !== "field"
+      ? at
+      : advanced
+        ? detailed(at, field)
+        : field?.status === "unconverged"
+          ? msg("mtf.readout.unconverged", { at })
+          : at;
+  return `${diagnostic ? msg("mtf.readout.diagnostic", { at: position }) : position} — ${parts.join(" · ")}`;
 }

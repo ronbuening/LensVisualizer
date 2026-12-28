@@ -163,7 +163,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 17.381,
       glass:
-        "S-BAM4 (catalog-compatible spectral proxy; production supplier unresolved)",
+        "BAF4 (SCHOTT, discontinued; catalog-compatible spectral proxy; production supplier unresolved)",
       role: "Positive member of cemented L4 component.",
       diagramLabel: "L4b",
       cemented: "L4",

@@ -18,7 +18,7 @@ US 2020/0257181 A1, Yuichi Gyoda, Canon, Numerical Example 1, PDF pages 14–15 
 
 Sixteen glass elements form twelve air-separated components and five glass groups. The source separately counts the independently moving aperture stop as a zoom unit. Four cemented doublets are L6/L7, L8/L9, L10/L11 and L13/L14. The stop is source surface 14; B4 is the centered stabilization doublet. All optical radii, thicknesses, indices and source element focal lengths are retained.
 
-There is no cover-glass or filter block in this example. Source S21 is a flare-cutting diaphragm, not glass. It remains omitted from the sequential prescription: its gap is combined with d20=3.52, yielding 10.56/4.79/2.47 mm between B4 and B5. The source telephoto d21=−1.05 places that diaphragm behind the next front vertex, which the current forward sequential model cannot represent as an ordinary gap. This preserves vertex spacing and paraxial power but does not preserve diaphragm clipping. Its published diameters 25.93/22.49/21.91 mm remain an explicit modeling follow-up; vignetting/flare results are not full reproductions of this source diaphragm.
+There is no cover-glass or filter block in this example. S21 is a flare-cutting diaphragm attached to B4, 3.52 mm behind S20. It has its own opening at each zoom station. The model keeps the full S20–S22 air distance and clips rays at the diaphragm between their two glass intersections.
 
 ## Element by element
 
@@ -59,7 +59,7 @@ The published iris diameters are 16.52/20.93/26.65 mm. They now directly supply 
 
 ## Verification and limits
 
-Surface and image-circle checks pass with the explicit S3 rendering margin. Source zoom stations have no hidden rim trimming. The omitted flare diaphragm, unavailable finite-focus travel and centered IS remain source-model limitations even when those checks pass.
+Surface and image-circle checks pass with the explicit S3 rendering margin. Source zoom stations have no hidden rim trimming. Unavailable finite-focus travel and centered IS remain source-model limitations even when those checks pass.
 
 ## Sources
 
@@ -79,14 +79,27 @@ Rejected alternatives are explicit. Treating the S2A blank as clear sd 27.52 pro
 
 The source's dedicated **Effective diameter data** table gives physical Fno-stop diameters 16.52/20.93/26.65 mm at all three source stations; this is a station tuple, not an isolated generic effective-diameter cell. Its existing radii 8.26/10.465/13.325 remain authoritative. A geometry-identical 65-position diagnostic preserves every current z and sd, including current iris, exactly. The paraxial/admitted-beam aperture census is within 3% at **11/65** states: wide/middle pass, tele gives f/2.791057 versus stated 2.91 with source S17 limiting; 53 intermediate states have the published-iris convention discrepancy, worst −5.601269%. Exact aimed-rim working f-number uses a different convention: source wide/middle trace at **2.909700/2.909847**, essentially reproducing 2.91, while tele is vignetted at S11 and has no numeric result. Across 65 zooms and all seven aperture presets, 454/455 exact-working calls trace and one tele wide-open call is vignetted; classifications are identical before and after the outline-only change. No iris is fitted to either numerical criterion.
 
-All 65 format-corner chiefs reach at least 99% of the declared format. Independent bounding-sphere vector launches at printed source half-fields 54.47°/42.03°/32.51° reach image heights 20.884283/22.015042/22.210586 mm without clipping, versus source Y=21.64 mm; these rounded source-field/model differences remain qualified, without an invented projection or coefficient correction. Current-state 193-point pupil samples over 65 zooms and four fields retain source axial counts 193/193/169 and corner counts 98/136/132. Omitted source flare-stop clipping is still unavailable, so these are sampled runtime clearances rather than a full source-illumination reproduction.
+All 65 format-corner chiefs reach at least 99% of the declared format. Independent bounding-sphere vector launches at printed source half-fields 54.47°/42.03°/32.51° reach image heights 20.884283/22.015042/22.210586 mm without clipping, versus source Y=21.64 mm; these rounded source-field/model differences remain qualified, without an invented projection or coefficient correction.
 
 At the three source infinity stations, back-focus residuals are −0.000209/+0.004311/+0.002639 mm. Sparse-station linear interpolation is illustrative: zoom 0.28125 gives EFL 19.167711 versus displayed 20.259375 mm and a **−1.632517 mm** image-plane residual. It is not a source-certified continuous zoom cam. Finite focus remains disabled and IS centered. Across the 65 available states, all 1,040 rendered paths are finite, closed and connected, with zero hidden renderer trimming. The source-backed outlines, sampled runtime transmission and production correlation remain separate conclusions.
+### Flare-cutting diaphragm
 
-### Fully dimensioned flare plane — rejected restoration and representation limit
+The Effective diameter data table on PDF page 15 gives S21 diameters **25.93, 22.49 and 21.91 mm**.
+These are independent of the iris. The gap from the diaphragm to S22 is 7.04, 1.27 and −1.05 mm
+respectively. At telephoto the center of the next lens projects through the opening. At the opening
+edge the curved face still clears the diaphragm by 0.986 mm.
 
-The original's **Effective diameter data** table, PDF page 15 / printed 6, explicitly gives source flare row 21 diameters **25.93/22.49/21.91 mm**, hence clear radii **12.965/11.245/10.955 mm**. The Surface data on PDF page 14 / printed 5 puts it after fixed d20=3.52 mm, followed by d21=**7.04/1.27/−1.05 mm** at wide/middle/tele. These values are unambiguous source evidence. The current combined d20+d21 intervals remain 10.56/4.79/2.47 mm and preserve every glass vertex.
+The table compares the same lens without and with S21 at infinity, wide open.
+Corner results use a 21.63 mm image height. Sagittal and tangential MTF are calculated at
+90% of that height, 30 lp/mm, using the same best axial focus for each pair.
 
-A literal restoration trial inserts the flat source row and splits those intervals without changing any glass R/d, iris tuple or aggregate spacing. Ordinary sequential validation rejects its tele `gaps["21"].values[2][0]` and `[2][1]`: thickness −1.05 is negative. Physically, the tele plane lies 1.05 mm imageward of the next glass front vertex, while its opaque outer annulus can sit objectward of that curved face at the opening edge. Reordering the refraction to remove the signed step would change the source path. Independently, the current surface schema offers one scalar `sd`; station schedules address the primary iris only, so it cannot represent the secondary flare radii as published. A diagnostic wide-radius value only isolated the first validation failure; it is not an adopted constant substitute for the tuple.
+| Design focal length | Corner pupil fraction | Relative illumination | Sagittal MTF | Tangential MTF |
+| --- | --- | --- | --- | --- |
+| 15.45 mm | .375 → .375 | .165 → .165 | .565 → .565 | .394 → .394 |
+| 24 mm | .606 → .453 | .359 → .278 | .524 → .614 | .344 → .466 |
+| 33.95 mm | .551 → .425 | .394 → .315 | .620 → .654 | .516 → .652 |
 
-The source original remains usable and fully reviewed. These are explicit **source-model representation limitations**. The numerical prescription, source iris and combined spacings are retained; no refraction is reordered, no constant flare radius is invented, and no engine guard is relaxed. Revalidated current aperture, pupil, vector, SVG and working-f-number outcomes remain those reported above. A generic engine follow-up must support this source-positioned secondary aperture and its independent schedule before full source-illumination fidelity can be claimed.
+The diaphragm removes peripheral rays at the middle and long stations. This raises simulated
+contrast there while reducing corner brightness. At the long end the resulting curves agree
+less closely with the production chart. The model follows the patent dimensions. The intermediate
+openings follow linear interpolation between the three published stations.

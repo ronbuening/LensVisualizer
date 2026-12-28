@@ -64,7 +64,7 @@ primitive child**, which React updates through `textContent`:
 - Shared numeric/readout components take `string | number` values and own their text element.
 
 `translation/owned-text` (`scripts/translation-text-rule.mjs`) flags these JSX patterns, including router links, and
-reports itself when type information is missing. The shared Markdown renderer applies the same ownership to its parsed
+reports itself when type information is missing. `msg("key")` without values is fixed text, like a literal. The shared Markdown renderer applies the same ownership to its parsed
 tree (`rehypeOwnedText`), because lint cannot see generated Markdown. Opaque `ReactNode` props, components that return
 bare strings and third-party renderers are outside the rule; the detached-text audit in `agent_docs/testing_recipes.md`
 ("Translation DOM Replacement") catches them at runtime. SVG text is outside the rule (`agent_docs/decisions.md`).

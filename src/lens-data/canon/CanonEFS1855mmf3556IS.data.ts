@@ -248,11 +248,11 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 18.69, nominalFNumber: 3.63, label: "18 mm" },
+      { focalLengthMm: 18.69, nominalFNumber: 3.63, published: true, label: "18 mm" },
       // The source tabulates this geometry but gives no middle F-number.
       // Retain the existing unpublished middle target rather than invent source evidence.
-      { focalLengthMm: 32.08, nominalFNumber: 4.5 },
-      { focalLengthMm: 53.27, nominalFNumber: 5.86, label: "55 mm" },
+      { focalLengthMm: 32.08, nominalFNumber: 4.5, published: true },
+      { focalLengthMm: 53.27, nominalFNumber: 5.86, published: true, label: "55 mm" },
     ],
     step: 0.004,
   },

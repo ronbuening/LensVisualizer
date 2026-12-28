@@ -1,5 +1,6 @@
 import type { DistortionFieldGridResult, DistortionGridLine } from "../../../optics/analysis.js";
 import type { Theme } from "../../../types/theme.js";
+import { msg } from "../../../i18n/viewerMsg.js";
 
 interface DistortionFieldGridProps {
   grid: DistortionFieldGridResult;
@@ -40,13 +41,13 @@ export default function DistortionFieldGrid({ grid, t, width = VB_W, height = VB
   const { lines, idealFieldRadius } = grid;
   if (lines.length === 0) return null;
   const radial = grid.fieldReference !== undefined;
-  const radialLabel = grid.fieldReference === "annulus-pair" ? "zone-mean" : "chief-ray";
+  const zoneMean = grid.fieldReference === "annulus-pair";
   const idealGridLabel =
     grid.referenceKind === "fisheye-equidistant"
-      ? "ideal equidistant grid"
+      ? msg("distortion.grid.equidistant")
       : grid.referenceKind === "fisheye-equisolid"
-        ? "ideal equisolid grid"
-        : "ideal rectilinear grid";
+        ? msg("distortion.grid.equisolid")
+        : msg("distortion.grid.rectilinear");
 
   const plotSize = Math.min(width - PAD_X * 2, height - PAD_Y * 2 - 28);
   const plotX = (width - plotSize) / 2;
@@ -74,14 +75,13 @@ export default function DistortionFieldGrid({ grid, t, width = VB_W, height = VB
 
   return (
     <svg viewBox={`0 0 ${width} ${height}`} width="100%" style={{ maxWidth: width, display: "block" }}>
-      {radial ? (
-        <title>{`Radial ${radialLabel} field grid. Solid lines end at the complete-reference limit.`}</title>
-      ) : (
-        <title>
-          Traced chief-ray field grid. Dashed lines show the {idealGridLabel} clipped to the current image circle; solid
-          lines show the traced chief-ray image positions for the same 2D field samples.
-        </title>
-      )}
+      <title>
+        {!radial
+          ? msg("distortion.grid.label", { grid: idealGridLabel })
+          : zoneMean
+            ? msg("distortion.grid.labelZone")
+            : msg("distortion.grid.labelChief")}
+      </title>
 
       <rect x={plotX} y={plotY} width={plotSize} height={plotSize} rx={4} fill="none" stroke={t.panelBorder} />
       <circle
@@ -146,21 +146,23 @@ export default function DistortionFieldGrid({ grid, t, width = VB_W, height = VB
       <g transform={`translate(${plotX}, ${plotY + plotSize + 16})`}>
         <line x1={0} y1={0} x2={16} y2={0} stroke={idealColor} strokeWidth={0.9} strokeDasharray="4,3" />
         <text x={22} y={3} fill={t.muted} fontSize={8} fontFamily="inherit">
-          Dashed = {idealGridLabel}
+          {msg("distortion.grid.dashed", { grid: idealGridLabel })}
         </text>
       </g>
 
       <g transform={`translate(${plotX}, ${plotY + plotSize + 30})`}>
         <line x1={0} y1={0} x2={16} y2={0} stroke={distortedColor} strokeWidth={1.35} />
         <text x={22} y={3} fill={t.muted} fontSize={8} fontFamily="inherit">
-          {radial ? `Solid = radial ${radialLabel} field` : "Solid = traced chief-ray field"}
+          {!radial
+            ? msg("distortion.grid.solid")
+            : zoneMean
+              ? msg("distortion.grid.solidZone")
+              : msg("distortion.grid.solidChief")}
         </text>
       </g>
 
       <text x={width / 2} y={height - 2} textAnchor="middle" fill={t.muted} fontSize={8.5} fontFamily="inherit">
-        {radial
-          ? "Rotated radial mapping within the complete-reference limit"
-          : "True 2D field trace clipped to the current image circle"}
+        {radial ? msg("distortion.grid.footerRadial") : msg("distortion.grid.footer")}
       </text>
     </svg>
   );

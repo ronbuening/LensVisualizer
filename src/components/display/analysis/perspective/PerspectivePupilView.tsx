@@ -2,7 +2,8 @@ import type { PerspectivePupilAnalysis } from "../../../hooks/analysisTransport.
 import type { Theme } from "../../../../types/theme.js";
 import { AnalysisMetricRow } from "../analysisUi.js";
 import PerspectiveSignedChart from "./PerspectiveSignedChart.js";
-import { textRun } from "../../../../utils/text.js";
+import { msg } from "../../../../i18n/viewerMsg.js";
+import { perspectiveRowLabel, perspectiveStatusLabel } from "./perspectiveAnalysisUi.js";
 
 interface PerspectivePupilViewProps {
   analysis: PerspectivePupilAnalysis;
@@ -18,32 +19,43 @@ export default function PerspectivePupilView({ analysis, t }: PerspectivePupilVi
   return (
     <div style={{ display: "grid", gap: 12 }}>
       <div style={{ display: "grid", gap: 4 }}>
-        <span style={{ fontSize: 10.5, color: t.muted }}>Perspective pupil analysis — lens and camera frames</span>
-        <span style={{ fontSize: 9, color: t.muted, lineHeight: 1.45 }}>
-          Intrinsic entrance and exit pupils remain properties of the lens-local prescription. The signed curves show
-          how their apparent centers move in the fixed camera frame after the stop and glass are posed.
-        </span>
+        <span style={{ fontSize: 10.5, color: t.muted }}>{msg("perspective.pupil.heading")}</span>
+        <span style={{ fontSize: 9, color: t.muted, lineHeight: 1.45 }}>{msg("perspective.pupil.intro")}</span>
       </div>
       <div style={{ display: "grid", gap: 5 }}>
-        <span style={{ color: t.desc, fontSize: 10, fontWeight: 650 }}>Intrinsic / lens-local pupils</span>
+        <span style={{ color: t.desc, fontSize: 10, fontWeight: 650 }}>{msg("perspective.pupil.intrinsic")}</span>
         <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
-          <AnalysisMetricRow label="EP radius" value={formatMm(entrance.semiDiameterMm)} t={t} />
-          <AnalysisMetricRow label="EP Z from stop" value={formatSignedMm(entrance.zRelativeToStopMm)} t={t} />
-          <AnalysisMetricRow label="XP radius" value={exit.telecentric ? "∞" : formatMm(exit.semiDiameterMm)} t={t} />
           <AnalysisMetricRow
-            label="XP Z from rear vertex"
-            value={exit.telecentric ? "∞ (telecentric)" : formatSignedMm(exit.zRelativeToLastSurfaceMm)}
+            label={msg("perspective.pupil.epRadius")}
+            value={formatMm(entrance.semiDiameterMm)}
+            t={t}
+          />
+          <AnalysisMetricRow
+            label={msg("perspective.pupil.epZ")}
+            value={formatSignedMm(entrance.zRelativeToStopMm)}
+            t={t}
+          />
+          <AnalysisMetricRow
+            label={msg("perspective.pupil.xpRadius")}
+            value={exit.telecentric ? "∞" : formatMm(exit.semiDiameterMm)}
+            t={t}
+          />
+          <AnalysisMetricRow
+            label={msg("perspective.pupil.xpZ")}
+            value={
+              exit.telecentric ? msg("vignetting.pupils.telecentric") : formatSignedMm(exit.zRelativeToLastSurfaceMm)
+            }
             t={t}
           />
         </div>
       </div>
       <PerspectiveSignedChart
-        title="Apparent pupil displacement in the fixed camera frame"
-        valueLabel="Vertical displacement (mm)"
+        title={msg("perspective.pupil.chart")}
+        valueLabel={msg("perspective.verticalDisplacement")}
         t={t}
         series={[
           {
-            label: "Apparent EP from posed intrinsic EP",
+            label: msg("perspective.pupil.ep"),
             color: t.pupilEntrance,
             points: analysis.samples.map((sample) => ({
               v: sample.requestedSensorUv.v,
@@ -52,7 +64,7 @@ export default function PerspectivePupilView({ analysis, t }: PerspectivePupilVi
             })),
           },
           {
-            label: "Apparent XP from posed intrinsic XP",
+            label: msg("perspective.pupil.xp"),
             color: t.pupilExit,
             points: analysis.samples.map((sample) => ({
               v: sample.requestedSensorUv.v,
@@ -63,25 +75,23 @@ export default function PerspectivePupilView({ analysis, t }: PerspectivePupilVi
         ]}
       />
       <AnalysisMetricRow
-        label="Coverage"
+        label={msg("charts.coverage")}
         value={`${usableCount}/${analysis.samples.length}`}
-        note="signed sensor samples with an apparent pupil"
+        note={msg("perspective.pupil.coverageNote")}
         t={t}
       />
-      <div style={{ display: "grid", gap: 3, color: t.muted, fontSize: 8.5 }} aria-label="Pupil sample status">
+      <div
+        style={{ display: "grid", gap: 3, color: t.muted, fontSize: 8.5 }}
+        aria-label={msg("perspective.pupil.samples")}
+      >
         {analysis.samples.map((sample) => (
           <div key={`${sample.requestedSensorUv.u}:${sample.requestedSensorUv.v}`}>
-            {textRun(
-              signedFieldLabel(sample.requestedSensorUv.v),
-              ": ",
-              sample.status,
-              "; EP",
-              " ",
-              formatSignedMm(sample.entrance?.displacementFromPosedIntrinsic?.vMm),
-              "; XP",
-              " ",
-              formatSignedMm(sample.exit?.displacementFromPosedIntrinsic?.vMm),
-            )}
+            {msg("perspective.pupil.sample", {
+              field: perspectiveRowLabel(sample.requestedSensorUv.v),
+              status: perspectiveStatusLabel(sample.status),
+              ep: formatSignedMm(sample.entrance?.displacementFromPosedIntrinsic?.vMm),
+              xp: formatSignedMm(sample.exit?.displacementFromPosedIntrinsic?.vMm),
+            })}
           </div>
         ))}
       </div>
@@ -91,17 +101,12 @@ export default function PerspectivePupilView({ analysis, t }: PerspectivePupilVi
 
 function formatMm(value: number | null | undefined): string {
   return value === null || value === undefined || !Number.isFinite(value)
-    ? "unavailable"
+    ? msg("charts.unavailable")
     : `${Math.abs(value).toFixed(3)} mm`;
 }
 
 function formatSignedMm(value: number | null | undefined): string {
   return value === null || value === undefined || !Number.isFinite(value)
-    ? "unavailable"
+    ? msg("charts.unavailable")
     : `${value >= 0 ? "+" : ""}${value.toFixed(3)} mm`;
-}
-
-function signedFieldLabel(v: number): string {
-  if (Math.abs(v) <= 1e-9) return "center";
-  return `${v < 0 ? "top" : "bottom"} ${Math.abs(v * 100).toFixed(0)}%`;
 }

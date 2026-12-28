@@ -143,6 +143,8 @@ The app uses React Router 8 with client-side routing plus static prerendering fo
   `manifestPaths` exported from `entry-server.tsx`, and writes each route plus `404.html` into `dist/`.
 - `/compare/:slugA/:slugB` is routeable and SSR-capable, but it is intentionally excluded from the generated concrete
   route list and prerender coverage check because arbitrary comparison pairs are noindex client/deep-link pages.
+- Each translation is prerendered by a child process of the same script, for the routes it has translated pages for;
+  every other route shares a shell. See [`localization.md`](localization.md).
 - `scripts/generate-sitemap.mjs` consumes the same route list and route freshness map from
   `src/generated/build-metadata.json`, then omits any prerendered route whose robots metadata contains `noindex`.
 - `scripts/generate-rss-feeds.mjs` consumes the build metadata, generated lens summaries, and compiled changelog. It
@@ -177,6 +179,9 @@ never name an unloaded lens:
   the dispatch and navigation after the fetch, or at once when nothing has to be fetched.
 - A new place that puts a lens key into state or reads `LENS_CATALOG` for a key the route did not name has to load it
   first. `__tests__/src/utils/catalog/lensCatalogBrowser.test.ts` evaluates the browser branch.
+
+Mount diagram specs load the same way, one per `/mounts/:mountId` page ([`mount-diagrams.md`](mount-diagrams.md),
+Generator + serving).
 
 `npm run seo:audit` fails when a script or stylesheet in `dist/assets/` exceeds 2 MB uncompressed, the size a crawler
 reads of each file, and warns when a prerendered page does.

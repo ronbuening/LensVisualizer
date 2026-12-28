@@ -8,9 +8,11 @@
  */
 
 import type { ReactNode } from "react";
-import { describeBokehDefocusSide } from "../../../optics/analysis.js";
+import { bokehDefocusSide } from "../../../optics/analysis.js";
 import type { BokehFieldResult, BokehPreviewResult } from "../../hooks/analysisTransport.js";
 import type { Theme } from "../../../types/theme.js";
+import { msg } from "../../../i18n/viewerMsg.js";
+import { fieldFractionLabel } from "./fieldLabel.js";
 
 interface BokehPreviewGridProps {
   result: BokehPreviewResult;
@@ -63,22 +65,28 @@ type BrightnessCharacter = Extract<BokehFieldResult["brightnessCharacter"], stri
 type BrightnessUnavailableReason = Exclude<BokehFieldResult["brightnessCharacter"], string>["unavailableReason"];
 
 const BRIGHTNESS_UNAVAILABLE_LABELS: Record<BrightnessUnavailableReason, string | [string, string]> = {
-  "reference-pair-incomplete": "Reference pair incomplete",
-  "field-reference-unavailable": "Field reference unavailable",
-  "preview-plane-unreachable": "Reference rays miss preview plane",
-  "too-few-profile-rays": "Too few profile rays",
-  "sampling-did-not-converge": "Sampling did not converge",
-  "class-boundary": ["Brightness is too close to a", "class boundary to call"],
+  "reference-pair-incomplete": msg("bokeh.tile.pairIncomplete"),
+  "field-reference-unavailable": msg("bokeh.tile.noReference"),
+  "preview-plane-unreachable": msg("bokeh.tile.missesPlane"),
+  "too-few-profile-rays": msg("bokeh.tile.tooFewRays"),
+  "sampling-did-not-converge": msg("bokeh.tile.notConverged"),
+  "class-boundary": [msg("bokeh.tile.boundary1"), msg("bokeh.tile.boundary2")],
+};
+
+const DEFOCUS_SIDE_LABEL = {
+  front: msg("bokeh.defocus.front"),
+  focus: msg("bokeh.defocus.focus"),
+  rear: msg("bokeh.defocus.rear"),
 };
 
 function formatCharacterLabel(character: BrightnessCharacter): string {
   switch (character) {
     case "edge-bright":
-      return "EDGE-BRIGHT";
+      return msg("bokeh.tile.edgeBright");
     case "center-bright":
-      return "CENTER-BRIGHT";
+      return msg("bokeh.tile.centerBright");
     default:
-      return "NEUTRAL";
+      return msg("bokeh.tile.neutral");
   }
 }
 
@@ -203,7 +211,7 @@ function CircularizedBrightnessDisk({
   if (!field.usable || field.radialProfile.bins.length === 0) {
     return (
       <text x={plotCX} y={plotCY} textAnchor="middle" fill="#666" fontSize={8} fontFamily="inherit">
-        Insufficient data
+        {msg("charts.insufficientData")}
       </text>
     );
   }
@@ -303,7 +311,7 @@ function MechanicalInset({
         fontSize={6.4}
         fontFamily="inherit"
       >
-        MECH
+        {msg("bokeh.tile.mechanical")}
       </text>
     </g>
   );
@@ -312,15 +320,20 @@ function MechanicalInset({
 export default function BokehPreviewGrid({ result, t }: BokehPreviewGridProps) {
   const footerY = OUTER_PAD_Y + 2 * TILE_H + ROW_GAP + 8;
   // The engine signs the displacement along the final leg, including returning beams.
-  const defocusSide = describeBokehDefocusSide(result.defocusDeltaMm);
+  const defocusSide = bokehDefocusSide(result.defocusDeltaMm);
 
   return (
     <svg viewBox={`0 0 ${VB_W} ${VB_H}`} style={{ width: "100%", maxWidth: 480, display: "block" }}>
       {result.fields.map((field, index) => {
         const geometry = tileGeometry(index);
-        const angleFmt = field.fieldAngleDeg > 0 ? `${field.fieldAngleDeg.toFixed(1)} deg` : "on-axis";
+        const angleFmt =
+          field.fieldAngleDeg > 0
+            ? msg("bokeh.tile.angle", { angle: field.fieldAngleDeg.toFixed(1) })
+            : msg("bokeh.tile.onAxis");
         const transmissionPct = field.usable ? `${(field.transmission * 100).toFixed(0)}% T` : "T --";
-        const shiftPct = field.usable ? `${(field.pupilFootprint.shiftRadius * 100).toFixed(0)}% shift` : "shift --";
+        const shiftPct = field.usable
+          ? msg("bokeh.tile.shift", { percent: (field.pupilFootprint.shiftRadius * 100).toFixed(0) })
+          : msg("bokeh.tile.noShift");
         const missingProfile = field.usable && !field.radialProfile.bins.length;
         const character = field.brightnessCharacter;
         const estimates = typeof field.label === "object" && field.label.ratioRange;
@@ -332,28 +345,29 @@ export default function BokehPreviewGrid({ result, t }: BokehPreviewGridProps) {
             : "";
         const range = typeof character !== "string" && "ratioRange" in character ? character.ratioRange : null;
         // Rays no launch could be aimed at are left out of T; the tile says how many.
-        const unaimedLabel = field.unaimedRays > 0 ? ` · ${field.unaimedRays} unaimed` : "";
+        const ratioLine =
+          field.unaimedRays > 0
+            ? msg("bokeh.tile.unaimed", { ratio: ratioLabel, count: field.unaimedRays })
+            : ratioLabel;
 
         return (
           <TileShell
             key={field.fieldFraction}
             geometry={geometry}
-            label={typeof field.label === "string" ? field.label : field.label.text}
+            label={fieldFractionLabel(field.fieldFraction)}
             angleLabel={angleFmt}
             footerLine1={
               typeof character !== "string"
                 ? range
                   ? formatFoldedRatio(range, false)
-                  : "Brightness unavailable"
+                  : msg("bokeh.tile.noBrightness")
                 : missingProfile
-                  ? "Too few profile rays"
+                  ? msg("bokeh.tile.tooFewRays")
                   : formatCharacterLabel(character)
             }
             footerLine2={`${transmissionPct} · ${shiftPct}`}
             footerLine3={
-              typeof character === "string"
-                ? `${ratioLabel}${unaimedLabel}`
-                : BRIGHTNESS_UNAVAILABLE_LABELS[character.unavailableReason]
+              typeof character === "string" ? ratioLine : BRIGHTNESS_UNAVAILABLE_LABELS[character.unavailableReason]
             }
             footerLine1Color={typeof character === "string" ? characterColor(character, t) : t.muted}
             t={t}
@@ -365,21 +379,23 @@ export default function BokehPreviewGrid({ result, t }: BokehPreviewGridProps) {
       })}
 
       <text x={VB_W / 2} y={footerY + 10} textAnchor="middle" fill={t.muted} fontSize={8} fontFamily="inherit">
-        {defocusSide}
+        {defocusSide ? DEFOCUS_SIDE_LABEL[defocusSide] : msg("bokeh.defocus.none")}
       </text>
       <text x={VB_W / 2} y={footerY + 22} textAnchor="middle" fill={t.muted} fontSize={7.8} fontFamily="inherit">
-        Main disk: SA brightness
+        {msg("bokeh.key.disk")}
       </text>
       <text x={VB_W / 2} y={footerY + 34} textAnchor="middle" fill={t.muted} fontSize={7.8} fontFamily="inherit">
-        Inset: mechanical vignette
+        {msg("bokeh.key.inset")}
       </text>
       <text x={VB_W / 2} y={footerY + 46} textAnchor="middle" fill={t.muted} fontSize={8} fontFamily="inherit">
-        {`Scale: +-${result.sharedHalfRangeMm >= 0.1 ? result.sharedHalfRangeMm.toFixed(2) : result.sharedHalfRangeMm.toFixed(3)} mm`}
+        {msg("bokeh.key.scale", {
+          range: result.sharedHalfRangeMm.toFixed(result.sharedHalfRangeMm >= 0.1 ? 2 : 3),
+        })}
       </text>
       <text x={VB_W / 2} y={footerY + 58} textAnchor="middle" fill={t.muted} fontSize={7.5} fontFamily="inherit">
         {Number.isFinite(result.defocusDeltaMm)
-          ? `Defocus: ${Math.abs(result.defocusDeltaMm).toFixed(3)} mm`
-          : "Defocus unavailable"}
+          ? msg("bokeh.key.defocus", { distance: Math.abs(result.defocusDeltaMm).toFixed(3) })
+          : msg("bokeh.key.noDefocus")}
       </text>
     </svg>
   );

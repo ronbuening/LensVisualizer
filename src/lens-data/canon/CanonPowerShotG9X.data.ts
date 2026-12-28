@@ -241,9 +241,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 10.5, nominalFNumber: 2.06, label: "Wide" },
-      { focalLengthMm: 19.76, nominalFNumber: 4.3 },
-      { focalLengthMm: 29.9, nominalFNumber: 5.01, label: "Tele" },
+      { focalLengthMm: 10.5, nominalFNumber: 2.06, published: true, label: "Wide" },
+      { focalLengthMm: 19.76, nominalFNumber: 4.3, published: true },
+      { focalLengthMm: 29.9, nominalFNumber: 5.01, published: true, label: "Tele" },
     ],
     step: 0.004,
   },
@@ -302,8 +302,16 @@ const LENS_DATA = {
       glass: "S-BSL7",
       gapAfterMm: 1.62,
       source: "JP 2016-161889 A, Example 1 surfaces 16–17 (¶0074)",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent calls the block an optical block corresponding to a filter, a faceplate, a low-pass filter or an infrared-cut filter.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "L1 (-)", fromSurface: "1A", toSurface: "4" },

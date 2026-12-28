@@ -1,0 +1,1 @@
+Fixed the language button in the page header missing its right border in the dark theme

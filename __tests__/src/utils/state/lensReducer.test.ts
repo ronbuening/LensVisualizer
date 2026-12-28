@@ -14,6 +14,7 @@ import lensReducer, {
   SET_LENS_A,
   SET_LENS_B,
   SET_OPTICAL_CONFIGURATION,
+  SET_SENSOR_STACK,
   SET_TELECONVERTER,
   SWAP_LENSES,
   SET_SCALE_MODE,
@@ -411,6 +412,71 @@ describe("lensReducer", () => {
     });
   });
 
+  describe("SET_SENSOR_STACK", () => {
+    it("sets one pane's camera and leaves sliders and the selected element alone", () => {
+      state.sliders = { ...state.sliders, focusT: 0.4 };
+      state.panels = { ...state.panels, selectedElementId: 3 };
+      const chosen = lensReducer(state, { type: SET_SENSOR_STACK, panel: "a", token: "sony-fe.auto" });
+
+      expect(chosen.lens).toMatchObject({ sensorStackA: "sony-fe.auto", sensorStackB: null });
+      expect(chosen.sliders).toBe(state.sliders);
+      expect(chosen.panels).toBe(state.panels);
+      expect(lensReducer(chosen, { type: SET_SENSOR_STACK, panel: "a", token: "sony-fe.auto" })).toBe(chosen);
+      expect(lensReducer(chosen, { type: SET_SENSOR_STACK, panel: "b", token: "auto.auto" }).lens).toMatchObject({
+        sensorStackA: "sony-fe.auto",
+        sensorStackB: "auto.auto",
+      });
+      expect(lensReducer(chosen, { type: SET_SENSOR_STACK, panel: "a", token: null }).lens.sensorStackA).toBeNull();
+    });
+
+    it("is dropped when that pane's lens changes, survives a converter and travels with the lens on swap", () => {
+      state.lens = { ...state.lens, comparing: true, sensorStackA: "sony-fe.auto", sensorStackB: "canon-rf.auto" };
+
+      expect(lensReducer(state, { type: SET_LENS_A, key: "zeiss_35" }).lens).toMatchObject({
+        sensorStackA: null,
+        sensorStackB: "canon-rf.auto",
+      });
+      expect(lensReducer(state, { type: SET_LENS_B, key: "zeiss_35" }).lens).toMatchObject({
+        sensorStackA: "sony-fe.auto",
+        sensorStackB: null,
+      });
+      expect(lensReducer(state, { type: SET_TELECONVERTER, panel: "a", key: "tc_14" }).lens.sensorStackA).toBe(
+        "sony-fe.auto",
+      );
+      expect(lensReducer(state, { type: SWAP_LENSES }).lens).toMatchObject({
+        sensorStackA: "canon-rf.auto",
+        sensorStackB: "sony-fe.auto",
+      });
+    });
+
+    it("hydrates from the URL for the mode it describes, and an explicit null returns to the source", () => {
+      const single = createInitialState(
+        {},
+        { singleLens: "nikon_58", sensorStack: "sony-fe.auto", sensorStackB: "ignored.auto" },
+        true,
+        CATALOG_KEYS,
+      );
+      expect(single.lens).toMatchObject({ sensorStackA: "sony-fe.auto", sensorStackB: null });
+      const compare = createInitialState(
+        {},
+        { comparing: true, sensorStack: "ignored.auto", sensorStackA: "sony-fe.auto", sensorStackB: "canon-rf.auto" },
+        true,
+        CATALOG_KEYS,
+      );
+      expect(compare.lens).toMatchObject({ sensorStackA: "sony-fe.auto", sensorStackB: "canon-rf.auto" });
+
+      const untouched = lensReducer(single, { type: APPLY_URL_VIEW_STATE, state: { focus: 0.1 } });
+      expect(untouched.lens.sensorStackA).toBe("sony-fe.auto");
+      const cleared = lensReducer(single, { type: APPLY_URL_VIEW_STATE, state: { sensorStack: null } });
+      expect(cleared.lens.sensorStackA).toBeNull();
+      const panes = lensReducer(compare, {
+        type: APPLY_URL_VIEW_STATE,
+        state: { sensorStackA: null, sensorStackB: "sony-fe.auto" },
+      });
+      expect(panes.lens).toMatchObject({ sensorStackA: null, sensorStackB: "sony-fe.auto" });
+    });
+  });
+
   /* ── Single-field setters (scale mode, display, sliders, shared sliders) ── */
   describe("single-field setters", () => {
     it.each(SETTER_CASES)("$action.type sets $slice.$field", ({ action, slice, field, value }) => {
@@ -745,6 +811,18 @@ describe("lensReducer", () => {
       expect(next.lens.lensKeyB).toBe("canon_50");
     });
 
+    it("takes the suggested partner only while pane B is a placeholder", () => {
+      state.lens = { ...state.lens, lensKeyA: "nikon_58", lensKeyB: "canon_50" };
+      const enter = { type: ENTER_COMPARE, catalogKeys: CATALOG_KEYS, partnerKey: "zeiss_35" } as const;
+      expect(state.lens.lensBChosen).toBe(false);
+      expect(lensReducer(state, enter).lens.lensKeyB).toBe("zeiss_35");
+
+      const chosen = lensReducer(state, { type: SET_LENS_B, key: "canon_50" });
+      expect(chosen.lens.lensBChosen).toBe(true);
+      expect(lensReducer(chosen, enter).lens.lensKeyB).toBe("canon_50");
+      expect(createInitialState({}, { lensKeyB: "canon_50" }, true, CATALOG_KEYS).lens.lensBChosen).toBe(true);
+    });
+
     it("compares a mounted teleconverter against its own bare host", () => {
       state.lens = { ...state.lens, lensKeyA: "nikon_58", lensKeyB: "canon_50", teleconverterKeyA: "tc_14" };
       const next = lensReducer(state, { type: ENTER_COMPARE, catalogKeys: CATALOG_KEYS });
@@ -753,6 +831,22 @@ describe("lensReducer", () => {
       expect(next.lens.lensKeyB).toBe("nikon_58");
       expect(next.lens.teleconverterKeyA).toBe("tc_14");
       expect(next.lens.teleconverterKeyB).toBeNull();
+    });
+
+    it("compares a simulated camera against the lens's source prescription, but keeps it on a converter's host", () => {
+      state.lens = {
+        ...state.lens,
+        lensKeyA: "nikon_58",
+        selectedConfigurationKey: "nikon_58",
+        lensKeyB: "canon_50",
+        sensorStackA: "sony-fe.auto",
+      };
+      const source = lensReducer(state, { type: ENTER_COMPARE, catalogKeys: CATALOG_KEYS });
+      expect(source.lens).toMatchObject({ lensKeyB: "nikon_58", sensorStackA: "sony-fe.auto", sensorStackB: null });
+
+      state.lens = { ...state.lens, teleconverterKeyA: "tc_14" };
+      const bareHost = lensReducer(state, { type: ENTER_COMPARE, catalogKeys: CATALOG_KEYS });
+      expect(bareHost.lens).toMatchObject({ teleconverterKeyB: null, sensorStackB: "sony-fe.auto" });
     });
   });
 
@@ -783,6 +877,14 @@ describe("lensReducer", () => {
 
       expect(next.lens.teleconverterKeyA).toBe("tc_14");
       expect(next.lens.teleconverterKeyB).toBeNull();
+    });
+
+    it("keeps pane A's camera for the single-lens view and drops pane B's", () => {
+      state.lens = { ...state.lens, comparing: true, sensorStackA: "sony-fe.auto", sensorStackB: "canon-rf.auto" };
+      expect(lensReducer(state, { type: EXIT_COMPARE }).lens).toMatchObject({
+        sensorStackA: "sony-fe.auto",
+        sensorStackB: null,
+      });
     });
 
     it("preserves zoomT on exit", () => {

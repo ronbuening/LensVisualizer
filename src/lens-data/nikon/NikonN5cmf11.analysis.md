@@ -194,7 +194,7 @@ Every component focal length matches to within 0.1% with the visually verified n
 ### L5 — Component IV, front element (cemented doublet D2)
 
 - **Shape:** Biconcave negative (R₈ = −42.6, R₉ = +135.7)
-- **Glass:** nd = 1.6483, νd = 33.8 (patent code 648338) — dense flint (SF family). The pair coincides with the legacy SF12 coordinate (1.64831 / 33.84), which the project catalog does not carry; the nearest catalog neighbour, S-TIM22 (OHARA, 1.64769 / 33.79, an SF2-type glass), supplies the dispersion curve while the patent index is kept for tracing
+- **Glass:** nd = 1.6483, νd = 33.8 (patent code 648338) — dense flint (SF family); SF12 (SUMITA, 1.64831 / 33.77) is the catalog equivalent used for dispersion
 - **Focal length (standalone):** −49.4 mm
 - **Role:** L5 is the strongest negative element in the system. Positioned immediately behind the aperture stop, it forms the front half of the rear achromatic doublet (Component IV). Its high dispersion (low νd) and strong negative power are essential for chromatic correction of the rear group.
 
@@ -259,7 +259,7 @@ The three negative elements (L4, L5, L8) use conventional flint glasses with νd
 | Element | nd | νd | Code | Family |
 |---------|-----|-----|------|--------|
 | L4 | 1.5927 | 35.4 | 593354 (S-FTM16 equivalent) | Flint |
-| L5 | 1.6483 | 33.8 | 648338 (S-TIM22 nearest neighbour) | Dense Flint (SF) |
+| L5 | 1.6483 | 33.8 | 648338 (SF12 equivalent) | Dense Flint (SF) |
 | L8 | 1.6259 | 35.6 | 626356 (E-F1 equivalent) | Flint (F) |
 
 ### 6.3 Glass Manufacturer
@@ -275,11 +275,11 @@ Six distinct glass types are used across nine elements, with two repeated coordi
 | 607595 (K-SK7 equivalent) | 1.6073 | 59.5 | L1, L2 | Dense Crown (SK) |
 | 717479 (S-LAM3 equivalent) | 1.7170 | 47.9 | L3, L6, L7 | Lanthanum glass (LaF3-type coordinate) |
 | 593354 (S-FTM16 equivalent) | 1.5927 | 35.4 | L4 | Flint |
-| 648338 (S-TIM22 nearest neighbour, Δnd = −0.0006) | 1.6483 | 33.8 | L5 | Dense Flint (SF) |
+| 648338 (SF12 equivalent) | 1.6483 | 33.8 | L5 | Dense Flint (SF) |
 | 626356 (E-F1 equivalent) | 1.6259 | 35.6 | L8 | Flint (F) |
 | 639555 (K-SK18 equivalent) | 1.6385 | 55.5 | L9 | Dense Crown (SK) |
 
-The catalog names are modern coefficient-backed equivalents chosen by coordinate; the patent names no glass or supplier.
+The catalog names are coefficient-backed equivalents chosen by coordinate; the patent names no glass or supplier.
 
 The repeated 717479 coordinate across L3, L6, and L7 is notable: the same high-index, moderate-dispersion glass supports positive power on both sides of the stop.
 

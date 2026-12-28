@@ -90,7 +90,7 @@ const LENS_DATA = {
       nd: 1.69384,
       vd: 53.1,
       focalLengthMm: -23.8415,
-      glass: "K-VC80 (Sumita) / M-LAC130-class moldable lanthanum crown",
+      glass: "K-VC80 (Sumita catalog equivalent; moldable lanthanum crown, production supplier unspecified)",
       apd: false,
       role: "Double-sided aspheric negative meniscus; principal diverging element of G1A.",
     },

@@ -90,7 +90,7 @@ const LENS_DATA = {
       vd: 41.14,
       indexReference: "d",
       focalLengthMm: 29.2655,
-      glass: "BASF7 — 702411 coordinate; compatible spectral proxy (supplier unconfirmed)",
+      glass: "BASF52 — coordinate-compatible spectral proxy (supplier unconfirmed)",
       apd: false,
       role: "First positive lens of rear component II.",
       diagramLabel: "L2",

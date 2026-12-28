@@ -184,7 +184,7 @@ const LENS_DATA = {
       vd: 56.42017,
       indexReference: "d",
       focalLengthMm: 24.567741765479997,
-      glass: "Unmatched (patent nd 1.696732 / νd 56.42; no exact catalog row)",
+      glass: "LAK31 (Schott catalog equivalent; production supplier unspecified)",
       role: "Positive rear element of the fixed rear group, ahead of the sensor cover plate.",
     },
   ],
@@ -340,8 +340,16 @@ const LENS_DATA = {
       glass: "S-BSL7 (OHARA catalog equivalent; production supplier unspecified)",
       gapAfterMm: 1.06,
       source: "CN 214795390 U Table 1, surfaces 20–21 (filter plate GL), printed gaps",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent places a parallel glass plate acting as a filter between the last lens and the image plane without saying whose it is; it stands within 2 mm of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
   aperture: {
     nominalFNumber: 1.78,
     fStops: [1.78, 2, 2.8, 4, 5.6, 8, 11, 16],

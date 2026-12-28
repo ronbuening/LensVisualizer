@@ -70,3 +70,11 @@ wide) and the default on-axis and 0.6-field rays by at least 0.796 mm.
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US5276553.pdf`, Example 1, PDF page 8.
+- The source tabulates all three infinity states. The focal lengths match (20.5 / 28 / 34 mm).
+- The zoom gaps after S8, S16 and S25 match the print at every station.
+- The gaps after S13 and the stop are 45 % and 55 % of the printed d13 (3.5982 / 8.1846 / 11.7305 mm).
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

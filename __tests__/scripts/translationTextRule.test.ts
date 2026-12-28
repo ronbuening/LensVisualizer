@@ -65,6 +65,19 @@ describe("translation text lint guard", () => {
     ]);
   });
 
+  it("treats a message without values as fixed text, and one with values as changing", async () => {
+    const code = [
+      "declare const msg: (key: string, values?: object) => string; declare const Names: () => null;",
+      'const fixed = <p>{msg("label")}<Names /></p>;',
+      'const changing = <p>{msg("count", { count: 2 })}<Names /></p>;',
+      "const key: string = String(Math.random()); const chosen = <p>{msg(key)}<Names /></p>;",
+    ].join("\n");
+    expect(await lint(code, { project: "./tsconfig.json", tsconfigRootDir: dir })).toEqual([
+      [3, "mixed"],
+      [4, "mixed"],
+    ]);
+  });
+
   it("reports a missing type checker instead of silently passing", async () => {
     expect(await lint("export const view = <span>A: {1}</span>;", {})).toEqual([[1, "untyped"]]);
   });
