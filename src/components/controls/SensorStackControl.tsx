@@ -6,7 +6,7 @@
  * from and what they assume. The source prescription is one click away in every state, a failed one included.
  */
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import type { Theme } from "../../types/theme.js";
 import type { CanonicalLens } from "../../optics/buildLens.js";
@@ -14,6 +14,7 @@ import type { SensorStackLayer } from "../../types/sensorStack.js";
 import {
   GLASS_COMPARISONS,
   type SensorStackOptions,
+  type SensorStackProfileOption,
   type SensorStackResolution,
 } from "../../utils/catalog/sensorStackCatalog.js";
 import { isLensMountId } from "../../utils/catalog/lensTaxonomy.js";
@@ -25,13 +26,14 @@ import {
   sensorStackToken,
 } from "../../utils/state/sensorStackToken.js";
 import type { SensorStackSelection } from "../../utils/state/sensorStackToken.js";
-import { labelStyle as makeLabelStyle, selector, toggleBtn, toggleGroup } from "../../utils/style/styles.js";
-import { ENGLISH_CONTENT_LANG } from "../../i18n/pageLocale.js";
+import { labelStyle as makeLabelStyle, toggleBtn, toggleGroup } from "../../utils/style/styles.js";
+import { ENGLISH_CONTENT_LANG, LOCALE } from "../../i18n/pageLocale.js";
 import { mountLabel } from "../../i18n/taxonomyLabels.js";
 import { sentences } from "../../i18n/lists.js";
 import { msg } from "../../i18n/viewerMsg.js";
 import { textRun } from "../../utils/text.js";
 import DropdownPanel from "../layout/DropdownPanel.js";
+import LensSelector from "./LensSelector.js";
 
 export interface SensorStackControlState {
   /** The selection in state; null is the source prescription. */
@@ -54,6 +56,11 @@ interface SensorStackControlProps {
 
 const PANEL_WIDTH = 380;
 const VIEWPORT_MARGIN = 8;
+const PROFILE_FILTER = {
+  placeholder: msg("sensorStack.profile.filter"),
+  noMatches: msg("sensorStack.profile.noMatches"),
+};
+const pickerStyle = { width: "100%", minWidth: 0, fontSize: 12 };
 /** Below this a focus or plane movement prints as zero. */
 const SHOWN_SHIFT_MM = 0.0005;
 
@@ -76,7 +83,17 @@ export default function SensorStackControl({ theme: t, isWide, state, onChange, 
   const [open, setOpen] = useState(false);
   const [pos, setPos] = useState<{ top: number; left: number; width: number; maxHeight: number } | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const { resolution } = state;
+
+  useEffect(() => {
+    if (open) dialogRef.current?.focus({ preventScroll: true });
+  }, [open]);
+
+  const closePanel = () => {
+    setOpen(false);
+    if (dialogRef.current?.contains(document.activeElement)) triggerRef.current?.focus({ preventScroll: true });
+  };
 
   const openPanel = useCallback(() => {
     if (!triggerRef.current) return;
@@ -126,9 +143,9 @@ export default function SensorStackControl({ theme: t, isWide, state, onChange, 
         {buttonText}
       </button>
       {open && (
-        <DropdownPanel open={open} pos={pos} triggerRef={triggerRef} onClose={() => setOpen(false)} theme={t}>
-          <div role="dialog" aria-label={ariaLabel}>
-            <SensorStackPanel theme={t} state={state} onChange={onChange} />
+        <DropdownPanel open={open} pos={pos} triggerRef={triggerRef} onClose={closePanel} theme={t}>
+          <div ref={dialogRef} tabIndex={-1} role="dialog" aria-label={ariaLabel} style={{ outline: "none" }}>
+            <SensorStackPanel theme={t} isWide={isWide} state={state} onChange={onChange} />
           </div>
         </DropdownPanel>
       )}
@@ -136,11 +153,7 @@ export default function SensorStackControl({ theme: t, isWide, state, onChange, 
   );
 }
 
-function SensorStackPanel({
-  theme: t,
-  state,
-  onChange,
-}: Pick<SensorStackControlProps, "theme" | "state" | "onChange">) {
+function SensorStackPanel({ theme: t, isWide, state, onChange }: Omit<SensorStackControlProps, "ariaLabel">) {
   const { token, options, resolution } = state;
   const selection = parseSensorStackToken(token);
   const refusal = options ? options.refusal : "unreviewed";
@@ -213,7 +226,14 @@ function SensorStackPanel({
       </div>
 
       {selection !== null && options && canSimulate && (
-        <SensorStackChoices theme={t} state={state} options={options} selection={selection} change={change} />
+        <SensorStackChoices
+          theme={t}
+          isWide={isWide}
+          state={state}
+          options={options}
+          selection={selection}
+          change={change}
+        />
       )}
       {resolution.status === "simulated" ? (
         <SimulationDetails theme={t} resolution={resolution} />
@@ -224,21 +244,55 @@ function SensorStackPanel({
   );
 }
 
+/** Keep thickness visible even when a camera name needs two lines on a phone. */
+function profileOption({ id, profile, adaptedMount }: SensorStackProfileOption, t: Theme) {
+  const thickness = mm(profile.layers.reduce((sum, layer) => sum + layer.thicknessMm, 0));
+  return {
+    key: id,
+    label: `${profile.name} (${thickness} mm)`,
+    lang: ENGLISH_CONTENT_LANG,
+    row: (
+      <span
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 8,
+          height: "100%",
+          fontSize: 12,
+          letterSpacing: "0.015em",
+          lineHeight: 1.2,
+        }}
+      >
+        <span style={{ flex: 1, whiteSpace: "normal" }}>
+          <span>{profile.name}</span>
+          {adaptedMount && (
+            <span lang={LOCALE} style={{ display: "block", fontSize: 10.5, color: t.muted }}>
+              {msg("sensorStack.profile.adapted", { mount: mountLabel(adaptedMount) })}
+            </span>
+          )}
+        </span>
+        <span style={{ fontVariantNumeric: "tabular-nums" }}>{`${thickness} mm`}</span>
+      </span>
+    ),
+  };
+}
+
 function SensorStackChoices({
   theme: t,
+  isWide,
   state: { resolution },
   options,
   selection,
   change,
 }: {
   theme: Theme;
+  isWide: boolean;
   state: SensorStackControlState;
   options: SensorStackOptions;
   selection: SensorStackSelection;
   change: (part: Partial<SensorStackSelection>) => void;
 }) {
   const label = makeLabelStyle(t);
-  const select: CSSProperties = { ...selector(t, false), width: "100%", minWidth: 0 };
   const mountId: LensMountId | null =
     resolution.status === "source"
       ? null
@@ -272,51 +326,52 @@ function SensorStackChoices({
         </button>
       )}
       {!comparing && !options.comparisonOnly && options.mounts.length > 1 && (
-        <label style={{ display: "grid", gap: 4 }}>
+        <div style={{ display: "grid", gap: 4, minWidth: 0 }}>
           <span style={label}>{msg("sensorStack.mount")}</span>
-          <select
-            style={select}
+          <LensSelector
+            theme={t}
+            isWide={isWide}
+            style={pickerStyle}
+            ariaLabel={msg("sensorStack.mount")}
             value={listed ? mountId : ""}
-            onChange={(event) => change({ mountId: event.target.value, profileId: null })}
-          >
-            {!listed && (
-              <option value="" disabled>
-                {msg("sensorStack.mount.choose")}
-              </option>
-            )}
-            {options.mounts.map((mount) => (
-              <option key={mount} value={mount} disabled={!options.profiles[mount]?.length}>
-                {mountLabel(mount)}
-              </option>
-            ))}
-          </select>
-        </label>
+            options={[
+              ...(listed ? [] : [{ key: "", label: msg("sensorStack.mount.choose"), disabled: true }]),
+              ...options.mounts.map((mount) => ({
+                key: mount,
+                label: mountLabel(mount),
+                disabled: !options.profiles[mount]?.length,
+              })),
+            ]}
+            onChange={(key) => change({ mountId: key, profileId: null })}
+          />
+        </div>
       )}
       {(comparing || (listed && profiles.length > 0)) && (
-        <label style={{ display: "grid", gap: 4 }}>
+        <div style={{ display: "grid", gap: 4, minWidth: 0 }}>
           <span style={label}>{msg("sensorStack.profile")}</span>
-          <select
-            style={select}
-            value={chosen ? chosen.id : ""}
-            onChange={(event) =>
-              change(
-                event.target.value === GLASS_ONLY
-                  ? { mountId: GLASS_ONLY, profileId: null }
-                  : { profileId: event.target.value || null },
-              )
+          <LensSelector
+            theme={t}
+            isWide={isWide}
+            style={pickerStyle}
+            ariaLabel={msg("sensorStack.profile")}
+            value={chosen?.id ?? ""}
+            filter={PROFILE_FILTER}
+            rowHeight={46}
+            options={[
+              { key: "", label: autoLabel, disabled: comparing },
+              ...profiles.map((option) => profileOption(option, t)),
+              ...(comparing ? [] : [{ key: GLASS_ONLY, label: msg("sensorStack.view.compare") }]),
+            ]}
+            onChange={(key) =>
+              change(key === GLASS_ONLY ? { mountId: GLASS_ONLY, profileId: null } : { profileId: key || null })
             }
-          >
-            <option value="" disabled={comparing}>
-              {autoLabel}
-            </option>
-            {profiles.map((option) => (
-              <option key={option.id} value={option.id} lang={ENGLISH_CONTENT_LANG}>
-                {`${option.profile.name} (${mm(option.profile.layers.reduce((sum, layer) => sum + layer.thicknessMm, 0))} mm)`}
-              </option>
-            ))}
-            {!comparing && <option value={GLASS_ONLY}>{msg("sensorStack.view.compare")}</option>}
-          </select>
-        </label>
+          />
+          {chosen?.adaptedMount && (
+            <span style={{ color: t.muted, fontSize: 11 }}>
+              {msg("sensorStack.profile.adapted", { mount: mountLabel(chosen.adaptedMount) })}
+            </span>
+          )}
+        </div>
       )}
       {((comparing && chosen) || (!comparing && (listed || options.mounts.length === 0))) && (
         <div style={{ display: "grid", gap: 4 }}>

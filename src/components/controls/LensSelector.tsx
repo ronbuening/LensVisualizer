@@ -1,14 +1,14 @@
 /**
  * Custom lens selector dropdown with portal-based rendering.
  * Replaces the native <select> to prevent the dropdown from escaping the viewport.
- * Always drops down from the trigger, centers the selected item, and caps height at 1/3 viewport.
+ * Centers the selected item in about a third of the viewport, allowing room for three rows on short screens.
  *
  * Focus moves into the open panel: to the filter box when the caller asks for one, otherwise to the list, which
  * names its active row through `aria-activedescendant`. Arrow keys, Enter and Escape then work as in a native select.
  */
 
 import { memo, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import type { CSSProperties, KeyboardEvent } from "react";
+import type { CSSProperties, KeyboardEvent, ReactNode } from "react";
 import type { Theme } from "../../types/theme.js";
 import { selector } from "../../utils/style/styles.js";
 import { indexLensName, matchesIndexedLens, normalizeLensSearchText } from "../../utils/catalog/searchText.js";
@@ -18,6 +18,10 @@ import { msg } from "../../i18n/msg.js";
 interface LensSelectorOption {
   key: string;
   label: string;
+  disabled?: boolean;
+  lang?: string;
+  /** Optional layout for the list row. The plain label stays searchable and appears in the trigger. */
+  row?: ReactNode;
 }
 
 interface LensSelectorProps {
@@ -29,6 +33,8 @@ interface LensSelectorProps {
   style?: React.CSSProperties;
   id?: string;
   ariaLabel?: string;
+  /** Uniform height for centering and keyboard scrolling, including rows with extra details. */
+  rowHeight?: number;
   /** Puts a filter box above the list. The wording comes from the caller, whose message area this control cannot name. */
   filter?: { placeholder: string; noMatches: string };
   /** Keys opened lately, newest first, offered behind a toggle beside the filter box. */
@@ -53,6 +59,7 @@ const LensSelector = memo(function LensSelector({
   style,
   id,
   ariaLabel,
+  rowHeight = ITEM_HEIGHT,
   filter,
   recent,
 }: LensSelectorProps) {
@@ -62,6 +69,7 @@ const LensSelector = memo(function LensSelector({
   const [activeKey, setActiveKey] = useState<string | null>(null);
   const [dropdownPos, setDropdownPos] = useState<{
     top: number;
+    above: boolean;
     left: number;
     width: number;
     maxHeight: number;
@@ -76,7 +84,7 @@ const LensSelector = memo(function LensSelector({
   const scrollToActive = useRef(false);
   const listId = useId();
 
-  const selectedLabel = useMemo(() => options.find((o) => o.key === value)?.label ?? value, [options, value]);
+  const selected = useMemo(() => options.find((o) => o.key === value), [options, value]);
 
   /* The other lenses the reader opened lately that this list offers; the current one is already in the trigger. */
   const recentOptions = useMemo(() => {
@@ -111,21 +119,36 @@ const LensSelector = memo(function LensSelector({
   const openDropdown = useCallback(() => {
     if (!triggerRef.current) return;
     const rect = triggerRef.current.getBoundingClientRect();
-    const maxHeight = Math.floor(window.innerHeight / 3);
+    const above = rect.top - VIEWPORT_MARGIN - 2;
+    const below = window.innerHeight - rect.bottom - VIEWPORT_MARGIN - 2;
+    const height = Math.max(Math.floor(window.innerHeight / 3), headerHeight + 3 * rowHeight);
+    const upwards = below < height && above > below;
+    const maxHeight = Math.min(height, upwards ? above : below);
     const width = Math.max(rect.width, Math.min(MIN_PANEL_WIDTH, window.innerWidth - 2 * VIEWPORT_MARGIN));
     // Clamp both edges to the viewport
     const left = Math.max(VIEWPORT_MARGIN, Math.min(rect.left, window.innerWidth - width - VIEWPORT_MARGIN));
-    setDropdownPos({ top: rect.bottom + 2, left, width, maxHeight });
+    const top = upwards ? rect.top - 2 : rect.bottom + 2;
+    setDropdownPos({ top, above: upwards, left, width, maxHeight });
     setQuery("");
     setRecentOnly(false);
     setActiveKey(value);
     setOpen(true);
-  }, [value]);
+  }, [value, headerHeight, rowHeight]);
 
   const close = useCallback((restoreFocus: boolean) => {
     setOpen(false);
-    if (restoreFocus) triggerRef.current?.focus();
+    if (restoreFocus) triggerRef.current?.focus({ preventScroll: true });
   }, []);
+
+  /* The portal is fixed. Scrolling its containing dialog would detach the list from its button. */
+  useEffect(() => {
+    if (!open) return;
+    const handleScroll = (event: Event) => {
+      if (event.target instanceof Element && event.target.contains(triggerRef.current)) close(true);
+    };
+    document.addEventListener("scroll", handleScroll, true);
+    return () => document.removeEventListener("scroll", handleScroll, true);
+  }, [open, close]);
 
   // Scroll selected item to center after dropdown opens
   useEffect(() => {
@@ -133,9 +156,9 @@ const LensSelector = memo(function LensSelector({
     const selectedIndex = options.findIndex((o) => o.key === value);
     if (selectedIndex < 0) return;
     const viewHeight = dropdownPos.maxHeight - headerHeight;
-    const targetScroll = selectedIndex * ITEM_HEIGHT - viewHeight / 2 + ITEM_HEIGHT / 2;
+    const targetScroll = selectedIndex * rowHeight - viewHeight / 2 + rowHeight / 2;
     scrollRef.current.scrollTop = Math.max(0, targetScroll);
-  }, [open, options, value, dropdownPos, headerHeight]);
+  }, [open, options, value, dropdownPos, headerHeight, rowHeight]);
 
   /* Typing belongs in the filter box, but focusing it on a touch screen raises the keyboard over the list. */
   useEffect(() => {
@@ -154,7 +177,7 @@ const LensSelector = memo(function LensSelector({
 
   const activeIndex = useMemo(() => {
     const index = activeKey === null ? -1 : visibleOptions.findIndex((o) => o.key === activeKey);
-    return index < 0 && narrowed && visibleOptions.length > 0 ? 0 : index;
+    return index < 0 && narrowed ? visibleOptions.findIndex((o) => !o.disabled) : index;
   }, [activeKey, visibleOptions, narrowed]);
 
   useEffect(() => {
@@ -163,23 +186,25 @@ const LensSelector = memo(function LensSelector({
     const scroller = scrollRef.current;
     if (!scroller || activeIndex < 0 || !dropdownPos) return;
     const viewHeight = scroller.clientHeight || dropdownPos.maxHeight - headerHeight;
-    const top = activeIndex * ITEM_HEIGHT;
+    const top = activeIndex * rowHeight;
     if (top < scroller.scrollTop) scroller.scrollTop = top;
-    else if (top + ITEM_HEIGHT > scroller.scrollTop + viewHeight) scroller.scrollTop = top + ITEM_HEIGHT - viewHeight;
-  }, [activeIndex, dropdownPos, headerHeight]);
+    else if (top + rowHeight > scroller.scrollTop + viewHeight) scroller.scrollTop = top + rowHeight - viewHeight;
+  }, [activeIndex, dropdownPos, headerHeight, rowHeight]);
 
   const handleSelect = useCallback(
-    (key: string) => {
-      onChange(key);
+    (option: LensSelectorOption) => {
+      if (option.disabled) return;
+      onChange(option.key);
       close(true);
     },
     [onChange, close],
   );
 
-  const moveActive = (index: number) => {
+  const moveActive = (index: number, step: 1 | -1) => {
     if (visibleOptions.length === 0) return;
-    const next = Math.max(0, Math.min(visibleOptions.length - 1, index));
-    if (next === activeIndex) return;
+    let next = Math.max(0, Math.min(visibleOptions.length - 1, index));
+    while (visibleOptions[next]?.disabled) next += step;
+    if (!visibleOptions[next] || next === activeIndex) return;
     scrollToActive.current = true;
     setActiveKey(visibleOptions[next].key);
   };
@@ -189,32 +214,32 @@ const LensSelector = memo(function LensSelector({
     const inFilter = event.target === filterRef.current;
     switch (event.key) {
       case "ArrowDown":
-        moveActive(activeIndex + 1);
+        moveActive(activeIndex + 1, 1);
         break;
       case "ArrowUp":
-        moveActive(activeIndex < 0 ? visibleOptions.length - 1 : activeIndex - 1);
+        moveActive(activeIndex < 0 ? visibleOptions.length - 1 : activeIndex - 1, -1);
         break;
       case "PageDown":
-        moveActive(activeIndex + PAGE_ROWS);
+        moveActive(activeIndex + PAGE_ROWS, 1);
         break;
       case "PageUp":
-        moveActive(activeIndex - PAGE_ROWS);
+        moveActive(activeIndex - PAGE_ROWS, -1);
         break;
       case "Home":
         if (inFilter) return;
-        moveActive(0);
+        moveActive(0, 1);
         break;
       case "End":
         if (inFilter) return;
-        moveActive(visibleOptions.length - 1);
+        moveActive(visibleOptions.length - 1, -1);
         break;
       case " ":
         if (inFilter || event.target === recentRef.current) return;
-        if (activeIndex >= 0) handleSelect(visibleOptions[activeIndex].key);
+        if (activeIndex >= 0) handleSelect(visibleOptions[activeIndex]);
         break;
       case "Enter":
         if (event.target === recentRef.current) return;
-        if (activeIndex >= 0) handleSelect(visibleOptions[activeIndex].key);
+        if (activeIndex >= 0) handleSelect(visibleOptions[activeIndex]);
         break;
       case "Tab": {
         /* The panel is a portal at the end of the document, so leaving it by Tab would drop focus there. Hand focus
@@ -280,6 +305,7 @@ const LensSelector = memo(function LensSelector({
         id={id}
         type="button"
         aria-label={ariaLabel}
+        aria-description={ariaLabel ? selected?.label : undefined}
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={open ? () => close(false) : openDropdown}
@@ -290,12 +316,19 @@ const LensSelector = memo(function LensSelector({
         }}
         style={triggerStyle}
       >
-        {selectedLabel}
+        {selected?.lang ? <span lang={selected.lang}>{selected.label}</span> : (selected?.label ?? value)}
       </button>
       {open && (
         <DropdownPanel
           open={open}
-          pos={dropdownPos && { top: dropdownPos.top, left: dropdownPos.left, width: dropdownPos.width }}
+          pos={
+            dropdownPos && {
+              top: dropdownPos.top,
+              above: dropdownPos.above,
+              left: dropdownPos.left,
+              width: dropdownPos.width,
+            }
+          }
           triggerRef={triggerRef}
           /* Escape hands focus back; a click elsewhere takes it wherever it landed. */
           onClose={() => close(Boolean(panelRef.current?.contains(document.activeElement)))}
@@ -373,17 +406,20 @@ const LensSelector = memo(function LensSelector({
                       key={o.key}
                       id={`${listId}-option-${index}`}
                       role="option"
+                      lang={o.lang}
                       aria-selected={isSelected}
-                      onMouseDown={() => handleSelect(o.key)}
+                      aria-disabled={o.disabled || undefined}
+                      onMouseDown={() => handleSelect(o)}
                       /* Rows scrolling under a resting pointer must not take the active row from the keyboard. */
                       onMouseMove={() => {
-                        if (!isActive) setActiveKey(o.key);
+                        if (!isActive && !o.disabled) setActiveKey(o.key);
                       }}
                       style={{
-                        height: ITEM_HEIGHT,
-                        lineHeight: `${ITEM_HEIGHT}px`,
+                        height: rowHeight,
+                        lineHeight: `${rowHeight}px`,
                         padding: "0 12px",
-                        cursor: "pointer",
+                        cursor: o.disabled ? "not-allowed" : "pointer",
+                        opacity: o.disabled ? 0.6 : undefined,
                         fontSize: isWide ? 13 : 12,
                         letterSpacing: "0.06em",
                         color: isSelected ? t.sliderAccent : t.selectorText,
@@ -403,7 +439,7 @@ const LensSelector = memo(function LensSelector({
                         transition: "background-color 0.1s",
                       }}
                     >
-                      {o.label}
+                      {o.row ?? o.label}
                     </div>
                   );
                 })}

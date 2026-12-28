@@ -930,6 +930,9 @@ is the source.
   `catalog.lensMounts` never decides.
 - Profile: the reader's, else the lens file's for that mount, else the lens file's own, else the source's assembly,
   else the mount's default for the image format. `null` in the file ends the search.
+- Explicit camera choices include one-way adapters from Nikon F to Z, Canon EF to RF and Sony A to E. The token
+  retains the lens mount, so a Nikon F lens can use `nikon-f.nikon-z-design-v1` without inheriting the Z default.
+  Both glass menus sort by maker and name with model numbers in numeric order.
 - A choice that cannot be honoured keeps the source on screen and stays selected, with its reason. No other camera is
   put in its place.
 

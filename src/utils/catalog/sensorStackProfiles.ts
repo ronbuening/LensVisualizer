@@ -795,7 +795,7 @@ export const SENSOR_STACK_PROFILES = [
   },
   {
     id: "leica-m-representative-v1",
-    name: "Representative digital Leica M stack",
+    name: "Leica M digital stack (representative)",
     kind: "estimated",
     mounts: ["leica-m"],
     layers: [designPlate(0.8, 0.5)],
@@ -818,9 +818,18 @@ export function sensorStackProfile(id: string): SensorStackProfile | undefined {
   return PROFILE_BY_ID.get(id);
 }
 
-/** Every registry profile that may stand for a camera of the mount, in registry order. */
-export function sensorStackProfilesForMount(mount: LensMountId): readonly SensorStackProfile[] {
-  return SENSOR_STACK_PROFILES.filter((profile) => (profile.mounts as readonly LensMountId[]).includes(mount));
+/** One-way lens-to-body adapters expand explicit choices. Automatic defaults still use the lens's own mount. */
+const ADAPTED_BODY_MOUNTS: Readonly<Partial<Record<LensMountId, LensMountId>>> = {
+  "nikon-f": "nikon-z",
+  "canon-ef": "canon-rf",
+  "sony-a": "sony-fe",
+};
+
+/** Resolve the body for both menu choices and saved simulations, preferring a native match when both fit. */
+export function sensorStackBodyMount(profile: SensorStackProfile, lensMount: LensMountId): LensMountId | undefined {
+  if (profile.mounts.includes(lensMount)) return lensMount;
+  const adapted = ADAPTED_BODY_MOUNTS[lensMount];
+  return adapted && profile.mounts.includes(adapted) ? adapted : undefined;
 }
 
 /** A mount's automatic default; `byFormat` holds the image formats whose bodies carry a different stack. */

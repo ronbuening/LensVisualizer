@@ -31,8 +31,8 @@ import type { LensMountId } from "./lensTaxonomy.js";
 import {
   SENSOR_STACK_PROFILES,
   SENSOR_STACK_MOUNT_DEFAULTS,
+  sensorStackBodyMount,
   sensorStackProfile,
-  sensorStackProfilesForMount,
 } from "./sensorStackProfiles.js";
 
 /* ── Resolution ── */
@@ -145,7 +145,7 @@ export function resolveSensorStack(
     } else {
       const profile = sensorStackProfile(selection.profileId);
       if (!profile) return unavailable("unknown-profile", mountId);
-      if (!glassOnly && (mountId === null || !profile.mounts.includes(mountId)))
+      if (!glassOnly && (mountId === null || !sensorStackBodyMount(profile, mountId)))
         return unavailable("profile-mount", mountId);
       chosen = { id: profile.id, profile };
     }
@@ -189,8 +189,16 @@ export function resolveSensorStack(
 export interface SensorStackProfileOption {
   id: string;
   profile: SensorStackProfileData;
+  /** Camera body mount when a lens adapter is needed. */
+  adaptedMount?: LensMountId;
   /** The profile camera simulation picks for the mount without a choice. */
   isDefault: boolean;
+}
+
+/** Profile names start with the maker where known. Compare model numbers naturally, e.g. D90 before D100. */
+const profileCollator = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
+function compareProfiles(a: SensorStackProfileOption, b: SensorStackProfileOption): number {
+  return profileCollator.compare(a.profile.name, b.profile.name);
 }
 
 /** No mount defaults apply to a comparison of the glass alone. */
@@ -198,17 +206,14 @@ export const GLASS_COMPARISONS: readonly SensorStackProfileOption[] = SENSOR_STA
   id: profile.id,
   profile,
   isDefault: false,
-})).sort(
-  (a, b) =>
-    a.profile.layers.reduce((t, l) => t + l.thicknessMm, 0) - b.profile.layers.reduce((t, l) => t + l.thicknessMm, 0),
-);
+})).sort(compareProfiles);
 
 export interface SensorStackOptions {
   /** No native body choices. Ask for a comparison profile explicitly. */
   comparisonOnly: boolean;
   /** Mounts the system fits, in catalog order, which carries no preference. */
   mounts: readonly LensMountId[];
-  /** Profiles that can stand for each mount. */
+  /** Native and adapted camera profiles available for each lens mount. */
   profiles: Readonly<Partial<Record<LensMountId, readonly SensorStackProfileOption[]>>>;
   /** Why no stack can be simulated at all; null when one can. */
   refusal: SensorStackRefusal | null;
@@ -231,16 +236,16 @@ export function sensorStackOptions(lens: CanonicalLens, mounts: readonly LensMou
     const shared =
       fromFile === undefined && eligibility.sourceState !== "assembly" ? mountDefault(lens, mount) : undefined;
     const defaultId = authored?.id ?? shared?.id;
-    const own =
-      authored?.id === LENS_FILE_PROFILE_ID ? [{ id: authored.id, profile: authored.profile, isDefault: true }] : [];
-    profiles[mount] = [
-      ...own,
-      ...sensorStackProfilesForMount(mount).map((profile) => ({
-        id: profile.id,
-        profile,
-        isDefault: profile.id === defaultId,
-      })),
-    ];
+    const choices: SensorStackProfileOption[] = [];
+    if (authored?.id === LENS_FILE_PROFILE_ID) choices.push({ ...authored, isDefault: true });
+    for (const profile of SENSOR_STACK_PROFILES) {
+      const body = sensorStackBodyMount(profile, mount);
+      if (!body) continue;
+      const option: SensorStackProfileOption = { id: profile.id, profile, isDefault: profile.id === defaultId };
+      if (body !== mount) option.adaptedMount = body;
+      choices.push(option);
+    }
+    profiles[mount] = choices.sort(compareProfiles);
   }
   const comparisonOnly = !lens.sensorStack?.profile && !mounts.some((mount) => profiles[mount]?.length);
   return { mounts, profiles, comparisonOnly, refusal: null };

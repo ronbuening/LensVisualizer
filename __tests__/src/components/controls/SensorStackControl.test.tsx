@@ -59,7 +59,7 @@ describe("SensorStackControl", () => {
   it("starts at the source prescription and asks for a mount before simulating anything", () => {
     const source = open(null);
     expect(source.trigger.textContent).toBe("SENSOR: NO GLASS");
-    expect(source.panel.queryByLabelText("Camera mount")).toBeNull();
+    expect(source.panel.queryByLabelText("Lens mount")).toBeNull();
     fireEvent.click(source.panel.getByRole("button", { name: "Camera simulation" }));
     expect(source.onChange).toHaveBeenCalledWith("auto.auto");
   });
@@ -67,11 +67,40 @@ describe("SensorStackControl", () => {
   it("offers every mount without picking one, and drops the glass of the mount before", () => {
     const { onChange, trigger, panel } = open("auto.auto");
     expect(trigger.textContent).toBe("SENSOR: CHOOSE");
-    const mount = panel.getByLabelText("Camera mount");
-    expect((mount as HTMLSelectElement).value).toBe("");
-    expect(within(mount).getAllByRole("option").slice(1)).toHaveLength(2);
-    fireEvent.change(mount, { target: { value: "sony-fe" } });
+    const mount = panel.getByRole("button", { name: "Lens mount" });
+    expect(mount.textContent).toBe("Choose a mount");
+    fireEvent.click(mount);
+    expect(screen.getAllByRole("option").slice(1)).toHaveLength(2);
+    fireEvent.mouseDown(screen.getByRole("option", { name: "Sony E" }));
     expect(onChange).toHaveBeenCalledWith("sony-fe.auto");
+    expect(screen.queryByRole("listbox")).toBeNull();
+    expect(screen.getByRole("dialog")).toBeTruthy();
+    expect(document.activeElement).toBe(mount);
+  });
+
+  it("dismisses the inner picker first and supports filtering and selecting an adapted camera", () => {
+    const data = lens();
+    const { onChange, panel, trigger } = open("nikon-f.auto", {
+      ...data,
+      catalog: { ...data.catalog, lensMounts: ["nikon-f"] },
+    });
+    const picker = panel.getByRole("button", { name: "Sensor glass" });
+    fireEvent.keyDown(picker, { key: "ArrowDown" });
+    fireEvent.keyDown(screen.getByRole("listbox"), { key: "Escape" });
+    expect(screen.queryByRole("listbox")).toBeNull();
+    expect(document.activeElement).toBe(picker);
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.click(picker);
+    const filter = screen.getByRole("combobox", { name: "Filter sensor glass" });
+    fireEvent.mouseDown(filter);
+    fireEvent.change(filter, { target: { value: "Z6" } });
+    expect(screen.getByRole("option").textContent).toContain("Adapted to Nikon Z");
+    fireEvent.keyDown(filter, { key: "Enter" });
+    expect(onChange).toHaveBeenCalledWith("nikon-f.nikon-z6-teardown-v1");
+    expect(document.activeElement).toBe(picker);
+    fireEvent.keyDown(picker, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(document.activeElement).toBe(trigger);
   });
 
   it("shows thickness, layers, provenance and focus shift of the simulated glass, with a way back", () => {
@@ -118,8 +147,9 @@ describe("SensorStackControl", () => {
     expect(source.onChange).toHaveBeenCalledWith("glass.auto");
     cleanup();
     const choose = open("glass.auto", film);
-    expect(choose.panel.queryByLabelText("Camera mount")).toBeNull();
-    fireEvent.change(choose.panel.getByLabelText("Sensor glass"), { target: { value: "nikon-z-design-v1" } });
+    expect(choose.panel.queryByLabelText("Lens mount")).toBeNull();
+    fireEvent.click(choose.panel.getByRole("button", { name: "Sensor glass" }));
+    fireEvent.mouseDown(screen.getByRole("option", { name: /Nikon Z design plate/ }));
     expect(choose.onChange).toHaveBeenCalledWith("glass.nikon-z-design-v1");
     cleanup();
     const selected = open("glass.nikon-z-design-v1", film);
