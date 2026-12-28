@@ -171,6 +171,13 @@ export function MtfStatus({ model, t, diagnosticToggle = true }: MtfSectionProps
   const compared = (text: string) => msg("mtf.progress.compared", { aperture: comparisonAperture, text });
   const comparedUnconverged =
     comparisonShown?.fields.filter((field) => field.status === "unconverged" && !field.partialConvergence).length ?? 0;
+  // A partially converged field is counted apart, but its upper band is as unverified as an unconverged one.
+  const unverified =
+    unconvergedCount > 0 ||
+    comparedUnconverged > 0 ||
+    [shown, comparisonShown, ...model.sweepSamples.map((sample) => sample.result)].some((scan) =>
+      scan?.fields.some((field) => field.partialConvergence),
+    );
   return (
     <>
       {isSweep ? (
@@ -246,7 +253,7 @@ export function MtfStatus({ model, t, diagnosticToggle = true }: MtfSectionProps
                     msg(view === "zoom" ? "mtf.limits.sweep" : "mtf.limits.main", { count: unconvergedCount }),
                   comparedUnconverged > 0 &&
                     msg("mtf.limits.compared", { aperture: comparisonAperture, count: comparedUnconverged }),
-                  msg("mtf.limits.meaning", { tolerance: formatMtfTolerance() }),
+                  unverified && msg("mtf.limits.meaning", { tolerance: formatMtfTolerance() }),
                 ])}
               </p>
               {/* The comparison workspace offers one toggle for both lenses in its settings. */}

@@ -334,6 +334,28 @@ describe("MTF share links", () => {
     );
   });
 
+  it.each([
+    ["converged", false],
+    ["unconverged", true],
+  ] as const)("states the sampling caveat only beside an unconverged field (%s)", async (status, stated) => {
+    stubWorker({
+      resultForJob: ({ options, shiftMm }) => {
+        const result = memoizedMtf(focusedState, options, shiftMm);
+        const band = status === "converged" ? 100 : null;
+        return {
+          ...result,
+          fields: result.fields.map((field) =>
+            field.sagittal.length ? { ...field, status, convergedThroughLpMm: band } : field,
+          ),
+        };
+      },
+    });
+    render(tab);
+    const note = await screen.findByRole("note", { name: "MTF numerical limits" });
+    expect(note.textContent).toContain("Normal view shows converged fields");
+    expect(note.textContent!.includes("Sampling has not demonstrated stability")).toBe(stated);
+  });
+
   it("reports clipboard failure for the link action", async () => {
     stubWorker({ target: focusedState });
     vi.stubGlobal("navigator", {
