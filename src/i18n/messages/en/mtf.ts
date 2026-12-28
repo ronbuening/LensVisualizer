@@ -6,7 +6,8 @@ export const mtf = {
   "mtf.axis.sensor": "Sensor height (mm)",
   "mtf.overSensor": "Simulated MTF versus sensor height",
   "mtf.axisMark": "Lens axis",
-  "mtf.centerline": "Shift {shift} mm · Sensor centerline from top (−) through center (0) to bottom (+).",
+  "mtf.centerline":
+    "Shift {shift} mm · Movement along the sensor's long side: top (−) through center (0) to bottom (+).",
   "mtf.top": "Top",
   "mtf.bottom": "Bottom",
   "mtf.radius": "Axis distance (mm)",

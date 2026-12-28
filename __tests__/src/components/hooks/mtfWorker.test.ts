@@ -665,7 +665,7 @@ it("keeps opposite shifts separate when reusing finished MTF fields", async () =
     const reply = await finished(id);
     expect(reply.type).toBe("result");
     if (reply.type !== "result") return;
-    expect(reply.result.fields.map((f) => f.targetImageHeightMm)).toEqual([12 - shiftMm, 6, 12 + shiftMm]);
+    expect(reply.result.fields.map((f) => f.targetImageHeightMm)).toEqual([18 - shiftMm, 6, 18 + shiftMm]);
     expect(reply.result.fields[1].diffractionLimit).not.toBeNull();
   }
 });
@@ -704,6 +704,6 @@ it("rebuilds tilted poses and separates target modes, pivot offsets and opposite
     const axis = pivot * Math.tan((tiltDeg * Math.PI) / 180);
     expect(reply.result.tiltedScan?.axisHeightMm).toBeCloseTo(axis, 9);
     expect(reply.result.tiltedScan?.target.kind).toBe(targetMode === "sensor-parallel" ? "infinity" : "plane");
-    expect(reply.result.fields[0].imageHeightMm).toBeCloseTo(Math.abs(-6 * Math.sign(tiltDeg) - axis), 5);
+    expect(reply.result.fields[0].imageHeightMm).toBeCloseTo(Math.abs(-9 * Math.sign(tiltDeg) - axis), 5);
   }
 });

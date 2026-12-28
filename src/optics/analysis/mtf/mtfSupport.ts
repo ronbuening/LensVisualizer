@@ -486,7 +486,8 @@ export function assessMtfSupport(
       };
     }
     if (options.fieldMap) support.fieldMap = { widthMm: format.widthMm, heightMm: format.heightMm, shiftMm };
-    else support.shiftedSensor = { shiftMm, halfHeightMm: format.heightMm / 2 };
+    // The movement acts along the frame's longer side, the camera turned so that side is upright.
+    else support.shiftedSensor = { shiftMm, halfHeightMm: Math.max(format.widthMm, format.heightMm) / 2 };
   }
   if (!mtfAxialImagePlane(state)) return rejectPath();
   if (options.method === "diffraction") {

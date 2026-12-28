@@ -6,7 +6,7 @@ export const mtf = {
   "mtf.axis.sensor": "センサー高 (mm)",
   "mtf.overSensor": "センサー高に対するシミュレーションMTF",
   "mtf.axisMark": "光軸",
-  "mtf.centerline": "シフト {shift} mm · センサー中央線の上端 (−) から中心 (0) を経て下端 (+) まで。",
+  "mtf.centerline": "シフト {shift} mm · 動きはセンサーの長辺方向：上端 (−) から中心 (0) を経て下端 (+) まで。",
   "mtf.top": "上端",
   "mtf.bottom": "下端",
   "mtf.radius": "光軸からの距離 (mm)",

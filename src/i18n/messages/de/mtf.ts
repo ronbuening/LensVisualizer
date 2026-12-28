@@ -6,7 +6,8 @@ export const mtf = {
   "mtf.axis.sensor": "Sensorhöhe (mm)",
   "mtf.overSensor": "Simulierte MTF über der Sensorhöhe",
   "mtf.axisMark": "Optische Achse",
-  "mtf.centerline": "Shift {shift} mm · Sensormittellinie von oben (−) über die Mitte (0) nach unten (+).",
+  "mtf.centerline":
+    "Shift {shift} mm · Bewegung entlang der langen Sensorseite: von oben (−) über die Mitte (0) nach unten (+).",
   "mtf.top": "Oben",
   "mtf.bottom": "Unten",
   "mtf.radius": "Achsabstand (mm)",

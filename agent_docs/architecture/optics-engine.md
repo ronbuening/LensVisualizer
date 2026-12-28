@@ -126,7 +126,9 @@ heights take the root solve too. Heights beyond the modeled edge are `outside-mo
 Fields run center, corner, then coarse to fine.
 
 **Shifted MTF.** A pure shift preserves rotational symmetry about the translated lens axis. Both geometric
-and diffraction-corrected MTF use the signed sensor centerline for a shifted chart. Fractions run from −1 at
+and diffraction-corrected MTF use the signed sensor centerline for a shifted chart. The centerline runs along
+the frame's longer side (±18 mm on a 36 × 24 mm frame), as if the camera were turned so the movement acts along
+that side; the other moved analyses and the shifted field map keep the short side upright. Fractions run from −1 at
 the top through zero at the center to +1 at the bottom. For an upward shift `s`, `sensorHeightMm` stays signed
 and the radial target is `abs(sensorHeightMm + s)`. A `fieldMap` request samples radii from zero to the farthest
 corner, `hypot(widthMm / 2, heightMm / 2 + abs(s))`. Both physical scans solve the chief at the bundle's
@@ -2172,7 +2174,7 @@ composition baseline between the zero-pose ideal and the exact traced intercept.
 | Field curvature, astigmatism, and coma | Sensor-locked tangential/sagittal focus and chief-relative spot metrics in fixed-sensor axes. |
 | Chromatic field analysis | Sensor-locked focus, transverse color, field blur, and retained channel-specific fans in the fixed sensor basis. |
 | Distortion | Scene-locked displacement in sensor `u/v`: composition = posed ideal - zero-pose ideal; optical residual = actual - posed ideal; total = actual - zero-pose ideal. |
-| MTF | Signed sensor centerline for shift or tilt. Tilt requires geometric MTF. Only pure shift supports radial maps. |
+| MTF | Signed sensor centerline along the frame's longer side for shift or tilt. Tilt requires geometric MTF. Only pure shift supports radial maps. |
 | Vignetting | Sensor-locked area-weighted aperture survival and transmitted flux. Active/zero comparisons use the same signed sensor coordinate and never renormalize to the active center. |
 | Pupils | Intrinsic EP/XP centers and sizes stay in the lens frame; their posed centers are rigid references. Field-dependent apparent pupils come from solved chief/bundle lines and report displacement in the fixed sensor basis. |
 

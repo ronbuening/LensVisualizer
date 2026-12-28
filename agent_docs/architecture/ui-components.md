@@ -124,8 +124,8 @@ thin container over the section components and data hooks in `src/components/dis
 every tab except MTF reads its results through `useAnalysisJob`, which runs the accessor in the panel's analysis worker
 and falls back to the main thread when no worker is available.
 
-With shift or tilt, the MTF chart shows signed sensor heights and marks the optical axis where it crosses
-the frame. The frequency overview compares top, center and bottom. Tilt restricts MTF to geometric curves,
+With shift or tilt, the MTF chart shows signed sensor heights along the frame's longer side and marks the
+optical axis where it crosses the frame. The frequency overview compares top, center and bottom. Tilt restricts MTF to geometric curves,
 hides the diffraction-limit overlay and adds a Subject plane selector alongside the focus control. The
 sensor-parallel default and the optional Scheimpflug prediction share one focus across the frame. The header
 names a Scheimpflug plane by its angle to the sensor and its hinge distance J = f / sin(tilt)

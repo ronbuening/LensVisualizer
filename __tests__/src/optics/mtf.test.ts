@@ -153,6 +153,8 @@ export const mtfTestOptions: MtfOptions = {
 describe("MTF on the physical frame", () => {
   const lens = build({ ...constructionFixtureData(buildSimplePositiveElementLens()), imageFormat: "135-full-frame" });
   const state = prepareRuntimeState(lens, 0, 0);
+  /** The scan runs along the 36 mm side of the frame. */
+  const HALF = 18;
   const request = (shiftMm: number, tiltDeg = 0, preparedState = state) =>
     createAnalysisRequest({
       preparedState,
@@ -166,12 +168,14 @@ describe("MTF on the physical frame", () => {
       }),
     });
   it.each(["geometric", "diffraction"] as const)("matches radial %s MTF and reverses with shift", (method) => {
-    const settings = { ...mtfTestOptions, method, fieldFractions: [-1, 0, 1] };
+    const settings = { ...mtfTestOptions, method, fieldFractions: [-12 / HALF, 0, 12 / HALF] };
     const up = computeMtf(request(12), settings);
     const down = computeMtf(request(-12), settings);
-    expect(up.geometry).toMatchObject({ basis: "shifted-sensor", referenceHeightMm: 24 });
-    expect(up.fields.map((f) => f.sensorHeightMm)).toEqual([-12, 0, 12]);
-    expect(up.fields.map((f) => f.targetImageHeightMm)).toEqual([0, 12, 24]);
+    expect(up.geometry).toMatchObject({ basis: "shifted-sensor", referenceHeightMm: HALF + 12 });
+    up.fields.forEach((f, i) => {
+      expect(f.sensorHeightMm).toBeCloseTo(12 * (i - 1), 12);
+      expect(f.targetImageHeightMm).toBeCloseTo(12 * i, 12);
+    });
     const centered = computeMtf(request(0), { ...settings, fieldFractions: [0, 12 / 21.65] });
     up.fields.forEach((field, i) => {
       expect(field.reason).toBeNull();
@@ -219,7 +223,7 @@ describe("MTF on the physical frame", () => {
   it("places samples on the refocused plane, including both sides of the lens axis", () => {
     const result = computeMtf(request(6), { ...mtfTestOptions, focus: "best-axial", fieldFractions: [-1, -0.5, 0, 1] });
     expect(Math.abs(result.focus!.appliedShiftMm)).toBeGreaterThan(1);
-    expect(result.fields.map((f) => f.targetImageHeightMm)).toEqual([6, 0, 6, 18]);
+    expect(result.fields.map((f) => f.targetImageHeightMm)).toEqual([12, 3, 6, 24]);
     for (const field of result.fields) expect(field.imageHeightMm).toBeCloseTo(field.targetImageHeightMm!, 3);
   });
   it("aims the photopic reference through the stop behind dispersive glass", () => {
@@ -236,24 +240,24 @@ describe("MTF on the physical frame", () => {
       fieldFractions: [1],
     });
     expect(result.fields[0].reason).toBeNull();
-    expect(Math.abs(result.fields[0].imageHeightMm! - 18)).toBeLessThan(1e-4);
+    expect(Math.abs(result.fields[0].imageHeightMm! - (HALF + 6))).toBeLessThan(1e-4);
   });
   it("keeps the signed sensor coordinate when only the far end falls outside the model", () => {
     const data = constructionFixtureData(lens);
     const [stop, ...rest] = data.surfaces;
     const baffle = { label: "B", R: 1e15, nd: 1, sd: 0.3, d: 0.5, elemId: 0 };
     const clipped = build({ ...data, surfaces: [{ ...stop, d: 10 }, baffle, ...rest] });
-    const result = computeMtf(request(-12, 0, prepareRuntimeState(clipped, 0, 0)), {
+    const result = computeMtf(request(-HALF, 0, prepareRuntimeState(clipped, 0, 0)), {
       ...mtfTestOptions,
       fieldFractions: [-1, 1],
     });
     expect(result.fields[0]).toMatchObject({
-      sensorHeightMm: -12,
-      targetImageHeightMm: 24,
+      sensorHeightMm: -HALF,
+      targetImageHeightMm: 2 * HALF,
       reason: "outside-modeled-field",
       gridSize: 0,
     });
-    expect(result.fields[1]).toMatchObject({ sensorHeightMm: 12, targetImageHeightMm: 0, reason: null });
+    expect(result.fields[1]).toMatchObject({ sensorHeightMm: HALF, targetImageHeightMm: 0, reason: null });
   });
   it.each([0, 15])(
     "conjugates a 50 mm plano-convex lens of thickness %i mm through its principal planes",
@@ -330,14 +334,14 @@ describe("MTF on the physical frame", () => {
     const { targets, targetSpan } = tiltedMtfTargets(preparedState, options, support, plane, target, fractions);
     expect(target).toMatchObject({ kind: "plane", angleDeg: expect.closeTo(90 - 4.4, 9) });
     expect(targetSpan?.min).toBeCloseTo(plane.axisHeightMm, 6);
-    expect(targetSpan?.max).toBe(12);
+    expect(targetSpan?.max).toBe(HALF);
     expect(targets.map((point) => point.fraction)).toEqual(expect.arrayContaining(fractions));
     const real = targets.filter((point) => point.launch);
     expect(real.length).toBeGreaterThanOrEqual(5);
     expect(real[0].sensorHeightMm).toBeCloseTo(targetSpan!.min, 7);
     expect(real[0].launch!.objectPoint).toBeUndefined();
     expect(real.slice(1).every((point) => point.launch!.objectPoint)).toBe(true);
-    expect(real.at(-1)!.sensorHeightMm).toBe(12);
+    expect(real.at(-1)!.sensorHeightMm).toBe(HALF);
   });
 
   it.each(["sensor-parallel", "scheimpflug"] as const)(
@@ -366,7 +370,8 @@ describe("MTF on the physical frame", () => {
       };
       const centered = computeMtf(at(0), options).fields[0];
       const scan = computeMtf(at(-4.4), { ...options, fieldFractions: [-1, 1] });
-      const axis = computeMtf(at(-4.4), { ...options, fieldFractions: [scan.tiltedScan!.axisHeightMm / 12] }).fields[0];
+      const axis = computeMtf(at(-4.4), { ...options, fieldFractions: [scan.tiltedScan!.axisHeightMm / HALF] })
+        .fields[0];
       expect(axis.reason).toBeNull();
       // Real-ray best focus differs from the paraxial image, so a target conjugate to the sensor would lose contrast.
       for (const cut of ["sagittal", "tangential"] as const)
@@ -427,16 +432,16 @@ describe("MTF on the physical frame", () => {
       const options = { ...mtfTestOptions, targetMode, fieldFractions: [-1, -0.5, 0, 0.5, 1] };
       // The infinity-focused Scheimpflug target is real on one side of the lens axis only.
       const tiltDeg = targetMode === "scheimpflug" ? -4 : 4;
-      const up = computeMtf(request(11, tiltDeg), options);
-      const down = computeMtf(request(-11, -tiltDeg), options);
-      expect(up.tiltedScan?.axisHeightMm).toBeCloseTo(-11 - 30 * Math.tan((tiltDeg * Math.PI) / 180), 10);
-      if (targetMode === "sensor-parallel") expect(up.tiltedScan!.axisHeightMm).toBeLessThan(-12);
+      const up = computeMtf(request(17, tiltDeg), options);
+      const down = computeMtf(request(-17, -tiltDeg), options);
+      expect(up.tiltedScan?.axisHeightMm).toBeCloseTo(-17 - 30 * Math.tan((tiltDeg * Math.PI) / 180), 10);
+      if (targetMode === "sensor-parallel") expect(up.tiltedScan!.axisHeightMm).toBeLessThan(-HALF);
       expect(up.fields.map((f) => f.reason)).toEqual(
         targetMode === "scheimpflug" ? ["finite-conjugate-unavailable", null, null, null, null] : Array(5).fill(null),
       );
       for (const [i, f] of up.fields.entries()) {
         const other = down.fields.at(-1 - i)!;
-        expect(f.sensorHeightMm).toBe(options.fieldFractions[i] * 12);
+        expect(f.sensorHeightMm).toBe(options.fieldFractions[i] * HALF);
         expect(other.reason).toBe(f.reason);
         if (f.reason) continue;
         expect(Math.abs(f.imageHeightMm! - f.targetImageHeightMm!)).toBeLessThan(1e-5);
@@ -480,7 +485,7 @@ describe("MTF on the physical frame", () => {
     expect(result.fields[2]).toMatchObject({
       status: "unavailable",
       message: [{ code: "target-unreachable" }],
-      sensorHeightMm: 12,
+      sensorHeightMm: HALF,
       sagittal: [],
       tangential: [],
     });

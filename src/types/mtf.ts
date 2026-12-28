@@ -266,7 +266,10 @@ export interface MtfSupport {
   spectralLines: MtfSpectralLine[];
   conjugate?: FiniteConjugate;
   tilt?: MtfTilt;
-  /** Signed vertical scan. Positive shift moves the lens up, positive sensor height runs down. */
+  /**
+   * Signed scan along the frame's longer side, held upright in the movement's plane. Positive shift moves
+   * the lens up, positive sensor height runs down.
+   */
   shiftedSensor?: { shiftMm: number; halfHeightMm: number };
   fieldMap?: MtfMapFrame;
   limitations: MtfNote[];

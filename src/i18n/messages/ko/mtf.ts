@@ -6,7 +6,8 @@ export const mtf = {
   "mtf.axis.sensor": "센서 높이 (mm)",
   "mtf.overSensor": "센서 높이에 따른 시뮬레이션 MTF",
   "mtf.axisMark": "광축",
-  "mtf.centerline": "시프트 {shift} mm · 센서 중심선을 따라 위쪽(−)에서 중앙(0)을 거쳐 아래쪽(+)까지 측정합니다.",
+  "mtf.centerline":
+    "시프트 {shift} mm · 센서의 긴 변을 따라 움직이며, 위쪽(−)에서 중앙(0)을 거쳐 아래쪽(+)까지 측정합니다.",
   "mtf.top": "위쪽",
   "mtf.bottom": "아래쪽",
   "mtf.radius": "광축 거리 (mm)",
