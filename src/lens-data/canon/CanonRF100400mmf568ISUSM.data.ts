@@ -284,6 +284,10 @@ const LENS_DATA = {
     ],
   },
 
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass, and the patent measures back focus from the last lens surface to the image plane without an air conversion. The final air gap ends within 0.067 mm of paraxial focus across the modeled zoom stations.",
+  },
   focus: {
     closeFocusM: 1.2,
     keyframes: [

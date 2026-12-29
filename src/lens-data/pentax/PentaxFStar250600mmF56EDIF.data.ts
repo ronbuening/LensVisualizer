@@ -350,6 +350,10 @@ const LENS_DATA = {
       { focalLengthMm: 600, label: "Tele", published: true, publishedFocus: [23] },
     ],
   },
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The final air gap ends within 0.003 mm of paraxial focus across the modeled zoom stations. The patent gives no data for the 43 mm rear filter, so it is not modeled.",
+  },
   focus: {
     closeFocusM: 3,
     keyframes: [0, 0.065, 0.128, 0.189, 0.249, 0.306, 0.362, 0.415, 0.467, 0.517, 0.564, 0.61, 0.653, 0.694, 0.734, 0.771, 0.807, 0.84, 0.872, 0.902, 0.93, 0.956, 0.98, 1],

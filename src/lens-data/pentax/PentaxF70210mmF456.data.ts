@@ -334,6 +334,10 @@ const LENS_DATA = {
       ],
     },
   },
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The final air gap ends within 0.009 mm of paraxial focus across the modeled zoom stations.",
+  },
   focus: {
     closeFocusM: 1.1,
     keyframes: [0, 0.085, 0.166, 0.245, 0.321, 0.394, 0.465, 0.533, 0.599, 0.662, 0.724, 0.783, 0.84, 0.895, 0.949, 1],
