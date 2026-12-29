@@ -143,16 +143,22 @@ export function assessMtfDataLimitations(state: PreparedGeometry, input: MtfData
   const fields = input.result?.fields ?? [];
   // Match the target resolver's edge tolerance so numerical rim noise is not a data gap.
   const edgeTolerance = geometry ? geometry.modeledEdgeHeightMm * 1e-9 + 1e-9 : 0;
+  const sensor = input.result?.support.shiftedSensor;
   const uncharted =
     geometry && input.fieldFractions
       ? input.fieldFractions.filter(
-          (fraction) => fraction * geometry.referenceHeightMm > geometry.modeledEdgeHeightMm + edgeTolerance,
+          (fraction) =>
+            (sensor
+              ? Math.abs(fraction * sensor.halfHeightMm + sensor.shiftMm)
+              : fraction * geometry.referenceHeightMm) >
+            geometry.modeledEdgeHeightMm + edgeTolerance,
         ).length
       : fields.filter((field) => field.reason === "outside-modeled-field").length;
   const fieldCount = input.fieldFractions?.length ?? fields.length;
   if (geometry && uncharted > 0) {
     limitations.push({
       kind: "short-field",
+      ...(sensor || input.result?.support.fieldMap ? { physicalFrame: true } : {}),
       blocking: true,
       edgeHeightMm: geometry.modeledEdgeHeightMm,
       referenceHeightMm: geometry.referenceHeightMm,

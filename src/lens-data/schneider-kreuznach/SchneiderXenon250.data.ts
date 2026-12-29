@@ -163,6 +163,11 @@ const LENS_DATA = {
     // Final d uses the scaled published s′ = 72.4 × 0.5 = 36.2 mm, not the computed 36.218075 mm paraxial BFD.
     { label: "10", R: -38.62, d: 36.2, sd: 12.1 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This fixed lens forms its image on film. The prescription has no sensor stack.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 0.762,

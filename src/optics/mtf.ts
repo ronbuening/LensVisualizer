@@ -26,7 +26,7 @@ export {
   MAX_SEARCH_SHIFT_MM,
   mtfNearestImagePlaneZ,
 } from "./analysis/mtf/mtfFocus.js";
-export { mtfChiefHeight, resolveMtfFieldTargets } from "./analysis/mtf/mtfFields.js";
+export { mtfChiefHeight, mtfMapAxis, resolveMtfFieldTargets } from "./analysis/mtf/mtfFields.js";
 export { expandMtfFootprint } from "./analysis/mtf/mtfFootprint.js";
 export type { ComplexOtf, MtfSpot } from "./analysis/mtf/mtfMath.js";
 export { shearedOtf } from "./analysis/mtf/mtfShearedOtf.js";

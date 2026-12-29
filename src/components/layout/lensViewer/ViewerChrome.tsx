@@ -39,6 +39,7 @@ interface ViewerChromeProps {
   onOpenAberrationsPrimer: () => void;
   catalogKeys: string[];
   catalogNames: Record<string, string>;
+  recentLensKeys: readonly string[];
   configurationOptions: ReadonlyArray<OpticalConfigurationOption>;
   activeConfigurationKey: string;
   onConfigurationChange: (key: string) => void;
@@ -76,6 +77,7 @@ function ViewerChrome({
   onOpenAberrationsPrimer,
   catalogKeys,
   catalogNames,
+  recentLensKeys,
   configurationOptions,
   activeConfigurationKey,
   onConfigurationChange,
@@ -149,6 +151,7 @@ function ViewerChrome({
         onOpenAberrationsPrimer={onOpenAberrationsPrimer}
         catalogKeys={catalogKeys}
         catalogNames={catalogNames}
+        recentLensKeys={recentLensKeys}
         configurationOptions={configurationOptions}
         activeConfigurationKey={activeConfigurationKey}
         onConfigurationChange={onConfigurationChange}

@@ -458,6 +458,10 @@ const LENS_DATA = {
       "sd": 16.9
     }
   ],
+  "sensorStack": {
+    "source": "air",
+    "note": "The prescription lists no camera glass. The 63.900 mm air gap after surface 25 ends within 0.021 mm of paraxial focus.",
+  },
   "focus": {
     "closeFocusM": 0.35,
     "description": "Infinity only. The patent focuses by moving the rear group, with the stop, toward the object and plots aberrations at 0.35 m, the production lens's minimum focus, but prints no close-focus spacings, so close focus is not modeled. The 0.35 m close-focus distance is the production lens's published minimum, not a patent state."

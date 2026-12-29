@@ -408,6 +408,10 @@ const LENS_DATA = {
       { focalLengthMm: 48.5, published: true, label: "Tele" },
     ],
   },
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source describes the filter and cover glass in paragraph 0094 without a separate layer in the modeled table. The last gap represents the path to the image in air.",
+  },
 
   focus: {
     closeFocusM: 0.3,

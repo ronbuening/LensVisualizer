@@ -164,6 +164,11 @@ const LENS_DATA = {
     { label: "12", R: 87.025, d: 2.91, sd: 17.0, medium: 7 },
     { label: "13", R: -217.749, sd: 16.5 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: { closeFocusM: 0.492, description: "Unit focus — entire optical assembly translates forward." },

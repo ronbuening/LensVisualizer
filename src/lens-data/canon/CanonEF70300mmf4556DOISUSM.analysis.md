@@ -241,8 +241,8 @@ Current first-order results use the d-line reading of the bulk indices; the pate
 
 Earlier first-order work compared all 13 Table 3 values, including
 ESW 5.239, EST 7.241, DXW/MF 0.04989, DXT/MF 0.55446, and the IS sensitivity
-angle 0.66792°. The paraxial Petzval sum including the DO term is
-+0.000530942 mm^-1.
+angle 0.66792°. The paraxial Petzval sum, to which the DO surface's phase
+contributes nothing, is +0.000478638 mm^-1.
 
 Targeted Stage 4 validation covers schema/defaulted build, TypeScript and
 formatting, all 42 authored zoom-by-focus endpoint geometries, cross-gap and

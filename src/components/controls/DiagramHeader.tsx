@@ -238,7 +238,7 @@ const DiagramHeader = memo(
                 <button
                   type="button"
                   aria-haspopup="dialog"
-                  title={msg("viewer.export.title")}
+                  title={msg("viewer.export.linkTitle")}
                   onClick={onOpenExport}
                   style={{
                     background: isWide ? "none" : t.toggleBg,
@@ -499,7 +499,15 @@ const DiagramHeader = memo(
   }),
 );
 
-export function CompactReadouts({ L, t, focusT, zoomT, aberrationT, dynamicEFL, fNumber }: CompactReadoutsProps) {
+/** The state a diagram is drawn in, as short readouts: zoom setting, focus distance, f-number and focal length. */
+export function compactReadoutTexts({
+  L,
+  focusT,
+  zoomT,
+  aberrationT,
+  dynamicEFL,
+  fNumber,
+}: Omit<CompactReadoutsProps, "t">): string[] {
   const projection = L.projection ?? { kind: "rectilinear" };
   const compactFocalReadout = isFisheyeProjection(projection)
     ? msg("viewer.projectionFocalShort", {
@@ -508,7 +516,15 @@ export function CompactReadouts({ L, t, focusT, zoomT, aberrationT, dynamicEFL, 
     : L.isFoldedOptics
       ? `EFL ${(dynamicEFL ?? eflAtFocus(focusT, zoomT, L, aberrationT)).toFixed(2)} mm`
       : `EFL ${L.isZoom ? eflAtZoom(zoomT, L).toFixed(1) : L.EFL.toFixed(1)}`;
+  return [
+    ...(L.isZoom ? [`${eflAtZoom(zoomT, L).toFixed(0)} mm`] : []),
+    formatDist(focusT, L, zoomT, aberrationT),
+    `f/${formatFNumber(fNumber)}`,
+    compactFocalReadout,
+  ];
+}
 
+export function CompactReadouts({ t, ...state }: CompactReadoutsProps) {
   return (
     <div
       style={{
@@ -522,10 +538,9 @@ export function CompactReadouts({ L, t, focusT, zoomT, aberrationT, dynamicEFL, 
         fontVariantNumeric: "tabular-nums",
       }}
     >
-      {L.isZoom && <span>{`${eflAtZoom(zoomT, L).toFixed(0)} mm`}</span>}
-      <span>{formatDist(focusT, L, zoomT, aberrationT)}</span>
-      <span>{`f/${formatFNumber(fNumber)}`}</span>
-      <span>{compactFocalReadout}</span>
+      {compactReadoutTexts(state).map((text, index) => (
+        <span key={index}>{text}</span>
+      ))}
     </div>
   );
 }

@@ -37,6 +37,14 @@ export const coma = {
   "coma.spots.rmsTitle":
     "Gewichteter RMS-Radius um den Schwerpunkt des berechneten Punktdiagramms am äußersten auswertbaren Feldpunkt.",
   "coma.spots.rms": "RMS AUSSEN",
+  "coma.spots.ee50Title":
+    "Radius um den Schwerpunkt des Flecks, der am äußersten nutzbaren Feldpunkt die Hälfte der durchgerechneten Energie enthält.",
+  "coma.spots.ee50": "EE50 AUSSEN",
+  "coma.spots.ee80Title":
+    "Radius um den Schwerpunkt des Flecks, der am äußersten nutzbaren Feldpunkt 80 % der durchgerechneten Energie enthält.",
+  "coma.spots.ee80": "EE80 AUSSEN",
+  "coma.spots.geometric":
+    "RMS-Radius und Radien der eingeschlossenen Energie sind geometrisch: Sie zählen durchgerechnete Strahlen und lassen die Beugung außer Acht.",
   "coma.spots.tTitleAnnulus":
     "Tangentiale Ausdehnung der auf die Ringzone bezogenen Punktwolke am äußersten auswertbaren Feldpunkt.",
   "coma.spots.tTitle":

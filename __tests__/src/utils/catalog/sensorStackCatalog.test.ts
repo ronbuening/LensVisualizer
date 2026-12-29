@@ -5,7 +5,11 @@ import type { LensDataV2Input } from "../../../../src/types/lensDataV2.js";
 import type { SensorStackPolicyData, SensorStackProfileData } from "../../../../src/types/sensorStack.js";
 import { isLensMountId } from "../../../../src/utils/catalog/lensTaxonomy.js";
 import type { LensMountId } from "../../../../src/utils/catalog/lensTaxonomy.js";
-import { resolveSensorStack, sensorStackOptions } from "../../../../src/utils/catalog/sensorStackCatalog.js";
+import {
+  GLASS_COMPARISONS,
+  resolveSensorStack,
+  sensorStackOptions,
+} from "../../../../src/utils/catalog/sensorStackCatalog.js";
 import {
   SENSOR_STACK_MOUNT_DEFAULTS,
   SENSOR_STACK_MOUNTS_WITHOUT_DEFAULT,
@@ -126,9 +130,74 @@ describe("resolveSensorStack", () => {
 });
 
 describe("sensorStackOptions", () => {
-  it("offers nothing for an unreviewed lens without plates, and says why where a review found no way", () => {
-    expect(sensorStackOptions({ ...lens(), sensorStack: undefined }, FOUR_MOUNTS)).toBeNull();
+  it.each<[LensMountId, LensMountId]>([
+    ["nikon-f", "nikon-z"],
+    ["canon-ef", "canon-rf"],
+    ["sony-a", "sony-fe"],
+  ])("offers %s lenses the %s body profiles in one direction only", (mount, body) => {
+    const data = lens({}, [mount]);
+    const options = sensorStackOptions(data, [mount]);
+    expect(options.mounts).toEqual([mount]);
+    expect(outcome(data, "auto.auto")).toBe("no-default");
+    const choices = options.profiles[mount]!;
+    expect(choices.some((option) => option.isDefault)).toBe(false);
+    expect(new Set(choices.map((option) => option.id)).size).toBe(choices.length);
+    const adapted = choices.filter((option) => option.adaptedMount === body);
+    const expected = SENSOR_STACK_PROFILES.filter(({ mounts }) => {
+      const native = new Set<LensMountId>(mounts);
+      return native.has(body) && !native.has(mount);
+    });
+    expect(adapted.length).toBeGreaterThan(0);
+    expect(adapted.map((option) => option.id).sort()).toEqual(expected.map((profile) => profile.id).sort());
+    for (const { id } of adapted) {
+      expect(outcome(data, `${mount}.${id}.r`)).toBe(id);
+      expect(outcome(data, `auto.${id}`)).toBe(id);
+    }
+
+    const mirrorless = lens({}, [body]);
+    const native = sensorStackOptions(mirrorless, [body]).profiles[body]!;
+    expect(native.every((option) => !option.adaptedMount)).toBe(true);
+    expect(native.map((option) => option.id)).not.toContain("dslr-representative-v1");
+    expect(outcome(mirrorless, `${body}.dslr-representative-v1`)).toBe("profile-mount");
+    expect(outcome(mirrorless, "glass.dslr-representative-v1")).toBe("dslr-representative-v1");
+  });
+
+  it("orders both menus by maker and model number, including adapted and lens-file choices", () => {
+    const data = lens({ profile: { ...INLINE, name: "nikon D91" } }, ["nikon-f"]);
+    const choices = sensorStackOptions(data, ["nikon-f"]).profiles["nikon-f"]!;
+    expect(GLASS_COMPARISONS.every((option) => !option.adaptedMount)).toBe(true);
+    for (const options of [choices, GLASS_COMPARISONS]) {
+      const names = options.map((option) => option.profile.name);
+      expect(names).toEqual([...names].sort(new Intl.Collator("en", { numeric: true, sensitivity: "base" }).compare));
+    }
+  });
+
+  it("explains an unreviewed lens without plates and a non-digital system", () => {
+    expect(sensorStackOptions({ ...lens(), sensorStack: undefined }, FOUR_MOUNTS)).toMatchObject({
+      refusal: "unreviewed",
+    });
     expect(sensorStackOptions(lens({ source: "none" }), FOUR_MOUNTS)).toMatchObject({ refusal: "no-sensor" });
+  });
+
+  it("compares glass in verified film-plane air without implying a camera mount", () => {
+    const film = lens({ source: "none", comparisonAir: true }, ["canon-fd"]);
+    expect(outcome(film, null)).toBe("source");
+    expect(sensorStackOptions(film, ["canon-fd"])).toMatchObject({ comparisonOnly: true, refusal: null });
+    expect(outcome(film, "auto.auto")).toBe("no-sensor");
+    expect(outcome(film, "glass.auto")).toBe("choose-glass");
+    expect(outcome(film, "glass.nikon-z-design-v1.r")).toBe("nikon-z-design-v1");
+    expect(outcome(film, "glass.retired-v1")).toBe("unknown-profile");
+    expect(outcome(lens({ source: "none" }), "glass.nikon-z-design-v1")).toBe("no-sensor");
+    expect(outcome(lens({ source: "unresolved" }), "glass.nikon-z-design-v1")).toBe("unresolved");
+  });
+
+  it("keeps film-era air on a shared mount until the reader chooses glass", () => {
+    const film = lens({ source: "air" }, ["nikon-f"]);
+    expect(outcome(film, null)).toBe("source");
+    expect(outcome(film, "auto.auto")).toBe("no-default");
+    expect(outcome(film, "nikon-f.dslr-representative-v1")).toBe("dslr-representative-v1");
+    expect(outcome(film, "glass.nikon-z-design-v1")).toBe("nikon-z-design-v1");
+    expect(resolveSensorStack(film, ["nikon-f"], null).lens.rearPlates ?? []).toEqual([]);
   });
 
   it("marks the profile that camera simulation would pick for each mount", () => {
@@ -193,6 +262,13 @@ describe("authored sensor-stack validation", () => {
   };
 
   it.each([
+    ["comparison air on a camera lens", { source: "air", note: "x", comparisonAir: true }, undefined, /comparisonAir/],
+    [
+      "comparison air behind a plate of unknown ownership",
+      { source: "none", note: "x", comparisonAir: true },
+      [{ ...plate, identity: { ...camera, role: "protectiveWindow", owner: "unknown" } }],
+      /comparisonAir/,
+    ],
     ["an unknown source", { source: "maybe", note: "x" }, undefined, /sensorStack\.source must be one of/],
     ["an unknown field", { source: "air", note: "x", extra: 1 }, undefined, /sensorStack\.extra is not a known field/],
     ["a review without its grounds", { source: "air" }, undefined, /sensorStack\.note is required/],
@@ -235,6 +311,12 @@ describe("authored sensor-stack validation", () => {
       { source: "air", note: "x", profile: "no-such-profile" },
       undefined,
       /is not a registered sensor-stack profile/,
+    ],
+    [
+      "non-finite partial dispersion in an inline profile",
+      { source: "air", note: "x", profile: { ...INLINE, layers: [{ ...INLINE.layers[0], dPgF: Infinity }] } },
+      undefined,
+      /layers\[0\]\.dPgF must be finite/,
     ],
     [
       "a profile of another mount",

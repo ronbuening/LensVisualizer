@@ -3,7 +3,8 @@
  *
  * Census (`--census`): every rear plate of every lens and converter file with its reviewed identity, and whether the
  * lens can carry a simulated stack. The review itself lives in the data files (`rearPlates[].identity`,
- * `sensorStack`); this prints it, so there is no second copy to keep.
+ * `sensorStack`); this prints it, so there is no second copy to keep. With --lenses, also build a distinct
+ * glass choice for each lens that offers one. The tested token is a reproducible check, not a camera recommendation.
  *
  * Impact (the default, for lens keys): the source prescription beside each camera stack that applies to the lens:
  *
@@ -27,9 +28,8 @@
  * because it moves these numbers toward a published chart.
  *
  * Read-only. Usage:
- *   npm run audit:sensor-stack -- --census [--markdown | --csv]
- *   npm run audit:sensor-stack -- --unreviewed[=<mount>,...]   lenses nobody has reviewed; all-digital mounts when
- *                                                               none is named
+ *   npm run audit:sensor-stack -- --census [--lenses] [--markdown | --csv]
+ *   npm run audit:sensor-stack -- --unreviewed[=<mount>,...]   missing reviews across the catalog or listed mounts
  *   npm run audit:sensor-stack -- <lens-key ...> [--stack=<token> ...] [--fno=<f-number>] [--grid=32|64|128|256] [--json]
  *     --stack   a selection token as in the URL, e.g. sony-fe.auto or l-mount.leica-sl-design-v1 (repeatable);
  *               without one, each mount's default, or every profile of a mount that has none
@@ -49,9 +49,8 @@ import {
 } from "../src/optics/fieldGeometry.js";
 import { computeMtf } from "../src/optics/mtf.js";
 import { stopSemiDiameterForFNumber } from "../src/optics/optics.js";
-import { sensorStackEligibility } from "../src/optics/sensorStack.js";
-import { resolveSensorStack, sensorStackOptions } from "../src/utils/catalog/sensorStackCatalog.js";
-import { SENSOR_STACK_MOUNT_DEFAULTS } from "../src/utils/catalog/sensorStackProfiles.js";
+import { GLASS_COMPARISONS, resolveSensorStack, sensorStackOptions } from "../src/utils/catalog/sensorStackCatalog.js";
+import { GLASS_ONLY, sensorStackToken } from "../src/utils/state/sensorStackToken.js";
 
 const ROOT = join(import.meta.dirname, "..");
 const LENS_DIR = join(ROOT, "src", "lens-data");
@@ -100,7 +99,7 @@ function plateRows(kind, file, prescription, eligibility) {
   }));
 }
 
-function printRows(rows) {
+function printRows(rows, fields = ["role", "owner", "basis", "substitution"]) {
   const columns = Object.keys(rows[0]);
   if (args.includes("--csv")) {
     const cell = (value) => (/[",\n]/.test(String(value)) ? `"${String(value).replaceAll('"', '""')}"` : String(value));
@@ -113,7 +112,7 @@ function printRows(rows) {
     for (const row of rows) console.log(`| ${columns.map((column) => cell(row[column])).join(" | ")} |`);
   } else {
     const tally = (pick) => Object.entries(Object.groupBy(rows, pick)).map(([name, list]) => [name, list.length]);
-    for (const column of ["role", "owner", "basis", "substitution"]) {
+    for (const column of fields) {
       console.log(`\n${column}`);
       for (const [name, count] of tally((row) => row[column]).sort((a, b) => b[1] - a[1])) {
         console.log(`  ${String(count).padStart(4)}  ${name}`);
@@ -122,50 +121,81 @@ function printRows(rows) {
   }
 }
 
+/** A control with choices that all fail clearance or reproduce the source needs another review. */
+function testAlternative(lens, options) {
+  if (options.refusal) return "";
+  const choices = Object.entries(options.profiles);
+  choices.push([GLASS_ONLY, GLASS_COMPARISONS]);
+  for (const [mountId, profiles] of choices) {
+    for (const { id: profileId } of profiles) {
+      for (const refocused of [false, true]) {
+        const token = sensorStackToken({ mountId, profileId, refocused });
+        const { resolution, lens: system } = resolveSensorStack(lens, options.mounts, token);
+        if (resolution.status !== "simulated" || resolution.identical) continue;
+        buildLens(system);
+        return token;
+      }
+    }
+  }
+  throw new Error(`${lens.key} offers sensor glass but has no usable alternative`);
+}
+
 async function census() {
   const [lenses, converters] = await Promise.all([loadAll(".data.ts"), loadAll(".teleconverter.ts")]);
-  const states = {};
+  const reviews = [];
   const rows = lenses.flatMap(({ file, data }) => {
     const { prescription } = ingestLens(data);
-    const eligibility = sensorStackEligibility(prescription);
-    const verdict = eligibility.ok ? "eligible" : eligibility.reason;
-    if (prescription.sensorStack) {
-      const state = prescription.sensorStack.source;
-      states[state] = (states[state] ?? 0) + 1;
-    }
+    const mounts = prescription.catalog.lensMounts ?? [];
+    const options = sensorStackOptions(prescription, mounts);
+    const verdict = options.refusal ?? (options.comparisonOnly ? "comparison only" : "eligible");
+    reviews.push({
+      key: prescription.key,
+      name: prescription.name,
+      visible: prescription.visible !== false,
+      mounts: mounts.join(" | "),
+      patent: data.source?.patentNumber ?? "",
+      example: data.source?.example?.label ?? "",
+      source_state: prescription.sensorStack?.source ?? "unreviewed",
+      plates: prescription.rearPlates?.length ?? 0,
+      substitution: verdict,
+      tested_selection: args.includes("--lenses") ? testAlternative(prescription, options) : "",
+      note:
+        prescription.sensorStack?.note ??
+        prescription.rearPlates?.map((plate) => plate.identity?.evidence).join(" ") ??
+        "",
+      file,
+    });
     return plateRows("lens", file, prescription, verdict);
   });
   for (const { file, data } of converters) {
     rows.push(...plateRows("teleconverter", file, ingestTeleconverter(data).prescription, "converter reference plate"));
   }
-  printRows(rows);
-  if (!args.includes("--csv") && !args.includes("--markdown")) {
+  const tabular = args.includes("--csv") || args.includes("--markdown");
+  if (!tabular) console.log("Rear plates");
+  if (!tabular || !args.includes("--lenses")) printRows(rows);
+  if (!tabular) console.log("\nLenses");
+  if (!tabular || args.includes("--lenses")) printRows(reviews, ["source_state", "substitution"]);
+  if (!tabular) {
     const plated = new Set(rows.filter((row) => row.kind === "lens").map((row) => row.key));
     console.log(`\n${rows.length} plates: ${plated.size} of ${lenses.length} lenses, and the rest in converters`);
-    console.log(`reviewed lenses by source state: ${JSON.stringify(states)}`);
+    console.log(
+      `${reviews.filter((row) => row.visible).length} visible lenses, ${reviews.length} including hidden designs`,
+    );
   }
 }
 
-/** Mounts whose every body has a digital sensor, so an unreviewed lens is a gap and not a film lens. */
-const DIGITAL_MOUNTS = [
-  ...Object.keys(SENSOR_STACK_MOUNT_DEFAULTS),
-  "canon-rf",
-  "l-mount",
-  "canon-ef-m",
-  "samsung-nx",
-  "four-thirds",
-];
-
 async function unreviewed() {
-  const mounts = flag("unreviewed")?.split(",") ?? DIGITAL_MOUNTS;
+  const mounts = flag("unreviewed")?.split(",");
   let count = 0;
   for (const { file, data } of await loadAll(".data.ts")) {
     const listed = data.catalog?.lensMounts ?? [];
-    if (data.sensorStack || !listed.some((mount) => mounts.includes(mount))) continue;
+    if (data.sensorStack || (mounts && !listed.some((mount) => mounts.includes(mount)))) continue;
     count += 1;
     console.log(`${data.key}  [${listed.join(", ")}]  ${file}`);
   }
-  console.log(`\n${count} lenses for ${mounts.join(", ")} have no sensorStack review`);
+  console.log(
+    `\n${count} lenses ${mounts ? `for ${mounts.join(", ")}` : "across the catalog"} have no sensorStack review`,
+  );
 }
 
 /* ── Impact ── */
@@ -252,7 +282,7 @@ const atPlane = (lens) => mtf(wideOpen(lens).request, "design", [0])?.[0] ?? nul
 /** Tokens to compare: each mount's own default, or all of its profiles where it has none. */
 function defaultTokens(lens, mounts) {
   const options = sensorStackOptions(lens, mounts);
-  if (!options || options.refusal) return [];
+  if (options.refusal) return [];
   return mounts.flatMap((mount) => {
     const profiles = options.profiles[mount] ?? [];
     const preferred = profiles.filter((option) => option.isDefault);

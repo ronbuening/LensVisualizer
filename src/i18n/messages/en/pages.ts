@@ -170,14 +170,15 @@ export const pages = {
   "pages.notFound.text": "Page not found.",
   "pages.notFound.home": "Go to Surface & Stop",
   "pages.notFound.lenses": "Browse all lenses",
-  /* /lens/:slug and /compare. {lens} is a lens name, with its main facts in brackets in the descriptions. */
-  "pages.lens.title": "{lens} — Optical Cross-Section & Ray Tracing",
-  /* {source} is a patent number or a citation. */
-  "pages.lens.descriptionPatent":
-    "{lens}: patent-derived optical analysis from {source}, interactive ray tracing, and aberration tools.",
-  "pages.lens.descriptionLiterature":
-    "{lens}: optical analysis of the prescription published in {source}, interactive ray tracing, and aberration tools.",
-  "pages.lens.description": "{lens}: patent-derived optical analysis, interactive ray tracing, and aberration tools.",
+  /* /lens/:slug and /compare. {lens} is a lens name. */
+  "pages.lens.title": "{lens} — Lens Diagram & Optical Design",
+  /* The search-result text of a lens page. {facts} lists what is known of the lens, joined by commas: its elements
+     and groups, then one of the two facts below. {source} is a patent number or a citation. */
+  "pages.lens.descriptionFacts":
+    "{lens} lens diagram: {facts}. Interactive cross-section of the optical design with ray tracing.",
+  "pages.lens.description": "{lens} lens diagram. Interactive cross-section of the optical design with ray tracing.",
+  "pages.lens.factPatent": "patent {source}",
+  "pages.lens.factLiterature": "prescription published in {source}",
   "pages.lens.analysis": "Analysis",
   "pages.lens.analysisNote": "Detailed analysis available in the interactive viewer above.",
   "pages.lens.focusMechanism": "Focus Mechanism",
