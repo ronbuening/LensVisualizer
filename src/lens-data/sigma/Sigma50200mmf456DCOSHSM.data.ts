@@ -288,6 +288,10 @@ const LENS_DATA = {
       { focalLengthMm: 194.18, nominalFNumber: 5.72, closeFocusM: 1.0001, label: "Tele", published: true, publishedFocus: [12] },
     ],
   },
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The patent prints no back-focus value, so the final air gap is the calculated paraxial distance at each modeled zoom station.",
+  },
   focus: {
     closeFocusM: 0.9768,
     keyframes: [0, 0.1, 0.197, 0.29, 0.38, 0.467, 0.551, 0.632, 0.711, 0.787, 0.86, 0.931, 1],

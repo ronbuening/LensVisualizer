@@ -234,6 +234,11 @@ const LENS_DATA = {
     step: 0.001,
   },
 
+  sensorStack: {
+    source: "none",
+    note: "This lens was made for film cameras, and the prescription lists no glass behind the last lens surface. The patent prints no back focus, so the final air gap is the calculated paraxial distance.",
+    comparisonAir: true,
+  },
   focus: {
     closeFocusM: 1e15,
     description:
