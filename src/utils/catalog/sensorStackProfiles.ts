@@ -29,14 +29,15 @@ const CALDWELL = `B. Caldwell, bonded cover-glass table (air-equivalent thicknes
 const KOLARI_SCOPE =
   "Kolari Vision states that its figures count the removable filter layers and leave out the window bonded to the sensor (quoted by L. Chambers, 28 August 2021, https://diglloyd.com/blog/2021/20210828_1200-sensor-cover-glass-thickness.html)";
 
-/** A removable filter pack of known total thickness in front of an unmeasured sensor window. */
+/** A removable filter pack of known total thickness in front of a separate sensor window. */
 function filterAndWindow(
   thicknessMm: number,
   role: "infraredCutFilter" | "opticalFilter" | "lowPassFilter",
+  windowMm: number = TYPICAL_BONDED_WINDOW.thicknessMm,
 ): SensorStackLayer[] {
   return [
     { role, thicknessMm, ...CROWN_5168, gapAfterMm: 0.5 },
-    { ...TYPICAL_BONDED_WINDOW, gapAfterMm: 0.9 },
+    { ...TYPICAL_BONDED_WINDOW, thicknessMm: windowMm, gapAfterMm: 0.9 },
   ];
 }
 
@@ -59,9 +60,11 @@ const ICX413AQ_WINDOW: SensorStackLayer = {
   vd: 58.6,
   gapAfterMm: 0.5,
 };
+const ICX413AQ_PACKAGE =
+  "Sony ICX413AQ package outline, p. 18, notes 6 and 8. The 0.70 mm cover has index 1.5. Its front is 1.20 mm above the image area, leaving 0.50 mm of air nominally. https://www.mallincam.net/uploads/2/6/9/1/26913006/icx413aq.pdf#page=18";
 const ICX413AQ_SOURCES = [
   "DPReview identifies the Sony ICX413AQ CCD in the Pentax *ist D and Nikon D100. https://www.dpreview.com/reviews/3032658243/pentaxistd/",
-  "Sony ICX413AQ package outline, p. 18, notes 6 and 8. The 0.70 mm cover has index 1.5. Its front is 1.20 mm above the image area, leaving 0.50 mm of air nominally. https://www.mallincam.net/uploads/2/6/9/1/26913006/icx413aq.pdf#page=18",
+  ICX413AQ_PACKAGE,
 ];
 const ICX413AQ_ASSUMPTION =
   "The model assumes the standard CCD package, uses the published index at the d line and estimates dispersion. The removable glass is modeled as clear crown with an assumed gap to the window.";
@@ -614,6 +617,18 @@ export const SENSOR_STACK_PROFILES = [
       "The 0.71 mm bonded window, air gaps and glass indices are assumed. For the 450D, the alternate Honis profile uses a thicker front filter.",
   },
   {
+    id: "canon-60d-teardown-v1",
+    name: "Canon EOS 60D",
+    kind: "estimated",
+    mounts: ["canon-ef", "canon-ef-s"],
+    layers: filterAndWindow(1.1, "opticalFilter"),
+    sources: [
+      "Conversion vendor asanmax reports 1.10 mm for the two original EOS 60D filters together. The replacement glass was 1.00 mm. Cloudy Nights, July 2021. https://www.cloudynights.com/forums/topic/781608-astro-modified-canon-60d-infinity-focus/",
+      CALDWELL,
+    ],
+    assumptions: `The individual filter thicknesses are unknown. ${WINDOW_ASSUMPTION}`,
+  },
+  {
     id: "canon-450d-honis-v1",
     name: "Canon EOS 450D / Rebel XSi (Honis)",
     kind: "estimated",
@@ -695,6 +710,56 @@ export const SENSOR_STACK_PROFILES = [
     assumptions: `The front plate thickness is inferred from the author's microscope observation. ${NIKON_FILTER_ASSUMPTION}`,
   },
   {
+    id: "nikon-d800e-teardown-v1",
+    name: "Nikon D800E teardown",
+    kind: "estimated",
+    mounts: ["nikon-f"],
+    layers: [
+      { role: "opticalFilter", thicknessMm: 0.5, ...CROWN_5168, gapAfterMm: 0 },
+      { role: "lowPassFilter", thicknessMm: 1, ...QUARTZ, gapAfterMm: 0.3 },
+      { role: "coverGlass", thicknessMm: 1, ...QUARTZ, gapAfterMm: 0.9 },
+    ],
+    sources: [
+      "R. O’Toole, Photomacrography, 30–31 December 2019. Calipers showed a cemented 0.50 and 1.00 mm pair, a gasket gap and 1.00 mm of glass on the D800E sensor. https://www.photomacrography.net/forum/viewtopic.php?p=256932#p256923",
+      "Nikon Professional Services, D800/D800E Tips, explains how the D800E’s second low-pass plate reverses the separation from the first. https://nps.nikonimaging.com/technical_info/technical_solutions/d800_d800e_tips/d800e/",
+      "The Landingfield, 22 April 2017, identifies a quartz cover on the IMX094AQP. https://landingfield.wordpress.com/2017/04/22/microscopic-survey-of-recent-image-sensors/",
+      QUARTZ_SOURCE,
+    ],
+    assumptions:
+      "The 2.50 mm total counts visible glass only. The observer could not rule out hidden layers. The model assumes a crown front plate, two ordinary quartz plates including the sensor cover, and estimated air gaps. It omits adhesive and polarization splitting.",
+  },
+  {
+    id: "nikon-d810-teardown-v1",
+    name: "Nikon D810",
+    kind: "estimated",
+    mounts: ["nikon-f"],
+    layers: [
+      { role: "opticalFilter", thicknessMm: 0.6, ...CROWN_5168, gapAfterMm: 0.3 },
+      { role: "infraredCutFilter", thicknessMm: 0.6, ...CROWN_5168, gapAfterMm: 0.3 },
+      { ...TYPICAL_BONDED_WINDOW, gapAfterMm: 0.9 },
+    ],
+    sources: [
+      "Vikt(or), Monitor repair forum, 13 March 2020. The D810 has a 46 × 40 mm IR-coated dust plate and a 44 × 28 mm blue-green filter, each 0.60 mm thick. https://forum-monitor.net.ru/threads/653891/",
+      "Life Pixel, Nikon D810 infrared conversion, steps 16–17, shows the two filters in removal order. https://www.lifepixel.com/tutorials/infrared-diy-tutorials/life-pixel-nikon-d810-diy-digital-infrared-conversion-tutorial",
+      CALDWELL,
+    ],
+    assumptions:
+      "The repair report gives no measurement method. Both filters use clear crown in the model. The 0.71 mm sensor window, glass indices and air gaps are assumed.",
+  },
+  {
+    id: "nikon-d850-optical-v1",
+    name: "Nikon D850 optical equivalent",
+    kind: "estimated",
+    mounts: ["nikon-f"],
+    layers: [{ role: "sensorStack", thicknessMm: 2.5, nd: 1.52, vd: 64.2, gapAfterMm: 0.9 }],
+    sources: [
+      "L. Chambers, 3 November 2018 update, estimates about 2.5 mm for the D850. https://diglloyd.com/blog/2018/20181009_1248-NikonZ7-cover-glass-thickness.html",
+      "Chambers, 28 August 2021, defines his totals as including the bonded glass and lists the D850 at 2.5 mm. https://diglloyd.com/blog/2021/20210828_1200-sensor-cover-glass-thickness.html",
+    ],
+    assumptions:
+      "One plate represents the entire stack including the sensor window. The same author gives both estimates without a measurement method or layer dimensions. The index of 1.52, dispersion and final air gap are assumed.",
+  },
+  {
     id: "nikon-d7000-teardown-v1",
     name: "Nikon D7000 teardown",
     kind: "estimated",
@@ -750,6 +815,35 @@ export const SENSOR_STACK_PROFILES = [
       ...ICX413AQ_SOURCES,
     ],
     assumptions: `The two removable plates are traced together because the individual thicknesses are unknown. ${ICX413AQ_ASSUMPTION}`,
+  },
+  {
+    id: "pentax-ist-ds-teardown-v1",
+    name: "Pentax *ist DS teardown",
+    kind: "measured",
+    mounts: ["pentax-k"],
+    layers: [
+      { role: "opticalFilter", thicknessMm: 2.2, ...CROWN_5168, gapAfterMm: 0.5 },
+      { ...ICX413AQ_WINDOW, thicknessMm: 0.8 },
+    ],
+    sources: [
+      "超画伯の写真漂流記, PENTAX *ist DS Monochrome 改造, 10 April 2026. The original IR and low-pass pack measured 2.20 mm and the CCD cover 0.80 mm. The replacement parts were 2.00 and 1.00 mm. https://photos.doriyama.com/?p=8519",
+      ICX413AQ_PACKAGE,
+    ],
+    assumptions:
+      "This uses the teardown’s 0.80 mm window in place of Sony’s nominal 0.70 mm. The window uses the nominal index and estimated dispersion. The filter pack is traced as one clear crown plate. Both air gaps are assumed.",
+  },
+  {
+    id: "pentax-k-1-family-v1",
+    name: "Pentax K-1 / K-1 Mark II",
+    kind: "estimated",
+    mounts: ["pentax-k"],
+    layers: filterAndWindow(1.1, "infraredCutFilter", 0.7),
+    sources: [
+      "Medex, PentaxForums, 26 January 2024, post 12. In a K-1 Mark II discussion the converter describes 1.10 mm of bonded dust window and dichroic filter plus a 0.70 mm protective window, explicitly mentioning the K-1. https://www.pentaxforums.com/forums/58-troubleshooting-beginner-help/464805-k1-ii-sensor-gunk-sensor-replacement.html",
+      "Ricoh describes upgrading a K-1 to Mark II performance by replacing its circuit board. https://www.ricoh-imaging.co.jp/english/products/k-1/special/challengers/challengers01.html",
+    ],
+    assumptions:
+      "The two generations share this estimate. The report gives no measurement method or separate readings for each model. The bonded pair is traced as one clear crown plate. Glass indices, dispersion and air gaps are assumed.",
   },
   {
     id: "pentax-k110d-teardown-v1",

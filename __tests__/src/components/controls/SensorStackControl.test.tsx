@@ -95,12 +95,36 @@ describe("SensorStackControl", () => {
     fireEvent.mouseDown(filter);
     fireEvent.change(filter, { target: { value: "Z6" } });
     expect(screen.getByRole("option").textContent).toContain("Adapted to Nikon Z");
+    expect(screen.getByRole("option", { name: /Estimate/ })).toBeTruthy();
     fireEvent.keyDown(filter, { key: "Enter" });
     expect(onChange).toHaveBeenCalledWith("nikon-f.nikon-z6-teardown-v1");
     expect(document.activeElement).toBe(picker);
     fireEvent.keyDown(picker, { key: "Escape" });
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(document.activeElement).toBe(trigger);
+  });
+
+  it.each(["sony-fe", "glass"])("marks estimates in the %s picker and keeps the thickness searchable", (mount) => {
+    const { panel } = open(`${mount}.sony-a7r-optical-v1`);
+    const picker = panel.getByRole("button", { name: "Sensor glass" });
+    expect(within(picker).getByText("Estimate")).toBeTruthy();
+    expect(picker.getAttribute("aria-description")).toMatch(/Sony A7R.*mm.*Estimate/);
+    fireEvent.click(picker);
+    expect(screen.getByRole("option", { selected: true, name: /Sony A7R.*Estimate/ })).toBeTruthy();
+    expect(screen.getByRole("option", { name: /^Sony E APS-C design plate/ }).textContent).not.toContain("Estimate");
+    const filter = screen.getByRole("combobox", { name: "Filter sensor glass" });
+    const thickness = within(picker).getByText(/mm/).textContent!;
+    fireEvent.change(filter, { target: { value: `Estimate ${thickness}` } });
+    expect(screen.getByRole("option", { selected: true })).toBeTruthy();
+    for (const option of screen.getAllByRole("option")) expect(within(option).getByText("Estimate")).toBeTruthy();
+  });
+
+  it("marks estimated defaults before the reader chooses an explicit profile", () => {
+    const { panel } = open("sony-fe.auto", lens({ profile: "sony-a7r-optical-v1" }));
+    const picker = panel.getByRole("button", { name: "Sensor glass" });
+    expect(picker.getAttribute("aria-description")).toMatch(/Default: Sony A7R.*Estimate/);
+    fireEvent.click(picker);
+    expect(screen.getByRole("option", { selected: true, name: /Default: Sony A7R.*Estimate/ })).toBeTruthy();
   });
 
   it("shows thickness, layers, provenance and focus shift of the simulated glass, with a way back", () => {

@@ -29,7 +29,7 @@ import type { SensorStackSelection } from "../../utils/state/sensorStackToken.js
 import { labelStyle as makeLabelStyle, toggleBtn, toggleGroup } from "../../utils/style/styles.js";
 import { ENGLISH_CONTENT_LANG, LOCALE } from "../../i18n/pageLocale.js";
 import { mountLabel } from "../../i18n/taxonomyLabels.js";
-import { sentences } from "../../i18n/lists.js";
+import { displayList, sentences } from "../../i18n/lists.js";
 import { msg } from "../../i18n/viewerMsg.js";
 import { textRun } from "../../utils/text.js";
 import DropdownPanel from "../layout/DropdownPanel.js";
@@ -244,13 +244,31 @@ function SensorStackPanel({ theme: t, isWide, state, onChange }: Omit<SensorStac
   );
 }
 
-/** Keep thickness visible even when a camera name needs two lines on a phone. */
-function profileOption({ id, profile, adaptedMount }: SensorStackProfileOption, t: Theme) {
-  const thickness = mm(profile.layers.reduce((sum, layer) => sum + layer.thicknessMm, 0));
+/** Keep thickness and the estimate marker visible even when a camera name needs two lines on a phone. */
+function profileOption({ id, profile, adaptedMount }: SensorStackProfileOption, t: Theme, automatic = false) {
+  const thickness = `${mm(profile.layers.reduce((sum, layer) => sum + layer.thicknessMm, 0))} mm`;
+  const name = automatic ? msg("sensorStack.profile.autoNamed", { name: profile.name }) : profile.name;
+  const lang = automatic ? undefined : ENGLISH_CONTENT_LANG;
+  const label = `${name} (${thickness})`;
+  const estimate = profile.kind === "estimated" ? msg("sensorStack.kind.estimated") : null;
+  const marker = estimate && (
+    <span lang={LOCALE} style={{ fontSize: 10.5, letterSpacing: 0, color: t.sliderAccent }}>
+      {estimate}
+    </span>
+  );
   return {
-    key: id,
-    label: `${profile.name} (${thickness} mm)`,
-    lang: ENGLISH_CONTENT_LANG,
+    key: automatic ? "" : id,
+    label: estimate ? displayList([label, estimate]) : label,
+    lang,
+    trigger: estimate && (
+      <span style={{ display: "flex", alignItems: "baseline", gap: 6 }}>
+        <span lang={lang} style={{ overflow: "hidden", textOverflow: "ellipsis" }}>
+          {name}
+        </span>
+        <span>{`(${thickness})`}</span>
+        {marker}
+      </span>
+    ),
     row: (
       <span
         style={{
@@ -264,14 +282,17 @@ function profileOption({ id, profile, adaptedMount }: SensorStackProfileOption, 
         }}
       >
         <span style={{ flex: 1, whiteSpace: "normal" }}>
-          <span>{profile.name}</span>
+          <span>{name}</span>
           {adaptedMount && (
             <span lang={LOCALE} style={{ display: "block", fontSize: 10.5, color: t.muted }}>
               {msg("sensorStack.profile.adapted", { mount: mountLabel(adaptedMount) })}
             </span>
           )}
         </span>
-        <span style={{ fontVariantNumeric: "tabular-nums" }}>{`${thickness} mm`}</span>
+        <span style={{ display: "grid", justifyItems: "end", fontVariantNumeric: "tabular-nums" }}>
+          <span>{thickness}</span>
+          {marker}
+        </span>
       </span>
     ),
   };
@@ -305,13 +326,11 @@ function SensorStackChoices({
   const defaultOption = profiles.find((option) => option.isDefault);
   const autoLabel = comparing
     ? msg("sensorStack.profile.choose")
-    : defaultOption
-      ? msg("sensorStack.profile.autoNamed", { name: defaultOption.profile.name })
-      : resolution.status === "source-stack"
-        ? msg("sensorStack.profile.sourceStack")
-        : !listed || selection.profileId !== null
-          ? msg("sensorStack.profile.auto")
-          : msg("sensorStack.profile.none");
+    : resolution.status === "source-stack"
+      ? msg("sensorStack.profile.sourceStack")
+      : !listed || selection.profileId !== null
+        ? msg("sensorStack.profile.auto")
+        : msg("sensorStack.profile.none");
   const asAir = resolution.status === "simulated" && resolution.simulation.sourceState === "airEquivalent";
 
   return (
@@ -358,7 +377,9 @@ function SensorStackChoices({
             filter={PROFILE_FILTER}
             rowHeight={46}
             options={[
-              { key: "", label: autoLabel, disabled: comparing },
+              defaultOption && !comparing
+                ? profileOption(defaultOption, t, true)
+                : { key: "", label: autoLabel, disabled: comparing },
               ...profiles.map((option) => profileOption(option, t)),
               ...(comparing ? [] : [{ key: GLASS_ONLY, label: msg("sensorStack.view.compare") }]),
             ]}

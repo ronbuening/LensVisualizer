@@ -20,8 +20,9 @@ interface LensSelectorOption {
   label: string;
   disabled?: boolean;
   lang?: string;
-  /** Optional layout for the list row. The plain label stays searchable and appears in the trigger. */
+  /** Optional layouts. The plain label remains searchable and describes the selected value to screen readers. */
   row?: ReactNode;
+  trigger?: ReactNode;
 }
 
 interface LensSelectorProps {
@@ -316,7 +317,8 @@ const LensSelector = memo(function LensSelector({
         }}
         style={triggerStyle}
       >
-        {selected?.lang ? <span lang={selected.lang}>{selected.label}</span> : (selected?.label ?? value)}
+        {selected?.trigger ??
+          (selected?.lang ? <span lang={selected.lang}>{selected.label}</span> : (selected?.label ?? value))}
       </button>
       {open && (
         <DropdownPanel
