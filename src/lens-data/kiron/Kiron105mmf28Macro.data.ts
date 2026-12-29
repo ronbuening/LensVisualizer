@@ -135,6 +135,10 @@ const LENS_DATA = {
     { label: "11", R: -38.488, d: 9, sd: 13.5, medium: 6 },
     { label: "12", R: -100.8, d: 41.1398, sd: 13.5 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The patent lists no camera glass and prints no back focus. The 41.140 mm air gap after surface 12 is calculated for infinity focus.",
+  },
   focus: {
     closeFocusM: 0.3463998,
     keyframes: [
