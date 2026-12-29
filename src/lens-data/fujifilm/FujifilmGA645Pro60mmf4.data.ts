@@ -169,6 +169,11 @@ const LENS_DATA = {
     { label: "12", R: -271.8666, d: 4.194, sd: 9.6, medium: 7 },
     { label: "14", R: -19.728, sd: 11.9 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This fixed lens forms its image on film. The prescription has no sensor stack.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 0.7,

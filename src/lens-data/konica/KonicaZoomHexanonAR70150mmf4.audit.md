@@ -28,3 +28,10 @@ d5 + d12 + d15 = 31.333 mm in all three states, as the stationary G1 and G4 requ
 both values corrected the first-vertex-to-image track is 139.888 mm at every state (it was 139.890 and 139.880). The
 Gaussian EFL moves from 97.607135 to 97.613188 mm (middle) and from 146.196286 to 146.196652 mm (tele);
 `focalLengthDesign` and the analysis verification table were updated to match.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JPA 1983137812-000000.pdf`, Example 1, PDF page 2.
+- The source tabulates all three infinity states. The focal lengths match (72.164 / 97.746 / 146.388 mm).
+- The zoom gaps after S5, S12 and S15 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

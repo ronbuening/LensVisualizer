@@ -342,6 +342,10 @@ const LENS_DATA = {
     }, // L46 front (ASPHERICAL)
     { label: "28", R: -47.3182, d: 16.78, sd: 18.3 }, // L46 rear → air (BFD)
   ],
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source expresses back focus as an air-equivalent distance. The model has no separate sensor plate.",
+  },
 
   /* ── Focus configuration ── */
   focus: {

@@ -336,6 +336,10 @@ const LENS_DATA = {
     { label: "30", R: "flat", d: 2.2, sd: 22, medium: 17 },
     { label: "31", R: "flat", d: 73.9, sd: 22 }, // drop-in filter → image plane
   ],
+  sensorStack: {
+    source: "air",
+    note: "The lens filter stays in the optical path. The table lists no separate sensor glass. The 73.900 mm air gap after surface 31 ends within 0.028 mm of paraxial focus.",
+  },
 
   focus: {
     closeFocusM: 4.2,

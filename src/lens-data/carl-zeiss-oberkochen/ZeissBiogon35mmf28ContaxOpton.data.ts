@@ -166,6 +166,11 @@ const LENS_DATA = {
     { label: "10", R: -8.729, d: 1.715, sd: 7.1, medium: 7 }, // L6→L7 cemented junction
     { label: "11", R: -46.865, sd: 9.2 }, // L7 rear → image (patent prints r11 = −133.9; paraxial BFD at infinity)
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 0.9144,

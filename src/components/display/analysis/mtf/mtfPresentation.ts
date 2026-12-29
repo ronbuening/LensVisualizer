@@ -7,8 +7,31 @@ import type {
   MtfFocusMode,
   MtfResult,
   MtfSweepSample,
+  MtfTargetPlane,
+  MtfTilt,
 } from "../../../../types/mtf.js";
 import { msg, PAGE_WORDS, type Words } from "../../../../i18n/viewerMsg.js";
+import { formatDistanceM } from "../../../../optics/optics.js";
+
+/** The same target identification appears above the chart and in its image export. */
+export function mtfTiltLabel(tilt: MtfTilt): string {
+  return msg("mtf.target.header", {
+    tilt: `${tilt.tiltDeg < 0 ? "−" : "+"}${Math.abs(tilt.tiltDeg)}`,
+    target: msg(tilt.mode === "scheimpflug" ? "mtf.target.scheimpflug" : "mtf.target.parallel"),
+  });
+}
+
+export function mtfTargetLabel(target: MtfTargetPlane): string {
+  if (target.kind === "infinity") return msg("mtf.conjugate.atInfinity");
+  if (target.kind === "unavailable") return msg("mtf.target.undefined");
+  // A sensor-parallel subject has no hinge. Its distance is the camera's own depth.
+  if (target.hingeDistanceMm === undefined)
+    return msg("mtf.target.facing", { distance: formatDistanceM(target.distanceMm / 1000) });
+  const hinge = formatDistanceM(target.hingeDistanceMm / 1000);
+  return target.parallelToAxis
+    ? msg("mtf.target.alongAxis", { hinge })
+    : msg("mtf.target.inclined", { angle: Math.abs(target.angleDeg).toFixed(1), hinge });
+}
 
 /** Numerical status of a field, or of one point of a sweep. */
 export const MTF_STATUS_LABEL = {
@@ -34,6 +57,7 @@ export const MTF_PLANE_LABEL: Record<MtfFocusMode | "held", string> = {
  * @returns status label shared by detailed field readouts
  */
 export function mtfFieldStatusLabel(field: MtfFieldResult): string {
+  if (field.partialConvergence) return msg("mtf.target.partial");
   return field.reason === "outside-modeled-field" ? msg("mtf.status.outsideModel") : MTF_STATUS_LABEL[field.status];
 }
 
@@ -50,7 +74,11 @@ export function mtfStableThroughLabel(field: MtfFieldResult): string {
 export function mtfValueVisible(field: MtfFieldResult, frequency: number, diagnostic = false): boolean {
   if (field.status !== "converged" && field.status !== "unconverged") return false;
   if (diagnostic) return true;
-  return field.status === "converged" && field.convergedThroughLpMm !== null && frequency <= field.convergedThroughLpMm;
+  return (
+    (field.status === "converged" || field.partialConvergence === true) &&
+    field.convergedThroughLpMm !== null &&
+    frequency <= field.convergedThroughLpMm
+  );
 }
 
 export const MTF_DIFFRACTION_LIMIT_LABEL = msg("mtf.limitLabel");
@@ -94,6 +122,8 @@ export function mtfFrequencyFields(
 ): readonly (MtfFieldResult | undefined)[] {
   if (typeof choice === "number") return [fields.find((field) => field.fieldFraction === choice)];
   const available = fields.filter((field) => field.status === "converged" || field.status === "unconverged");
+  if (fields.some((field) => field.sensorHeightMm !== undefined))
+    return [-1, 0, 1].map((f) => available.find((field) => field.fieldFraction === f));
   const outermost = available.reduce<MtfFieldResult | undefined>(
     (outer, field) => (!outer || field.fieldFraction > outer.fieldFraction ? field : outer),
     undefined,
@@ -120,6 +150,7 @@ export function mtfFrequencyFieldLabel(fraction: number, overview: boolean): str
 export function mtfSweepFields(result: MtfResult | null, choice: MtfFrequencyField): number[] {
   const selected = resolveMtfFrequencyField(result, choice);
   if (typeof selected === "number") return [selected];
+  if (result?.support.shiftedSensor) return [-1, 0, 1];
   const edge = mtfFrequencyFields(result?.fields ?? [], selected)[2];
   return [0, 0.5, ...(edge ? [edge.fieldFraction] : [])];
 }
@@ -146,7 +177,8 @@ export function mtfSweepPointStatus(
       : sample.result.support.available
         ? "pending"
         : "unavailable";
-  if (field.status === "converged" && !mtfValueVisible(field, frequency)) return "unconverged";
+  if (field.status === "converged" || field.partialConvergence)
+    return mtfValueVisible(field, frequency) ? "converged" : "unconverged";
   return field.status;
 }
 
@@ -183,7 +215,7 @@ export function mtfSweepField(sample: MtfSweepSample, fraction: number): MtfFiel
 export function mtfSweepFieldLabel(sample: MtfSweepSample, fraction: number): string {
   const field = mtfSweepField(sample, fraction);
   if (!field) return "";
-  const height = field.imageHeightMm ?? field.targetImageHeightMm;
+  const height = field.sensorHeightMm ?? field.imageHeightMm ?? field.targetImageHeightMm;
   const position = `${(field.fieldFraction * 100).toFixed(0)} %${height !== null ? ` · ${height.toFixed(3)} mm` : ""}`;
   return sample.edgeOverview && fraction === 1 ? msg("mtf.edgeAt", { position }) : position;
 }

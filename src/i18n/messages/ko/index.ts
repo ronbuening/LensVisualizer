@@ -23,6 +23,7 @@ import { pages } from "./pages.js";
 import { perspective } from "./perspective.js";
 import { reasons } from "./reasons.js";
 import { search } from "./search.js";
+import { sensorStack } from "./sensorStack.js";
 import { summary } from "./summary.js";
 import { taxonomy } from "./taxonomy.js";
 import { viewer } from "./viewer.js";
@@ -53,6 +54,7 @@ export const ko = {
   ...perspective,
   ...reasons,
   ...search,
+  ...sensorStack,
   ...summary,
   ...taxonomy,
   ...viewer,

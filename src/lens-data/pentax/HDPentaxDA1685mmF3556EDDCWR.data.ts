@@ -330,11 +330,15 @@ const LENS_DATA = {
   zoom: {
     /* (moved from nominalFno) ── Aperture configuration ── */
     stations: [
-      { focalLengthMm: 16.48, nominalFNumber: 3.5647, label: "Wide" },
-      { focalLengthMm: 35.0, nominalFNumber: 4.432 },
-      { focalLengthMm: 82.45, nominalFNumber: 5.776, label: "Tele" },
+      { focalLengthMm: 16.48, nominalFNumber: 3.5647, published: true, label: "Wide" },
+      { focalLengthMm: 35.0, nominalFNumber: 4.432, published: true },
+      { focalLengthMm: 82.45, nominalFNumber: 5.776, published: true, label: "Tele" },
     ],
     apertureModel: "fixed-iris",
+  },
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The final air gap ends within 0.014 mm of paraxial focus across the modeled zoom stations.",
   },
 
   /* ── Focus configuration ── */

@@ -39,3 +39,10 @@ Patent: US 2012/0307375 A1, Embodiment 3 / Figure 9.
 
 - Why the old value differed: close rows were solved for 0.25 m from patent surface 1; Ricoh's 0.25 m is measured from the lens front, a different reference.
 - `catalog.closeFocusM.marketing` 0.25 m keeps the maker's figure; the focus readout names it beside the close-focus label where the two differ by more than 2 %.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20120307375A1.pdf`, Embodiment 3, PDF page 38.
+- The source tabulates all three infinity states. The focal lengths match (16.15 / 29.49 / 53.85 mm).
+- The zoom gaps after S3, S9, S11, S17 and S21 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

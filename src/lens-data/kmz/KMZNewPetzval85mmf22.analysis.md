@@ -10,7 +10,7 @@
 
 The [original publication](https://patents.google.com/patent/RU2549915C1/en) is available through Google Patents. The [KMZ Petzval 2.2/85 archive](https://www.zenitcamera.com/archive/lenses/petzval-2-2-85.html) explicitly cites RU 2549915 in its Sources section. KMZ manufactures the Lomography × Zenit New Petzval 85; its [optical section](https://www.zenitcamera.com/archive/lenses/petzval-2-2-85-lens.gif) agrees with the patent's four-element, three-group arrangement. The citation and section support a production-family association rather than an identical factory prescription.
 
-The maker lists actual focal length 84.74 mm, back focus 46.04 mm and vertex track 56.2 mm. The patent prints 84.01 mm, 43.22 mm and a table track totaling 58.2 mm. All prescription dimensions are unscaled. Calculated first-order EFL is 84.07698069 mm and matrix back focus is 43.29029048 mm, residuals +0.06698069 and +0.07029048 mm relative to the printed patent values. These exceed half the last printed digit. The image remains at the printed position, z = 101.42 mm, 0.07029048 mm ahead of paraxial focus.
+The maker lists actual focal length 84.74 mm, back focus 46.04 mm and vertex track 56.2 mm. The patent prints 84.01 mm, 43.22 mm and a table track totaling 58.2 mm. All prescription dimensions are unscaled. Calculated first-order EFL is 84.07698069 mm and matrix back focus is 43.29029048 mm, residuals +0.06698069 and +0.07029048 mm relative to the printed patent values. These exceed half the last printed digit. At the mercury e line, where the patent computes its aberrations, the same table gives 84.015 and 43.223 mm, so the printed values are paraxial e-line figures. The model works at sodium D and re-solves the final gap to 43.29029 mm, which puts the image plane at z = 101.49029 mm, on paraxial focus.
 
 ## Optical Architecture
 
@@ -43,7 +43,7 @@ The differences between patent and retail dimensions, the field/image-height dis
 
 ## Aspherical Surfaces and Special Components
 
-Table 1 contains spherical and plane surfaces with intervening air, and no aspheric coefficients, cover plates or filters. The flat surface is the exit of the front cemented doublet. The printed image plane and clear diameters are retained.
+Table 1 contains spherical and plane surfaces with intervening air, and no aspheric coefficients, cover plates or filters. The flat surface is the exit of the front cemented doublet. The printed clear diameters are retained; the final gap is re-solved for paraxial focus.
 
 ## Sources
 

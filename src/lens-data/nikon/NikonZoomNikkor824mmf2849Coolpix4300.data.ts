@@ -210,9 +210,13 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 8.24, nominalFNumber: 2.89, label: "Wide" },
-      { focalLengthMm: 23.3, nominalFNumber: 5.2, label: "Tele" },
+      { focalLengthMm: 8.24, nominalFNumber: 2.89, published: true, label: "Wide" },
+      { focalLengthMm: 23.3, nominalFNumber: 5.2, published: true, label: "Tele" },
     ],
+  },
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The final air gap ends within 0.001 mm of paraxial focus across the modeled zoom stations.",
   },
 
   // Nikon manual p.144: 4 cm measured from the lens; descriptive only, not an object-to-image conjugate.

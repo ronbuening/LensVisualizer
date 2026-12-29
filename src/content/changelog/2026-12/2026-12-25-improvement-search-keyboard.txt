@@ -1,0 +1,1 @@
+Improved search with a ready-to-type search page and arrow keys through suggestions

@@ -60,6 +60,10 @@ const LENS_DATA = {
     { label: "2", R: -25.74, d: 2, sd: 10, medium: 2 },
     { label: "3", R: -112.5, d: 46.053, sd: 10 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "This reference achromat focuses through air onto a curved sensor. The model specifies no cover glass.",
+  },
 
   imageSurface: { R: -69.3, sd: 15.5, source: "Synthetic: the doublet's Petzval radius, −1 / 0.014424 mm" },
 

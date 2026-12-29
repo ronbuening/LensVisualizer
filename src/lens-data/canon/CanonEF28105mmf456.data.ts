@@ -309,19 +309,23 @@ const LENS_DATA = {
       {
         focalLengthMm: 28.9,
         nominalFNumber: 3.95,
-        label: "28 mm",
+        published: true, label: "28 mm",
       },
       {
         focalLengthMm: 50.07,
-        nominalFNumber: 5,
+        nominalFNumber: 5, published: true
       },
       {
         focalLengthMm: 101.35,
         nominalFNumber: 5.85,
-        label: "105 mm",
+        published: true, label: "105 mm",
       },
     ],
     step: 0.004,
+  },
+  sensorStack: {
+    source: "air",
+    note: "The lens filter stays in the optical path. The table lists no separate sensor glass. The final air gap ends within 0.001 mm of paraxial focus across the modeled zoom stations.",
   },
   focus: {
     closeFocusM: 0.48,

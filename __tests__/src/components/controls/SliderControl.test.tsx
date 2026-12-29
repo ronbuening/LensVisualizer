@@ -46,6 +46,8 @@ describe("SliderControl", () => {
     expect(input.max).toBe("1");
     expect(input.step).toBe("0.01");
     expect(input.value).toBe("0.5");
+    /* Read out as the distance or f-number shown, not as the 0–1 position. */
+    expect(input.getAttribute("aria-valuetext")).toBe("2.5m");
   });
 
   it("calls onChange when slider value changes", () => {

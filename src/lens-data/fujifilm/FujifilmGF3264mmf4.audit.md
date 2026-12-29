@@ -25,3 +25,10 @@ Patent: US 10,191,246 B2, Example 1
 `focus.closeFocusM` 0.5 → 0.5 m, with per-station `closeFocusM` 0.5 / 0.55 / 0.6 m. The close-focus distance now records where the authored close row focuses — its paraxial in-focus object-to-image distance — so the close-focus label and `closeFocusM` agree within 2 %. The old value was up to 20.0 % from that row. No gap, keyframe, published flag or other optical value changed.
 
 - Why the old value differed: derived close rows already reach 0.5 m at wide; per-station values replace the single figure.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US10191246.pdf`, Example 1, PDF page 36.
+- The source tabulates all three infinity states. The focal lengths match (32.93 / 45.27 / 62.24 mm).
+- The zoom gaps after S3, S11, S21 and S25 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

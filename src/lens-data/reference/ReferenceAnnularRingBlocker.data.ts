@@ -43,6 +43,10 @@ const LENS_DATA = {
     { label: "RING", R: "flat", d: 0.5, sd: 14, innerSd: 6, medium: 1, interaction: { type: "block" } },
     { label: "RINGB", R: "flat", d: 94.5, sd: 14, innerSd: 6, medium: 1 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This reference tests image formation in a folded optical path. It specifies no camera stack.",
+  },
 
   focus: { closeFocusM: 10 },
 

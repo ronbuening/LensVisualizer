@@ -261,11 +261,15 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 12.36, nominalFNumber: 3.64, label: "12 mm" },
-      { focalLengthMm: 18, nominalFNumber: 4.58 },
-      { focalLengthMm: 27.16, nominalFNumber: 5.73, label: "28 mm" },
+      { focalLengthMm: 12.36, nominalFNumber: 3.64, published: true, label: "12 mm" },
+      { focalLengthMm: 18, nominalFNumber: 4.58, published: true },
+      { focalLengthMm: 27.16, nominalFNumber: 5.73, published: true, label: "28 mm" },
     ],
     step: 0.004,
+  },
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source expresses back focus as an air-equivalent distance. The model has no separate sensor plate.",
   },
 
   focus: {

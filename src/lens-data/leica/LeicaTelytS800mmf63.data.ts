@@ -120,6 +120,11 @@ const LENS_DATA = {
     // Synthetic stop inferred for the patent model; radius derived from the design f-number.
     { label: "STO", R: "flat", d: 782.024713136 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: {

@@ -504,8 +504,8 @@ const LENS_DATA = {
     { label: "32", R: -32.588, d: 1.1, sd: 16.985, medium: 19 },
     { label: "33", R: -264.824, d: 5.14, sd: 16.97 },
     { label: "34", R: -59.168, d: 1.2, sd: 16.925, medium: 20 },
-    { label: "35", R: -1500.0, d: 15.53, sd: 17.99 }, // BFD at wide/inf
-    { label: "36", R: "flat", d: 0.0, sd: 21.83 }, // IMG
+    // Table 1 ends at 36 (IMG, diameter 43.66 mm). The image plane is implicit after the last air gap.
+    { label: "35", R: -1500.0, d: 15.53, sd: 17.99 },
   ],
 
   zoom: {
@@ -617,6 +617,11 @@ const LENS_DATA = {
 
   /* ── Aperture configuration ── */
   aperture: { nominalFNumber: 2.06, fStops: [2, 2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+
+  sensorStack: {
+    source: "air",
+    note: "Table 1 gives 15.53 mm of air from surface 35 to the image plane (36). It lists no filter or cover glass.",
+  },
 
   /* ── Group and doublet annotations ── */
   groups: [

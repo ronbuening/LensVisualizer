@@ -162,6 +162,11 @@ const LENS_DATA = {
     fStops: [3.1274],
     maxFNumber: 3.1274,
   },
+  sensorStack: {
+    source: "none",
+    comparisonAir: true,
+    note: "This projection lens has no sensor glass. The model gives 63.477 mm of air after surface 6 at infinity focus.",
+  },
   focus: {
     closeFocusM: 1e15,
     description:

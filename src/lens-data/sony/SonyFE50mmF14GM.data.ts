@@ -343,8 +343,16 @@ const LENS_DATA = {
       glass: "N-BK7",
       gapAfterMm: 1.0,
       source: "WO 2024/166548 A1, Example 1 Table 1 surfaces 27–28",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes GC as a rear optical member that may be an optical filter such as a low-pass or infrared-cut filter (¶0016).",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Group and cemented-lens annotations ── */
   groups: [

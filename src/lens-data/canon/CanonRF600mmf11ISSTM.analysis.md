@@ -305,9 +305,9 @@ The small residuals are consistent with authoring the reconstructed infinity gap
 precision rather than storing the unrounded EFL root. The near endpoint independently gives 4.494738 m and
 |m| = 0.141990 as described in the focus section.
 
-Surface-by-surface Petzval summation, using $\phi/(n n')$ and treating the S2 refractive and diffractive powers
-separately, gives -0.000791398428 mm^-1. The six patent conditions all pass. No scale transform, conic conversion,
-geometric-asphere departure, cover-glass correction, or folded-path treatment is present in this model.
+Surface-by-surface Petzval summation, using $\phi/(n n')$ for the refractive powers only because the S2 diffractive
+power contributes nothing, gives -0.000830981791 mm^-1. The six patent conditions all pass. No scale transform, conic
+conversion, geometric-asphere departure, cover-glass correction, or folded-path treatment is present in this model.
 
 ## Sources / References
 

@@ -157,3 +157,28 @@ pass (G4's slanted top edge, the G6/G7 step) remain.
 The rear plate (nd / νd as printed) now carries `glass: "H-K9L (CDGM catalog equivalent; production supplier
 unspecified)"`, confirmed with trylabel (catalog 1.5168 / 64.20), so it traces on catalog dispersion instead of the
 Abbe-number fallback.
+
+## 2026-12-24 — Image-plane consistency (re-solve)
+
+Back focus first, then the focus group GR2 at each printed object distance. Source: CN 220137479 U, Tables 1–2 (PDF
+page 7 for Table 2) and Fig. 2 (PDF page 8).
+
+| Field | Before | After | Justification |
+| --- | --- | --- | --- |
+| S22 d (G11 to plate GL) | 12.5 mm (printed) | 12.561687 mm | Paraxial infinity focus |
+| X20 d14 / d18 | 8.396 / 5.014 mm | 8.323619 / 5.086381 mm | GR2 re-solved for 623.757 mm; sum stays 13.410 mm |
+| MOD d14 / d18 | 5.312 / 8.098 mm | 5.157977 / 8.252023 mm | GR2 re-solved for 305 mm; sum stays 13.410 mm |
+| `focus.keyframes[1]` | 0.532586 | 0.531157 | X20's share of the new GR2 travel |
+
+- Residual at infinity / X20 / MOD: +0.061687 / +0.096270 / +0.141078 mm → 0 (24.7 depths at infinity, f/1.46). After the
+  infinity change alone, X20 and MOD were still off by +0.034583 / +0.079391 mm and focused at 637.88 / 313.31 mm.
+- EFL 32.6368 / 31.7681 / 31.0777 mm (32.6368 / 31.7847 / 31.1097 before; printed 32.620 / 31.760 / 31.080).
+  Magnification −0.0500 at X20 and −0.0989 at MOD. GR2 travel 6.598 → 6.752023 mm. S1 to image 95.000 → 95.061687 mm.
+- Evidence: Fig. 2 plots the d-line paraxial focus −0.003 mm from the image plane, so the printed plane is the design's
+  paraxial focus. With five-decimal catalog indices for the three-decimal ones the infinity residual falls to +0.033 mm.
+  Real-ray best focus lay +0.045 mm (18.1 depths) from the printed plane; it is −0.017 mm (6.7 depths) from the new one.
+- Close focus: MOD images at 0.40006 m object to image, so `closeFocusM` stays 0.4 and the slider's far end now reads
+  40 cm (42 cm before). Both certified conjugates stay consistent.
+- Aperture, image-circle, field-coverage and surface-probe audits are unchanged.
+
+Follow-ups: none.

@@ -251,6 +251,7 @@ function LensBuilderEditor({
                 runtimeLens={build.lens}
                 markdown={null}
                 showPhotoSearch={false}
+                showExport={false}
                 highlightElementId={highlight}
                 sidePanel={
                   <BuilderErrorBoundary key={editorRevision} onReset={onReset} theme={theme}>

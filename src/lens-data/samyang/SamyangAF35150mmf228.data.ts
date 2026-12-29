@@ -538,8 +538,16 @@ const LENS_DATA = {
       glass: "N-BK7",
       gapAfterMm: 0.5,
       source: "US 2025/0231383 A1, embodiment 100-3 Table 7 surfaces 42–44 (0.5031 − 0.0031 mm to IMG)",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent's table ends with a flat plate ahead of the image plane without saying what it is. It stands 0.5 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Diagram annotations ── */
   groups: [

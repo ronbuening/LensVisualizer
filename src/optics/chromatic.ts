@@ -17,6 +17,7 @@ export {
 export { buildSpectralIndex, compileSurfaceDispersions, resolveMaterialTable } from "./chromatic/dispersionTable.js";
 export {
   CHROMATIC_CHANNELS,
+  anchoredIndexAtWavelength,
   channelIndexResolverForState,
   indexAtPreparedSurface,
   indexAtRuntimeSurface,

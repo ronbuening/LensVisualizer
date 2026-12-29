@@ -492,8 +492,16 @@ const LENS_DATA = {
       glass: "J-BK7A",
       gapAfterMm: 0,
       source: "JP 2022-092388 A, Example 1 Table 1 surfaces 47–48 (νd inferred; Table 1 prints nd only)",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent places a filter FL between the lens and the image plane without saying whose it is; its rear face lies on the image plane, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1 (+)", fromSurface: "1", toSurface: "4" },
