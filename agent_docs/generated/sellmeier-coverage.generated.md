@@ -11,17 +11,17 @@ Preview the full glass report set with `npm run generate:glass-reports`.
 
 ## Summary
 
-- **1404** lenses scanned
-- **1377** visible lenses scanned
-- **888** lenses fully covered by trusted chromatic data
-- **881** visible lenses fully covered by trusted chromatic data
-- **879** lenses fully covered by strict Sellmeier data
-- **872** visible lenses fully covered by strict Sellmeier data
+- **1407** lenses scanned
+- **1380** visible lenses scanned
+- **891** lenses fully covered by trusted chromatic data
+- **884** visible lenses fully covered by trusted chromatic data
+- **882** lenses fully covered by strict Sellmeier data
+- **875** visible lenses fully covered by strict Sellmeier data
 - **9** lenses fully covered only after measured line-index data
 - **9** visible lenses fully covered only after measured line-index data
-- **13434 / 14818** non-air surfaces use strict catalog Sellmeier data
+- **13455 / 14839** non-air surfaces use strict catalog Sellmeier data
 - **90.7%** strict Sellmeier surface coverage overall
-- **13449 / 14818** non-air surfaces use trusted chromatic data
+- **13470 / 14839** non-air surfaces use trusted chromatic data
 - **90.8%** trusted chromatic coverage overall
 - **154 / 472** historical sodium D surfaces use name-verified catalog dispersion data
 - **294 / 355** native e-line surfaces use name-verified catalog Sellmeier data
@@ -895,6 +895,7 @@ Six-digit codes are not considered because their encoded coordinates are nd/νd.
 | [NIKON AF MICRO-NIKKOR 60mm f/2.8 D](../../src/lens-data/nikon/NikonAFMicroNikkor60mmf28D.data.ts) | 8/8 | 8 | 8/8 |
 | [NIKON AF ZOOM-NIKKOR 28-80mm f/3.5-5.6 D](../../src/lens-data/nikon/NikonAFZoomNikkor2880mmf3556.data.ts) | 8/8 | 8 | 8/8 |
 | [NIKON AF ZOOM-NIKKOR 35-70mm f/3.3-4.5](../../src/lens-data/nikon/NikonAFZoomNikkor3570mmf3345.data.ts) | 8/8 | 8 | 8/8 |
+| [NIKON AF ZOOM-NIKKOR 35-80mm f/4-5.6 D (New)](../../src/lens-data/nikon/NikonAFZoomNikkor3580mmf456DNew.data.ts) | 8/8 | 8 | 8/8 |
 | [NIKON AI NIKKOR 28mm f/2.8 S](../../src/lens-data/nikon/NikonAINikkor28mmf28S.data.ts) | 8/8 | 8 | 8/8 |
 | [NIKON NIKKOR-O 2.1cm f/4](../../src/lens-data/nikon/NikonNikkorO21mmf4.data.ts) | 8/8 | 8 | 8/8 |
 | [NIKON PC-NIKKOR 35mm f/2.8](../../src/lens-data/nikon/NikonPCNikkor35mmf28.data.ts) | 8/8 | 8 | 8/8 |
@@ -1004,6 +1005,7 @@ Six-digit codes are not considered because their encoded coordinates are nd/νd.
 | [PENTAX SMC M 28mm f/2.8](../../src/lens-data/pentax/PentaxM28mmf28.data.ts) | 7/7 | 7 | 7/7 |
 | [PENTAX SMC PENTAX 30mm f/2.8](../../src/lens-data/pentax/PentaxSMCK30mmf28.data.ts) | 7/7 | 7 | 7/7 |
 | [PENTAX SUPER-TAKUMAR 28mm f/3.5](../../src/lens-data/pentax/PentaxSuperTakumar28mmf35.data.ts) | 7/7 | 7 | 7/7 |
+| [PETRI 55mm f/1.4 (Handa 2014)](../../src/lens-data/literature/Petri55mmf14Handa2014.data.ts) | 7/7 | 7 | 7/7 |
 | [RICOH GR LENS 18.3mm f/2.8 (Ricoh GR / GR II)](../../src/lens-data/ricoh/RicohGR218mmf28.data.ts) | 7/7 | 7 | 7/7 |
 | [RICOH GR LENS 18.3mm f/2.8 (Ricoh GR IV)](../../src/lens-data/ricoh/RicohGR428f28.data.ts) | 7/7 | 7 | 7/7 |
 | [RICOH GR LENS 26.1mm f/2.8 (Ricoh GR IIIx)](../../src/lens-data/ricoh/RicohGR3x.data.ts) | 7/7 | 7 | 7/7 |
@@ -1090,6 +1092,7 @@ Six-digit codes are not considered because their encoded coordinates are nd/νd.
 | [PENTAX SMC M 28mm f/3.5](../../src/lens-data/pentax/PentaxM28mmf35.data.ts) | 6/6 | 6 | 6/6 |
 | [PENTAX SMC M 50mm f/1.7](../../src/lens-data/pentax/PentaxM50mmf17.data.ts) | 6/6 | 6 | 6/6 |
 | [PENTAX SMC ZOOM 5.8-17.4mm f/2.6-4.8 (Pentax Optio S)](../../src/lens-data/pentax/PentaxOptioS58174mmf2648.data.ts) | 6/6 | 6 | 6/6 |
+| [PETRI C.C. AUTO 55mm f/1.8 (Handa 2014)](../../src/lens-data/literature/PetriCCAuto55mmf18Handa2014.data.ts) | 6/6 | 6 | 6/6 |
 | [RICOH GR LENS 18.3mm f/2.8 (Ricoh GR III)](../../src/lens-data/ricoh/RicohGR328f28.data.ts) | 6/6 | 6 | 6/6 |
 | [RODENSTOCK GRANDAGON-N 75mm f/6.8](../../src/lens-data/rodenstock/RodenstockGrandagonN75mmf68.data.ts) | 6/6 | 6 | 6/6 |
 | [RODENSTOCK RODAGON-WA 80mm f/4](../../src/lens-data/rodenstock/RodenstockRodagonWA80mmf4.data.ts) | 6/6 | 6 | 6/6 |
