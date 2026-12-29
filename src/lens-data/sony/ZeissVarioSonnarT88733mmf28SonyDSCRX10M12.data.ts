@@ -416,10 +416,14 @@ const LENS_DATA = {
   zoom: {
     /* (moved from zoomPositions) -- Zoom -- the three published infinity states of Example 7 (Table 21). */
     stations: [
-      { focalLengthMm: 9.193, label: "Wide" },
-      { focalLengthMm: 24.376 },
-      { focalLengthMm: 64.678, label: "Tele" },
+      { focalLengthMm: 9.193, published: true, label: "Wide" },
+      { focalLengthMm: 24.376, published: true },
+      { focalLengthMm: 64.678, published: true, label: "Tele" },
     ],
+  },
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The last gap includes the air-equivalent thickness of the two plates at surfaces 27–30. The source view omits its aberrations.",
   },
 
   /* -- Focus configuration --

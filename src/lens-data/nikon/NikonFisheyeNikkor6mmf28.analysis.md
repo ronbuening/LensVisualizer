@@ -52,7 +52,7 @@ The table defines indices at the yellow helium d line and gives Abbe numbers for
 | L4 | 1.62041 / 60.3 | J-SK16 proxy |
 | L5 | 1.72825 / 28.3 | J-SF10 proxy |
 | Filter | 1.51823 / not published | Constant index; dispersion unresolved |
-| L6 | 1.64831 / 33.8 | J-SF2 near proxy, catalog Δnd=−0.000620, Δνd=−0.07 |
+| L6 | 1.64831 / 33.8 | SF12 (SUMITA) proxy |
 | L7 | 1.53375 / 55.4 | Unresolved historical coordinate; Abbe fallback |
 | L8 | 1.77250 / 49.5 | J-LASF016 proxy |
 | L9 | 1.51823 / 59.0 | J-K3 proxy |

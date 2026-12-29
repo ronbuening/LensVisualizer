@@ -54,6 +54,7 @@ function renderChrome(dispatch = vi.fn()) {
         onOpenAberrationsPrimer={vi.fn()}
         catalogKeys={["nokton-50f1", "apo-lanthar-50f2"]}
         catalogNames={{ "nokton-50f1": "Nokton", "apo-lanthar-50f2": "APO-Lanthar" }}
+        recentLensKeys={[]}
         configurationOptions={[]}
         activeConfigurationKey="nokton-50f1"
         onConfigurationChange={vi.fn()}
@@ -62,6 +63,9 @@ function renderChrome(dispatch = vi.fn()) {
         teleconverterOptionsB={[]}
         activeTeleconverterKeyB={null}
         onTeleconverterChange={vi.fn()}
+        sensorStackA={null}
+        sensorStackB={null}
+        onSensorStackChange={vi.fn()}
         controlsBarProps={{
           theme: themes.dark,
           showOnAxis: true,

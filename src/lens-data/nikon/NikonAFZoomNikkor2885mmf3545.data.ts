@@ -178,7 +178,7 @@ const LENS_DATA = {
       nd: 1.7847,
       vd: 26.1,
       focalLengthMm: 60.9,
-      glass: "S-TIH11 class (OHARA)",
+      glass: "SF56A catalog-coordinate proxy (SCHOTT; production supplier unspecified)",
       role: "Dense-flint positive component of the near-afocal G3 doublet.",
       cemented: "D2",
     },
@@ -277,6 +277,10 @@ const LENS_DATA = {
       { focalLengthMm: 83.3, nominalFNumber: 4.0, label: "83.3 mm", published: true },
     ],
     step: 0.004,
+  },
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The final air gap ends within 0.002 mm of paraxial focus across the modeled zoom stations.",
   },
 
   focus: {

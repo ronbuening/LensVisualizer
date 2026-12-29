@@ -249,6 +249,13 @@ const LENS_DATA = {
       gapAfterMm: 0.5,
       sd: 20.465,
       source: "US 2018/0180842 A1, Example 1 Table 1 surfaces AF17-AF18 (BK7_Schott)",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent identifies the two flat plates between lens and sensor as filters that are not part of the camera lens (¶0064). It stands 2 mm ahead of the image, inside the camera body.",
+      },
     },
     {
       thicknessMm: 0.8,
@@ -258,8 +265,16 @@ const LENS_DATA = {
       gapAfterMm: 2.0,
       sd: 20.86325,
       source: "US 2018/0180842 A1, Example 1 Table 1 surfaces AF19-AF20 (BK7_Schott)",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent identifies the two flat plates between lens and sensor as filters that are not part of the camera lens (¶0064). It stands 2 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 2 },
 
   groups: [
     { text: "G1 / 11", fromSurface: "1", toSurface: "3" },

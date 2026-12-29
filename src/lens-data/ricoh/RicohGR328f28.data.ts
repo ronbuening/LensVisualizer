@@ -177,6 +177,10 @@ const LENS_DATA = {
       asphere: { K: 7.28422, A4: 6.02712e-4, A6: 8.85505e-6, A8: -5.39399e-8, A10: 4.60086e-9, A12: 0, A14: 0 },
     }, // L23 rear → air (asph) — BFD to image
   ],
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The last gap uses the air equivalent of the inferred 1.40 mm filter in Fig. 5. The printed spacing order conflicts with the figure.",
+  },
 
   /* ── Focus configuration ── */
   focus: {

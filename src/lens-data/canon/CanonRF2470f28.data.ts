@@ -614,14 +614,14 @@ const LENS_DATA = {
     stations: [
       {
         focalLengthMm: 24.72,
-        label: "24.72 mm",
+        published: true, label: "24.72 mm",
       },
       {
-        focalLengthMm: 44.86,
+        focalLengthMm: 44.86, published: true
       },
       {
         focalLengthMm: 67.89,
-        label: "67.89 mm",
+        published: true, label: "67.89 mm",
       },
     ],
     step: 0.004,
@@ -694,6 +694,11 @@ const LENS_DATA = {
     fStops: [2.91, 4, 5.6, 8, 11, 16, 22],
     maxFNumber: 22,
   },
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source expresses back focus as an air-equivalent distance. The model has no separate sensor plate.",
+  },
+
   groups: [
     {
       text: "L1 (+)",

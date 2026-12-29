@@ -147,7 +147,7 @@ const LENS_DATA = {
       nd: 1.79504,
       vd: 28.4,
       focalLengthMm: -20.877,
-      glass: "J-LAFH3 (Hikari catalog spectral proxy; patent nd/vd retained; production supplier unspecified)",
+      glass: "LAF9 (Schott catalog spectral proxy; patent nd/vd retained; production supplier unspecified)",
       role: "High-index negative element for Petzval and spherical-aberration balance in the rear group.",
     },
     {
@@ -198,8 +198,12 @@ const LENS_DATA = {
     { label: "20", R: 174.5, d: 2.3, sd: 13.0, medium: 11 },
     { label: "21", R: -58.829, sd: 13.0 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The final air gap ends within 0.007 mm of paraxial focus across the modeled zoom stations.",
+  },
 
-  zoom: { stations: [{ focalLengthMm: 25.5 }, { focalLengthMm: 35.15 }, { focalLengthMm: 48.805 }], step: 0.004 },
+  zoom: { stations: [{ focalLengthMm: 25.5, published: true }, { focalLengthMm: 35.15, published: true }, { focalLengthMm: 48.805, published: true }], step: 0.004 },
 
   focus: {
     closeFocusM: 0.6,

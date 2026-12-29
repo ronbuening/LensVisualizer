@@ -178,3 +178,19 @@ Open: L3 still renders with a sloped edge from 24.61 mm to the 20.91 mm cemented
 `source.assignees` changed from "Public Joint-Stock Company Krasnogorsk Plant named after S. A. Zverev" to "PJSC
 Krasnogorsky Zavod named after S. A. Zverev", the form the KMZ Zenitar 35mm f/1 and 50mm f/0.95 on main use for the
 same patent holder, so the three patents share one assignee page and one node on the relationship map.
+
+## 2026-12-24 — Image-plane consistency (kept as best-focus plane)
+
+No optical value changed; the data-file header records the rule (LENS_DATA_SPEC Image-Plane Consistency).
+
+| Quantity | Value |
+| --- | --- |
+| Paraxial offset at infinity | +0.059041 mm (25.6 depths at f/1.4) |
+| Real-ray axial best focus | −0.017 mm (7.6 depths) |
+| S12 d (back focus) | 38.2 mm, as printed (RU 2611106 C1) |
+
+The printed value is the e-line paraxial back focus (38.221 mm) to its one decimal, so the match with best focus may be
+a coincidence of the lens's spherical aberration. The rule keeps the plane either way. With photopic weighting best focus
+is −0.025 mm (10.8 depths). EFL 84.264342 mm is unchanged.
+
+Follow-ups: none.

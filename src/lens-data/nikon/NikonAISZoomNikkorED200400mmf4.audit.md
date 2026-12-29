@@ -30,3 +30,10 @@ The 2026-10-30 review directly inspected local `US4452513.pdf`: Example 3 Figure
 The existing S9–S10 constraint is confirmed: the unchanged 7.5 mm gap gives a 6.750 mm sag budget and common-cap bound 26.823897 mm, close to the retained S10 SD26.7. Extending its curve to the neighboring 30 mm body height would violate that guard; the figure does not independently resolve a land that would justify replacing the end. The source prescription, stop inference, linearly interpolated zoom and calculated production 4 m focus controls remain unchanged. The source's nearer worked states remain references rather than silently substituted production controls.
 
 All fifteen source n/ν pairs are exact and preserved. The table does not state a reference wavelength alongside n/ν; the existing catalog-supported d-line interpretation remains an inference, as documented in the data header. All fifteen current curves, including TAF4 and N-BK7 at formerly class-only labels, are explicitly qualified spectral proxies. The four high-Abbe positions remain a production ED correlation, without source APD, C/F/g indices, partial-dispersion values, or a known historical supplier. Surface/circle checks pass; both catalog stations reach at least 99% of the format corner and remain iris-limited within the aperture band. Nine SVG states have fifteen finite paths and zero trim. At the calculated 4 m endpoint conjugates and interpolated middle, the unchanged 19.304930 mm full iris passes 25/25 aimed axial samples each; the middle conjugate is not published. Source/catalog checks and shared glass suites pass (94 tests).
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US4452513.pdf`, Example 3, PDF page 16.
+- The source tabulates both infinity states. The focal lengths match (200 / 400 mm).
+- The zoom gaps after S5, S11 and S14 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

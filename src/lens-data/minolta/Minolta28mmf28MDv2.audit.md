@@ -31,3 +31,10 @@ A second axial-calibrated reading of FIG. 1 gives approximately 35.6 pixels/mm i
 ## 2026-11-10 — Metadata fill
 
 - `catalog.fNumber.design` = 2.8: `patents/US_4493536_A.pdf` PDF p. 8, Table 1 [Embodiment 1] heading "f = 100  FNo. 2.8  2ω = 76°  L.B. = 127.68" (col. 5 foot; repeated on the Table 1-continued heading, col. 6), read from a render. The stop's `nominalFNumber` 2.8 passes the 0.5% guard.
+
+## 2026-12-24 — L5 glass label
+
+Printed pair 1.69680 / 56.47. L5 now takes the curve of the discontinued SCHOTT LAK31 (1.69673 / 56.42; Δnd −0.0001,
+Δνd −0.05) in place of CDGM H-LaK12, which missed by −0.29 in νd. The trace keeps the printed nd; only the dispersion
+curve changes. On axis at infinity the g focus moves by +0.004 mm and the C and F foci by 0.002 mm or less. That is
+0.014 % of the focal length, so it was not compared with the patent's figures.

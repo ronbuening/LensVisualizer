@@ -105,13 +105,10 @@ const LENS_DATA = {
       nd: 1.689,
       vd: 31.0,
       focalLengthMm: -13.146,
-      glass: "SF8 / N-SF8 equivalent (Schott)",
+      glass: "PBM28 (OHARA catalog equivalent, leaded dense flint; production supplier unspecified)",
       apd: false,
       role: "Strong negative dense flint at the rear of the front triplet; main front-group chromatic corrector.",
       cemented: "T1",
-      nC: 1.68254,
-      nF: 1.70455,
-      ng: 1.71775,
     },
     {
       id: 5,
@@ -172,6 +169,11 @@ const LENS_DATA = {
     { label: "10", R: -16.470122, d: 8.784996, sd: 10.2, medium: 7 },
     { label: "11", R: -58.666735, sd: 15.2 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 1.0,

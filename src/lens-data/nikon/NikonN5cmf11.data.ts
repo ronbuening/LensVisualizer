@@ -130,7 +130,7 @@ const LENS_DATA = {
       nd: 1.6483,
       vd: 33.8,
       focalLengthMm: -24.7,
-      glass: "S-TIM22 (OHARA) nearest catalog neighbour (patent 648338 at nd 1.6483; catalog nd 1.64769)",
+      glass: "SF12 (SUMITA) catalog equivalent (patent 1.6483 / 33.8; production supplier unspecified)",
       role: "Strongest negative element in the system; provides chromatic correction for the rear group immediately behind the stop.",
       cemented: "D2",
     },
@@ -208,6 +208,11 @@ const LENS_DATA = {
     { label: "14", R: 48.45, d: 3.9, sd: 18.1, medium: 9 },
     { label: "15", R: 259.0, sd: 18.1 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 0.9,

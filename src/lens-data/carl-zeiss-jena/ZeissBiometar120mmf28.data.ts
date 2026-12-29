@@ -91,7 +91,7 @@ const LENS_DATA = {
       vd: 33.8,
       indexReference: "d",
       focalLengthMm: -35.539102,
-      glass: "648338 — coordinate class (supplier unresolved)",
+      glass: "SF12 — SUMITA catalog equivalent (supplier unresolved)",
       apd: false,
       role: "Negative rear member of the cemented dispersive meniscus II+III.",
       diagramLabel: "III",
@@ -139,6 +139,11 @@ const LENS_DATA = {
     { label: "8", R: -140.4, d: 9.72, sd: 23.48, medium: 5 },
     { label: "9", R: -33.96, d: 83.855413, sd: 24.53 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 1.3,

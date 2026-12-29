@@ -88,7 +88,7 @@ const LENS_DATA = {
       nd: 1.689,
       vd: 31.0,
       focalLengthMm: -14.7,
-      glass: "N-SF8 equivalent (catalog comparison; supplier unspecified, patent nd=1.6890, νd=31.0)",
+      glass: "PBM28 (OHARA catalog equivalent, leaded dense flint; supplier unspecified, patent nd=1.6890, νd=31.0)",
       apd: false,
       role: "Dominant negative element. High-index, high-dispersion glass provides chromatic overcorrection to balance L2–L3 undercorrection. Steep rear surface r6 gives largest negative Petzval contribution.",
       cemented: "T1",
@@ -170,6 +170,11 @@ const LENS_DATA = {
     { label: "9", R: -11.03, d: 4.2, sd: 9.5, medium: 7 }, // L6→L7 junction (L7 front)
     { label: "10", R: -44.53, sd: 12.3 }, // L7 rear → air (d = BFD)
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: {

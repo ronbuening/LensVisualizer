@@ -94,7 +94,7 @@ const LENS_DATA = {
       vd: 58.3,
       indexReference: "e",
       focalLengthMm: 73.5,
-      glass: "Unmatched vintage BaK/SK-class crown (patent e-line values)",
+      glass: "BAK5 (Schott catalog equivalent; patent ne=1.55897, νe=58.3; production supplier unspecified)",
       apd: false,
       role: "Positive crown half of the cemented negative meniscus member; planar rear cemented interface.",
       cemented: "D1",
@@ -122,7 +122,7 @@ const LENS_DATA = {
       vd: 30.9,
       indexReference: "e",
       focalLengthMm: 154.8,
-      glass: "Unmatched SF8-class dense flint (Schott e-line source values; patent ne=1.69416, νe=30.9)",
+      glass: "FD8 (Hoya catalog equivalent; patent ne=1.69416, νe=30.9; production supplier unspecified)",
       apd: false,
       role: "Rear positive meniscus behind the stop; balances the front and cemented-member powers.",
     },
@@ -140,6 +140,10 @@ const LENS_DATA = {
     { label: "8", R: 69.40755, d: 3.78, sd: 17.0, medium: 5 },
     { label: "9", R: 191.56635, sd: 17.0 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 64.962 mm air gap after surface 9 ends within 0.006 mm of paraxial focus.",
+  },
 
   focus: {
     closeFocusM: 1.5,

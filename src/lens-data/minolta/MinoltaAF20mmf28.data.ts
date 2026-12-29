@@ -103,7 +103,7 @@ const LENS_DATA = {
       nd: 1.6968,
       vd: 56.47,
       focalLengthMm: -28.542051,
-      glass: "H-LaK12 coefficient proxy (supplier unspecified; patent 697565)",
+      glass: "LAK31 coefficient proxy (SCHOTT catalog row; supplier unspecified)",
       role: "First element of the translating rear group Gr; negative power ahead of the internal stop.",
     },
     {
@@ -212,6 +212,10 @@ const LENS_DATA = {
     // Infinity r19→IMG spacing is the independently solved scaled paraxial BFD.
     { label: "19", R: -25.3204, sd: 11.1 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 35.830 mm air gap after surface 19 ends within 0.001 mm of paraxial focus.",
+  },
 
   focus: {
     closeFocusM: 0.25,

@@ -22,7 +22,7 @@ The prescription transcribed here is from the patent's **second numerical embodi
 6. The patent's stated design objective — diffraction-limited performance at F/11 and F/16 for large-format photography with tilt/shift capability — matches the APO-Symmar product line's market position.
 7. Priority date (December 1997) is consistent with the APO-Symmar production timeline.
 
-The patent specifies all refractive indices ($n_\mathrm{o}$) and Abbe numbers ($\nu_\mathrm{o}$) "calculated on the basis of the spectral line e" (546.1 nm), as stated explicitly in columns 4 and 5. This is confirmed by glass-catalog cross-referencing: three of the four glasses match published Schott/Ohara e-line values to five or more significant figures. The data file stores d-line (587.6 nm) values obtained by cross-referencing each identified glass against its published catalog, while the unmatched L3 glass uses a d-line index estimated from the e-line value via the Cauchy dispersion relationship.
+The patent specifies all refractive indices ($n_\mathrm{o}$) and Abbe numbers ($\nu_\mathrm{o}$) "calculated on the basis of the spectral line e" (546.1 nm), as stated explicitly in columns 4 and 5. This is confirmed by glass-catalog cross-referencing: at the e-line, Schott and Ohara catalog glasses reproduce all four printed indices to four decimals. The data file stores d-line (587.6 nm) values obtained by cross-referencing each identified glass against its published catalog, except for L3, whose d-line values were estimated from the e-line pair via the Cauchy dispersion relationship.
 
 ## Optical Architecture
 
@@ -58,11 +58,11 @@ The image circle of 145 mm at f/22 (120 mm at f/5.6) covers the 6×9 cm format (
 
 ### L1 — Biconvex Positive (Front Doublet, Outer Element)
 
-$n_e = 1.6052$, $\nu_e = 65.1$ → $n_d = 1.60311$, $\nu_d = 65.44$. Glass: S-PHM53 (OHARA) — phosphate crown, anomalous partial dispersion ($\Delta\theta_{g,F} \approx +0.0045$). $f_d = +32.9$ mm.
+$n_e = 1.6052$, $\nu_e = 65.1$ → $n_d = 1.60311$, $\nu_d = 65.44$. Glass: S-PHM53 (OHARA) — phosphate crown, anomalous partial dispersion ($\Delta P_{g,F} \approx +0.0065$). $f_d = +32.9$ mm.
 
 L1 is the outermost element of the front cemented doublet. Its front surface ($r_1 = +19.98$ mm) is strongly convex, while the rear surface ($r_2 = -2744.0$ mm) is nearly flat, giving it a near-plano-convex geometry within a biconvex shape. As the first element to encounter the incoming light, L1 provides strong positive power and bends marginal rays inward toward the optical axis.
 
-The choice of S-PHM53 for this element is central to the patent's chromatic strategy. In the classical Symmar design, the negative elements of the cemented doublets carried the burden of anomalous dispersion correction, requiring antimony-containing short-flint glass. By shifting the anomalous-dispersion glass to the positive element instead, the patent achieves secondary-spectrum correction while eliminating the environmental and health hazards associated with antimony glass. S-PHM53 is a phosphate crown with positive anomalous partial dispersion ($\Delta\theta_{g,F} \approx +0.0045$), meaning its blue-violet dispersion departs from the normal line in the direction needed to correct secondary spectrum when paired with a conventional partner glass.
+The choice of S-PHM53 for this element is central to the patent's chromatic strategy. In the classical Symmar design, the negative elements of the cemented doublets carried the burden of anomalous dispersion correction, requiring antimony-containing short-flint glass. By shifting the anomalous-dispersion glass to the positive element instead, the patent achieves secondary-spectrum correction while eliminating the environmental and health hazards associated with antimony glass. S-PHM53 is a phosphate crown with positive anomalous partial dispersion ($\Delta P_{g,F} \approx +0.0065$), meaning its blue-violet dispersion departs from the normal line in the direction needed to correct secondary spectrum when paired with a conventional partner glass.
 
 ### L2 — Biconcave Negative (Front Doublet, Inner Element)
 
@@ -74,19 +74,21 @@ N-BALF5 is a conventional barium light flint with near-normal partial dispersion
 
 ### L3 — Positive Meniscus (Convex to Object)
 
-$n_e = 1.5223$, $\nu_e = 69.5$ → $n_d \approx 1.52055$, $\nu_d \approx 69.9$. Glass: unmatched — phosphate crown class with positive anomalous partial dispersion; e-line code class approximately 522/695. $f_d = +130.4$ mm.
+$n_e = 1.5223$, $\nu_e = 69.5$ → $n_d \approx 1.52055$, $\nu_d \approx 69.9$. Glass: Schott PK50 catalog equivalent (phosphate crown); production supplier unspecified. The catalog curve has $\Delta P_{g,F} = +0.0058$. $f_d = +130.4$ mm.
 
 L3 is the front positive meniscus that brackets the stop from the object side. Both surfaces are convex toward the object ($r_4 = +23.35$ mm, $r_5 = +34.66$ mm), with the rear surface more weakly curved. The meniscus geometry means that the element contributes positive power while presenting strongly curved concave surfaces toward the stop — a defining feature of the Plasmat layout that enables simultaneous correction of coma and astigmatism.
 
-The patent explicitly requires that L3 be made of glass with anomalous partial dispersion, $n_e < 1.63$, and $\nu_e > 63$. The specified glass ($n_e = 1.5223$, $\nu_e = 69.5$) satisfies all three conditions. Its position in the glass map — low index, high Abbe number, positive anomalous dispersion — places it in the phosphate crown or fluorophosphate crown family. The specific catalog identity could not be confirmed against current Schott, Ohara, or Hoya publications; it may be a special-melt, a discontinued catalog glass, or a glass from a smaller manufacturer. What can be stated with confidence is that the glass has positive $\Delta\theta_{g,F}$, placing it above the normal line in the $P_{g,F}$–$\nu_d$ diagram.
+The patent explicitly requires that L3 be made of glass with anomalous partial dispersion, $n_e < 1.63$, and $\nu_e > 63$. The printed pair ($n_e = 1.5223$, $\nu_e = 69.5$) meets the index and Abbe conditions. The patent names no glass and prints no partial-dispersion value.
+
+The discontinued Schott PK50 supplies the dispersion curve. At the e-line it is 1.52232 / 69.49, which rounds to the printed pair. Its $P_{g,F}$ of 0.5323 lies 0.0058 above the normal line, so a glass with these constants can also meet the patent's requirement of anomalous partial dispersion. The deviation is positive but much smaller than that of PK51A in L4.
 
 ### L4 — Positive Meniscus (Concave to Object)
 
-$n_e = 1.5302$, $\nu_e = 76.6$ → $n_d = 1.52855$, $\nu_d = 76.98$. Glass: OHARA S-FPM4 coefficient-backed catalog equivalent; production supplier unspecified. The patent assigns strong positive anomalous partial dispersion ($\Delta P_{g,F} \approx +0.0252$). $f_d = +142.0$ mm.
+$n_e = 1.5302$, $\nu_e = 76.6$ → $n_d = 1.52855$, $\nu_d = 76.98$. Glass: Schott PK51A catalog equivalent; production supplier unspecified. The patent requires anomalous partial dispersion, and the catalog curve has $\Delta P_{g,F} = +0.0258$. $f_d = +142.0$ mm.
 
 L4 is the rear positive meniscus, the mirror-image counterpart to L3 across the stop. Both surfaces are concave toward the object ($r_6 = -46.19$ mm, $r_7 = -28.98$ mm), with the rear surface more strongly curved. Like L3, the meniscus shape contributes positive power while enabling off-axis aberration correction through the strongly curved air gap that faces the stop.
 
-S-FPM4 supplies a coordinate-compatible dispersion curve for L4; the patent, not the catalog-equivalent name, is the authority for the row's anomalous-partial-dispersion requirement. This asymmetry between the two meniscus glasses is deliberate: by giving L4 stronger anomalous dispersion than L3, the designer can balance residual chromatic field aberrations. The very high Abbe number also makes L4 the lowest-dispersion element in the system.
+The discontinued PK51A supplies the dispersion curve for L4. At the e-line it is 1.53019 / 76.58, which rounds to the printed pair. The patent, not the catalog-equivalent name, is the authority for the row's anomalous-partial-dispersion requirement. This asymmetry between the two meniscus glasses is deliberate: by giving L4 stronger anomalous dispersion than L3, the designer can balance residual chromatic field aberrations. The very high Abbe number also makes L4 the lowest-dispersion element in the system.
 
 ### L5 — Negative Meniscus (Rear Doublet, Inner Element)
 
@@ -106,18 +108,20 @@ The near-symmetry of the outer groups is evident in the glass pairings: L1/L6 sh
 
 The design uses four distinct glasses, with two glasses shared symmetrically across the stop:
 
-| Glass | $n_e$ | $\nu_e$ | $n_d$ | $\nu_d$ | Identification | Elements | $\Delta\theta_{g,F}$ |
+| Glass | $n_e$ | $\nu_e$ | $n_d$ | $\nu_d$ | Identification | Elements | $\Delta P_{g,F}$ |
 |---|---|---|---|---|---|---|---|
-| S-PHM53 | 1.6052 | 65.1 | 1.60311 | 65.44 | OHARA S-PHM53 | L1, L6 | +0.0045 |
+| S-PHM53 | 1.6052 | 65.1 | 1.60311 | 65.44 | OHARA S-PHM53 | L1, L6 | +0.0065 |
 | N-BALF5 | 1.5498 | 53.3 | 1.54739 | 53.63 | Schott N-BALF5 | L2, L5 | Near-normal |
-| Unmatched | 1.5223 | 69.5 | ~1.52055 | ~69.9 | Phosphate crown class | L3 | Positive (est.) |
-| S-FPM4 equivalent | 1.5302 | 76.6 | 1.52855 | 76.98 | OHARA S-FPM4 | L4 | Patent: +0.0252 |
+| PK50 equivalent | 1.5223 | 69.5 | ~1.52055 | ~69.9 | Schott PK50 | L3 | +0.0058 |
+| PK51A equivalent | 1.5302 | 76.6 | 1.52855 | 76.98 | Schott PK51A | L4 | +0.0258 |
 
-The classical approach to apochromatic correction in symmetric large-format objectives (as described in the patent's cited prior art, DE PS 1 258 134) placed KzFS-type "short flint" glass — characterized by negative anomalous partial dispersion and high antimony content — in the negative elements of the cemented doublets. The patent's Example 2 inverts this: anomalous-dispersion glass appears in the positive elements L1 and L6 (S-PHM53, with positive $\Delta\theta_{g,F}$) and in both meniscuses L3 and L4 (both with positive $\Delta\theta_{g,F}$, L4 being the stronger contributor via S-FPM4). The negative elements L2 and L5 use N-BALF5, a conventional barium light flint with near-normal partial dispersion.
+The $\Delta P_{g,F}$ values are those of the catalog curves, measured from the line $P_{g,F} = 0.6438 - 0.001682\,\nu_d$. The patent prints none.
+
+The classical approach to apochromatic correction in symmetric large-format objectives (as described in the patent's cited prior art, DE PS 1 258 134) placed KzFS-type "short flint" glass — characterized by negative anomalous partial dispersion and high antimony content — in the negative elements of the cemented doublets. The patent's Example 2 inverts this: anomalous-dispersion glass appears in the positive elements L1 and L6 (S-PHM53, with positive $\Delta\theta_{g,F}$) and in both meniscuses L3 and L4 (both with positive $\Delta\theta_{g,F}$, L4 being the stronger contributor via PK51A). The negative elements L2 and L5 use N-BALF5, a conventional barium light flint with near-normal partial dispersion.
 
 This inversion is the patent's central innovation. By concentrating the chromatic correction duty on the four positive elements rather than the two negative ones, the designer gained additional degrees of freedom in the refractive power distribution of the cemented doublets. The patent notes that this "relieve[d] the strain" on the outer doublets, allowing a power combination that substantially reduced coma and field curvature compared to the predecessor Symmar designs (column 2, lines 43–50). A practical consequence is that all six elements are free of lead, arsenic, and antimony — an explicitly stated design objective.
 
-The deliberate use of different anomalous-dispersion glasses for L3 (e-line code class ~522/695) and L4 (S-FPM4, code 529770) breaks the perfect symmetry of the chromatic correction. In a symmetric design, lateral color is zero by construction, but residual secondary spectrum is doubled. By giving the rear meniscus (L4) substantially more anomalous dispersion than the front meniscus (L3), the designer can tune the balance of secondary spectrum across the field, trading marginal amounts of lateral color for improved field-wide sharpness — a trade-off that is especially valuable in large-format lenses designed to cover generous image circles for tilt/shift movements.
+The deliberate use of different anomalous-dispersion glasses for L3 (PK50) and L4 (PK51A) breaks the perfect symmetry of the chromatic correction. In a symmetric design, lateral color is zero by construction, but residual secondary spectrum is doubled. By giving the rear meniscus (L4) substantially more anomalous dispersion than the front meniscus (L3), the designer can tune the balance of secondary spectrum across the field, trading marginal amounts of lateral color for improved field-wide sharpness — a trade-off that is especially valuable in large-format lenses designed to cover generous image circles for tilt/shift movements.
 
 ## Semi-Diameter Constraints and Mechanical Vignetting
 
@@ -155,7 +159,7 @@ The Schneider Symmar lineage traces to the Dagor, designed by Emil von Hoegh in 
 
 The patent's Example 2 represents a departure from the earlier APO-Symmar models (which used short-flint glass for the negative doublet elements, per Example 1 and the third variant in the patent). By moving the anomalous-dispersion burden to the positive elements, Example 2 achieves the same level of secondary-spectrum correction while using an entirely environment-friendly glass palette. This formulation aligns with the "L" designation in the later APO-Symmar L product line, which Schneider described as "using new environmentally friendly glass compositions."
 
-The patent contains four distinct numerical prescriptions sharing the same 6/4 quasi-symmetric Plasmat architecture: Examples 1 and 3 (column 4, column 5) use $n_e = 1.6808$ / $\nu_e = 55.1$ and $n_e = 1.6167$ / $\nu_e = 44.2$ — values consistent with denser crowns and heavier flints typical of the original APO-Symmar. Example 2 (column 5) and a fourth prescription in Claim 6 (column 8) both use the environmentally-friendly glass palette. The Claim 6 prescription simplifies the glass selection further by using the same glass (S-FPM4) for both meniscuses L3 and L4, achieving perfect glass symmetry across the stop — whereas Example 2 uses a distinct (unidentified) phosphate crown for L3.
+The patent contains four distinct numerical prescriptions sharing the same 6/4 quasi-symmetric Plasmat architecture: Examples 1 and 3 (column 4, column 5) use $n_e = 1.6808$ / $\nu_e = 55.1$ and $n_e = 1.6167$ / $\nu_e = 44.2$ — values consistent with denser crowns and heavier flints typical of the original APO-Symmar. Example 2 (column 5) and a fourth prescription in Claim 6 (column 8) both use the environmentally-friendly glass palette. The Claim 6 prescription simplifies the glass selection further by using the same glass (1.5302 / 76.6, the PK51A coordinate) for both meniscuses L3 and L4, achieving perfect glass symmetry across the stop — whereas Example 2 uses a second glass, at the PK50 coordinate, for L3.
 
 ## Verification Summary
 
@@ -189,6 +193,6 @@ Semi-diameters were validated against five independent constraints: sd/|R| < 0.9
 
 1. US 6,028,720 — R. Wartmann, U. Schauss, "High Resolution Objective for Large-Format Photography," Jos. Schneider Optische Werke Kreuznach GmbH & Co. KG. Granted February 22, 2000. Priority DE 197 54 758 (December 10, 1997).
 2. Schott AG, *Optical Glass Datasheet Collection* (May 2019 / January 2017 editions) — datasheet for N-BALF5.
-3. OHARA optical-glass catalog data for S-PHM53 and the coordinate-compatible S-FPM4 dispersion model.
+3. OHARA optical-glass catalog data for S-PHM53, and the legacy SCHOTT glass library for the discontinued PK50 and PK51A.
 4. Schneider-Kreuznach, *APO-Symmar* product brochure (printed 11/97) — APO-Symmar 5.6/100: 6 elements / 4 groups, 72° coverage, image circle 145 mm at f/22 and 120 mm at f/5.6, recommended format 65 × 90 mm. https://www.mr-alvandi.com/downloads/large-format/schneider-apo-symmar-1995.pdf
 5. LargeFormatPhotography.info, *Large Format Lens Specifications Database* — APO-Symmar 100mm: 6/4, f/5.6, 145 mm image circle.

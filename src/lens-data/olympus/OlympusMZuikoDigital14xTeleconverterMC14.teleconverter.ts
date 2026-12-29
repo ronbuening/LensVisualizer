@@ -148,6 +148,12 @@ const TELECONVERTER_DATA = {
       vd: 64.14,
       gapAfterMm: 0.8,
       source: "US20150226943A1 Example1 surfaces39–40; camera-side optically equivalent cover/filter plate",
+      identity: {
+        role: "coverGlass",
+        owner: "camera",
+        basis: "stated",
+        evidence: "The patent identifies C as the cover glass of the image sensor ahead of the image plane.",
+      },
     },
   ],
 

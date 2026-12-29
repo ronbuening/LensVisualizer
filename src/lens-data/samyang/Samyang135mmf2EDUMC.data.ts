@@ -282,6 +282,10 @@ const LENS_DATA = {
       sd: 16.79, // INFERRED S19 closure only; source C19 is blank.
     },
   ],
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source describes filter block 20 in Fig. 1 without a separate layer in the modeled table. The last gap represents the path to the image in air.",
+  },
 
   focus: {
     closeFocusM: 0.8,

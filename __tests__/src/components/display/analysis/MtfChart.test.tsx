@@ -13,6 +13,7 @@ import {
 } from "../../../../../src/components/display/analysis/mtf/mtfOverlay.js";
 import { syntheticMtfResult } from "./mtfFixtures.js";
 import type { MtfSweepSample, MtfResult } from "../../../../../src/types/mtf.js";
+import type { SensorStackSimulation } from "../../../../../src/types/sensorStack.js";
 import { mockTheme } from "../../../../testUtils.js";
 import type { RuntimeLens } from "../../../../../src/types/optics.js";
 import { DEFAULT_MTF_PREFERENCES } from "../../../../../src/utils/state/mtfPreferences.js";
@@ -33,11 +34,9 @@ import {
 import { mtfSweepPointStatus } from "../../../../../src/components/display/analysis/mtf/mtfPresentation.js";
 import { mtfCsv } from "../../../../../src/components/display/analysis/mtf/mtfCsv.js";
 import { buildMtfSvg } from "../../../../../src/components/display/analysis/mtf/mtfExportImage.js";
-import {
-  downloadMtfBlob,
-  mtfPngBlob,
-  snapshotMtfChart,
-} from "../../../../../src/components/display/analysis/mtf/mtfDownload.js";
+import { snapshotMtfChart } from "../../../../../src/components/display/analysis/mtf/mtfDownload.js";
+import { svgPngBlob } from "../../../../../src/utils/svgExport.js";
+import { downloadBlob } from "../../../../../src/utils/downloadBlob.js";
 
 const syntheticResult = syntheticMtfResult;
 
@@ -347,6 +346,32 @@ describe("MTF export builders", () => {
     };
     expect(contextFor(syntheticResult(), { lens: sameAperture }).aperture).toBe(
       "selected f/5.6; design wide-open f/4.1",
+    );
+  });
+
+  it("names simulated camera glass, which the source it cites does not list", () => {
+    expect(contextFor(syntheticResult())).not.toHaveProperty("sensor_glass");
+    const sensorStackSimulation: SensorStackSimulation = {
+      profileId: "synthetic-body-v1",
+      profile: {
+        name: "Synthetic body",
+        kind: "measured",
+        layers: [{ role: "coverGlass", thicknessMm: 1.5, nd: 1.5168, vd: 64.2, gapAfterMm: 1 }],
+        sources: ["Synthetic"],
+      },
+      mountId: null,
+      sourceName: "Control & Lens",
+      sourceState: "air",
+      imagePlane: "fixed",
+      sourceGlassMm: 0,
+      glassMm: 1.5,
+      frontGapMm: 10,
+      focusShiftMm: 0.51,
+      imagePlaneShiftMm: 0,
+      droppedConjugates: false,
+    };
+    expect(contextFor(syntheticResult(), { lens: { ...lens, sensorStackSimulation } }).sensor_glass).toBe(
+      "simulated, Synthetic body (synthetic-body-v1, measured); 1.5 mm in 1 layer(s); image plane kept, paraxial focus 0.51 mm from it",
     );
   });
 
@@ -871,7 +896,7 @@ describe("MTF export builders", () => {
       expect(this.isConnected).toBe(true);
       expect(this.download).toBe("control-frequency-2026-11-13.csv");
     });
-    downloadMtfBlob(new Blob(["data"], { type: "text/csv" }), "control-frequency-2026-11-13.csv");
+    downloadBlob(new Blob(["data"], { type: "text/csv" }), "control-frequency-2026-11-13.csv");
     expect(click).toHaveBeenCalledOnce();
     expect(document.querySelector("a[download]")).toBeNull();
     expect(revokeObjectURL).not.toHaveBeenCalled();
@@ -905,15 +930,15 @@ describe("MTF export builders", () => {
     const png = new Blob(["stub"], { type: "image/png" });
     const toBlob = vi.spyOn(HTMLCanvasElement.prototype, "toBlob").mockImplementation((callback) => callback(png));
     const image = { svg: "<svg/>", width: 100, height: 50 };
-    expect(await mtfPngBlob(image)).toBe(png);
+    expect(await svgPngBlob(image)).toBe(png);
     const canvas = getContext.mock.instances[0] as HTMLCanvasElement;
     expect([canvas.width, canvas.height]).toEqual([200, 100]);
     expect(drawImage).toHaveBeenCalledWith(expect.anything(), 0, 0, 200, 100);
     expect(toBlob).toHaveBeenCalledWith(expect.any(Function), "image/png");
     getContext.mockReturnValueOnce(null);
-    await expect(mtfPngBlob(image)).rejects.toThrow("Canvas unavailable");
+    await expect(svgPngBlob(image)).rejects.toThrow("Canvas unavailable");
     toBlob.mockImplementationOnce((callback) => callback(null));
-    await expect(mtfPngBlob(image)).rejects.toThrow("PNG encoding unavailable");
+    await expect(svgPngBlob(image)).rejects.toThrow("PNG encoding unavailable");
     expect(revokeObjectURL).toHaveBeenCalledTimes(3);
   });
 });

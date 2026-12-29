@@ -24,3 +24,10 @@ The 101-position zoom sweep at three focus settings reports zero hidden surface 
 - Surface 25 now stores the physical 11.83 mm with `rearPlates` PP (N-BK7, the compatible 1.51680 / 64.2 catalog row;
   no OHARA row matches) and gapAfter 2.42 mm. Against the previous data, EFL and paraxial defocus are identical at all
   three zoom stations (worst difference 2.5×10⁻¹² mm); physical track grows by 0.971 mm.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20150177500A1.pdf`, Example 1, PDF page 18.
+- The source tabulates all three infinity states. The focal lengths match (18.56 / 31.5 / 53.46 mm).
+- The zoom gaps after S3, S9, S18 and S23 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

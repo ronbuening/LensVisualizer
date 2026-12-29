@@ -357,8 +357,16 @@ const LENS_DATA = {
       glass: "J-BK7A (Hikari catalog spectral proxy; patent nd/vd retained; production supplier unspecified)",
       gapAfterMm: 1.0,
       source: "JP 2016-021011 A, Example 4 surfaces 29–30 (fB = 1.00 mm)",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes PT as a glass plate equivalent to the total optical thickness of the image sensor's cover glass and optical filters.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "Gr1 fixed", fromSurface: "1", toSurface: "13" },

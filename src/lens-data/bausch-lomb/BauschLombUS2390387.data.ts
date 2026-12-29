@@ -144,6 +144,11 @@ const LENS_DATA = {
       sd: 7.2,
     },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This historical prescription specifies no digital camera or sensor glass at the image plane.",
+    comparisonAir: true,
+  },
   focus: {
     closeFocusM: 1e15,
     description: "The model uses fixed spacings at infinity. The patent gives no focusing mechanism or close-focus data.",

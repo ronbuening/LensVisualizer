@@ -393,11 +393,15 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 72.14, label: "Wide" },
-      { focalLengthMm: 135.0 },
-      { focalLengthMm: 193.97, label: "Tele" },
+      { focalLengthMm: 72.14, published: true, label: "Wide" },
+      { focalLengthMm: 135.0, published: true },
+      { focalLengthMm: 193.97, published: true, label: "Tele" },
     ],
     step: 0.004,
+  },
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source expresses back focus as an air-equivalent distance. The model has no separate sensor plate.",
   },
 
   focus: {

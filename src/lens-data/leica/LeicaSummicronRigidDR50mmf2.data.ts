@@ -94,7 +94,7 @@ const LENS_DATA = {
       vd: 38.3,
       indexReference: "d",
       focalLengthMm: -25.140017540891535,
-      glass: "Unmatched (patent nd 1.60140, ν 38.3; no exact catalog row)",
+      glass: "F14 (Schott catalog equivalent; production supplier unspecified)",
       role: "Negative flint meniscus before the stop; its deep concave rear surface gives the front pair its negative power.",
     },
     {
@@ -228,6 +228,10 @@ const LENS_DATA = {
       sd: 14,
     },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 30.738 mm air gap after surface 13 ends within 0.001 mm of paraxial focus.",
+  },
   focus: {
     closeFocusM: 1e15,
     description:

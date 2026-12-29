@@ -22,3 +22,10 @@ The remaining group envelopes agree with Figures 1 and 4 within the drawing tole
 ### Motion
 
 - Rechecked the 153.5 / 260 / 440 mm ordering and all reconstructed 2.0 m rows. Wide-to-tele group travel follows the patent without reversal; close focus moves negative G5 imageward, increasing D26 while decreasing BF by the same amount.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20160327774A1.pdf`, Numerical Embodiment 1, PDF page 38.
+- The source tabulates all three infinity states. The focal lengths match (153.5 / 260 / 440 mm).
+- The zoom gaps after S6, S9, the stop, S26 and S33 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

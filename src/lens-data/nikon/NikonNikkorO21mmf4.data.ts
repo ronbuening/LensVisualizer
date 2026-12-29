@@ -102,7 +102,7 @@ const LENS_DATA = {
       nd: 1.6484,
       vd: 33.8,
       focalLengthMm: -8.165977470375733,
-      glass: "J-SF2 (Hikari; approximate catalog spectral proxy; production supplier unspecified)",
+      glass: "SF12 (Sumita; approximate catalog spectral proxy; production supplier unspecified)",
       apd: false,
       role: "Negative central member of the front cemented triplet.",
       cemented: "GII",
@@ -141,7 +141,7 @@ const LENS_DATA = {
       nd: 1.6484,
       vd: 33.8,
       focalLengthMm: -7.878934694706496,
-      glass: "J-SF2 (Hikari; approximate catalog spectral proxy; production supplier unspecified)",
+      glass: "SF12 (Sumita; approximate catalog spectral proxy; production supplier unspecified)",
       apd: false,
       role: "Negative central member of the rear cemented triplet.",
       cemented: "GIII",
@@ -194,6 +194,10 @@ const LENS_DATA = {
     // Patent omits the image distance; d is the solved paraxial BFD from r42 to IMG.
     { label: "12", R: -68.5062, sd: 12.0 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 7.347 mm air gap after surface 12 ends within 0.001 mm of paraxial focus.",
+  },
 
   focus: {
     closeFocusM: 0.9,

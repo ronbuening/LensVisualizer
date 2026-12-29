@@ -880,8 +880,15 @@ const LENS_DATA = {
       glass: "S-BSL7 (catalog equivalent; supplier unconfirmed)",
       source:
         "US 2004/0042087 A1, Numerical data 3, r33-r34: 4 mm low-pass filter followed by 1 mm of air; the patent prints no clear aperture.",
+      identity: {
+        role: "lowPassFilter",
+        owner: "camera",
+        basis: "stated",
+        evidence: "The patent identifies LF as an optical low-pass filter ahead of the sensor's image plane.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
   groups: [
     {
       text: "G1",

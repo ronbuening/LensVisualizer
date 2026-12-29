@@ -41,11 +41,11 @@ L1 is the object-side positive singlet and the strongest positive air-separated 
 ### D1 / L2 + L3 — First Cemented Negative Member
 
 **L2: ne = 1.64515, νe = 57.8. Glass: LAK6 class (coordinate-compatible spectral proxy; native e 1.64515/57.8; supplier/melt unproven). Standalone-air f = +43.361 mm.**
-**L3: ne = 1.69416, νe = 30.9. Glass: SF8/ZF10 class (supplier unconfirmed). Standalone-air f = −27.535 mm.**
+**L3: ne = 1.69416, νe = 30.9. Glass: FD8 (Hoya catalog equivalent, an SF8-type dense flint; supplier unconfirmed). Standalone-air f = −27.535 mm.**
 
 L2 and L3 share the patent surface `r4`, implemented as surface `4`, with the downstream medium and element identity assigned to L3. The pair’s net standalone member focal length is −153.143 mm even though L2 is positive when evaluated by itself in air. This is why the individual `fl` values should not be read as the in-situ power of the cemented member.
 
-The L2 coordinate has close later-Leitz class evidence but no demonstrated 1957 supplier or melt identity, so LAK6 is used only as a coordinate-compatible spectral proxy. L3 lies closely in the historical SF8/ZF10 coordinate class, but the model likewise stops at class-level identification rather than asserting a supplier. [DE 1 259 027 B.]
+The L2 coordinate has close later-Leitz class evidence but no demonstrated 1957 supplier or melt identity, so LAK6 is used only as a coordinate-compatible spectral proxy. L3 lies in the historical SF8/ZF10 coordinate class. Hoya FD8, a discontinued glass of that type, evaluates to 1.69416 / 30.93 and supplies the dispersion curve; it is a catalog equivalent, not a claim about the supplier. [DE 1 259 027 B.]
 
 ### D2 / L4 + L5 — Second Cemented Negative Member
 
@@ -76,7 +76,7 @@ The patent prescription uses native `ne`/`νe` coordinates. The data therefore s
 |---|---:|---|---|
 | L1, L6, L7 | 1.79128 / 47.4 | Unmatched Leitz rare-earth borate glass | Patent composition published; no public historical supplier identity established |
 | L2 | 1.64515 / 57.8 | LAK6 spectral proxy | Native-e coordinate match; exact 1957 melt unresolved |
-| L3 | 1.69416 / 30.9 | SF8/ZF10 class | Strong coordinate-class match; supplier unconfirmed |
+| L3 | 1.69416 / 30.9 | FD8 (Hoya) catalog equivalent | Native-e coordinate match; supplier unconfirmed |
 | L4 | 1.67158 / 32.9 | H-ZF39 / S-TIM39 class | Strong coordinate-class match; supplier unconfirmed |
 | L5 | 1.74793 / 44.7 | LAF2 / S-LAM2 class | Strong coordinate-class match; supplier unconfirmed |
 

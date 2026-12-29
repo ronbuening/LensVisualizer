@@ -25,7 +25,7 @@ The collection is unusual in this index for how far back its subject matter reac
 | Angénieux & Hollywood | The Optimo zooms and the company's awards history | [Read at Angénieux](https://www.angenieux.com/our-story/angenieux-hollywood/) | — |
 | Angénieux and DPs | The cinematographer's role in Angénieux design | [Read at Angénieux](https://www.angenieux.com/our-story/angenieux-and-dps/) | — |
 
-Angénieux traces the Retrofocus line from the R1 35mm f/2.5 to the 28mm f/3.5 in 1953 and the 24mm f/3.5 in 1957. The latter widened the diagonal field to 83°.
+Angénieux traces the Retrofocus line from the R1 35mm f/2.5 to the 28mm f/3.5 in 1953 and the 24mm f/3.5 in 1957. The latter widened the diagonal field to 83°. The catalog's [Retrofocus R61 24mm f/3.5](/lens/angenieux-retrofocus-r61-24mm-f35) is drawn from a patent filed the following year and matches the version sold for the Exakta from 1959.
 
 Angénieux also identifies the Type M1 as the wide-angle lens on the Ranger 7, 8 and 9 lunar missions. Its catalog diagram scales the patent example to 25mm. [Angénieux’s illustrated account, p. 80](https://www.angenieux.com/wp-content/uploads/2016/11/2015-AngeNews-English.pdf#page=80).
 
@@ -33,9 +33,9 @@ The last two stories are the thinnest optically. "Angénieux & Hollywood" is lar
 
 ## Milestone Timeline
 
-The [history timeline](https://www.angenieux.com/about-us/history/history-timeline/) is a dated list of Angénieux firsts that links back into the six stories. It records the 35mm f/2.5 Retrofocus of 1950, the 4× 17–68mm of 1957, the 10× 12–120mm and the Franscope anamorphic of 1961, the 10× 25–250mm of 1962, the 18× 27.5–500mm of 1967, the 2× 49–90mm for Leicaflex of 1968 and the later Optimo series.
+The [history timeline](https://www.angenieux.com/about-us/history/history-timeline/) is a dated list of Angénieux firsts that links back into the six stories. It records the 35mm f/2.5 Retrofocus of 1950, the 4× 17–68mm of 1957, the 10× 12–120mm and the Franscope anamorphic of 1961, the 10× 25–250mm of 1962, the 18× 27.5–500mm of 1967, the 2× 49–90mm for Leicaflex of 1968, a 180mm f/2.3 telephoto in 1986 and the later Optimo series.
 
-The catalog's [DEM 180mm f/2.3 APO](/lens/angenieux-dem-180mm-f23-apo) is not the subject of any of the six stories and is therefore not cross-linked above.
+The 1986 lens is in the catalog as the [DEM 180mm f/2.3 APO](/lens/angenieux-dem-180mm-f23-apo). None of the six stories discusses it.
 
 ## Optimo Prime Iris Design
 

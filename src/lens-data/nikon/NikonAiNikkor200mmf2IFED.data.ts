@@ -114,7 +114,7 @@ const LENS_DATA = {
       nd: 1.79504,
       vd: 28.4,
       focalLengthMm: 229.60181776620763,
-      glass: "J-LAFH3 (Hikari catalog spectral proxy; patent nd/vd retained; production supplier unspecified)",
+      glass: "LAF9 (Schott catalog spectral proxy; patent nd/vd retained; production supplier unspecified)",
       role: "Front element of the cemented component in the translating negative focus group.",
       diagramLabel: "L21a",
       cemented: "L21",
@@ -217,6 +217,10 @@ const LENS_DATA = {
     { label: "17", R: -130, d: 3, sd: 19, medium: 10 },
     { label: "18", R: -311.705, d: 63.596682553977026, sd: 19 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 63.597 mm air gap after surface 18 ends within 0.001 mm of paraxial focus.",
+  },
 
   // Computed object-to-image-plane distance at the patent's published 17 mm focus endpoint.
   focus: {

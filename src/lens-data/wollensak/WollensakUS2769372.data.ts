@@ -162,6 +162,11 @@ const LENS_DATA = {
     fullFieldDeg: 55,
     maxTraceFieldDeg: 27.5,
   },
+  sensorStack: {
+    source: "none",
+    note: "This historical prescription specifies no digital camera or sensor glass at the image plane.",
+    comparisonAir: true,
+  },
   focus: {
     closeFocusM: 1e15,
     description: "Infinity focus only; the patent gives no close-focus data.",

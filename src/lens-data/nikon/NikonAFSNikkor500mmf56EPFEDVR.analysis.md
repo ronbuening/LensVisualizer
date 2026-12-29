@@ -288,9 +288,9 @@ methods agree numerically.
 
 The stop-derived f-number above is distinct from the transmitted axial aperture. The fresh source-backed cap increases at surfaces 10–12 clear the full stated F/5.75019 axial beam; the current focused aperture audit reports no rim, iris, or trace limitation beyond its 3% criterion. The stop and diffractive prescription are unchanged. The earlier host/converter rim-limited figures are superseded by this cap correction.
 
-The surface-by-surface Petzval calculation uses $\phi/(n n')$ at every interface, including the diffractive power on
-surface 8. The total is −1.72676×10⁻⁴ mm⁻¹, corresponding to a first-order Petzval radius of approximately −5791 mm.
-The refractive contribution is −2.08432×10⁻⁴ mm⁻¹ and the phase contribution is +3.57558×10⁻⁵ mm⁻¹.
+The surface-by-surface Petzval calculation uses $\phi/(n n')$ at every refracting interface. The total is
+−2.08432×10⁻⁴ mm⁻¹, corresponding to a first-order Petzval radius, $1/P$, of approximately −4798 mm. The diffractive
+power on surface 8 contributes nothing to the Petzval sum.
 
 At the revised semi-diameters, the maximum spherical rim slope is 36.439° at surface 33. The minimum computed edge
 thickness is 0.0618 mm at L39, and the tightest positive shared-band air-gap check is surface 23 to 24, with 1.86622 mm

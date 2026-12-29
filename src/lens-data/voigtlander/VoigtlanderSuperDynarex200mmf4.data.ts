@@ -147,6 +147,11 @@ const LENS_DATA = {
     // Printed intercept s′ = 0.20324 kept; paraxial BFD of the scaled table is 40.619 mm.
     { label: "9", R: 139.564, d: 40.648, sd: 10.5 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 8.5,

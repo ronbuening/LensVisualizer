@@ -153,3 +153,9 @@ The stop symbol (side dashes and on-axis tick, rows 2036–2039) lies 66 px = 1.
 - Close focus is calculated for a 0.40 m film-plane conjugate; the patent publishes no near state for
   Embodiment 3, and the production lens may use an Embodiment-11-style floating focus that this file does not
   model.
+
+## 2026-12-24 — L2b glass label
+
+- Printed pair: 1.64831 / 33.8. Label is now SUMITA SF12 (1.64831 / 33.77; Δnd 0.00000, Δνd −0.03). The previous row, HOYA E-FD2, missed by Δnd −0.00062 and Δνd +0.04.
+- Axial colour at the paraxial focus: F from d −0.068 → −0.066 mm, C 0.047 → 0.046 mm, g unchanged at −0.077 mm.
+- The patent has lens sections and power diagrams only, no aberration plots, so there is no figure to check the curve against. The label is a catalog equivalent; the production supplier stays unspecified.

@@ -123,7 +123,7 @@ const LENS_DATA = {
       vd: 40.87,
       indexReference: "e",
       focalLengthMm: 68.1,
-      glass: "BASF7 spectral proxy (Schott; native e-line BaSF52-type coordinates; supplier unconfirmed)",
+      glass: "BASF52 spectral proxy (Schott; native e-line barium dense-flint coordinates; supplier unconfirmed)",
       apd: false,
       role: "Strongly collective first member of R′ (III′)",
       diagramLabel: "L3′",
@@ -137,7 +137,7 @@ const LENS_DATA = {
       vd: 38.38,
       indexReference: "e",
       focalLengthMm: 242.1,
-      glass: "Unmatched (historical BaSF13-type e-line coordinate; no verified compatible catalog curve)",
+      glass: "BASF13 spectral proxy (Schott; native e-line barium dense-flint coordinates; supplier unconfirmed)",
       apd: false,
       role: "Thick, weak object-side meniscus (IV′) concave toward the stop",
       diagramLabel: "L4′",
@@ -205,6 +205,7 @@ const LENS_DATA = {
     { label: "12", R: -106.60672, d: 2.45696, sd: 7.2, medium: 7 }, // r12′
     { label: "13", R: -28.27264, sd: 7.2 }, // r13′; d = paraxial BFD at infinity
   ],
+  sensorStack: { source: "none", note: "The source describes a film system with no sensor glass at the image plane." },
 
   /* ── Focus configuration ── */
   focus: {

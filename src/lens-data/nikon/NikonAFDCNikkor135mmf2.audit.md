@@ -48,3 +48,10 @@ Patent: US 4,908,639 A.
 
 - Reference definition: “D0 is the distance from the object to the first lens surface.” (PDF p. 12).
 - The authored gaps and image plane are retained.
+
+## 2026-12-24 — L2 glass label
+
+- Printed pair: 1.648311 / 33.75 (d line). New label row: SF12 (SUMITA), 1.64831 / 33.77, Δnd 0.00000, Δνd +0.02.
+- The previous label's row, S-TIM22 (OHARA), missed by Δnd −0.00062, Δνd +0.04. PgF changes from 0.5939 to 0.5887.
+- Axial colour at infinity: the g-line focus moves by −0.003 to −0.005 mm; C and F stay within 0.001 mm.
+- The patent draws spot distributions (Figures 5 and 6), not spherical-aberration curves by wavelength, so there is no colour check. The production supplier stays open.

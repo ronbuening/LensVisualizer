@@ -74,3 +74,9 @@ Patent: US 5,434,713 A.
 
 - Reference definition: “The symbol d0 is the distance from the object to the top of the closest-to-object lens” (PDF p. 8).
 - The authored gaps and image plane are retained.
+
+## 2026-12-24 — L52 glass label
+
+- Printed pair: 1.78470 / 26.1 (d line). New label row: SF56A (SCHOTT), 1.78470 / 26.08, Δnd 0.0000, Δνd −0.02. The previous label's row, S-TIH23 (OHARA), missed by Δνd +0.19. PgF changes from 0.6136 to 0.6098.
+- Axial colour at infinity, from the d focus: near the axis F moves from −0.082 to −0.074 mm and g from −0.076 to −0.067 mm; at full aperture F moves from +0.057 to +0.067 mm and g from +0.195 to +0.207 mm.
+- US 5,434,713 has lens sections only, so there is no colour plot to compare. SF56A is the discontinued leaded glass at these coordinates; the production supplier stays open.

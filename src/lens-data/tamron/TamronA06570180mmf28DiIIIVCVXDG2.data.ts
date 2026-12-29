@@ -414,9 +414,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 72.0664, nominalFNumber: 2.9104 },
-      { focalLengthMm: 120.0114, nominalFNumber: 2.9109 },
-      { focalLengthMm: 174.6514, nominalFNumber: 2.9103 },
+      { focalLengthMm: 72.0664, nominalFNumber: 2.9104, published: true },
+      { focalLengthMm: 120.0114, nominalFNumber: 2.9109, published: true },
+      { focalLengthMm: 174.6514, nominalFNumber: 2.9103, published: true },
     ],
   },
 
@@ -499,8 +499,16 @@ const LENS_DATA = {
       glass: "BSC7 (HOYA coordinate-equivalent class; supplier unconfirmed)",
       gapAfterMm: 1,
       source: "JP2025033505A Example 1 Table 1, surfaces 38–39; paragraph 0107 identifies camera cover glass.",
+      identity: {
+        role: "coverGlass",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent provides a cover glass CG, a parallel plate without refractive power, on the object side of the image plane.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1 (P)", fromSurface: "1", toSurface: "5" },

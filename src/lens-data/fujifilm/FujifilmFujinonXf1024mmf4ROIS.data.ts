@@ -434,9 +434,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 10.33, label: "Wide" },
-      { focalLengthMm: 15.2 },
-      { focalLengthMm: 23.36, label: "Tele" },
+      { focalLengthMm: 10.33, published: true, label: "Wide" },
+      { focalLengthMm: 15.2, published: true },
+      { focalLengthMm: 23.36, published: true, label: "Tele" },
     ],
     // Inferred iris schedule from the published infinity f-numbers; no source diameters.
   },
@@ -494,8 +494,16 @@ const LENS_DATA = {
       glass: "N-BK7",
       gapAfterMm: 7.6391,
       source: "US 2015/0131163 A1, Example 1 Table 1 surfaces 26–27",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes PP, a plane-parallel optical member between the lens and the image plane, as standing for camera-side cover glass and filters.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1 (−)", fromSurface: "1", toSurface: "8" },

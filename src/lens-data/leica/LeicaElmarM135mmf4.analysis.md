@@ -43,7 +43,7 @@ The cemented r5 interface inside G2 is the patent's diverging cemented surface. 
 
 ### L1 — Plano-convex positive crown
 
-$n_e = 1.57125$, $\nu_e = 55.8$; catalog equivalent: Schott N-BAK4 / BaK4 class, approximately $n_d = 1.56883$, $\nu_d = 55.98$. Standalone f = +114.2 mm after scaling.
+$n_e = 1.57125$, $\nu_e = 55.8$; catalog equivalent: Schott N-BAK4 (BaK4 type), whose curve gives $1.57125 / 55.70$ at the e-line and $n_d = 1.56883$, $\nu_d = 55.98$. Standalone f = +114.2 mm after scaling.
 
 L1 is the front collector. Its object-side curved surface is the main positive surface of the first group. The rear surface is flat, so the L1-L2 cemented interface contributes no refractive power. This makes the first group's correction depend primarily on r1 and r3 rather than on a powered cemented junction.
 
@@ -73,21 +73,21 @@ The r5 cemented interface is also diverging, but it is not the only negative con
 
 ### L5 — Rear positive dense-flint meniscus
 
-$n_e = 1.69416$, $\nu_e = 30.9$; Schott N-SF8 / SF8 class by e-line comparison, but retained as explicit unmatched data because the stored prescription uses e-line values rather than d-line `nd`. Standalone f = +186.4 mm after scaling.
+$n_e = 1.69416$, $\nu_e = 30.9$; catalog equivalent: Hoya FD8, a discontinued SF8-type dense flint whose curve gives $1.69416 / 30.93$ at the e-line. Standalone f = +186.4 mm after scaling.
 
 L5 is a rear positive meniscus separated from G2 by the long a2 air space. It brings the diverged beam back toward focus and participates in the final chromatic balance. The glass is a dense flint rather than a crown, so this element cannot be read as a simple field flattener or neutral relay; it is an active component of the telephoto power and color correction.
 
 ## Glass Identification and Selection
 
-The patent publishes only e-line refractive indices and e-line Abbe numbers. It does not name glass manufacturers or melt numbers. The table below therefore distinguishes exact or close Schott catalog-class matches from the one unresolved light flint.
+The patent publishes only e-line refractive indices and e-line Abbe numbers. It does not name glass manufacturers or melt numbers. The table below therefore distinguishes exact or close catalog matches from the one unresolved light flint.
 
 | Element | Patent $n_e / \nu_e$ | Catalog-class d-line equivalent | Identification used | Confidence | Role |
 |---|---:|---:|---|---|---|
-| L1 | 1.57125 / 55.8 | N-BAK4: 1.56883 / 55.98 | BaK4 barium crown | High | Front positive collector |
+| L1 | 1.57125 / 55.8 | N-BAK4: 1.56883 / 55.98 | N-BAK4 (Schott) equivalent, barium crown | High | Front positive collector |
 | L2 | 1.58403 / 41.4 | No exact public match; LF5-adjacent | Explicit unmatched 584/414 e-line light flint | Moderate | Weak negative in front doublet |
 | L3 | 1.51871 / 64.0 | N-BK7: 1.51680 / 64.17 | BK7 borosilicate crown | High | Strong positive in G2 |
 | L4 | 1.60718 / 37.8 | F5 curve: $n_e=1.607182$, $\nu_e=37.766$ | Exact e-line catalog match | High | Main negative element |
-| L5 | 1.69416 / 30.9 | N-SF8 e-line class | Explicit unmatched SF8 dense flint class | High | Rear positive meniscus |
+| L5 | 1.69416 / 30.9 | FD8 curve: $n_e=1.69416$, $\nu_e=30.93$ | FD8 (Hoya) equivalent, SF8-type dense flint | High | Rear positive meniscus |
 
 The palette is conventional and economical: barium crown, borosilicate crown, light flint, ordinary flint, and dense flint. There is no evidence in the prescription for lanthanum crown or anomalous partial dispersion glass. That is consistent with the patent's stated objective of avoiding expensive very-high-index materials.
 
@@ -154,4 +154,4 @@ The optical formula was carried from the Leitz Tele-Elmar 135 mm f/4 into the la
 - Lens-DB entries for Leitz Wetzlar Tele-Elmar 135 mm f/4 Type 1 and Leica Tele-Elmar-M 135 mm f/4 Type 2 — production element/group count, stop placement, and design continuity.
 - Schouten-Select pre-series listing for Leitz 135 mm f/4 Elmar in Tele-Elmar barrel — 100-lens pre-series and patent-to-production context.
 - Phillip Reeve review of Leica 135 mm f/4 Tele-Elmar — production specifications: 5/3 construction, Leica M mount, 18° field, 1.5 m close focus, and 10-blade aperture.
-- SCHOTT datasheets for N-BAK4, N-BK7, F5, LF5, and N-SF8 — catalog comparison for the e-line and d-line glass values.
+- SCHOTT datasheets for N-BAK4, N-BK7, F5, and LF5, and HOYA catalog data for FD8 — catalog comparison for the e-line and d-line glass values.

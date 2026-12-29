@@ -62,3 +62,27 @@ Patent: US 4,189,212, Example 8 / Claim 20.
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-24 — L8 glass label
+
+- Printed pair: 1.79504 / 28.4 (traced as d line). New label row: LAF9 (SCHOTT, discontinued), 1.79504 / 28.39, Δnd 0.00000, Δνd −0.01.
+- The previous label's row, J-LAFH3 (HIKARI), has the same nd but Δνd +0.29. PgF changes from 0.6065 to 0.6019.
+- Axial colour at infinity: the g-line focus moves by +0.03 mm at the wide end and +0.06 to +0.07 mm at the tele end; F moves by +0.02 and up to +0.06 mm, C by −0.01 and up to −0.03 mm.
+- Plot check: Figure 17 (PDF p. 14) draws axial aberration for one line only, but its lateral-colour column draws the g line. Exact chief rays through the modelled stop at the authored image plane give, for g minus d in mm:
+
+| Station, field | Figure 17 | Previous row | LAF9 |
+|---|---:|---:|---:|
+| 25.5 mm, 30° | +0.007 | −0.006 | −0.004 |
+| 25.5 mm, 40.3° | −0.008 | −0.032 | −0.029 |
+| 35.15 mm, 31.6° | +0.006 | −0.018 | −0.016 |
+| 48.8 mm, 23.9° | 0.000 | −0.024 | −0.022 |
+
+- LAF9 is the closer of the two at every point, by 0.001–0.003 mm, about the width of the drawn line. Neither reaches the drawn curve; the inferred stop position and the other ten catalog curves also enter this comparison. The production supplier stays open.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US4189212.pdf`, Example 8, PDF page 22.
+- The source tabulates all three infinity states. The focal lengths match (25.5 / 35.15 / 48.805 mm).
+- The zoom gap after S21 matches the print at every station.
+- The gap after S8 is the printed spacing less a constant 0.100 mm.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

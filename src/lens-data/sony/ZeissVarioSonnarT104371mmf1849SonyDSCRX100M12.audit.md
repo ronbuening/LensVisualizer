@@ -126,3 +126,10 @@ whether a smaller opening could matter. No such boundary is documented.
 Wide-open exact traces at +0 mm from vertex after S4 give peak sampled axial / all-field radii of 6.62 / 7.92
 mm. Illustrative circular limits of 6.82 / 7.15 mm reject at most 12.1% / 7.6% of otherwise passing off-axis
 cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20130314585A1.pdf`, Example 3, PDF page 22.
+- The source tabulates all three infinity states. The focal lengths match (11.007 / 19.615 / 35.426 mm).
+- The zoom gaps after S4, the stop, S13A and S15A match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

@@ -45,6 +45,10 @@ describe("lensSummaries parity with lensCatalog", () => {
       expect(summary.maker).toBe(data.maker);
       expect(summary.specs).toEqual(data.catalog.specs);
       expect(summary.focalLengthMarketing).toEqual(data.catalog.focalLengthMm?.marketing);
+      /* The design focal length stands in only where there is no marketed one. */
+      expect(summary.focalLengthDesign).toEqual(
+        data.catalog.focalLengthMm?.marketing === undefined ? data.catalog.focalLengthMm?.design : undefined,
+      );
       expect(summary.apertureMarketing).toBe(data.catalog.fNumber?.marketing);
       expect(summary.apertureDesign).toBe(data.catalog.fNumber?.design);
       expect(summary.nominalFno).toEqual(

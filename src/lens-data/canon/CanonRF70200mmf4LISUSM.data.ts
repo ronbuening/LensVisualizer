@@ -359,9 +359,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 72.27, nominalFNumber: 4.08, label: "Wide" },
-      { focalLengthMm: 135.02, nominalFNumber: 4.08 },
-      { focalLengthMm: 193.89, nominalFNumber: 4.12, label: "Tele" },
+      { focalLengthMm: 72.27, nominalFNumber: 4.08, published: true, label: "Wide" },
+      { focalLengthMm: 135.02, nominalFNumber: 4.08, published: true },
+      { focalLengthMm: 193.89, nominalFNumber: 4.12, published: true, label: "Tele" },
     ],
     step: 0.004,
   },
@@ -433,6 +433,8 @@ const LENS_DATA = {
   },
 
   aperture: { fStops: [4, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32, blades: 9 },
+
+  sensorStack: { source: "air", note: "The source table lists no cover glass or filter behind the last lens surface." },
 
   groups: [
     { text: "L1", fromSurface: "1", toSurface: "5" },

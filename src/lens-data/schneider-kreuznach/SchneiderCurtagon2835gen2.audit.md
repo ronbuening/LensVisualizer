@@ -32,3 +32,11 @@ Direct local-site review against US3318653 p. 1 found the front element visibly 
 The exact trace retains all 21 sampled axial pupil rays and chief rays at 18.75° and 31.25°. At those off-axis angles, sampled pupil transmission changes from 19/21 and 12/21 to 16/21 and 8/21; this is documented peripheral vignetting, not a claim of uniform field illumination. Positive edge thickness, shared-gap clearance, zero render trimming, and the image-circle audit pass. Rear rims are retained because apparent enlargement in the drawing follows leaders.
 
 Named the five code-only catalog proxies to match the inspector; all six elements remain spectrally covered, spherical singlets with consistent shape/power and dispersion tags. The fixed prime has no modeled focus or zoom travel; the caption now distinguishes its production focusing range from the single patent state.
+
+## 2026-12-24 — L2 glass label
+
+Printed pair 1.7018 / 41.14 (d-line). L2 is now labelled BASF52, a discontinued Schott glass at 1.70181 / 41.01: Δnd +0.00001, Δνd −0.13. The BASF7 row
+used before missed by −0.00026 / +0.01. BASF52 fits the index and is slightly further off in Abbe number.
+
+The colour hardly moves: paraxial C +0.083 → +0.087, F −0.101 → −0.105, g −0.090 → −0.096 mm from the d focus. The patent's sole figure is the lens section,
+so there is no aberration plot to compare.

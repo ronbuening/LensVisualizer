@@ -149,3 +149,10 @@ All 16 source media match Table 1 at the explicitly defined d-line (587.6 nm): 1
 | L3R4 | 1.518230 / 58.9 | J-K3 |
 
 All selected curves are qualified spectral proxies; source coordinates and any source θgF remain authoritative. No tolerance was relaxed. Focused surface, image-circle and aperture audits pass on this absolute-path candidate; current-label resolver and `assertCatalogConsistent()` pass. Native SVG geometry at nine focus/zoom states has no hidden rim trim; the rendered outlines were inspected. Shared dispersion/partial-dispersion suites passed 2 files / 93 tests for this wave. Full gates and commit integration are performed by the coordinator.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US5734508.pdf`, Working Example 1, PDF page 31.
+- The source tabulates all three infinity states. The focal lengths match (24.7 / 50 / 116.5 mm).
+- The zoom gaps after S16, S26, S31 and S38 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

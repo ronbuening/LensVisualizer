@@ -272,8 +272,16 @@ const LENS_DATA = {
       glass: "N-BK7",
       gapAfterMm: 1.02158,
       source: "KR 10-1825708 B1, Example 1 Tables 1–2 surfaces S19–S20 (infinity-row D4)",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent calls OF an optical filter and notes that the system can also be used without it (¶0075). It stands 1.022 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Patent functional-group and cemented-pair annotations ── */
   groups: [

@@ -329,6 +329,11 @@ const LENS_DATA = {
       "d": 36.13549900068518
     }
   ],
+  "sensorStack": {
+    "source": "none",
+    "note": "The source describes a film system with no sensor glass at the image plane.",
+    "comparisonAir": true,
+  },
   "focus": {
     "closeFocusM": 1000000,
     "description": "Fixed focus. The production lens has no focusing ring and is set near 4 ft (1.2192 m). The patent prints only the infinity state, which is shown here; the approximately 0.05 mm back-focus difference to the production setting is not modeled."

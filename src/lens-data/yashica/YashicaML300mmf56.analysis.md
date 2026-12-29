@@ -102,12 +102,14 @@ focal length. [1]
 
 ### L2 — Biconcave Negative, rear member of D1
 
-**nd = 1.75690, νd = 31.8. Glass: 757318 - E-LAF11 catalog equivalent (production supplier unspecified). f = -180.725674 mm.**
+**nd = 1.75690, νd = 31.8. Glass: NBFD9 catalog equivalent (HOYA; production supplier unspecified). f = -180.725674 mm.**
 
 L2 is cemented directly to L1. Its substantially lower Abbe number provides the dispersive contrast within the front
 pair, while its negative standalone power reduces the net power of D1. The patent also constrains the magnitude of the
 shared cemented-interface radius through `|r2| > 0.48 f`, tying this pair's geometry to the intended compact correction.
-No separate cement layer is present in the model; surface 2 changes directly into the L2 medium. [1]
+No separate cement layer is present in the model; surface 2 changes directly into the L2 medium. The discontinued HOYA
+glass NBFD9 has the same coordinates (1.75690 / 31.80) and supplies the dispersion curve; this does not identify the
+production supplier. [1]
 
 ### L3 — Positive Meniscus
 
@@ -160,7 +162,7 @@ catalogs, but coordinate agreement is not evidence of historical supplier identi
 | Elements | nd | νd | Stored glass annotation | Status |
 |---|---:|---:|---|---|
 | L1, L3 | 1.48749 | 70.4 | `487704 - FK5 class (vendor unresolved)` | Coordinate class |
-| L2 | 1.75690 | 31.8 | `757318 - E-LAF11 catalog equivalent (production supplier unspecified)` | Qualified dispersion proxy |
+| L2 | 1.75690 | 31.8 | `NBFD9 catalog equivalent (HOYA; production supplier unspecified)` | Qualified dispersion proxy |
 | L4 | 1.81600 | 46.8 | `816468 - S-LAH59 catalog equivalent (production supplier unspecified)` | Qualified dispersion proxy |
 | L5 | 1.59340 | 34.8 | `593348 - FF5-class catalog proxy (production supplier unspecified; patent theta_gF=0.589)` | Qualified dispersion proxy |
 | L6 | 1.78800 | 47.5 | `788475 - lanthanum glass class (vendor unresolved)` | Coordinate class |
@@ -170,7 +172,7 @@ dispersion ratio. It explicitly discusses avoiding costly fluorite or unusually 
 available source data therefore supports discussion of dispersion balancing within the cemented groups, but it does not
 support an ED, fluorite, APO, or anomalous-dispersion product classification. [1]
 
-E-LAF11, S-LAH59, and FF5 supply coordinate-compatible runtime dispersion curves without identifying the production
+NBFD9, S-LAH59, and FF5 supply coordinate-compatible runtime dispersion curves without identifying the production
 supplier. No `nC`, `nF`, `ng`, or `dPgF` values are authored into the patent prescription. Runtime catalog evaluation
 keeps the patent coordinates authoritative while making the proxy status explicit rather than turning a close curve
 match into an unsupported historical-material claim.

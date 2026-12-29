@@ -74,3 +74,13 @@ quotes none of these rims and is unchanged.
 - `catalog.fNumber.design` set to 5.6: US 3,376,091, PDF p. 3, col. 3, ll. 10–15: "Table I and Table II, each of
   these tables defining an objective system having an aperture ratio of 1:5.6". The stop's `nominalFNumber` 5.6
   matches it.
+
+## 2026-12-24 — L5, L7 and L8 glass labels
+
+- L5, printed 1.56883 / 56.0 (d-line): now N-BAK4 at 1.56883 / 55.98 (Δnd 0.00000, Δνd −0.02). The S-BAL14 row used before missed by 0.00000 / +0.36.
+- L7, printed 1.70181 / 41.1: now BASF52, a discontinued Schott glass at 1.70181 / 41.01 (Δnd 0.00000, Δνd −0.09). The BAFD7 row used before missed by
+  −0.00027 / +0.05.
+- L8, printed 1.52015 / 63.6: now BK8, a discontinued Schott glass at 1.52015 / 63.69 (Δnd 0.00000, Δνd +0.09). The BK7G18 row used before missed by
+  −0.00040 / −0.02.
+- Paraxial colour from the d focus moves from C +0.150, F −0.212, g −0.241 mm to C +0.131, F −0.192, g −0.225 mm. The sole figure of US 3,376,091 is the
+  lens section, so there is no aberration plot to compare.

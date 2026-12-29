@@ -133,7 +133,7 @@ const LENS_DATA = {
       nd: 1.64831,
       vd: 33.8,
       focalLengthMm: -15.82,
-      glass: "Ohara S-TIM22 / Schott N-SF2 equiv. (nd=1.64769 / νd=33.82; Δnd=+0.001, Δνd=−0.02)",
+      glass: "SF12 (SUMITA catalog equivalent; production supplier unspecified)",
       apd: false,
       role: "Negative sub-element of L3; concave front surface faces the stop for spherical aberration correction with minimal off-axis aberration generation",
       cemented: "D2",
@@ -185,6 +185,11 @@ const LENS_DATA = {
     { label: "9", R: -9.1485, d: 1.6513, sd: 6.5, medium: 6 }, // L4 front — concave; limited by cross-gap
     { label: "10", R: -20.4741, sd: 8.5 }, // L4 rear → image (BFD, variable)
   ],
+  sensorStack: {
+    source: "none",
+    note: "This fixed lens forms its image on film. The prescription has no sensor stack.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: {

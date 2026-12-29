@@ -79,3 +79,10 @@ The patent names no spectral line for its index and Abbe columns, and the 2026-1
 | L24 | 1.58144 / 40.8 | S-TIL25 | -0.000001 | -0.052 |
 | L31 | 1.63854 / 55.4 | S-BSM18 | -0.000001 | -0.020 |
 | L32 | 1.66672 / 48.3 | S-BAH11 | -0.000002 | +0.025 |
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US5899585.pdf`, Numerical Example 1, PDF page 9.
+- The source tabulates all three infinity states. The focal lengths match (28.98 / 50 / 77.08 mm).
+- The zoom gaps after S8 and S17 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

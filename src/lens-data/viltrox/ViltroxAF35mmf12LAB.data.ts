@@ -447,9 +447,17 @@ const LENS_DATA = {
       "glass": "H-K9L (CDGM)",
       "gapAfterMm": 0.5,
       "sd": 23,
-      "source": "CN 115826211 A/B, Example 2 Table 4, surfaces 27–28"
+      "source": "CN 115826211 A/B, Example 2 Table 4, surfaces 27–28",
+      "identity": {
+        "role": "opticalFilter",
+        "owner": "camera",
+        "basis": "inferred",
+        "evidence":
+          "The patent's table lists a parallel glass plate GL, which these makers' other patents describe as a filter. It stands 0.5 mm ahead of the image, inside the camera body.",
+      },
     }
   ],
+  "sensorStack": { "source": "assembly", "plates": 1 },
   "gaps": {
     "7": {
       "label": "D1",

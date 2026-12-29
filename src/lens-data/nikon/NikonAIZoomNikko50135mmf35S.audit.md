@@ -47,3 +47,11 @@ Patent: US 4,497,547, Example 1
 - All 16 nd/νd pairs match the source. No per-material partial dispersion or C/F/g line-index table is supplied. All 16 currently selected curves remain coordinate-compatible and unchanged. Qualified each as a catalog spectral proxy with production supplier unspecified; coordinate agreement does not prove historical glass or melt identity. Public prose no longer attributes catalog differences solely to rounding or treats catalog matches as production identities.
 - Source R/d, media, stop convention, zoom/focus controls, source back focus and tolerances are unchanged. Surface and image-circle audits pass; all three nominal apertures pass. Field audit: two stations ≥99%, one 90–99%, none unsolved/below 90%. Actual SVG outlines were inspected at all nine zoom/focus combinations 0/.5/1: finite paths and zero hidden renderer trim. Dense cut probe: 21×21 states/grid 41/0.5° fields, 6,469,344 rays; S7 reach 11.8047 < 12.013208−0.05, S26 reach 12.9335 < 13.163666−0.05; zero clipped/margin failures.
 - Focused shared dispersion/glass consistency tests: 2 files/93 tests passed. Candidate AST scan: 3 data files/197 object literals, zero duplicate keys or parse errors. A dedicated pair/curve comparison verified all 43 source pairs, unchanged curve selections and channels, and source-prescription/control invariants across this triad.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US4497547.pdf`, Embodiment 1, PDF page 11.
+- The source tabulates all three infinity states. The focal lengths match (51.35 / 90 / 131.5 mm).
+- The zoom gaps after S5 and S11 match the print at every station.
+- The gap after S14 is the printed spacing less a constant 1.000 mm.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

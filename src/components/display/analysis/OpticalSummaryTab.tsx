@@ -122,7 +122,11 @@ export default function OpticalSummaryTab({
           <AnalysisMetricRow
             label={msg("summary.state.rearPlates")}
             value={`${summary.rearPlateCount} · ${formatMm(summary.rearPlateThicknessMm, 2)}`}
-            note={msg("summary.state.rearPlatesNote")}
+            note={
+              summary.simulatedSensorStack
+                ? msg("summary.state.rearPlatesSimulated")
+                : msg("summary.state.rearPlatesNote")
+            }
             t={t}
           />
         ) : null}

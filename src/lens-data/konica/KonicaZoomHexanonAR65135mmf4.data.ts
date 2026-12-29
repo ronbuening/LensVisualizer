@@ -128,7 +128,7 @@ const LENS_DATA = {
       vd: 49.8,
       indexReference: "d",
       focalLengthMm: -29.916223860604237,
-      glass: "TAC4 catalog-equivalent coefficient proxy (patent 735498; production supplier unspecified)",
+      glass: "NBF3 catalog-equivalent coefficient proxy (HOYA; production supplier unspecified)",
       apd: false,
       role: "Negative member of the cemented pair within functional group G2.",
       diagramLabel: "L4",
@@ -301,6 +301,11 @@ const LENS_DATA = {
       { focalLengthMm: 135.09, label: "Tele", published: true, publishedFocus: [1] },
     ],
     apertureModel: "fixed-iris",
+  },
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
   },
 
   focus: {

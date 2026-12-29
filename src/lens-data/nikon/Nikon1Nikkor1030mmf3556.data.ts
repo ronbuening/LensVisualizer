@@ -256,11 +256,15 @@ const LENS_DATA = {
   zoom: {
     // (moved from nominalFno) Endpoint values are the marketed maximum apertures; the middle value follows the patent design state.
     stations: [
-      { focalLengthMm: 10.3, nominalFNumber: 3.5, label: "10 mm" },
-      { focalLengthMm: 17.3, nominalFNumber: 4.35 },
-      { focalLengthMm: 29.1, nominalFNumber: 5.6, label: "30 mm" },
+      { focalLengthMm: 10.3, nominalFNumber: 3.5, published: true, label: "10 mm" },
+      { focalLengthMm: 17.3, nominalFNumber: 4.35, published: true },
+      { focalLengthMm: 29.1, nominalFNumber: 5.6, published: true, label: "30 mm" },
     ],
     step: 0.004,
+  },
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The final air gap ends within 0.001 mm of paraxial focus across the modeled zoom stations.",
   },
 
   focus: { closeFocusM: 0.2, description: "Inner focus by image-ward translation of the L21+L22 cemented doublet." },

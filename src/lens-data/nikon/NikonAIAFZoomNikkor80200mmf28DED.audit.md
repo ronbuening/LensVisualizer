@@ -40,3 +40,10 @@ Patent: US 5,579,171 A, Example 3 / Figure 3.
 - Public source figure and curve-count wording are synchronized. Focused surface/image-circle/aperture/field checks and actual nine-state SVG review are recorded with this batch; finite paths, zero hidden trim. Source R/d, stop, endpoint/interpolation/focus controls and all tolerances remain unchanged. Dense inferred-cut sweep results follow below.
 
 - Dense independent inferred-cut probe: 21 zoom × 21 focus states, grid 41, 0.5° field steps, 4,450,677 beam rays. S26 cap 13.069140 mm, margin 0.05 mm, maximum refined reach 12.9794 mm at zoom 0.6 / focus 0 / field 6.492°. Zero clipped, within-margin, or unlaunchable rays/fields.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US5579171.pdf`, Example 3, PDF page 15.
+- The source tabulates both infinity states. The focal lengths match (80.94 / 196 mm).
+- The zoom gaps after S5, S13, S18 and S28 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

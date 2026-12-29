@@ -43,7 +43,7 @@ Negative meniscus convex to the object at the front of the moving rear group. Co
 
 ### L4 — Biconvex Positive
 
-nd = 1.77551, νd = 37.90. Glass: Unmatched (no catalog row at these coordinates). f = +37.62 mm in air.
+nd = 1.77551, νd = 37.90. Glass: LAF13 (SCHOTT catalog equivalent; discontinued). f = +37.62 mm in air.
 
 Thick biconvex positive element directly ahead of the stop, nearly flat at the rear; condition (6) (|r7/r8| = 0.22) balances coma against astigmatism.
 
@@ -73,7 +73,7 @@ Final biconvex positive element with a nearly flat front face, 0.117 mm behind L
 
 ## Glass Identification and Selection
 
-Table 2 heads its columns Nd and νd. Four pairs match catalog glasses, named as catalog equivalents rather than production identifications: L2 OHARA NSL7, L3 HOYA BSC7, L5 Hikari LAK011 and L6 OHARA S-TIH6. L1 takes HOYA LAFL4 as its nearest catalog row for dispersion (0.002 higher in nd, νd within 0.05). L4, L7 and L8 have no row within 0.25 in νd and stay Unmatched, so their dispersion beyond νd is approximate.
+Table 2 heads its columns Nd and νd. Five pairs match catalog glasses, named as catalog equivalents rather than production identifications: L2 OHARA NSL7, L3 HOYA BSC7, L4 the discontinued SCHOTT LAF13, L5 Hikari LAK011 and L6 OHARA S-TIH6. L1 takes HOYA LAFL4 as its nearest catalog row for dispersion (0.002 higher in nd, νd within 0.05). L7 and L8 have no row within 0.25 in νd and stay Unmatched, so their dispersion beyond νd is approximate.
 
 ## Focus Mechanism
 

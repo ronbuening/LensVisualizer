@@ -34,7 +34,7 @@ L1 is the entire negative front component I. The patent describes it as a menisc
 
 ### L2 — Biconvex Positive
 
-*nd* = 1.70180, νd = 41.14. Glass: BASF7 — 702411 coordinate; compatible spectral proxy (supplier unconfirmed). *f* = +29.27 mm.
+*nd* = 1.70180, νd = 41.14. Glass: BASF52 — coordinate-compatible spectral proxy (supplier unconfirmed). *f* = +29.27 mm.
 
 L2 is the first positive lens of rear component II and the strongest positive singlet by isolated power in the modeled prescription. The patent identifies it as biconvex and places it immediately after the large front-to-rear-component separation. [1, p. 2] Its focal length here is the standalone element value in air, not the effective contribution of L2 inside the full rear group.
 
@@ -69,7 +69,7 @@ The patent supplies only d-line refractive index and Abbe number for each elemen
 | Element | Patent *nd* | Patent νd | Authored glass label | Catalog interpretation |
 | --- | ---: | ---: | --- | --- |
 | L1 | 1.46450 | 65.79 | FK3 — 464658 coordinate; compatible spectral proxy (supplier unconfirmed) | Exact/near-exact FK3-class coordinates occur in authoritative catalog material; supplier unproven. |
-| L2 | 1.70180 | 41.14 | BASF7 — 702411 coordinate; compatible spectral proxy (supplier unconfirmed) | Several current vendor families cluster near the patent coordinate; no unique supplier follows from *nd*/νd. |
+| L2 | 1.70180 | 41.14 | BASF52 — coordinate-compatible spectral proxy (supplier unconfirmed) | The discontinued SCHOTT BASF52 (nd 1.70181 / νd 41.01) supplies the compatible runtime curve; the historical supplier remains unconfirmed. |
 | L3 | 1.61720 | 54.04 | K-SSK1 — 617540 coordinate; compatible spectral proxy (supplier unconfirmed) | SUMITA K-SSK1 supplies the compatible runtime curve; the historical supplier remains unconfirmed. |
 | L4 | 1.78470 | 26.10 | SF56A — 785261 coordinate; compatible spectral proxy (supplier unconfirmed) | SCHOTT SF56A supplies the compatible runtime curve, but the patent does not name SCHOTT. |
 | L5 | 1.58900 | 48.64 | BAFN6 spectral proxy (supplier unconfirmed) | SCHOTT BAFN6 (nd 1.58900 / νd 48.45) supplies a compatible spectral proxy; historical supplier remains unresolved. |
