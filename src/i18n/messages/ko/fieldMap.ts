@@ -2,6 +2,11 @@ import type { TranslationOf } from "../../types.js";
 import type { fieldMap as source } from "../en/fieldMap.js";
 
 export const fieldMap = {
+  "fieldMap.photo": "사진",
+  "fieldMap.sensor": "센서",
+  "fieldMap.orientation": "지도 방향",
+  "fieldMap.photoNote": "정방향 사진은 센서에 투영된 상의 상하좌우가 반전된 모습입니다.",
+  "fieldMap.mapHelp": "반경 방향의 MTF를 보간합니다. 빗금 영역에는 사용할 수 있는 샘플이 없습니다.",
   "fieldMap.title": "화면 맵",
   "fieldMap.help":
     "각 지표는 해당 탭의 곡선을 광축 둘레로 회전시켜 화면 크기에 맞게 잘라낸 것입니다. 고리 모양의 선은 첫 번째 지표가 딱 떨어지는 값이 되는 위치를, 색은 두 번째 지표를 연속된 농담이나 딱 떨어지는 값 사이의 띠로 나타냅니다. “세밀도”는 선과 띠의 간격을, “배색”과 “범위”는 사용할 색과, 이 렌즈의 값에 그 색을 얼마나 쓸지를 정합니다. 빗금 친 부분에는 샘플이 없습니다.",

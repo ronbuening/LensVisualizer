@@ -89,9 +89,13 @@ export function validateSourceErrata(
       return;
     }
     /* An asphere term left out is zero, as ingest reads it, so an erratum may apply 0 to a term the file omits. */
-    const carried = isCoefficient
+    let carried = isCoefficient
       ? (data.asph?.[entry.surface]?.[entry.field] ?? 0)
       : data.surfaces.find((surface: UntrustedLensData) => surface?.label === entry.surface)?.[entry.field];
+    // A simulated stack changes the final air gap. The erratum applies to the original spacing.
+    if (entry.field === "d" && entry.surface === data.surfaces.at(-1)?.label) {
+      carried = data.sensorStackSimulation?.sourceLastGapMm ?? carried;
+    }
     // A mounted converter replaces the host's last gap with the junction gap; the bare host still checks that value.
     const converterFirst = data.attachedTeleconverter?.firstSurfaceLabel;
     const junction =

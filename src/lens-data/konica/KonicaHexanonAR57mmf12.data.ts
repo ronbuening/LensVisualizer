@@ -262,6 +262,11 @@ const LENS_DATA = {
       "sd": 17.96
     }
   ],
+  "sensorStack": {
+    "source": "none",
+    "note": "The source describes a film system with no sensor glass at the image plane.",
+    "comparisonAir": true,
+  },
   "focus": {
     "closeFocusM": 0.45,
     "description": "The patent prints the infinity state only, so the geometry is static and no focus motion is modeled. The 0.45 m close-focus distance is the production lens's published figure, not a patent state. The image plane is the paraxial back focus of the scaled prescription, 34.02 mm behind the last surface, since the patent prints none. Semi-diameters are inferred from the patent figure; the stop position between L3 and L4 is inferred and its radius follows from F/1.2."

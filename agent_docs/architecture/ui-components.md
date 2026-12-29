@@ -14,10 +14,16 @@ covered by [`viewer-and-diagram.md`](viewer-and-diagram.md).
 
 - `src/components/search/CatalogSearchBox.tsx` navigates an exact lens-name/patent/author hit straight to its page and
   sends every other query to `/search?q=`. The homepage mounts it below the hero; `PageNavBar` and the viewer's
-  `BreadcrumbBar` provide a persistent Search link on every other route.
+  `BreadcrumbBar` provide a persistent Search link on every other route. `/search` focuses the box when it opens
+  without a query. The homepage suggestions stay a list of links: the arrow keys move focus through them and back to
+  the box, and a typed character returns there.
 - `SidebarLayout` is a sticky column on wide viewports (>= 1200 px) and stacks above the content on narrow ones; the
   stacked layout is the SSR/first-render default so crawlers see the links.
 - Maker, mount, format, and teleconverter indexes use `LinkListSidebar` for in-page jumps to their displayed entries.
+- `LensSelector` moves focus into its open panel and takes arrow keys, Enter and Escape there. Given a `filter` it puts
+  a filter box above the list, matched with the catalog search's lens-name rules (`src/utils/catalog/searchText.ts`, which
+  stays free of the search index so the control does not load it); given `recent` it adds a toggle that lists those
+  keys. The viewer's lens pickers pass both.
 - `DropdownPanel` (used by `LensSelector`) and `HelpTooltipButton` render through portals with viewport positioning and
   Escape handling; reuse them instead of adding inline dropdowns. `HelpTooltipButton` opens on mouse hover only (pointer
   events), so a tap's compatibility `mouseenter` cannot open it before the tap's click toggles it.
@@ -57,7 +63,9 @@ Simulation). It is offered for a lens whose source lists rear plates or that has
 what is on screen: `SENSOR: SOURCE`, the simulated thickness, a request to choose, or a warning when a choice cannot be
 honoured. The panel shows thickness, layers, the basis of the numbers, assumptions, sources and the focus shift, and
 returns to the source in one click. Waiting for a mount or for a glass is not an error and is not shown as one. Profile
-names, evidence and sources are English data and carry `lang`.
+names, evidence and sources are English data and carry `lang`. Both mount and glass choices use `LensSelector`.
+The glass list filters by name or thickness and labels adapted bodies. `DropdownPanel` tracks a nested selector's
+portal so choosing a row or pressing Escape in the list leaves the surrounding dialog open.
 
 Patent-positions mode is the SLIDERS / PATENT POSITIONS group drawn by `PositionModeToggle` in `BreadcrumbBar`, ahead
 of the search link and theme toggles. Below the wide breakpoint it collapses to one PATENT on/off button so the
@@ -117,6 +125,27 @@ To add a tab, follow the five registration points in `agent_docs/adding_an_analy
 thin container over the section components and data hooks in `src/components/display/analysis/aberrations/`; the
 every tab except MTF reads its results through `useAnalysisJob`, which runs the accessor in the panel's analysis worker
 and falls back to the main thread when no worker is available.
+
+With shift or tilt, the MTF chart shows signed sensor heights along the frame's longer side and marks the
+optical axis where it crosses the frame. The frequency overview compares top, center and bottom. The MTF
+tab's own field map of a shifted lens offers a Shift direction choice, along the short side (the default) or
+the long side; the choice is tab state like the map switch itself, not a preference or link field.
+
+A tilted chart or a map is withdrawn while its replacement is calculated. `mtf/HeldHeight.tsx` keeps the
+header, the status note, the chart and the details at their last finished height until the new result is in,
+the progress row keeps its place between calculations, and the status note states unconverged counts only
+for a finished result. Wrap any new block that appears with the result the same way. Tilt restricts MTF to geometric curves,
+hides the diffraction-limit overlay and adds a Subject plane selector alongside the focus control. The
+sensor-parallel default and the optional Scheimpflug prediction share one focus across the frame. The header
+names a Scheimpflug plane by its angle to the sensor and its hinge distance J = f / sin(tilt)
+(`mtfTargetLabel`). Preferences and shared links retain the selection when tilt returns to zero. The signed
+chart shades heights past the plane's infinity, and the field summary counts them as "no subject". When the
+plane is imaged on less than 10% of the sensor height, the chart zooms to that interval automatically. Show
+full sensor restores the whole frame. With zero tilt the single-lens Field map control pairs
+sagittal and tangential MTF at one frequency with an optional comparison aperture. Both it and the separate
+Field Map tab use `FieldMapSvg` to clip the radial profiles to the declared rectangle. Photo orientation
+rotates the projected sensor image by 180° and Sensor orientation matches the signed chart. Switching
+orientation or frequency reuses the same worker result.
 
 `MtfTab` renders one lens's `useMtfTabModel` through the section components in `mtf/MtfSections.tsx`; the comparison
 workspace renders two models through the same sections. `MtfChart` and the two-lens `MtfComparisonChart` build their

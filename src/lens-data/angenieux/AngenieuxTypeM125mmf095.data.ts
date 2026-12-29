@@ -280,6 +280,11 @@ const lens = {
       "sd": 9.025
     }
   ],
+  "sensorStack": {
+    "source": "none",
+    "note": "This early motion-picture prescription specifies no digital sensor or filter stack.",
+    "comparisonAir": true,
+  },
   "focus": {
     "closeFocusM": 1000000000000000,
     "description": "Infinity prescription only. The production lens focuses by helicoid to about 0.45 m, but the patent prints no focusing movement, so focus travel is not modeled. The last gap is the printed back focal length, 14 mm at this scale."

@@ -2,6 +2,43 @@ import type { Message } from "../../types.js";
 
 /** The MTF tab: controls, chart, tables, focus details and export buttons. */
 export const mtf = {
+  "mtf.sensor": "Sensor height",
+  "mtf.axis.sensor": "Sensor height (mm)",
+  "mtf.overSensor": "Simulated MTF versus sensor height",
+  "mtf.axisMark": "Lens axis",
+  "mtf.centerline":
+    "Shift {shift} mm · Movement along the sensor's long side: top (−) through center (0) to bottom (+).",
+  "mtf.top": "Top",
+  "mtf.bottom": "Bottom",
+  "mtf.radius": "Axis distance (mm)",
+  "mtf.table.bySensor": "MTF by sensor height, sagittal / tangential — {values}",
+  "mtf.tilt": "Tilt supports geometric MTF only. Set tilt to 0° for diffraction and field maps.",
+  "mtf.target.label": "Subject plane",
+  "mtf.target.parallel": "Sensor-parallel",
+  "mtf.target.scheimpflug": "Scheimpflug-aligned",
+  "mtf.target.help":
+    "Sensor-parallel measures a flat subject facing the camera, so tilt leaves only a band of it in focus. Scheimpflug-aligned measures the tilted plane the lens focuses on, which pivots about a hinge line J = f / sin(tilt) from the lens. Both pass through the focused point on the lens axis and use one sensor position for the whole frame.",
+  "mtf.target.header": "Tilt {tilt}° · {target}",
+  "mtf.target.facing": "Subject plane {distance} in front of the sensor",
+  "mtf.target.alongAxis": "Plane of focus parallel to the lens axis · Hinge distance J {hinge}",
+  "mtf.target.inclined": "Plane of focus {angle}° from the sensor plane · Hinge distance J {hinge}",
+  "mtf.target.coincide": "At zero tilt the two subject planes are the same.",
+  "mtf.target.unreachable":
+    "Past the point where the plane of focus reaches infinity. No subject exists there, so no MTF is drawn.",
+  "mtf.target.virtual": "Past infinity: no subject",
+  "mtf.target.span": "The plane of focus is imaged from {min} to {max} mm.",
+  "mtf.target.full": "Show full sensor",
+  "mtf.target.fit": "Zoom to this range",
+  "mtf.target.none":
+    "The whole frame looks past the point where the plane of focus reaches infinity, so there is no subject to measure. Focus closer, change tilt or shift, or choose Sensor-parallel.",
+  "mtf.target.partial": "partially converged",
+  "mtf.target.verified":
+    "Each curve stops at the last sensor height where that frequency is verified. Higher frequencies may stop sooner.",
+  "mtf.target.undefined": "No plane of focus could be predicted here. Try Sensor-parallel.",
+  "mtf.physicalFocus":
+    "All fields share one focus plane. The signed chart runs from the top to the bottom of the sensor. Maps sample radii from the lens axis to the farthest frame corner.",
+  "mtf.extent":
+    "The modeled field ends at {edge} mm from the lens axis. The frame extends to {corner} mm along this scan.",
   "mtf.title": "Simulated MTF",
   "mtf.disclaimer":
     "Prescription estimate, not manufacturer MTF. Modeled rear cover/filter plates are included; any omitted sensor optics can substantially change these curves.",
@@ -16,6 +53,9 @@ export const mtf = {
   "mtf.notEstablished": "Not established",
   /* The aperture on screen, beside a comparison at another one. */
   "mtf.mainAperture": "Main aperture",
+  "mtf.mapShift.label": "Shift direction",
+  "mtf.mapShift.short": "Along short side",
+  "mtf.mapShift.long": "Along long side",
   "mtf.mainAt": "f/{fNumber} (main)",
   /* Outcome at one image height. Also set after a number, as in "3 converged". */
   "mtf.status.converged": "converged",
@@ -25,6 +65,7 @@ export const mtf = {
   "mtf.status.withheld": "withheld",
   "mtf.status.error": "error",
   "mtf.status.outsideModel": "outside model",
+  "mtf.status.noSubject": "no subject",
   "mtf.statusCount": "{count} {status}",
   "mtf.statusPoints": "{counts} points (one sagittal/tangential pair each)",
   "mtf.statusError": "error: {error}",
@@ -306,6 +347,8 @@ export const mtf = {
   "mtf.exportPngFailed": "PNG export unavailable in this browser. Try SVG.",
   "mtf.exportStale": "Previous settings: values are updating. CSV export is disabled. Downloads are disabled.",
   "mtf.noResult": "No current MTF result.",
+  /* A button under the note that MTF needs infinity focus; it moves the focus slider there. */
+  "mtf.focusInfinity": "Focus at ∞",
   "mtf.updating": "Values are updating for the current settings.",
   "mtf.acknowledgeFirst": "Acknowledge the data warning to copy or export values.",
   /* Details under the chart. */

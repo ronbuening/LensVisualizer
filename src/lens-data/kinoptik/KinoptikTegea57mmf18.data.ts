@@ -173,6 +173,11 @@ const LENS_DATA = {
     { label: "11", R: 44.46, d: 1.13, sd: 6.4, medium: 6 },
     { label: "12", R: -44.46, d: 17.95, sd: 6.4 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This early motion-picture prescription specifies no digital sensor or filter stack.",
+    comparisonAir: true,
+  },
 
   // Manufacturer brochure specifies fixed focus; this value is an infinity sentinel.
   focus: { closeFocusM: 1e6, description: "Fixed focus; no moving groups are modeled." },

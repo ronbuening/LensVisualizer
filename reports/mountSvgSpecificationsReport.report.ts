@@ -10,7 +10,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { refreshNotice, TRACKED_REPORT_DIR, writeReport } from "./reportOutput.js";
-import { MOUNT_SPECS } from "../src/mounts/index.js";
+import { MOUNT_SPECS } from "../src/mounts/allSpecs.js";
 import type { AngleValue, ContactFeature, LengthValue, MountSpec, ValueEnvelope } from "../src/types/mount.js";
 import { buildMountSvgDoc, type MountView } from "../src/optics/mount/renderMount.js";
 import { mountSvgDocToString } from "../src/optics/mount/toSvgString.js";

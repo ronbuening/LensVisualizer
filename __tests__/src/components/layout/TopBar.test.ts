@@ -36,6 +36,7 @@ const baseProps: ComponentProps<typeof TopBar> = {
     "lens-b": "Lens Two",
     "lens-c": "Lens Three",
   },
+  recentLensKeys: [],
   configurationOptions: [],
   activeConfigurationKey: "lens-a",
   onConfigurationChange: vi.fn(),

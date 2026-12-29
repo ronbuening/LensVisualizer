@@ -8,7 +8,8 @@
  */
 
 import { runtimeView } from "../../prescription/runtimeView.js";
-import type { MtfSupport } from "../../../types/mtf.js";
+import { mtfSensorLanding, mtfSensorPlane } from "./mtfTiltPlane.js";
+import type { MtfSupport, MtfTilt } from "../../../types/mtf.js";
 import { computeCardinalElementsFromState } from "../../first-order/cardinals.js";
 import { fopenAtZoom } from "../../state/stationTables.js";
 import { isFiniteOnlyFocus } from "../../state/focusDistance.js";
@@ -152,20 +153,34 @@ export function findAxialBestFocus(
   frequencies: readonly number[],
   nearestPlaneZ = -Infinity,
   farthestPlaneZ = Infinity,
+  tilt?: MtfTilt,
 ): MtfBestFocus | null {
   const scored = frequencies.filter((f) => f > 0);
   if (!scored.length || !bundles.length || bundles.some(({ bundle }) => bundle.rays.length < 4)) return null;
   const score = (shift: number) => {
-    const reference = landingPoints(bundles[0].bundle, imagePlaneZ + shift);
+    // Sensor translation is measured along its normal. Lateral shift has no effect on axial contrast.
+    const sensor = tilt && mtfSensorPlane(tilt, 0, imagePlaneZ, shift);
+    const land = (bundle: MtfBundle) => {
+      if (!sensor) return landingPoints(bundle, imagePlaneZ + shift);
+      const points: MtfSpot[] = [];
+      for (const { trace, weight } of bundle.rays) {
+        const point = mtfSensorLanding(sensor, trace);
+        if (!point) return [];
+        points.push({ ...point, weight });
+      }
+      return points;
+    };
+    const reference = land(bundles[0].bundle);
+    if (!reference.length) return -Infinity;
     const center = bundles[0].bundle.referenceAt?.(shift) ?? centroid(reference);
     let missingLanding = false;
     const otfs = bundles.map(({ bundle, weight }, i) => {
-      const points = (i === 0 ? reference : landingPoints(bundle, imagePlaneZ + shift)).map((p) => ({
+      const points = (i === 0 ? reference : land(bundle)).map((p) => ({
         x: p.x - center.x,
         y: p.y - center.y,
         weight: p.weight,
       }));
-      if ((bundle.imageSurface || bundle.foldedGeometry) && points.length !== bundle.rays.length) missingLanding = true;
+      if (points.length !== bundle.rays.length) missingLanding = true;
       const transmitted = points.reduce((sum, p) => sum + p.weight, 0);
       return { otf: geometricOtf(points, scored, "x"), weight: weight * transmitted };
     });
@@ -180,8 +195,10 @@ export function findAxialBestFocus(
     ? foldedSearchRange(bundles, imagePlaneZ, minShift, maxShift)
     : searchRange(bundles, imagePlaneZ);
   if (!range) return null;
-  const nearest = Math.max(range.nearest, minShift);
-  const farthest = Math.min(range.farthest, maxShift);
+  const normalShift = (axial: number) =>
+    tilt ? tilt.pivotOffsetMm + (axial - tilt.pivotOffsetMm) * Math.cos((tilt.tiltDeg * Math.PI) / 180) : axial;
+  const nearest = normalShift(Math.max(range.nearest, minShift));
+  const farthest = normalShift(Math.min(range.farthest, maxShift));
   const designScore = score(0);
   // Scan the whole range first: spherical aberration can split the score into separate peaks.
   const step = (farthest - nearest) / (SCAN_SAMPLES - 1);

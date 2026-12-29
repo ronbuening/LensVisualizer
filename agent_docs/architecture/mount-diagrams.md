@@ -14,7 +14,8 @@ reference artifact. It implements the Lens Mount SVG Specification Package, sche
 | Concern | Location |
 |---|---|
 | Per-mount data (`satisfies MountSpecInput`) | `src/mounts/<mount-id>.mount.ts` |
-| Registry barrel (`MOUNT_SPECS`) | `src/mounts/index.ts` |
+| Registry (`MOUNT_SPECS`, `loadMountSpec`) | `src/mounts/index.ts` |
+| Every spec, read synchronously | `src/mounts/allSpecs.ts` (server entry, tests, reports) |
 | TypeScript contract | `src/types/mount.ts` (`MountSpec` / `MountSpecInput`) |
 | Published JSON Schema | `src/mounts/lens-mount.schema.json` |
 | Authoring guide | `src/mounts/MOUNT_SVG_SPEC.md` |
@@ -99,6 +100,13 @@ component, so the committed SVG and the on-page SVG match.
   app imports or serves them.
 - The **live** `/mounts/:id` diagrams are not served from any file: the React components render from
   `MOUNT_SPECS` at runtime and `prerender.mjs` bakes the SVG inline into the page HTML.
+- The browser fetches one spec per mount page. `src/mounts/index.ts` lists a lazy import per mount, and the
+  `/mounts/:mountId` route's `preload` calls `loadMountSpec`, so `MOUNT_SPECS[mountId]` is defined before the page
+  renders and no other spec is in memory. The server entry imports `src/mounts/allSpecs.ts`, which fills the registry
+  with every spec; tests and reports that read the whole registry import `MOUNT_SPECS` from there.
+- Browser code never imports `allSpecs.ts` or a `*.mount.ts` file statically. The spec files call authoring helpers
+  as they load, so the bundler keeps an unused import of one, and all of them would return to one chunk
+  (647 KB before the split). `__tests__/src/mounts/mountSpecLoading.test.ts` covers the browser path.
 
 ## Adding a mount
 
@@ -106,7 +114,7 @@ component, so the committed SVG and the on-page SVG match.
    `lensTaxonomy.ts`) — see `src/mounts/MOUNT_SVG_SPEC.md` and copy an existing file.
 2. Source every numeric dimension (value envelope + archived citation); use `photo_scaled`/`unknownV`
    for what you can't confirm rather than guessing, and record gaps in `openQuestions`.
-3. Register it in `src/mounts/index.ts`.
+3. Register it in `src/mounts/index.ts`: one line in `LOADERS`, keyed by the file's `mountId`.
 4. `npm run typecheck && npm run test` (the cross-mount suite validates every spec, including the
    mirror gate), then `npm run generate:mount-svgs` and `npm run reports:diff` to preview the artifacts; `main`
    commits them after merge.

@@ -413,6 +413,10 @@ const LENS_DATA = {
       },
     },
   ],
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The last gap includes the air-equivalent thickness of the infrared filter. The source view omits its aberrations.",
+  },
 
   // Camera FV-5 device metadata reports 0.10 m for the Galaxy S9 rear main camera; Samsung primary
   // product specifications located for this job do not publish MFD. This metadata does not define focus travel.

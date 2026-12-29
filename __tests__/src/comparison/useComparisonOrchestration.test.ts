@@ -17,6 +17,8 @@ import type { LensState } from "../../../src/types/state.js";
 
 const useComparisonModeMock = vi.fn();
 const useStickySlidersMock = vi.fn();
+/* Returns nothing unless a test asks for a suggestion, so pane B falls back to the positional rule. */
+const suggestComparisonPartnerMock = vi.fn();
 const sharedMtfValue = `1.${btoa('{ "d": false, "m": "geometric" }').replace(/=+$/, "")}`;
 const navigationQueries = [
   { label: "absent", search: "?focus=0.5", suffix: "" },
@@ -34,6 +36,10 @@ vi.mock("../../../src/comparison/useStickySliders.js", () => ({
   default: (...args: unknown[]) => useStickySlidersMock(...args),
 }));
 
+vi.mock("../../../src/utils/catalog/comparisonPartner.js", () => ({
+  suggestComparisonPartner: (...args: unknown[]) => suggestComparisonPartnerMock(...args),
+}));
+
 function buildState(overrides?: Partial<LensState["lens"]>): LensState {
   return makeTestLensState({
     lens: {
@@ -48,6 +54,7 @@ describe("useComparisonOrchestration", () => {
     window.history.replaceState(null, "", "/");
     useComparisonModeMock.mockReset();
     useStickySlidersMock.mockReset();
+    suggestComparisonPartnerMock.mockReset();
   });
 
   it.each(navigationQueries)(
@@ -162,6 +169,45 @@ describe("useComparisonOrchestration", () => {
 
     act(() => result.current.toggleCompare());
     expect(navigate).toHaveBeenCalledWith("/compare/lens-a-variant/lens-b/", { replace: false });
+  });
+
+  it("opens pane B on the suggested partner until the reader has chosen a lens for it", () => {
+    useComparisonModeMock.mockReturnValue({
+      comparisonLenses: null,
+      scaleRatios: null,
+      focusPair: null,
+      aperturePair: null,
+      zoomPair: null,
+      movementPair: null,
+      handleHeaderHeight: vi.fn(),
+      maxHeaderHeight: 0,
+    });
+    useStickySlidersMock.mockReturnValue({
+      handleSharedFocusChange: vi.fn(),
+      handleSharedStopdownChange: vi.fn(),
+      handleFocusPointerDown: vi.fn(),
+      handleAperturePointerDown: vi.fn(),
+      flashPanel: null,
+      resetSticky: vi.fn(),
+      prevStopdownT: { current: 0 },
+    });
+    suggestComparisonPartnerMock.mockReturnValue("lens-c");
+    const catalogKeys = ["lens-a", "lens-b", "lens-c"];
+    const enter = (lensBChosen: boolean) => {
+      const dispatch = vi.fn();
+      const navigate = vi.fn();
+      const state = buildState({ lensKeyA: "lens-a", lensKeyB: "lens-b", lensBChosen });
+      const { result } = renderHook(() => useComparisonOrchestration({ state, dispatch, navigate, catalogKeys }));
+      act(() => result.current.toggleCompare());
+      return { dispatch, target: navigate.mock.calls[0][0] as string };
+    };
+
+    const suggested = enter(false);
+    expect(suggestComparisonPartnerMock).toHaveBeenCalledWith("lens-a", catalogKeys);
+    expect(suggested.target).toBe("/compare/lens-a/lens-c/");
+    expect(suggested.dispatch).toHaveBeenCalledWith({ type: ENTER_COMPARE, catalogKeys, partnerKey: "lens-c" });
+
+    expect(enter(true).target).toBe("/compare/lens-a/lens-b/");
   });
 
   it("passes each pane's teleconverter to the lens builder and compares a mounted one against its bare host", () => {

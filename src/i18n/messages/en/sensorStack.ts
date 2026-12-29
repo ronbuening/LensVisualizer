@@ -8,18 +8,28 @@ export const sensorStack = {
   "sensorStack.labelB": "Sensor glass for lens B",
   /* The button in the top bar, in capitals: keep these short. */
   "sensorStack.button.source": "SENSOR: SOURCE",
+  "sensorStack.button.none": "SENSOR: NO GLASS",
   "sensorStack.button.simulated": "SENSOR: {thickness} mm",
   /* A camera simulation that still needs a mount or a glass. */
   "sensorStack.button.choose": "SENSOR: CHOOSE",
   /* The choice cannot be honoured, so the source prescription is shown. */
   "sensorStack.button.problem": "SENSOR: SOURCE (!)",
   "sensorStack.intro":
-    "A digital camera has glass in front of its sensor, and lenses are designed for a certain thickness of it. Choose the glass the rays pass through.",
+    "Choose a camera profile to see how the glass in front of its sensor affects focus and aberrations.",
   "sensorStack.view": "Prescription shown",
   "sensorStack.view.source": "Source prescription",
+  "sensorStack.view.none": "No sensor glass",
+  "sensorStack.view.compare": "Compare glass",
+  "sensorStack.compareNote":
+    "Compare the optical effect of a sensor stack at the image plane. This does not establish camera or adapter compatibility.",
+  "sensorStack.profile.choose": "Choose sensor glass",
+  "sensorStack.problem.choose-glass": "Choose a glass profile to compare with the source.",
   "sensorStack.view.camera": "Camera simulation",
   "sensorStack.reset": "Reset to source",
-  "sensorStack.mount": "Camera mount",
+  "sensorStack.mount": "Lens mount",
+  "sensorStack.profile.filter": "Filter sensor glass",
+  "sensorStack.profile.noMatches": "No matching sensor glass.",
+  "sensorStack.profile.adapted": "Adapted to {mount}",
   "sensorStack.mount.choose": "Choose a mount",
   "sensorStack.profile": "Sensor glass",
   "sensorStack.profile.auto": "Default for this camera",
@@ -44,7 +54,7 @@ export const sensorStack = {
   /* Beside the sentence above, once glass is simulated. */
   "sensorStack.shown.designUnknown":
     "It does not say whether the design allows for any, so this result can be better or worse than the real lens.",
-  "sensorStack.shown.sourceAsAir": "The source counts its sensor glass as air.",
+  "sensorStack.shown.sourceAsAir": "The prescription gives an air-equivalent back focus.",
   "sensorStack.glass": {
     one: "{thickness} mm of glass in {count} layer",
     other: "{thickness} mm of glass in {count} layers",
@@ -62,9 +72,9 @@ export const sensorStack = {
   "sensorStack.role.prism": "Prism",
   "sensorStack.role.unresolved": "Plate of unknown purpose",
   "sensorStack.role.unreviewed": "Plate, not reviewed",
-  "sensorStack.focus.behind": "Paraxial focus falls {shift} mm behind the image plane.",
-  "sensorStack.focus.ahead": "Paraxial focus falls {shift} mm ahead of the image plane.",
-  "sensorStack.focus.held": "Paraxial focus stays on the image plane.",
+  "sensorStack.focus.behind": "Paraxial focus shifts back by {shift} mm relative to the image plane.",
+  "sensorStack.focus.ahead": "Paraxial focus shifts forward by {shift} mm relative to the image plane.",
+  "sensorStack.focus.held": "Paraxial focus is unchanged relative to the image plane.",
   "sensorStack.planeMoved.back": "The image plane moved {shift} mm away from the lens.",
   "sensorStack.planeMoved.forward": "The image plane moved {shift} mm toward the lens.",
   "sensorStack.conjugates":
@@ -81,7 +91,7 @@ export const sensorStack = {
     "Nobody has checked this lens's back focus against its source yet, so no camera can be simulated.",
   "sensorStack.problem.unresolved":
     "The source does not settle what the glass behind this lens is, so it is left as printed.",
-  "sensorStack.problem.no-sensor": "This lens was made for cameras without a digital sensor.",
+  "sensorStack.problem.no-sensor": "The source describes a system without a digital sensor.",
   "sensorStack.problem.folded": "Camera simulation does not support folded or mirror systems.",
   "sensorStack.problem.perspective-control": "Camera simulation does not support lenses with shift or tilt.",
   "sensorStack.problem.curved-image": "Camera simulation does not support a curved image surface.",

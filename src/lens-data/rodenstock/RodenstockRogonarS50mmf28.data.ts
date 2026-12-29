@@ -116,6 +116,11 @@ const LENS_DATA = {
     { label: "6", R: 18.9055, d: 4.62739, sd: 9.6, medium: 4 },
     { label: "7", R: -25.9332, d: 39.28839, sd: 10.2 },
   ],
+  sensorStack: {
+    source: "none",
+    comparisonAir: true,
+    note: "This enlarging lens has no sensor glass. The model gives 39.288 mm of air after surface 7 at infinity focus.",
+  },
 
   // Enlarger use: approximate object-side conjugate at 10×, not a camera minimum-focus distance.
   focus: {

@@ -2,7 +2,8 @@
  * PrescriptionExportDialog — choose a published position and a file format, then download or copy the prescription.
  *
  * A centred dialog on a wide screen and a bottom sheet on a narrow one, with the same content. Formats that cannot hold
- * the lens stay in the list, disabled, with the reason.
+ * the lens stay in the list, disabled, with the reason. The first group downloads a picture of the diagram as it stands
+ * on screen; it has its own buttons, because the position and format chosen below do not apply to it.
  */
 
 import { Fragment, useId, useState, type CSSProperties, type KeyboardEvent } from "react";
@@ -14,6 +15,9 @@ import type { RuntimeLens } from "../../../types/optics.js";
 import type { Theme } from "../../../types/theme.js";
 import { lensDisplaySubtitle } from "../../../utils/catalog/lensPatentMetadata.js";
 import { downloadBlob } from "../../../utils/downloadBlob.js";
+import { SITE_NAME } from "../../../utils/catalog/lensMetadata.js";
+import { svgPngBlob } from "../../../utils/svgExport.js";
+import { buildDiagramSvg, snapshotDiagram } from "./diagramImage.js";
 import {
   EXPORT_CHOICES,
   EXPORT_FORMATS,
@@ -35,7 +39,19 @@ interface PrescriptionExportDialogProps {
   /** Slider positions when the dialog opened; they only pick which published position is chosen first. */
   zoomT: number;
   focusT: number;
+  /** The diagram on screen and what its caption says. Left out, the dialog offers no picture. */
+  diagramPicture?: DiagramPicture;
   onClose: () => void;
+}
+
+export interface DiagramPicture {
+  /** The mounted diagram, or null while it is not drawn. */
+  find: () => SVGSVGElement | null;
+  title: string;
+  /** Source and state lines under the title. */
+  lines: readonly string[];
+  /** File name without its extension. */
+  fileStem: string;
 }
 
 export default function PrescriptionExportDialog({
@@ -45,6 +61,7 @@ export default function PrescriptionExportDialog({
   isWide,
   zoomT,
   focusT,
+  diagramPicture,
   onClose,
 }: PrescriptionExportDialogProps) {
   const {
@@ -86,6 +103,32 @@ export default function PrescriptionExportDialog({
       setMessage(null);
     } catch {
       setMessage(msg("mtf.exportFailed"));
+    }
+  };
+  const savePicture = async (kind: "svg" | "png") => {
+    const svg = diagramPicture?.find();
+    if (!diagramPicture || !svg) {
+      setMessage(msg("viewer.export.pictureUnavailable"));
+      return;
+    }
+    try {
+      const date = new Date().toISOString().slice(0, 10);
+      const image = buildDiagramSvg(
+        snapshotDiagram(svg),
+        {
+          title: diagramPicture.title,
+          lines: diagramPicture.lines,
+          link: `${SITE_NAME} · ${window.location.href}`,
+          date,
+        },
+        t,
+      );
+      const blob =
+        kind === "png" ? await svgPngBlob(image) : new Blob([image.svg], { type: "image/svg+xml;charset=utf-8" });
+      downloadBlob(blob, `${diagramPicture.fileStem}-diagram-${date}.${kind}`);
+      setMessage(null);
+    } catch {
+      setMessage(msg(kind === "png" ? "mtf.exportPngFailed" : "mtf.exportFailed"));
     }
   };
   const copy = async () => {
@@ -144,6 +187,25 @@ export default function PrescriptionExportDialog({
         <div style={{ padding: isWide ? "18px 22px 12px" : "16px 16px 10px" }} aria-busy={status === "loading"}>
           <h2 style={{ color: t.title, fontSize: 15, lineHeight: 1.3, margin: 0 }}>{msg("viewer.export.title")}</h2>
           <p style={{ ...small, marginTop: 2 }}>{L.source.name}</p>
+
+          {diagramPicture ? (
+            <fieldset style={groupStyle}>
+              <legend style={legend}>{msg("viewer.export.picture")}</legend>
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
+                {(["svg", "png"] as const).map((kind) => (
+                  <button
+                    key={kind}
+                    type="button"
+                    onClick={() => void savePicture(kind)}
+                    style={{ ...button(false), cursor: "pointer", opacity: 1 }}
+                  >
+                    {msg("viewer.export.download", { extension: `.${kind}` })}
+                  </button>
+                ))}
+              </div>
+              <p style={{ ...small, marginTop: 6 }}>{msg("viewer.export.pictureHelp")}</p>
+            </fieldset>
+          ) : null}
 
           <fieldset style={{ ...groupStyle, opacity: table ? 0.5 : 1 }} disabled={!ready || table}>
             <legend style={legend}>{msg("viewer.export.position")}</legend>

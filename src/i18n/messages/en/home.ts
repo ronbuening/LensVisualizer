@@ -25,6 +25,10 @@ export const home = {
   "home.cards.startHereDescription": "New to lens design? Begin with the basics →",
   "home.indexes.label": "Catalog indexes",
   "home.indexes.heading": "Browse indexes",
+  /* Shown only to a reader whose browser remembers lenses opened earlier. */
+  "home.viewed.label": "Lenses you opened recently",
+  "home.viewed.heading": "Recently viewed",
+  "home.viewed.clear": "Clear",
   "home.recent.heading": "Recently Added",
   "home.recent.all": "View all updates →",
   "home.articles.heading": "Articles & Guides",

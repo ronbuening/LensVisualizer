@@ -161,6 +161,10 @@ const LENS_DATA = {
     { label: "11", R: 94.8086, d: 3.6, sd: 11.7, medium: 6 },
     { label: "12", R: -60.0802, sd: 11.9 },
   ],
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source describes cover glass CV without a separate layer in the modeled table. The last gap represents the path to the image in air.",
+  },
 
   focus: {
     closeFocusM: 0.25,

@@ -35,15 +35,6 @@ aligned rows and a shared axis the way `MtfComparison.tsx` does: split the tab i
 components, then add `domain` props to its charts. Order by use: distortion, vignetting, aberrations, chromatic,
 pupils, breathing. Bokeh and coma have no common axis; they need only aligned rows.
 
-### R2. Per-lens actions and MTF's remaining shared controls
-
-- [ ] Effort: S
-
-- A `⋯` menu in each sticky column header for what must stay per lens (Copy CSV, Export SVG/PNG), in place of MTF's
-  actions row.
-- MTF shows Copy MTF link in both columns; one copy belongs in the control row.
-- MTF's diagnostic-estimates toggle is per lens; it should be one toggle for both.
-
 ### R3. Overlays not yet drawn
 
 - [ ] Effort: M
@@ -52,13 +43,6 @@ pupils, breathing. Bokeh and coma have no common axis; they need only aligned ro
   second encoding (marker shape and line style) before the two can share a chart.
 - MTF aperture and zoom sweeps and the f/N comparison, which are side by side whatever is chosen.
 - One exported SVG carrying both lenses. Export is per lens.
-
-### R4. Guard affordances
-
-- [ ] Effort: S
-
-A guarded lens shows its notice in its own column. Where the guard has a fix, offer it there: for MTF away from
-infinity, a button that returns the shared focus to ∞.
 
 ### R5. Samples the engine presents as complete
 

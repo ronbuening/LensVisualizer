@@ -334,6 +334,10 @@ const LENS_DATA = {
       },
     }, // L15 rear (asph) → image (BFD)
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 24.038 mm air gap after surface 27A ends within 0.002 mm of paraxial focus.",
+  },
 
   /* ── Focus configuration ── */
   focus: {
