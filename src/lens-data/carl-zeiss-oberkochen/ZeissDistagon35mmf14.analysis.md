@@ -184,7 +184,7 @@ L5 carries the lens's sole aspherical surface on its front face. Low-index LLF1 
 
 | Property | L6 | L7 |
 |---|---|---|
-| Glass | 847/238; SF57 catalog equivalent | 788/474; N-LAF21 catalog equivalent (historical LaF21) |
+| Glass | 847/238; SF57 catalog equivalent | 788/474; Schott LAFN21 catalog equivalent |
 | Shape | Biconcave negative | Biconvex positive |
 | Radii | R₆=−1.1854, R'₆=+1.3987 | R₇=+1.3987, R'₇=−0.9416 |
 | Standalone fl | −0.75 F (−27.4 mm) | +0.74 F (+27.1 mm) |
@@ -196,7 +196,7 @@ The doublet provides primary chromatic correction with 23.6-unit Abbe number con
 
 | Property | Value |
 |---|---|
-| Glass | 788/474 (nd=1.7883, νd=47.4); N-LAF21 catalog equivalent |
+| Glass | 788/474 (nd=1.7883, νd=47.4); Schott LAFN21 catalog equivalent |
 | Shape | Biconvex positive (nearly plano-convex) |
 | Radii | R₈ = +8.8250, R'₈ = −1.5029 |
 | Focal length (in air) | +1.64 F (+59.7 mm) |
@@ -213,7 +213,7 @@ Converted to standard conic+polynomial with K = 0: A₄ = c₂ − 1/(8R³) = �
 
 ## 5. Glass Selection Strategy
 
-Five glass types serve nine elements: 583/465 barium flint (L1, BAF3 type), 548/458 extra-light flint (L2, L5, LLF1 type), 713/539 lanthanum crown (L3a, L3b, L4, LaK8 type), 847/238 dense flint (L6, SF57 type) and 788/474 lanthanum flint (L7, L8, LaF21 type). The patent lists only nd and νd, so the catalog names are equivalents rather than documented production melts. The achromatization strategy pairs the front member's modest dispersion contrast (~8 units, LaK8 vs LLF1/BaF) with the rear doublet's strong contrast (23.6 units, SF57 vs N-LaF21). The refractive index hierarchy satisfying Rules E' and E″ simultaneously optimizes Petzval field curvature and higher-order oblique aberration balance.
+Five glass types serve nine elements: 583/465 barium flint (L1, BAF3 type), 548/458 extra-light flint (L2, L5, LLF1 type), 713/539 lanthanum crown (L3a, L3b, L4, LaK8 type), 847/238 dense flint (L6, SF57 type) and 788/474 lanthanum flint (L7, L8, LaFN21 type). The patent lists only nd and νd, so the catalog names are equivalents rather than documented production melts. The achromatization strategy pairs the front member's modest dispersion contrast (~8 units, LaK8 vs LLF1/BaF) with the rear doublet's strong contrast (23.6 units, SF57 vs LaFN21). The refractive index hierarchy satisfying Rules E' and E″ simultaneously optimizes Petzval field curvature and higher-order oblique aberration balance.
 
 ---
 

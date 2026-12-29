@@ -59,7 +59,7 @@ L3 is the first physical component of the negative second functional group. It i
 
 ### D2 — L4 + L5, cemented negative pair in G2
 
-**L4 — Biconcave Negative.** `nd = 1.73500`, `νd = 49.8`. Glass: `TAC4 coefficient proxy (patent 735498; production supplier unspecified)`. Standalone `f = −29.916 mm`.
+**L4 — Biconcave Negative.** `nd = 1.73500`, `νd = 49.8`. Glass: `NBF3 coefficient proxy (HOYA; production supplier unspecified)`. Standalone `f = −29.916 mm`.
 
 **L5 — Positive Meniscus.** `nd = 1.78472`, `νd = 25.7`. Glass: `H-ZF13 coefficient proxy (patent 785257; production supplier unspecified)`. Standalone `f = +47.154 mm`.
 
@@ -107,14 +107,14 @@ The final cemented pair is net positive with a verified cemented focal length of
 
 ## Glass Identification / Selection
 
-The patent specifies d-line `nd` and `νd` coordinates but names no glass supplier. Current catalogs from OHARA, HOYA, SCHOTT, HIKARI, CDGM, and SUMITA provide compatible coefficient curves for every element. OHARA BAL15Y exactly reproduces the patent's `557587` coordinate and supplies L12's spectral proxy, but the annotation leaves the production supplier unspecified. No proxy line-index or partial-dispersion fields are copied into the patent data.
+The patent specifies d-line `nd` and `νd` coordinates but names no glass supplier. Catalogs from OHARA, HOYA, SCHOTT, HIKARI, CDGM, and SUMITA provide compatible coefficient curves for every element. L4's curve is the discontinued HOYA NBF3 (1.73500 / 49.79), which matches the printed pair within 0.01 in νd. OHARA BAL15Y exactly reproduces the patent's `557587` coordinate and supplies L12's spectral proxy, but the annotation leaves the production supplier unspecified. No proxy line-index or partial-dispersion fields are copied into the patent data.
 
 | Optical class | `nd` | `νd` | Used in | Data disposition |
 |---|---:|---:|---|---|
 | E-FD13 proxy (741278) | 1.74077 | 27.8 | L1 | Supplier-neutral coefficient proxy |
 | S-BAH10 proxy (670473) | 1.67003 | 47.3 | L2 | Supplier-neutral coefficient proxy |
 | J-SK16 proxy (620603) | 1.62041 | 60.3 | L3, L6, L8 | Supplier-neutral coefficient proxy |
-| TAC4 proxy (735498) | 1.73500 | 49.8 | L4 | Qualified coordinate-compatible proxy |
+| NBF3 proxy (735498) | 1.73500 | 49.8 | L4 | Supplier-neutral coefficient proxy |
 | H-ZF13 proxy (785257) | 1.78472 | 25.7 | L5, L7 | Supplier-neutral coefficient proxy |
 | S-BAL12 proxy (540595) | 1.53996 | 59.5 | L9 | Supplier-neutral coefficient proxy |
 | S-BAH28 proxy (723380) | 1.72342 | 38.0 | L10 | Supplier-neutral coefficient proxy |

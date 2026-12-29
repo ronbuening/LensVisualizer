@@ -86,11 +86,11 @@ The high Abbe number means L5 supplies negative power with comparatively low chr
 
 #### L6 — Biconvex Positive
 
-n_e = 1.6113, ν_e = 58.65. Glass: unmatched dense crown, SK-class. Standalone f = +11.47 mm.
+n_e = 1.6113, ν_e = 58.65. Glass: Sumita SK3 equivalent, a dense crown. Standalone f = +11.47 mm.
 
 L6 is the strongest single positive element in the prescription. Its r₈ = +13.05 and r₉ = −10.94 surfaces, combined with 9.55 mm center thickness, make it a short-focal-length biconvex element.
 
-The glass is a dense crown by dispersion class. The current Schott N-SK4 catalog is close in Abbe number but not an exact refractive-index match to the patent's e-line value, so the element is identified by class rather than by a hard catalog assignment.
+The glass is a dense crown of the SK3 type. Sumita's SK3 curve gives $n_e = 1.61128$, $\nu_e = 58.62$, against the patent's $1.6113 / 58.65$. The patent names no supplier, so SK3 is a catalog equivalent and the maker of the glass is not established.
 
 #### L7 — Negative Meniscus, Concave to Object
 
@@ -119,7 +119,7 @@ The patent does not name glass catalogs. It publishes only n_e and ν_e values. 
 | L3 | 1.6250 | 52.86 | Schott SSK2 class | Moderate-high | Dense special crown class. |
 | L4 | 1.5629 | 46.88 | Unmatched barium-flint / short-flint class | Class only | No exact current public catalog match verified. |
 | L5 | 1.5846 | 59.19 | Unmatched barium crown / BaK class | Class only | Crown-like dispersion; likely historical Schott BaK/BAL-family glass. |
-| L6 | 1.6113 | 58.65 | Unmatched dense crown, SK-class | Class only | Current N-SK4 is nearby but not exact. |
+| L6 | 1.6113 | 58.65 | SK3 (Sumita) catalog equivalent | High | E-line catalog-curve match; supplier unspecified. |
 | L7 | 1.6700 | 46.13 | Unmatched high-index barium-flint class | Class only | Claim 4 prints 46.13; 48.13 would fit BaF11 by analogy to Claims 1–3, but was not adopted. |
 | L8 | 1.4891 | 70.22 | Schott FK5 / N-FK5 class | High | Current N-FK5 e-line data closely matches. |
 
@@ -189,4 +189,4 @@ The result is not a retrofocus lens in the SLR sense. Its optical back focal dis
 
 **Production specifications:** Rodenstock / LINOS Grandagon-N data sheet, *Photo Optics / Digital Imaging: Lenses for Analog Professional Photography*, confirming the Grandagon-N f/4.5 65–90 mm lenses as eight elements in four groups, 105° field angle, and the 65 mm f/4.5 as 4×5 in. coverage with 170 mm image circle. B&H / Arca-Swiss product data confirms 65 mm, f/4.5, 4×5 in., 105°, 8 elements / 4 groups, 170 mm image circle, and 70.0 mm mechanical flange focal distance.
 
-**Glass references:** SCHOTT optical glass data sheets for N-SF5, N-FK5, and N-SK4 were used as current catalog checks. Historical FK3, SSK2, BaK/BaF, and SK-class assignments remain class-level identifications unless explicitly marked as secure above.
+**Glass references:** SCHOTT optical glass data sheets for N-SF5 and N-FK5 were used as current catalog checks, and SUMITA catalog data for SK3. Historical FK3, SSK2 and BaK/BaF assignments remain class-level identifications unless explicitly marked as secure above.

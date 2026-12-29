@@ -217,6 +217,11 @@ const LENS_DATA = {
     { label: "16", R: 20.939, d: 2.97, sd: 7.0, medium: 10 }, // L7 cement (L7a→L7b)
     { label: "17", R: -17.904, sd: 7.7 }, // L7b rear → BFD
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: {

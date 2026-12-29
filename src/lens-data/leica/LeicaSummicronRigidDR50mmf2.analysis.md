@@ -57,7 +57,7 @@ Its front radius is much shorter than its rear radius, producing positive power.
 
 ### L4: Negative Meniscus Before the Iris
 
-nd = 1.60140, νd = 38.3. Glass: Unmatched (no exact catalog row). f = −25.1 mm.
+nd = 1.60140, νd = 38.3. Glass: F14 (Schott) equivalent. f = −25.1 mm.
 
 Both radii are positive. The deeply curved rear surface, facing the stop, produces the negative power.
 
@@ -77,7 +77,7 @@ The weakly convex front surface and stronger convex rear surface supply positive
 
 ## Glass Identification and Selection
 
-The 1.69100 / 54.9 glass recurs in L1, L3, L6 and L7. It is a LaK9-type lanthanum crown: Hikari J-LAK9 (νd 54.93) and Ohara S-LAL9 (54.82) match it, while Schott's current N-LAK9 is lower at 54.71. L5's 1.58144 / 40.8 is Schott's light flint LF5 (40.85). The other two flints, 1.62237 / 36.1 (L2) and 1.60140 / 38.3 (L4), have no exact catalog row and trace with Abbe-estimated dispersion. The catalog names are dispersion equivalents; Leitz's own melts are not identified.
+The 1.69100 / 54.9 glass recurs in L1, L3, L6 and L7. It is a LaK9-type lanthanum crown: Hikari J-LAK9 (νd 54.93) and Ohara S-LAL9 (54.82) match it, while Schott's current N-LAK9 is lower at 54.71. L5's 1.58144 / 40.8 is Schott's light flint LF5 (40.85), and L4's 1.60140 / 38.3 matches the discontinued Schott flint F14 (38.23). The remaining flint, 1.62237 / 36.1 (L2), has no exact catalog row and traces with Abbe-estimated dispersion. The catalog names are dispersion equivalents; Leitz's own melts are not identified.
 
 The patent heads its columns nd and ν without stating a wavelength; the model reads them as d-line values.
 

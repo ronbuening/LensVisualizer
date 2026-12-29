@@ -25,6 +25,8 @@ export const summary = {
   "summary.state.surfaces": "面数",
   "summary.state.rearPlates": "後部プレート",
   "summary.state.rearPlatesNote": "カバーガラスやフィルター。追跡しますが、断面図には描きません",
+  "summary.state.rearPlatesSimulated":
+    "原典ではなく、シミュレーションしたカメラのガラス。追跡しますが、断面図には描きません",
   "summary.state.focus": "ピント",
   "summary.state.zoom": "ズーム",
   "summary.state.aberration": "収差調整",

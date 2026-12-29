@@ -277,8 +277,16 @@ const LENS_DATA = {
       glass: "BSC7",
       gapAfterMm: 0,
       source: "JP 2021-076740 A, Example 2 Table 2 surfaces 21–22 (d22 = 0.00 to IMG)",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent gives one plate as the optically equivalent total thickness of the faceplate, infrared-cut filter and low-pass filter ahead of the image sensor.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1 (101)", fromSurface: "1", toSurface: "6" },

@@ -45,3 +45,12 @@ Additional compatible curves (catalog minus source coordinates):
 | L2 | 1.7007 / 46.7 (e) | LAFN2 | -0.000279 | 1.475 |
 
 A second, closer inspection supersedes the initial decision to retain the final member's aperture. At 600 dpi, Fig. 1 gives L6 envelope/rim SDs of 15.27/15.29 mm. Surfaces 12–13 now use 15.3 mm instead of 19 mm. Sampled full-aperture on-axis rays remain clear. Other SDs remain unchanged because the family drawing does not independently dimension Example 4. Diagram identifiers now consistently follow L1–L6, including L4a/L4b for the cemented pair.
+
+## 2026-12-24 — L1 and L3 glass labels
+
+- L1, printed 1.6810 / 54.7 (e-line): now LAKL12, a discontinued Schott glass at ne 1.68084 / νe 54.69 (Δne −0.00016, Δνe −0.01). The K-LaK12 row used
+  before missed by −0.00018 / +0.51.
+- L3, printed 1.7462 / 27.9: now FD3, a discontinued HOYA glass at ne 1.74619 / νe 28.03 (Δne −0.00001, Δνe +0.13). The S-TIH3 row used before missed by
+  −0.00003 / +0.17.
+- The colour hardly moves: paraxial C′ +0.058 → +0.060, F′ +0.011 → +0.008, g +0.094 → +0.087 mm from the e focus. The spherical-aberration curve in Fig. 2
+  is drawn for one line, so there is no colour plot to compare.

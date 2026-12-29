@@ -195,7 +195,7 @@ const LENS_DATA = {
       vd: 26.1,
       indexReference: "d",
       focalLengthMm: -47.6671,
-      glass: "785261 — dense-flint class (nearest J-SFS3/S-TIH23)",
+      glass: "SF56A (SCHOTT catalog equivalent; production supplier unspecified)",
       apd: false,
       role: "Dense-flint negative member of the rearmost cemented doublet.",
       diagramLabel: "L52",
@@ -222,6 +222,10 @@ const LENS_DATA = {
     // Optional patent filter left out; d is the filter-absent back focus, 0.88 mm + 1.20/1.51680 mm + Bf.
     { label: "13", R: -40.706, sd: 12.2 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 40.269 mm air gap after surface 13 ends within 0.004 mm of paraxial focus.",
+  },
 
   focus: {
     closeFocusM: 0.25,

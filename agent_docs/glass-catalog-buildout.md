@@ -19,7 +19,7 @@ count; do not hard-code it here.
 ## How the Catalog and Resolver Work
 
 - Entries live in vendor shards under `src/optics/chromatic/glassCatalogEntries/` (`ohara.ts`, `schott.ts`, `hoya.ts`,
-  `hikari.ts`, `sumita.ts`, `cdgm.ts`, `nhg.ts`, `special.ts`).
+  `hikari.ts`, `sumita.ts`, `cdgm.ts`, `nhg.ts`, `lzos.ts`, `chance.ts`, `special.ts`).
   [src/optics/chromatic/glassCatalogData.ts](../src/optics/chromatic/glassCatalogData.ts) fixes their source order into the stable
   `RAW_CATALOG` aggregate, and [src/optics/chromatic/glassCatalogAliases.ts](../src/optics/chromatic/glassCatalogAliases.ts) holds the
   structured `ALIAS_RECORDS` from which `ALIASES` is derived.
@@ -84,6 +84,9 @@ Use these in preference order. Always cite the source in the entry's `source` fi
 1. **Schott Optical Glass Datasheet** — per-glass PDFs at [https://www.schott.com/en-gb/products/optical-glass](https://www.schott.com/en-gb/products/optical-glass). Each PDF lists the Sellmeier B1..B3 / C1..C3 plus the full nd, vd, and PgF.
 2. **Schott catalogue Excel/CSV download** — same site, full catalog as a single file.
 3. RefractiveIndex.INFO mirrors Schott data when the per-glass page exists.
+4. **Discontinued Schott and Chance types** — `SCHOTT.DAT` and `CHANCE.DAT` in the open-source Koko / KDP-2 project
+   (https://github.com/dinosauria123/Koko, `Libs/GLASS/`) hold the coefficients of leaded and other withdrawn glasses.
+   The 16 Schott names it shares with rows from Schott's own data agree at C, d, F and g to 2e-9 in index.
 
 ### Ohara — primary vendor for this codebase
 1. **Ohara Optical Glass Catalog** — full PDF catalogue at [https://www.oharacorp.com/](https://www.oharacorp.com/) (look under Resources/Downloads for the latest). Each glass's datasheet page lists the dispersion equation coefficients.
@@ -185,6 +188,10 @@ Registered material grades may contain no digits (for example, `POLYCARB`). The 
   code-only labels to a neighbour. Dump `resolveCompatibleGlass` for every element of every `*.data.ts` and
   `*.teleconverter.ts` before and after, and require an empty diff. If it is not empty, hold the row's n(d) instead of
   relabeling elements; HOYA FCD1 does this (`decisions.md`, 2026-10-13).
+- **A new row named after an old type can take over existing labels.** Annotations often cite a period name in passing
+  ("SF8 / S-TIM28 class"), and an exact name match outranks an alias or a code. Search the lens labels for the name
+  first; if an unrelated lens cites it, use another maker's row for the same type (for SF8, SF3 and BaSF1 the
+  catalog's Hoya and Ohara rows) or relabel that lens in the same change.
 - **Do not invent evidence.** Never add a nominal resin, a duplicate six-digit curve, or a patent `dPgF` value to close a coverage gap; unpublished bonded/compound layers stay on the fallback path.
 
 ## When to Stop

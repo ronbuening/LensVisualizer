@@ -50,3 +50,13 @@ Catalog version: local working tree, 2026-06-25
   objective is F = 1.0000"), times the file's documented ×50 scale (header "NOTE ON SCALING"; R1 0.88904 → 44.452).
 - `catalog.fNumber.design: 1.4` from PDF p. 5, col. 5, lines 31–36: examples 4 and 5 "have a relative aperture of
   f/1.4". The stop's `nominalFNumber` 1.4 matches it. No optical value changed.
+
+## 2026-12-24 — L2, L4, L5 and L6 glass labels
+
+- L2, L5 and L6, printed 1.78831 / 47.37 (d-line): now LAFN21, a discontinued Schott glass at 1.78831 / 47.47 (Δnd 0.00000, Δνd +0.10). The N-LAF21 row
+  used before missed by −0.00031 / +0.12.
+- L4, printed 1.72830 / 28.68: now SF53, a discontinued Schott glass at 1.72830 / 28.69 (Δnd 0.00000, Δνd +0.01). The SF10 row used before missed by
+  −0.00005 / −0.27, and its P_g,F is 0.6046 against 0.6016 for SF53.
+- Paraxial colour from the d focus moves from C +0.048, F −0.011, g +0.081 mm to C +0.052, F −0.024, g +0.052 mm. For the f/1.4 marginal ray, g moves from
+  +0.208 to +0.158 mm.
+- The patent's only drawings are FIGS. 1 and 2, both lens sections. It has no aberration figures, so there is no plot to compare.

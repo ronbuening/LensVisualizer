@@ -11,6 +11,7 @@ import BreadcrumbBar from "../BreadcrumbBar.js";
 import CardinalControls from "../../controls/CardinalControls.js";
 import ControlsBar from "../ControlsBar.js";
 import TopBar from "../TopBar.js";
+import type { SensorStackControlState } from "../../controls/SensorStackControl.js";
 import ViewToggleBar from "../ViewToggleBar.js";
 import { ENABLE_ANALYSIS_VIEW, ENABLE_CARDINAL_ELEMENTS } from "../../../utils/featureFlags.js";
 import { SET_RAY_TOGGLE } from "../../../utils/state/lensReducer.js";
@@ -38,6 +39,7 @@ interface ViewerChromeProps {
   onOpenAberrationsPrimer: () => void;
   catalogKeys: string[];
   catalogNames: Record<string, string>;
+  recentLensKeys: readonly string[];
   configurationOptions: ReadonlyArray<OpticalConfigurationOption>;
   activeConfigurationKey: string;
   onConfigurationChange: (key: string) => void;
@@ -46,6 +48,9 @@ interface ViewerChromeProps {
   teleconverterOptionsB: ReadonlyArray<TeleconverterOption>;
   activeTeleconverterKeyB: string | null;
   onTeleconverterChange: (panel: "a" | "b", key: string | null) => void;
+  sensorStackA: SensorStackControlState | null;
+  sensorStackB: SensorStackControlState | null;
+  onSensorStackChange: (panel: "a" | "b", token: string | null) => void;
   controlsBarProps: Omit<ComponentProps<typeof ControlsBar>, "compact" | "showScaleMode">;
   mobileView: MobileView;
   onMobileViewChange: (value: MobileView) => void;
@@ -72,6 +77,7 @@ function ViewerChrome({
   onOpenAberrationsPrimer,
   catalogKeys,
   catalogNames,
+  recentLensKeys,
   configurationOptions,
   activeConfigurationKey,
   onConfigurationChange,
@@ -80,6 +86,9 @@ function ViewerChrome({
   teleconverterOptionsB,
   activeTeleconverterKeyB,
   onTeleconverterChange,
+  sensorStackA,
+  sensorStackB,
+  onSensorStackChange,
   controlsBarProps,
   mobileView,
   onMobileViewChange,
@@ -142,6 +151,7 @@ function ViewerChrome({
         onOpenAberrationsPrimer={onOpenAberrationsPrimer}
         catalogKeys={catalogKeys}
         catalogNames={catalogNames}
+        recentLensKeys={recentLensKeys}
         configurationOptions={configurationOptions}
         activeConfigurationKey={activeConfigurationKey}
         onConfigurationChange={onConfigurationChange}
@@ -150,6 +160,9 @@ function ViewerChrome({
         teleconverterOptionsB={teleconverterOptionsB}
         activeTeleconverterKeyB={activeTeleconverterKeyB}
         onTeleconverterChange={onTeleconverterChange}
+        sensorStackA={sensorStackA}
+        sensorStackB={sensorStackB}
+        onSensorStackChange={onSensorStackChange}
       />
 
       {comparing && <ControlsBar {...controlsBarProps} compact={false} showScaleMode={true} inlineGroups={isWide} />}

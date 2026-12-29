@@ -368,9 +368,17 @@ const LENS_DATA = {
       "vd": 64.2,
       "glass": "H-K9L (CDGM catalog equivalent; production supplier unspecified)",
       "gapAfterMm": 1,
-      "source": "CN 106249387 B literal rear plate"
+      "source": "CN 106249387 B literal rear plate",
+      "identity": {
+        "role": "opticalFilter",
+        "owner": "camera",
+        "basis": "inferred",
+        "evidence":
+          "The patent places a parallel glass plate acting as a filter between the last lens and the image plane without saying whose it is; it stands within 2 mm of the image, inside the camera body.",
+      },
     }
   ],
+  "sensorStack": { "source": "assembly", "plates": 1 },
   "projection": {
     "kind": "rectilinear",
     "fullFieldDeg": 47

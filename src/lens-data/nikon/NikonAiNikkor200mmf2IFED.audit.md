@@ -21,3 +21,10 @@ All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugate
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-24 — L21a glass label
+
+- Printed pair: 1.79504 / 28.4 (traced as d line). New label row: LAF9 (SCHOTT, discontinued), 1.79504 / 28.39, Δnd 0.00000, Δνd −0.01.
+- The previous label's row, J-LAFH3 (HIKARI), has the same nd but Δνd +0.29. PgF changes from 0.6065 to 0.6019.
+- Axial colour at infinity, measured from the d focus: C moves from +0.12 to +0.13 mm, F from −0.09 to −0.10 mm and g from +0.05 to +0.03 mm near the axis; at full aperture g moves by −0.03 mm.
+- Plot check: FIG. 5A draws spherical aberration for one line and the sine condition, so the patent gives no colour comparison. The production supplier stays open.

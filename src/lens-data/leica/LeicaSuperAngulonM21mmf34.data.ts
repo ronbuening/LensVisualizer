@@ -19,6 +19,10 @@ const LENS_DATA = {
     scFill: 0.6,
     yScFill: 0.45,
   },
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 8.190 mm air gap after surface 12 ends within 0.004 mm of paraxial focus.",
+  },
   focus: {
     closeFocusM: 1e15,
     description: "Infinity focus only; the patent supplies no near-focus prescription or focus movement.",
@@ -77,7 +81,7 @@ const LENS_DATA = {
       vd: 38.09,
       focalLengthMm: -24.97,
       role: "Front negative member of the first cemented triplet.",
-      glass: "Unmatched (nd 1.72372 / νd 38.09)",
+      glass: "BASF51 (Schott catalog equivalent; production supplier unspecified)",
       indexReference: "d",
       cemented: "C1",
     },

@@ -326,9 +326,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 12.36, label: "12 mm" },
-      { focalLengthMm: 34.62 },
-      { focalLengthMm: 97.98, label: "100 mm" },
+      { focalLengthMm: 12.36, published: true, label: "12 mm" },
+      { focalLengthMm: 34.62, published: true },
+      { focalLengthMm: 97.98, published: true, label: "100 mm" },
     ],
     step: 0.004,
   },
@@ -388,6 +388,11 @@ const LENS_DATA = {
     maxFNumber: 22,
     blades: 7,
     bladeRoundedness: 1,
+  },
+
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source lists plates behind the lens; the last gap holds them as air (t/n).",
   },
 
   groups: [

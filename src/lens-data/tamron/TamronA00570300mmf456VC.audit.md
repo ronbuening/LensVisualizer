@@ -17,3 +17,10 @@ Patent: US8,228,605B2, Example2.
 - All17 original nd/νd pairs exact; no individual source C/F/g or θ ratio.17/17 compatible current curves retained as qualified proxies, vendor-neutral classes and positional LD/XLD correlations remain, no measured APD or supplier/melt identity asserted.
 - Same144405 collimated launch samples:130017retained,0lost,657gained,13731bothblocked; counts not flux. Full source zoom range checked; no actual finite focus states exist.
 - Focused surface validation passes; image-circle has0 undersized surfaces; all9 source zoom stations across the triad reach≥99% format corner and trace within3% FNO, with no rim/iris/trace failure.27 actual SVG focus/zoom states were viewed, zero renderer trim and connected compounds.94 shared dispersion/resolver/partial-line tests passed. Source R/d/asphere coefficients/nd/vd/stop/zoom/focus/tolerances remain invariant. No PDF, per-lens test, shared engine/catalog or generated report is changed.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US8228605.pdf`, Example 2, PDF page 28.
+- The source tabulates all three infinity states. The focal lengths match (71.75 / 150 / 292 mm).
+- The zoom gaps after S5, S12, S18 and S30 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

@@ -4,6 +4,7 @@
  */
 import { buildCanonicalLens } from "../../optics/buildLens.js";
 import { createAnalysisRequest, type AnalysisRequest } from "../../optics/analysis.js";
+import { createPerspectiveTraceContext } from "../../optics/perspective.js";
 import { prepareRuntimeState } from "../../optics/optics.js";
 import { computeMtfSteps, resolveMtfGeometry } from "../../optics/mtf.js";
 import type { MtfJobCache } from "../../optics/mtf.js";
@@ -153,10 +154,15 @@ self.onmessage = (event: MessageEvent<MtfWorkerRequest>) => {
   }
   try {
     if (!lens) throw new Error(initializationError ?? "MTF prescription is unavailable.");
-    const { focusT, zoomT, aberrationT, options } = message.job;
+    const { focusT, zoomT, aberrationT, shiftMm, perspective, options } = message.job;
     const state = prepareRuntimeState(lens, focusT, zoomT, aberrationT);
     const request = createAnalysisRequest({
       preparedState: state,
+      perspectiveTraceContext: perspective
+        ? createPerspectiveTraceContext({ preparedState: state, ...perspective })
+        : shiftMm
+          ? createPerspectiveTraceContext({ preparedState: state, movement: { shiftMm, tiltDeg: 0 } })
+          : null,
       dynamicEFL: 0,
       currentEPSD: options.pupilSemiDiameterMm,
       currentPhysStopSD: options.stopSemiDiameterMm,

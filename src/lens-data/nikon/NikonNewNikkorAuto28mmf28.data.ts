@@ -70,7 +70,7 @@ const LENS_DATA = {
       vd: 33.8,
       indexReference: "d",
       focalLengthMm: 159.9710803004095,
-      glass: "648338 — H-ZF1 nonidentical spectral proxy (source 1.64831/33.8; supplier unspecified)",
+      glass: "SF12 (SUMITA) compatible spectral proxy (source 1.64831/33.8; supplier unspecified)",
       diagramLabel: "L1",
     },
     {
@@ -164,6 +164,10 @@ const LENS_DATA = {
     { label: "13", R: 3858.4, d: 1.848, sd: 8.2, medium: 7 },
     { label: "14", R: -26.0876, d: 38.8696, sd: 8.2 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 38.870 mm air gap after surface 14 ends within 0.010 mm of paraxial focus.",
+  },
 
   focus: {
     closeFocusM: 0.3,

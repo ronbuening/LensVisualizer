@@ -108,7 +108,7 @@ const LENS_DATA = {
       nd: 1.60562,
       vd: 43.92,
       focalLengthMm: -31.25,
-      glass: "BAF4 / N-BAF4 class (Schott, 606439; patent values retained)",
+      glass: "BAF4 (SCHOTT catalog equivalent; production supplier unspecified; patent values retained)",
       role: "Negative cemented partner that relaxes the strong L4a power and contributes Petzval correction.",
       cemented: "D1",
     },
@@ -153,7 +153,7 @@ const LENS_DATA = {
       nd: 1.78831,
       vd: 47.37,
       focalLengthMm: 48.31,
-      glass: "LAF21 / N-LAF21 class (Schott, 788474; patent values retained)",
+      glass: "LAFN21 (SCHOTT catalog equivalent; production supplier unspecified; patent values retained)",
       role: "Final positive meniscus; supplies final convergence and rear-field correction.",
     },
   ],
@@ -178,6 +178,11 @@ const LENS_DATA = {
     { label: "16", R: -728.60256, d: 3.029933, sd: 10.8, medium: 9 },
     { label: "17", R: -36.255168, sd: 13.3 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 0.24,

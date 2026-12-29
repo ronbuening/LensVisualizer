@@ -114,7 +114,7 @@ const LENS_DATA = {
       nd: 1.7552,
       vd: 27.5,
       focalLengthMm: -19.4,
-      glass: "SF4 (Schott SF4 / OHARA S-TIH4 — exact)",
+      glass: "SF4 (Schott catalog equivalent; production supplier unspecified)",
       apd: false,
       role: "Thin dense-flint negative element of the cemented doublet. Highest dispersion in the system (νd = 27.5), providing chromatic correction in the rear group. Front surface r₇ pairs with r₆ across the stop.",
       cemented: "D1",
@@ -140,7 +140,7 @@ const LENS_DATA = {
       nd: 1.8061,
       vd: 40.9,
       focalLengthMm: 48.6,
-      glass: "LaSF3 (Schott LaSF3 / HOYA NBFD3 — exact)",
+      glass: "LAH53 (OHARA catalog equivalent; production supplier unspecified)",
       apd: false,
       role: "Highest-nd element (1.8061). Meniscus concave-to-object; high refractive index keeps curvatures moderate despite strong positive power, and contributes favorably to the Petzval sum. Rear surface r₁₁ constrained by patent condition (3).",
     },
@@ -176,6 +176,11 @@ const LENS_DATA = {
     { label: "12", R: 93.92, d: 2.85, sd: 16.5, medium: 7 },
     { label: "13", R: -114.865, sd: 16.5 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: { closeFocusM: 0.45, description: "Unit focus — entire optical assembly translates forward as a rigid unit." },

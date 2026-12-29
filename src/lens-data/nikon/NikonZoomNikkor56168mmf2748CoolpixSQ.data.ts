@@ -211,9 +211,9 @@ const LENS_DATA = {
   zoom: {
     /* (moved from nominalFno) ── Aperture configuration ── */
     stations: [
-      { focalLengthMm: 5.97, nominalFNumber: 2.87, label: "Wide" },
-      { focalLengthMm: 10.0, nominalFNumber: 3.73 },
-      { focalLengthMm: 16.88, nominalFNumber: 5.22, label: "Tele" },
+      { focalLengthMm: 5.97, nominalFNumber: 2.87, published: true, label: "Wide" },
+      { focalLengthMm: 10.0, nominalFNumber: 3.73, published: true },
+      { focalLengthMm: 16.88, nominalFNumber: 5.22, published: true, label: "Tele" },
     ],
   },
 
@@ -257,8 +257,16 @@ const LENS_DATA = {
       indexReference: "d",
       gapAfterMm: 2.142,
       source: "US 2003/0072085 A1, Example 1 Table 1 surfaces 15–16; mean trailing gap recovered from rounded TL rows",
+      identity: {
+        role: "coverGlass",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent's table ends with a plane-parallel plate, and its text gives the long back focus as room for a low-pass or color-correction filter. It stands 2.142 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "6" },

@@ -137,6 +137,11 @@ const LENS_DATA = {
     { label: "7", R: -37.3, d: 4.0, sd: 14.2, medium: 4 },
     { label: "8", R: -78.66, sd: 14.2 }, // computed BFD; printed a8 = 103.24 mm not reproduced
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: {

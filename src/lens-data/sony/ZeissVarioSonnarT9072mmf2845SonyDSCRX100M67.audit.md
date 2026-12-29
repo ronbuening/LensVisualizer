@@ -33,3 +33,11 @@ Follow-up validation: typecheck, formatting, lint and all 2,717 tests in 276 fil
 - Read local JP WO 2019/188070 A1, PDF page 22, Table 7 (S29 0.032 nd 1.5168 / νd 64.2; S30 air 0.139; S31 0.054 nd 1.5567 / νd 58.6; S32 air 0.107 to image) and page 24, Table 9 (D28 0.554 / 1.503 / 1.996). The pair is the optical filter FL of ¶0106 / Fig. 5. Scaled ×9, the two plates are 0.288 mm and 0.486 mm with 1.251 mm between them and 0.963 mm to the image plane; D28 is now the physical 4.986 / 13.527 / 17.964 mm (legacy 7.702072 / 16.243072 / 20.680072 = D28 + Σ t/n + air, exact). The D28 variable-gap label replaces "BF".
 - Glass: N-BK7 for 1.5168 / 64.2 (bare HOYA BSC7 resolves to S-BSL7 at 1.51633, so it was not used) and OHARA BAL15Y (1.55671 / 58.68) for 1.5567 / 58.6; both pass `resolveCompatibleGlass`. No θgF or clear aperture is printed, so no dPgF or plate `sd` was authored.
 - Plate check against HEAD: EFL identical at all three zoom states; paraxial defocus changes by at most 1e-6 mm, rounding only (0.018 / 0.075 / 0.206 mm, the published image plane, is kept). Physical track grows by Σ t(1 − 1/n) = 0.272 mm to 60.24 / 69.08 / 84.39 mm, matching 9 × Table 9 DT (60.21 / 69.12 / 84.42) to table rounding. Surface audit reports no validation errors; image-circle audit reports no undersized surfaces.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JPWO2019188070A1.pdf`, Numerical Example 3, PDF page 24.
+- The source tabulates all three infinity states. The source is normalized to f = 1; its 1.00 / 2.63 / 7.40 and every
+  spacing were compared after the file's ×9 scale. The file stores the traced focal lengths.
+- The zoom gaps after S5, S12A, S19, S22, S26A and S28A match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

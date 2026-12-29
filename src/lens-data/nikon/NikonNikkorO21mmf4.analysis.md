@@ -57,7 +57,7 @@ L2 is the first positive member of the front cemented triplet. Its strong positi
 
 ### L3 — Biconcave Negative
 
-`nd = 1.6484`, `νd = 33.8`. Glass: **J-SF2 (Hikari; approximate spectral proxy)**. Standalone `f = −8.165977 mm`.
+`nd = 1.6484`, `νd = 33.8`. Glass: **SF12 (Sumita; approximate spectral proxy)**. Standalone `f = −8.165977 mm`.
 
 L3 is the negative central member of Group II. Its standalone power is stronger in magnitude than either adjacent positive element, but the cemented triplet remains net positive because the powers cannot be combined as thin isolated lenses. The shared interfaces and finite thicknesses materially change the triplet's effective power.
 
@@ -75,7 +75,7 @@ L5 begins the rear cemented triplet immediately after the stop. Its meniscus for
 
 ### L6 — Biconcave Negative
 
-`nd = 1.6484`, `νd = 33.8`. Glass: **J-SF2 (Hikari; approximate spectral proxy)**. Standalone `f = −7.878935 mm`.
+`nd = 1.6484`, `νd = 33.8`. Glass: **SF12 (Sumita; approximate spectral proxy)**. Standalone `f = −7.878935 mm`.
 
 L6 is the negative central member of Group III and reuses the same stored `nd/νd` pair and glass-class annotation as L3. Its placement between two positive elements reproduces the patent's positive–negative–positive triplet principle on the image side of the stop.
 
@@ -99,12 +99,12 @@ The patent publishes refractive indices and Abbe numbers (n/ν). It names no gla
 |---|---:|---:|---|---|
 | BACD16 (Hoya; approximate spectral proxy) | 1.6201 | 60.1 | L1 | Compatible approximate spectral proxy; historical vendor unresolved |
 | J-BASF8 (Hikari; approximate spectral proxy) | 1.7264 | 37.8 | L2, L7 | Compatible approximate spectral proxy; historical vendor unresolved |
-| J-SF2 (Hikari; approximate spectral proxy) | 1.6484 | 33.8 | L3, L6 | Compatible approximate spectral proxy; historical vendor unresolved |
+| SF12 (Sumita; approximate spectral proxy) | 1.6484 | 33.8 | L3, L6 | Coefficient-backed catalog equivalent (1.64831 / 33.77); historical vendor unresolved |
 | LF3 (Sumita; approximate spectral proxy) | 1.5816 | 42.1 | L4 | Coefficient-backed catalog equivalent; historical vendor unresolved |
 | S-NSL3 (Ohara; approximate spectral proxy) | 1.5170 | 58.8 | L5 | Compatible approximate crown proxy; historical vendor unresolved |
 | LAK6 (Sumita; approximate spectral proxy) | 1.6422 | 58.2 | L8 | Coefficient-backed catalog equivalent; historical vendor unresolved |
 
-The differing Abbe numbers provide dispersion contrast within the cemented triplets, consistent with ordinary achromatic balancing. The available data do not support an APO designation or a claim of anomalous partial dispersion. LF3 and LAK6 supply coefficient-backed catalog equivalents for wavelength tracing; they are not claims that Sumita supplied the production melts.
+The differing Abbe numbers provide dispersion contrast within the cemented triplets, consistent with ordinary achromatic balancing. The available data do not support an APO designation or a claim of anomalous partial dispersion. SF12, LF3 and LAK6 supply coefficient-backed catalog equivalents for wavelength tracing; they are not claims that Sumita supplied the production melts.
 
 ## Focus Mechanism
 
@@ -158,4 +158,4 @@ The 46° nonparaxial chief ray reaches 21.566243 mm at the solved paraxial image
 
 Figure 2/PDF4, freshly viewed at 600 dpi from its native 347 ppi raster, shows a flat end on each deep singlet concavity. S2 retains its 10.2 mm clear cap and gains a land to 13 mm; S11 retains 8.8 mm and gains a land to 12 mm. Their adopted ratios are .7846 and .7333. The source ratios are approximately .74 and .74, with one-native-pixel bands about ±.007 and ±.007 before ink ambiguity; S2's existing cap lies outward from the schematic endpoint. The scaled47.4978 mm vertex track gives about 20 native px/mm. Every powered face and all four cement interfaces were inspected. The triplet shoulders include steps at powered interfaces, which these opaque glass/air land fields cannot represent faithfully; those approximate tapers remain. The almost planar inner faces supply no separately resolved flat land.
 
-All eight material pairs were freshly read from Example 2/PDF2 and retained. Eight compatible curves remain unchanged. In particular, the J-BASF8 proxy differs from the source by approximately−.002980 in nd and+.23 in vd, and S-NSL3 by+.001229/+.102; they are approximate spectral coverage, not exact historical glass identities. No source partial dispersion or C/F/g values are published. All R/d, scaling, inferred stop position and unit-focus motion, image-plane solve and tolerances remain unchanged.
+All eight material pairs were freshly read from Example 2/PDF2 and retained. Six compatible catalog curves supply the dispersion of the eight elements. In particular, the J-BASF8 proxy differs from the source by approximately−.002980 in nd and+.23 in vd, and S-NSL3 by+.001229/+.102; they are approximate spectral coverage, not exact historical glass identities. No source partial dispersion or C/F/g values are published. All R/d, scaling, inferred stop position and unit-focus motion, image-plane solve and tolerances remain unchanged.

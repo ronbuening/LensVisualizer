@@ -27,3 +27,11 @@ Patent: US 7,075,731 B1, Example 1, Figure 1
 - Fig.1 draws H1 broader than the previous10.7mm body, with an independent rear shoulder. Source body is roughly15–16mm by the source axial ruler/front reference; the adopted14mm is a constrained inference rather than a literal dimension. S7A/S8 continuous caps now share14; S9 has clear10.6 and outer14. Its first10.2 cap failed the full inferred-trim guard (reach10.502192 plus0.05 required), so the adopted cap is10.6. A second independent S14 air-face land keeps11.5 clear and reaches12.8, with its shared S15 grown continuously to12.8. No opaque land is placed on a cemented surface.
 - Strict equivalent numeric cuts, after all edits, pass the full wide-open sweep: S9 reach10.502192mm at wide/close43.1362°, S14 reach10.518478mm at tele/infinity9.5045°, both with0.05mm required margin and no untraced field. No source-depth exemption. Numerical layer/neighbor constraints prevent claiming the full schematic body.
 - Canonical/surface, centered-format chief and aperture checks pass at all three zoom stations. Nine actual SVG states show finite paths and zero hidden trim; sampled stop lattice retains8414, loses0 and gains380 rays, not flux. Source close-focus reconstruction and computed rear image spacing remain qualified.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US7075731.pdf`, Sole example, PDF page 9.
+- The source tabulates all three infinity states. The focal lengths match (28.87 / 49.98 / 72.65 mm).
+- The zoom gaps after S6, S16 and S25 match the print at every station.
+- The gap after S35A is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

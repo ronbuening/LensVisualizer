@@ -67,3 +67,10 @@ The validator accepts the new value and the image-circle floor still reports not
 now runs to 41.9° (20.17 mm, 93% of the corner), just past the design height, where surface 7 clips again; the corner
 itself (43.8°) would also need a larger surface 1. Middle and tele still reach 100%. The analysis quotes no surface-7
 value.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2020118738A.pdf`, Embodiment 1, PDF page 21.
+- The source tabulates all three infinity states. The focal lengths match (25.0078 / 50.1541 / 100.5897 mm).
+- The zoom gaps after S6, S14, S27A, S29A and S33 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

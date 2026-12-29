@@ -158,6 +158,11 @@ const LENS_DATA = {
     { label: "9", R: 67.43, d: 13.5, sd: 24.75, medium: 6 },
     { label: "10", R: -52.21, d: 70.196016, sd: 24.75 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This historical prescription specifies no digital camera or sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   // Required UI endpoint only; no measured MFD or finite-focus state is claimed.
   focus: {

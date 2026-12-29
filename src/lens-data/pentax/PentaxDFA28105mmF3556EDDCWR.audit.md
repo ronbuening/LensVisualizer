@@ -26,3 +26,10 @@ reach the corner (38.2° / 21.1° / 11.7°, 100%) with every rim clear. At the n
 and the rim angle 12.852° (were +0.146711 mm and 10.474° at 10.2 mm), and the resin layer's rim thickness falls from
 0.179230 to 0.137103 mm; the maximum rim angle (44.108°, surface 8) and the largest gap intrusion (81.405%) are
 unchanged. `PentaxDFA28105mmF3556EDDCWR.analysis.md` quotes those values and the 10.2 mm hybrid rim, and was updated.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20170068075A1.pdf`, Numerical Embodiment 2, PDF page 37.
+- The source tabulates all three infinity states. The focal lengths match (28.7 / 54.99 / 102.38 mm).
+- The zoom gaps after S5, S14, S20, S23 and S28 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

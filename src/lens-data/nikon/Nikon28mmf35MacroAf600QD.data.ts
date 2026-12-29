@@ -99,6 +99,11 @@ const LENS_DATA = {
     // Rear-stop station inferred from patent Fig. 3; radius derived from the design f-number, FN = 3.54.
     { label: "STO", R: "flat", d: 22.318 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This fixed lens forms its image on film. The prescription has no sensor stack.",
+    comparisonAir: true,
+  },
 
   focus: { closeFocusM: 0.35, description: "Not modeled; Nikon documents unit focusing with a fixed rear stop." },
 

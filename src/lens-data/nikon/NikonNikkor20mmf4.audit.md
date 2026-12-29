@@ -231,3 +231,10 @@ Current runtime iris3.939408mm and f4 aperture validation replace stale public r
 The patent prints a magnification and no object distance for this state. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-24 — L4b glass label
+
+- Printed pair: 1.60562 / 43.9 (d line). New label row: BAF4 (SCHOTT, discontinued), 1.60562 / 43.93, Δnd +0.000001, Δνd +0.03.
+- The previous label's row, S-BAM4 (OHARA), has the same nd but Δνd −0.19. PgF changes from 0.5721 to 0.5705.
+- Axial colour at infinity: the g-line focus moves by +0.008 to +0.009 mm across the pupil, the C- and F-line foci by 0.004 mm at most.
+- Figure 2(C) (PDF p. 2) draws one spherical-aberration curve and the sine condition, with no second wavelength, so the patent gives no colour check. The production supplier stays open.

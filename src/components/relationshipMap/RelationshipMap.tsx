@@ -85,13 +85,12 @@ export default function RelationshipMap({
           type="button"
           onClick={zoom.reset}
           style={{
-            ...toggleBtn(t, false, { flex: 0, hasRightBorder: false, padding: "4px 10px" }),
+            ...toggleBtn(t, false, { flex: 0, standalone: true, padding: "4px 10px" }),
             position: "absolute",
             top: 8,
             right: 8,
             zIndex: 1,
             borderRadius: 4,
-            border: `1px solid ${t.toggleBorder}`,
           }}
         >
           {msg("maps.focus.reset")}

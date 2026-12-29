@@ -106,7 +106,7 @@ L5 is the second member of T3 and is made of the same glass as L3. The two back-
 
 ### L6 — Biconcave Negative (T4)
 
-nd = 1.56445, νd = 43.75. Glass: LF8 class (Schott, obsolete, 564438; patent "LF 8"). f = −73.7 mm.
+nd = 1.56445, νd = 43.75. Glass: LF8 class (Schott, obsolete, 564438; patent "LF 8"), traced on the discontinued SCHOTT LF8 (1.56444 / 43.75). f = −73.7 mm.
 
 L6 is the only element behind the iris and the telephoto's rear negative group. Its published power of −3.000638 satisfies E = −2.90 ± 0.69. Its contribution to system power (−1.680/f) is reduced by the low marginal height at which it works. The Petzval sum, however, depends only on surface power and index, not on ray height. L6 therefore supplies the largest negative Petzval term in the system (−2.16/f). Together with L3 and the weaker L1, it offsets the positive terms of L2, L4 and L5, leaving a net sum of +0.046/f. That corresponds to a Petzval radius of −5381 mm, about −21.6 f.
 

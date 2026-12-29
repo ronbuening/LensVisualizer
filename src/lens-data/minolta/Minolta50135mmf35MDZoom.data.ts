@@ -260,10 +260,15 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 51.5, label: "Wide" },
-      { focalLengthMm: 131.5, label: "Tele" },
+      { focalLengthMm: 51.5, published: true, label: "Wide" },
+      { focalLengthMm: 131.5, published: true, label: "Tele" },
     ],
     apertureModel: "fixed-iris",
+  },
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
   },
 
   focus: {

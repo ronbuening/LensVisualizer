@@ -107,6 +107,11 @@ const LENS_DATA = {
     { label: "5", R: -146.4, d: 2.6, sd: 8, medium: 3 },
     { label: "6", R: -35.6, d: 91.2325, sd: 8 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This fixed lens forms its image on film. The prescription has no sensor stack.",
+    comparisonAir: true,
+  },
   focus: {
     closeFocusM: 1e15,
     description: "Infinity focus only; the patent gives no close-focus data.",

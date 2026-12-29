@@ -21,3 +21,13 @@ Assignee audit: source-era Schneider names are consolidated as `Jos. Schneider &
 - Reopened original `patents/US3482900.pdf`: sole Figure 1 PDF p. 1 at page scale and 600 dpi, Table I and all four zoom rows p. 4, wavelength wording p. 5. Every 14 nd/νd pair checked; 13 retain compatible coefficient proxies and L11 1.62364/36.75 remains unresolved. Source “587.6 microns” is the recorded unit error normalized as the d-line convention. No measured C/F/g indices, PgF/theta or Sellmeier coefficients published, and no per-lens catalog spectral copies retained. APD remains false; coefficient compatibility is not melt identification.
 - Reviewed all optical rims and concave external ends. Front S1–S5 and moving S6–S10 already follow continuous source envelopes. S7 and S22 show oblique bevels, not independent flat annuli. S18–S20 compound appears square in the schematic, but its shared R19=12.15 mm interface reaches the existing spherical slope boundary near its 10.5 mm cap. An outer rear land alone would protrude beyond that powered interface; an interface land would create an opaque cemented band. Both rejected. Retain the constrained S18/S19/S20 cap sequence 11.7/10.5/10.3 mm and remaining gentle face-to-face height differences; drawing scale/line width does not establish additional powered aperture. No new cuts or extensions.
 - Canonical/surface validation and image-circle checks pass; actual 9-state production SVG inspected and 21 control/half-station states have finite paths with zero hidden trim. All four axial aperture stations within 3%; full centered corner is reachable at all four stations. Common-field 16×16 lattice at 3 focus × 3 zoom × 5 field fractions: 7200 retained, 0 lost, 0 gained rays (counts, not flux). Literal R/d, inferred stop, aperture, static focus, four source zoom rows and tolerances unchanged.
+
+## 2026-12-24 — L6 and L13 glass labels
+
+- L6, printed 1.7283 / 28.66 (d-line): now SF53, a discontinued Schott glass at 1.72830 / 28.69 (Δnd 0.00000, Δνd +0.03). The S-TIH10 row used before
+  missed by −0.00005 / −0.20.
+- L13, printed 1.64831 / 33.77: now SUMITA SF12 at 1.64831 / 33.77 (both residuals zero). The bare code used before resolved to CDGM H-ZF1, which misses by
+  −0.00062 / +0.07.
+- Paraxial colour from the d focus: at 48 mm, C +0.106 → +0.102, F −0.139 → −0.125, g −0.157 → −0.132 mm; at 96 mm, C +0.107 → +0.100, F −0.113 → −0.091,
+  g −0.087 → −0.040 mm.
+- US 3,482,900 has two figures, the section and the zoom motion. It has no aberration figures, so there is no plot to compare.

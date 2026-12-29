@@ -14,6 +14,7 @@ import {
   type DraftFocusKind,
   type DraftValidation,
 } from "../../lensBuilder/draft.js";
+import { downloadBlob } from "../../utils/downloadBlob.js";
 import { exportDataTs, exportJson, importJson, draftFilename } from "../../lensBuilder/serialize.js";
 import { requireUntrustedDraft, MAX_DRAFT_BYTES } from "../../lensBuilder/untrusted.js";
 import { LENS_KEY_PATTERN } from "../../optics/validation.js";
@@ -55,13 +56,7 @@ const FIXED_FOCUS_HINT =
   "Fixed keeps the close row from Infinity or the row nearest the preview from Finite. It uses that row’s modeled distance from a real object to the image. Leaving Fixed starts both rows at the retained spacing. The other original rows are discarded.";
 
 function download(text: string, filename: string, type: string): void {
-  const url = URL.createObjectURL(new Blob([text], { type }));
-  const anchor = document.createElement("a");
-  anchor.href = url;
-  anchor.download = filename;
-  anchor.click();
-  // Give the browser time to start reading before releasing the object URL.
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  downloadBlob(new Blob([text], { type }), filename);
 }
 
 function Section({ title, theme, children }: { title: string; theme: Theme; children: ReactNode }) {

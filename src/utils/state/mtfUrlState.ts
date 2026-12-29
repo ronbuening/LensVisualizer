@@ -22,7 +22,7 @@ const oneOf =
   (value: unknown) =>
     choices.includes(value);
 const isField = (value: unknown) =>
-  value === "overview" || (typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 1);
+  value === "overview" || (typeof value === "number" && Number.isFinite(value) && value >= -1 && value <= 1);
 const isFrequencies = (value: unknown) =>
   Array.isArray(value) &&
   value.length > 0 &&
@@ -42,6 +42,7 @@ const SETTINGS = {
       value >= MTF_MIN_WAVELENGTH_NM &&
       value <= MTF_MAX_WAVELENGTH_NM,
   },
+  t: { key: "targetMode", valid: oneOf("sensor-parallel", "scheimpflug") },
   f: { key: "focus", valid: oneOf("auto", "design", "best-axial") },
   g: { key: "maxGridSize", valid: oneOf(128, 256) },
   v: { key: "view", valid: oneOf("field", "frequency", "aperture", "zoom") },

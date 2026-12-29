@@ -189,3 +189,11 @@ and Example A (printed pp. 17, 29). AP about 14.5 mm at wide. D22 is −2.59 mm.
 the vertex but clear of the tip of the glass. In a 420 px wide crop the opposed tips are about 174 px apart.
 The S23–34 span is 223 px for 37.13 mm. Allow ±0.6 mm and unknown zoom variation. The 14.5 mm trial rejects 24
 of 448 axial cells at tele. A single wide section cannot establish the schedule.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2020118807A.pdf`, Example A, PDF page 18.
+- The source tabulates all three infinity states. The focal lengths match (28.9 / 50 / 67.9 mm).
+- The zoom gaps after S5, S13A and S34 match the print at every station.
+- The gap after S21 is the printed spacing less a constant 2.590 mm.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

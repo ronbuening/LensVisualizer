@@ -63,7 +63,7 @@ const LENS_DATA = {
       vd: 44.5,
       indexReference: "e",
       focalLengthMm: 98.92,
-      glass: "Unmatched (LAF2-class patent e-line value; no verified d-line catalog identity)",
+      glass: "N-LAF2 (Schott catalog equivalent; patent vendor not named)",
       role: "Front positive meniscus collector; high-index moderate-dispersion glass reduces curvature for the required front power.",
     },
     {
@@ -88,7 +88,7 @@ const LENS_DATA = {
       vd: 32.0,
       indexReference: "e",
       focalLengthMm: -21.3,
-      glass: "Unmatched (dense-flint patent e-line value; no verified d-line catalog identity)",
+      glass: "SF5 (Schott catalog equivalent; patent vendor not named)",
       role: "High-dispersion negative member of the front cemented doublet; supplies most of the doublet's negative power.",
       cemented: "D1",
     },
@@ -144,6 +144,11 @@ const LENS_DATA = {
     { label: "10", R: -36.6937, d: 2.7039, sd: 12.8, medium: 6 },
     { label: "11", R: -19.8924, sd: 12.8 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 0.27,

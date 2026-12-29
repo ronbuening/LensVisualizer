@@ -69,11 +69,11 @@ Its main role is chromatic rather than power-dominant. FK3 provides $\nu_d = 65.
 
 ### L4 — Plano-Concave Dense Flint, Rear Element of Cemented Triplet
 
-$n_d = 1.6890$, $\nu_d = 31.0$. Glass: SF8 / N-SF8 equivalent (Schott). Standalone $f = -37.649$ mm at patent scale (−13.146 mm scaled).
+$n_d = 1.6890$, $\nu_d = 31.0$. Glass: PBM28 (OHARA), a leaded SF8-type catalog equivalent; supplier not identified. Standalone $f = -37.649$ mm at patent scale (−13.146 mm scaled).
 
 L4 is the strongly negative rear element of Group II. It has a plane cemented front face at R5 = $\infty$ and a concave rear face R6 = +25.94 mm. The patent identifies this element as the plano-concave member facing the second air space.
 
-This is the highest-dispersion element in the system. Its strong negative power and low Abbe number work against L3's low-dispersion FK3 crown at the cemented interface. Modern SCHOTT N-SF8 is not the historical lead flint itself, but its published $n_d = 1.68894$ and $\nu_d = 31.31$ are close enough to the patent constants to treat it as the practical catalog equivalent for chromatic modeling.
+This is the highest-dispersion element in the system. Its strong negative power and low Abbe number work against L3's low-dispersion FK3 crown at the cemented interface. OHARA PBM28, a discontinued leaded flint at $n_d = 1.68893$ and $\nu_d = 31.08$, supplies the dispersion curve. The lead-free SCHOTT N-SF8 has the same index, but its Abbe number is 31.31 and its partial dispersion $P_{g,F}$ is 0.006 higher, so the leaded glass is the closer model for a flint of the 1930s.
 
 ### L5 — Negative Meniscus, Front Element of Cemented Rear Doublet
 
@@ -107,7 +107,7 @@ OHARA S-TIL6 provides the closest coefficient-backed curve inside the runtime co
 |---|---:|---:|---|---|---|
 | A | 1.6716 | 47.2 | N-BAF10 catalog equivalent (672472) | L1, L2, L6 | Exact vintage designation and supplier unidentified |
 | B | 1.4645 | 65.7 | FK3 (Schott) | L3, L5 | Confirmed against SCHOTT inquiry-glass data |
-| C | 1.6890 | 31.0 | SF8 / N-SF8 equivalent (Schott) | L4 | Modern SCHOTT N-SF8 matches within transcription tolerance |
+| C | 1.6890 | 31.0 | PBM28 catalog equivalent (OHARA) | L4 | Leaded SF8-type glass; production supplier unspecified |
 | D | 1.5333 | 48.9 | S-TIL6 equivalent; patent 533489 | L7 | Production supplier unspecified |
 
 The design uses a restricted glass palette, appropriate for a 1930s cemented-group lens. Two FK3 elements are used as low-dispersion correction partners: L3 against the dense flint L4 in the front triplet, and L5 against the higher-index positive L6 in the rear doublet. L4 supplies the strongest dispersion correction because it combines high refractive index with low Abbe number.
@@ -158,6 +158,6 @@ The aperture stop is not specified in the patent. For the renderer, it is insert
 
 1. Ludwig Bertele, “Photographic Lens System,” US Patent 2,084,309, filed January 6, 1936, German priority June 16, 1934, granted June 22, 1937.
 2. SCHOTT AG, “Optical Glass — Datasheets of Inquiry Glasses,” FK3 data sheet, $n_d = 1.46450$, $\nu_d = 65.77$, glass code 464658.227.
-3. SCHOTT AG, “N-SF8 Optical Glass Data Sheet,” $n_d = 1.68894$, $\nu_d = 31.31$, glass code 689313.290.
+3. OHARA all-products glass catalog, including discontinued glasses, PBM28, $n_d = 1.68893$, $\nu_d = 31.08$; and SCHOTT AG, “N-SF8 Optical Glass Data Sheet,” $n_d = 1.68894$, $\nu_d = 31.31$, glass code 689313.290.
 4. Rudolf Kingslake, *A History of the Photographic Lens*, Academic Press, 1989, Sonnar/Biogon historical context.
 5. Lens-db.com, “Carl Zeiss Jena Biogon 35mm F/2.8 [T] (1936),” production-family metadata and 63.4° diagonal field reference.

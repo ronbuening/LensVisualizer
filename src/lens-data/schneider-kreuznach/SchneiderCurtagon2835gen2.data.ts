@@ -90,7 +90,7 @@ const LENS_DATA = {
       vd: 41.14,
       indexReference: "d",
       focalLengthMm: 29.2655,
-      glass: "BASF7 — 702411 coordinate; compatible spectral proxy (supplier unconfirmed)",
+      glass: "BASF52 — coordinate-compatible spectral proxy (supplier unconfirmed)",
       apd: false,
       role: "First positive lens of rear component II.",
       diagramLabel: "L2",
@@ -168,6 +168,11 @@ const LENS_DATA = {
     { label: "11", R: -30.9636, d: 2.7267, sd: 8.5, medium: 6 },
     { label: "12", R: -17.34474, d: 37.7894782771, sd: 8.5 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This historical prescription specifies no digital camera or sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 0.3,

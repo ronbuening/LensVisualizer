@@ -89,7 +89,7 @@ const LENS_DATA = {
       nd: 1.77551,
       vd: 37.9,
       indexReference: "d",
-      glass: "Unmatched (patent nd 1.77551, νd 37.9; no catalog row at these coordinates)",
+      glass: "LAF13 (SCHOTT catalog equivalent; production supplier unspecified)",
       focalLengthMm: 37.61951606696508,
       role: "Thick biconvex positive element directly ahead of the stop, nearly flat at the rear.",
     },
@@ -251,6 +251,10 @@ const LENS_DATA = {
       sd: 9,
     },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 36.103 mm air gap after surface 16 ends within 0.001 mm of paraxial focus.",
+  },
   focus: {
     closeFocusM: 0.3227288484089109,
     keyframes: [0, 1],

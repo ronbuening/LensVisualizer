@@ -100,7 +100,7 @@ const LENS_DATA = {
       vd: 38.8,
       indexReference: "e",
       focalLengthMm: -23.183,
-      glass: "Unmatched (flint/barium-flint position; no confident public catalog match; patent n_e)",
+      glass: "BAFD1 (Hoya catalog equivalent; barium dense flint, production supplier unspecified)",
       apd: false,
       role: "Negative rear element of the front doublet; creates the weak positive cemented junction at R4.",
       cemented: "D1",
@@ -140,7 +140,7 @@ const LENS_DATA = {
       vd: 46.9,
       indexReference: "e",
       focalLengthMm: -19.237,
-      glass: "Unmatched (BaF13-class patent e-line value; no verified d-line catalog identity)",
+      glass: "BAF10 (Hoya catalog equivalent; barium flint, production supplier unspecified)",
       apd: false,
       role: "Negative front element of the rear cemented doublet; forms weak positive cemented junction with L7.",
       cemented: "D2",
@@ -154,7 +154,7 @@ const LENS_DATA = {
       vd: 54.6,
       indexReference: "e",
       focalLengthMm: 12.082,
-      glass: "Unmatched (LAK9-class lanthanum crown; patent e-line value stored)",
+      glass: "N-LAK9 (Schott catalog equivalent; lanthanum crown, production supplier unspecified)",
       apd: false,
       role: "Rear positive doublet member and final strong converging element.",
       cemented: "D2",
@@ -177,6 +177,11 @@ const LENS_DATA = {
     { label: "11", R: 12.53, d: 6.3, sd: 8.6, medium: 7 },
     { label: "12", R: -20.125, sd: 8.6 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 0.3,

@@ -178,12 +178,14 @@ most steeply curved surface in the lens. The index step across this junction is 
 
 #### E6 — Biconvex Positive (triplet core)
 
-nd = 1.6968, νd = 56.5. Glass: H-LaK12 (CDGM) (nd-exact, νd equivalent). f = +18.24 mm.
+nd = 1.6968, νd = 56.5. Glass: LAK31 (Schott) (discontinued; catalog equivalent). f = +18.24 mm.
 
 E6 is the strongest element in the design: standalone, f = +18.24 mm; in place, it contributes 3.66 times the system
 power at the wide station and 5.97 times at the tele station. Both of its faces are cemented. The printed νd = 56.5
 lies about one unit above the common 1.6968 / 55.5 lanthanum-crown class. The US family document prints the same
-value, so it is kept as published.
+value, so it is kept as published. The discontinued Schott glass LAK31 (1.69673 / 56.42) lies within 0.0001 in nd and
+0.08 in νd of the printed pair and is used as the catalog equivalent; its dispersion formula comes from a legacy Schott
+glass library rather than a current Schott publication.
 
 #### E7 — Negative Meniscus, concave to object (triplet rear)
 
@@ -249,9 +251,9 @@ library rather than a current HOYA publication.
 ## Glass Identification
 
 The patent gives only nd and νd. The labels below come from an unseeded nearest-neighbour search of current OHARA,
-HOYA, Schott, Sumita, HIKARI and CDGM catalogs, using the distance √(Δnd² + (Δνd/50)²). A match of coordinates does
-not identify the supplier or the 1981 melt, and discontinued glasses of the period are not represented in current
-catalogs.
+HOYA, Schott, Sumita, HIKARI and CDGM catalogs, using the distance √(Δnd² + (Δνd/50)²). Current catalogs leave out most
+discontinued glasses of the period, so LAK31 (E6) and NBFD9 (E13) come from legacy glass libraries. A match of
+coordinates does not identify the supplier or the 1981 melt.
 
 | Glass (label) | nd | νd | Elements | Class | Match |
 |---|---|---|---|---|---|
@@ -259,7 +261,7 @@ catalogs.
 | Unmatched (807316) | 1.80741 | 31.6 | E2 | lanthanum dense flint | none in current catalogs; code of discontinued Schott LaSF8 |
 | S-TIH53WN / FDS90 class | 1.84666 | 23.9 | E4 | dense flint | exact |
 | S-LAH60 | 1.834 | 37.1 | E5 | lanthanum flint | close |
-| H-LaK12 | 1.6968 | 56.5 | E6 | lanthanum crown | equivalent |
+| LAK31 | 1.6968 | 56.5 | E6 | lanthanum crown | LAK31 (1.69673 / 56.42; close, discontinued) |
 | FF8 | 1.75 | 25.1 | E7 | dense flint | close |
 | PCD4 / N-PSK53A class | 1.618 | 63.5 | E8 | phosphate crown | close |
 | S-TIH6 / SF6 class | 1.80518 | 25.4 | E9 | dense flint | exact |

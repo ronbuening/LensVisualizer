@@ -193,8 +193,15 @@ const LENS_DATA = {
       glass: "S-BSL7",
       gapAfterMm: 0.745,
       source: "US 8,755,132 B2, Example 1 surfaces 12–13",
+      identity: {
+        role: "coverGlass",
+        owner: "camera",
+        basis: "stated",
+        evidence: "The patent identifies C as the cover glass of the image sensor ahead of the image plane.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "2" },

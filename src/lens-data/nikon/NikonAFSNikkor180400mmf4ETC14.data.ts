@@ -477,9 +477,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 183.6, nominalFNumber: 4.080000000000006, label: "Wide" },
-      { focalLengthMm: 300, nominalFNumber: 4.081544793063073 },
-      { focalLengthMm: 392, nominalFNumber: 4.083208878350958, label: "Tele" },
+      { focalLengthMm: 183.6, nominalFNumber: 4.080000000000006, published: true, label: "Wide" },
+      { focalLengthMm: 300, nominalFNumber: 4.081544793063073, published: true },
+      { focalLengthMm: 392, nominalFNumber: 4.083208878350958, published: true, label: "Tele" },
     ],
     apertureModel: "fixed-iris",
   },
@@ -547,8 +547,16 @@ const LENS_DATA = {
       glass: "J-BK7 (Hikari catalog equivalent; production supplier unspecified)",
       gapAfterMm: 0.114,
       source: "WO 2019/131993 A1, second embodiment Example 1, Table 8 surfaces 57–58",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent lists two optical filters (¶0254). FL1 is the slip-in filter of the lens and is drawn; FL2 stands behind the last lens group. It stands 0.114 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1 (+)", fromSurface: "1", toSurface: "15" },

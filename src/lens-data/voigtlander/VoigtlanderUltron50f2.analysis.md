@@ -37,7 +37,7 @@ Focal lengths use the thick-lens expression with each element's center thickness
 | L3 | 1.64691 | 33.9 | SF2 coordinate proxy (source nd=1.64691, νd=33.9; production supplier unspecified) | -29.88 |
 | L4 | 1.63652 | 35.5 | S-TIM6 coordinate proxy (catalog nd=1.636358, νd=35.391923; source 1.63652/35.5; supplier unspecified) | -15.34 |
 | L5 | 1.69347 | 53.5 | LAC13 coordinate proxy (catalog nd=1.69350, νd=53.34; source 1.69347/53.5; supplier unspecified) | 18.75 |
-| L6 | 1.72381 | 38.0 | S-BAH28 coordinate proxy (catalog nd=1.72342, νd=37.955602; source 1.72381/38.0; supplier unspecified) | 45.62 |
+| L6 | 1.72381 | 38.0 | BASF8 (SUMITA; catalog 1.72342 / 37.97 against patent nd 1.72381, νd 38.0; production glass unspecified) | 45.62 |
 
 The front two positive menisci supply converging power before the negative L3. L4 is the negative member after the stop, followed by positive L5 and L6. The patent emphasizes the increasing image-side index sequence1.63652→1.69347→1.72381 in conjunction with its curvature conditions. That source design argument does not establish quantitative isolated aberration contributions.
 
@@ -45,7 +45,7 @@ The front two positive menisci supply converging power before the negative L3. L
 
 The patent identifies coordinates, not commercial formulations or suppliers. The former suggestions of thorium, lanthanum or barium chemistry are removed. All catalog names now explicitly denote inferred coordinate proxies. Their d-line indices and Abbe numbers remain distinct from the authoritative source values.
 
-Existing N-SK16 and SF2 counterparts remain compatible. Four previously unresolved annotations now use existing compatible catalog curves: K-LaK11 for L2, S-TIM6 for L4, LAC13 for L5 and S-BAH28 for L6. K-LaK11 is the loosest of these matches, with index difference−.00123 and Abbe difference+.3; it is not an identification of the original glass. LAC13 is a closer coordinate counterpart than the former LaK9 suggestion. Source partial-dispersion measurements are absent, so no patent APD claim is added.
+Existing N-SK16 and SF2 counterparts remain compatible. The other elements take compatible catalog curves: K-LaK11 for L2, S-TIM6 for L4, LAC13 for L5 and BASF8 for L6. K-LaK11 is the loosest of these matches, with index difference−.00123 and Abbe difference+.3; it is not an identification of the original glass. LAC13 is a closer coordinate counterpart than the former LaK9 suggestion. Source partial-dispersion measurements are absent, so no patent APD claim is added.
 
 ## Focus Mechanism
 
@@ -69,7 +69,7 @@ The source numerical example is authoritative for prescription and stop location
 
 - [Original US2627204 patent PDF](https://patentimages.storage.googleapis.com/b9/af/79/9003ea70ba704d/US2627204.pdf), retrieved because the local publication was missing; stored as ignored patents/US2627204.pdf. Figure3 p.2, numerical ExampleII p.6, conflicting claim4 p.9; descriptive field discussion p.5.
 - [US2627204A publication](https://patents.google.com/patent/US2627204A/en).
-- Existing local vendor-catalog entries: SUMITA K-LaK11, OHARA S-TIM6/S-BAH28 and HOYA LAC13. Their source metadata is retained in the catalog; these are coordinate proxies only.
+- Existing local vendor-catalog entries: SUMITA K-LaK11/BASF8, OHARA S-TIM6 and HOYA LAC13. Their source metadata is retained in the catalog; these are coordinate proxies only.
 
 
 ## Production mount assignment

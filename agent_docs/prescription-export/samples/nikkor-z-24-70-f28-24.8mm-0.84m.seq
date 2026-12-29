@@ -1,0 +1,130 @@
+! Source: WO 2020/136749 A1, Example 1 - Kosuke Machida, Osamu Gomibuchi,
+! Kenichi Kitano, Mizuki Wayu, Tsuneo Watanabe, Makoto Horikoshi, Ichiro Imaei
+! A model of the published design, not the maker's production data.
+! CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/
+! Credit: Surface and Stop, https://surfaceandstop.com/lens/nikkor-z-24-70-f28/
+! Published position: focal length 24.269 mm, f/2.92, object 704.889 mm before
+! the first surface
+! Glass is given by index, stated for the d line, which is the primary
+! wavelength.
+! The object distance is the focus slider's, not one the source states.
+LEN NEW
+RDM Y
+TITLE 'NIKON NIKKOR Z 24-70mm f/2.8 S'
+DIM M
+EPD 8.475756679543418
+WL 656.2725 587.5618 486.1327 435.8343
+REF 2
+WTW 1 1 1 1
+YAN 0 28.041441922586145 40.05920274655164
+PRV
+  PWL 656.2725 587.5618 486.1327 435.8343
+  'LV1' 1.83648826 1.84666000 1.87209520 1.89418970 ! S-TIH53 (catalog-compatible inference, patent supplier unspecified)
+  'LV2' 1.75062606 1.75500000 1.76505682 1.77295829 ! S-LAH97 (catalog-compatible inference, patent supplier unspecified)
+  'LV3' 1.76779945 1.77250000 1.78337453 1.79197343 ! S-LAH66 (catalog-compatible inference, patent supplier unspecified)
+  'LV4' 1.73935463 1.74389000 1.75442379 1.76275270 ! M-NBF1 (catalog-compatible inference, patent supplier unspecified)
+  'LV5' 1.72083839 1.72825000 1.74650012 1.76207433 ! J-SF10 (catalog-compatible inference, patent supplier unspecified)
+  'LV6' 1.61503618 1.61800000 1.62479404 1.63010348 ! S-PHM52 (catalog-compatible inference, patent supplier unspecified)
+  'LV7' 1.68975014 1.69370000 1.70275099 1.70984498 ! LAC13 (catalog-compatible inference, patent supplier unspecified)
+  'LV8' 1.59053984 1.59319000 1.59927600 1.60402845 ! J-PSKH1 (catalog-compatible inference, patent supplier unspecified)
+  'LV9' 1.73130943 1.73800000 1.75418527 1.76767299 ! J-KZFH9 (catalog-compatible inference, patent supplier unspecified)
+  'LV10' 1.49598031 1.49782000 1.50200928 1.50525647 ! J-FKH1 (catalog-compatible inference, patent supplier unspecified)
+  'LV11' 1.71436782 1.72047000 1.73512578 1.74723750 ! S-NBH8 (catalog-compatible inference, patent supplier unspecified)
+  'LV12' 1.59077126 1.59349000 1.59962915 1.60437504 ! J-PSKH4 (catalog-compatible inference, patent supplier unspecified)
+  'LV13' 1.78666005 1.79189000 1.80424197 1.81422926 ! 792450 - dense lanthanum crown (patent nd=1.79189, vd=45.04, no exact public catalog match)
+  'LV14' 1.93123705 1.94595000 1.98383553 2.01826475 ! FDS18 (catalog-compatible inference, patent supplier unspecified)
+  'LV15' 1.84577335 1.85207000 1.86700160 1.87909148 ! M-TAFD305 (catalog-compatible inference, patent supplier unspecified)
+  'LV16' 1.58618756 1.58913000 1.59582410 1.60103404 ! S-BAL35 (catalog-compatible inference, patent supplier unspecified)
+END
+SO 0 704.8891232175309
+S 234.3873 2.5 'LV1' ! 1
+  CIR 34
+S 109.518 5.2 'LV2' ! 2
+  CIR 34
+S 389.6852 0.2 ! 3
+  CIR 31.5
+S 59.0627 5.7 'LV3' ! 4
+  CIR 28.8
+S 135.3649 1.78 ! 5
+  CIR 28.8
+S 218.442 2 'LV4' ! 6A
+  ASP
+  A 0.00000527866
+  B -5.41835E-9
+  C 1.33113E-11
+  D -2.04736E-14
+  E 2.0509E-17
+  CIR 21.5
+S 18.6957 9.658 ! 7
+  CIR 16.3
+S -59.6856 1.3 'LV3' ! 8
+  CIR 14.5
+S 59.6856 0.442 ! 9
+  CIR 13.853452854794
+S 39.2099 6.4 'LV5' ! 10
+  CIR 14.2
+S -48.6731 1.933 ! 11
+  CIR 14.2
+S -26.4065 1.3 'LV6' ! 12
+  CIR 13
+S -71.7612 19.285 ! 13
+  CIR 13
+S 0 1.712 ! STO
+  STO
+  CIR 8.53951906569128
+S 71.8876 2.5 'LV7' ! 15A
+  ASP
+  A -0.00000455747
+  B -1.40092E-10
+  C -8.81384E-13
+  D -8.42653E-15
+  CIR 14.2
+S 127.6411 0.716 ! 16
+  CIR 14.2
+S 38.7492 5.9 'LV8' ! 17
+  CIR 14.8
+S -105.4274 9.167 ! 18
+  CIR 14.8
+S 67.0276 1.3 'LV9' ! 19
+  CIR 14.5
+S 19.5126 9.7 'LV10' ! 20
+  CIR 14.5
+S -50.5609 4.137 ! 21
+  CIR 13.7
+S -23.9237 1.2 'LV11' ! 22
+  CIR 11.795478540525604
+S -56.2081 0.2 ! 23
+  CIR 12.2
+S 103.1749 5.9 'LV12' ! 24
+  CIR 13.5
+S -33.0197 3.249 ! 25
+  CIR 13.5
+S -70.6288 3.5 'LV13' ! 26
+  CIR 14.5
+S -38.2153 6.6 ! 27A
+  ASP
+  A 0.0000109543
+  B -2.36281E-8
+  C 1.42728E-10
+  D -5.02724E-13
+  E 7.518E-16
+  CIR 14.5
+S -43.9824 3 'LV14' ! 28
+  CIR 15
+S -32.4253 0.2 ! 29
+  CIR 15
+S -100.5837 1.5 'LV15' ! 30A
+  ASP
+  A -0.00000218913
+  B -2.29301E-8
+  C 3.94582E-11
+  D -9.842E-14
+  CIR 15
+S 88.1634 7.847 ! 31
+  CIR 15
+S -25.2838 1.4 'LV16' ! 32
+  CIR 16.7
+S -45.3661 11.93 ! 33
+  CIR 16.7
+SI 0 0
+GO

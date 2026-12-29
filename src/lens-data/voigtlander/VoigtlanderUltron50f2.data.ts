@@ -108,7 +108,7 @@ const LENS_DATA = {
       nd: 1.72381,
       vd: 38.0,
       focalLengthMm: 45.62,
-      glass: "S-BAH28 coordinate proxy (catalog nd=1.72342, νd=37.955602; source 1.72381/38.0; supplier unspecified)",
+      glass: "BASF8 (SUMITA; catalog 1.72342 / 37.97 against patent nd 1.72381, νd 38.0; production glass unspecified)",
       apd: false,
       role: "Rear collective element — highest index in the system, satisfying Tronnier's progressive-index condition.",
     },
@@ -133,6 +133,11 @@ const LENS_DATA = {
     { label: "10", R: 188.312, d: 3.897, sd: 10.0, medium: 6 }, // L6 front
     { label: "11", R: -39.691, sd: 9.8 }, // L6 rear → air (BFD)
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: {

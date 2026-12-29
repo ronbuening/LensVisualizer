@@ -119,7 +119,7 @@ const LENS_DATA = {
       vd: 44.5,
       indexReference: "d",
       focalLengthMm: -34.3316,
-      glass: "BAF22 (683445 barium-flint coordinate; catalog equivalent, vendor undetermined)",
+      glass: "BAF50 (SCHOTT barium flint; catalog equivalent, vendor undetermined)",
       role: "Negative member of the cemented L4-L5 positive doublet.",
       diagramLabel: "L4",
       cemented: "D1",
@@ -214,6 +214,11 @@ const LENS_DATA = {
     { label: "16", R: 2397.602398, d: 2.397602, sd: 8.5, medium: 9 },
     { label: "17", R: -21.596164, d: 36.611389, sd: 8.5 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 0.25,

@@ -209,7 +209,7 @@ const LENS_DATA = {
       indexReferenceNote: "Patent n/ν spectral line not stated; values are traced as d-line on that assumption.",
       focalLengthMm: 16.704838914558806,
       glass:
-        "J-LLF1 (catalog-compatible spectral proxy; production supplier unresolved; catalog Δnd=0.000140, Δvd=-0.390)",
+        "LLF1 (catalog-compatible spectral proxy; production supplier unresolved; catalog Δnd=0.000140, Δvd=-0.150)",
       role: "Thick positive rear member of cemented doublet D1.",
       cemented: "D1",
     },
@@ -338,6 +338,10 @@ const LENS_DATA = {
     { label: "27", R: 315.5, d: 5.7, sd: 7.6, medium: 15 },
     { label: "28", R: -23.86, d: 38.77, sd: 7.8 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 38.770 mm air gap after surface 28 ends within 0.023 mm of paraxial focus.",
+  },
 
   /* ── Focus configuration ── */
   focus: {

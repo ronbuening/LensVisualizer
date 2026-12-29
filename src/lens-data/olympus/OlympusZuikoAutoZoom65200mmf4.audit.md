@@ -18,3 +18,10 @@ Patent: US 4,568,150, Embodiment 4 / Claim 7
 - The authored L10 / S17 coordinate is nd = 1.50048, νd = 65.99, encoded by `500660`.
 - SUMITA's discontinued-inclusive all-glass catalog publishes BK4 at the same code and nd = 1.50048, νd = 66.0.
 - Relabeled L10 as a coefficient-backed BK4 catalog equivalent while leaving the production supplier unspecified. Geometry remains unchanged.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US_4568150_A.pdf`, Embodiment 4, PDF page 24.
+- The source tabulates all three infinity states. The focal lengths match (66.923 / 113.941 / 194.149 mm).
+- The zoom gaps after S5, S12 and S15 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

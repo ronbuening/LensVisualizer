@@ -122,7 +122,7 @@ const LENS_DATA = {
       vd: 47.15,
       indexReference: "e",
       focalLengthMm: 26.13,
-      glass: "Unmatched (LaF21/N-LAF21-class lanthanum flint; patent ne=1.79227, νe=47.15)",
+      glass: "LAFN21 (Schott catalog equivalent; patent ne=1.79227, νe=47.15; production supplier unspecified)",
       role: "High-index, moderate-dispersion positive member of the rear doublet; nearly cancels L4 in group power while maintaining correction leverage.",
       cemented: "D2",
     },
@@ -135,7 +135,7 @@ const LENS_DATA = {
       vd: 47.15,
       indexReference: "e",
       focalLengthMm: 54.42,
-      glass: "Unmatched (LaF21/N-LAF21-class lanthanum flint; patent ne=1.79227, νe=47.15)",
+      glass: "LAFN21 (Schott catalog equivalent; patent ne=1.79227, νe=47.15; production supplier unspecified)",
       role: "Rear positive element with a planar object-facing surface; completes the FIG. 2 three-pair matched-radius form.",
     },
   ],
@@ -153,6 +153,11 @@ const LENS_DATA = {
     { label: "10", R: "flat", d: 3.72225, sd: 12.3, medium: 6 },
     { label: "11", R: -43.11825, sd: 12.5 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 0.5,

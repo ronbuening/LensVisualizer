@@ -46,6 +46,8 @@ describe("SliderControl", () => {
     expect(input.max).toBe("1");
     expect(input.step).toBe("0.01");
     expect(input.value).toBe("0.5");
+    /* Read out as the distance or f-number shown, not as the 0–1 position. */
+    expect(input.getAttribute("aria-valuetext")).toBe("2.5m");
   });
 
   it("calls onChange when slider value changes", () => {
@@ -119,6 +121,25 @@ describe("SliderControl", () => {
     // CollapseButton renders a button element
     const buttons = document.querySelectorAll("button");
     expect(buttons.length).toBeGreaterThan(0);
+  });
+
+  it("gives up the label's alignment padding before a button loses width", () => {
+    render(
+      <SliderControl
+        {...baseProps}
+        displayNote="marketed 23 cm"
+        action={<button>MOTION</button>}
+        collapsible
+        expanded={false}
+      />,
+    );
+    const label = screen.getByText("Focus");
+    expect(label.style.maxWidth).toBe("60px");
+    expect(label.style.minWidth).not.toBe("60px");
+    const action = screen.getByRole("button", { name: "MOTION" }).parentElement!;
+    expect(action.style.flexShrink).toBe("0");
+    expect(action.style.whiteSpace).toBe("nowrap");
+    expect(document.querySelector<HTMLElement>("[aria-expanded]")!.style.flexShrink).toBe("0");
   });
 
   it("applies side layout styles when useSideLayout is true", () => {

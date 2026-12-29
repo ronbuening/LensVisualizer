@@ -31,3 +31,14 @@ Patent: DE 1 183 707 B, single worked prescription
   the obsolete unmatched guard from L4.
 - Strict coverage rises by one surface. L2 and the N-SF8-class L5 remain unmatched; no source values or geometry
   changed.
+
+## 2026-12-24 — L1 and L5 glass labels
+
+- L1 (printed nₑ 1.57125, νₑ 55.8) now names Schott N-BAK4: Δnₑ −0.000001, Δνₑ −0.10. L5 (1.69416 / 30.9) names Hoya
+  FD8: 0.000000 and +0.03. Both were `Unmatched` e-line guards and traced from the Abbe number.
+- Other catalog curves fit the same pairs: Hoya BAC4 for L1 (−0.02 in νₑ, P_g,F 0.5485 against 0.5487), where N-BAK4 was
+  chosen for its maker family; for L5 Ohara PBM28 and the newer E-FD8, J-SF8, S-TIM28 and N-SF8.
+- Axial colour against e moves by at most 0.005 mm: C′ goes from +0.221 to +0.225 mm and g from −0.039 to −0.042 mm near
+  the axis.
+- The patent's only figure is the section drawing, so there is no plot to check against. The labels are catalog
+  equivalents; the production suppliers are not established.

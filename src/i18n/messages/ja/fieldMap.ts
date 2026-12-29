@@ -2,6 +2,11 @@ import type { TranslationOf } from "../../types.js";
 import type { fieldMap as source } from "../en/fieldMap.js";
 
 export const fieldMap = {
+  "fieldMap.photo": "写真",
+  "fieldMap.sensor": "センサー",
+  "fieldMap.orientation": "マップの向き",
+  "fieldMap.photoNote": "正立した写真はセンサー上の投影像と上下左右が逆です。",
+  "fieldMap.mapHelp": "半径方向のMTFを補間しています。斜線部分には利用可能なサンプルがありません。",
   "fieldMap.title": "像面マップ",
   "fieldMap.help":
     "各評価量は、それぞれのタブの曲線を光軸のまわりに回転し、画面で切り取ったものです。輪は1つ目の評価量の切りのよい値、色は2つ目の評価量を、なめらかな階調または切りのよい値ごとの帯で示します。「細かさ」は輪と帯の間隔、「配色」と「範囲」は色と、このレンズの値が使う色の幅を決めます。斜線の部分にはデータがありません。",

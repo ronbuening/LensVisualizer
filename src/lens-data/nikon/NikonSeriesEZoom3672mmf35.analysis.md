@@ -96,7 +96,7 @@ justify promoting one vendor's grade to a source fact.
 
 ### L3 - Positive Meniscus
 
-`nd = 1.79504, νd = 28.4.` Glass: `J-LAFH3 coordinate-compatible spectral proxy (patent 795284; production supplier unspecified)`. Standalone
+`nd = 1.79504, νd = 28.4.` Glass: `LAF9 coordinate-compatible spectral proxy (SCHOTT, discontinued; production supplier unspecified)`. Standalone
 `f = +69.989 mm`.
 
 L3 is the sole positive element in G1 and completes the patent's negative-negative-positive front-group sequence. Its
@@ -132,7 +132,7 @@ by a fictitious cemented-doublet power.
 
 ### L6 - Biconcave Negative
 
-`nd = 1.79504, νd = 28.4.` Glass: `J-LAFH3 coordinate-compatible spectral proxy (patent 795284; production supplier unspecified)`. Standalone
+`nd = 1.79504, νd = 28.4.` Glass: `LAF9 coordinate-compatible spectral proxy (SCHOTT, discontinued; production supplier unspecified)`. Standalone
 `f = -20.563 mm`.
 
 L6 has the shortest absolute standalone focal length among the negative elements and therefore the strongest standalone negative power. It interrupts
@@ -180,7 +180,7 @@ unspecified.
 | --- | ---: | ---: | --- | --- |
 | `NBFD3 coordinate-compatible spectral proxy (patent 805395; production supplier unspecified)` | 1.80454 | 39.5 | L1 | Near-exact coefficient-backed proxy |
 | `H-LaF3B coordinate-compatible spectral proxy (patent 744449; production supplier unspecified)` | 1.74400 | 44.9 | L2 | Coordinate-compatible spectral proxy |
-| `J-LAFH3 coordinate-compatible spectral proxy (patent 795284; production supplier unspecified)` | 1.79504 | 28.4 | L3, L6 | Exact-index, coordinate-compatible proxy |
+| `LAF9 coordinate-compatible spectral proxy (SCHOTT, discontinued; production supplier unspecified)` | 1.79504 | 28.4 | L3, L6 | Near-exact coefficient-backed proxy |
 | `J-SK16 coordinate-compatible spectral proxy (patent 620603; production supplier unspecified)` | 1.62041 | 60.3 | L4, L5 | Coordinate-compatible higher-Abbe crown proxy |
 | `NBFD2 coordinate-compatible spectral proxy (patent 796408; production supplier unspecified)` | 1.79631 | 40.8 | L7, L8 | Coordinate-compatible coefficient-backed proxy |
 
@@ -257,6 +257,6 @@ No patent value has been silently repaired, no dimensional scaling has been appl
 
 ## 2026-10-30 — Original patent shape and glass review
 
-Example 1 on PDF page 4 and Figure 1 on page 5 of the original local JP S55-163511 A were read directly. All eight published index/Abbe pairs agree with the data. Their unsuffixed source notation is traced under the stated d-line convention. Eight catalog curves remain qualified spectral proxies; J-LAFH3 has νd≈28.69228 against source 28.4, and NBFD2 has nd≈1.797199/νd≈41.14380 against source 1.79631/40.8. These offsets preclude an exact glass or spectrum identification. No source C/F/g values or APD claim were added.
+Example 1 on PDF page 4 and Figure 1 on page 5 of the original local JP S55-163511 A were read directly. All eight published index/Abbe pairs agree with the data. Their unsuffixed source notation is traced under the stated d-line convention. Eight catalog curves remain qualified spectral proxies; LAF9 has νd≈28.393 against source 28.4, while NBFD2 has nd≈1.797199/νd≈41.14380 against source 1.79631/40.8. Neither a close match nor an offset identifies the production glass or its spectrum. No source C/F/g values or APD claim were added.
 
 S8 increases from 12.8 to 13.2 mm to match the continuous rim of L4. The front S2 transition is an oblique bevel. Weak rear curves do not independently establish flat lands. Trials at S11 = 10.9 mm and a rear S12 land to 10.9 mm fail their 1.15/3.15 mm gap constraints; the conservative rear caps remain. No unsupported concave-end trim was added. Source R/d, inferred stop, zoom spacings, aperture law and the unresolved wide-end EFL discrepancy remain unchanged. Surface, image-circle, format-corner and nominal-aperture checks pass; all nine actual SVG states are finite with zero hidden trim.

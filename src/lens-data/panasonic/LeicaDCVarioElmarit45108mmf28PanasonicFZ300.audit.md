@@ -105,3 +105,11 @@ rises from 97.8% to 100% with every rim clear, and at the patent's tele ω (2.23
 0.08 and 0.14 mm. The image-circle floor still reports nothing undersized. Rim departures are now +0.4773 mm (7A at
 9.8 mm) and +0.3370 mm (28A at 4.2 mm), updated in the analysis; the largest rim angle (8A, 44.65°) and the thinnest
 edge (L3, 0.2418 mm) are unchanged.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20150103211A1.pdf`, Numerical Example 1, PDF page 27.
+- The source tabulates all three infinity states. The focal lengths match (4.6399 / 21.8698 / 103.095 mm).
+- The zoom gaps after S6, S14, S23A, S25 and S27A match the print at every station.
+- The gap after S29 is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

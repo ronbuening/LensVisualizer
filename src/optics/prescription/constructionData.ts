@@ -76,6 +76,7 @@ export function canonicalConstructionData(lens: CanonicalLens): LensConstruction
     elements: lens.elements.map((element) => elementDisplayData(element, 0)),
     surfaces,
     rearPlates: lens.rearPlates,
+    sensorStack: lens.sensorStack,
     imageSurface: lens.imageSurface,
     projection: lens.projection,
     opticalPath: lens.opticalPath,

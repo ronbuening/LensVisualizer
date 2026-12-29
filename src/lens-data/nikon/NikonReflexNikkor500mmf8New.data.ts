@@ -189,6 +189,7 @@ const LENS_DATA = {
       interaction: { type: "reflect", incidentSide: "front", inactiveSide: "block", mirrorKind: "second-surface" },
     },
   ],
+  sensorStack: { source: "none", note: "The folded prescription specifies no camera-side filter stack." },
 
   focus: {
     closeFocusM: 1.5,

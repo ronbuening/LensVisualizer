@@ -62,7 +62,7 @@ nd = 1.69350, νd = 53.18. Glass: OHARA L-LAL13 / HOYA M-LAC130-class molded lan
 L1 is the front oblique-ray corrector. Both surfaces are aspherical. The exact nd/νd pair matches a molded lanthanum crown class, and the double-aspheric form is consistent with the patent's use of this element to control wide-end distortion and field curvature before the rays reach the stronger interior groups.
 
 **L2 - Negative meniscus, convex to object.**
-nd = 1.55200, νd = 70.70. Glass: S-FPM5 / FCD500-class low-dispersion fluorophosphate crown. f = -109.5 mm.
+nd = 1.55200, νd = 70.70. Glass: OHARA S-FPM5-class low-dispersion fluorophosphate crown. f = -109.5 mm.
 
 L2 is a weak negative low-dispersion meniscus. Its position in the front group gives it leverage over lateral color because chief-ray height is still high.
 
@@ -153,7 +153,7 @@ The patent lists nd and νd but does not name glass catalogs. The data file ther
 | Element | nd | νd | Catalog-class identification | Role |
 |---|---:|---:|---|---|
 | L1 | 1.69350 | 53.18 | OHARA L-LAL13 / HOYA M-LAC130 class | Molded front asphere |
-| L2 | 1.55200 | 70.70 | S-FPM5 / FCD500 class | Low-dispersion front negative |
+| L2 | 1.55200 | 70.70 | OHARA S-FPM5 class | Low-dispersion front negative |
 | L3 | 1.59349 | 67.00 | HOYA PCD51 / HIKARI J-PSKH4 class | Low-dispersion G1 negative; condition (2) |
 | L4 | 1.94594 | 17.98 | HOYA FDS18-W / CDGM H-ZF88 class | Dense-flint front achromatizer |
 | L5 | 1.72916 | 54.67 | HOYA TAC8 / S-LAL18 class | G2 positive |
