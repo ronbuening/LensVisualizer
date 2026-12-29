@@ -139,6 +139,11 @@ const LENS_DATA = {
     { label: "8", R: -54.008, d: 3.66, sd: 9.2, medium: 5 },
     { label: "9", R: -15.167, sd: 9.2 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This lens was made for film cameras, and the prescription lists no glass behind the last lens surface. The final air gap ends within 0.001 mm of focus at both printed magnifications.",
+    comparisonAir: true,
+  },
   focus: {
     closeFocusM: 0.2259,
     range: { kind: "finite", farFocusM: 0.6211 },
