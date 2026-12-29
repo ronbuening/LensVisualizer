@@ -71,3 +71,12 @@ format; none is inferred from the product correlation.
 Absolute apertures, the source pupil truncation and quantitative polychromatic aberration reproduction remain
 unestablished. The runtime sweep's 37.4633° edge exceeds Table 11A's 37.0° half field. Any field-policy, dispersion or
 stop-bookkeeping investigation belongs to a separate coordinator task; retain all printed prescription values here.
+
+## 2026-12-22 — Stop reference, retain
+
+US 2016/0341934 A1, Example 11. Opposite signed offsets describe the iris reference. Their net path and the
+primary stop already encode the optical action. A second boundary would need separate mechanical evidence.
+
+The baseline passes 278 of 448 wide-open pupil cells at the 37° source field. Splitting a retained air path
+with an unlimited same-index plane adds zero clipping and zero optical path. Reopen only with evidence of an
+opaque edge.

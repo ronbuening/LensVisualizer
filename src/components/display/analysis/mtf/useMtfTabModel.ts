@@ -6,7 +6,8 @@
  */
 import { useMemo, useRef, useState } from "react";
 import type { RuntimeLens } from "../../../../types/optics.js";
-import type { MtfAxialVignetting, MtfRequestOptions, MtfResult } from "../../../../types/mtf.js";
+import type { MtfMapShiftSide, MtfNote, MtfRequestOptions, MtfResult } from "../../../../types/mtf.js";
+import { msg } from "../../../../i18n/viewerMsg.js";
 import { createAnalysisRequest } from "../../../../optics/analysis.js";
 import type { AnalysisComputationContext, AnalysisRequest } from "../../../../optics/analysis.js";
 import type { PreparedOpticalState } from "../../../../optics/types.js";
@@ -32,13 +33,19 @@ import {
   mtfComparisonFNumbers,
   mtfRequestAtAperture,
 } from "./mtfApertureSweep.js";
-import { mtfSweepFields, mtfSweepLabel } from "./mtfPresentation.js";
+import {
+  mtfSweepCaption,
+  mtfSweepFields,
+  mtfSweepLabel,
+  mtfVignettedLabel,
+  type MtfSweepPolicy,
+} from "./mtfPresentation.js";
 
 /** Options two lenses must agree on before one control row can drive both. */
 export interface MtfSharedOptions {
   zoomSweepAvailable: boolean;
   comparisonFNumbers: readonly MtfComparisonFNumber[];
-  diffractionUnavailable?: string | null;
+  diffractionUnavailable?: MtfNote | null;
 }
 
 export interface MtfTabModelInput {
@@ -51,6 +58,9 @@ export interface MtfTabModelInput {
   fNumber?: number;
   focalLengthMm?: number;
   movementActive?: boolean;
+  fieldMap?: boolean;
+  /** Frame side the field map's shift acts along; the short side when omitted. */
+  mapShiftSide?: MtfMapShiftSide;
   /** Comparison workspace: the options both lenses can honour, in place of this lens's own. */
   shared?: MtfSharedOptions;
   /** False while a guard replaces this lens's tab; nothing is requested from the worker. */
@@ -63,11 +73,13 @@ export type MtfTabModel = ReturnType<typeof useMtfTabModel>;
  * Evenly spaced fractions of the reference image height.
  *
  * @param stepPercent - spacing in percent
- * @returns fractions from 0 to 1 inclusive
+ * @param signed - include the upper half of a shifted sensor scan
+ * @returns fractions through 1 inclusive
  */
-export function mtfFieldFractions(stepPercent: number): number[] {
+export function mtfFieldFractions(stepPercent: number, signed = false): number[] {
   const count = Math.round(100 / stepPercent);
-  return Array.from({ length: count + 1 }, (_, i) => i / count);
+  const start = signed ? -count : 0;
+  return Array.from({ length: count - start + 1 }, (_, i) => (start + i) / count);
 }
 
 /**
@@ -89,26 +101,37 @@ export function mtfSharedOptions(
 /**
  * The charted MTF request's spectrum, options and support, from the reader's stored settings.
  *
- * The MTF tab and the field map both build their request here, so they ask the worker for the same result.
+ * The MTF tab and field map share these settings. Under shift the chart scans the sensor
+ * centreline, while both maps need a radial profile out to the farthest corner.
  *
  * @param preparedState - prepared lens state of the request
  * @param request - analysis snapshot the options belong to
  * @param preferences - resolved MTF settings
- * @param movementActive - tilt or shift is applied, when the request carries no pose
+ * @param settings - map geometry, movement fallback for requests without a pose, and shared method constraint
  * @returns resolved spectrum, worker options and whether the state can be charted
  */
 export function useMtfChartRequest(
   preparedState: PreparedOpticalState,
   request: AnalysisRequest,
   preferences: MtfPreferences,
-  movementActive = false,
-  comparisonDiffractionUnavailable?: string | null,
+  {
+    movementActive = false,
+    comparisonDiffractionUnavailable,
+    fieldMap = false,
+    mapShiftSide = "short",
+  }: {
+    movementActive?: boolean;
+    comparisonDiffractionUnavailable?: MtfNote | null;
+    fieldMap?: boolean;
+    mapShiftSide?: MtfMapShiftSide;
+  } = {},
 ) {
   const spectrum = useMemo(
     () => resolveMtfSpectrum(preparedState, preferences.spectrum, preferences.wavelengthNm),
     [preparedState, preferences.spectrum, preferences.wavelengthNm],
   );
-  const resolved = resolveMtfMethod(preparedState, preferences.method);
+  const tilted = !!request.pose?.movement.tiltDeg;
+  const resolved = resolveMtfMethod(preparedState, preferences.method, tilted);
   const diffractionUnavailable = comparisonDiffractionUnavailable ?? resolved.diffractionUnavailable;
   const method = diffractionUnavailable ? "geometric" : resolved.method;
   const options: MtfRequestOptions = useMemo(
@@ -117,13 +140,19 @@ export function useMtfChartRequest(
       ...(spectrum.spectrum === "single"
         ? { spectrum: "single" as const, wavelengthNm: preferences.wavelengthNm }
         : { spectrum: spectrum.spectrum }),
+      ...(tilted
+        ? { targetMode: preferences.targetMode, sampleTargetBoundary: preferences.targetMode === "scheimpflug" }
+        : {}),
       focus: preferences.focus,
       maxGridSize: preferences.maxGridSize,
-      fieldFractions: mtfFieldFractions(preferences.fieldStepPercent),
+      ...(fieldMap ? { fieldMap: true, ...(mapShiftSide === "long" ? { mapShiftSide } : {}) } : {}),
+      fieldFractions: mtfFieldFractions(preferences.fieldStepPercent, request.pose?.active && !fieldMap),
       movementActive: request.pose?.active ?? movementActive,
     }),
     [
       method,
+      tilted,
+      preferences.targetMode,
       preferences.focus,
       preferences.maxGridSize,
       preferences.fieldStepPercent,
@@ -131,6 +160,8 @@ export function useMtfChartRequest(
       preferences.wavelengthNm,
       movementActive,
       request.pose?.active,
+      fieldMap,
+      mapShiftSide,
     ],
   );
   const support = useMemo(() => assessMtfSupport(request, options), [request, options]);
@@ -150,6 +181,8 @@ export default function useMtfTabModel({
   fNumber,
   focalLengthMm,
   movementActive = false,
+  fieldMap = false,
+  mapShiftSide,
   shared,
   enabled = true,
 }: MtfTabModelInput) {
@@ -174,8 +207,12 @@ export default function useMtfTabModel({
     preparedState,
     request,
     preferences,
-    movementActive,
-    shared?.diffractionUnavailable,
+    {
+      movementActive,
+      comparisonDiffractionUnavailable: shared?.diffractionUnavailable,
+      fieldMap: fieldMap && view === "field" && !request.pose?.movement.tiltDeg,
+      mapShiftSide,
+    },
   );
   const comparisonFNumbers = shared?.comparisonFNumbers ?? mtfComparisonFNumbers(fNumber, L, preparedState.zoomT);
   const comparisonFNumber = preferences.comparisonFNumber;
@@ -206,7 +243,16 @@ export default function useMtfTabModel({
     presentation.diagnostic;
   const job = enabled && support.available && view !== "zoom" ? request : null;
   const { result, stale, running, error, phase } = useMtfComputation(L, job, options);
-  const mainShown = support.available ? result : null;
+  // Never place a stale centerline or map on the current sensor frame.
+  const matchesFrame = (data: MtfResult | null) =>
+    data?.support.tilt?.mode === support.tilt?.mode &&
+    data?.support.tilt?.tiltDeg === support.tilt?.tiltDeg &&
+    data?.support.tilt?.pivotOffsetMm === support.tilt?.pivotOffsetMm &&
+    data?.support.shiftedSensor?.shiftMm === support.shiftedSensor?.shiftMm &&
+    data?.support.fieldMap?.shiftMm === support.fieldMap?.shiftMm &&
+    data?.support.fieldMap?.shiftSide === support.fieldMap?.shiftSide;
+  const mainShown =
+    support.available && matchesFrame(result) && !((support.fieldMap || support.tilt) && stale) ? result : null;
   const dataLimitations = useMemo(
     () =>
       assessMtfDataLimitations(preparedState, {
@@ -229,20 +275,30 @@ export default function useMtfTabModel({
   );
   const holdComparison = preferences.comparisonFocus === "hold";
   const mainShift = !stale ? mainShown?.focus?.appliedShiftMm : undefined;
-  const comparisonOptions = useMemo(
-    () => (holdComparison && mainShift !== undefined ? { ...options, heldFocusShiftMm: mainShift } : options),
-    [options, holdComparison, mainShift],
-  );
+  // The main scan owns any extra positions near infinity. Compare exactly those
+  // sensor heights even if the second aperture's focus moves its own boundary.
+  const targetFields = options.sampleTargetBoundary ? mainShown?.fields.map((f) => f.fieldFraction).join(",") : null;
+  const comparisonOptions = useMemo(() => {
+    const sampling = options.sampleTargetBoundary
+      ? {
+          ...options,
+          sampleTargetBoundary: false,
+          fieldFractions: targetFields ? targetFields.split(",").map(Number) : options.fieldFractions,
+        }
+      : options;
+    return holdComparison && mainShift !== undefined ? { ...sampling, heldFocusShiftMm: mainShift } : sampling;
+  }, [options, holdComparison, mainShift, targetFields]);
   const comparisonJob = useMemo(() => {
     if (
       !job ||
       !comparisonEnabled ||
+      targetFields === undefined ||
       (holdComparison && mainShift === undefined) ||
       !(job.aperture.stopSemiDiameterMm > 0)
     )
       return null;
     return mtfRequestAtAperture(L, job, comparisonFNumber);
-  }, [job, comparisonEnabled, comparisonFNumber, holdComparison, mainShift, L]);
+  }, [job, comparisonEnabled, comparisonFNumber, holdComparison, mainShift, L, targetFields]);
   const sweepFieldKey = mtfSweepFields(mainShown, preferences.frequencyField).join(",");
   const sweepOptions = useMemo(
     () => ({ ...comparisonOptions, fieldFractions: sweepFieldKey.split(",").map(Number) }),
@@ -307,21 +363,16 @@ export default function useMtfTabModel({
           ? sample.result.geometry.basis === "modeled-edge"
           : !(L.source.catalog.imageCircleMm || L.source.catalog.imageFormat || L.imageSurface?.fieldExtentMm)),
       limitations,
-      notes: [
-        ...new Set([
-          ...(!stationSupport.available ? [stationSupport.message] : []),
-          ...(sample.result && !sample.result.support.available ? [sample.result.support.message] : []),
-          ...(resolved.note ? [resolved.note] : []),
-        ]),
-      ],
+      notes: distinctNotes([
+        ...(!stationSupport.available ? stationSupport.message : []),
+        ...(sample.result && !sample.result.support.available ? sample.result.support.message : []),
+        ...(resolved.note ? [resolved.note] : []),
+      ]),
     };
   });
   const warningLimitations = isSweep
     ? assessedSweepSamples.flatMap((sample) =>
-        sample.limitations.map((limitation) => ({
-          ...limitation,
-          text: `${mtfSweepLabel(sample)}: ${limitation.text}`,
-        })),
+        sample.limitations.map((limitation) => ({ ...limitation, station: mtfSweepLabel(sample) })),
       )
     : dataLimitations;
   const [warningAcknowledged, acknowledgeWarning, dismissedKinds] = useMtfDataWarning(L.source.key, warningLimitations);
@@ -365,43 +416,37 @@ export default function useMtfTabModel({
         ? [preferences.frequencyField]
         : [0, 0.5, 1]
       : sweepOptions.fieldFractions;
-  const sweepCaption =
+  const sweepPolicy: MtfSweepPolicy =
     view === "zoom"
-      ? "Published zoom stations at infinity, each at its own wide-open aperture. " +
-        (preferences.focus === "best-axial"
-          ? "Best axial focus is found independently per station."
-          : preferences.focus === "design"
-            ? "Design plane uses each station's authored image plane."
-            : "Each station uses its authored design plane unless Auto selects best axial focus for an inconsistent plane.") +
-        (stationFieldReference
-          ? " Fields are fractions of each station's own modeled field; image heights differ between stations."
-          : " Fields share the lens's declared reference image height.") +
-        " Each station's edge is its outermost available sampled height."
-      : holdComparison
-        ? "Aperture sweep holds the charted aperture's image plane at every aperture."
-        : "Aperture sweep applies the selected image-plane policy independently at each aperture (refocus).";
+      ? { view, focus: preferences.focus, ownField: stationFieldReference }
+      : { view: "aperture", held: holdComparison };
+  const sweepCaption = mtfSweepCaption(sweepPolicy);
   const comparison = useMtfComputation(L, comparisonJob, comparisonOptions, "comparison");
-  const comparisonShown = comparisonJob && !comparison.stale && !stale ? comparison.result : null;
+  const comparisonShown =
+    comparisonJob && !comparison.stale && !stale && matchesFrame(comparison.result) ? comparison.result : null;
   // A result kept from an earlier request says nothing about the label on screen.
   const vignettingOf = (result: MtfResult | null, superseded: boolean) =>
     superseded ? null : (result?.axialVignetting ?? null);
-  const comparisonLabel = `${comparisonAperture}${comparisonPlaneLabel(comparisonShown, mainShift)}${axialVignettingNote(vignettingOf(comparisonShown, false))}`;
+  const comparisonLabel = mtfVignettedLabel(
+    comparedApertureLabel(comparisonAperture, comparisonShown, mainShift),
+    vignettingOf(comparisonShown, false),
+  );
   const comparisonValues = comparisonShown?.fields.some((field) => field.sagittal.length && field.tangential.length)
     ? comparisonShown
     : null;
   const unconvergedCount = (
     view === "zoom" ? sweepSamples.flatMap((sample) => sample.result?.fields ?? []) : (shown?.fields ?? [])
-  ).filter((field) => field.status === "unconverged").length;
+  ).filter((field) => field.status === "unconverged" && !field.partialConvergence).length;
   const chartResult = shown && (view === "zoom" || (support.available && !error)) ? shown : null;
   const warningBlocked = !isSweep && !warningAcknowledged && dataLimitations.some(({ blocking }) => blocking);
   const hasSweepResult = sweep.samples.some((sample) => sample.result !== null);
   const dataDisabledReason =
     !chartResult || (isSweep && !hasSweepResult)
-      ? "No current MTF result."
+      ? msg("mtf.noResult")
       : displayStale
-        ? "Values are updating for the current settings."
+        ? msg("mtf.updating")
         : warningBlocked
-          ? "Acknowledge the data warning to copy or export values."
+          ? msg("mtf.acknowledgeFirst")
           : undefined;
 
   return {
@@ -431,11 +476,14 @@ export default function useMtfTabModel({
     setDiagnostic: (next: boolean) => setPresentation({ request, options, comparisonPolicy, diagnostic: next }),
     stale,
     running,
+    /** True while any of this lens's results is being recalculated (see `HeldHeight`). */
+    busy: running || stale || comparison.running || sweep.running,
     error,
     phase,
     sweep,
     sweepReady,
     sweepSamples,
+    sweepPolicy,
     sweepCaption,
     shown,
     vignetting: vignettingOf(shown, stale),
@@ -457,25 +505,20 @@ export default function useMtfTabModel({
   };
 }
 
-/** Label the applied plane, including the focus change relative to the main aperture. */
-function comparisonPlaneLabel(result: MtfResult | null, mainShift: number | undefined): string {
+/** Label the comparison curve with its applied plane, including the focus change relative to the main aperture. */
+function comparedApertureLabel(aperture: string, result: MtfResult | null, mainShift: number | undefined): string {
   const focus = result?.focus;
-  if (!focus) return "";
+  if (!focus) return aperture;
   const microns = (mm: number) => `${mm >= 0 ? "+" : "−"}${Math.abs(mm * 1000).toFixed(0)} µm`;
-  if (focus.mode === "held") return `, wide-open plane (${microns(focus.appliedShiftMm)} from authored plane)`;
-  if (focus.mode !== "best-axial") return ", design plane";
-  const relative = mainShift === undefined ? "" : `; ${microns(focus.appliedShiftMm - mainShift)} from wide-open plane`;
-  return `, refocused (${microns(focus.appliedShiftMm)} from authored plane${relative})`;
+  const shift = microns(focus.appliedShiftMm);
+  if (focus.mode === "held") return msg("mtf.compared.held", { aperture, shift });
+  if (focus.mode !== "best-axial") return msg("mtf.compared.design", { aperture });
+  return mainShift === undefined
+    ? msg("mtf.compared.best", { aperture, shift })
+    : msg("mtf.compared.bestChange", { aperture, shift, change: microns(focus.appliedShiftMm - mainShift) });
 }
 
-/**
- * Qualify a marked f-number when a clear aperture vignettes the chart's axial marginal ray.
- * Callers pass null for a superseded result.
- *
- * @param vignetting - the result's axial vignetting record
- * @returns text to append to the f-number, empty when unvignetted
- */
-export function axialVignettingNote(vignetting: MtfAxialVignetting | null): string {
-  if (!vignetting) return "";
-  return ` (axial beam vignetted at surface ${vignetting.surfaceLabel}${vignetting.beforeStop ? ", before the stop" : ""})`;
+/** Keep the first of each distinct note, as stations and results repeat them. */
+function distinctNotes(notes: readonly MtfNote[]): MtfNote[] {
+  return [...new Map(notes.map((note) => [JSON.stringify(note), note])).values()];
 }

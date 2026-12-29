@@ -3,6 +3,7 @@ import type { CardinalElements, CardinalDistance, CardinalPoint } from "../../op
 import { cardinalDimensionLaneY, visibleCardinalDimensions } from "./cardinalDimensionBand.js";
 import type { RuntimeLens } from "../../types/optics.js";
 import type { Theme } from "../../types/theme.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 interface CardinalElementsOverlayProps {
   lens: RuntimeLens;
@@ -76,6 +77,14 @@ function edgeIndicator(side: "left" | "right", marks: OffViewMark[], y: number, 
     </text>
   );
 }
+
+const DISTANCE_LABEL: Record<CardinalDistance["id"], string> = {
+  EFL: "EFL",
+  BFD: "BFD",
+  FFD: "FFD",
+  Hiatus: msg("diagram.hiatus"),
+  "Total track": msg("diagram.totalTrack"),
+};
 
 function fmtMm(value: number, signed = false): string {
   if (!isFinite(value)) return "∞";
@@ -175,7 +184,7 @@ function dimensionLine(
   if (!Number.isFinite(fromX) || !Number.isFinite(toX)) return null;
   const x1 = Math.min(fromX, toX);
   const x2 = Math.max(fromX, toX);
-  const label = `${distance.id} ${fmtMm(distance.valueMm, distance.id === "Hiatus")}`;
+  const label = `${DISTANCE_LABEL[distance.id]} ${fmtMm(distance.valueMm, distance.id === "Hiatus")}`;
   const textStyle = { letterSpacing: "0.08em" };
 
   const leftSide = viewSide(x1, svgW);
@@ -200,7 +209,9 @@ function dimensionLine(
 
   const startX = leftSide === "left" ? SPAN_CLIP_INSET : x1;
   const endX = rightSide === "right" ? svgW - SPAN_CLIP_INSET : x2;
-  const halfLabelWidth = (label.length * SPAN_CHAR_WIDTH) / 2;
+  /* Chinese and Japanese characters are twice as wide as Latin ones. */
+  const labelWidth = [...label].reduce((width, char) => width + (char >= "\u3000" ? 2 : 1) * SPAN_CHAR_WIDTH, 0);
+  const halfLabelWidth = labelWidth / 2;
   const labelX = Math.min(
     Math.max((startX + endX) / 2, EDGE_INSET + halfLabelWidth),
     svgW - EDGE_INSET - halfLabelWidth,
@@ -311,7 +322,7 @@ const CardinalElementsOverlay = memo(function CardinalElementsOverlay({
   };
 
   return (
-    <g aria-label="Cardinal elements overlay">
+    <g aria-label={msg("diagram.cardinals")}>
       {inView.map((marker) =>
         marker.curveCenterZ === undefined ? (
           pointMarker(marker.point, marker.label, marker.anchor, marker.lane, marker.color)

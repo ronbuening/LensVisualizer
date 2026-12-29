@@ -1,0 +1,1 @@
+Fixed the comparison aperture button breaking when both lenses have one fixed aperture

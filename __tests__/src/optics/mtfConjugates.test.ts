@@ -122,7 +122,7 @@ describe("documented finite MTF", () => {
       expect(result.workingFNumber).toBeGreaterThan(0);
       expect(result.fields[0].fieldAngleDeg).toBe(0);
     } else {
-      expect(result.support.message).toBe("MTF requires a source-certified finite focus station.");
+      expect(result.support.message).toEqual([{ code: "finite-station-required" }]);
       expect(result.conjugate).toBeNull();
       expect(result.fields).toEqual([]);
     }
@@ -646,10 +646,10 @@ describe("documented finite MTF", () => {
     );
     const report = assessMtfConjugateConsistency(mtfInputs(mixed, auditOptions)[0])!;
     expect(report.verdict).toBe("inconsistent");
-    expect(report.unavailableReason).toContain("Mixed d/D/e indices");
+    expect(report.unavailableReason).toBe("mixed-references");
     expect(report.offsetDepths).toBeNull();
     const invalid = assessMtfConjugateConsistency(mtfInputs(mixed, { ...auditOptions, stopSemiDiameterMm: NaN })[0])!;
-    expect(invalid.unavailableReason).toContain("finite physical apertures");
+    expect(invalid.unavailableReason).toBe("invalid-request");
   });
   it("sets the finite-conjugate diffraction cutoff from the independent marginal angle", () => {
     // A nearly stigmatic finite image has the circular-pupil MTF at cutoff 2 sin U′ / λ in air.

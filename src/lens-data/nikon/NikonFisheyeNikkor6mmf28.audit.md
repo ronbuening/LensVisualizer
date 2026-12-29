@@ -42,3 +42,10 @@ Surface/canonical/inferred-cut and image-circle checks pass. Aperture is iris-li
 
 - Why the old value differed: derived unit-focus travel; 0.25 m is the old (production) value.
 - `catalog.closeFocusM.marketing` 0.25 m keeps the maker's figure; the focus readout names it beside the close-focus label where the two differ by more than 2 %.
+
+## 2026-12-24 — L6 glass label
+
+- Printed pair: 1.64831 / 33.8 (helium d line). New label row: SF12 (SUMITA), 1.64831 / 33.77, Δnd 0.00000, Δνd −0.03.
+- The previous label's row, J-SF2 (HIKARI), missed by Δnd −0.00062, Δνd −0.08. PgF changes from 0.5930 to 0.5887.
+- Axial colour at infinity: the g-line focus moves by +0.001 to +0.002 mm; C and F stay within 0.001 mm.
+- Figure 2A (PDF p. 3) draws one spherical-aberration curve and the sine condition, with no second wavelength, so the patent gives no colour check. The production supplier stays open.

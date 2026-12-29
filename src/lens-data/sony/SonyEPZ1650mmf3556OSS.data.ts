@@ -298,10 +298,14 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 16.48, nominalFNumber: 3.61, label: "Wide" },
-      { focalLengthMm: 28.2, nominalFNumber: 4.77 },
-      { focalLengthMm: 48.5, nominalFNumber: 5.77, label: "Tele" },
+      { focalLengthMm: 16.48, nominalFNumber: 3.61, published: true, label: "Wide" },
+      { focalLengthMm: 28.2, nominalFNumber: 4.77, published: true },
+      { focalLengthMm: 48.5, nominalFNumber: 5.77, published: true, label: "Tele" },
     ],
+  },
+  sensorStack: {
+    source: "unresolved",
+    note: "Paragraph 0168 puts an unlisted cover glass behind GR4. The printed D18 misses paraxial focus by up to 0.17 mm, and the source gives neither the thickness nor the index.",
   },
 
   focus: {

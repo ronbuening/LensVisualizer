@@ -45,7 +45,10 @@ export function buildUpdateMonths(changelogDates: readonly string[], lensDates: 
   return [...months.values()].sort((a, b) => (a.month < b.month ? 1 : a.month > b.month ? -1 : 0));
 }
 
-/** Display label for a month, e.g. "November 2026". Parsed at local midnight so no timezone shifts the month. */
-export function formatUpdateMonth(month: string): string {
-  return new Date(`${month}-01T00:00:00`).toLocaleDateString("en-US", { month: "long", year: "numeric" });
+/**
+ * Display label for a month, e.g. "November 2026", in English unless a page passes its own language
+ * (`src/i18n/dates.ts`). Parsed at local midnight so no timezone shifts the month.
+ */
+export function formatUpdateMonth(month: string, locale = "en-US"): string {
+  return new Date(`${month}-01T00:00:00`).toLocaleDateString(locale, { month: "long", year: "numeric" });
 }

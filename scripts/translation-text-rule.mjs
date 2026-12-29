@@ -27,6 +27,16 @@ function containsJsx(node) {
   return ts.forEachChild(node, containsJsx) === true;
 }
 
+/** `msg("key")` without values: the page's language never changes, so the text is as fixed as a literal. */
+function isFixedMessage(node) {
+  return (
+    ts.isCallExpression(node) &&
+    node.expression.getText() === "msg" &&
+    node.arguments.length === 1 &&
+    ts.isStringLiteral(node.arguments[0])
+  );
+}
+
 /** A narrow guard for owned HTML text runs, not a proof of translator compatibility.
  * Opaque ReactNode props, third-party rendering, SVG and hydration need separate review/tests.
  */
@@ -92,7 +102,8 @@ export default {
                 (child) =>
                   ts.isJsxExpression(child) &&
                   !ts.isStringLiteralLike(child.expression) &&
-                  !ts.isNumericLiteral(child.expression),
+                  !ts.isNumericLiteral(child.expression) &&
+                  !isFixedMessage(child.expression),
               );
               const conditionalRich = children.some((child) => ts.isJsxExpression(child) && !text.includes(child));
               if (text.length && (fragment || children.length > 1) && (fragment || dynamic || conditionalRich)) {

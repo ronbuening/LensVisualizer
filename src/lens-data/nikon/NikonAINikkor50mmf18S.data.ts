@@ -119,7 +119,7 @@ const LENS_DATA = {
       nd: 1.64831,
       vd: 33.8,
       focalLengthMm: -27.23003592645148,
-      glass: "648338 / SF2-class (supplier unresolved)",
+      glass: "SF12 (SUMITA) coordinate-compatible spectral proxy; production supplier unresolved",
       apd: false,
       role: "Negative member of the rear cemented pair in functional group G2.",
       diagramLabel: "L4a",
@@ -172,6 +172,10 @@ const LENS_DATA = {
     { label: "10", R: 380.201, d: 2.765, sd: 14.4, medium: 6 },
     { label: "11", R: -52.2025, sd: 14.6 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 37.100 mm air gap after surface 11 ends within 0.003 mm of paraxial focus.",
+  },
 
   focus: {
     closeFocusM: 0.45,

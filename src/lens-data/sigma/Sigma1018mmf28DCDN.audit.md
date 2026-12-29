@@ -171,3 +171,10 @@ The local original `patents/JP2024104911A.pdf` was reread for reference provenan
 All thirteen existing `indexReferenceNote` strings were positive citations, with no actual reference uncertainty. They move to the data header and this record, restoring the inspector's verified `nd`/`νd` labels. All thirteen qualified catalog identities, source pairs, source-derived partial fields, APD qualifications and actual chromatic R/G/B/V channels remain exactly unchanged. The patent's deviation normal, `0.648285 − 0.00180123·νd` (claim 1 and paragraph 0028, PDF p. 8), remains distinct from the model's `0.6438 − 0.001682·νd`; the source table prints absolute `θgF`, not that model deviation. Under the existing 0.0003 retention rule, L1/L7 still use historical `dPgF` −0.0067/+0.0082: reconstructed θ 0.5696518/0.5923731 versus printed 0.5694/0.5926, residuals +0.0002518/−0.0002269. These real rounding qualifications are retained rather than erased by the reference-field cleanup.
 
 The seven aspheres, all R/d and caps, shoulders, inferred iris and infinity-only controls remain identical. The source-height, off-axis, sparse zoom interpolation, inert-focus and production-correlation limits in the October 30 review remain. No material supplier, melt or chemistry is identified. Earlier June 13, July 24, September 24 and October 8 history and the October 30 complete review date are retained. This contract correction adds zero whole-lens reviews and does not claim a new illumination validation.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2024104911A.pdf`, Numerical Example 2, PDF page 18.
+- The source tabulates all three infinity states. The focal lengths match (10.3 / 13.5 / 17.5 mm).
+- The zoom gaps after S7, S12, S18A, S20 and S24A match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

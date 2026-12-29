@@ -1,0 +1,10 @@
+---
+translatedFrom: 9529ddda
+notableDesigns: Agfa Karat、Agfa Silette、Agfa Ambi Silette、Agfa Optima、Color-Agnar、Apotar、Solinar、Color-Solinar、Agfacolor
+---
+
+Agfaは、1867年にベルリンで、Paul Mendelssohn BartholdyとCarl Alexander von Martiusが創業した染料・化学会社Aktiengesellschaft für Anilinfabrikationに始まる。写真事業は当初、カメラではなく、乾板、フィルム、印画紙、薬品から成長した。Agfaが大衆向けカメラのブランドになるはるか前に、現像液RodinalとAgfaの商標によって、その名は暗室で広く知られていた。のちのAgfa-Gevaertグループのもう一方であるベルギーの会社は、これとは別に、Lieven Gevaertが1894年にアントワープ近郊で始めた印画紙の事業から生まれた。両社は1964年に合併し、Agfa-Gevaertとなった。
+
+カメラとレンズのメーカーとしてのAgfaは、Alexander Rietzschelの光学会社を前身とするミュンヘンのカメラ工場によって形づくられた。1920年代初めにBayerがRietzschelの経営権を取得し、この工場はAgfaの写真事業の一部となった。戦間期から戦後にかけてのAgfaのカメラは、簡単な箱型カメラや折りたたみカメラから、Karat、Silette、Ambi Silette、Optimaの各シリーズや小型の35mmカメラにまで及ぶ。レンズにはAgnar、Apotar、Solinar、Color-Solinarなどの名が付けられ、その多くは、高級なレンズ交換式システムのためではなく、一般の人の実用的な撮影のために設計されていた。
+
+Agfaは、ヨーロッパのカラー写真においても中心的な存在だった。1930年代に登場したAgfacolor Neuは、コダックのKodachromeの方式とは異なる発色現像式のカラーフィルムを確立し、その後のカラーネガフィルムとカラー印画材料に影響を与えた。第二次世界大戦後、東側にあったAgfaのヴォルフェン工場はORWOとなり、西側のAgfaの事業はBayer、次いでAgfa-Gevaertのもとで続いた。一般向けの写真部門は2004年に売却され、AgfaPhotoの名はライセンス事業となった。現在のAgfa-Gevaertは、医療用画像、デジタル印刷、化学製品、産業用画像を中心としている。

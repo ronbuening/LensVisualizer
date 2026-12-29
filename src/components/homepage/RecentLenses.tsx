@@ -10,7 +10,9 @@ import { Link } from "react-router";
 import type { Theme } from "../../types/theme.js";
 import type { RecentLensEntry } from "../../utils/catalog/lensSummaries.js";
 import { LENS_SUMMARIES } from "../../utils/catalog/lensSummaries.js";
-import { formatDisplayDate } from "../../utils/content/changelogHelpers.js";
+import SpecLine from "../content/SpecLine.js";
+import { msg } from "../../i18n/msg.js";
+import { displayDate } from "../../i18n/dates.js";
 
 interface RecentLensesProps {
   entries: RecentLensEntry[];
@@ -34,7 +36,7 @@ export default function RecentLenses({ entries, theme: t, showUpdatesLink }: Rec
           borderBottom: `1px solid ${t.panelBorder}`,
         }}
       >
-        Recently Added
+        {msg("home.recent.heading")}
       </h2>
       {valid.map((e) => {
         const lens = LENS_SUMMARIES[e.key];
@@ -54,10 +56,10 @@ export default function RecentLenses({ entries, theme: t, showUpdatesLink }: Rec
             }}
           >
             <div style={{ fontSize: "0.875rem", fontWeight: 600, color: t.descLinkColor }}>{lens.name}</div>
-            <div style={{ fontSize: "0.7rem", color: t.label, margin: "0.2rem 0" }}>{formatDisplayDate(e.date)}</div>
+            <div style={{ fontSize: "0.7rem", color: t.label, margin: "0.2rem 0" }}>{displayDate(e.date)}</div>
             {lens.specs && lens.specs.length > 0 && (
               <div style={{ fontSize: "0.75rem", color: t.muted, marginBottom: "0.2rem" }}>
-                {lens.specs.slice(0, 3).join(" · ")}
+                <SpecLine specs={lens.specs.slice(0, 3)} separator=" · " />
               </div>
             )}
           </Link>
@@ -74,7 +76,7 @@ export default function RecentLenses({ entries, theme: t, showUpdatesLink }: Rec
             textDecoration: "none",
           }}
         >
-          View all updates →
+          {msg("home.recent.all")}
         </Link>
       )}
     </section>

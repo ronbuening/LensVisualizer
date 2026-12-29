@@ -65,7 +65,7 @@ const LENS_DATA = {
       nd: 1.64831,
       vd: 33.8,
       focalLengthMm: 204.49,
-      glass: "SF2-class dense flint (648/338; exact catalog identity uncertain)",
+      glass: "SF12 (SUMITA compatible spectral proxy; production supplier unspecified)",
       role: "Weak front positive element; gently bends off-axis chief rays before the strong negative meniscus.",
     },
     {
@@ -142,6 +142,10 @@ const LENS_DATA = {
     { label: "13", R: 84.648, d: 3.0, sd: 12.0, medium: 6 },
     { label: "14", R: -47.047, sd: 12.0 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 38.090 mm air gap after surface 14 ends within 0.001 mm of paraxial focus.",
+  },
 
   /* ── Focus configuration ── */
   focus: {

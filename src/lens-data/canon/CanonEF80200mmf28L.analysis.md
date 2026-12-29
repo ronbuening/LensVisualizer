@@ -25,6 +25,8 @@ The patent gives f/2.8 and a full field of 29.5°–12°. Canon specifies 80–2
 
 The service drawing places the fixed iris 0.9 mm ahead of R18. Its modeled radius of 18.18 mm gives f/2.8 at infinity. The front rims follow Canon’s drawn glass edges, with R5 and R6 opened 0.2 mm to 32.2 mm to clear the f/2.8 beam at infinity. Near the long end at 1.8 m the front rims slightly vignette the axial beam. The chief ray reaches the 35 mm frame corner throughout the zoom at both focus endpoints. [Canon service manual, p. 7](https://phsc.ca/repair/Canon/canon_lens_80-200_20-35.pdf#page=9)
 
+The same drawing labels a “Fixed aperture” 5.2 mm behind E13. The patent does not mention it. The model includes it with a radius of 14.3 mm, measured on the drawing. It leaves the on-axis f/2.8 beam untouched and trims off-axis light, mostly in the outer half of the frame. The production lens has more air between E13 and E14 than the patent example, so the ring’s effect in the model is an estimate. [Canon service manual, p. 7](https://phsc.ca/repair/Canon/canon_lens_80-200_20-35.pdf#page=9)
+
 ## Element-by-Element Analysis
 
 The focal lengths below describe the elements individually in air. The three cemented pairs share surfaces at R8, R13 and R16.

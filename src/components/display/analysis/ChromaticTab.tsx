@@ -2,12 +2,7 @@
 import { useMemo } from "react";
 import { useAnalysisJob, useTabAnalysisRequest } from "../../hooks/useAnalysisJob.js";
 import { analysisSectionAvailability, createAnalysisRequest } from "../../../optics/analysis.js";
-import {
-  CHROMATIC_CHANNEL_ORDER,
-  chromaticChannelLineList,
-  chromaticChannelWavelengthLabel,
-  lensChromaticReference,
-} from "../../../optics/chromatic.js";
+import { CHROMATIC_CHANNEL_ORDER, lensChromaticReference } from "../../../optics/chromatic.js";
 import ChromaticRayFanPlot from "./ChromaticRayFanPlot.js";
 import ChromaticFieldCurvaturePlot from "./ChromaticFieldCurvaturePlot.js";
 import LateralColorChart from "./LateralColorChart.js";
@@ -27,7 +22,10 @@ import type { FieldGeometryState } from "../../../optics/fieldGeometry.js";
 import type { PreparedOpticalState } from "../../../optics/types.js";
 import type { RuntimeLens } from "../../../types/optics.js";
 import type { Theme } from "../../../types/theme.js";
-import { textRun } from "../../../utils/text.js";
+import { chromaticChannelWavelengthLabel, chromaticLineList } from "../chromaticChannelText.js";
+import { msg } from "../../../i18n/viewerMsg.js";
+import { displayList } from "../../../i18n/lists.js";
+import { analysisReasonText } from "./analysisReasonText.js";
 
 interface ChromaticTabProps {
   L: RuntimeLens;
@@ -91,12 +89,8 @@ export default function ChromaticTab(props: ChromaticTabProps) {
       <div style={{ padding: "8px 0" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 16, fontSize: 9.5 }}>
           <section style={{ ...sectionStyle(t), borderTop: "none", paddingTop: 0 }}>
-            <span style={sectionTitleStyle(t)}>Intrinsic Lens-Axis LoCA (Classical)</span>
-            <span style={sectionCopyStyle(t)}>
-              This established on-axis longitudinal color result remains in the intrinsic lens frame. It describes the
-              lens itself and does not represent wavelength focus or transverse color on the stationary sensor after
-              tilt/shift.
-            </span>
+            <span style={sectionTitleStyle(t)}>{msg("chromatic.intrinsicTitle")}</span>
+            <span style={sectionCopyStyle(t)}>{msg("chromatic.intrinsic")}</span>
             <LongitudinalChromaticFocusChart
               result={intrinsicLongitudinal}
               t={t}
@@ -104,13 +98,13 @@ export default function ChromaticTab(props: ChromaticTabProps) {
             />
             <div style={metricsStyle}>
               <AnalysisMetricRow
-                label="Intrinsic LoCA"
+                label={msg("chromatic.intrinsicLabel")}
                 value={formatFiniteUm(intrinsicLongitudinal?.longitudinalSpreadUm)}
                 suffix={finiteUmSuffix(intrinsicLongitudinal?.longitudinalSpreadUm)}
                 note={
                   intrinsicLongitudinal
-                    ? `${formatChromaticZone(intrinsicLongitudinal.spread)}, lens-local`
-                    : "lens-local"
+                    ? msg("chromatic.zoneLensLocal", { zone: formatChromaticZone(intrinsicLongitudinal.spread) })
+                    : msg("chromatic.lensLocal")
                 }
                 t={t}
               />
@@ -119,7 +113,7 @@ export default function ChromaticTab(props: ChromaticTabProps) {
           {perspectiveAnalysis ? (
             <PerspectiveChromaticAnalysis result={perspectiveAnalysis} t={t} />
           ) : (
-            <AnalysisEmptyState t={t}>Movement-aware chromatic analysis is unavailable.</AnalysisEmptyState>
+            <AnalysisEmptyState t={t}>{msg("chromatic.unavailable")}</AnalysisEmptyState>
           )}
         </div>
       </div>
@@ -179,78 +173,84 @@ function CenteredChromaticTab({
         .map((note) => `; ${note}`)
         .join("")
     : "";
-  const edgeOmission = lateral?.reference
-    ? edgeLateral?.omittedChannels.length
-      ? ` (${edgeLateral.omittedChannels.map(({ channel }) => channel).join("/")} incomplete)`
-      : ""
-    : lateralOmissionNote(edgeLateral);
+  const edgeField = edgeLateral && msg("chromatic.atField", { field: edgeLateral.label });
+  const edgeNote =
+    edgeLateral && edgeField && lateral?.reference
+      ? edgeLateral.omittedChannels.length
+        ? msg("chromatic.lateral.incomplete", {
+            field: edgeField,
+            channels: edgeLateral.omittedChannels.map(({ channel }) => channel).join("/"),
+          })
+        : edgeField
+      : edgeField && `${edgeField}${lateralOmissionNote(edgeLateral)}`;
   const maxLateralField = lateral?.fields.find((field) => field.fieldFraction === lateral.maxLateralFieldFraction);
+  const maxLateralNote =
+    lateral &&
+    `${maxLateralField ? msg("chromatic.atField", { field: maxLateralField.label }) : msg("chromatic.noFullField")}${lateralCoverageNote}`;
 
   if (!longitudinal && !lateral && !fieldFocus?.summary && !offAxisRaySpread) {
-    return <AnalysisEmptyState t={t}>Unable to compute chromatic diagnostics for this lens state.</AnalysisEmptyState>;
+    return <AnalysisEmptyState t={t}>{msg("chromatic.unusable")}</AnalysisEmptyState>;
   }
 
   return (
     <div style={{ padding: "8px 0" }}>
       <div style={{ display: "flex", flexDirection: "column", gap: 16, fontSize: 9.5 }}>
         <section style={{ ...sectionStyle(t), borderTop: "none", paddingTop: 0 }}>
-          <span style={sectionTitleStyle(t)}>Chromatic Analysis</span>
+          <span style={sectionTitleStyle(t)}>{msg("chromatic.title")}</span>
           <span style={sectionCopyStyle(t)}>
-            {textRun(
-              "Geometric traces at ",
-              chromaticChannelLineList(channelReference),
-              " spectral lines. These readouts report focus and image-height spread; they do not classify apochromatic correction, diffraction, transmission, flare, or sensor response. Spectral set: ",
-              CHROMATIC_CHANNEL_ORDER.map((channel) => chromaticChannelWavelengthLabel(channel, channelReference)).join(
-                ", ",
+            {msg("chromatic.intro", {
+              lines: chromaticLineList(channelReference),
+              set: displayList(
+                CHROMATIC_CHANNEL_ORDER.map((channel) => chromaticChannelWavelengthLabel(channel, channelReference)),
               ),
-              ".",
-            )}
+            })}
           </span>
           <div style={metricsStyle}>
             <AnalysisMetricRow
-              label="LoCA"
+              label={msg("chromatic.loca")}
               value={formatFiniteUm(longitudinal?.longitudinalSpreadUm)}
               suffix={finiteUmSuffix(longitudinal?.longitudinalSpreadUm)}
               note={longitudinal ? formatChromaticZone(longitudinal.spread) : undefined}
               t={t}
             />
             <AnalysisMetricRow
-              label="Lateral color / TCA"
+              label={msg("chromatic.tca")}
               value={formatFiniteUm(lateral?.maxLateralSpreadUm)}
               suffix={finiteUmSuffix(lateral?.maxLateralSpreadUm)}
-              note={
-                lateral
-                  ? `${maxLateralField ? `at ${maxLateralField.label}` : "no field compares every channel"}${lateralCoverageNote}`
-                  : undefined
-              }
+              note={maxLateralNote}
               t={t}
             />
             {fieldFocus ? (
               <AnalysisMetricRow
-                label="Field-focus spread"
+                label={msg("chromatic.fieldFocusSpread")}
                 value={formatFiniteUm(fieldFocus.summary ? fieldFocus.summary.maxFocusSpreadMm * 1000 : undefined)}
                 suffix={finiteUmSuffix(fieldFocus.summary ? fieldFocus.summary.maxFocusSpreadMm * 1000 : undefined)}
                 note={
                   fieldFocus.summary
-                    ? `${(fieldFocus.summary.maxFocusFieldFraction * 100).toFixed(0)}% field, ${fieldFocus.summary.source}`
+                    ? msg(
+                        fieldFocus.summary.source === "curve"
+                          ? "chromatic.fieldFocusFromCurve"
+                          : "chromatic.fieldFocusFromCheckpoints",
+                        { field: (fieldFocus.summary.maxFocusFieldFraction * 100).toFixed(0) },
+                      )
                     : undefined
                 }
                 t={t}
               />
             ) : null}
             <AnalysisMetricRow
-              label="Axial image-plane fan spread"
+              label={msg("chromatic.axialFan")}
               value={formatFiniteUm(longitudinal?.transverseSpreadUm)}
               suffix={finiteUmSuffix(longitudinal?.transverseSpreadUm)}
               note={
                 longitudinal?.omittedChannels.length
-                  ? `sensor-plane ray heights; ${formatOmittedChannels(longitudinal.omittedChannels)}`
-                  : "sensor-plane ray heights"
+                  ? `${msg("chromatic.sensorHeights")}; ${formatOmittedChannels(longitudinal.omittedChannels)}`
+                  : msg("chromatic.sensorHeights")
               }
               t={t}
             />
             <AnalysisMetricRow
-              label="Off-axis fan spread"
+              label={msg("chromatic.offAxisFan")}
               value={formatFiniteUm(
                 offAxisRaySpread === null ? null : offAxisRaySpread.imagePlaneHeightSpreadMm * 1000,
               )}
@@ -259,9 +259,12 @@ function CenteredChromaticTab({
               )}
               note={
                 offAxisRaySpread
-                  ? `${rayTraceAnalysis.offAxisFieldAngleDeg.toFixed(1)}° field, ${formatChromaticZone(offAxisRaySpread)}`
+                  ? msg("chromatic.offAxisFanNote", {
+                      angle: rayTraceAnalysis.offAxisFieldAngleDeg.toFixed(1),
+                      zone: formatChromaticZone(offAxisRaySpread),
+                    })
                   : rayTraceAnalysis.searchEnds.offAxis
-                    ? `search ended at ${formatZoneSearchEnd(rayTraceAnalysis.searchEnds.offAxis)}`
+                    ? msg("diagram.zone.ended", { end: formatZoneSearchEnd(rayTraceAnalysis.searchEnds.offAxis) })
                     : undefined
               }
               t={t}
@@ -270,41 +273,42 @@ function CenteredChromaticTab({
         </section>
 
         <section style={sectionStyle(t)}>
-          <span style={sectionTitleStyle(t)}>Axial Color (LoCA)</span>
+          <span style={sectionTitleStyle(t)}>{msg("chromatic.axial.title")}</span>
           <span style={sectionCopyStyle(t)}>
-            {L.isFoldedOptics
-              ? "Each wavelength uses the same stop zone on the design path. Focus is measured from the current image plane, positive along the final leg. The chart shows each wavelength relative to the selected reference line."
-              : "Real-ray zonal axial color: each channel's on-axis ray is aimed at the same stop zone, the outermost zone every selected channel passes. If none passes them all, the first zone two pass is used and the channels left out are named. OpticStudio's single axial-color figure, its Chromatic Focal Shift plot, is paraxial; its real-ray counterpart is the longitudinal aberration curve across zones, read here at one zone. The chart is relative to the selected reference line, so common defocus is not counted as chromatic focus separation."}
+            {L.isFoldedOptics ? msg("chromatic.axial.introFolded") : msg("chromatic.axial.intro")}
           </span>
           <LongitudinalChromaticFocusChart result={longitudinal} t={t} channelReference={channelReference} />
           {longitudinal ? (
             <div style={metricsStyle}>
               <AnalysisMetricRow
-                label="Focus span"
+                label={msg("chromatic.axial.focusSpan")}
                 value={formatFiniteUm(longitudinal.longitudinalSpreadUm)}
                 suffix={finiteUmSuffix(longitudinal.longitudinalSpreadUm)}
                 t={t}
               />
               <AnalysisMetricRow
-                label="Image-plane fan span"
+                label={msg("chromatic.axial.fanSpan")}
                 value={formatFiniteUm(longitudinal.transverseSpreadUm)}
                 suffix={finiteUmSuffix(longitudinal.transverseSpreadUm)}
-                note="at image plane"
+                note={msg("chromatic.axial.atPlane")}
                 t={t}
               />
               <AnalysisMetricRow
-                label="Ray height"
+                label={msg("chromatic.axial.rayHeight")}
                 value={`${(longitudinal.marginalFraction * 100).toFixed(0)}%`}
-                note="of stop radius"
+                note={msg("chromatic.axial.ofStop")}
                 t={t}
               />
               <AnalysisMetricRow
-                label="Channels"
+                label={msg("chromatic.axial.channels")}
                 value={longitudinal.channels.join("/")}
                 note={
                   longitudinal.omittedChannels.length > 0
-                    ? `${longitudinal.validChannelCount} compared; ${formatOmittedChannels(longitudinal.omittedChannels)}`
-                    : "all compared"
+                    ? msg("chromatic.axial.compared", {
+                        count: longitudinal.validChannelCount,
+                        omitted: formatOmittedChannels(longitudinal.omittedChannels),
+                      })
+                    : msg("chromatic.axial.allCompared")
                 }
                 t={t}
               />
@@ -313,57 +317,58 @@ function CenteredChromaticTab({
         </section>
 
         <section style={sectionStyle(t)}>
-          <span style={sectionTitleStyle(t)}>Lateral Color (TCA)</span>
+          <span style={sectionTitleStyle(t)}>{msg("chromatic.lateral.title")}</span>
           <span style={sectionCopyStyle(t)}>
             {lateral?.reference === "annulus-pair"
-              ? "Image heights are zone means of the two reference rays at each wavelength. Both rays must reach the current image plane on the design path in every plotted wavelength. The model uses the authored blocker for the obstruction."
+              ? msg("chromatic.lateral.introAnnulus")
               : lateral?.reference === "folded-chief"
-                ? "Each wavelength’s chief ray follows the design path to the current image plane. A field is compared when every wavelength reaches it."
-                : "Chief-ray image-height spread at the current image plane. This is chromatic magnification error across the field, separate from axial focus shift. The maximum compares every channel: a field where a rim clips one channel's chief ray is left out of it and named beside it, with the spread of the channels that reach the image."}
+                ? msg("chromatic.lateral.introFolded")
+                : msg("chromatic.lateral.intro")}
           </span>
           <LateralColorChart result={lateral} t={t} channelReference={channelReference} />
           {lateral ? (
             <div style={metricsStyle}>
               <AnalysisMetricRow
-                label="Max lateral color"
+                label={msg("chromatic.lateral.max")}
                 value={formatFiniteUm(lateral.maxLateralSpreadUm)}
                 suffix={finiteUmSuffix(lateral.maxLateralSpreadUm)}
-                note={
-                  maxLateralField
-                    ? `at ${maxLateralField.label}${lateralCoverageNote}`
-                    : `no field compares every channel${lateralCoverageNote}`
-                }
+                note={maxLateralNote}
                 t={t}
               />
               <AnalysisMetricRow
-                label="Edge lateral"
+                label={msg("chromatic.lateral.edge")}
                 value={
                   edgeLateral?.lateralSpreadUm === null || edgeLateral === undefined
-                    ? "n/a"
+                    ? msg("charts.notAvailable")
                     : formatFiniteUm(edgeLateral.lateralSpreadUm)
                 }
                 suffix={finiteUmSuffix(edgeLateral?.lateralSpreadUm)}
-                note={edgeLateral ? `at ${edgeLateral.label}${edgeOmission}` : undefined}
+                note={edgeNote}
                 t={t}
               />
-              <AnalysisMetricRow label="Fields" value={`${lateral.usableFieldCount}/${lateral.fields.length}`} t={t} />
-              <AnalysisMetricRow label="Half field" value={lateral.halfFieldDeg.toFixed(1)} suffix="deg" t={t} />
+              <AnalysisMetricRow
+                label={msg("charts.fields")}
+                value={`${lateral.usableFieldCount}/${lateral.fields.length}`}
+                t={t}
+              />
+              <AnalysisMetricRow
+                label={msg("summary.aperture.halfField")}
+                value={`${lateral.halfFieldDeg.toFixed(1)}°`}
+                t={t}
+              />
             </div>
           ) : null}
         </section>
 
         {rayTraceAnalysis.samples ? (
           <section style={sectionStyle(t)}>
-            <span style={sectionTitleStyle(t)}>Chromatic Ray Fans</span>
-            <span style={sectionCopyStyle(t)}>
-              Lines show design-path rays. Off-axis displacement uses the same reference height for every wavelength
-              when that reference reaches the image. Gaps mark missing rays. Hover over a dot to see the ray status.
-            </span>
-            <span style={sectionCopyStyle(t)}>On axis</span>
+            <span style={sectionTitleStyle(t)}>{msg("chromatic.fans.title")}</span>
+            <span style={sectionCopyStyle(t)}>{msg("chromatic.fans.intro")}</span>
+            <span style={sectionCopyStyle(t)}>{msg("chromatic.fans.onAxis")}</span>
             <ChromaticRayFanPlot result={rayTraceAnalysis} axis="onAxis" t={t} />
-            <span
-              style={sectionCopyStyle(t)}
-            >{`Off axis at ${rayTraceAnalysis.offAxisFieldAngleDeg.toFixed(2)}°`}</span>
+            <span style={sectionCopyStyle(t)}>
+              {msg("chromatic.fans.offAxisAt", { angle: rayTraceAnalysis.offAxisFieldAngleDeg.toFixed(2) })}
+            </span>
             <ChromaticRayFanPlot result={rayTraceAnalysis} axis="offAxis" t={t} />
           </section>
         ) : null}
@@ -371,34 +376,36 @@ function CenteredChromaticTab({
         {fieldFocus || !fieldFocusAvailable ? (
           <section style={sectionStyle(t)}>
             <span style={sectionTitleStyle(t)}>
-              {annularFieldFocus ? "Chromatic Annulus-zone Field Focus (T/S)" : "Chromatic Field Focus (T/S)"}
+              {annularFieldFocus ? msg("chromatic.field.titleZone") : msg("chromatic.field.title")}
             </span>
             <span style={sectionCopyStyle(t)}>
               {annularFieldFocus
-                ? "Tangential and sagittal annulus-zone foci use a common axial datum for every wavelength. The spectral curves stop when any channel loses its reference pair or sagittal focus."
+                ? msg("chromatic.field.introZone")
                 : fieldFocus?.result?.reference === "folded-parabasal"
-                  ? "Wavelength-dependent tangential and sagittal focus from the folded parabasal field solver."
-                  : "Wavelength-dependent tangential and sagittal best-focus separation from the real-ray field-curve solver."}
+                  ? msg("chromatic.field.introFolded")
+                  : msg("chromatic.field.intro")}
             </span>
             {!fieldFocusAvailable ? (
               <AnalysisEmptyState t={t}>
-                {textRun("Chromatic field focus is unavailable. ", fieldFocusAvailability.reason ?? "")}
+                {msg("chromatic.field.unavailable", {
+                  reason: fieldFocusAvailability.reason ? analysisReasonText(fieldFocusAvailability.reason) : "",
+                })}
               </AnalysisEmptyState>
             ) : fieldFocus?.result && fieldFocus.summary ? (
               <>
                 <ChromaticFieldCurvaturePlot result={fieldFocus.result} t={t} />
                 <div style={metricsStyle}>
                   <AnalysisMetricRow
-                    label="Max focus"
+                    label={msg("chromatic.field.max")}
                     value={formatFiniteUm(fieldFocus.summary.maxFocusSpreadMm * 1000)}
                     suffix={finiteUmSuffix(fieldFocus.summary.maxFocusSpreadMm * 1000)}
                     t={t}
                   />
                   <AnalysisMetricRow
-                    label="Edge focus"
+                    label={msg("chromatic.field.edge")}
                     value={
                       fieldFocus.summary.edgeFocusSpreadMm === null
-                        ? "n/a"
+                        ? msg("charts.notAvailable")
                         : formatFiniteUm(fieldFocus.summary.edgeFocusSpreadMm * 1000)
                     }
                     suffix={finiteUmSuffix(
@@ -409,20 +416,24 @@ function CenteredChromaticTab({
                     t={t}
                   />
                   <AnalysisMetricRow
-                    label="Field"
+                    label={msg("chromatic.field.field")}
                     value={`${(fieldFocus.summary.maxFocusFieldFraction * 100).toFixed(0)}%`}
-                    note="largest spread"
+                    note={msg("chromatic.field.largest")}
                     t={t}
                   />
                   <AnalysisMetricRow
-                    label="Source"
-                    value={fieldFocus.summary.source === "curve" ? "dense curve" : "checkpoints"}
+                    label={msg("chromatic.field.source")}
+                    value={
+                      fieldFocus.summary.source === "curve"
+                        ? msg("chromatic.field.curve")
+                        : msg("chromatic.field.checkpoints")
+                    }
                     t={t}
                   />
                 </div>
               </>
             ) : (
-              <AnalysisEmptyState t={t}>No usable chromatic field-focus data for this lens state.</AnalysisEmptyState>
+              <AnalysisEmptyState t={t}>{msg("chromatic.field.noData")}</AnalysisEmptyState>
             )}
           </section>
         ) : null}
@@ -436,9 +447,9 @@ function isFiniteNumber(value: number | null | undefined): value is number {
 }
 
 function formatFiniteUm(value: number | null | undefined): string {
-  return isFiniteNumber(value) ? formatUmMagnitude(value) : "n/a";
+  return isFiniteNumber(value) ? formatUmMagnitude(value) : msg("charts.notAvailable");
 }
 
 function finiteUmSuffix(value: number | null | undefined): string | undefined {
-  return isFiniteNumber(value) ? "um" : undefined;
+  return isFiniteNumber(value) ? "µm" : undefined;
 }

@@ -48,7 +48,7 @@ Zooming is performed by varying the air space between `G1` and `G2` (¶0133). At
 
 Under the project taxonomy, the design is retrofocus at all three infinity states because normalized back focal distance exceeds EFL. It is not telephoto under the separate `TL/EFL < 1` criterion.
 
-The patent also includes a moving flare stopper `F` behind the last refracting surface. Its clear aperture is not published, so it cannot be modeled quantitatively as a blocker without invention. The sequential model omits that inactive plane and preserves the image-plane station by combining the source `D14` and `D15` spacings into the rear air distance after surface 14. The resulting normalized rear spacings are 41.84285, 62.00951, and 84.62063 mm at wide, mid, and tele.
+The patent also includes a moving flare stopper `F` behind the last refracting surface. Paragraph 0133 gives it a fixed diameter and its own track during zoom, and Table 4 tabulates that track as `D14`: 0, 11.09166 and 23.52778 mm behind the last lens surface at wide, mid and tele. The diameter is not printed. The lower rays of the patent's coma curves at the larger field angles end on a 7.7 mm radius at `F` at all three settings, and the model uses that radius. The rear spacings `D14 + D15` keep the image plane at 41.84285, 62.00951 and 84.62063 mm.
 
 ## Element-by-Element Analysis
 

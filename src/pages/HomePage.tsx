@@ -14,6 +14,7 @@ import CatalogSearchBox from "../components/search/CatalogSearchBox.js";
 import TrustStrip from "../components/homepage/TrustStrip.js";
 import QuickNavCards from "../components/homepage/QuickNavCards.js";
 import IndexNavBar from "../components/homepage/IndexNavBar.js";
+import RecentlyViewedBar from "../components/homepage/RecentlyViewedBar.js";
 import ArticleList from "../components/content/ArticleList.js";
 import RecentLenses from "../components/homepage/RecentLenses.js";
 import HomeFooter from "../components/homepage/HomeFooter.js";
@@ -25,6 +26,7 @@ import { publisherJsonLd, webApplicationJsonLd, websiteJsonLd } from "../utils/s
 import useMediaQuery from "../utils/useMediaQuery.js";
 import { PAGE_BASE_STYLE } from "../utils/style/pageStyles.js";
 import { buildLensNavigationUrl } from "../utils/state/mtfUrlState.js";
+import { msg } from "../i18n/msg.js";
 
 export default function HomePage() {
   const [searchParams] = useSearchParams();
@@ -62,8 +64,8 @@ export default function HomePage() {
   return (
     <div style={{ backgroundColor: t.bg, color: t.body, minHeight: "100vh" }}>
       <SEOHead
-        title={`${SITE_NAME} — Interactive Lens Cross-Section Visualizer`}
-        description="Explore real camera lens designs with interactive cross-section diagrams, ray tracing, focus and aperture adjustment, element inspection, and chromatic aberration analysis. Built from optical patent data."
+        title={`${SITE_NAME} — ${msg("home.title")}`}
+        description={msg("home.description")}
         canonicalURL={`${SITE_URL}/`}
         jsonLd={[websiteJsonLd(), webApplicationJsonLd(), publisherJsonLd()]}
       />
@@ -84,12 +86,13 @@ export default function HomePage() {
         <HeroSection theme={t} brandMarkSrc={heroBrandMark} useDarkBrandFrame={useDarkBrandAssets} />
         <CatalogSearchBox
           theme={t}
-          heading="Find a lens or inventor"
-          description="Search by lens name, patent number, or author. Exact matches open directly."
+          heading={msg("home.search.heading")}
+          description={msg("home.search.description")}
           showSuggestions
         />
         <QuickNavCards theme={t} />
         <IndexNavBar theme={t} />
+        <RecentlyViewedBar theme={t} />
         <div
           style={{
             display: "grid",

@@ -205,3 +205,9 @@ Patent: US 2019/0018229 A1, Numerical Example 1
 - Printed nd and νd are unchanged; all 23 elements resolve. L32 and L42 (81.6084) stay on FCD1, whose catalog row
   gives 81.5861; L43 (printed 29.1000) stays on TAFD55.
 
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20190018229A1.pdf`, Numerical Example 1, PDF page 15.
+- The source tabulates all three infinity states. The focal lengths match (72.1013 / 117.9861 / 193.9863 mm).
+- The zoom gaps after S10, S17, S22, S30 and S32A match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

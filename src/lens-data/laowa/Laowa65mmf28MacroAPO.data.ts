@@ -342,8 +342,16 @@ const LENS_DATA = {
       glass: "H-K9L (CDGM compatible plate proxy; source supplier, melt and chemistry unspecified)",
       gapAfterMm: 1.0,
       source: "CN 110161666 A, Example 2 [0060]–[0061] surfaces 27–28; D(28) [0070]",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent's table ends with a flat 2 mm plate that its text does not name. It stands 1 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Group and doublet annotations ── */
   groups: [

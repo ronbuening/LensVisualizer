@@ -85,7 +85,7 @@ const LENS_DATA = {
       vd: 31.8,
       indexReference: "d",
       focalLengthMm: -180.725674,
-      glass: "757318 - E-LAF11 catalog equivalent (production supplier unspecified)",
+      glass: "NBFD9 catalog equivalent (HOYA; production supplier unspecified)",
       role: "Negative partner in the front cemented doublet.",
       cemented: "D1",
     },
@@ -155,6 +155,11 @@ const LENS_DATA = {
     { label: "8", R: -25.053, d: 1.35, sd: 10.6, medium: 6 },
     { label: "9", R: -58.17, d: 75.144864256, sd: 10.9 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 4.5,

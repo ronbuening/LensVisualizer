@@ -99,7 +99,7 @@ LIV has a nearly flat front face (R +530 mm) and a strongly curved rear face. Th
 
 ### LV — Negative Meniscus, Rear Cemented Pair
 
-nd = 1.60140, νd = 38.3. Glass: F5 as a coordinate proxy; no catalog row sits at the printed values. f = −46.94 mm.
+nd = 1.60140, νd = 38.3. Glass: F14 (Schott, coordinate equivalent; supplier not established). f = −46.94 mm.
 
 LV closes the rear component with a nearly flat rear face (R −375 mm) and is the larger element of the pair. The cement surface works mainly through the index step of 0.100, since νd is 41.1 on one side and 38.3 on the other. LV's focal length assumes air on both faces, as do the other cemented elements' values. Fig. 3 draws a 45° chamfer from the LIV rim up to a flat 19.7 mm rim. A cemented face takes no land in the model, so one straight edge joins the S7 and S8 rims and falls up to 2.7 mm under the drawn outline at the top of the chamfer.
 
@@ -113,9 +113,9 @@ The patent prints nd at the d-line and V, with no glass names. The catalog names
 | LII | 1.62041 | 60.3 | SK16 (Schott) |
 | LIII | 1.72342 | 38.0 | BASF8 (Sumita) |
 | LIV | 1.70154 | 41.1 | BASF7 (Sumita) |
-| LV | 1.60140 | 38.3 | F5 (Schott), coordinate proxy |
+| LV | 1.60140 | 38.3 | F14 (Schott) |
 
-The nearest catalog glass to LV is F5, at 1.60342/38.03, which Example II uses in this position. The coordinate in Example III is not a misprinted F5: the printed Δn/r values at r7 and r8 (+0.582802 and +0.242493) recompute exactly from 1.60140. The model therefore keeps the printed index and borrows F5's dispersion curve as a proxy.
+F14 matches LV at 1.60140/38.23. Example II prints 1.60342/38.0 in this position, the coordinate of F5 (1.60342/38.03). The coordinate in Example III is not a misprinted F5: the printed Δn/r values at r7 and r8 (+0.582802 and +0.242493) recompute exactly from 1.60140.
 
 ## Focus Mechanism
 

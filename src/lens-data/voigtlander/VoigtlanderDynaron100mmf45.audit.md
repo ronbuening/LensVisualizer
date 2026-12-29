@@ -72,3 +72,7 @@ Checked and found correct: element names L1–L6 are the patent's own designatio
 Colour: the patent prints no aberration curves (PDF pages 1–5 hold the two sections, the text, both tables, the claims and the references), and its table gives only nd and νd, with no glass names or other lines. Every label resolves (SK5, BASF8 ×2, E-BAF8, LF5, SF4; νd 0.03–0.08 from the printed values). Paraxial back focus relative to d with the catalog curves is C +0.144, F −0.161 and g −0.154 mm; with the printed pairs alone it is +0.142, −0.175 and −0.166 mm, so the labels move F and g focus by at most 0.015 mm.
 
 Open: Fig. 1's R3 and R5 chamfers start at 0.87 and 0.86 of their edges, deeper than corner light (R3) and the f/4.5 axial ray (R5) allow; the model keeps 0.92 and 0.93.
+
+## 2026-12-24 — L2 and L3 glass label wording
+
+- BASF8 (Δnd −0.00039, Δνd −0.03) stays the label row. The discontinued Schott BASF51 is nearer in index (−0.00008) and farther in Abbe number (+0.11), with the same partial dispersion, so the label no longer says "nearest catalog row".

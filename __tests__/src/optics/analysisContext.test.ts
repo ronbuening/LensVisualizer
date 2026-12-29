@@ -63,7 +63,7 @@ describe("optical path section availability", () => {
       ...apertureAt(L, 0),
     });
     for (const compute of [context.computeSphericalAberration, context.computeFieldCurvatureBundle]) {
-      expect(compute).toThrow("This analysis section is not available for a centrally obstructed stop yet.");
+      expect(compute).toThrow("obstructed-stop");
     }
     const result = computeAnalysisResult(context, "computeComaAnalysis");
     expect(result.meridionalComa?.reference).toBe("annulus-pair");
@@ -347,6 +347,8 @@ describe("analysis computation context", () => {
     expect(shifted.perspectiveTraceContext).toBe(shiftedTrace);
     expect(shifted.perspectiveCacheKey).toBe(shiftedTrace.cacheKey);
     expect(new Set([centered.cacheKey, shifted.cacheKey, tilted.cacheKey]).size).toBe(3);
+    expect(shifted.sectionAvailability("mtf")).toMatchObject({ available: true, mode: "perspective" });
+    expect(tilted.sectionAvailability("mtf")).toMatchObject({ available: true, mode: "perspective" });
     expect(shifted.sectionAvailability("summary")).toMatchObject({ available: true, mode: "intrinsic" });
     expect(shifted.sectionAvailability("spherical-aberration")).toMatchObject({ available: true, mode: "intrinsic" });
     expect(shifted.sectionAvailability("distortion")).toMatchObject({ available: true, mode: "perspective" });

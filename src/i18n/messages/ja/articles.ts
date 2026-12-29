@@ -1,0 +1,38 @@
+import type { TranslationOf } from "../../types.js";
+import type { articles as source } from "../en/articles.js";
+
+export const articles = {
+  "articles.description": "光学設計、レンズの収差、カメラ用レンズの仕組みを解説する記事とガイド{count}本（英語）。",
+  "articles.heading": "すべての記事",
+  "articles.intro": "光学設計とレンズ技術に関する記事とガイド{count}本（英語）。",
+  "articles.feed": "新着記事を購読",
+  "articles.gettingStarted": "はじめに",
+  "articles.series": "全{count}回",
+  "articles.toc.title": "このページの内容",
+  "articles.toc.open": "目次を開く",
+  "articles.toc.close": "目次を閉じる",
+  "articles.toc.show": "目次",
+  "articles.toc.hide": "閉じる",
+  "articles.updates.description":
+    "Surface & Stopの最近の更新：追加したレンズと、新機能・修正・改善の記録（英語）。それ以前の更新は月別の一覧にあります。",
+  "articles.updates.intro": "{months}の変更履歴（英語）と、追加したレンズです。月ごとの一覧ページもあります。",
+  "articles.updates.changelog": "変更履歴",
+  "articles.updates.changelogFeed": "変更履歴を購読",
+  "articles.updates.noChangelog": "この月の変更履歴はありません。",
+  "articles.updates.lenses": "追加したレンズ",
+  "articles.updates.noLenses": "この月に追加したレンズはありません。",
+  "articles.updates.archive": "月別の一覧",
+  "articles.updates.monthTitle": "{month}の更新",
+  "articles.updates.monthDescription": "{month}のSurface & Stopの更新：{entries}、{diagrams}。",
+  "articles.updates.monthIntro": "{month}の{entries}と{lenses}です。",
+  "articles.updates.entries": { other: "変更履歴{count}件" },
+  "articles.updates.newLenses": { other: "追加したレンズ{count}本" },
+  "articles.updates.newDiagrams": { other: "追加したレンズ図{count}点" },
+  "articles.updates.count": { other: "更新{count}件" },
+  "articles.updates.lensCount": { other: "レンズ{count}本" },
+  "articles.changeType.feature": "新機能",
+  "articles.changeType.fix": "修正",
+  "articles.changeType.lens": "レンズ",
+  "articles.changeType.improvement": "改善",
+  "articles.changeType.article": "記事",
+} satisfies TranslationOf<typeof source>;

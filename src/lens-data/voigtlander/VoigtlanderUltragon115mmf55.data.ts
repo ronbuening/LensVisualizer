@@ -191,6 +191,11 @@ const LENS_DATA = {
     { "text": "III", "fromSurface": "5", "toSurface": "7" },
     { "text": "IV", "fromSurface": "8", "toSurface": "9" }
   ],
+  "sensorStack": {
+    "source": "none",
+    "note": "The large-format prescription ends at the image plane without a digital back or cover glass.",
+    "comparisonAir": true,
+  },
   "focus": {
     "closeFocusM": 1e15,
     "description": "Infinity focus only; separate front- and rear-cell configurations are not modeled."

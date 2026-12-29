@@ -91,13 +91,13 @@ The 2026-05-19 audit matched the patent's nd = 1.74000 and νd = 31.72 row to OH
 
 ### L5 — Negative Meniscus, Convex to Object
 
-**nd = 1.69680, νd = 56.47. Glass: H-LAK12 (CDGM equivalent; patent 697565). f = −98.1 mm.**
+**nd = 1.69680, νd = 56.47. Glass: LAK31 (SCHOTT equivalent; production supplier unspecified). f = −98.1 mm.**
 
 L5 begins Group II, the negative floating compensator. Its front radius is long and positive, while its rear radius is much shorter and positive, so the element has negative power despite using a crown-like Abbe number.
 
 Because **d8** increases and **d12** decreases during close focusing, L5 changes its separation from both the positive front group and the positive rear group. This is the main mechanism that prevents the lens from behaving like a simple unit-focusing 100 mm lens.
 
-The exact patent code 697565 maps in public cross-reference tables to old OHARA LAL64, but no coefficient-backed public LAL64 row was found. The data file therefore uses CDGM H-LAK12 as the coefficient-backed equivalent: it preserves the same nd = 1.69680 and is cross-referenced against the 697565 LAL64 family, though its catalog νd is 56.18 rather than the patent's 56.47.
+The exact patent code 697565 maps in public cross-reference tables to old OHARA LAL64, but no coefficient-backed public LAL64 row was found. The data file uses the discontinued SCHOTT LAK31 as the coefficient-backed equivalent: its catalog pair, 1.69673 / 56.42, is 0.0001 lower in nd and 0.05 lower in νd than the patent's.
 
 ### L6 — Very Weak Positive Meniscus, Convex to Image
 
@@ -139,7 +139,7 @@ The patent publishes only d-line refractive indices and Abbe numbers. It does no
 | L2 | 1.69100 | 54.75 | S-LAL9-class lanthanum crown, OHARA 691548 | Strong class match; νd differs by 0.07 | Front positive power |
 | L3 | 1.69100 | 54.75 | S-LAL9-class lanthanum crown, OHARA 691548 | Strong class match; νd differs by 0.07 | Strong front positive power |
 | L4 | 1.74000 | 31.72 | BPH50 (OHARA) | Exact coefficient-backed catalog match | Front-group achromatizing negative |
-| L5 | 1.69680 | 56.47 | H-LAK12 (CDGM equivalent; patent 697565) | Coefficient-backed equivalent, not supplier proof | Negative floating-group element |
+| L5 | 1.69680 | 56.47 | LAK31 (SCHOTT equivalent; production supplier unspecified) | Coefficient-backed equivalent, not supplier proof; νd differs by 0.05 | Negative floating-group element |
 | L6 | 1.83400 | 37.05 | S-LAH60-class dense lanthanum flint, OHARA 834372 | Strong class match; νd differs by 0.11 | Stop-near aberration corrector |
 | L7 | 1.80741 | 31.59 | 807316 dense lanthanum flint | Exact current catalog name unresolved | Rear-group negative corrector |
 | L8 | 1.58913 | 61.11 | S-BAL35-class barium crown, OHARA 589612 | Strong class match; νd differs by 0.03 | Rear positive relay |

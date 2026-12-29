@@ -20,6 +20,7 @@
  * SK16 formula 3 and F2 formula 2 evaluated at 0.55 um; only the resulting indices are retained.
  * The issue independently lists SK16 to 12 decimals and verifies both glasses with INDX to 6 decimals.
  */
+import { mtfNoteText, mtfNotesText } from "../src/components/display/analysis/mtf/mtfNoteText.ts";
 import { buildLens, prepareRuntimeState } from "../src/optics/buildLens.ts";
 import { computeCardinalElementsFromState, createAnalysisRequest } from "../src/optics/analysis.ts";
 import { traceEngineRay, skewImagePlaneIntercept } from "../src/optics/optics.ts";
@@ -183,7 +184,7 @@ const support = {
   referenceWavelengthNm: WAVELENGTH_NM,
   spectralLines: [{ wavelengthNm: WAVELENGTH_NM, weight: 1 }],
 };
-if (!support.available) throw new Error(support.message);
+if (!support.available) throw new Error(mtfNotesText(support.message));
 const rows = [];
 const heights = [];
 for (const grid of [32, 64, 128, 256]) {
@@ -298,11 +299,12 @@ console.table(
     grid: field.gridSize,
     T: field.tangential.map(fixed).join(", "),
     S: field.sagittal.map(fixed).join(", "),
-    notes: field.notes.join("; "),
+    notes: field.notes.map((note) => mtfNoteText(note)).join("; "),
   })),
 );
 const adaptiveRows = result.fields.flatMap((field, i) => {
-  if (!["converged", "unconverged"].includes(field.status)) throw new Error(`Unavailable field: ${field.message}`);
+  if (!["converged", "unconverged"].includes(field.status))
+    throw new Error(`Unavailable field: ${mtfNotesText(field.message)}`);
   if (Math.abs(field.fieldAngleDeg - ANGLES[i]) > 2e-6)
     throw new Error("Field-angle inversion missed the source field");
   return FREQUENCIES.map((frequency, j) => {

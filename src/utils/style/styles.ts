@@ -153,6 +153,23 @@ export function searchInput(t: Theme): CSSProperties {
 }
 
 /**
+ * The four borders of an element that draws only some of its sides, each as its own property.
+ *
+ * `border: "none"` beside one side's border mixes a shorthand with a longhand. React then warns on every rerender
+ * that changes the side's color, as a theme switch does, because it cannot order the two updates.
+ *
+ * @param sides - CSS border value per drawn side; a side left out has no border
+ */
+export function sideBorders(sides: { top?: string; right?: string; bottom?: string; left?: string }): CSSProperties {
+  return {
+    borderTop: sides.top ?? "none",
+    borderRight: sides.right ?? "none",
+    borderBottom: sides.bottom ?? "none",
+    borderLeft: sides.left ?? "none",
+  };
+}
+
+/**
  * Toggle button group container (rounded pill wrapping multiple buttons).
  */
 export function toggleGroup(t: Theme, opts?: { width?: number | string }): CSSProperties {
@@ -169,18 +186,23 @@ export function toggleGroup(t: Theme, opts?: { width?: number | string }): CSSPr
 
 /**
  * Individual toggle button within a toggle group.
+ *
+ * The group draws the outer border, so a button draws only the divider on its right (`hasRightBorder`). A button
+ * used outside a group passes `standalone` and gets the border on all four sides.
  */
 export function toggleBtn(
   t: Theme,
   active: boolean,
-  opts?: { hasRightBorder?: boolean; flex?: number; padding?: string; gap?: number },
+  opts?: { hasRightBorder?: boolean; standalone?: boolean; flex?: number; padding?: string; gap?: number },
 ): CSSProperties {
-  const { hasRightBorder = true, flex = 1, padding = "5px 8px", gap = 5 } = opts || {};
+  const { hasRightBorder = true, standalone = false, flex = 1, padding = "5px 8px", gap = 5 } = opts || {};
+  const line = `1px solid ${t.toggleBorder}`;
   return {
     flex,
     background: active ? t.toggleActiveBg : t.toggleBg,
-    border: "none",
-    borderRight: hasRightBorder ? `1px solid ${t.toggleBorder}` : "none",
+    ...sideBorders(
+      standalone ? { top: line, right: line, bottom: line, left: line } : { right: hasRightBorder ? line : "none" },
+    ),
     padding,
     cursor: "pointer",
     fontSize: 9,
@@ -204,8 +226,7 @@ export function chromChannelBtn(t: Theme, active: boolean, hasRightBorder: boole
   return {
     flex: 0.6,
     background: active ? t.toggleActiveBg : t.toggleBg,
-    border: "none",
-    borderRight: hasRightBorder ? `1px solid ${t.toggleBorder}` : "none",
+    ...sideBorders({ right: hasRightBorder ? `1px solid ${t.toggleBorder}` : "none" }),
     padding: "5px 6px",
     cursor: "pointer",
     fontSize: 9,
@@ -252,7 +273,6 @@ export function sliderInput(t: Theme, opts?: { sizing?: "flex" | "full" }): CSSP
     height: 4,
     appearance: "none",
     borderRadius: 2,
-    outline: "none",
     cursor: "pointer",
     background: t.sliderTrack,
     accentColor: t.sliderAccent,
@@ -274,7 +294,6 @@ export function selector(t: Theme, wide: boolean): CSSProperties {
     fontFamily: "inherit",
     letterSpacing: "0.06em",
     appearance: "none",
-    outline: "none",
     boxShadow: `0 0 6px ${t.sliderAccent}18`,
     backgroundImage: `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='12' height='7'><path d='M0 0l6 7 6-7z' fill='${t.selectorText}'/></svg>`)}")`,
     backgroundRepeat: "no-repeat",
@@ -282,6 +301,12 @@ export function selector(t: Theme, wide: boolean): CSSProperties {
     transition: "background-color 0.3s, color 0.3s, border-color 0.3s",
   };
 }
+
+/** Set on the document while a notice stands above the page; holds the notice's height. */
+export const NOTICE_HEIGHT_PROPERTY = "--notice-height";
+
+/** The window's height less a notice above the page, for views that fill the window without scrolling. */
+export const FULL_VIEW_HEIGHT = `calc(100vh - var(${NOTICE_HEIGHT_PROPERTY}, 0px))`;
 
 /**
  * Header/control strip background bar (shared by header, comparison bar,
@@ -311,7 +336,6 @@ export function topBarBtn(t: Theme, wide: boolean): CSSProperties {
     color: t.selectorText,
     fontFamily: "inherit",
     letterSpacing: "0.06em",
-    outline: "none",
     flexShrink: 0,
     boxShadow: `0 0 6px ${t.sliderAccent}18`,
     transition: "background-color 0.3s, color 0.3s, border-color 0.3s",
@@ -335,6 +359,46 @@ export function headerSearchBtn(t: Theme): CSSProperties {
   };
 }
 
+/** Header button that opens the language menu. Its display type also removes the triangle of a `<summary>`. */
+export function languageMenuButton(t: Theme): CSSProperties {
+  return {
+    ...toggleBtn(t, false, { standalone: true }),
+    borderRadius: 5,
+    userSelect: "none",
+  };
+}
+
+/** List of languages below its header button, above everything a page scrolls beneath the header. */
+export function languageMenu(t: Theme): CSSProperties {
+  return {
+    position: "absolute",
+    top: "calc(100% + 4px)",
+    right: 0,
+    zIndex: 300,
+    minWidth: 120,
+    padding: "4px 0",
+    /* The selector color is translucent in some themes. */
+    background: `linear-gradient(${t.selectorBg}, ${t.selectorBg}), ${t.bg}`,
+    border: `1px solid ${t.toggleBorder}`,
+    borderRadius: 6,
+    boxShadow: "0 4px 16px rgba(0,0,0,0.4)",
+  };
+}
+
+export function languageMenuItem(t: Theme, current: boolean): CSSProperties {
+  return {
+    display: "flex",
+    alignItems: "center",
+    gap: 8,
+    minHeight: 34,
+    padding: "0 14px",
+    fontSize: 12,
+    whiteSpace: "nowrap",
+    textDecoration: "none",
+    color: current ? t.muted : t.selectorText,
+  };
+}
+
 /**
  * Overlay modal with theme-derived background and border.
  */
@@ -344,6 +408,21 @@ export function overlayModal(t: Theme, maxWidth?: number): CSSProperties {
     ...(maxWidth != null ? { maxWidth } : {}),
     background: t.descBg,
     border: `1px solid ${t.descBorder}`,
+  };
+}
+
+/**
+ * Overlay panel resting on the bottom edge, for a dialog on a phone. Its content keeps clear of the home indicator.
+ */
+export function overlaySheet(t: Theme): CSSProperties {
+  return {
+    ...overlayModal(t),
+    width: "100%",
+    maxWidth: "none",
+    maxHeight: "88vh",
+    boxSizing: "border-box",
+    borderWidth: "1px 0 0",
+    borderRadius: "10px 10px 0 0",
   };
 }
 

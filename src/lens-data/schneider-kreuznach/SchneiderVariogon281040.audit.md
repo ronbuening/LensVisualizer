@@ -15,3 +15,13 @@ The companion analysis reflects these dispositions. Marketed names remain distin
 Reviewed US3057257 Figures 1–3 against live wide/tele. Trial smaller front and III/IV rims passed geometry but increased clipping in an identical 2,583-ray 0°/5°/10° sample from 578 to 674; rejected and retained ray-clearance SDs. Added patent L1–L13 labels, Normal-8 format (6.08 mm frame diagonal), and legacy HOYA PC3 for L1: 13/13 covered. II and III move imageward; fixed groups and disabled unmodeled focus verified.
 
 Assignee audit: source-era Schneider names are consolidated as `Jos. Schneider & Co., Optische Werke`; the later GmbH & Co. KG remains distinct. Sony Group Corporation is retained for these source-era filings, separately from older Sony Corporation patents. No additional duplicate assignee spelling was found.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US3057257.pdf`, Sole example, PDF page 3.
+- The table prints one zoom state, d5 = 124.25, d8 = 34.10 and d11 = 64.70. At the file's ×0.2 scale these are 24.85 /
+  6.82 / 12.94 mm, the 20 mm station.
+- The 10 and 40 mm stations are not tabulated. The text gives only the end focal lengths (50 and 200 before scaling)
+  and the constant sum of the three gaps; the file solves both rows, as its header records.
+- `published` is now `true` at 20 mm and `false` at 10 and 40 mm; the file gave no answer before. No optical value
+  changed.

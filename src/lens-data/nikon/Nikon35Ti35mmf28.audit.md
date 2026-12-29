@@ -25,3 +25,10 @@ Patent: US 5,243,468, Fifth Embodiment
 
 - Why the old value differed: derived unit-focus travel; 0.4 m is the old (production) value.
 - `catalog.closeFocusM.marketing` 0.4 m keeps the maker's figure; the focus readout names it beside the close-focus label where the two differ by more than 2 %.
+
+## 2026-12-24 — L31 glass label
+
+- Printed pair: 1.64831 / 33.8. Label is now SUMITA SF12 (1.64831 / 33.77; Δnd 0.00000, Δνd −0.03). The previous row, OHARA S-TIM22, missed by Δnd −0.00062 and Δνd −0.01.
+- The Abbe numbers agree either way; the partial dispersion differs (P_g,F 0.5887 for SF12, 0.5939 for S-TIM22).
+- Axial colour at the paraxial focus, g from d: −0.045 → −0.049 mm; C and F move by 0.001 mm.
+- The patent has lens sections only and no aberration plots, so there is no figure to check the curve against. The label is a catalog equivalent; the production supplier stays unspecified.

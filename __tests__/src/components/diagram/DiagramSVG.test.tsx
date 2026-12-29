@@ -778,6 +778,33 @@ describe("DiagramSVG", () => {
     expect(label?.textContent).toBe("P");
   });
 
+  it("marks a surface shared by two cemented elements once", () => {
+    const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+    const surface = { surfIdx: 2, pathD: "M 40 10 L 40 40", labelX: 40, labelY: 6 };
+    const shared = {
+      asphPaths: [{ ...surface, halfPathD: surface.pathD }],
+      surfaceAccentPaths: [{ ...surface, kind: "diffractive-phase" as const }],
+    };
+    const { container } = render(
+      <DiagramSVG
+        {...baseDiagramSvgProps({
+          L: { ...baseLens, elements: [baseLens.elements[0], { ...baseLens.elements[0], id: 2, name: "E2" }] },
+          shapes: [
+            { ...baseShape, ...shared },
+            { ...baseShape, ...shared, eid: 2 },
+          ],
+        })}
+      />,
+    );
+
+    expect(errors).not.toHaveBeenCalled();
+    errors.mockRestore();
+    expect(container.querySelectorAll(`path[d="${surface.pathD}"][stroke-dasharray]`)).toHaveLength(2);
+    expect(container.querySelectorAll(`path[d="${surface.pathD}"]:not([stroke-dasharray])`)).toHaveLength(1);
+    const marks = [...container.querySelectorAll("text")].map((label) => label.textContent);
+    expect(marks.filter((mark) => mark === "A" || mark === "P").sort()).toEqual(["A", "P"]);
+  });
+
   it("switches into grab-mode event wiring when zoom-pan is active", () => {
     const onSvgWheel = vi.fn();
     const onSvgPointerDown = vi.fn();

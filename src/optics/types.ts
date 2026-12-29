@@ -171,6 +171,8 @@ export interface CompiledSurface {
   nd: number;
   sd: number;
   innerSd: number | null;
+  clearSd?: number;
+  airApertureSchedule?: SurfaceData["airAperture"];
   /** Flat land cutting the rim: tracing clips beyond its radius, drawing follows it; null on an uncut surface. */
   rimCut: RimCut | null;
   /** Shared drawn boundary of a rim cut or extension; null on an ordinary face. */
@@ -289,6 +291,7 @@ export type LensConstants = Omit<
   RuntimeLens,
   | "source"
   | "attachedTeleconverter"
+  | "sensorStackSimulation"
   | "S"
   | "N"
   | "ES"
@@ -325,6 +328,8 @@ export interface CompiledPrescription {
   key: string;
   source: import("./prescription/canonical.js").CanonicalLens;
   attachedTeleconverter?: LensData["attachedTeleconverter"];
+  /** What a simulated camera stack did to the source prescription, for readouts. */
+  sensorStackSimulation?: RuntimeLens["sensorStackSimulation"];
   /** Numeric construction columns, discarded once constants are complete. */
   data: LensConstructionData;
   indices: CompiledIndices;
@@ -362,6 +367,8 @@ export interface CompiledLens extends Omit<CompiledPrescription, "data"> {
 
 /** Surface state after current focus/zoom/aberration thicknesses and z positions are applied. */
 export interface CompiledStateSurface extends Omit<CompiledSurface, "d"> {
+  /** Radius at this zoom. The anchor stays relative so diagram translations move it too. */
+  airAperture?: Readonly<{ label: string; from: "current" | "next"; offsetMm: number; sd: number }>;
   base: CompiledSurface;
   d: number;
   z: number;

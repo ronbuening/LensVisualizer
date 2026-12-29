@@ -230,6 +230,24 @@ describe("DiagramViewport", () => {
     expect(mockAnalysisDrawer.mock.calls[0][0].showTabs).toBe(true);
   });
 
+  it("reserves space for the target controls and chart together only in the open mobile MTF drawer", () => {
+    const L: RuntimeLens = {
+      ...baseProps.L,
+      perspectiveControl: { shiftRangeMm: [-10, 10], tiltRangeDeg: [-5, 5] },
+    };
+    const phone = { ...baseProps, L, isWide: false, analysisDrawerOpen: true, analysisDrawerTab: "mtf" as const };
+    const { rerender } = render(<DiagramViewport {...phone} />);
+    const height = () => screen.getByTestId("diagram-svg").parentElement!.style.minHeight;
+    // Tab strip, borders, top padding, controls, chart, readout and three legend rows.
+    expect(parseFloat(height())).toBeGreaterThanOrEqual(36 + 2 + 12 + 28 + 245 + 22 + 52);
+    rerender(<DiagramViewport {...phone} analysisDrawerOpen={false} />);
+    expect(height()).toBe("");
+    rerender(<DiagramViewport {...phone} analysisDrawerTab="aberrations" />);
+    expect(height()).toBe("");
+    rerender(<DiagramViewport {...phone} L={baseProps.L} />);
+    expect(height()).toBe("");
+  });
+
   it("opens the drawer on the field map from the pill beside ZOOM", () => {
     const { rerender } = render(<DiagramViewport {...baseProps} />);
 
@@ -243,6 +261,16 @@ describe("DiagramViewport", () => {
   });
 
   /* ── Desktop analysis dock ── */
+
+  it("lays the pill and the buttons beside ZOOM out in one row that can wrap", () => {
+    render(<DiagramViewport {...baseProps} />);
+    const row = screen.getByRole("button", { name: /ABERRATIONS & DISTORTIONS/i }).parentElement!;
+    expect(row.contains(screen.getByRole("button", { name: "Open the field map" }))).toBe(true);
+    expect(row.contains(screen.getByRole("button", { name: "Enter zoom and pan mode" }))).toBe(true);
+    expect(row.style.flexWrap).toBe("wrap");
+    // The row covers the diagram's full width, so touches between its buttons must reach the diagram.
+    expect(row.style.pointerEvents).toBe("none");
+  });
 
   it("replaces the pill and zoom button with a dock under the diagram stage in dock mode", () => {
     render(<DiagramViewport {...baseProps} analysisControls="dock" fillAvailableHeight />);

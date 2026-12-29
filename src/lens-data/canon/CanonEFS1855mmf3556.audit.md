@@ -124,3 +124,11 @@ The permission-bearing [RadiantZemax MISC.AGF archival copy](https://github.com/
 The native row uses $n^2=a_0+a_1\lambda^2+a_2\lambda^{-2}+a_3\lambda^{-4}+a_4\lambda^{-6}+a_5\lambda^{-8}$, with wavelength in µm, reference temperature 20 °C and valid range 0.365–1.014 µm. At C/d/F/g it evaluates 1.579863774 / 1.585469922 / 1.599438695 / 1.611520588; computed νd is 29.909184982. Its own-row residuals, −0.00000007757 in nd and −0.00000001834 in νd, pass strict 0.00003/0.11 guards. All 1,001 sampled wavelengths are finite and normally dispersive. Relative to the source 1.583060/30.2 pair, the comparatively large nd difference +0.002409922 and νd difference −0.290815018 fit the existing ±0.003/±2 compatibility windows. The runtime retains the authored source index; the curve supplies only qualified spectral variation. No per-lens C/F/g indices, partials, coefficients or new APD badge are authored.
 
 Only the E10 / N10 glass annotation changes to the qualified POLYCARB proxy; the public analysis and current 11/11 curve count agree. Every other parsed data field, including source pair/partials, source qualifications, numerical prescription, iris, focus/zoom controls, physical gaps and rim geometry, is preserved. Historical supplier, actual polymer formulation and Canon manufacturing process remain unproved.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP_2005092056_A.pdf`, Numerical Example 5, PDF page 13.
+- The source tabulates all three infinity states. The focal lengths match (18 / 31.74 / 55 mm).
+- The zoom gaps after R8, R14 and R17 match the print at every station.
+- The gap after R21 is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

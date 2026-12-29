@@ -224,7 +224,8 @@ Zooming from wide (24.80 mm) to telephoto (67.85 mm) involves movement of all fo
 | D20 | STO → G31 | 2.09 | 4.67 | 3.62 | Non-monotonic |
 | D26 | G31 → G32 | 1.25 | 1.25 | 1.25 | Fixed |
 | D30 | G32 → G4 | 17.69 | 7.68 | 1.49 | Contracts (zoom only) |
-| D39 + D40 (BF) | G4 → image | 41.04 | 48.52 | 55.69 | Expands (zoom only) |
+| D39 | G4 → FC2 | 2.53 | 10.00 | 17.18 | Expands (zoom only) |
+| D40 | FC2 → image | 38.51 | 38.52 | 38.51 | Fixed |
 
 Key observations:
 
@@ -276,7 +277,7 @@ Expression (1) ensures that the composite focal length from G1 to the intermedia
 
 ### Flare-Cut Diaphragm Handling and Surface Labels
 
-The patent prescription includes two flare-cut diaphragms: FC1 (patent surface 19, d = 1.200 mm, between G22 and the aperture stop) and FC2 (patent surface 40, between G4 and the image plane). These are not optical elements and are omitted from the data file. Their air gap contributions are folded into adjacent surfaces: FC1's 1.200 mm is added to the L26 rear→STO gap (surface "18" d = patent D18 + 1.200, labelled "D18 + FC1"), and FC2's gap is added to the last gap (surface "39A" d = patent D39 + D40, labelled "D39 + D40 (BF)"; the sum equals the patent's BF). Every other surface keeps its patent number: the stop is patent surface 20, and data surfaces 21–39A are patent surfaces 21–39.
+The patent prescription includes two flare-cut diaphragms: FC1 (patent surface 19, d = 1.200 mm, between G22 and the aperture stop) and FC2 (patent surface 40, between G4 and the image plane). Neither has a printed diameter. FC2 is modeled as surface "40" with a 16.4 mm radius. The lower rays of the patent's lateral aberration curves at Y = 21.6 mm end on that circle at all three zoom stations. FC1 leaves no trace in those curves and is omitted, with its 1.200 mm added to the L26 rear→STO gap (surface "18", labelled "D18 + FC1"). The same curves limit L41's front face to a 14.35 mm useful radius, inside its drawn 18.4 mm rim, and L21's front face to 16.9 mm, inside its 17.8 mm rim. The three openings darken the corner: modeled corner illumination falls from 36% to 18% at 24.8 mm and from 31% to 25% at the long end. Every other surface keeps its patent number: the stop is patent surface 20, and data surfaces 21–40 are patent surfaces 21–40.
 
 ### Conic Convention
 
@@ -296,7 +297,7 @@ L12 (patent's single composite aspherical element) is modeled in the data file a
 
 ### Variable Gap Classification
 
-Six variable gaps are defined for the zoom lens format, classified as zoom-only, focus-only, or zoom+focus:
+Seven gaps are defined for the zoom lens format, classified as zoom-only, focus-only, or zoom+focus:
 
 | Gap | Surface Label | Type | Notes |
 |---|---|---|---|
@@ -305,7 +306,8 @@ Six variable gaps are defined for the zoom lens format, classified as zoom-only,
 | D18 + FC1 | "18" | Zoom only | Includes FC1's 1.200 mm |
 | D20 | "STO" | Zoom only | Non-monotonic across zoom range |
 | D30 | "30" | Zoom only | — |
-| D39 + D40 (BF) | "39A" | Zoom only | Includes FC2 gap; equals patent BF |
+| D39 | "39A" | Zoom only | L46 to FC2 |
+| D40 | "40" | Fixed within 0.02 mm | FC2 to the image; D39 + D40 is the patent's BF |
 
 ---
 

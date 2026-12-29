@@ -57,3 +57,17 @@ Infinity, the intermediate |β|=0.025 keyframe, and the |β|=0.125 endpoint are 
 The patent prints a magnification and no object distance for this state. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-22 — S8 and S17, retain
+
+JP 2015-096915 A, Example 2. S8 and S17 are same-index planes in different groups. The separate gap probes
+show the consequence of a hypothetical edge. Neither a split nor a clipping radius is independently
+established.
+
+Wide-open exact traces on a 24 × 24 pupil grid. Loss is the largest extra rejection among passing
+off-axis cells at either illustrative radius. The existing transcription supplies no measured openings.
+
+| Test location | Peak axial / all rays, mm | Trial radii, mm | Extra loss, % |
+| --- | ---: | ---: | ---: |
+| 50% of gap after S7 | 14.12 / 14.80 | 14.54 / 15.25 | 0.6 / 0.0 |
+| 50% of gap after S16 | 9.20 / 11.03 | 9.48 / 9.94 | 34.0 / 24.5 |

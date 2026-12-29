@@ -18,8 +18,10 @@ import type {
   UniversalPatentNode,
 } from "../../utils/catalog/universalRelationshipGraph.js";
 import { panelCard } from "../../utils/style/styles.js";
-import { pluralize, textRun } from "../../utils/text.js";
+import { textRun } from "../../utils/text.js";
 import { catalogCollator } from "../../utils/catalog/collation.js";
+import { msg } from "../../i18n/mapMsg.js";
+import { ENGLISH_CONTENT_LANG } from "../../i18n/pageLocale.js";
 
 interface UniversalEntityDetailCardProps {
   graph: UniversalRelationshipGraph;
@@ -31,18 +33,16 @@ interface UniversalEntityDetailCardProps {
 }
 
 function nodeKindLabel(node: Exclude<UniversalRelationshipNode, { kind: "patent" }>): string {
-  if (node.kind === "author") return "inventor";
-  if (node.kind === "family") return "corporate family";
-  if (node.kind === "organization") return "external organization";
-  if (node.kind === "maker") return "catalog maker";
-  if (node.kind === "lens") return "non-patent catalog model";
-  return "assignee";
+  if (node.kind === "author" || node.kind === "assignee") return msg(`maps.kind.${node.kind}`);
+  return node.kind === "lens" ? msg("maps.role.nonPatentModel") : msg(`maps.role.${node.kind}`);
 }
 
 function relationshipDate(edge: UniversalRelationshipEdge): string | undefined {
   if (edge.effectiveDate) return edge.effectiveDate;
   if (!edge.effectiveFrom) return undefined;
-  return edge.effectiveTo ? `${edge.effectiveFrom}–${edge.effectiveTo}` : `${edge.effectiveFrom} onward`;
+  return edge.effectiveTo
+    ? `${edge.effectiveFrom}–${edge.effectiveTo}`
+    : msg("maps.onward", { date: edge.effectiveFrom });
 }
 
 function relationshipParts(
@@ -52,12 +52,17 @@ function relationshipParts(
 ): { prefix: string; other?: UniversalRelationshipNode } {
   const outgoing = edge.from === selectedNodeId;
   const other = nodeById.get(outgoing ? edge.to : edge.from);
-  if (edge.kind === "successor") return { prefix: outgoing ? "Successor of" : "Succeeded by", other };
-  if (edge.kind === "acquisition") return { prefix: outgoing ? "Acquired by" : "Acquired", other };
-  if (edge.kind === "subsidiary") return { prefix: outgoing ? "Subsidiary of" : "Parent of", other };
-  if (edge.kind === "catalog-maker") return { prefix: outgoing ? "Catalog maker" : "Catalog model", other };
-  if (edge.kind === "family") return { prefix: outgoing ? "Corporate family" : "Family member", other };
-  return { prefix: "Related entity", other };
+  if (edge.kind === "successor")
+    return { prefix: outgoing ? msg("maps.relation.successorOf") : msg("maps.relation.succeededBy"), other };
+  if (edge.kind === "acquisition")
+    return { prefix: outgoing ? msg("maps.relation.acquiredBy") : msg("maps.relation.acquired"), other };
+  if (edge.kind === "subsidiary")
+    return { prefix: outgoing ? msg("maps.relation.subsidiaryOf") : msg("maps.relation.parentOf"), other };
+  if (edge.kind === "catalog-maker")
+    return { prefix: outgoing ? msg("maps.relation.maker") : msg("maps.relation.model"), other };
+  if (edge.kind === "family")
+    return { prefix: outgoing ? msg("maps.relation.family") : msg("maps.relation.member"), other };
+  return { prefix: msg("maps.relation.other"), other };
 }
 
 export default function UniversalEntityDetailCard({
@@ -116,7 +121,7 @@ export default function UniversalEntityDetailCard({
       <button
         type="button"
         onClick={onClose}
-        aria-label="Close entity details"
+        aria-label={msg("maps.closeEntity")}
         style={{
           position: "absolute",
           top: "0.5rem",
@@ -128,7 +133,7 @@ export default function UniversalEntityDetailCard({
           fontSize: "0.85rem",
         }}
       >
-        Close
+        {msg("maps.close")}
       </button>
 
       <h3
@@ -141,7 +146,7 @@ export default function UniversalEntityDetailCard({
       <p style={{ color: t.muted, fontSize: "0.7rem", margin: "0 0 0.6rem", textTransform: "uppercase" }}>
         {textRun(
           nodeKindLabel(node),
-          patentEdges.length > 0 && ` · ${patentEdges.length} ${pluralize(patentEdges.length, "patent connection")}`,
+          patentEdges.length > 0 && ` · ${msg("maps.entity.patentConnections", { count: patentEdges.length })}`,
         )}
       </p>
 
@@ -150,23 +155,23 @@ export default function UniversalEntityDetailCard({
           to={`/relationships/#focus=${node.ref.role}:${node.ref.slug}`}
           style={{ color: t.descLinkColor, textDecoration: "none", fontSize: "0.76rem" }}
         >
-          Open focused relationship map →
+          {msg("maps.entity.openMap")}
         </Link>
       )}
 
       {node.kind === "maker" && (
         <Link to={`/makers/${node.slug}/`} style={{ color: t.descLinkColor, fontSize: "0.76rem" }}>
-          Open maker page →
+          {msg("maps.entity.openMaker")}
         </Link>
       )}
 
       {node.kind === "lens" && (
-        <LensEntryLink lensKey={node.lens.key} text="Open lens model →" specs={node.lens.specs} theme={t} />
+        <LensEntryLink lensKey={node.lens.key} text={msg("maps.entity.openLens")} specs={node.lens.specs} theme={t} />
       )}
 
       {patents.length > 0 && (
-        <section aria-label="Related patents" style={{ marginTop: "0.75rem" }}>
-          <h4 style={{ color: t.label, fontSize: "0.75rem", margin: "0 0 0.35rem" }}>Related patents</h4>
+        <section aria-label={msg("maps.entity.patents")} style={{ marginTop: "0.75rem" }}>
+          <h4 style={{ color: t.label, fontSize: "0.75rem", margin: "0 0 0.35rem" }}>{msg("maps.entity.patents")}</h4>
           <ul style={{ maxHeight: "20rem", overflowY: "auto", listStyle: "none", padding: 0, margin: 0 }}>
             {patents.map((patent) => (
               <li
@@ -203,11 +208,14 @@ export default function UniversalEntityDetailCard({
                     color: t.body,
                   }}
                 >
-                  <span>{textRun(prefix, ":")}</span>
-                  {other ? nodeButton(other) : <span>Unknown organization</span>}
+                  <span>{prefix}</span>
+                  {other ? nodeButton(other) : <span>{msg("maps.entity.unknown")}</span>}
                 </div>
                 {edge.note && (
-                  <span style={{ color: t.muted, display: "block", marginTop: "0.25rem", lineHeight: 1.45 }}>
+                  <span
+                    lang={ENGLISH_CONTENT_LANG}
+                    style={{ color: t.muted, display: "block", marginTop: "0.25rem", lineHeight: 1.45 }}
+                  >
                     {edge.note}
                   </span>
                 )}
@@ -224,7 +232,7 @@ export default function UniversalEntityDetailCard({
                     {date && <span style={{ color: t.label }}>{date}</span>}
                     {edge.sourceUrl && (
                       <a href={edge.sourceUrl} target="_blank" rel="noreferrer" style={{ color: t.descLinkColor }}>
-                        Source ↗
+                        {msg("maps.source")}
                       </a>
                     )}
                   </div>

@@ -95,3 +95,28 @@ Patent: CN 216772097 U.
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-22 — S5 and S13 plus S22 and S23, defer
+
+CN 216772097 U, Example 1. Separate the S5 and S13 air planes. Testing S5 at 9.45 mm raises half-field/90%
+lower 30 lp/mm from .657/.450 to .728/.484. S13 at 13.95 mm leaves both unchanged. For the rear pair, test the
+4.2 mm offset and bracket the unresolved split behind 16A. The rear screen is conditional on unchanged
+downstream spacing. Require a distinct mechanical edge and a radius at each plane.
+
+The 9.45 mm trial at infinity changes the 20.712 mm pupil fraction at the modeled 33.907° limit from 0.112 to 0.108 and relative
+illumination from 0.104 to 0.100. These are wide-open sensitivities. The positions come from the existing
+transcription or section readings. No fresh scan measurement was available.
+
+## 2026-12-22 — S5 and S13 plus S22 and S23 source check
+
+[CN 216772097 U](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=CN000216772097U), Fig. 1
+and ¶0104–0117 (PDF 8–9, 17). Only the working iris is unambiguous. S5 follows the 7.98 mm space. S13 lies
+4.05 mm behind the iris. S22–23 divide the moving rear space, with D23 zero. The d2 variable is 7.8560 /
+7.1330 / 0.9347 mm. No independent aperture sizes accompany the four plane rows. Flat reference rows do not
+establish four physical edges. Retain the complete cover glass and rear separations.
+
+## 2026-12-23 — Plane rows against all figures, no change
+
+[CN 216772097 U](https://patents.google.com/patent/CN216772097U/en), Figs. 1–8 (PDF 17–24), was read in full. The aberration sheets plot spherical aberration,
+astigmatism and distortion only. The sections draw the working stop S and no other opening. The plane rows have no edge in this source.
+They stay omitted.

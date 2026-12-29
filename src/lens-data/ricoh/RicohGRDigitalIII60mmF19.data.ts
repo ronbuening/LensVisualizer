@@ -266,8 +266,16 @@ const LENS_DATA = {
       gapAfterMm: 0.899809409564313,
       source:
         "JP 2010-72639 A, Example 4 Table 10 surfaces 16–17; gap to image derived, not printed (previous normalized 7.2464760762 mm air-equivalent BF − 5.52 − 1.24/1.50000)",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent draws the sensor's cover glass and color filters as one equivalent transparent parallel plate.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "GROUP I", fromSurface: "1", toSurface: "6" },

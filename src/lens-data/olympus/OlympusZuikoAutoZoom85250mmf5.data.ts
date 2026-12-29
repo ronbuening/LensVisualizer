@@ -273,9 +273,14 @@ const LENS_DATA = {
   ],
 
   zoom: {
-    stations: [{ focalLengthMm: 85, label: "85mm" }, { focalLengthMm: 151.4 }, { focalLengthMm: 250, label: "250mm" }],
+    stations: [{ focalLengthMm: 85, published: true, label: "85mm" }, { focalLengthMm: 151.4, published: true }, { focalLengthMm: 250, published: true, label: "250mm" }],
     apertureModel: "fixed-iris",
     step: 0.004,
+  },
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
   },
 
   focus: {

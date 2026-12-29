@@ -520,19 +520,19 @@ const LENS_DATA = {
       {
         focalLengthMm: 18.5,
         nominalFNumber: 3.55,
-        label: "Wide",
+        published: true, label: "Wide",
         publishedFocus: [1],
       },
       {
         focalLengthMm: 68.5,
         nominalFNumber: 5.81,
-        label: "Mid",
+        published: true, label: "Mid",
         publishedFocus: [1],
       },
       {
         focalLengthMm: 194.15,
         nominalFNumber: 6.5,
-        label: "Tele",
+        published: true, label: "Tele",
         publishedFocus: [1],
       },
     ],
@@ -631,8 +631,16 @@ const LENS_DATA = {
       gapAfterMm: 0.6,
       source:
         "EP 2 469 319 A2, Example 2, surfaces 33–34 (drawn as LPF in FIG. 3), with the printed 0.60 mm to the image plane. The patent gives no plate diameter.",
+      identity: {
+        role: "lowPassFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent names the parallel plate an optical filter (LPF) without saying whose it is; it stands 0.6 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
   groups: [
     {
       text: "G1",

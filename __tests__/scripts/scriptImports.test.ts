@@ -60,11 +60,17 @@ const runtimeInputs: Record<string, Record<string, { pattern?: string; generated
   "scripts/audit-patent-figure.mjs": {
     "resolve(dataFile)": { pattern: "src/lens-data/**/*.data.ts", reason: "required CLI data path" },
   },
+  "scripts/audit-sensor-stack.mjs": {
+    "join(LENS_DIR, file)": { pattern: "src/lens-data/**/*.*.ts", reason: "catalog walk" },
+  },
   "scripts/audit-surface-probe.mjs": {
     "resolve(dataFile)": { pattern: "src/lens-data/**/*.data.ts", reason: "required CLI data path" },
   },
   "scripts/audit-rim-cut-probe.mjs": {
     "resolve(dataFile)": { pattern: "src/lens-data/**/*.data.ts", reason: "required CLI data path" },
+  },
+  "scripts/audit-prescription-export.mjs": {
+    file: { pattern: "src/lens-data/**/*.data.ts", reason: "catalog walk" },
   },
   "scripts/audit-mtf.mjs": {
     'resolve("src/lens-data", file)': { pattern: "src/lens-data/**/*.data.ts", reason: "catalog walk" },
@@ -98,6 +104,26 @@ const runtimeInputs: Record<string, Record<string, { pattern?: string; generated
     'join(ROOT, "dist-server", "entry-server.js")': {
       generated: true,
       reason: "Vite builds src/entry-server.tsx immediately above",
+    },
+  },
+  "scripts/translation-messages.mjs": {
+    "new URL(`../src/i18n/messages/${locale}/index.ts`, import.meta.url)": {
+      pattern: "src/i18n/messages/*/index.ts",
+      reason: "registered language ids",
+    },
+    "new URL(`../src/i18n/messages/${locale}/lensTerms.ts`, import.meta.url)": {
+      pattern: "src/i18n/messages/*/lensTerms.ts",
+      reason: "registered language ids",
+    },
+    "new URL(`../src/i18n/messages/${locale}/summaries.ts`, import.meta.url)": {
+      pattern: "src/i18n/messages/*/summaries.ts",
+      reason: "registered language ids",
+    },
+  },
+  "scripts/lens-term-coverage.mjs": {
+    "new URL(`../src/lens-data/${file}`, import.meta.url)": {
+      pattern: "src/lens-data/**/*.data.ts",
+      reason: "catalog walk",
     },
   },
 };
@@ -285,7 +311,7 @@ function scan(file: string, text?: string): { references: Reference[]; problems:
 
 describe("script module paths through the optics seam", () => {
   it("resolves static imports, loader calls, URL constants, bundle entries and report/benchmark globs", () => {
-    expect(registered.size).toBe(17);
+    expect(registered.size).toBe(19);
     const results = ["scripts", "reports", "src/benchmarks"].flatMap(filesUnder).map((file) => scan(file));
     expect(results.flatMap((result) => result.problems)).toEqual([]);
     const references = results.flatMap((result) => result.references);

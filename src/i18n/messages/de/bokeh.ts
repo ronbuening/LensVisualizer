@@ -1,0 +1,50 @@
+import type { TranslationOf } from "../../types.js";
+import type { bokeh as source } from "../en/bokeh.js";
+
+export const bokeh = {
+  "bokeh.title": "Bokeh / defokussiertes Punktbild",
+  "bokeh.unavailable": "Die Bokeh-Analyse für Tilt/Shift ist nicht verfügbar.",
+  "bokeh.intro":
+    "Radial gemittelte Zerstreuungskreise zeigen die von der sphärischen Aberration geprägte Helligkeitsverteilung bei 0\u00a0%, 25\u00a0%, 50\u00a0% und 75\u00a0% des halben Bildfelds. Das kleine Nebenbild in jedem Teilbild zeigt die verbliebene Pupillenfläche und trennt so die mechanische Vignettierung von der eigentlichen SA-Anzeige. Die Einordnung „Rand heller“ oder „Mitte heller“ gibt an, wo der Zerstreuungskreis am hellsten ist. Die Strahlen tasten die reale Aperturblende gleichmäßig ab, wie in OpticStudio mit Ray Aiming und in CODE V. Hinter einer Vordergruppe spiegelt die Helligkeit daher auch wider, wie die Blende in die Eintrittspupille abgebildet wird.",
+  "bokeh.ratioNote":
+    "C/R ist das geschätzte Helligkeitsverhältnis von Mitte (C) zu Rand (R). Ein Bereich gibt den Unterschied zwischen zwei Abtastmustern an.",
+  "bokeh.noInfinity": "Für diese optische Konfiguration ist keine Vorschau für unendlich verfügbar.",
+  "bokeh.noRange": "Der Fokusbereich dieses Objektivs reicht für eine Bokeh-Vorschau nicht aus.",
+  "bokeh.infinitySource": "LICHTPUNKT IM UNENDLICHEN",
+  "bokeh.infinityNote": "Punktlichtquelle im Unendlichen, aufgefangen in der aktuellen Fokusebene",
+  "bokeh.noCloseFocus": "Die Naheinstellung ist für dieses Objektiv nicht modelliert.",
+  "bokeh.closeConfiguration": "KONFIGURATION BEI NAHEINSTELLUNG",
+  "bokeh.nearSource": "LICHTPUNKT IM NAHBEREICH",
+  "bokeh.closeNote": "Weit entfernte Punktlichtquelle, durchgerechnet mit dem Objektiv in Naheinstellung",
+  "bokeh.nearNote": "Punktlichtquelle an der Naheinstellgrenze, aufgefangen in der aktuellen Fokusebene",
+  "bokeh.planeUnreachable":
+    "Vorschau nicht verfügbar. Die Referenzstrahlen erreichen nach der letzten optischen Fläche die Vorschauebene nicht.",
+  "bokeh.noFootprint":
+    "Vorschau nicht verfügbar. An keinem Feldpunkt ergab sich in der Vorschauebene ein auswertbares Punktbild.",
+  "bokeh.tile.edgeBright": "RAND HELLER",
+  "bokeh.tile.centerBright": "MITTE HELLER",
+  "bokeh.tile.neutral": "NEUTRAL",
+  "bokeh.tile.onAxis": "Achse",
+  "bokeh.tile.angle": "{angle}°",
+  "bokeh.tile.shift": "Versatz {percent}\u00a0%",
+  "bokeh.tile.noShift": "Versatz --",
+  "bokeh.tile.unaimed": "{ratio} · {count} verfehlt",
+  "bokeh.tile.noBrightness": "Helligkeit nicht verfügbar",
+  "bokeh.tile.tooFewRays": "Zu wenige Strahlen im Profil",
+  "bokeh.tile.pairIncomplete": "Referenzpaar unvollständig",
+  "bokeh.tile.noReference": "Feldreferenz nicht verfügbar",
+  "bokeh.tile.missesPlane": "Vorschauebene nicht erreicht",
+  "bokeh.tile.notConverged": "Abtastung nicht konvergiert",
+  "bokeh.tile.boundary1": "Zu nah an einer Klassengrenze,",
+  "bokeh.tile.boundary2": "nicht einzuordnen",
+  "bokeh.tile.mechanical": "MECH",
+  "bokeh.defocus.none": "Fokusbestimmung nicht verfügbar",
+  "bokeh.defocus.focus": "Nahe der Fokusebene",
+  "bokeh.defocus.rear": "Defokussierung hinten",
+  "bokeh.defocus.front": "Defokussierung vorn",
+  "bokeh.key.disk": "Hauptbild: Helligkeit durch SA",
+  "bokeh.key.inset": "Nebenbild: mechanische Vignettierung",
+  "bokeh.key.scale": "Skala: ±{range}\u00a0mm",
+  "bokeh.key.defocus": "Defokussierung: {distance}\u00a0mm",
+  "bokeh.key.noDefocus": "Defokussierung nicht verfügbar",
+} satisfies TranslationOf<typeof source>;

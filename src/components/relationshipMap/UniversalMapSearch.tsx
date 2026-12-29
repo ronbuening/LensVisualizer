@@ -7,6 +7,7 @@ import type {
 import { buildUniversalSearchIndex, searchUniversalNodes } from "../../utils/catalog/universalRelationshipSearch.js";
 import { searchInput } from "../../utils/style/styles.js";
 import DropdownPanel, { type DropdownPanelPos } from "../layout/DropdownPanel.js";
+import { msg } from "../../i18n/mapMsg.js";
 
 interface UniversalMapSearchProps {
   graph: UniversalRelationshipGraph;
@@ -17,20 +18,20 @@ interface UniversalMapSearchProps {
 
 function resultDescription(node: UniversalRelationshipNode): string {
   if (node.kind === "author" || node.kind === "assignee") {
-    return `${node.kind === "author" ? "Inventor" : "Assignee"} · ${node.patentCount} patents`;
+    return `${node.kind === "author" ? msg("maps.label.inventor") : msg("maps.label.assignee")} · ${msg("maps.lanes.patents", { count: node.patentCount })}`;
   }
   if (node.kind === "patent")
-    return `Patent${node.patent.patentYear === undefined ? "" : ` · ${node.patent.patentYear}`}`;
-  if (node.kind === "maker") return "Catalog maker";
-  if (node.kind === "lens") return "Non-patent catalog model";
-  return node.kind === "family" ? "Corporate family" : "Organization";
+    return [msg("maps.label.patent"), node.patent.patentYear].filter((part) => part !== undefined).join(" · ");
+  if (node.kind === "maker") return msg("maps.label.maker");
+  if (node.kind === "lens") return msg("maps.label.nonPatentCatalogModel");
+  return node.kind === "family" ? msg("maps.label.family") : msg("maps.label.organization");
 }
 
 export default function UniversalMapSearch({
   graph,
   theme: t,
   onSelectNode,
-  label = "Search the map",
+  label = msg("maps.search.label"),
 }: UniversalMapSearchProps) {
   const id = useId();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -102,7 +103,7 @@ export default function UniversalMapSearch({
         aria-controls={visible ? `${id}-results` : undefined}
         aria-activedescendant={visible && shown[activeIndex] ? `${id}-result-${activeIndex}` : undefined}
         autoComplete="off"
-        placeholder="Search names, lenses, patents"
+        placeholder={msg("maps.search.placeholder")}
         value={query}
         onChange={(event) => {
           setQuery(event.target.value);
@@ -136,7 +137,7 @@ export default function UniversalMapSearch({
         onClose={() => setOpen(false)}
         theme={t}
       >
-        <div id={`${id}-results`} role="listbox" aria-label="Map search results">
+        <div id={`${id}-results`} role="listbox" aria-label={msg("maps.search.results")}>
           {shown.map((node, i) => (
             <div
               key={node.id}
@@ -167,10 +168,10 @@ export default function UniversalMapSearch({
         </div>
         <div role="status" style={{ padding: "0.5rem 0.75rem", color: t.muted, fontSize: "0.7rem" }}>
           {matches.length === 0
-            ? "No matches"
+            ? msg("maps.search.none")
             : matches.length > 8
-              ? `Showing 8 of ${matches.length}—refine your search`
-              : `${matches.length} results`}
+              ? msg("maps.search.limited", { count: matches.length })
+              : msg("maps.search.count", { count: matches.length })}
         </div>
       </DropdownPanel>
     </div>

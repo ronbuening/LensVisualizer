@@ -18,6 +18,7 @@ import type { AsphericCoefficients } from "./asphericSchema.js";
 import type {
   AberrationVarRange,
   AnnotationData,
+  AirAperture,
   DiffractivePhaseSurface,
   FiniteConjugate,
   ImageSurfaceData,
@@ -34,6 +35,7 @@ import type {
   SemiDiameterSource,
   SurfaceInteraction,
 } from "./optics.js";
+import type { SensorStackPolicyData } from "./sensorStack.js";
 
 /* ── Prescription ── */
 
@@ -58,6 +60,9 @@ export interface SurfaceV2Input {
    */
   sd?: number;
   innerSd?: number;
+  /** Effective radius at the exact hit, independent of the drawn cap. */
+  clearSd?: number;
+  airAperture?: AirAperture;
   /**
    * Depth in mm, from the vertex, of a flat opaque land that cuts the rim where it bends into the air beside the
    * surface. The cap ends where its sag reaches the land, which is the surface's clear radius for tracing.
@@ -255,6 +260,9 @@ export type LiteratureSourceV2Input = LiteratureSource;
  */
 export type TeleconverterSourceV2Input = Omit<SourceV2Input, "errata" | "issuer" | "literature">;
 
+/** How the lens relates to camera sensor glass; see LENS_DATA_SPEC.md § Sensor Stack. */
+export type SensorStackPolicyV2Input = SensorStackPolicyData;
+
 /** Diagram layout. Every member but `yScFill` has a schema default. */
 export interface LayoutV2Input {
   svgW?: number;
@@ -308,6 +316,8 @@ export interface LensDataV2Input {
   opticalPath?: OpticalPathData;
   perspectiveControl?: PerspectiveControlConfig;
   rearPlates?: RearPlateData[];
+  /** Reviewed relation to camera sensor glass; left out, the lens shows its source prescription only. */
+  sensorStack?: SensorStackPolicyV2Input;
   /** A curved image surface; left out, the image is flat. */
   imageSurface?: ImageSurfaceData;
   groups?: AnnotationData[];

@@ -386,6 +386,10 @@ const LENS_DATA = {
     { label: "31", R: -60.928, d: 1.9, sd: 15.4, medium: 18 }, // L28→L29 junction
     { label: "32", R: -1000.0, sd: 15.4 }, // L29 rear → air (BFD, VARIABLE)
   ],
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source expresses back focus as an air-equivalent distance. The model has no separate sensor plate.",
+  },
 
   /* ── Focus configuration ── */
   focus: {

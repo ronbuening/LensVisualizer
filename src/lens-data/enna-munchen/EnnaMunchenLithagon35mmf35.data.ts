@@ -127,6 +127,11 @@ const LENS_DATA = {
     { label: "7", R: 91.0, d: 3.29, sd: 8.3, medium: 4 },
     { label: "8", R: -14.9856, sd: 8.3 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: { closeFocusM: 0.5, description: "Unit focus; only the back-focus gap changes in the data model." },

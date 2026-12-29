@@ -52,11 +52,11 @@ The patent lists refractive index (nd, at the helium d-line, 587.6 nm) and Abbe 
 | Element | nd | Vd | Six-digit code | Glass identification | Confidence |
 |---|---|---|---|---|---|
 | L1 | 1.71700 | 47.99 | 717/480 | **LAF3 catalog equivalent** | Exact d-line index; patent-rounded Vd |
-| L2 | 1.78831 | 47.37 | 788/474 | **N-LAF21 catalog equivalent** | Historical LaF 21 family; close coordinate |
+| L2 | 1.78831 | 47.37 | 788/474 | **LAFN21 catalog equivalent** | Exact d-line index; Vd residual 0.10 |
 | L3 | 1.68893 | 31.17 | 689/312 | **J-SF8 catalog equivalent** | Exact d-line index; patent-rounded Vd |
-| L4 | 1.72830 | 28.68 | 728/287 | **SF10 catalog equivalent** | Historical SF 10 family; Vd residual 0.27 |
-| L5 | 1.78831 | 47.37 | 788/474 | **N-LAF21 catalog equivalent** | Same patent coordinate as L2 |
-| L6 | 1.78831 | 47.37 | 788/474 | **N-LAF21 catalog equivalent** | Same patent coordinate as L2/L5 |
+| L4 | 1.72830 | 28.68 | 728/287 | **SF53 catalog equivalent** | Exact d-line index; Vd residual 0.01 |
+| L5 | 1.78831 | 47.37 | 788/474 | **LAFN21 catalog equivalent** | Same patent coordinate as L2 |
+| L6 | 1.78831 | 47.37 | 788/474 | **LAFN21 catalog equivalent** | Same patent coordinate as L2/L5 |
 | L7 | 1.74400 | 44.77 | 744/448 | **N-LAF2 catalog equivalent** | Historical LaF 2 family; close coordinate |
 
 Several observations emerge from the glass map:
@@ -65,7 +65,7 @@ The design uses only **five distinct glass coordinates** across seven elements. 
 
 Five positive collecting positions use high-index, moderate-dispersion crown/flint coordinates; the coefficient-backed equivalents for L2/L5/L6 and L7 retain historical LaF-family continuity. The two diverging elements use higher-dispersion flint coordinates, supplying chromatic correction at the cemented interface and across the air-spaced front negative combination.
 
-L4, the front element of the cemented doublet, presents the most uncertain identification. Its nd = 1.72830 matches Schott SF 10 closely (nd = 1.72825), but its Vd = 28.68 deviates from SF 10's standard Vd of 28.41 by about +0.27 units. This could indicate a period-specific melt variant, a related glass that has since been discontinued, or a deliberate design-stage rounding. The mismatch is small enough that it does not materially affect the chromatic analysis.
+L4, the front element of the cemented doublet, matches the discontinued Schott SF53 (1.72830 / 28.69) at both printed values. The better-known SF10 has nearly the same index, 1.72825, but its Vd of 28.41 is 0.27 below the patent's.
 
 ## Element-by-Element Optical Analysis
 
@@ -84,10 +84,10 @@ L1 is the front positive element (designated Pv in the patent's structural analy
 **Element L2** — *Positive Meniscus (convex forward)*
 - Surfaces: R2 = +21.80 mm, R'2 = +34.06 mm
 - Thickness: 4.86 mm
-- Glass: N-LAF21 catalog equivalent (nd = 1.78831, Vd = 47.37)
+- Glass: LAFN21 catalog equivalent (nd = 1.78831, Vd = 47.37)
 - Element focal length: +1.31F (+65.4 mm)
 
-L2 is the second collecting element, and the one with the strongest curvatures among the positive front-group elements. Its front radius of only 21.8 mm at production scale is among the steepest in the system. The high-index N-LAF21 equivalent reduces the bending angle at each surface for a given power, directly suppressing fifth-order spherical aberration. The 0.059 mm air space between L1 and L2 makes them essentially a close-contact pair, but deliberately not cemented; this air lens contributes to the balance specified by the patent's conditions A through C.
+L2 is the second collecting element, and the one with the strongest curvatures among the positive front-group elements. Its front radius of only 21.8 mm at production scale is among the steepest in the system. The high-index LAFN21 equivalent reduces the bending angle at each surface for a given power, directly suppressing fifth-order spherical aberration. The 0.059 mm air space between L1 and L2 makes them essentially a close-contact pair, but deliberately not cemented; this air lens contributes to the balance specified by the patent's conditions A through C.
 
 **Element L3** — *Negative Meniscus (convex forward)*
 - Surfaces: R3 = +47.09 mm, R'3 = +15.32 mm
@@ -112,7 +112,7 @@ The rear member has a focal length of 0.86F (42.8 mm) — significantly more pow
 **Element L4** — *Biconcave Negative* (cemented to L5)
 - Surfaces: R4 = −17.32 mm, R'4 = +374.02 mm (junction)
 - Thickness: 1.15 mm
-- Glass: SF10 catalog equivalent (nd = 1.72830, Vd = 28.68)
+- Glass: SF53 catalog equivalent (nd = 1.72830, Vd = 28.68)
 - Element focal length: −0.45F (−22.7 mm)
 - Cemented group: N2 (negative combination, with L5)
 
@@ -120,23 +120,23 @@ L4 is the second diverging element, positioned immediately behind the stop. Its 
 
 L4 is the strongest negative element in the system, with a focal length of −22.7 mm (−0.45F) — more powerful than L3 at −33.5 mm. Its steep front surface bending is necessary to generate sufficient negative Petzval contribution behind the stop, where the marginal ray height is large and the aberration leverage is greatest.
 
-The SF10-family coordinate (Vd = 28.68) is paired with L5's N-LAF21-equivalent coordinate to form the system's primary achromatic correction. Their dispersions differ by nearly a factor of two, providing the differential dispersion needed for color correction.
+The SF53-equivalent coordinate (Vd = 28.68) is paired with L5's LAFN21-equivalent coordinate to form the system's primary achromatic correction. Their dispersions differ by nearly a factor of two, providing the differential dispersion needed for color correction.
 
 **Element L5** — *Biconvex Positive* (cemented to L4)
 - Surfaces: R5 = +374.02 mm (junction), R'5 = −30.36 mm
 - Thickness: 5.15 mm
-- Glass: N-LAF21 catalog equivalent (nd = 1.78831, Vd = 47.37)
+- Glass: LAFN21 catalog equivalent (nd = 1.78831, Vd = 47.37)
 - Element focal length: +0.72F (+35.8 mm)
 - Cemented group: N2 (with L4)
 
-L5 is the strongest positive element in the rear group and the thickest element behind the stop (5.15 mm). Its rear surface (R'5 = −30.36 mm) is the primary positive refracting surface of the rear member, bending the rays back toward the axis after their divergence through the CS and L4. Its high-index N-LAF21-equivalent coordinate reduces surface angles and suppresses higher-order aberrations.
+L5 is the strongest positive element in the rear group and the thickest element behind the stop (5.15 mm). Its rear surface (R'5 = −30.36 mm) is the primary positive refracting surface of the rear member, bending the rays back toward the axis after their divergence through the CS and L4. Its high-index LAFN21-equivalent coordinate reduces surface angles and suppresses higher-order aberrations.
 
 Together, the cemented doublet L4+L5 has a combined focal length of −1.66F (−82.9 mm) — net negative. This is a hallmark of the extended Gauss design: the inner doublet near the stop is a diverging unit, not a converging one. Its negative power contributes to Petzval flattening while the individual elements' opposite dispersions provide chromatic correction. The patent designates this pair as N2, the rear negative combination, mirroring the front negative combination N1 (L2+L3, which are air-spaced rather than cemented).
 
 **Element L6** — *Positive Meniscus (concave forward)*
 - Surfaces: R6 = −87.43 mm, R'6 = −28.25 mm
 - Thickness: 4.38 mm
-- Glass: N-LAF21 catalog equivalent (nd = 1.78831, Vd = 47.37)
+- Glass: LAFN21 catalog equivalent (nd = 1.78831, Vd = 47.37)
 - Element focal length: +1.03F (+51.3 mm)
 
 L6 begins the rear positive combination (PH in the patent's nomenclature). It is a meniscus with both surfaces concave toward the object — a shape that is qualitatively the mirror image of L2's convex-forward meniscus in the front group. This approximate symmetry about the stop (though the curvatures differ substantially: L2 is far more strongly curved) is characteristic of the double-Gauss heritage and contributes to the cancellation of odd-order aberrations (coma, distortion, lateral chromatic aberration).
@@ -149,7 +149,7 @@ The air space between L5 and L6 (air lens γ, 0.28 mm at production) is thin but
 - Glass: N-LAF2 catalog equivalent (nd = 1.74400, Vd = 44.77)
 - Element focal length: +1.97F (+98.4 mm)
 
-L7 is the final element, a weakly positive biconvex lens that provides the last course correction before the image plane. Its gentle curvatures reflect a field-flattening role rather than primary power. Together, L6 and L7 form a near-contact positive pair. The N-LAF2-equivalent coordinate is slightly lower in index than N-LAF21, helping fine-tune the marginal chromatic balance at the system exit.
+L7 is the final element, a weakly positive biconvex lens that provides the last course correction before the image plane. Its gentle curvatures reflect a field-flattening role rather than primary power. Together, L6 and L7 form a near-contact positive pair. The N-LAF2-equivalent coordinate is slightly lower in index than LAFN21, helping fine-tune the marginal chromatic balance at the system exit.
 
 ## Focus Mechanism
 

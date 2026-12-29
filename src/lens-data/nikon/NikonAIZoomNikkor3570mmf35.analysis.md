@@ -92,9 +92,9 @@ L9 is the strongest negative element in the prescription. It is a biconcave dens
 
 ### L10 — Biconvex Positive rear element
 
-nd = 1.64831, νd = 33.8. Glass: H-ZF1 compatible spectral proxy; source 1.64831/33.8 versus catalog 1.64769/33.84; production supplier unspecified. f = +38.17 mm.
+nd = 1.64831, νd = 33.8. Glass: SF12 (SUMITA) compatible spectral proxy; source 1.64831/33.8 versus catalog 1.64831/33.77; production supplier unspecified. f = +38.17 mm.
 
-L10 is the rear positive element and completes the final convergence to the image plane. The patent value is a 648/338 dense flint. The available H-ZF1 coefficient curve is a nonidentical spectral proxy. The source nd/νd values remain authoritative and the catalog match does not identify the historical production supplier.
+L10 is the rear positive element and completes the final convergence to the image plane. The patent value is a 648/338 dense flint. SUMITA's SF12 coefficient curve supplies its dispersion. The source nd/νd values remain authoritative and the catalog match does not identify the historical production supplier.
 
 ## Glass Identification and Selection
 
@@ -109,9 +109,9 @@ L10 is the rear positive element and completes the final convergence to the imag
 | L7 | 1.51118 | 50.9 | SUMITA KF8 catalog equivalent, code 511509 | Positive relay meniscus |
 | L8 | 1.51680 | 64.2 | SCHOTT N-BK7 spectral proxy | Positive relay meniscus |
 | L9 | 1.80518 | 25.5 | S-TIH6 / SF6 class | Field flattener / chromatic corrector |
-| L10 | 1.64831 | 33.8 | H-ZF1 nonidentical spectral proxy | Rear converging element |
+| L10 | 1.64831 | 33.8 | SF12 (SUMITA) spectral proxy; catalog νd 33.77 | Rear converging element |
 
-All ten source d-line nd/νd pairs remain unchanged and resolve to compatible coefficient curves. Those curves are spectral proxies; FF5 and H-ZF1 are nonidentical, and S-LAL12's catalog νd 55.34 does not round to source 55.5. The source supplies no numerical partial-dispersion ratios or additional line indices; no such override is inferred from the catalog.
+All ten source d-line nd/νd pairs remain unchanged and resolve to compatible coefficient curves. Those curves are spectral proxies; FF5 is nonidentical, and S-LAL12's catalog νd 55.34 does not round to source 55.5. The source supplies no numerical partial-dispersion ratios or additional line indices; no such override is inferred from the catalog.
 
 The chromatic strategy is distributed rather than concentrated in a single doublet. L5/L6 provides the primary crown/flint achromatic pair, but the dense-flint L9 and the positive flint-class L10 also participate materially. L4 is another positive element with flint-range dispersion, which helps distribute longitudinal chromatic correction across the lens rather than forcing it into the L2 cemented doublet alone.
 
@@ -170,4 +170,4 @@ The design is entirely spherical. The aberration plots for the Second Embodiment
 - SUMITA optical-glass data for K-BaSF5 / BASF5-class 603/425 glass consulted for L1.
 - OHARA manufacturer catalog/datasheet entries consulted for S-LAL12, S-LAL8, S-BSM16, and S-TIH6 class matches.
 - SCHOTT N-BK7 manufacturer datasheet consulted for L8.
-- Existing HOYA FF5, SUMITA KF8 and CDGM H-ZF1 catalog curves supply qualified spectral proxies for L4, L7 and L10; they do not establish production identities.
+- Existing HOYA FF5, SUMITA KF8 and SUMITA SF12 catalog curves supply qualified spectral proxies for L4, L7 and L10; they do not establish production identities.

@@ -81,6 +81,10 @@ const LENS_DATA = {
     },
     { label: "SECB", R: "flat", d: 118, sd: 16, medium: 2 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This reference tests image formation in a folded optical path. It specifies no camera stack.",
+  },
 
   focus: { closeFocusM: 10 },
 

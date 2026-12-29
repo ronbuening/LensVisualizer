@@ -3,11 +3,11 @@ name: Quality Checks
 # Integration branches receive the same quality checks as main; only main deploys.
 on:
   pull_request:
-    branches: [main, engine-next, lens-v2-migration, optics-rewrite/stage-8]
+    branches: [main, engine-next, lens-v2-migration, optics-rewrite/stage-8, feature/OtherLanguageVersions]
     # ready_for_review starts the full run when a draft is marked ready; the other three are the defaults.
     types: [opened, synchronize, reopened, ready_for_review]
   push:
-    branches: [main, engine-next, lens-v2-migration, optics-rewrite/stage-8]
+    branches: [main, engine-next, lens-v2-migration, optics-rewrite/stage-8, feature/OtherLanguageVersions]
     # Pushes that change only these (the report bot's commits) need no checks and no deploy; nothing built or
     # tested reads them. Pull requests keep no path filter.
     paths-ignore: ["agent_docs/generated/**", "README.md"]

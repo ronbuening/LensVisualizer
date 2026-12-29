@@ -32,6 +32,10 @@ async function healthy(page: Page) {
 async function readyHeading(page: Page) {
   // The client removes prerendered head tags after its first React commit.
   await expect(page.locator("[data-prerender-head]")).toHaveCount(0);
+  // Lens and comparison pages show their prerendered summary until the viewer mounts; its heading can differ, and
+  // translating it would miss the viewer. Only the viewer has the lens selector.
+  if (/^\/(lens|compare)\//.test(new URL(page.url()).pathname))
+    await expect(page.locator('button[aria-haspopup="listbox"]').first()).toBeVisible({ timeout: 60_000 });
   const heading = page.getByRole("heading", { level: 1 }).first();
   await expect(heading).toBeVisible();
   return heading;

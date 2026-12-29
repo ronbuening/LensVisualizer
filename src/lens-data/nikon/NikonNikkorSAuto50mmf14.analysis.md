@@ -100,7 +100,7 @@ Example 1/PDF3 publishes seven d-line index/Abbe pairs and no partial dispersion
 |---|---:|---:|---|
 | L1 | 1.66446 | 35.9 | J-BASF2 (Hikari) |
 | L2 | 1.69350 | 53.4 | S-LAL13 (Ohara) |
-| L3 | 1.64831 | 33.8 | E-FD2 (Hoya; approximate nd match, Δnd≈−.000620) |
+| L3 | 1.64831 | 33.8 | SF12 (Sumita) |
 | L4 | 1.69895 | 30.1 | S-TIM35 (Ohara) |
 | L5 | 1.71300 | 53.9 | S-LAL8 (Ohara) |
 | L6 | 1.67790 | 55.5 | LAC12 (Hoya) |
@@ -142,11 +142,11 @@ L1 is a moderately thick positive meniscus made of dense flint glass, convex tow
 | Shape | Positive meniscus, convex toward object (near-plano-convex; R₂ ≈ 22× R₁) | Negative meniscus, convex toward object (near-plano front; R₁ ≈ 38× R₂) |
 | R (front / rear) | +0.5736 / +12.4041 | +12.4041 / +0.3240 |
 | Thickness | 0.1686f = 8.43 mm | 0.0329f = 1.64 mm |
-| Glass | nd = 1.69350, νd = 53.4 (LaK9 / LAL7) | nd = 1.64831, νd = 33.8 (SF4 / PBM5) |
+| Glass | nd = 1.69350, νd = 53.4 (LaK9 / LAL7) | nd = 1.64831, νd = 33.8 (SF12) |
 | Focal Length (standalone) | +0.86f = +43.1 mm | −0.51f = −25.7 mm |
 | Doublet Focal Length | −1.98f = −98.8 mm (combined) | |
 
-The front cemented doublet is the primary beam-contracting group ahead of the stop. L2 is a thick, strongly curved positive meniscus of lanthanum-crown proxy (S-LAL13) that is effectively plano-convex — its rear surface R₂ = +12.4041 has a radius 22 times that of the front, contributing negligible curvature. L3 is a thin negative meniscus of dense-flint proxy (E-FD2) with a nearly flat front surface (the shared junction r₄) and a strongly curved rear surface r₅. The junction surface r₄ (R = +12.4041, nearly flat) provides almost no refractive bending on its own; its primary role is chromatic: by placing a high-dispersion flint (νd = 33.8) in contact with a low-dispersion crown (νd = 53.4), the doublet achieves local achromatism — the dispersion introduced by L2's positive power is partially cancelled by L3's negative power in a complementary glass, reducing longitudinal chromatic aberration without requiring the two elements to have equal and opposite power.
+The front cemented doublet is the primary beam-contracting group ahead of the stop. L2 is a thick, strongly curved positive meniscus of lanthanum-crown proxy (S-LAL13) that is effectively plano-convex — its rear surface R₂ = +12.4041 has a radius 22 times that of the front, contributing negligible curvature. L3 is a thin negative meniscus of dense-flint proxy (SF12) with a nearly flat front surface (the shared junction r₄) and a strongly curved rear surface r₅. The junction surface r₄ (R = +12.4041, nearly flat) provides almost no refractive bending on its own; its primary role is chromatic: by placing a high-dispersion flint (νd = 33.8) in contact with a low-dispersion crown (νd = 53.4), the doublet achieves local achromatism — the dispersion introduced by L2's positive power is partially cancelled by L3's negative power in a complementary glass, reducing longitudinal chromatic aberration without requiring the two elements to have equal and opposite power.
 
 The combined power of this doublet is weakly negative (f = −98.8 mm), meaning the doublet as a whole diverges slightly. This is consistent with the patent's strategy: reducing the beam contraction in the front group (compared to earlier Gauss designs) to preserve a longer back focus. The thick positive element L2 carries the chromatic correction load, while the thin negative element L3 provides the diverging component that balances Petzval curvature.
 

@@ -6,6 +6,8 @@ import { IMAGE_FORMAT_BY_ID, isImageFormatId } from "../../../../utils/catalog/l
 import type { Theme } from "../../../../types/theme.js";
 import { AnalysisMetricRow } from "../analysisUi.js";
 import PerspectiveSignedChart from "./PerspectiveSignedChart.js";
+import { msg } from "../../../../i18n/viewerMsg.js";
+import { perspectiveStatusLabel } from "./perspectiveAnalysisUi.js";
 
 interface PerspectiveDistortionViewProps {
   analysis: PerspectiveDistortionAnalysis;
@@ -20,20 +22,16 @@ export default function PerspectiveDistortionView({ analysis, context, t }: Pers
   return (
     <div style={{ display: "grid", gap: 12 }}>
       <div style={{ display: "grid", gap: 4 }}>
-        <span style={{ fontSize: 10.5, color: t.muted }}>Perspective distortion — fixed sensor</span>
-        <span style={{ fontSize: 9, color: t.muted, lineHeight: 1.45 }}>
-          Composition is the deliberate shift/keystone mapping from the zero-pose ideal to the posed ideal. Optical
-          residual is the exact moved-lens intercept minus that posed ideal; the reference is never fitted to active
-          traces.
-        </span>
+        <span style={{ fontSize: 10.5, color: t.muted }}>{msg("perspective.distortion.heading")}</span>
+        <span style={{ fontSize: 9, color: t.muted, lineHeight: 1.45 }}>{msg("perspective.distortion.intro")}</span>
       </div>
       <PerspectiveSignedChart
-        title="Perspective distortion residual"
-        valueLabel="Vertical displacement (mm)"
+        title={msg("perspective.distortion.chart")}
+        valueLabel={msg("perspective.verticalDisplacement")}
         t={t}
         series={[
           {
-            label: "Composition",
+            label: msg("perspective.distortion.composition"),
             color: t.rayCool,
             dashed: true,
             points: analysis.vertical.map((sample) => ({
@@ -43,7 +41,7 @@ export default function PerspectiveDistortionView({ analysis, context, t }: Pers
             })),
           },
           {
-            label: "Optical residual",
+            label: msg("perspective.distortion.residual"),
             color: t.rayWarm,
             points: analysis.vertical.map((sample) => ({
               v: sample.requestedSensorUv.v,
@@ -55,14 +53,30 @@ export default function PerspectiveDistortionView({ analysis, context, t }: Pers
       />
       <PerspectiveDistortionGrid analysis={analysis} context={context} t={t} />
       <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
-        <AnalysisMetricRow label="Top residual" value={formatSignedMm(top?.opticalResidual?.vMm)} t={t} />
-        <AnalysisMetricRow label="Bottom residual" value={formatSignedMm(bottom?.opticalResidual?.vMm)} t={t} />
-        <AnalysisMetricRow label="Residual RMS" value={formatMm(analysis.summary.opticalResidual.rmsMm)} t={t} />
-        <AnalysisMetricRow label="Residual max" value={formatMm(analysis.summary.opticalResidual.maxMm)} t={t} />
         <AnalysisMetricRow
-          label="Coverage"
+          label={msg("perspective.distortion.top")}
+          value={formatSignedMm(top?.opticalResidual?.vMm)}
+          t={t}
+        />
+        <AnalysisMetricRow
+          label={msg("perspective.distortion.bottom")}
+          value={formatSignedMm(bottom?.opticalResidual?.vMm)}
+          t={t}
+        />
+        <AnalysisMetricRow
+          label={msg("perspective.distortion.rms")}
+          value={formatMm(analysis.summary.opticalResidual.rmsMm)}
+          t={t}
+        />
+        <AnalysisMetricRow
+          label={msg("perspective.distortion.max")}
+          value={formatMm(analysis.summary.opticalResidual.maxMm)}
+          t={t}
+        />
+        <AnalysisMetricRow
+          label={msg("charts.coverage")}
           value={`${analysis.summary.usableCount}/${analysis.summary.requestedCount}`}
-          note="signed samples usable"
+          note={msg("charts.signedSamples")}
           t={t}
         />
       </div>
@@ -87,9 +101,9 @@ function PerspectiveDistortionGrid({ analysis, context, t }: PerspectiveDistorti
     return [padding + (uMm / format.widthMm + 0.5) * innerWidth, padding + (vMm / format.heightMm + 0.5) * innerHeight];
   };
   const families = [
-    { key: "zeroPoseIdeal" as const, label: "Zero-pose ideal", color: t.muted, dash: "3 3" },
-    { key: "poseIdeal" as const, label: "Pose ideal / composition", color: t.rayCool, dash: "6 3" },
-    { key: "actual" as const, label: "Exact moved lens", color: t.rayWarm, dash: undefined },
+    { key: "zeroPoseIdeal" as const, label: msg("perspective.distortion.zeroIdeal"), color: t.muted, dash: "3 3" },
+    { key: "poseIdeal" as const, label: msg("perspective.distortion.poseIdeal"), color: t.rayCool, dash: "6 3" },
+    { key: "actual" as const, label: msg("perspective.distortion.actual"), color: t.rayWarm, dash: undefined },
   ];
   const columns = analysis.grid.uCoordinates.map((_, column) => analysis.grid.rows.map((row) => row[column]));
 
@@ -98,10 +112,10 @@ function PerspectiveDistortionGrid({ analysis, context, t }: PerspectiveDistorti
       <svg
         viewBox={`0 0 ${width} ${height}`}
         role="img"
-        aria-label="Zero-pose ideal, pose-ideal, and actual distortion grids clipped to the fixed sensor"
+        aria-label={msg("perspective.distortion.gridLabel")}
         style={{ width: "100%", maxWidth: width, height: "auto", display: "block" }}
       >
-        <title>Fixed-sensor perspective distortion grid</title>
+        <title>{msg("perspective.distortion.gridTitle")}</title>
         <defs>
           <clipPath id={clipId}>
             <rect x={padding} y={padding} width={innerWidth} height={innerHeight} />
@@ -202,7 +216,7 @@ function UnavailableGridMark({
   const x = padding + ((sample.requestedSensorUv.u + 1) / 2) * width;
   const y = padding + ((sample.requestedSensorUv.v + 1) / 2) * height;
   return (
-    <g aria-label={`Unavailable grid sample: ${sample.status}`}>
+    <g aria-label={msg("perspective.distortion.gridGap", { status: perspectiveStatusLabel(sample.status) })}>
       <line x1={x - 3} x2={x + 3} y1={y - 3} y2={y + 3} stroke={t.rayWarm} strokeWidth={1.2} />
       <line x1={x - 3} x2={x + 3} y1={y + 3} y2={y - 3} stroke={t.rayWarm} strokeWidth={1.2} />
     </g>
@@ -210,9 +224,11 @@ function UnavailableGridMark({
 }
 
 function formatMm(value: number | null | undefined): string {
-  return value === null || value === undefined ? "unavailable" : `${Math.abs(value).toFixed(3)} mm`;
+  return value === null || value === undefined ? msg("charts.unavailable") : `${Math.abs(value).toFixed(3)} mm`;
 }
 
 function formatSignedMm(value: number | null | undefined): string {
-  return value === null || value === undefined ? "unavailable" : `${value >= 0 ? "+" : ""}${value.toFixed(3)} mm`;
+  return value === null || value === undefined
+    ? msg("charts.unavailable")
+    : `${value >= 0 ? "+" : ""}${value.toFixed(3)} mm`;
 }

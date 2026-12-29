@@ -162,7 +162,7 @@ const LENS_DATA = {
       nd: 1.7883,
       vd: 47.4,
       focalLengthMm: 27.1,
-      glass: "N-LAF21 catalog equivalent (historical LaF21 788/474 family; production supplier unspecified)",
+      glass: "LAFN21 catalog equivalent (Schott; production supplier unspecified)",
       apd: false,
       role: "Achromatic crown — low-dispersion positive element of the cemented doublet. Cemented to L6 to avoid total internal reflection at f/1.4.",
       cemented: "D1",
@@ -175,7 +175,7 @@ const LENS_DATA = {
       nd: 1.7883,
       vd: 47.4,
       focalLengthMm: 59.7,
-      glass: "N-LAF21 catalog equivalent (historical LaF21 788/474 family; production supplier unspecified)",
+      glass: "LAFN21 catalog equivalent (Schott; production supplier unspecified)",
       apd: false,
       role: "Final positive converger — nearly plano-convex, bends rays to final convergence and sets the long back focus (s′/F = 0.986).",
     },
@@ -208,6 +208,11 @@ const LENS_DATA = {
     { label: "16", R: 322.113, d: 3.846, sd: 15.5, medium: 9 }, // L8 front
     { label: "17", R: -54.857, sd: 15.0 }, // L8 rear → BFD
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: {

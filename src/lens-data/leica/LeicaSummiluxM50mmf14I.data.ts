@@ -80,7 +80,7 @@ const LENS_DATA = {
       vd: 30.9,
       indexReference: "e",
       focalLengthMm: -27.534801,
-      glass: "SF8/ZF10 class (supplier unconfirmed)",
+      glass: "FD8 (Hoya catalog equivalent; dense flint, supplier unconfirmed)",
       diagramLabel: "III",
       cemented: "D1",
     },
@@ -151,6 +151,10 @@ const LENS_DATA = {
     { label: "11", R: 150.123, d: 2.548, sd: 14.0, medium: 7 },
     { label: "12", R: -200.4125, d: 27.211066837388, sd: 14.0 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 27.211 mm air gap after surface 12 ends within 0.001 mm of paraxial focus.",
+  },
 
   focus: {
     closeFocusM: 1.0,

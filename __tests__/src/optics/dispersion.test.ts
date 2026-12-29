@@ -18,6 +18,7 @@ import { LINE_NM } from "../../../src/optics/chromatic/spectralLines.js";
 import { ALIAS_RECORDS } from "../../../src/optics/chromatic/glassCatalogAliases.js";
 import { DUPLICATE_CODE6_PRECEDENCE } from "../../../src/optics/chromatic/glassCatalogData.js";
 import { CDGM_GLASS_ENTRIES } from "../../../src/optics/chromatic/glassCatalogEntries/cdgm.js";
+import { CHANCE_GLASS_ENTRIES } from "../../../src/optics/chromatic/glassCatalogEntries/chance.js";
 import { HIKARI_GLASS_ENTRIES } from "../../../src/optics/chromatic/glassCatalogEntries/hikari.js";
 import { HOYA_GLASS_ENTRIES } from "../../../src/optics/chromatic/glassCatalogEntries/hoya.js";
 import { NHG_GLASS_ENTRIES } from "../../../src/optics/chromatic/glassCatalogEntries/nhg.js";
@@ -289,6 +290,7 @@ describe("glass catalog", () => {
       ...CDGM_GLASS_ENTRIES,
       ...NHG_GLASS_ENTRIES,
       ...LZOS_GLASS_ENTRIES,
+      ...CHANCE_GLASS_ENTRIES,
       ...SPECIAL_GLASS_ENTRIES,
     ];
     const shardNames = shardEntries.map((entry) => entry.name);

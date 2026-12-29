@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 
+import { mtfLimitationText } from "../../../../../../src/components/display/analysis/mtf/mtfNoteText.js";
 import { cleanup, fireEvent, render, renderHook, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import FieldMapTab from "../../../../../../src/components/display/analysis/fieldMap/FieldMapTab.js";
@@ -291,6 +292,25 @@ describe("FieldMapSvg", () => {
     expect(onProbe).toHaveBeenLastCalledWith(null);
   });
 
+  it.each([-12.4, 12.4])("starts keyboard readings on the frame when the axis is at %s mm", (yMm) => {
+    const onProbe = vi.fn();
+    render(
+      <FieldMapSvg
+        frame={fieldMapFrame("135-full-frame", { xMm: 0, yMm })}
+        lines={layer("illumination", [1, 0.7, 0.3])}
+        fill={null}
+        t={themes.dark}
+        probe={null}
+        onProbe={onProbe}
+        ariaLabel="Shifted map"
+      />,
+    );
+    fireEvent.keyDown(screen.getByRole("group", { name: /Shifted map/ }), { key: "ArrowLeft" });
+    const { radiusMm, angleRad } = onProbe.mock.calls[0][0] as FieldMapProbe;
+    expect(yMm + radiusMm * Math.sin(angleRad)).toBeCloseTo(Math.sign(yMm) * 12);
+    expect(Math.abs(radiusMm * Math.cos(angleRad))).toBeLessThan(18);
+  });
+
   it("labels the probed point with this map's values and keeps a pinned reading when the pointer leaves", () => {
     const onProbe = vi.fn();
     const map = (probe: FieldMapProbe | null) => (
@@ -477,8 +497,9 @@ describe("folded Field Map layers", () => {
         const warning = result.current.map.mtfWarning?.limitations.find(({ kind }) => kind === "short-field");
         if (data === MinoltaRfRaw) {
           expect(fields.slice(-3).map(({ reason }) => reason)).toEqual(Array(3).fill("outside-modeled-field"));
-          expect(warning?.text).toMatch(/annulus reference pair ceases to be whole at 15.3 mm/);
-          expect(layer.note).toContain(warning?.text);
+          const coverage = mtfLimitationText(warning!);
+          expect(coverage).toMatch(/annulus reference pair ceases to be whole at 15.3 mm/);
+          expect(layer.note).toContain(coverage);
           expect(layer.note).toContain("The last measured sample is at 3.43°.");
           expect(layer.note).toContain("The complete annulus-pair limit is 3.469°.");
           expect(layer.note).not.toContain("stable result");

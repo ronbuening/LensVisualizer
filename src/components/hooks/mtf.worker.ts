@@ -4,6 +4,7 @@
  */
 import { buildCanonicalLens } from "../../optics/buildLens.js";
 import { createAnalysisRequest, type AnalysisRequest } from "../../optics/analysis.js";
+import { createPerspectiveTraceContext } from "../../optics/perspective.js";
 import { prepareRuntimeState } from "../../optics/optics.js";
 import { computeMtfSteps, resolveMtfGeometry } from "../../optics/mtf.js";
 import type { MtfJobCache } from "../../optics/mtf.js";
@@ -95,6 +96,11 @@ function* stationSteps(request: AnalysisRequest, job: MtfJob, cache: MtfJobCache
   throw new Error("No zoom field candidates");
 }
 
+/** The engine throws an `MtfErrorCode` as a RangeError, sent as it is; any other failure keeps its class name. */
+function errorText(error: unknown): string {
+  return error instanceof RangeError ? error.message : String(error);
+}
+
 function pump(): void {
   const job = active;
   if (!job) return;
@@ -123,7 +129,7 @@ function pump(): void {
     }
   } catch (error) {
     if (active === job) active = null;
-    post({ type: "error", id: job.id, error: String(error) });
+    post({ type: "error", id: job.id, error: errorText(error) });
   }
 }
 
@@ -148,10 +154,15 @@ self.onmessage = (event: MessageEvent<MtfWorkerRequest>) => {
   }
   try {
     if (!lens) throw new Error(initializationError ?? "MTF prescription is unavailable.");
-    const { focusT, zoomT, aberrationT, options } = message.job;
+    const { focusT, zoomT, aberrationT, shiftMm, perspective, options } = message.job;
     const state = prepareRuntimeState(lens, focusT, zoomT, aberrationT);
     const request = createAnalysisRequest({
       preparedState: state,
+      perspectiveTraceContext: perspective
+        ? createPerspectiveTraceContext({ preparedState: state, ...perspective })
+        : shiftMm
+          ? createPerspectiveTraceContext({ preparedState: state, movement: { shiftMm, tiltDeg: 0 } })
+          : null,
       dynamicEFL: 0,
       currentEPSD: options.pupilSemiDiameterMm,
       currentPhysStopSD: options.stopSemiDiameterMm,
@@ -165,6 +176,6 @@ self.onmessage = (event: MessageEvent<MtfWorkerRequest>) => {
     };
     pump();
   } catch (error) {
-    post({ type: "error", id: message.id, error: String(error) });
+    post({ type: "error", id: message.id, error: errorText(error) });
   }
 };

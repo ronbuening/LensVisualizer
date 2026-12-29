@@ -79,3 +79,10 @@ the authored line indices are the NBFD13 row (`P_g,F` 0.5670). The annotation no
 **Left unchanged:** L1 (-0.0093 against -0.009555) and L5 (-0.0021 against -0.001952) already agree with their line
 indices within 0.0003 and keep their four-decimal values. No element is e-line referenced and no label failed to
 resolve. `nd`, `νd`, `nC`, `nF`, `ng`, glass labels and surfaces were not touched; the lens still builds and validates.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20150316753A9.pdf`, Example 1, PDF page 60.
+- The source tabulates all three infinity states. The focal lengths match (16.48 / 28.2 / 48.5 mm).
+- The zoom gaps after S4, S14, S16A and S18A match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

@@ -90,3 +90,8 @@ Verification: `assertCatalogConsistent()` and fresh per-element `resolveCompatib
 The existing dispersion and glass-resolution-parity suites pass (2 files, 93 tests). The runtime spectral probe
 reproduces each authored source PgF within 1e-9; L18 returns 0.6319 via the catalog tier.
 `audit:surface` also passes after the spectral correction.
+
+## 2026-12-22 — S14, retain
+
+JP 2023-23323 A, Example 6. S14 is explicitly virtual at the S13 vertex. No finite-radius air crossing was
+found at that position. Keep the phase Fresnel MTF limitation and require an independent mask profile.

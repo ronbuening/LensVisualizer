@@ -193,6 +193,11 @@ const LENS_DATA = {
     fullFieldDeg: 30,
     maxTraceFieldDeg: 15,
   },
+  sensorStack: {
+    source: "none",
+    note: "This historical prescription specifies no digital camera or sensor glass at the image plane.",
+    comparisonAir: true,
+  },
   focus: {
     closeFocusM: 1e15,
     description: "Modeled at infinity. The patent specifies no focusing mechanism.",

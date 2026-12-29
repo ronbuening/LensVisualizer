@@ -1,7 +1,12 @@
-/** Contextual view/all-sample downloads reuse the chart's numerical disclosure policy. */
+/**
+ * Contextual view/all-sample downloads reuse the chart's numerical disclosure policy. Every language's page writes the
+ * same English files, so a script or a second reader finds the same columns and values.
+ */
+import { ENGLISH_WORDS } from "../../../../i18n/viewerMsg.js";
 import type { MtfSweepSample, MtfFieldResult, MtfResult } from "../../../../types/mtf.js";
 import type { MtfChartView, MtfFrequencyField } from "../../../../utils/state/mtfPreferences.js";
-import { mtfCsv } from "./mtfCsv.js";
+import { mtfCsv, mtfCsvStatus, mtfTiltCells, TILT_COLUMNS } from "./mtfCsv.js";
+import { mtfErrorText, mtfLimitationText, mtfNoteText, mtfNotesText } from "./mtfNoteText.js";
 import {
   mtfFrequencyFields,
   mtfSweepPointStatus,
@@ -33,7 +38,11 @@ function textCell(value: string): string {
 }
 
 function notes(field: MtfFieldResult | undefined): string {
-  return field ? [...field.notes, field.message].filter(Boolean).join("; ") : "";
+  return field
+    ? [...field.notes.map((note) => mtfNoteText(note, ENGLISH_WORDS)), mtfNotesText(field.message, ENGLISH_WORDS)]
+        .filter(Boolean)
+        .join("; ")
+    : "";
 }
 
 /**
@@ -97,7 +106,9 @@ export function mtfSweepCsv(
   );
   const frequencies = all && sampledFrequencies.length ? sampledFrequencies : options.frequencies;
   const zoom = sweepSamples.some((sample) => sample.focalLengthMm !== undefined);
+  const tilted = sweepSamples.some((sample) => sample.result?.support.tilt);
   const header = [
+    ...(tilted ? [...TILT_COLUMNS, "Shift (mm)", "Sensor height (mm)"] : []),
     ...(zoom ? ["Focal length (mm)", "Zoom position"] : []),
     "f-number",
     "Field (%)",
@@ -120,6 +131,9 @@ export function mtfSweepCsv(
         const index = result?.frequenciesPerMm.indexOf(frequency) ?? -1;
         const visible = field && index >= 0 && mtfValueVisible(field, frequency, diagnostic);
         return [
+          ...(tilted
+            ? [...mtfTiltCells(result), result?.support.shiftedSensor?.shiftMm ?? "", field?.sensorHeightMm ?? ""]
+            : []),
           ...(zoom ? [sample.focalLengthMm ?? "", sample.zoomT ?? ""] : []),
           sample.fNumber,
           (field?.fieldFraction ?? fraction) * 100,
@@ -135,10 +149,10 @@ export function mtfSweepCsv(
           result?.focus?.appliedShiftMm ?? "",
           textCell(
             [
-              sample.error,
-              notes(field) || result?.support.message || "",
-              ...(sample.limitations ?? []).map(({ text }) => text),
-              ...(sample.notes ?? []),
+              sample.error && mtfErrorText(sample.error, ENGLISH_WORDS),
+              notes(field) || mtfNotesText(result?.support.message ?? [], ENGLISH_WORDS),
+              ...(sample.limitations ?? []).map((limitation) => mtfLimitationText(limitation, ENGLISH_WORDS)),
+              ...(sample.notes ?? []).map((note) => mtfNoteText(note, ENGLISH_WORDS)),
             ]
               .filter(Boolean)
               .join("; "),
@@ -178,8 +192,9 @@ function sampledCsv(options: MtfCsvExportOptions, all: boolean): string {
   const header = [
     "Field (%)",
     "Frequency (lp/mm)",
+    ...(result.support.shiftedSensor ? ["Shift (mm)", "Sensor height (mm)"] : []),
     ...sources.flatMap(({ prefix }) => [
-      `${prefix}Image height (mm)`,
+      `${prefix}${result.support.shiftedSensor ? "Axis distance" : "Image height"} (mm)`,
       `${prefix}Sagittal`,
       `${prefix}Tangential`,
       `${prefix}Field status`,
@@ -192,6 +207,9 @@ function sampledCsv(options: MtfCsvExportOptions, all: boolean): string {
     frequencies.map((frequency) => [
       fraction * 100,
       frequency,
+      ...(result.support.shiftedSensor
+        ? [result.support.shiftedSensor.shiftMm, fraction * result.support.shiftedSensor.halfHeightMm]
+        : []),
       ...sources.flatMap(({ result: source, fields }) => {
         const field = fields.find((f) => f.fieldFraction === fraction);
         const index = source.frequenciesPerMm.indexOf(frequency);
@@ -200,9 +218,7 @@ function sampledCsv(options: MtfCsvExportOptions, all: boolean): string {
           field?.imageHeightMm ?? field?.targetImageHeightMm,
           visible ? field.sagittal[index]?.toFixed(4) : "",
           visible ? field.tangential[index]?.toFixed(4) : "",
-          textCell(
-            field ? `${field.reason ?? field.status}${diagnostic ? "; diagnostic estimates included" : ""}` : "",
-          ),
+          textCell(field ? `${mtfCsvStatus(field)}${diagnostic ? "; diagnostic estimates included" : ""}` : ""),
           field?.convergedThroughLpMm,
           textCell(notes(field)),
         ];

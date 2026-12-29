@@ -407,9 +407,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 16.49, nominalFNumber: 3.6, label: "Wide" },
-      { focalLengthMm: 27.98, nominalFNumber: 4.54 },
-      { focalLengthMm: 48.56, nominalFNumber: 5.59, label: "Tele" },
+      { focalLengthMm: 16.49, nominalFNumber: 3.6, published: true, label: "Wide" },
+      { focalLengthMm: 27.98, nominalFNumber: 4.54, published: true },
+      { focalLengthMm: 48.56, nominalFNumber: 5.59, published: true, label: "Tele" },
     ],
   },
 
@@ -457,8 +457,16 @@ const LENS_DATA = {
       glass: "N-BK7 — coordinate-compatible spectral proxy; supplier unspecified",
       gapAfterMm: 2.4214863169307677,
       source: "US 2014/0368925 A1, Example 1 Table 1, surfaces 24-25; trailing gap inferred from retained image plane",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes PP, a plane-parallel optical member between the lens and the image plane, as standing for camera-side cover glass and filters.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "3" },

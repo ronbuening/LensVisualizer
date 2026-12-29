@@ -165,6 +165,13 @@ const LENS_DATA = {
       glass: "BSC7 (Hoya)",
       gapAfterMm: 1.48185,
       source: "US 9,915,803 B2, Example 1, Table 1, surfaces 14–15",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent's filter group FL is a low-pass filter, an infrared-cut filter or the like for the solid-state sensor; it does not say which plate is which, and Nikon states that the camera has no low-pass filter.",
+      },
     },
     {
       label: "Filter plate 2",
@@ -175,8 +182,16 @@ const LENS_DATA = {
       glass: "BSC7 (Hoya)",
       gapAfterMm: 0.70485,
       source: "US 9,915,803 B2, Example 1, Table 1, surfaces 16–17",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent's filter group FL is a low-pass filter, an infrared-cut filter or the like for the solid-state sensor; it does not say which plate is which, and Nikon states that the camera has no low-pass filter.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 2 },
 
   focus: {
     closeFocusM: 1e15,

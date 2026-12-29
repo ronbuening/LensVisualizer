@@ -3,10 +3,8 @@ export {
   CHROMATIC_CHANNEL_METADATA,
   CHROMATIC_CHANNEL_ORDER,
   CHROMATIC_CHANNEL_WAVELENGTH_NM,
-  chromaticChannelDescription,
   chromaticChannelIndexLabel,
-  chromaticChannelLineList,
-  chromaticChannelWavelengthLabel,
+  chromaticChannelLine,
   lensChromaticReference,
 } from "./chromatic/channels.js";
 export { chromaticMeridionalEndpoint, computeChromaticRayFanSpread } from "./chromatic/chromaticTrace.js";
@@ -19,6 +17,7 @@ export {
 export { buildSpectralIndex, compileSurfaceDispersions, resolveMaterialTable } from "./chromatic/dispersionTable.js";
 export {
   CHROMATIC_CHANNELS,
+  anchoredIndexAtWavelength,
   channelIndexResolverForState,
   indexAtPreparedSurface,
   indexAtRuntimeSurface,

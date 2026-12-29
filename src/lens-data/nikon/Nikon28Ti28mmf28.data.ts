@@ -106,7 +106,7 @@ const LENS_DATA = {
       nd: 1.64831,
       vd: 33.8,
       focalLengthMm: -19.6,
-      glass: "E-FD2 (HOYA catalog equivalent; SF2-class dense flint, patent 648338, vendor unspecified)",
+      glass: "SF12 (SUMITA catalog equivalent; dense flint, vendor unspecified)",
       apd: false,
       role: "Front doublet negative flint — chromatic correction",
       cemented: "D1",
@@ -185,6 +185,11 @@ const LENS_DATA = {
     { label: "11", R: -8.874, d: 1.5, sd: 7.5, medium: 7 }, // L5 front
     { label: "12", R: -13.78, sd: 8.5 }, // L5 rear → BFD
   ],
+  sensorStack: {
+    source: "none",
+    note: "This fixed lens forms its image on film. The prescription has no sensor stack.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: {

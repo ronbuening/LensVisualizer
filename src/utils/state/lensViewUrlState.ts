@@ -15,6 +15,7 @@ import { isGroupMovementMode } from "../../types/groupMovement.js";
 import { isImageSurfaceSection } from "../../types/imageSurfaceSection.js";
 import { MOVEMENT_SHIFT_ENVELOPE_MM, MOVEMENT_TILT_ENVELOPE_DEG } from "../../optics/perspective.js";
 import { LENS_KEY_PATTERN } from "../../optics/validation.js";
+import { parseSensorStackToken, sensorStackToken } from "./sensorStackToken.js";
 
 type LensViewQueryKey =
   | "focus"
@@ -27,6 +28,9 @@ type LensViewQueryKey =
   | "teleconverterKey"
   | "teleconverterKeyA"
   | "teleconverterKeyB"
+  | "sensorStack"
+  | "sensorStackA"
+  | "sensorStackB"
   | "selectedElementId"
   | "selectedElementIdA"
   | "selectedElementIdB"
@@ -144,6 +148,12 @@ function parseCatalogKeyParam(params: URLSearchParams, name: "cfg" | "tc" | "a_t
   return key;
 }
 
+/** A well-formed camera choice, respelled canonically. Whether the lens can honour it is decided on resolution. */
+function parseSensorStackParam(params: URLSearchParams, name: "ss" | "a_ss" | "b_ss"): string | undefined {
+  const selection = parseSensorStackToken(params.get(name));
+  return selection ? sensorStackToken(selection) : undefined;
+}
+
 export function parseLensViewQuery(search: string): LensViewQueryState {
   const params = new URLSearchParams(search);
   const state: LensViewQueryState = {
@@ -175,6 +185,9 @@ export function parseLensViewQuery(search: string): LensViewQueryState {
   const teleconverterKey = version === "1" ? parseCatalogKeyParam(params, "tc") : undefined;
   const teleconverterKeyA = version === "1" ? parseCatalogKeyParam(params, "a_tc") : undefined;
   const teleconverterKeyB = version === "1" ? parseCatalogKeyParam(params, "b_tc") : undefined;
+  const sensorStack = version === "1" ? parseSensorStackParam(params, "ss") : undefined;
+  const sensorStackA = version === "1" ? parseSensorStackParam(params, "a_ss") : undefined;
+  const sensorStackB = version === "1" ? parseSensorStackParam(params, "b_ss") : undefined;
 
   if (selectedElementId != null) state.selectedElementId = selectedElementId;
   if (selectedElementIdA != null) state.selectedElementIdA = selectedElementIdA;
@@ -188,6 +201,9 @@ export function parseLensViewQuery(search: string): LensViewQueryState {
   if (teleconverterKey) state.teleconverterKey = teleconverterKey;
   if (teleconverterKeyA) state.teleconverterKeyA = teleconverterKeyA;
   if (teleconverterKeyB) state.teleconverterKeyB = teleconverterKeyB;
+  if (sensorStack) state.sensorStack = sensorStack;
+  if (sensorStackA) state.sensorStackA = sensorStackA;
+  if (sensorStackB) state.sensorStackB = sensorStackB;
   if (isAnalysisTabId(tab)) state.analysisDrawerTab = tab;
   if (presentation) state.analysisPresentation = presentation;
   if (isGroupMovementMode(movementMode)) {
@@ -215,6 +231,9 @@ export function buildLensViewQuery({
   teleconverterKey,
   teleconverterKeyA,
   teleconverterKeyB,
+  sensorStack,
+  sensorStackA,
+  sensorStackB,
   selectedElementId,
   selectedElementIdA,
   selectedElementIdB,
@@ -239,7 +258,8 @@ export function buildLensViewQuery({
     Boolean(groupMovementOpen) ||
     (!comparing && Boolean(patentPositions)) ||
     (!comparing && Boolean(configurationKey)) ||
-    (comparing ? Boolean(teleconverterKeyA) || Boolean(teleconverterKeyB) : Boolean(teleconverterKey));
+    (comparing ? Boolean(teleconverterKeyA) || Boolean(teleconverterKeyB) : Boolean(teleconverterKey)) ||
+    (comparing ? Boolean(sensorStackA) || Boolean(sensorStackB) : Boolean(sensorStack));
 
   const params = new URLSearchParams();
   if (usesV1ViewState) params.set("v", "1");
@@ -256,6 +276,9 @@ export function buildLensViewQuery({
   if (!comparing && teleconverterKey) params.set("tc", teleconverterKey);
   if (comparing && teleconverterKeyA) params.set("a_tc", teleconverterKeyA);
   if (comparing && teleconverterKeyB) params.set("b_tc", teleconverterKeyB);
+  if (!comparing && sensorStack) params.set("ss", sensorStack);
+  if (comparing && sensorStackA) params.set("a_ss", sensorStackA);
+  if (comparing && sensorStackB) params.set("b_ss", sensorStackB);
 
   if (comparing) {
     if (selectedElementIdA != null) params.set("a_el", String(selectedElementIdA));
@@ -308,6 +331,9 @@ export function buildLensViewQueryFromState(state: LensState, zoom: number | nul
     teleconverterKey: comparing ? undefined : state.lens.teleconverterKeyA,
     teleconverterKeyA: comparing ? state.lens.teleconverterKeyA : undefined,
     teleconverterKeyB: comparing ? state.lens.teleconverterKeyB : undefined,
+    sensorStack: comparing ? undefined : state.lens.sensorStackA,
+    sensorStackA: comparing ? state.lens.sensorStackA : undefined,
+    sensorStackB: comparing ? state.lens.sensorStackB : undefined,
     selectedElementId: state.panels.selectedElementId,
     selectedElementIdA: state.panels.selectedElementIdA,
     selectedElementIdB: state.panels.selectedElementIdB,
@@ -336,6 +362,9 @@ export function lensViewQueryToUrlState(state: LensViewQueryState, includeViewDe
   if (state.teleconverterKey) urlState.teleconverterKey = state.teleconverterKey;
   if (state.teleconverterKeyA) urlState.teleconverterKeyA = state.teleconverterKeyA;
   if (state.teleconverterKeyB) urlState.teleconverterKeyB = state.teleconverterKeyB;
+  if (state.sensorStack) urlState.sensorStack = state.sensorStack;
+  if (state.sensorStackA) urlState.sensorStackA = state.sensorStackA;
+  if (state.sensorStackB) urlState.sensorStackB = state.sensorStackB;
   for (const { key, default: fallback } of VIEW_STATE_FIELDS) {
     if (includeViewDefaults || key in state) {
       (urlState as Record<string, unknown>)[key] = state[key] ?? fallback;

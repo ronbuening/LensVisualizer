@@ -70,6 +70,21 @@ describe("reportErrorBeacon", () => {
     });
   });
 
+  it("names the language of the site's own translations in the path", async () => {
+    vi.stubEnv("PROD", true);
+    const count = installGoatCounterMock();
+    window.history.replaceState(null, "", "/ja/lens/example/");
+    vi.resetModules();
+    try {
+      const japanesePage = await import("../../../src/utils/errorBeacon.js");
+      japanesePage.reportErrorBeacon("error-boundary", new Error("boom"), "Example");
+    } finally {
+      window.history.replaceState(null, "", "/");
+      vi.resetModules();
+    }
+    expect(count).toHaveBeenCalledWith({ path: "/_error/ja/example", title: "error-boundary: boom", event: true });
+  });
+
   it("tags reports from a page Chrome has translated with the target language", () => {
     vi.stubEnv("PROD", true);
     const count = installGoatCounterMock();

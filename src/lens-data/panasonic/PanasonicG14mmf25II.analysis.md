@@ -30,7 +30,7 @@ Where a manufacturer hard specification and a patent design value differ, the ma
 The lens is a compact long-back-focus Micro Four Thirds wide-angle prime. It is not a telephoto design: the patent total track from the first surface to the image plane is 37.3188 mm, giving TL/EFL = 2.57. It is also not a classic SLR-style inverted-telephoto layout with a strong negative front group. Instead, the design uses a weak positive front unit, a strong positive inner focusing unit, and a weak negative rear unit:
 
 - **G1 fixed front unit, weak positive, f ≈ +223.33 mm.** L1 is a negative aspherical meniscus and L2 is a high-index positive meniscus. The group is nearly afocal but slightly positive.
-- **Aperture stop A.** The patent also lists a separate flare-cut diaphragm as surface 6 (¶0080). Because that surface is optically neutral and mechanical, the data file folds its air spacing into the stop-to-L3 gap rather than drawing it as a second stop.
+- **Aperture stop A.** A separate flare-cut diaphragm at surface 6 can block oblique rays (¶0080). The patent gives its position at infinity but leaves its motion during focusing unspecified. The model preserves the full air gap from the iris to L3 and omits this diaphragm.
 - **G2 moving focusing unit, positive, f ≈ +12.49 mm.** L3, the 0.01 mm adhesive layer, L4, and L5 form the translating positive focus unit. Its strong positive power keeps focus travel short.
 - **G3 fixed rear unit, negative, f ≈ −60.85 mm.** L6 is a single negative aspherical rear lens that lengthens back focus and controls peripheral field behavior.
 
@@ -61,6 +61,8 @@ The 911/353 glass code corresponds to HOYA TAFD35-class lanthanum glass. The pat
 The first part of G2 is a cemented achromat. The patent models the bond explicitly: surface 8 is a 0.01 mm adhesive layer of nd = 1.56732, νd = 42.8 between L3 and L4 (¶0078 and Table 1). Keeping this 0.01 mm medium in the data file reproduces the patent paraxial EFL and BFD to the quoted precision.
 
 **L3 — Negative Meniscus, convex to image.** nd = 1.84666, νd = 23.8. Glass: S-TIH53 / FDS90-class dense flint, 847/238. f = −8.16 mm. L3 is the high-dispersion negative member. It carries the largest standalone negative power in the moving group and is the main axial-color balancing component.
+
+On the front face of L3 (surface 7), rays pass within a modeled clear radius of 3.396 mm. Table 1 labels the column “Effective diameter,” but its iris entry agrees with the radius calculated from the design f-number. The opening moves with L3. The drawing extends to 3.477 mm, and the exact edge of the production lens remains unverified.
 
 **Adhesive layer C1.** nd = 1.56732, νd = 42.8. It is not counted as a production glass element, but it is retained as an optical medium because the patent gives it explicitly.
 

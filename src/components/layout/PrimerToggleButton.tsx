@@ -4,6 +4,7 @@
  */
 
 import type { Theme } from "../../types/theme.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 interface PrimerToggleButtonProps {
   level: "simple" | "intermediate";
@@ -27,7 +28,7 @@ export default function PrimerToggleButton({ level, onToggle, theme: t }: Primer
           padding: "4px 0",
         }}
       >
-        {level === "simple" ? "Want more detail? Read the Intermediate Primer \u2192" : "\u2190 Back to Simple Primer"}
+        {level === "simple" ? msg("viewer.about.moreDetail") : msg("viewer.about.lessDetail")}
       </button>
     </div>
   );

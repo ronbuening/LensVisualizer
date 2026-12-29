@@ -123,6 +123,45 @@ describe("teleconverterCompatibility", () => {
   });
 });
 
+describe("a fixed rear stop where the converter's glass goes", () => {
+  /* Every fixture converter rim is 12 mm, and its first vertex stands 30 mm ahead of the host's image. */
+  const tc = teleconverterFixture();
+  const withRearStop = (sd: number, toImageMm: number): LensData => {
+    const host = teleconverterHostData({ overrides: { groups: [{ text: "G1", fromSurface: "1", toSurface: "FS" }] } });
+    const last = host.surfaces[host.surfaces.length - 1];
+    return {
+      ...host,
+      surfaces: [
+        ...host.surfaces.slice(0, -1),
+        { ...last, d: last.d - toImageMm },
+        { label: "FS", R: 1e15, d: toImageMm, nd: 1, elemId: 0, sd },
+      ],
+    };
+  };
+
+  it("leaves out a ring the converter passes through and composes the same system as without it", () => {
+    const fit = teleconverterCompatibility(withRearStop(13, 20), tc);
+    expect(fit.ok && fit.geometry.passedAirStops).toBe(1);
+
+    const composed = attachTeleconverter(withRearStop(13, 20), tc);
+    const plain = attachTeleconverter(teleconverterHostData(), tc);
+    expect(composed.surfaces.map((surface) => surface.label)).toEqual(plain.surfaces.map((surface) => surface.label));
+    composed.surfaces.forEach((surface, index) => expect(surface.d).toBeCloseTo(plain.surfaces[index].d, 9));
+    expect(composed.groups?.[0].toSurface).toBe("2");
+  });
+
+  it("refuses the pair when the glass is wider than the ring", () => {
+    expect(teleconverterCompatibility(withRearStop(12, 20), tc)).toEqual({ ok: false, reason: "clearance" });
+  });
+
+  it("keeps a ring that stands ahead of the converter", () => {
+    const fit = teleconverterCompatibility(withRearStop(13, 35), tc);
+    expect(fit.ok && fit.geometry.passedAirStops).toBeUndefined();
+    expect(fit.ok && fit.geometry.minJunctionGapMm).toBeCloseTo(5, 9);
+    expect(attachTeleconverter(withRearStop(13, 35), tc).surfaces.map((surface) => surface.label)).toContain("FS");
+  });
+});
+
 describe("host rear plates around a teleconverter", () => {
   const tc = teleconverterFixture();
   /* 40 mm ahead of the image is in front of a converter whose object distance is 30 mm: a lens-side drop-in filter. */

@@ -26,6 +26,7 @@ src/routes/           - Shared route manifest
 src/generated/        - Build-generated metadata and maker-prefix JSON (gitignored)
 src/pages/            - Route-level page components (lensIndex/ holds the lens library module)
 src/components/       - React UI: controls, diagram layers, display/analysis, layout, hooks, markdown, mount, search
+src/i18n/             - Interface messages per language (messages/en is the source) and msg()
 src/comparison/       - Comparison mode feature module
 src/lensBuilder/      - Pure authored V2 draft edits, validation, export, and glass search
 src/optics/           - Pure optical engine and analysis helpers (public barrels; geometry, math, trace, field, prescription, state, first-order, analysis, mount)
@@ -105,6 +106,10 @@ Read the smallest relevant doc before changing an area. `agent_docs/README.md` i
 - Source-listed camera-side cover glass / filter plates go in `LensDataV2Input.rearPlates` with the source's physical gaps;
   never fold t/n into the last gap by hand. `buildLens()` traces them everywhere and hides them from drawing via
   `synthetic`. A required drop-in filter in the lens's own holder is a drawn `Plane-Parallel Plate` element instead.
+- Another camera's sensor glass is the reader's choice: `simulateSensorStack()` swaps it in before `buildLens()`, and the
+  source prescription stays the default. Lens files state `rearPlates[].identity` and `sensorStack`; profiles come from
+  `src/utils/catalog/sensorStackProfiles.ts` on evidence, never from fitting MTF charts
+  (`agent_docs/adding_a_sensor_stack_profile.md`).
 - Detachable teleconverters are `*.teleconverter.ts` entities composed onto a host by `attachTeleconverter()` before
   `buildLens()`; never author a host + converter copy, and keep `buildLens()` and analyses converter-unaware. Built-in
   converters stay on `catalog.opticalConfiguration`.
@@ -120,6 +125,8 @@ Read the smallest relevant doc before changing an area. `agent_docs/README.md` i
 - Add analysis drawer tabs by following `agent_docs/adding_an_analysis_tab.md`; add shareable view state by following
   `agent_docs/adding_url_state.md`.
 - Keep perspective-control movement in `src/optics/perspective.ts` (implemented in `perspective/lensMovement.ts`) unless explicitly upgrading full moved-optics analysis.
+- Interface text that has a key in `src/i18n/messages/` is read with `msg()`, one whole sentence or label per key.
+  Workers and `src/optics/` return keys, never text (`agent_docs/architecture/localization.md`).
 - Update all four theme variants when changing theme color tokens (`agent_docs/theme_tokens.md`).
 - Lens data and content are auto-discovered; avoid manual catalog/route edits unless changing the pipeline itself.
 - Never commit `agent_docs/generated/` or the README lens count: `.github/workflows/refresh-reports.yml` refreshes them on
@@ -138,6 +145,7 @@ Read the smallest relevant doc before changing an area. `agent_docs/README.md` i
 - Lens: `agent_docs/adding_a_lens.md` (template, `satisfies LensDataV2Input`, optional `*.analysis.md`, canonical mount/format ids).
   A prescription from a book or journal is a literature reconstruction in its own `literature/` folder:
   `src/lens-data/LENS_DATA_SPEC.md` § Literature reconstructions.
+- Camera sensor glass: `agent_docs/adding_a_sensor_stack_profile.md`.
 - Teleconverter: `agent_docs/adding_a_teleconverter.md` (`satisfies TeleconverterDataV2Input`;
   hosts declare `catalog.acceptsTeleconverters`).
 - Mount diagram: `src/mounts/MOUNT_SVG_SPEC.md`, then preview with `npm run generate:mount-svgs`.

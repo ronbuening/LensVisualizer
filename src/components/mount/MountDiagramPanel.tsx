@@ -15,6 +15,7 @@ import { CATEGORY_LEGEND_ORDER } from "../../optics/mount/category.js";
 import type { MountFeatureCategory } from "../../optics/mount/category.js";
 import type { MountLegendEntry } from "../../optics/mount/svgDoc.js";
 import MountDiagram from "./MountDiagram.js";
+import { msg } from "../../i18n/msg.js";
 import { textRun } from "../../utils/text.js";
 
 interface MountDiagramPanelProps {
@@ -22,17 +23,17 @@ interface MountDiagramPanelProps {
   theme: Theme;
 }
 
-const VIEWS: { view: MountView; label: string }[] = [
-  { view: "camera_side_front", label: "Camera-side front" },
-  { view: "lens_side_rear", label: "Lens-side rear" },
-];
+const VIEWS = ["camera_side_front", "lens_side_rear"] as const satisfies readonly MountView[];
+
+const length = ({ value }: { value: unknown }) =>
+  typeof value === "number" ? `${value} mm` : msg("pages.mountDiagram.unknown");
 
 export default function MountDiagramPanel({ spec, theme: t }: MountDiagramPanelProps) {
   const profiles = spec.mvp.profileModel.variantProfiles;
   const [profileId, setProfileId] = useState<string>(spec.mvp.profileModel.selectedMvpProfileId);
 
   const docs = useMemo(
-    () => VIEWS.map((v) => ({ ...v, doc: buildMountSvgDoc(spec, profileId, v.view) })),
+    () => VIEWS.map((view) => ({ view, doc: buildMountSvgDoc(spec, profileId, view) })),
     [spec, profileId],
   );
 
@@ -44,8 +45,13 @@ export default function MountDiagramPanel({ spec, theme: t }: MountDiagramPanelP
     );
   }, [docs]);
 
+  const mount = spec.displayLabel;
+  const mechanism = msg(`pages.mountDiagram.mechanism.${spec.mechanism}`);
+  const distance = length(spec.coreDimensions.flangeFocalDistanceMm);
+  const throat = length(spec.coreDimensions.nominalThroatDiameterMm);
+
   return (
-    <section aria-label={`${spec.displayLabel} mount interface`}>
+    <section aria-label={msg("pages.mountDiagram.label", { mount })}>
       <div
         style={{
           display: "flex",
@@ -55,10 +61,12 @@ export default function MountDiagramPanel({ spec, theme: t }: MountDiagramPanelP
           gap: "0.5rem",
         }}
       >
-        <h2 style={{ fontSize: "1.05rem", fontWeight: 600, margin: "0 0 0.25rem" }}>Mount interface</h2>
+        <h2 style={{ fontSize: "1.05rem", fontWeight: 600, margin: "0 0 0.25rem" }}>
+          {msg("pages.mountDiagram.heading")}
+        </h2>
         {profiles.length > 1 && (
           <label style={{ fontSize: "0.78rem", color: t.muted }}>
-            Profile{" "}
+            <span>{textRun(msg("pages.mountDiagram.profile"), " ")}</span>
             <select
               value={profileId}
               onChange={(e) => setProfileId(e.target.value)}
@@ -82,20 +90,11 @@ export default function MountDiagramPanel({ spec, theme: t }: MountDiagramPanelP
         )}
       </div>
       <p style={{ fontSize: "0.78rem", color: t.muted, margin: "0 0 0.75rem" }}>
-        {textRun(
-          "Flange focal distance",
-          " ",
-          typeof spec.coreDimensions.flangeFocalDistanceMm.value === "number"
-            ? `${spec.coreDimensions.flangeFocalDistanceMm.value} mm`
-            : "unknown",
-          ", ",
-          spec.mechanism,
-          " mount. 0° at 12 o'clock from the camera front; the lens-side view is the horizontal mirror. Dotted strokes mark photo-scaled or schematic (not-to-scale) dimensions.",
-        )}
+        {msg("pages.mountDiagram.intro", { distance, mechanism })}
       </p>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "0.75rem" }}>
-        {docs.map(({ view, label, doc }) => (
+        {docs.map(({ view, doc }) => (
           <figure key={view} style={{ margin: 0 }}>
             <div
               style={{
@@ -105,10 +104,23 @@ export default function MountDiagramPanel({ spec, theme: t }: MountDiagramPanelP
                 padding: "0.4rem",
               }}
             >
-              <MountDiagram doc={doc} />
+              <MountDiagram
+                doc={doc}
+                title={msg(`pages.mountDiagram.title.${view}`, {
+                  mount,
+                  profile: profileId.slice(profileId.indexOf("/") + 1),
+                })}
+                description={msg(`pages.mountDiagram.text.${view}`, {
+                  mount,
+                  mechanism,
+                  distance,
+                  throat,
+                  profile: profileId,
+                })}
+              />
             </div>
             <figcaption style={{ fontSize: "0.72rem", color: t.label, marginTop: "0.3rem", textAlign: "center" }}>
-              {label}
+              {msg(`pages.mountDiagram.view.${view}`)}
             </figcaption>
           </figure>
         ))}
@@ -130,7 +142,7 @@ export default function MountDiagramPanel({ spec, theme: t }: MountDiagramPanelP
               <svg width="22" height="8" aria-hidden="true">
                 <line x1="1" y1="4" x2="21" y2="4" stroke={entry.color} strokeWidth="2.4" />
               </svg>
-              <span>{entry.label}</span>
+              <span>{msg(`pages.mountDiagram.legend.${entry.category}`)}</span>
             </span>
           ))}
         </div>

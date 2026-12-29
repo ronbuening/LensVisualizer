@@ -74,7 +74,7 @@ const LENS_DATA = {
       vd: 28.47,
       indexReference: "e",
       focalLengthMm: -50.48,
-      glass: "Unmatched (legacy dense flint; DE2635415 lists n_e=1.7343, v_e=28.47)",
+      glass: "SF53 (Schott catalog equivalent; production supplier unspecified)",
       role: "High-index flint member of the front cemented positive group.",
       cemented: "D1",
     },
@@ -100,7 +100,7 @@ const LENS_DATA = {
       vd: 38.86,
       indexReference: "e",
       focalLengthMm: 15.24,
-      glass: "Unmatched (BaSF4-class glass; DE2635415 lists n_e=1.6541, v_e=38.86)",
+      glass: "BASF10 (Schott catalog equivalent; production supplier unspecified)",
       role: "Strong positive member of the rear cemented group; contains the b2 stray-light baffle in the patent drawing.",
       cemented: "D2",
     },
@@ -144,6 +144,11 @@ const LENS_DATA = {
     { label: "9", R: -20.61, d: 2.0025, sd: 15.8, medium: 6 },
     { label: "10", R: -134.8125, sd: 19.0 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The large-format prescription ends at the image plane without a digital back or cover glass.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 1.0,

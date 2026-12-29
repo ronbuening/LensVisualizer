@@ -127,7 +127,7 @@ const LENS_DATA = {
       nd: 1.7495,
       vd: 35,
       focalLengthMm: 35.915,
-      glass: "750350 lanthanum flint class (S-LAM7 close, OHARA)",
+      glass: "LAFN7 catalog proxy (SCHOTT; lanthanum flint class)",
       role: "First major rear-group positive element and strongest positive component in the system.",
     },
     {
@@ -213,6 +213,10 @@ const LENS_DATA = {
     { label: "20", R: 146.9388, d: 3.624, sd: 12.1, medium: 11 },
     { label: "21", R: -46.33464, d: 37.551526, sd: 11.8 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 37.552 mm air gap after surface 21 ends within 0.001 mm of paraxial focus.",
+  },
 
   focus: {
     closeFocusM: 0.3,

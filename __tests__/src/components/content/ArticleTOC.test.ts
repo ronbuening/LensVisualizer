@@ -120,6 +120,8 @@ describe("extractTOCHeadings", () => {
       "FUJINON Speed Lenses: Rebirth of the Legend",
       "GFX100RF Fixed-Lens Development",
       "Other FUJINON Lens Features",
+      "MK Cine Lens Interview",
+      "Research and Development Papers",
     ]);
     expect(markdown).toContain("[GFX100RF 35mmF4](/lens/fujifilm-gfx100rf-35mm-f4)");
   });
@@ -138,7 +140,10 @@ describe("extractTOCHeadings", () => {
       "GROUND BREAKING",
       "Volume index",
       "RETICENCE",
+      "dp0 Quattro Inside Story",
+      "Engineer Interviews",
       "Additional SEIN Interviews",
+      "Company Timeline",
     ]);
   });
 });

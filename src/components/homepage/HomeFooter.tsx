@@ -5,6 +5,7 @@
 import { Link } from "react-router";
 import type { Theme } from "../../types/theme.js";
 import { ARTICLE_FEED_PATH, CHANGELOG_FEED_PATH, LENS_FEED_PATH } from "../../utils/content/feedMetadata.js";
+import { msg } from "../../i18n/msg.js";
 
 interface HomeFooterProps {
   theme: Theme;
@@ -30,31 +31,31 @@ export default function HomeFooter({ theme: t }: HomeFooterProps) {
       }}
     >
       <Link to="/lenses/" style={linkStyle}>
-        Lens Library
+        {msg("nav.lensLibrary")}
       </Link>
       <Link to="/makers/" style={linkStyle}>
-        Makers
+        {msg("nav.makers")}
       </Link>
       <Link to="/articles/" style={linkStyle}>
-        Articles
+        {msg("nav.articles")}
       </Link>
       <Link to="/updates/" style={linkStyle}>
-        Updates
+        {msg("nav.updates")}
       </Link>
       <Link to="/articles/about-site/" style={linkStyle}>
-        About Surface & Stop
+        {msg("home.aboutSite")}
       </Link>
       <a href={LENS_FEED_PATH} type="application/rss+xml" style={linkStyle}>
-        New Lenses RSS
+        {msg("home.feeds.lenses")}
       </a>
       <a href={ARTICLE_FEED_PATH} type="application/rss+xml" style={linkStyle}>
-        New Articles RSS
+        {msg("home.feeds.articles")}
       </a>
       <a href={CHANGELOG_FEED_PATH} type="application/rss+xml" style={linkStyle}>
-        Changelog RSS
+        {msg("home.feeds.changelog")}
       </a>
       <a href="/sitemap.xml" style={linkStyle}>
-        Sitemap
+        {msg("home.sitemap")}
       </a>
     </footer>
   );

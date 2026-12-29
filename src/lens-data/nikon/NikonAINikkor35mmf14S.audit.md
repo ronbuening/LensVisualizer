@@ -37,3 +37,9 @@ S7 retains its 15.5 mm clear cap and gains an exposed land to 16.7 mm, with the 
 All nine source nd/νd pairs are exact and preserved, including printed L4=1.50137/56.5. All nine selected curves are available and explicitly qualified as spectral proxies. The source supplies no C/F/g indices, partial-dispersion table, APD classification, or supplier identity. The present K10 curve is available; the historical unresolved note is superseded by the qualified current resolver result.
 
 Surface/circle checks and complete inferred-cut beam checks pass; the format corner reaches 100% and the aperture is iris-limited at f/1.4. Nine actual SVG states have nine finite, untrimmed paths. At the approximate close conjugate D0=190.2497 mm the full 12.625666 mm iris passes 25/25 aimed axial samples. Source/catalog checks and shared glass suites pass (94 tests).
+
+## 2026-12-24 — L1 glass label
+
+- Printed pair: 1.56883 / 56. Label is now HOYA BAC4 (1.56883 / 56.04; Δnd 0.00000, Δνd +0.04). The previous row, OHARA S-BAL14, missed by Δνd +0.36 at the same index.
+- Axial colour moves by 0.002 mm or less in every line, below anything a figure could show, so no plot was compared.
+- The label is a catalog equivalent; the production supplier stays unspecified.

@@ -93,7 +93,7 @@ aperture for this element.
 
 ### L4a / L4b — Cemented Rear Meniscus Pair
 
-L4a: `nd = 1.64831`, `νd = 33.8`. Glass: **648338 / SF2-class (supplier unresolved)**. Standalone
+L4a: `nd = 1.64831`, `νd = 33.8`. Glass: **SF12 (SUMITA) coordinate-compatible spectral proxy; production supplier unresolved**. Standalone
 `f = -27.230036 mm`.
 
 L4b: `nd = 1.76682`, `νd = 46.81`. Glass: **J-LASFH2-class (supplier unresolved)**. Standalone
@@ -130,7 +130,7 @@ proxies without asserting production glass provenance.
 | L1, L4b | 1.76682 / 46.81 | 767468 — J-LASFH2 spectral proxy; supplier unresolved | HIKARI J-LASFH2 is the unique compatible catalog match in the audited resolver window |
 | L2 | 1.79713 / 45.62 | 797456 — J-LASF017 spectral proxy; supplier unresolved | HIKARI J-LASF017 is within Δn = 0.00213 and Δν = 0.31 of the patent coordinate |
 | L3 | 1.71714 / 29.49 | 717295 / SF1-class (supplier unresolved) | SF1-family coordinates agree closely across several vendors |
-| L4a | 1.64831 / 33.8 | 648338 / SF2-class (supplier unresolved) | Several SF2-family glasses match; SUMITA SF12 is coordinate-exact in the audited catalog |
+| L4a | 1.64831 / 33.8 | SF12 (SUMITA) spectral proxy; supplier unresolved | SUMITA SF12 is within Δn = 0.00001 and Δν = 0.03 of the patent coordinate; the SF2-family glasses near it are about 0.0006 lower in index |
 | L5 | 1.71313 / 53.94 | 713539 / LAK8-class (supplier unresolved) | LAK8-family coordinates match closely across several vendors |
 
 These catalog matches provide coefficient-backed spectral proxies, not historical supplier identities. The patent

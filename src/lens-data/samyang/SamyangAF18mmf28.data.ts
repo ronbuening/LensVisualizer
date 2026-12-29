@@ -302,8 +302,16 @@ const LENS_DATA = {
       gapAfterMm: 0.498,
       source:
         'WO 2021/246545 A1, Example 1 Table 1 surfaces 19–20 ("Filter"); gap after derived, not printed: Table 3 in-air BF 24.59 − 22.444 − 2.5/1.5168 (printed 2.5 mm row conflicts with Table 3 / Table 16)',
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent's table names the plate Filter without saying whose it is. It stands 0.498 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G11 fixed", fromSurface: "1", toSurface: "9" },

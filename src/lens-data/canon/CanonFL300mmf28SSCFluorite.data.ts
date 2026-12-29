@@ -192,6 +192,11 @@ const LENS_DATA = {
     maxFNumber: 32,
     blades: 12,
   },
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
   focus: {
     closeFocusM: 3.5,
     keyframes: [0, 1],

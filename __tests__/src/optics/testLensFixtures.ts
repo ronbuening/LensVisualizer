@@ -271,9 +271,13 @@ export function zoomSmallestApertureFile(
 /**
  * Two singlets with the stop between them. Focusing moves the stop and the rear singlet back until the stop sits at the
  * front singlet's rear focus, so at close focus the paraxial entrance pupil is at infinity while the lens images an
- * object about 56 mm ahead, as a macro lens's pupil can recede through infinity before 1:1.
+ * object about 56 mm ahead, as a macro lens's pupil can recede through infinity before 1:1. A longer `closeStopGapMm`
+ * carries the pupil past infinity, so it lies ahead of the lens and beyond the object.
  */
-export function buildRecedingPupilFocusLens(key = "test-receding-pupil-focus"): RuntimeLens {
+export function buildRecedingPupilFocusLens(
+  key = "test-receding-pupil-focus",
+  { closeStopGapMm = 47.54 }: { closeStopGapMm?: number } = {},
+): RuntimeLens {
   return buildFixture({
     key,
     nominalFno: 4,
@@ -286,7 +290,7 @@ export function buildRecedingPupilFocusLens(key = "test-receding-pupil-focus"): 
       { label: "3", R: 50, nd: 1.5168, sd: 15, d: 5, elemId: 2 },
       { label: "4", R: -50, nd: 1.0, sd: 15, d: 30, elemId: 0 },
     ],
-    var: { "2": [30, 47.54], "4": [30, 40] },
+    var: { "2": [30, closeStopGapMm], "4": [30, 40] },
   });
 }
 

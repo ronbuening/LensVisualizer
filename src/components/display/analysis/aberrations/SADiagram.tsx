@@ -1,6 +1,7 @@
 import type { SAProfilePoint } from "../../../../optics/analysis.js";
 import type { Theme } from "../../../../types/theme.js";
 import { formatSignedSaUm } from "./format.js";
+import { msg } from "../../../../i18n/viewerMsg.js";
 
 const VB_W = 280;
 const VB_H = 200;
@@ -51,11 +52,7 @@ export default function SADiagram({ profile, theme }: { profile: SAProfilePoint[
 
   return (
     <svg viewBox={`0 0 ${VB_W} ${VB_H}`} style={{ display: "block", width: "100%", maxWidth: VB_W, height: "auto" }}>
-      <title>
-        {annular
-          ? "Longitudinal focus by pupil zone, relative to the annulus datum and signed along the final ray direction."
-          : "One-sided real-ray transverse spherical-aberration profile at the common best-focus plane versus pupil zone, referenced to the near-axis real ray."}
-      </title>
+      <title>{annular ? msg("aberrations.sa.diagramZonal") : msg("aberrations.sa.diagram")}</title>
       <rect
         x={ML}
         y={MT}
@@ -86,7 +83,7 @@ export default function SADiagram({ profile, theme }: { profile: SAProfilePoint[
         fontFamily="inherit"
         transform={`rotate(-90) translate(${-(MT + PH / 2)}, 12)`}
       >
-        Pupil zone
+        {msg("aberrations.sa.pupilZone")}
       </text>
 
       <line
@@ -123,7 +120,7 @@ export default function SADiagram({ profile, theme }: { profile: SAProfilePoint[
       </text>
 
       <text x={ML + PW / 2} y={VB_H - 4} textAnchor="middle" fill={theme.muted} fontSize={9.5} fontFamily="inherit">
-        {annular ? "Longitudinal SA from annulus datum (µm)" : "One-sided real-ray transverse SA at best focus (µm)"}
+        {annular ? msg("aberrations.sa.axisZonal") : msg("aberrations.sa.axis")}
       </text>
     </svg>
   );

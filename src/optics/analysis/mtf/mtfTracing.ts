@@ -9,9 +9,10 @@
  */
 
 import { runtimeView } from "../../prescription/runtimeView.js";
-import type { MtfOptions, MtfSpectralLine, MtfSupport } from "../../../types/mtf.js";
+import type { MtfErrorCode, MtfOptions, MtfSpectralLine, MtfSupport } from "../../../types/mtf.js";
 import type { ImageSurfaceShape, PreparedGeometry, Ray3, Vec3 } from "../../types.js";
 import { imageSurfaceLocalFrame, landImageSurfaceLine } from "../../geometry/imageSurface.js";
+import { mtfSensorLanding, type MtfSensorPlane } from "./mtfTiltPlane.js";
 import type { EngineTraceResult, TraceGeometry, TraceOptions } from "../../trace/types.js";
 import { solveChiefRayForRuntimeLens } from "../../state/fieldAdapters.js";
 import { solveScalarRoot } from "../../math/rootSolve.js";
@@ -674,7 +675,7 @@ export function traceMtfLattice(
   lattice: AimedStopLattice,
   line: MtfSpectralLine,
   imagePlaneZ = state.imgZ,
-  extras: { reference?: MtfSpot; opticalPath?: boolean; retainFinalLegs?: boolean } = {},
+  extras: { reference?: MtfSpot; opticalPath?: boolean; retainFinalLegs?: boolean; sensor?: MtfSensorPlane } = {},
 ): MtfBundle | null {
   const traceOptions: TraceOptions = {
     ...mtfTraceOptions(state, options, support, line, extras.opticalPath),
@@ -686,7 +687,15 @@ export function traceMtfLattice(
   if (folded && !design) return null;
   const traceFolded = design ? prepareEngineTrace(state, { ...traceOptions, capture: "hits" }) : null;
   const traceRay = traceFolded ? null : prepareEngineTrace(state, traceOptions);
-  const imagePoint = state.lens.imageSurface === null ? mtfFlatImagePoint : mtfCurvedImagePoint;
+  const sensor = extras.sensor;
+  const imagePoint: typeof mtfFlatImagePoint = sensor
+    ? (geometry, trace) => {
+        const hit = trace.status === "ok" && mtfSensorLanding(sensor, trace);
+        return hit ? { ...hit, weight: bulkTransmissionForTrace(geometry.lens, trace.hits) } : null;
+      }
+    : state.lens.imageSurface === null
+      ? mtfFlatImagePoint
+      : mtfCurvedImagePoint;
   let chiefPoint: MtfSpot | null | undefined;
   let chiefClipped = false;
   if (launch.referenceAt) {
@@ -804,7 +813,7 @@ export function traceMtfLattice(
       }
       const point = classification === "transmitted" && trace ? land(trace) : null;
       if (classification === "transmitted" && !point) {
-        if (heldPlane) throw new RangeError("Held MTF image plane is outside the final physical ray legs.");
+        if (heldPlane) throw new RangeError("held-plane-outside-legs" satisfies MtfErrorCode);
         classification = "failed";
       }
       classCell(row, column, classification);

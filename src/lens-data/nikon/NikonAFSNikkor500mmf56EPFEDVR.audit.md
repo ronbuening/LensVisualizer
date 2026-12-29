@@ -64,3 +64,12 @@ elements L34, L35, and L37. The remaining 17 entries retain their ΔPgF values f
 ## 2026-10-30 — Spectral reference regression check
 
 The 57 removed C/F/g values were rounded catalog copies. Their removal selects the current coefficient curves, anchored at the authored d-line index. For the shared golden probe at entrance height29.8076mm, the red/blue slopes change by approximately−1.15e−8/+1.006e−6; green is unchanged. An explicit-index clone computed from the coefficients and source partial ratios bypasses catalog resolution and reproduces the current R/G/B/V traces. Restoring the old line indices on the current geometry reproduces the old RGB values, isolating the cause from the separately reviewed SD raises. Source θ affects V among the default channels and is not the cause of the RGB change. All channels remain unclipped; this probe's RGB image residuals are0.364/1.199/−1.391µm. Updated the existing shared golden references with the same eight-digit tolerance; no trace-engine or phase coefficients changed. These are model regression values, not measured production performance.
+
+## 2026-12-22 — S20, retain
+
+JP 2018-017857 A, Example 2. Flat air S20 has a 0.5 mm leg. Its purpose is unconfirmed. Retain the geometric
+screen and the phase Fresnel restriction on diffraction MTF.
+
+Wide-open exact traces at -0.5 mm from vertex after S19 give peak sampled axial / all-field radii of 9.98 /
+10.90 mm. Illustrative circular limits of 10.27 / 10.77 mm reject at most 4.9% / 1.0% of otherwise passing
+off-axis cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.

@@ -205,6 +205,8 @@ const LENS_DATA = {
     STO: { label: "d7", values: [[4.9942, 4.73283, 4.422]] },
     "12A": { label: "d12", values: [[2, 2.26137, 2.5722]] },
   },
+  sensorStack: { source: "air", note: "The source table lists no cover glass or filter behind the last lens surface." },
+
   groups: [
     { text: "G1", fromSurface: "1A", toSurface: "6" },
     { text: "G2 IF", fromSurface: "8", toSurface: "12A" },

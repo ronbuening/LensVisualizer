@@ -16,6 +16,7 @@ import type { Theme } from "../../../types/theme.js";
 import { SvgChartFrame } from "../analysis/charts/SvgChartFrame.js";
 import { createPlotArea, formatMmTick, linearScale, niceTicks, svgPath } from "../analysis/charts/chartMath.js";
 import { AnalysisEmptyState, AnalysisMetricRow } from "../analysis/analysisUi.js";
+import { msg } from "../../../i18n/viewerMsg.js";
 
 interface LensGroupMovementOverlayProps {
   L: RuntimeLens;
@@ -28,9 +29,9 @@ interface LensGroupMovementOverlayProps {
 }
 
 const MODE_LABELS: Record<GroupMovementMode, string> = {
-  focus: "Focus",
-  zoom: "Zoom",
-  combined: "Combined",
+  focus: msg("diagram.movement.focus"),
+  zoom: msg("diagram.movement.zoom"),
+  combined: msg("diagram.movement.combined"),
 };
 
 /**
@@ -89,8 +90,8 @@ function LensGroupMovementChart({ profile, t }: { profile: GroupMovementProfile;
       yScale={yScale}
       xTickLabel={formatMmTick}
       yTickLabel={(value) => profile.series[value]?.group.label ?? ""}
-      xLabel="Position from focus plane (mm)"
-      yLabel="Group"
+      xLabel={msg("diagram.movement.xAxis")}
+      yLabel={msg("diagram.movement.yAxis")}
     >
       <line
         x1={focusPlaneX}
@@ -112,7 +113,7 @@ function LensGroupMovementChart({ profile, t }: { profile: GroupMovementProfile;
         fontFamily="inherit"
         letterSpacing="0.06em"
       >
-        FOCUS PLANE
+        {msg("diagram.movement.focusPlane")}
       </text>
       {profile.series.map((series, index) => {
         const color = colors[index % colors.length];
@@ -185,7 +186,7 @@ function ModeRail({
   return (
     <div
       role="radiogroup"
-      aria-label="Group movement view"
+      aria-label={msg("diagram.movement.viewLabel")}
       style={{
         display: "flex",
         flexDirection: "column",
@@ -264,18 +265,16 @@ export default function LensGroupMovementOverlay({
     <div style={{ padding: "0 18px 18px", display: "flex", flexDirection: "column", gap: 12 }}>
       <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 16 }}>
         <div style={{ display: "grid", gap: 3 }}>
-          <span style={{ color: t.value, fontSize: 14, fontWeight: 700 }}>Lens Group Movement</span>
-          <span style={{ color: t.muted, fontSize: 9.5 }}>
-            Group-center positions relative to the fixed focus plane; 0 is the image side on the right.
-          </span>
+          <span style={{ color: t.value, fontSize: 14, fontWeight: 700 }}>{msg("diagram.movement.title")}</span>
+          <span style={{ color: t.muted, fontSize: 9.5 }}>{msg("diagram.movement.intro")}</span>
         </div>
-        <AnalysisMetricRow label="Groups" value={profile.groups.length} t={t} />
+        <AnalysisMetricRow label={msg("diagram.movement.groups")} value={profile.groups.length} t={t} />
       </div>
       <div style={{ display: "flex", alignItems: "stretch", gap: 16, minHeight: 360 }}>
         <ModeRail activeMode={activeMode ?? mode} profile={profile} t={t} onModeChange={onModeChange} />
         <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 10 }}>
           {!activeMode ? (
-            <AnalysisEmptyState t={t}>This lens has no modeled focus or zoom group movement.</AnalysisEmptyState>
+            <AnalysisEmptyState t={t}>{msg("diagram.movement.none")}</AnalysisEmptyState>
           ) : (
             <>
               <LensGroupMovementChart profile={profile} t={t} />
@@ -290,16 +289,22 @@ export default function LensGroupMovementOverlay({
                 }}
               >
                 <span>
-                  {finiteOnly && profile.mode === "focus" ? "Open circle = far focus" : "Open circle = start"}
+                  {finiteOnly && profile.mode === "focus"
+                    ? msg("diagram.movement.openFar")
+                    : msg("diagram.movement.openStart")}
                 </span>
-                <span>Filled dot = end</span>
-                <span>Outlined dot = current slider state</span>
-                {finiteOnly && profile.mode === "combined" ? <span>Solid line = far focus across zoom</span> : null}
-                {profile.mode === "combined" ? <span>Dashed line = close focus across zoom</span> : null}
+                <span>{msg("diagram.movement.filled")}</span>
+                <span>{msg("diagram.movement.outlined")}</span>
+                {finiteOnly && profile.mode === "combined" ? <span>{msg("diagram.movement.solid")}</span> : null}
+                {profile.mode === "combined" ? <span>{msg("diagram.movement.dashed")}</span> : null}
               </div>
               <div style={{ display: "flex", gap: 16, flexWrap: "wrap", fontSize: 9.5 }}>
-                <AnalysisMetricRow label="Max travel" value={`${profile.maxAbsShiftMm.toFixed(2)} mm`} t={t} />
-                <AnalysisMetricRow label="Current" value={MODE_LABELS[activeMode]} t={t} />
+                <AnalysisMetricRow
+                  label={msg("diagram.movement.maxTravel")}
+                  value={`${profile.maxAbsShiftMm.toFixed(2)} mm`}
+                  t={t}
+                />
+                <AnalysisMetricRow label={msg("diagram.movement.current")} value={MODE_LABELS[activeMode]} t={t} />
               </div>
             </>
           )}

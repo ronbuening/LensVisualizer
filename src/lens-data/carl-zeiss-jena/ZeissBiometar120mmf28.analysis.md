@@ -50,7 +50,7 @@ This element carries the patent's only material numerical inconsistency relevant
 
 ### L3 / Element III — Plano-Concave Negative
 
-`nd = 1.6483`, `νd = 33.8`. Glass: **648338 coordinate class (supplier unresolved)**. Standalone `f = −35.539102 mm`.
+`nd = 1.6483`, `νd = 33.8`. Glass: **SF12, SUMITA catalog equivalent (supplier unresolved)**. Standalone `f = −35.539102 mm`.
 
 Element III is the negative rear member of the cemented dispersive meniscus. Its plane front face is cemented to L2, and its strongly curved rear face completes the pair before the large diaphragm-containing air space.
 
@@ -74,17 +74,17 @@ For the rear pair, the patent requires the sum `f/(fIV·νIV) + f/(fV·νV)` to 
 
 ## Glass Identification and Selection
 
-The patent publishes `nd` and `νd` for the five elements but does not name a glass manufacturer, catalog designation, or melt. The data file therefore uses six-digit coordinate classes rather than assigning a historical supplier that the source does not establish.
+The patent publishes `nd` and `νd` for the five elements but does not name a glass manufacturer, catalog designation, or melt. The data file therefore uses six-digit coordinate classes, and a named catalog equivalent for element III, rather than assigning a historical supplier that the source does not establish.
 
 | Element | `nd` | `νd` | Authored glass label |
 |---|---:|---:|---|
 | I | 1.6676 | 41.9 | 668419 — coordinate class |
 | II | 1.6584 | 50.8 | 658508 — coordinate class |
-| III | 1.6483 | 33.8 | 648338 — coordinate class |
+| III | 1.6483 | 33.8 | SF12 — SUMITA catalog equivalent |
 | IV | 1.7283 | 28.3 | 728283 — coordinate class |
 | V | 1.6204 | 60.3 | 620603 — coordinate class |
 
-These labels encode the rounded d-line refractive-index/Abbe coordinates and are deliberately supplier-neutral. Authoritative catalog-coordinate checks reproduce each class closely. SUMITA's current all-glasses file retains legacy rows BASF6 (1.66755/41.9), SSK5 (1.65844/50.8), SF12 (1.64831/33.8), SF10 (1.72825/28.3), and SK16 (1.62041/60.3); current HIKARI, SCHOTT, OHARA, CDGM, and HOYA resources provide same-code or near-coordinate families for multiple positions. These catalog matches establish coordinate compatibility only. They do not identify the historical supplier or melt used by Carl Zeiss Jena, so the data file does not promote any candidate catalog name to a production-glass identity.
+The six-digit labels encode the rounded d-line refractive-index/Abbe coordinates and are deliberately supplier-neutral. Element III names SUMITA SF12 because its dispersion curve reproduces the printed pair (1.64831 / 33.77 against 1.6483 / 33.8). Authoritative catalog-coordinate checks reproduce each class closely. SUMITA's current all-glasses file retains legacy rows BASF6 (1.66755/41.9), SSK5 (1.65844/50.8), SF12 (1.64831/33.8), SF10 (1.72825/28.3), and SK16 (1.62041/60.3); current HIKARI, SCHOTT, OHARA, CDGM, and HOYA resources provide same-code or near-coordinate families for multiple positions. These catalog matches establish coordinate compatibility only. They do not identify the historical supplier or melt used by Carl Zeiss Jena, so the data file does not promote any candidate catalog name to a production-glass identity.
 
 No `nC`, `nF`, `ng`, or `dPgF` values are authored. Consequently, the analysis does not claim apochromatic correction, anomalous partial dispersion, or a specific secondary-spectrum mechanism. The patent does explicitly target improved colour coma, particularly transverse colour coma, but it expresses that strategy through focal-length/Abbe-number conditions rather than published line-index data (US 2,968,221, p. 2).
 

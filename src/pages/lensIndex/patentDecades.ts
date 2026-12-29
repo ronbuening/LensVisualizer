@@ -1,3 +1,4 @@
+import { msg } from "../../i18n/msg.js";
 import type { CatalogLensEntry, FilterBounds } from "./types.js";
 
 export interface PatentDecadeOption {
@@ -30,4 +31,11 @@ export function buildPatentDecadeOptions(
     count,
     ...patentDecadeRange(decade, bounds),
   })).sort((a, b) => a.decade - b.decade);
+}
+
+/** The decade section a patent year belongs to, with an id that is the same in every language. */
+export function decadeGroup(year: number | null | undefined): { id: string; label: string } {
+  if (year === null || year === undefined) return { id: "unknown-year", label: msg("common.unknownYear") };
+  const decade = Math.floor(year / 10) * 10;
+  return { id: `${decade}s`, label: msg("common.decade", { decade }) };
 }

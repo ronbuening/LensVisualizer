@@ -18,6 +18,7 @@ import {
   type RelationshipViewProps,
 } from "./RelationshipViewShared.js";
 import { textRun } from "../../utils/text.js";
+import { msg } from "../../i18n/mapMsg.js";
 
 export type CompanyRelationshipView = "bridge" | "matrix" | "chords";
 
@@ -27,7 +28,7 @@ function CompanyFilter(props: RelationshipViewProps & { selected: string[] }) {
   return (
     <details style={{ color: t.body, fontSize: "0.78rem", margin: "1rem 0" }}>
       <summary style={{ cursor: "pointer", padding: "8px 0" }}>
-        {textRun("Choose assignees (", selected.length, "/8)")}
+        {msg("maps.filter.summary", { count: selected.length })}
       </summary>
       <fieldset
         style={{
@@ -41,7 +42,7 @@ function CompanyFilter(props: RelationshipViewProps & { selected: string[] }) {
           padding: 10,
         }}
       >
-        <legend>Select up to eight assignees</legend>
+        <legend>{msg("maps.filter.legend")}</legend>
         {insights.assignees.map((company) => (
           <label key={company.id} style={{ display: "flex", alignItems: "center", gap: 6, minHeight: 44 }}>
             <input
@@ -63,7 +64,7 @@ function CompanyFilter(props: RelationshipViewProps & { selected: string[] }) {
         ))}
       </fieldset>
       <button type="button" style={viewButton(t)} onClick={() => onParamsChange({ companies: null, page: null })}>
-        Reset assignees
+        {msg("maps.filter.reset")}
       </button>
     </details>
   );
@@ -98,16 +99,12 @@ function CompanyBridge(props: RelationshipViewProps) {
   const page = Math.max(0, Math.min(pages - 1, Math.floor(Number(params.get("page")) || 0)));
   const shown = rows.slice(page * 12, page * 12 + 12);
   return (
-    <ViewPanel
-      title="Company bridge"
-      theme={t}
-      description="Compare two assignees through the inventors named on their patents. Each inventor sits between the companies in proportion to the patent count on each side. Thicker connections indicate more patents."
-    >
+    <ViewPanel title={msg("maps.view.bridge")} theme={t} description={msg("maps.bridge.description")}>
       <div style={controlRow}>
         <CompanySelect
           companies={insights.assignees}
           theme={t}
-          label="Left company"
+          label={msg("maps.bridge.left")}
           value={left?.id ?? ""}
           onChange={(id) =>
             onParamsChange({ left: id, right: id === right?.id ? (left?.id ?? null) : (right?.id ?? null), page: null })
@@ -119,30 +116,30 @@ function CompanyBridge(props: RelationshipViewProps) {
           disabled={!left || !right}
           onClick={() => onParamsChange({ left: right?.id ?? null, right: left?.id ?? null })}
         >
-          Swap companies
+          {msg("maps.bridge.swap")}
         </button>
         <CompanySelect
           companies={insights.assignees.filter((company) => company.id !== left?.id)}
           theme={t}
-          label="Right company"
+          label={msg("maps.bridge.right")}
           value={right?.id ?? ""}
           onChange={(id) => onParamsChange({ right: id, page: null })}
         />
       </div>
       <p role="status" style={{ color: t.body, fontSize: "0.8rem" }}>
-        {textRun(
-          rows.length,
-          " shared inventor records",
-          rows.length
-            ? ` · Showing ${page * 12 + 1}–${Math.min(rows.length, (page + 1) * 12)}`
-            : " in the represented patents.",
-        )}
+        {rows.length
+          ? msg("maps.bridge.status", {
+              count: rows.length,
+              from: page * 12 + 1,
+              to: Math.min(rows.length, (page + 1) * 12),
+            })
+          : msg("maps.bridge.statusNone", { count: rows.length })}
       </p>
       {rows.length > 0 && (
         <>
-          <ChartFrame label="Shared inventor bridge" width={1100} height={110 + shown.length * 65}>
+          <ChartFrame label={msg("maps.bridge.chart")} width={1100} height={110 + shown.length * 65}>
             <text x={10} y={28} fill={t.label} fontSize={12}>
-              Inventor
+              {msg("maps.label.inventor")}
             </text>
             <text x={350} y={28} textAnchor="middle" fill={t.title} fontSize={12}>
               {truncateLabel(left.name, 30)}
@@ -151,7 +148,7 @@ function CompanyBridge(props: RelationshipViewProps) {
               {truncateLabel(right!.name, 30)}
             </text>
             <text x={935} y={28} fill={t.label} fontSize={12}>
-              Other assignees
+              {msg("maps.bridge.others")}
             </text>
             <line x1={350} x2={350} y1={50} y2={75 + shown.length * 65} stroke={t.rayWarm} strokeWidth={3} />
             <line x1={800} x2={800} y1={50} y2={75 + shown.length * 65} stroke={t.rayCool} strokeWidth={3} />
@@ -164,7 +161,13 @@ function CompanyBridge(props: RelationshipViewProps) {
               return (
                 <ChartButton
                   key={row.record.inventor.id}
-                  label={`${row.record.inventor.name}: ${row.left.patentIds.length} patents with ${left.name}, ${row.right.patentIds.length} with ${right!.name}`}
+                  label={msg("maps.bridge.row", {
+                    inventor: row.record.inventor.name,
+                    leftCount: row.left.patentIds.length,
+                    left: left.name,
+                    rightCount: row.right.patentIds.length,
+                    right: right!.name,
+                  })}
                   onClick={() => onParamsChange({ inventor: row.record.inventor.id })}
                 >
                   <rect
@@ -202,7 +205,7 @@ function CompanyBridge(props: RelationshipViewProps) {
                     {row.right.patentIds.length}
                   </text>
                   <text x={935} y={y + 4} fill={t.muted} fontSize={12}>
-                    {other.length ? `${other.length} · inspect below` : "None recorded"}
+                    {other.length ? msg("maps.bridge.otherCount", { count: other.length }) : msg("maps.bridge.noOther")}
                   </text>
                 </ChartButton>
               );
@@ -216,7 +219,7 @@ function CompanyBridge(props: RelationshipViewProps) {
                 disabled={page === 0}
                 onClick={() => onParamsChange({ page: String(page - 1) })}
               >
-                Previous inventors
+                {msg("maps.bridge.previous")}
               </button>
               <button
                 type="button"
@@ -224,25 +227,23 @@ function CompanyBridge(props: RelationshipViewProps) {
                 disabled={page === pages - 1}
                 onClick={() => onParamsChange({ page: String(page + 1) })}
               >
-                Next inventors
+                {msg("maps.bridge.next")}
               </button>
             </div>
           )}
           {record && (
             <section
-              aria-label="Company bridge evidence"
+              aria-label={msg("maps.bridge.evidence")}
               style={{ borderTop: `1px solid ${t.panelDivider}`, paddingTop: 14 }}
             >
               <h3 style={{ color: t.title, fontSize: "0.95rem" }}>
                 <InventorLink inventor={record.record.inventor} theme={t} left={left.id} right={right!.id} />
               </h3>
               <p style={{ color: t.body, fontSize: "0.78rem" }}>
-                {textRun(
-                  record.record.assignedPatentCount,
-                  " distinct assigned patents · ",
-                  record.jointPatentIds.length,
-                  " jointly assigned to this pair",
-                )}
+                {msg("maps.bridge.counts", {
+                  count: record.record.assignedPatentCount,
+                  joint: record.jointPatentIds.length,
+                })}
               </p>
               <div
                 style={{
@@ -254,14 +255,11 @@ function CompanyBridge(props: RelationshipViewProps) {
                 {record.record.affiliations.map((link) => (
                   <div key={link.assigneeId}>
                     <strong style={{ color: t.title, fontSize: "0.8rem" }}>
-                      {textRun(
-                        insights.assigneeById.get(link.assigneeId)?.name,
-                        " · ",
-                        link.patentIds.length,
-                        " (",
-                        Math.round(link.share * 100),
-                        "%)",
-                      )}
+                      {msg("maps.share", {
+                        name: insights.assigneeById.get(link.assigneeId)!.name,
+                        count: link.patentIds.length,
+                        share: Math.round(link.share * 100),
+                      })}
                     </strong>
                     <PatentEvidence {...props} ids={link.patentIds} />
                   </div>
@@ -274,7 +272,7 @@ function CompanyBridge(props: RelationshipViewProps) {
                 left={left.id}
                 right={right!.id}
               />{" "}
-              <span style={{ color: t.muted, fontSize: "0.78rem" }}>— open focused evidence lanes</span>
+              <span style={{ color: t.muted, fontSize: "0.78rem" }}>{msg("maps.bridge.openLanes")}</span>
             </section>
           )}
         </>
@@ -330,17 +328,13 @@ function AffiliationMatrix(props: RelationshipViewProps) {
   const selected = records.find(({ record }) => record.inventor.id === params.get("inventor"))?.record;
   const selectedLink = selected?.affiliations.find((link) => link.assigneeId === params.get("cell"));
   return (
-    <ViewPanel
-      title="Affiliation matrix"
-      theme={t}
-      description="Compare many inventors and companies without overlapping lines. Each cell shows the inventor’s distinct patents naming that assignee, or the share of all their assigned patents. Select a cell to inspect its evidence."
-    >
+    <ViewPanel title={msg("maps.view.matrix")} theme={t} description={msg("maps.matrix.description")}>
       <CompanyFilter {...props} selected={ids} />
       <div style={controlRow}>
         <label style={{ color: t.label, fontSize: "0.75rem", display: "grid", gap: 5 }}>
-          Find inventor
+          {msg("maps.matrix.find")}
           <input
-            aria-label="Find inventor in matrix"
+            aria-label={msg("maps.matrix.findLabel")}
             value={params.get("q") ?? ""}
             onChange={(event) => onParamsChange({ q: event.target.value || null, page: null }, true)}
             style={{
@@ -355,22 +349,22 @@ function AffiliationMatrix(props: RelationshipViewProps) {
         </label>
         <ViewSelect
           theme={t}
-          label="Cell values"
+          label={msg("maps.matrix.values")}
           value={percent ? "share" : "count"}
           onChange={(measure) => onParamsChange({ measure })}
         >
-          <option value="count">Patent count</option>
-          <option value="share">Share of assigned patents</option>
+          <option value="count">{msg("maps.matrix.values.count")}</option>
+          <option value="share">{msg("maps.matrix.values.share")}</option>
         </ViewSelect>
         <ViewSelect
           theme={t}
-          label="Order inventors"
+          label={msg("maps.matrix.order")}
           value={sort}
           onChange={(value) => onParamsChange({ sort: value, page: null })}
         >
-          <option value="connections">Most patents in selected companies</option>
-          <option value="name">Inventor name</option>
-          <option value="assignee">Primary assignee</option>
+          <option value="connections">{msg("maps.matrix.order.connections")}</option>
+          <option value="name">{msg("maps.matrix.order.name")}</option>
+          <option value="assignee">{msg("maps.matrix.order.assignee")}</option>
         </ViewSelect>
         <label
           style={{ color: t.body, fontSize: "0.76rem", minHeight: 44, display: "flex", alignItems: "center", gap: 6 }}
@@ -380,40 +374,36 @@ function AffiliationMatrix(props: RelationshipViewProps) {
             checked={params.get("singles") === "1"}
             onChange={(event) => onParamsChange({ singles: event.target.checked ? "1" : null, page: null })}
           />
-          Include single-assignee inventors
+          {msg("maps.includeSingle")}
         </label>
       </div>
       <p role="status" style={{ color: t.body, fontSize: "0.78rem" }}>
-        {textRun(
-          records.length,
-          " inventor records · ",
-          companies.length,
-          " assignees",
-          records.length > 0
-            ? ` · Rows ${page * 25 + 1}–${Math.min(records.length, (page + 1) * 25)}`
-            : " · Choose assignees or adjust the filters.",
-        )}
+        {records.length > 0
+          ? msg("maps.matrix.status", {
+              records: records.length,
+              companies: companies.length,
+              from: page * 25 + 1,
+              to: Math.min(records.length, (page + 1) * 25),
+            })
+          : msg("maps.matrix.statusNone", { records: records.length, companies: companies.length })}
       </p>
       {companies.length > 0 && (
         <div
           tabIndex={0}
           role="region"
-          aria-label="Affiliation matrix table, scroll horizontally"
+          aria-label={msg("maps.matrix.table")}
           style={{ overflowX: "auto", maxWidth: "100%" }}
         >
           <table
             style={{ borderCollapse: "separate", borderSpacing: 3, width: "100%", fontSize: "0.76rem", color: t.body }}
           >
             <caption style={{ textAlign: "left", padding: "8px 0", color: t.muted }}>
-              {textRun(
-                percent ? "Share of each inventor’s assigned patents" : "Distinct patents by inventor and assignee",
-                " · Stronger shading indicates a larger value",
-              )}
+              {percent ? msg("maps.matrix.captionShare") : msg("maps.matrix.captionCount")}
             </caption>
             <thead>
               <tr>
                 <th scope="col" style={{ minWidth: 175, textAlign: "left" }}>
-                  Inventor
+                  {msg("maps.label.inventor")}
                 </th>
                 {companies.map((company) => (
                   <th
@@ -440,7 +430,11 @@ function AffiliationMatrix(props: RelationshipViewProps) {
                         {link ? (
                           <button
                             type="button"
-                            aria-label={`${record.inventor.name}, ${company.name}: ${value}${percent ? "% of assigned patents" : " patents"}`}
+                            aria-label={msg(percent ? "maps.matrix.cellShare" : "maps.matrix.cellCount", {
+                              inventor: record.inventor.name,
+                              company: company.name,
+                              value,
+                            })}
                             onClick={() => onParamsChange({ inventor: record.inventor.id, cell: company.id })}
                             style={{
                               position: "relative",
@@ -465,7 +459,7 @@ function AffiliationMatrix(props: RelationshipViewProps) {
                             <span style={{ position: "relative" }}>{textRun(value, percent ? "%" : "")}</span>
                           </button>
                         ) : (
-                          <span aria-label="No recorded patents">—</span>
+                          <span aria-label={msg("maps.matrix.none")}>—</span>
                         )}
                       </td>
                     );
@@ -484,7 +478,7 @@ function AffiliationMatrix(props: RelationshipViewProps) {
             disabled={page === 0}
             onClick={() => onParamsChange({ page: String(page - 1) })}
           >
-            Previous rows
+            {msg("maps.matrix.previous")}
           </button>
           <button
             type="button"
@@ -492,25 +486,22 @@ function AffiliationMatrix(props: RelationshipViewProps) {
             disabled={page === pages - 1}
             onClick={() => onParamsChange({ page: String(page + 1) })}
           >
-            Next rows
+            {msg("maps.matrix.next")}
           </button>
         </div>
       )}
       {selected && selectedLink && (
-        <section aria-label="Matrix cell evidence" style={{ marginTop: 16 }}>
+        <section aria-label={msg("maps.matrix.evidence")} style={{ marginTop: 16 }}>
           <h3 style={{ fontSize: "0.9rem", color: t.title }}>
             <InventorLink inventor={selected.inventor} theme={t} />
             <span>{textRun(" · ", insights.assigneeById.get(selectedLink.assigneeId)?.name)}</span>
           </h3>
           <p style={{ color: t.body, fontSize: "0.78rem" }}>
-            {textRun(
-              selectedLink.patentIds.length,
-              " of ",
-              selected.assignedPatentCount,
-              " assigned patents (",
-              Math.round(selectedLink.share * 100),
-              "%)",
-            )}
+            {msg("maps.matrix.selected", {
+              count: selectedLink.patentIds.length,
+              total: selected.assignedPatentCount,
+              share: Math.round(selectedLink.share * 100),
+            })}
           </p>
           <PatentEvidence {...props} ids={selectedLink.patentIds} />
         </section>
@@ -544,15 +535,11 @@ function CompanyChords(props: RelationshipViewProps) {
   );
   const color = (id: string) => t.chartSeries[ids.indexOf(id) % t.chartSeries.length];
   return (
-    <ViewPanel
-      title="Company chords"
-      theme={t}
-      description="See which assignees share inventor records. Ribbon width represents the number of distinct inventors with patents attributed to both companies. These links are undirected and do not indicate contracts, employment, or technology transfer."
-    >
+    <ViewPanel title={msg("maps.view.chords")} theme={t} description={msg("maps.chords.description")}>
       <CompanyFilter {...props} selected={ids} />
       <div style={controlRow}>
         <ViewSelect
-          label="Minimum shared inventors"
+          label={msg("maps.chords.minimum")}
           theme={t}
           value={String(minimum)}
           onChange={(value) => onParamsChange({ minimum: value })}
@@ -565,10 +552,10 @@ function CompanyChords(props: RelationshipViewProps) {
         </ViewSelect>
       </div>
       <p role="status" style={{ color: t.body, fontSize: "0.78rem" }}>
-        {textRun(pairs.length, " company pairs match the filter.")}
+        {msg("maps.chords.status", { count: pairs.length })}
       </p>
       {pairs.length > 0 && (
-        <ChartFrame label="Shared inventor chords" height={630}>
+        <ChartFrame label={msg("maps.chords.chart")} height={630}>
           {layout.ribbons.map((ribbon) => (
             <g
               key={`${ribbon.left}/${ribbon.right}`}
@@ -576,7 +563,11 @@ function CompanyChords(props: RelationshipViewProps) {
               onMouseLeave={() => setHover(null)}
             >
               <ChartButton
-                label={`${name(ribbon.left)} and ${name(ribbon.right)}: ${ribbon.inventorIds.length} shared inventors`}
+                label={msg("maps.chords.ribbon", {
+                  left: name(ribbon.left),
+                  right: name(ribbon.right),
+                  count: ribbon.inventorIds.length,
+                })}
                 onClick={() => onParamsChange({ left: ribbon.left, right: ribbon.right })}
               >
                 <path
@@ -606,7 +597,7 @@ function CompanyChords(props: RelationshipViewProps) {
                 onBlur={() => setHover(null)}
               >
                 <ChartButton
-                  label={`${name(sector.id)}: ${sector.count} pair incidences. Isolate company`}
+                  label={msg("maps.chords.sector", { company: name(sector.id), count: sector.count })}
                   onClick={() => setIsolated(isolated === sector.id ? null : sector.id)}
                 >
                   <path d={sector.path} fill="none" stroke={color(sector.id)} strokeWidth={12} />
@@ -630,19 +621,16 @@ function CompanyChords(props: RelationshipViewProps) {
             ))}
         </ChartFrame>
       )}
-      <p style={{ color: t.muted, fontSize: "0.74rem" }}>
-        Arc sizes sum pair incidences: an inventor connected to three selected companies contributes to three pairs. The
-        table provides exact counts and works without using the chart.
-      </p>
+      <p style={{ color: t.muted, fontSize: "0.74rem" }}>{msg("maps.chords.note")}</p>
       <div style={{ overflowX: "auto" }}>
         <table
           style={{ width: "100%", color: t.body, fontSize: "0.78rem", textAlign: "left", borderCollapse: "collapse" }}
         >
-          <caption style={{ textAlign: "left", color: t.label, padding: 8 }}>Shared inventors by company pair</caption>
+          <caption style={{ textAlign: "left", color: t.label, padding: 8 }}>{msg("maps.chords.caption")}</caption>
           <thead>
             <tr>
-              <th scope="col">Company pair</th>
-              <th scope="col">Inventors</th>
+              <th scope="col">{msg("maps.chords.pair")}</th>
+              <th scope="col">{msg("maps.chords.inventors")}</th>
             </tr>
           </thead>
           <tbody>
@@ -670,13 +658,11 @@ function CompanyChords(props: RelationshipViewProps) {
         </table>
       </div>
       {selected && (
-        <section aria-label="Chord evidence">
+        <section aria-label={msg("maps.chords.evidence")}>
           <h3 style={{ color: t.title, fontSize: "0.9rem" }}>
             {textRun(name(selected.left), " ↔ ", name(selected.right))}
           </h3>
-          <p style={{ color: t.body, fontSize: "0.78rem" }}>
-            Each inventor below has a recorded patent connection to both assignees.
-          </p>
+          <p style={{ color: t.body, fontSize: "0.78rem" }}>{msg("maps.chords.evidenceNote")}</p>
           <ul style={{ color: t.body, fontSize: "0.8rem", lineHeight: 2 }}>
             {selected.inventorIds.map((id) => (
               <li key={id}>
@@ -691,7 +677,7 @@ function CompanyChords(props: RelationshipViewProps) {
             ))}
           </ul>
           <button type="button" style={viewButton(t)} onClick={() => onParamsChange({ view: "bridge", page: null })}>
-            Compare this pair in Company bridge
+            {msg("maps.chords.compare")}
           </button>
         </section>
       )}

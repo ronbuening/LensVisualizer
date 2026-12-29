@@ -544,8 +544,16 @@ const LENS_DATA = {
       source:
         "KR 10-1918210 B1, Example 3, Table 7, surfaces 27–28. The 0.5 mm gap to the image is the sum of the patent's printed D4 and D5, which is the same at every focus state.",
       indexReference: "d",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes the rear optical device as a low-pass filter, an infrared-cut filter or a cover glass.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
   groups: [
     {
       text: "G13 (FIXED)",

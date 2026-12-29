@@ -77,19 +77,19 @@ The earlier analysis identified L4 as BaSF51. The corrected identification is SF
 
 ### L5 — Plano-Convex Positive, Rear Member of Component III
 
-Patent constants: $n_e = 1.79227$, $\nu_e = 47.15$. Glass: LaF21 / N-LAF21-class lanthanum flint, not exact in the current public Schott catalog. Standalone focal length: $+49.77$ at patent scale, $+26.13$ mm after scaling.
+Patent constants: $n_e = 1.79227$, $\nu_e = 47.15$. Glass: Schott LaFN21 equivalent, a discontinued lanthanum flint; production supplier unspecified. Standalone focal length: $+49.77$ at patent scale, $+26.13$ mm after scaling.
 
 L5 is the positive member of the rear cemented doublet. It has a flat front cemented surface and a convex rear surface $r_9 = -39.43$, paired with $r_3$ in the front doublet. L4 and L5 together are nearly afocal at patent scale, so the pair contributes correction more than net power.
 
-The prior identification as LaF25 was not supported by the tabulated values. The closest Schott-family interpretation is a LaF21 / N-LAF21-class lanthanum flint, but current public N-LAF21 data are slightly lower in index and slightly higher in Abbe number than the patent pair. The data file therefore marks this glass as unmatched while preserving the patent constants.
+The catalog curve of the discontinued Schott LaFN21 gives $n_e = 1.79226$, $\nu_e = 47.23$, against the patent's $1.79227 / 47.15$. The current N-LAF21 is lower in index at $1.79195$. Sumita K-LaSFn16 fits the pair as closely as LaFN21, and the patent names no supplier, so LaFN21 is a catalog equivalent and the maker of the glass is not established.
 
 ### L6 — Plano-Convex Positive, Component IV
 
-Patent constants: $n_e = 1.79227$, $\nu_e = 47.15$. Glass: LaF21 / N-LAF21-class lanthanum flint, not exact in the current public Schott catalog. Standalone focal length: $+103.66$ at patent scale, $+54.42$ mm after scaling.
+Patent constants: $n_e = 1.79227$, $\nu_e = 47.15$. Glass: Schott LaFN21 equivalent, a discontinued lanthanum flint; production supplier unspecified. Standalone focal length: $+103.66$ at patent scale, $+54.42$ mm after scaling.
 
 L6 is the rear positive singlet. In Example 8 it has a planar object-facing surface $r_{10}$ and a convex image-facing surface $r_{11} = -82.13$. This is the preferred FIG. 2 form in the patent because it adds a third planar optical surface while preserving the matched-radius outer pair $r_1 / r_{11}$.
 
-L6 strongly influences the final convergence, field curvature, and back focal distance. Sharing the same high-index lanthanum-flint-class glass as L5 also simplifies the glass palette in the rear half of the lens.
+L6 strongly influences the final convergence, field curvature, and back focal distance. Sharing the same high-index lanthanum flint as L5 also simplifies the glass palette in the rear half of the lens.
 
 ## Glass Identification and Selection
 
@@ -101,10 +101,10 @@ The corrected glass table is:
 | L2 | 1.67133 | 41.64 | ZBaF17/BaSF6 class; J-BASF6 e-line spectral proxy | Compatible curve; supplier unspecified |
 | L3 | 1.79190 | 25.55 | SF11 | Exact e-line catalog-curve match |
 | L4 | 1.65222 | 33.60 | SF2 | Exact e-line catalog-curve match |
-| L5 | 1.79227 | 47.15 | LaF21 / N-LAF21-class lanthanum flint | Close class match, not exact |
-| L6 | 1.79227 | 47.15 | LaF21 / N-LAF21-class lanthanum flint | Close class match, not exact |
+| L5 | 1.79227 | 47.15 | LaFN21 | Compatible e-line curve; supplier unspecified |
+| L6 | 1.79227 | 47.15 | LaFN21 | Compatible e-line curve; supplier unspecified |
 
-The critical re-review finding is that the original analysis treated e-line glass constants as d-line constants. That produced a cascade of wrong glass names. With the e-line convention corrected, the design is less mysterious: L1, L3, and L4 are ordinary Schott flints; L2 is a barium-flint-class glass with catalog equivalents; and L5/L6 are high-index lanthanum-flint-class elements whose exact patent constants are close to, but not identical with, current N-LAF21 data.
+The critical re-review finding is that the original analysis treated e-line glass constants as d-line constants. That produced a cascade of wrong glass names. With the e-line convention corrected, the design is less mysterious: L1, L3, and L4 are ordinary Schott flints; L2 is a barium-flint-class glass with catalog equivalents; and L5/L6 are high-index lanthanum flints whose patent constants match the discontinued Schott LaFN21 to 0.00001 in index and 0.08 in Abbe number.
 
 ## Focus Mechanism
 
@@ -162,5 +162,5 @@ The `.data.ts` file follows the patent table for the last surface-to-image dista
 - US Patent 4,123,144, “Four-Member Gauss Objective,” Walter Mandler, Garry Edwards, and Erich Wagner; granted October 31, 1978.
 - Leica Camera AG, “LEICA SUMMICRON-R 50 mm f/2” technical data sheet.
 - Leica Wiki / L-Camera Forum Wiki, “50mm f/2 Summicron-R II.”
-- Schott optical glass data for SF10, SF11, SF2, and N-LAF21-class lanthanum flint comparison.
+- Schott optical glass data for SF10, SF11, SF2, and the lanthanum flints LaFN21 and N-LAF21.
 - CDGM optical glass data for ZBaF17 barium-flint-class comparison.

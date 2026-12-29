@@ -45,11 +45,11 @@ No catalog match establishes a defensible historical vendor identity for this co
 
 ### L3 — Negative Meniscus
 
-nd = 1.69680, νd = 56.47. Glass: H-LaK12 coefficient proxy (supplier unspecified; patent 697565). f = −28.542051 mm.
+nd = 1.69680, νd = 56.47. Glass: LAK31 coefficient proxy (SCHOTT catalog row; supplier unspecified). f = −28.542051 mm.
 
 L3 is the first element of the translating rear group `Gr`. Its negative standalone power precedes the positive and negative elements that follow before the stop. Because L3 moves rigidly with the rest of `Gr`, its axial relationship to every later rear-group element is unchanged during focus.
 
-H-LaK12 is used only as a compatible dispersion proxy for the 697565 coordinate. It does not establish the patent supplier, and no line-index or anomalous-partial-dispersion data are available from the patent for this glass.
+The discontinued SCHOTT glass LAK31 (1.69673 / 56.42) is used only as a compatible dispersion proxy for the 1.69680 / 56.47 coordinate. It does not establish the patent supplier, and no line-index or anomalous-partial-dispersion data are available from the patent for this glass.
 
 ### L4 — Plano-Convex Positive
 
@@ -117,7 +117,7 @@ The patent supplies nd and νd only. It does not identify glass manufacturers an
 |---|---:|---:|---|---|
 | BSC7 (Hoya) | 1.51680 | 64.20 | L1 | Exact coordinate equivalent; patent vendor unresolved |
 | PCD4 coefficient proxy | 1.61800 | 63.45 | L2, L8 | Compatible curve; patent supplier unresolved |
-| H-LaK12 coefficient proxy | 1.69680 | 56.47 | L3 | Compatible curve; patent supplier unresolved |
+| LAK31 coefficient proxy | 1.69680 | 56.47 | L3 | Near-exact curve; Δn = −0.00007, Δν = −0.05; patent supplier unresolved |
 | 683315 | 1.68300 | 31.52 | L4 | Coordinate class; vendor unresolved |
 | NBFD11 coefficient proxy | 1.78560 | 42.81 | L5 | Compatible curve; Δn = +0.00030, Δν = +1.12; patent supplier unresolved |
 | S-LAH60 coefficient proxy | 1.83400 | 37.05 | L6, L9 | Near-exact curve; patent supplier unresolved |

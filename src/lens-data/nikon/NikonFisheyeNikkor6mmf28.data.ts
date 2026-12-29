@@ -146,7 +146,7 @@ const LENS_DATA = {
       nd: 1.64831,
       vd: 33.8,
       focalLengthMm: 172.1,
-      glass: "J-SF2 (catalog-compatible spectral proxy; production supplier unresolved)",
+      glass: "SF12 (SUMITA; catalog-compatible spectral proxy; production supplier unresolved)",
       role: "Weak positive lead element of the rearward relay group.",
     },
     {
@@ -249,6 +249,10 @@ const LENS_DATA = {
     { label: "22", R: 35.0, d: 3.5, sd: 8.0, medium: 12 },
     { label: "23", R: -25.763, sd: 8.0 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 37.657 mm air gap after surface 23 ends within 0.001 mm of paraxial focus.",
+  },
 
   focus: {
     closeFocusM: 0.401,

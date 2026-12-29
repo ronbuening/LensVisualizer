@@ -50,3 +50,10 @@ needed for this lens.
 - These are inferred numeric cuts, with no source-depth bypass. Every full-focus/field guard passes, with 0 untraced fields; .01 mm shallower depths 3.49/3.15 fail. Both lands exceed.1 mm and stay in front of the unchanged midpoint iris. S2/S4 continuous caps grow to 12.4 mm, and S8’s drawn outer rim returns to 10.1 mm; the guard was recomputed after those openings. Other faces retain their source-like continuous outlines; no extra cement-interface land.
 - All seven existing coefficient curves remain unchanged qualified proxies. In particular, SF2 is nonidentical to L4 (source 1.6483/33.8; native 1.64769/33.85), not an exact melt. Public inventory now reports the actual BACD4/SK9/SF2/S-TIH13/LAF2 curves and native coordinates. Source partial dispersion is unestablished; no anomaly or line-index override is invented.
 - Focused surface/image-circle/aperture/field checks pass; centered FX field≥99%. Nine actual SVG states have zero automatic trim. Catalog/resolver consistency passes7/7. Source R/d, all nd/νd pairs, APD flags, stop placement and inferred unit-focus schedule remain unchanged.
+
+## 2026-12-24 — L4 glass label
+
+- Printed pair: 1.6483 / 33.8 (d line). New label row: SF12 (SUMITA), 1.64831 / 33.77, Δnd +0.00001, Δνd −0.03.
+- The previous label's row, SF2 (SCHOTT), missed by Δnd −0.00061, Δνd +0.05. PgF is practically the same (0.5886 to 0.5887).
+- Axial colour at infinity: the g-line focus moves by +0.005 mm, C and F by 0.003 mm at most.
+- Figure 2 (PDF p. 4) draws one spherical-aberration curve and the sine condition, with no second wavelength, so the patent gives no colour check. The production supplier stays open.

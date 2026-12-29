@@ -50,6 +50,22 @@ proprietary glass lives in [proprietary-glass-backfill.md](proprietary-glass-bac
   patent PgF 0.5962 against 0.5989) differ from their labels by more than 0.001. Also to check on the Tamron: L21
   stores nd 1.6968 where the patent's surface 36 prints 1.6980.
 
+- **Leaded flints of older lenses traced on lead-free curves (2026-12).** Many labels on pre-1991 lenses name a modern
+  lead-free flint (S-TIH, S-TIM, E-FD, J-SF, N-SF) that matches the printed pair. The leaded glass of the same type has
+  the same nd and νd but a P_g,F about 0.003 to 0.006 lower, so the violet focus is off while the residuals look exact.
+  A numeric screen finds about 390 elements in 230 files. About 310 have a leaded row at the same coordinates in the
+  catalog already; the rest need one (FD11, PBH13, F8, SF18, PBL25, SF7, FEL2). Evidence for the leaded rows: US
+  5,751,485 (Tables 4 to 11) prints n(G) for several Nikon glasses, and SF12, PBM28, LAFN7 and SF6 reproduce it to
+  0.0001 where the lead-free rows miss by up to 0.0002; on the Zuiko 50mm f/1.4, SF4 and LAH53 together brought g − d
+  from 0.022 to 0.006 mm rms of the patent figure. Relabel all flints of a lens together and compare with the plot:
+  one wrong curve can hide another. `Nikon85f14AIS` L3a and L3b fit Fig. 2 as well with SF56A and SF4 as with the
+  present pair, but not with SF56A alone. `NikonFisheyeNikkor6mmf56` L4 and L6 are not settled
+  by Fig. 2 (g-line lateral colour): the present rows are closer up to about 40° half-field, SF56A from 50° outward,
+  and neither follows the curve beyond about 60°.
+
+- **E-line elements still `Unmatched` beside an exact row (2026-12).** `RodenstockGrandagonN65mmf45` L4 (FEL3),
+  `LeicaSummicronC40mmf2` L5 (LAFL23) and `SchneiderSuperSymmarXL110mmf56` L1 (N-KF9).
+
 ## Closed families — do not re-audit
 
 Engine and reporting decisions:
@@ -71,6 +87,16 @@ Relabeled to catalog equivalents (production supplier unspecified unless the pat
 - Single-lens relabels (2026-07 to 2026-08): Laowa 15 L7b → N-LASF44; Canon RF 20 G4 → N-LAK33B; Laowa 58 L4 → TAC8; Laowa 24 Probe L1/L25 → TAFD5F; Serenar 28 L3, Zeiss Tessar 50, Olympus 85-250 F8-class → E-F8; Serenar SK18 → K-SK18; Canon EF 11-24 E2/E3 → S-BAL42 / M-TAFD305; Sony FE 24-70 GM II `770494` → MC-TAF101-100; Olympus Macro 90 `744447` → S-LAM2; Canon EF-M 32 L5 → FCD515; Panasonic S Pro 50 L1 → E-FDS1; Sigma APO Macro 180 L11 → N-BK7; Panasonic S PRO 16-35 L12 → K-LaSFn23.
 - Canon RF 50mm `666356` uses CDGM H-ZBaF4 as the baseline curve with the patent `dPgF` authoritative at g; Fujifilm GF 20-35 carries patent `dPgF` on all 14 rows (2026-08).
 - Vendor rows added 2026-07 to 2026-08 from first-party sources (Hikari J-*, HOYA legacy/obsolete, OHARA L-LAH* and discontinued AGF rows, SUMITA discontinued-inclusive, CDGM, Schott K10 / P-LASF47) live in `src/optics/chromatic/glassCatalogEntries/`; check there before re-transcribing.
+
+Numeric fits rejected for older lenses (2026-12):
+
+- 1.621 / 36.2 is not Schott FN11: FN11 is a lead-free titanium flint (P_g,F 0.589), and a leaded flint of that Abbe
+  number sits near 0.583.
+- 1.6209 to 1.6210 / 60.2 to 60.4 is not Schott SK51. A Jena data sheet gives SK16 as 1.6209 / 60.2, and SK51's P_g,F is
+  0.004 higher.
+- 1.6935 / 53.4 to 53.5 (LaK13) keeps its present labels: the period rows disagree on P_g,F (Hoya LAC13 0.546, Ohara
+  LAL13 0.547, Sumita LAK13 0.5505, Schott LAKN13 0.551) and no patent plot separates them. The same holds for 1.717 / 48.1 (LaF3).
+- 1.52 / 70.1 (Nikon) and 1.611 / 58.8 (Kodak) fit only modern moulding glasses, K-PMK30 and K-PSK200.
 
 Explicitly unmatched after source review (a new source is needed, not another catalog pass):
 

@@ -1,7 +1,10 @@
 /**
  * Error reporting utilities — builds pre-filled GitHub issue URLs
  * so users can report bugs with full context in one click.
+ * The issues are in English in every language of the site.
  */
+
+import type { LocaleId } from "../i18n/locales.js";
 
 export const REPO_URL: string = "https://github.com/ronbuening/LensVisualizer";
 
@@ -59,5 +62,34 @@ export function buildIssueURL(error: Error, context: IssueContext = {}): string 
     body = body.slice(0, MAX_BODY_LENGTH - 80) + "\n\n_(truncated — paste full stack trace from browser console)_";
   }
 
+  return newIssueURL(title, body);
+}
+
+/**
+ * Build a GitHub "New Issue" URL for a mistake in a translation.
+ *
+ * @param locale - the translation's language
+ * @param page - address of the page with the mistake; without it the reader fills it in
+ * @returns full URL to open a new GitHub issue
+ */
+export function translationIssueURL(locale: LocaleId, page?: URL | Location): string {
+  const language = new Intl.DisplayNames("en", { type: "language" }).of(locale);
+  return newIssueURL(
+    `[Translation] ${language}${page ? `: ${page.pathname}` : ""}`,
+    [
+      `- **Language:** ${language}`,
+      `- **Page:** ${page?.href ?? ""}`,
+      "",
+      "## What is wrong",
+      "",
+      "",
+      "## Better wording",
+      "",
+      "",
+    ].join("\n"),
+  );
+}
+
+function newIssueURL(title: string, body: string): string {
   return `${REPO_URL}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
 }
