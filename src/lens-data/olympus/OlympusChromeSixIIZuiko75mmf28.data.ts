@@ -118,6 +118,11 @@ const LENS_DATA = {
     { label: "9", R: -42.0375, d: 56.752, sd: 12.6 },
   ],
 
+  sensorStack: {
+    source: "none",
+    note: "This fixed lens forms its image on film. The prescription has no sensor stack. The patent prints no back focus, so the final air gap is the calculated paraxial distance.",
+    comparisonAir: true,
+  },
   focus: {
     closeFocusM: 1e15,
     description:
