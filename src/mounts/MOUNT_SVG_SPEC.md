@@ -97,7 +97,7 @@ outward to whole mm. Coordinates are rounded to 3 decimals; layers emit in the f
    line up for insertion. The turn between insertion and lock lives only in `lockGeometry`.
 4. Define the `mvp.profileModel` (base + variants) and set `selectedMvpProfileId`.
 5. Add `sourceRefs` (with archived snapshots) and `openQuestions` for any photo-scaled/unknown values.
-6. Register the spec in [`index.ts`](./index.ts).
+6. Register the spec in [`index.ts`](./index.ts): one line in `LOADERS`, keyed by the file's `mountId`.
 7. Run `npm run typecheck` and `npm run test` (the cross-mount suite validates every spec), then
    `npm run generate:mount-svgs` and `npm run reports:diff` to preview
    `agent_docs/generated/lens-mount-svg-specifications.md` and the per-view SVGs. Do not commit them: `main` refreshes

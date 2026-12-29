@@ -169,6 +169,11 @@ const LENS_DATA = {
     { label: "10", R: 45.76, d: 3.52, sd: 13.4, medium: 6 },
     { label: "11", R: -73.64, d: 57.96, sd: 13.4 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane. The printed plane is retained with a paraxial offset of 0.150 mm at its largest.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 2.5,

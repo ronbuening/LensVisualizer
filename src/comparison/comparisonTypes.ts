@@ -21,5 +21,6 @@ export type ComparisonAction =
   | { type: "SET_SHARED_ZOOM_T"; value: number; focusT?: number }
   | { type: "SET_SHARED_SHIFT_MM"; value: number }
   | { type: "SET_SHARED_TILT_DEG"; value: number }
-  | { type: "ENTER_COMPARE"; catalogKeys?: string[] }
+  /* `partnerKey` is the lens suggested for pane B, used while the reader has not chosen one. */
+  | { type: "ENTER_COMPARE"; catalogKeys?: string[]; partnerKey?: string | null }
   | { type: "EXIT_COMPARE"; focusA?: number; stopdownA?: number; shiftA?: number; tiltA?: number };

@@ -19,6 +19,7 @@ import {
 import type { SensorStackRequest } from "../../../../src/optics/sensorStack.js";
 import { paraxialTrace } from "../../../../src/optics/optics.js";
 import { computeMtf } from "../../../../src/optics/analysis/mtf/mtf.js";
+import { collectMtfSpectralBlockers } from "../../../../src/optics/analysis/mtf/mtfSupport.js";
 import { assessMtfDataLimitations } from "../../../../src/optics/analysis/mtf/mtfDataLimitations.js";
 import { mtfInputs } from "../testLensFixtures.js";
 import type { LensDataV2Input, TeleconverterDataV2Input } from "../../../../src/types/lensDataV2.js";
@@ -94,6 +95,28 @@ function paraxialDefocus(L: RuntimeLens): number {
 }
 
 describe("simulateSensorStack", () => {
+  it("checks a corrected final spacing against the source before placing glass", () => {
+    const source = lensFile({
+      source: {
+        errata: [
+          {
+            status: "corrected",
+            surface: "2",
+            field: "d",
+            printed: 85,
+            applied: 86,
+            evidence: ["source-summary", "claims"],
+            note: "Synthetic correction.",
+          },
+        ],
+      },
+    });
+    const result = simulate(source, [PLATE]);
+    expect(buildLens(result.lens).source.source.errata).toEqual(source.source?.errata);
+    const wrong = lensFile({ source: source.source, gaps: { "2": { values: [[84, 100]] } } });
+    expect(() => buildLens(simulate(wrong, [PLATE]).lens)).toThrow(/applied value/);
+  });
+
   it("keeps the physical image plane and every upstream vertex, and reports the focus shift", () => {
     const source = lensFile();
     const S = buildLens(source);
@@ -143,6 +166,16 @@ describe("simulateSensorStack", () => {
     expect(result.simulation.focusShiftMm).toBeCloseTo(0, 12);
   });
 
+  it("traces a change in partial dispersion even when the plates otherwise match", () => {
+    const layer = { ...PLATE, glass: undefined, vd: 70 };
+    const { role, ...plate } = layer;
+    const source = platedFile({ rearPlates: [{ ...plate, identity: camera(role) }] });
+    const result = simulate(source, [{ ...layer, dPgF: 0.002 }]);
+    expect(result.identical).toBe(false);
+    expect(collectMtfSpectralBlockers(prepareRuntimeState(buildLens(source), 0, 0))).toHaveLength(1);
+    expect(collectMtfSpectralBlockers(prepareRuntimeState(buildLens(result.lens), 0, 0))).toEqual([]);
+  });
+
   it("never changes its input", () => {
     const source = platedFile();
     const before = structuredClone(source);
@@ -168,6 +201,31 @@ describe("simulateSensorStack", () => {
     expect(lens.rearPlates).toHaveLength(2);
     expect(lens.gaps[0].values).toEqual([[62, 76]]);
     expect(imageZ(buildLens(lens))).toBeCloseTo(imageZ(buildLens(file)), 10);
+  });
+
+  it("keeps a film lens's protective window and adds optional sensor glass only behind it", () => {
+    const film = lensFile({
+      sensorStack: { source: "none", comparisonAir: true, note: "Synthetic film plane" },
+      rearPlates: [
+        {
+          thicknessMm: 1.3,
+          nd: 1.5168,
+          vd: 64.1,
+          gapAfterMm: 20,
+          identity: { role: "protectiveWindow", owner: "lens", basis: "stated", evidence: "Synthetic" },
+        },
+      ],
+    });
+    expect(sensorStackEligibility(film)).toEqual({ ok: false, reason: "no-sensor" });
+    const result = simulateSensorStack(film, { ...request([PLATE]), mountId: null, glassOnly: true });
+    if (!result.ok) throw new Error(result.reason);
+    expect(result.simulation.sourceGlassMm).toBe(0);
+    expect(result.lens.rearPlates).toMatchObject([
+      { thicknessMm: 1.3, gapAfterMm: 17, identity: { owner: "lens" } },
+      { thicknessMm: 2, gapAfterMm: 1, identity: { owner: "camera" } },
+    ]);
+    expect(imageZ(buildLens(result.lens))).toBeCloseTo(imageZ(buildLens(film)), 10);
+    expect(film.rearPlates?.[0].gapAfterMm).toBe(20);
   });
 
   it("reads a gap that already counts glass as air by its optical length, whatever the image plane asked for", () => {

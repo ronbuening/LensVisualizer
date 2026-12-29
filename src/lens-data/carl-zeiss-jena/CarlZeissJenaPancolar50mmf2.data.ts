@@ -155,6 +155,11 @@ const LENS_DATA = {
     { label: "9", R: 113.65, d: 4.75, sd: 13.5, medium: 6 },
     { label: "10", R: -48.0, sd: 15.0 }, // BFD to image plane
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: { closeFocusM: 0.551, description: "Unit focusing — entire lens translates forward via helicoid." },

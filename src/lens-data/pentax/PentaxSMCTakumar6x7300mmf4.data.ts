@@ -199,6 +199,11 @@ const LENS_DATA = {
       "sd": 17.25
     }
   ],
+  "sensorStack": {
+    "source": "none",
+    "note": "The source describes a film system with no sensor glass at the image plane.",
+    "comparisonAir": true,
+  },
   "focus": {
     "closeFocusM": 1000000000000000.0,
     "description": "The patent names no focusing group or motion and prints the infinity state only, with its back focus of 40.16 at f = 100 (120.48 mm here), so the lens is modeled at infinity with no focus movement. Pentax's retail minimum focus of 5.0 m is not modeled."

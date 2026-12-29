@@ -703,6 +703,34 @@ export const SUMITA_GLASS_ENTRIES: readonly GlassEntry[] = [
     source:
       "SUMITA Zemax all-glass catalog 2025-11-07 including discontinued glasses; vendor formula-1 polynomial for discontinued LAKN12.",
   },
+  /* LAK13, LAKN10 and LAFN5: named glasses of the published Petri 55mm f/1.4 and f/1.8 tables (2026-12-22). */
+  {
+    name: "LAK13",
+    vendor: "Sumita",
+    polynomial: [2.810646, -0.01021121, 0.02047301, 0.00009789719, 0.00003378933, -0.000001189396],
+    nd: 1.6935,
+    vd: 53.4,
+    source:
+      "SUMITA Zemax all-glass catalog 2025-11-07 including discontinued glasses; vendor formula-1 polynomial for discontinued LAK13.",
+  },
+  {
+    name: "LAKN10",
+    vendor: "Sumita",
+    polynomial: [2.803354, -0.01028371, 0.02081166, 0.000276256, 0.00001977524, -2.812719e-7],
+    nd: 1.692,
+    vd: 50.6,
+    source:
+      "SUMITA Zemax all-glass catalog 2025-11-07 including discontinued glasses; vendor formula-1 polynomial for discontinued LAKN10.",
+  },
+  {
+    name: "LAFN5",
+    vendor: "Sumita",
+    polynomial: [2.969811, -0.01175684, 0.02417393, 0.0001614299, 0.00004120878, -0.000001223121],
+    nd: 1.743,
+    vd: 49.2,
+    source:
+      "SUMITA Zemax all-glass catalog 2025-11-07 including discontinued glasses; vendor formula-1 polynomial for discontinued LAFN5.",
+  },
   {
     // SUMITA publishes this molding-state row as K-PG395(M); the hyphenated
     // suffix keeps the vendor variant directly tokenizable.

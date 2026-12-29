@@ -232,6 +232,11 @@ const LENS_DATA = {
     ],
     apertureModel: "fixed-iris",
   },
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 0.35,

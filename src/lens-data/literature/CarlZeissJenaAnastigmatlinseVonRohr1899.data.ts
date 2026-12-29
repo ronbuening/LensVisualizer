@@ -104,6 +104,11 @@ const LENS_DATA = {
     { label: "4", R: -7.4, d: 1.3, sd: 4.8, medium: 4 },
     { label: "5", R: -15.4, d: 112.193, sd: 4.8 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This historical prescription specifies no digital camera or sensor glass at the image plane.",
+    comparisonAir: true,
+  },
   focus: {
     closeFocusM: 1e15,
     description: "Infinity only; von Rohr computes the lens for a distant object.",

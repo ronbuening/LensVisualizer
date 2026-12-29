@@ -360,6 +360,10 @@ const LENS_DATA = {
     apertureModel: "fixed-iris",
     step: 0.004,
   },
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source describes filter FL without a separate layer in the modeled table. The last gap represents the path to the image in air.",
+  },
 
   focus: {
     closeFocusM: 0.22,

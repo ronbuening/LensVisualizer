@@ -156,6 +156,7 @@ function CenteredComaTab({
 
         <ComaPreviewSection
           annular={annularPreview}
+          encircledEnergy={!L.isFoldedOptics && !annularPreview}
           result={comaPreviewResult}
           expanded={sections.preview}
           onToggle={() => toggleSection("preview")}

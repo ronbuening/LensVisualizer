@@ -116,6 +116,11 @@ const LENS_DATA = {
     { label: "5", R: -41.28, d: 2.85, sd: 17.5, medium: 4 },
     { label: "6", R: "flat", d: 39.82254, sd: 17.5 },
   ],
+  sensorStack: {
+    source: "none",
+    comparisonAir: true,
+    note: "This projection lens has no sensor glass. The model gives 39.823 mm of air after surface 6 at infinity focus.",
+  },
   focus: {
     closeFocusM: 1e15,
     description: "Infinity focus only; the patent gives no close-focus data.",

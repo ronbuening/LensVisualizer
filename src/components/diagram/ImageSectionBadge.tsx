@@ -36,7 +36,7 @@ const ARIA: Record<ImageSurfaceSection, string> = {
 const ImageSectionBadge = memo(function ImageSectionBadge({ t, section, onSelect }: ImageSectionBadgeProps) {
   const x = 8;
   const y = 66;
-  const w = 94;
+  const w = 104;
   const h = 36;
   const cell = (w - 8) / IMAGE_SURFACE_SECTIONS.length;
   return (

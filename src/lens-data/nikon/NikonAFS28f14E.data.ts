@@ -332,6 +332,10 @@ const LENS_DATA = {
       },
     }, // L28 rear → image (asph) [VARIABLE: BF]
   ],
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source expresses back focus as an air-equivalent distance. The model has no separate sensor plate.",
+  },
 
   /* ── Focus configuration ── */
   focus: {

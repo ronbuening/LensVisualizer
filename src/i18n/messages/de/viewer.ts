@@ -36,6 +36,9 @@ export const viewer = {
   "viewer.lens": "OBJEKTIV",
   "viewer.lensA": "OBJEKTIV A",
   "viewer.lensB": "OBJEKTIV B",
+  "viewer.lensFilter": "Objektive filtern",
+  "viewer.lensFilterNone": "Kein passendes Objektiv.",
+  "viewer.recentLenses": "ZULETZT",
   "viewer.swapLenses": "Objektive tauschen",
   "viewer.compare": "VERGLEICHEN",
   "viewer.exitCompare": "VERGLEICH BEENDEN",
@@ -158,7 +161,12 @@ export const viewer = {
   "viewer.overlay.glassMap": "Glasdiagramm",
   "viewer.overlay.asphere": "Vergleich der asphärischen Fläche",
   "viewer.export.open": "Export ↓",
-  "viewer.export.title": "Konstruktionsdaten exportieren",
+  "viewer.export.title": "Exportieren",
+  "viewer.export.linkTitle": "Konstruktionsdaten oder ein Bild des Diagramms exportieren",
+  "viewer.export.picture": "BILD DES DIAGRAMMS",
+  "viewer.export.pictureHelp": "Das Diagramm, wie es gerade zu sehen ist, mit Strahlen und Einblendungen.",
+  "viewer.export.pictureUnavailable":
+    "Das Diagramm ist nicht zu sehen. Schließen Sie den Dialog, holen Sie das Diagramm zurück und versuchen Sie es erneut.",
   "viewer.export.loading": "Export wird vorbereitet …",
   "viewer.export.failed":
     "Der Export konnte nicht vorbereitet werden. Laden Sie die Seite neu und versuchen Sie es noch einmal.",

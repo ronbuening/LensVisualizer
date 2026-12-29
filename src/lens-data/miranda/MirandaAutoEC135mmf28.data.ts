@@ -165,6 +165,11 @@ const LENS_DATA = {
     // IMG is placed at the paraxial BFD computed from the unmodified scaled surface table.
     { label: "9", R: -2032.29, d: 64.5315974682, sd: 13.5 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 1.5,

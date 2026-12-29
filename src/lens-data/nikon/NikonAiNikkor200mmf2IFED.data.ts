@@ -217,6 +217,10 @@ const LENS_DATA = {
     { label: "17", R: -130, d: 3, sd: 19, medium: 10 },
     { label: "18", R: -311.705, d: 63.596682553977026, sd: 19 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 63.597 mm air gap after surface 18 ends within 0.001 mm of paraxial focus.",
+  },
 
   // Computed object-to-image-plane distance at the patent's published 17 mm focus endpoint.
   focus: {

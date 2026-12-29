@@ -32,6 +32,12 @@ export const coma = {
   "coma.spots.range": "범위",
   "coma.spots.rmsTitle": "유효한 가장 바깥쪽 화면 위치에서, 추적한 스폿의 무게중심에 대한 가중 RMS 반경.",
   "coma.spots.rms": "외곽 RMS",
+  "coma.spots.ee50Title": "가장 바깥쪽 유효 상고에서 스폿 무게중심을 기준으로 추적 에너지의 절반을 담는 반지름.",
+  "coma.spots.ee50": "외곽 EE50",
+  "coma.spots.ee80Title": "가장 바깥쪽 유효 상고에서 스폿 무게중심을 기준으로 추적 에너지의 80%를 담는 반지름.",
+  "coma.spots.ee80": "외곽 EE80",
+  "coma.spots.geometric":
+    "RMS 반지름과 인서클드 에너지 반지름은 기하광학적 값입니다. 추적한 광선을 센 것이며 회절은 포함하지 않습니다.",
   "coma.spots.tTitleAnnulus": "유효한 가장 바깥쪽 화면 위치에서, 고리 영역 기준 스폿의 탄젠셜 방향 폭.",
   "coma.spots.tTitle": "유효한 가장 바깥쪽 화면 위치에서, 주광선 기준 스폿의 탄젠셜 방향 폭.",
   "coma.spots.tSpan": "T 폭",

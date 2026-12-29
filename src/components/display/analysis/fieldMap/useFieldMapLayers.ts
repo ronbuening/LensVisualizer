@@ -171,9 +171,14 @@ export default function useFieldMapLayers(
     preparedState,
     request,
     preferences,
+    {
+      fieldMap: moved,
+    },
   );
   const mtf = useMtfComputation(L, wanted("mtf") && support.available ? request : null, options);
-  const mtfResult = support.available ? mtf.result : null;
+  // Never revolve an older profile about a new axis during the worker debounce.
+  const mtfResult =
+    support.available && mtf.result?.support.fieldMap?.shiftMm === support.fieldMap?.shiftMm ? mtf.result : null;
   const mtfLimitations = useMemo(
     () =>
       assessMtfDataLimitations(preparedState, {

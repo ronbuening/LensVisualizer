@@ -189,6 +189,11 @@ const LENS_DATA = {
     { label: "13", R: 20.1798, d: 4.297, sd: 9.5, medium: 8 }, // L_VIII/L_IX cemented junction
     { label: "14", R: -27.2998, sd: 9.5 }, // L_IX rear → image (BFD)
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: {

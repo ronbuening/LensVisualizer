@@ -200,6 +200,10 @@ const LENS_DATA = {
       asphere: { K: 0, A4: -9.05e-5, A6: 4.19e-6, A8: -8.41e-8, A10: 9.16e-10, A12: -4.09e-12 },
     },
   ],
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source describes the parallel plate without a separate layer in the modeled table. The last gap represents the path to the image in air.",
+  },
 
   focus: {
     closeFocusM: 0.18,
