@@ -145,6 +145,12 @@ const LENS_DATA = {
     { label: "12", R: -464.4, d: 37.9738, sd: 18.0 },
   ],
 
+  sensorStack: {
+    source: "none",
+    note: "This historical prescription specifies no digital camera or sensor glass at the image plane.",
+    comparisonAir: true,
+  },
+
   focus: {
     closeFocusM: 1e15,
     description: "Infinity only. The published table gives one set of spacings.",
