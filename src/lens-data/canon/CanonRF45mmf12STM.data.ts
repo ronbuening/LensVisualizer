@@ -201,8 +201,16 @@ const LENS_DATA = {
       gapAfterMm: 0.8,
       sd: 25,
       source: "US 2026/0194735 A1, Numerical Embodiment 2, surfaces 18–19",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "Canon describes FL as a block representing optical filters and the faceplate. Surfaces 18–19 place it 0.80 mm ahead of the sensor.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
   focus: {
     closeFocusM: 0.45,
     keyframes: [0, 0.16, 0.31, 0.45, 0.58, 0.7, 0.81, 0.91, 1],

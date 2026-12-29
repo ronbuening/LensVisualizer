@@ -29,6 +29,32 @@ export type MtfApertureSample = MtfSweepSample;
  * rays' landing errors, which adds the diffraction of the actual aperture.
  */
 export type MtfMethod = "geometric" | "diffraction";
+export type MtfTargetMode = "sensor-parallel" | "scheimpflug";
+
+export interface MtfTilt {
+  tiltDeg: number;
+  /** Signed mechanical pivot depth from the original sensor plane. */
+  pivotOffsetMm: number;
+  mode: MtfTargetMode;
+}
+
+/** Camera coordinates relative to the authored sensor center, y down and z imageward.
+ * Finite points satisfy normalY*y + normalZ*z + distanceMm = 0. */
+export type MtfTargetPlane =
+  | { kind: "infinity" }
+  | { kind: "unavailable" }
+  | {
+      kind: "plane";
+      normalY: number;
+      normalZ: number;
+      distanceMm: number;
+      angleDeg: number;
+      /** Scheimpflug only: f / sin(tilt), from the lens to the line the plane of focus pivots about. */
+      hingeDistanceMm?: number;
+      /** Scheimpflug with the axial object at infinity: the plane runs parallel to the lens axis. */
+      parallelToAxis?: true;
+    };
+
 export type MtfSpectrum = "reference" | "cdf" | "photopic" | "single";
 /**
  * `auto` keeps the authored image plane unless it is inconsistent with the prescription's own paraxial focus, then
@@ -87,8 +113,13 @@ interface MtfCommonOptions {
   pupilSemiDiameterMm: number;
   stopSemiDiameterMm: number;
   movementActive?: boolean;
+  targetMode?: MtfTargetMode;
+  /** Add the infinity boundary and resolve narrow real-subject intervals on a full signed scan. */
+  sampleTargetBoundary?: boolean;
   /** Sample lens-relative radii to the farthest corner of the physical frame. */
   fieldMap?: boolean;
+  /** Frame side a field-map shift acts along; the short side when omitted. */
+  mapShiftSide?: MtfMapShiftSide;
   /** Radial fractions 0..1, including map radii, or signed fractions −1..1 for a shifted centerline. */
   fieldFractions?: readonly number[];
   frequenciesPerMm?: readonly number[];
@@ -117,6 +148,10 @@ export type MtfPlainNoteCode =
   /* Refused requests. */
   | "active-movement"
   | "physical-frame"
+  | "tilt-diffraction"
+  | "tilt-map"
+  | "target-undefined"
+  | "target-unreachable"
   | "folded-diffraction"
   | "obstructed-diffraction"
   | "both-geometric"
@@ -209,11 +244,18 @@ export type MtfErrorCode =
   | "held-plane-before-last-surface"
   | "worker-failed";
 
-/** Physical capture rectangle. The optical axis is at sensor y = −shiftMm. */
+/** Frame side a shift acts along: the short side is rise and fall with the camera level. */
+export type MtfMapShiftSide = "short" | "long";
+
+/**
+ * Physical capture rectangle. The optical axis is −shiftMm from the centre along the short side, or along
+ * the long side when stated (see `mtfMapAxis`).
+ */
 export interface MtfMapFrame {
   widthMm: number;
   heightMm: number;
   shiftMm: number;
+  shiftSide?: "long";
 }
 
 export interface MtfSupport {
@@ -232,7 +274,11 @@ export interface MtfSupport {
   /** Actual wavelengths used, reference line first; incident weights precede throughput normalization. */
   spectralLines: MtfSpectralLine[];
   conjugate?: FiniteConjugate;
-  /** Signed vertical scan. Positive shift moves the lens up, positive sensor height runs down. */
+  tilt?: MtfTilt;
+  /**
+   * Signed scan along the frame's longer side, held upright in the movement's plane. Positive shift moves
+   * the lens up, positive sensor height runs down.
+   */
   shiftedSensor?: { shiftMm: number; halfHeightMm: number };
   fieldMap?: MtfMapFrame;
   limitations: MtfNote[];
@@ -380,6 +426,8 @@ export interface MtfFieldResult {
   maxDelta: number | null;
   /** Highest reported frequency through which every change stays within tolerance. */
   convergedThroughLpMm: number | null;
+  /** The final two grids verify a lower band, though the full phase check failed at higher frequencies. */
+  partialConvergence?: true;
   /**
    * Response the same traced pupil would give with no aberration, per frequency and weighted across the spectrum
    * like the curves; null for geometric MTF, which has no diffraction limit.
@@ -393,6 +441,12 @@ export interface MtfResult {
   method: MtfMethod;
   spectrum: MtfSpectrum;
   support: MtfSupport;
+  tiltedScan?: {
+    axisHeightMm: number;
+    target: MtfTargetPlane;
+    /** Real side of a Scheimpflug plane that crosses infinity in the frame, in signed sensor mm. */
+    targetSpan?: { min: number; max: number };
+  };
   frequenciesPerMm: number[];
   fields: MtfFieldResult[];
   geometry: MtfFieldGeometry | null;

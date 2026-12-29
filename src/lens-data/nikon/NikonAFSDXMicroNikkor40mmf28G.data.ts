@@ -173,6 +173,10 @@ const LENS_DATA = {
     { label: "16", R: 70.8279, d: 3.6, sd: 11.7, medium: 9 },
     { label: "17", R: -91.4184, d: 39.818, sd: 11.7 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "Table 1 of US 2011/0176215 A1 ends at surface 17 with 39.818 mm of back focus and no camera plate.",
+  },
   focus: {
     closeFocusM: 0.16087867,
     keyframes: [0, 0.86825542, 1],

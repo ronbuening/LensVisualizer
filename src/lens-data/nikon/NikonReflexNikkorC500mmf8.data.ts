@@ -159,6 +159,7 @@ const LENS_DATA = {
     },
     { label: "10", R: -289.02008, d: 65.3117, sd: 18.5 },
   ],
+  sensorStack: { source: "none", note: "The folded prescription specifies no camera-side filter stack." },
 
   focus: {
     closeFocusM: 4,

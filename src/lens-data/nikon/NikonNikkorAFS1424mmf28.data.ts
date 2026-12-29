@@ -376,6 +376,10 @@ const LENS_DATA = {
     // Physical iris schedule inferred by tracing the source f/2.88 entrance pupil at each zoom station.
     step: 0.004,
   },
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The final air gap ends within 0.005 mm of paraxial focus across the modeled zoom stations.",
+  },
 
   /* ── Focus configuration ── */
   focus: {

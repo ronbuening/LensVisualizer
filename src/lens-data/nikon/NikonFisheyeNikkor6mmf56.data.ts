@@ -202,6 +202,10 @@ const LENS_DATA = {
     { label: "14", R: 13.32825, d: 10.43518, sd: 10.1, medium: 9 }, // patent r16; L9/L10 cemented surface
     { label: "15", R: -41.68556, d: 10.71129, sd: 10.1 }, // patent r17; L10 rear to image plane
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 10.711 mm air gap after surface 15 ends within 0.001 mm of paraxial focus.",
+  },
 
   focus: {
     closeFocusM: 0.3,

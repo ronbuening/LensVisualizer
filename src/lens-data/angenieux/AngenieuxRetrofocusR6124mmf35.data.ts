@@ -305,6 +305,11 @@ const LENS_DATA = {
       "sd": 5.8
     }
   ],
+  "sensorStack": {
+    "source": "none",
+    "note": "The source describes a film system with no sensor glass at the image plane.",
+    "comparisonAir": true,
+  },
   "focus": {
     "closeFocusM": 1e15,
     "description": "Infinity focus only; the patent prints one prescription and no focusing movement. The 0.41 m (16 inch) minimum focus is the figure from the period ALPA leaflet."

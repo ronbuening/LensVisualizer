@@ -70,6 +70,25 @@ describe("LensSelector", () => {
     expect(document.activeElement).toBe(trigger);
   });
 
+  it("skips unavailable options and keeps the list open when one is pressed", () => {
+    const options = [
+      { key: "a", label: "First" },
+      { key: "b", label: "Unavailable", disabled: true },
+      { key: "c", label: "Last" },
+    ];
+    const onChange = vi.fn();
+    render(createElement(LensSelector, { theme: themes.dark, isWide: false, options, value: "a", onChange }));
+    fireEvent.click(screen.getByRole("button"));
+    const disabled = screen.getByRole("option", { name: "Unavailable" });
+    expect(disabled.getAttribute("aria-disabled")).toBe("true");
+    fireEvent.mouseDown(disabled);
+    expect(onChange).not.toHaveBeenCalled();
+    const list = screen.getByRole("listbox");
+    fireEvent.keyDown(list, { key: "ArrowDown" });
+    fireEvent.keyDown(list, { key: "Enter" });
+    expect(onChange).toHaveBeenCalledWith("c");
+  });
+
   it("filters by lens name, selects the first match on Enter, and lists recent lenses on request", () => {
     const options = [
       { key: "n50", label: "NIKON NIKKOR Z 50mm f/1.8 S" },
