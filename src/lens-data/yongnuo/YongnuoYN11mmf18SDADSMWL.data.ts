@@ -266,15 +266,23 @@ const LENS_DATA = {
   },
   rearPlates: [
     {
-      label: "GL (S22–S23)",
+      label: "S22–S23",
       thicknessMm: 2,
       nd: 1.52,
       vd: 64.2,
       indexReference: "d",
       gapAfterMm: 1,
       source: "CN 219085216 U, Table 1, surfaces 22–23",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent's table ends with a flat plate ahead of the image plane without saying what it is. It stands 1 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
   focus: {
     closeFocusM: 0.15,
     keyframes: [0, 0.254472, 0.509111, 0.67263, 0.836315, 1],

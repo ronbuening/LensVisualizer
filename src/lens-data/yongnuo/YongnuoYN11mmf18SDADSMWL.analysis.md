@@ -89,7 +89,7 @@ G9 begins the fixed rear group. Together with G10 it forms the weakly negative r
 
 nd = 1.810, νd = 41.00. Glass: D-ZLaF52LA (CDGM equivalent). f = −29.71 mm.
 
-The two rear aspheres shape the converging bundle before it crosses the cover plate. Their high-order terms change the peripheral bending without altering the paraxial curvatures.
+The two rear aspheres shape the converging bundle before it crosses the rear plate. Their high-order terms change the peripheral bending without altering the paraxial curvatures.
 
 ## Glass Identification and Selection
 
@@ -102,7 +102,7 @@ Table 1 gives d-line indices and Abbe numbers (¶0028, ¶0056). The catalog name
 | G3, G5, G9 | HOYA FCD515, CDGM H-QK3L (G5 and G9) | Low-dispersion front negative, thick meniscus and rear positive         |
 | G7, G8     | CDGM H-FK61, H-FK95N                 | Ultra-low-dispersion doublet member and focusing element                |
 
-The chromatic balance relies on the difference in dispersion across G6–G7 and the low dispersion of G8. The patent credits the doublet with balancing axial and lateral colour (¶0039). The cover plate uses the patent’s index and Abbe number.
+The chromatic balance relies on the difference in dispersion across G6–G7 and the low dispersion of G8. The patent credits the doublet with balancing axial and lateral colour (¶0039). The rear plate uses the patent’s index and Abbe number.
 
 Table 1 prints $n_d = 1.440$ for G8 and $n_d = 1.490$ for G5. Both read as two-decimal values padded with a zero. The CDGM catalog lists H-FK95N at 1.43780 and 94.52, which matches G8's Abbe number, and H-QK3L at 1.48749 and 70.44, which matches G5 and is the glass of G9, printed as 1.487 with the same Abbe number. The model uses 1.438 and 1.487.
 
@@ -151,7 +151,7 @@ The patent gives seven numbered conditions (¶0032–0050). The example values b
 | (4) $F_2$, GR2 focal length | $-50 < F_2 < -20$ mm         | +27.72 mm. The inequality has the opposite sign to the example. |
 | (5) G8 Abbe number          | $\nu_{d,8} > 90$             | 94.58                                                           |
 | (6) $F_3$, GR3 focal length | $-1000 < F_3 < -100$ mm      | −171.78 mm                                                      |
-| (7) $BF$, G10 to image      | $12 < BF < 19$ mm            | 18.233 mm, including the cover plate                            |
+| (7) $BF$, G10 to image      | $12 < BF < 19$ mm            | 18.233 mm, including the rear plate                            |
 
 ## Model Scope
 

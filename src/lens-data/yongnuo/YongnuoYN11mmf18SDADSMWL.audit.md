@@ -6,9 +6,9 @@ CN 219085216 U, _Wide-angle lens_, filed 7 February 2023 and published as a util
 
 ## Transcription Check
 
-The source comparison matched all 80 printed values for S1–S21 in Table 1 and in Tables 3 and 4 before applying the three corrections below. The cover plate and the gaps and object distances in Table 2 also match. Table 1 prints no row 11 (see Corrections) and gives the iris as surface 15. The four aspheric faces use the radii, conic constants and coefficients in Tables 3 and 4. The source specifies the d line for indices and Abbe numbers.
+The source comparison matched all 80 printed values for S1–S21 in Table 1 and in Tables 3 and 4 before applying the three corrections below. The rear plate and the gaps and object distances in Table 2 also match. Table 1 prints no row 11 (see Corrections) and gives the iris as surface 15. The four aspheric faces use the radii, conic constants and coefficients in Tables 3 and 4. The source specifies the d line for indices and Abbe numbers.
 
-The image-side section is 15.233 mm of air after G10, 2.000 mm of cover glass at $n_d = 1.520$ and $\nu_d = 64.2$, and 1.000 mm of air to the image plane. This gives 18.233 mm of physical back clearance from G10 and an 80.113 mm total track, including the 0.100 mm added after S10.
+The image-side section is 15.233 mm of air after G10, a 2.000 mm flat plate at $n_d = 1.520$ and $\nu_d = 64.2$, and 1.000 mm of air to the image plane. This gives 18.233 mm of physical back clearance from G10 and an 80.113 mm total track, including the 0.100 mm added after S10.
 
 ## First-Order Check
 
@@ -20,7 +20,7 @@ The image-side section is 15.233 mm of air after G10, 2.000 mm of cover glass at
 | X20   |                    11.302 |                    11.251 |                      11.321 |                             −0.086 |                               +0.066 |
 | MOD   |                    11.216 |                    11.166 |                      11.235 |                             −0.056 |                               +0.107 |
 
-The infinity aperture is f/1.77. Paraxial back focus from the rear face of the cover plate is 1.024 mm, with the image plane at the printed 1.000 mm. Geometry shows no surface overlaps or edge-thickness errors, and the iris sets the infinity aperture. The image reaches the nominal 14.175 mm APS-C corner at about 52.4° in the infinity trace, with the chief ray clear. Across all six focus positions, both the axial marginal ray and the corner chief ray clear the rims.
+The infinity aperture is f/1.77. Paraxial back focus from the rear face of the rear plate is 1.024 mm, with the image plane at the printed 1.000 mm. Geometry shows no surface overlaps or edge-thickness errors, and the iris sets the infinity aperture. The image reaches the nominal 14.175 mm APS-C corner at about 52.4° in the infinity trace, with the chief ray clear. Across all six focus positions, both the axial marginal ray and the corner chief ray clear the rims.
 
 The X20 distance passes the finite-conjugate check with the first surface as its reference. Interpreting it as a distance to the image plane increases its paraxial offset to +0.377 mm. The MOD offset of +0.107 mm lies just outside the check’s 0.099 mm limit. The first-surface reference still holds there, because the printed object distance is shorter than the lens’s 80.113 mm track, so the object must lie 69.887 mm in front of S1. The resulting object-to-image distances are 0.2946 m and 0.1500 m. Paraxial magnifications are −0.050× and −0.138×.
 
@@ -32,7 +32,7 @@ Table 1 places the iris 1.000 mm behind S14. Fig. 1 places it approximately 44.0
 
 Table 2 gives INF, X20 and MOD. The three intermediate positions at about 0.589, 0.223 and 0.179 m are calculated. The two moving gaps sum to 7.230 mm at every position. At the three calculated positions, the paraxial offsets from the printed image plane are +0.044, +0.079 and +0.093 mm. Across the focus range, the trace stays within 0.0133 mm of the line joining the printed positions’ own paraxial offsets. The finite-conjugate distances attach only to X20 and MOD.
 
-The glass labels resolve to CDGM H-ZLaF68C, H-K9L, H-ZF52, H-QK3L (G5 and G9), H-FK61, H-FK95N and D-ZLaF52LA, and HOYA FCD515 and NBFD25. The powered glasses agree with the listed indices at the printed decimal precision and with the Abbe numbers to within 0.10. The cover plate uses the source’s index and Abbe number.
+The glass labels resolve to CDGM H-ZLaF68C, H-K9L, H-ZF52, H-QK3L (G5 and G9), H-FK61, H-FK95N and D-ZLaF52LA, and HOYA FCD515 and NBFD25. The powered glasses agree with the listed indices at the printed decimal precision and with the Abbe numbers to within 0.10. The rear plate uses the source’s index and Abbe number.
 
 ## Product Identification
 
