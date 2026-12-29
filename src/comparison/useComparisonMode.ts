@@ -13,7 +13,7 @@
 
 import { useMemo, useState, useCallback } from "react";
 import { buildLens } from "../optics/buildLens.js";
-import { lensSystemKey, resolveLensSystemData } from "../utils/catalog/teleconverterCatalog.js";
+import { lensSystemKey, resolveCameraSystem } from "../utils/catalog/teleconverterCatalog.js";
 import { computeFocusPair, computeAperturePair, computeZoomPair, computeMovementPair } from "./comparisonSliders.js";
 import type { FocusPairResult, AperturePairResult, ZoomPairResult, MovementPairResult } from "./comparisonSliders.js";
 import type { RuntimeLens } from "../types/optics.js";
@@ -49,6 +49,9 @@ interface UseComparisonModeParams {
   /** Converter mounted on each pane's lens; null = bare lens. */
   teleconverterKeyA?: string | null;
   teleconverterKeyB?: string | null;
+  /** Each pane's sensor-stack selection; null is its source prescription. */
+  sensorStackA?: string | null;
+  sensorStackB?: string | null;
   scaleMode: string;
   sharedFocusT: number;
   sharedStopdownT: number;
@@ -76,6 +79,8 @@ export default function useComparisonMode({
   lensKeyB,
   teleconverterKeyA = null,
   teleconverterKeyB = null,
+  sensorStackA = null,
+  sensorStackB = null,
   scaleMode,
   sharedFocusT,
   sharedStopdownT,
@@ -88,16 +93,16 @@ export default function useComparisonMode({
     if (!comparing) return null;
     try {
       return {
-        LA: buildLens(resolveLensSystemData(lensKeyA, teleconverterKeyA)),
-        LB: buildLens(resolveLensSystemData(lensKeyB, teleconverterKeyB)),
+        LA: buildLens(resolveCameraSystem(lensKeyA, teleconverterKeyA, sensorStackA).lens),
+        LB: buildLens(resolveCameraSystem(lensKeyB, teleconverterKeyB, sensorStackB).lens),
       } as ComparisonLensesOk;
     } catch (e) {
       return {
         error: e,
-        failedKeys: `${lensSystemKey(lensKeyA, teleconverterKeyA)} vs ${lensSystemKey(lensKeyB, teleconverterKeyB)}`,
+        failedKeys: `${lensSystemKey(lensKeyA, teleconverterKeyA, sensorStackA)} vs ${lensSystemKey(lensKeyB, teleconverterKeyB, sensorStackB)}`,
       } as ComparisonLensesErr;
     }
-  }, [comparing, lensKeyA, lensKeyB, teleconverterKeyA, teleconverterKeyB]);
+  }, [comparing, lensKeyA, lensKeyB, teleconverterKeyA, teleconverterKeyB, sensorStackA, sensorStackB]);
 
   /* ── Normalized scale ratios ── */
   const scaleRatios = useMemo(() => {

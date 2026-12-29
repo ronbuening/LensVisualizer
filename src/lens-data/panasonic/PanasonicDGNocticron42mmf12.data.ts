@@ -387,8 +387,16 @@ const LENS_DATA = {
       gapAfterMm: 1.0002,
       source:
         "US 2015/0192839 A1, Numerical Example 5 Tables 29-30 surfaces 27-28 (patent PgF 0.53418); gap after derived, not printed (d28 1.00000 + BF -0.00016, legacy traced image plane kept)",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent numbers this 4.2 mm plane-parallel plate L15 among its elements without saying what it does. It is the plate of Panasonic's other Micro Four Thirds patents. It stands 1 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Group and cemented-group annotations ── */
   groups: [

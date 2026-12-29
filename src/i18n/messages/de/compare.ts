@@ -15,6 +15,7 @@ export const compare = {
   "compare.lensesShown": "Angezeigte Objektive",
   "compare.both": "Beide",
   "compare.lens": "Objektiv {side}",
+  "compare.lensActions": "Aktionen für Objektiv {side}",
   "compare.settings": "Einstellungen",
   "compare.settingsBoth": "Einstellungen für beide Objektive",
   "compare.eachOwn": "je Objektiv",

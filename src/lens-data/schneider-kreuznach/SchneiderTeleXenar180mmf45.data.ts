@@ -143,6 +143,11 @@ const LENS_DATA = {
     { label: "7", R: -107.1, d: 2.88, sd: 18.0, medium: 5 },
     { label: "8", R: -73.26, d: 88.322687, sd: 18.4 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The large-format prescription ends at the image plane without a digital back or cover glass.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 1000000,

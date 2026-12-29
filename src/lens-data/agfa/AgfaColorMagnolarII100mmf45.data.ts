@@ -141,6 +141,11 @@ const LENS_DATA = {
     { label: "7", R: 25.6505, d: 6.5383, sd: 10.8, medium: 5 },
     { label: "8", R: -42.5729, sd: 11.4 },
   ],
+  sensorStack: {
+    source: "none",
+    comparisonAir: true,
+    note: "This enlarging lens has no sensor glass. The model gives 82.649 mm of air after surface 8 at infinity focus.",
+  },
 
   focus: {
     closeFocusM: 0.4,

@@ -213,3 +213,11 @@ production supplier is inferred from a catalog match. No glass-data or analysis 
 
 Verification: `assertCatalogConsistent()` and fresh per-element `resolveCompatibleGlass` / compatibility checks pass.
 The existing dispersion and glass-resolution-parity suites pass (2 files, 93 tests).
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/WO2022259649A1.pdf`, Example 5, PDF pages 52-53.
+- The source tabulates both infinity states. The table has wide and tele columns only; both are in the file, at 24.7
+  and 116.5 mm.
+- The zoom gaps after S3, S11, S16, S21, S25, S27A and S30 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

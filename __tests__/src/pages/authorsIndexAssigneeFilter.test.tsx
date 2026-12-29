@@ -65,9 +65,11 @@ describe("authors index assignee filter and biography labels", () => {
     expect(companyFilter.getAttribute("aria-expanded")).toBe("false");
     fireEvent.click(companyFilter);
     expect(companyFilter.getAttribute("aria-expanded")).toBe("true");
-    const optionsPanel = screen.getByRole("listbox", { name: "Company / assignee options" }).parentElement;
-    expect(optionsPanel?.style.left).toBe("432px");
-    expect(optionsPanel?.style.maxHeight).toBe("300px");
+    /* The list scrolls inside a column that caps the height; the fixed panel around the column is what is placed. */
+    const optionsColumn = screen.getByRole("listbox", { name: "Company / assignee options" }).parentElement
+      ?.parentElement;
+    expect(optionsColumn?.parentElement?.style.left).toBe("432px");
+    expect(optionsColumn?.style.maxHeight).toBe("300px");
     const assigneeOption = screen.getByRole("option", {
       name: `${assignee.name} (${assignee.authorCount} authors · ${assignee.patentCount} ${assignee.patentCount === 1 ? "patent" : "patents"})`,
     });

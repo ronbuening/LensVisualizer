@@ -14,6 +14,7 @@ export const compare = {
   "compare.lensesShown": "表示するレンズ",
   "compare.both": "両方",
   "compare.lens": "レンズ{side}",
+  "compare.lensActions": "レンズ{side}の操作",
   "compare.settings": "設定",
   "compare.settingsBoth": "両方のレンズの設定",
   "compare.eachOwn": "各レンズの既定値",

@@ -420,6 +420,8 @@ const LENS_DATA = {
   },
   projection: { kind: "rectilinear", fullFieldDeg: 96.47, maxTraceFieldDeg: 48.23 },
 
+  sensorStack: { source: "air", note: "The source table lists no cover glass or filter behind the last lens surface." },
+
   groups: [
     { text: "G1", fromSurface: "1A", toSurface: "10" },
     { text: "G2 focus", fromSurface: "11", toSurface: "12" },

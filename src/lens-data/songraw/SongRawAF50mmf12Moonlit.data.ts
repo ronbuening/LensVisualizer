@@ -417,6 +417,11 @@ const LENS_DATA = {
       16
     ]
   },
+  "sensorStack": {
+    "source": "airEquivalent",
+    "note": "The source draws or implies a plate without tabulating it; the last gap is the calculated focus in air.",
+  },
+
   "groups": [
     { "text": "G1", "fromSurface": "1", "toSurface": "10" },
     { "text": "G2", "fromSurface": "12", "toSurface": "16" },

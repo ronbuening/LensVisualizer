@@ -190,3 +190,10 @@ All21 source nd/νd pairs agree with Table6 and retain d-line587.6nm. The printe
 | L58 | 1.850260 / 32.35 | J-LASF021 |
 
 Selected coefficient curves remain unchanged and qualified spectral proxies; source indices and actual source partial dispersion remain authoritative. No tolerance was relaxed. Absolute-path candidate surface, image-circle and aperture audits pass; resolver/`assertCatalogConsistent()` pass. Nine actual native SVG focus/zoom states were rendered and visually inspected, with zero hidden rim trim. Shared dispersion/partial-dispersion suites passed2files/93tests for this wave. Coordinator records full gates and commit integration.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US8416506.pdf`, Example 6, PDF pages 52-53.
+- The source tabulates all three infinity states. The focal lengths match (71.4 / 135 / 196 mm).
+- The zoom gaps after S7, S15, S20 and S22 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

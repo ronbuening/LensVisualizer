@@ -279,8 +279,16 @@ const LENS_DATA = {
       glass: "S-BSL7",
       gapAfterMm: 1.0,
       source: "JP 2022-117775 A, Example 1 Table 1 surfaces 21–22; 1.00 mm to image derived from Table 3 BF 40.33",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent composes the plane-parallel plate CG of a low-pass filter, an infrared-cut filter and the sensor's cover glass.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "10" },

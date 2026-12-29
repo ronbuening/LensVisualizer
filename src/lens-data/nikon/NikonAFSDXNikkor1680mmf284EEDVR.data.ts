@@ -406,6 +406,10 @@ const LENS_DATA = {
       { focalLengthMm: 77.79, nominalFNumber: 4.16, label: "Tele", published: true, publishedFocus: [1] },
     ],
   },
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source expresses back focus as an air-equivalent distance. The model has no separate sensor plate.",
+  },
 
   focus: {
     closeFocusM: 0.350001,

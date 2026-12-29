@@ -111,6 +111,7 @@ With the patent open to the prescription table, walk each surface in order and v
 | `d` or `gaps[label].values` | Patent table thickness | Check variable gaps against [Gaps](../src/lens-data/LENS_DATA_SPEC.md#gaps-gaps); their surfaces omit `d`. |
 | Referenced element or medium `nd` | Patent table or computed from glass | Already audited in Phase 1; spot-check the medium selected by each surface. |
 | `medium` | Element or undrawn-medium identity | Check cemented junctions and air exits against [Media and element runs](../src/lens-data/LENS_DATA_SPEC.md#media-and-element-runs). |
+| `rearPlates[].identity`, `sensorStack` | What the text says about the plate, or about a filter, cover glass or air-converted back focus | [Sensor Stack](../src/lens-data/LENS_DATA_SPEC.md#sensor-stack). Thickness, label and position alone prove nothing; leave it `unresolved` when the source does. |
 | `sd` | Patent semi-diameter or geometric estimate | For `STO`, first check [Stop and Aperture](../src/lens-data/LENS_DATA_SPEC.md#stop-and-aperture). For slope or cross-gap issues, see the template's Semi-Diameter Guidelines. |
 
 For each element, also verify:

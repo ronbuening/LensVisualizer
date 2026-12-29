@@ -201,6 +201,10 @@ const LENS_DATA = {
       "sd": 9.9
     }
   ],
+  "sensorStack": {
+    "source": "air",
+    "note": "The prescription lists no camera glass. The 54.419 mm air gap after surface 10 ends within 0.012 mm of paraxial focus.",
+  },
   "focus": {
     "closeFocusM": 1000000000000000.0,
     "description": "The patent names no focusing group or motion and prints the infinity state only, with its back focus of 40.31 at F = 100 (54.4185 mm here), so the lens is modeled at infinity with no focus movement. Pentax's retail minimum focus of 1.5 m is not modeled."

@@ -135,6 +135,11 @@ const LENS_DATA = {
     { label: "10", R: 812.637, d: 8.907, sd: 13.95, medium: 6 },
     { label: "11", R: -55.038, d: 73.4384, sd: 13.95 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
   focus: {
     closeFocusM: 1e15,
     description: "Infinity focus only. The patent gives no spacings for the production lens’s 4 m minimum focus.",

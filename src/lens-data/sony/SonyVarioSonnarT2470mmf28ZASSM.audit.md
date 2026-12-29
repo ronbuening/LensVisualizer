@@ -35,3 +35,13 @@ The diagram now uses source identifiers G1–G17 instead of generic sequence num
 partial-dispersion deviation reproduce the existing S-LAH58 curve rather than N-LASF31A, so its annotation now names
 the S-LAH58 coordinate model while leaving the supplier unresolved. All 17 elements remain coefficient-backed and no
 new catalog curve was needed.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20080198475A1-2.pdf`, Example 3, PDF page 14.
+- The source tabulates all three infinity states. The focal lengths match (24.7 / 37.98 / 67.95 mm).
+- The zoom gaps after S14 and S23 match the print at every station.
+- The gap after S6 is the printed d6 at wide and middle. The source prints 26.688 mm at tele; the file uses 27.688 mm,
+  the correction its header documents. Tele is still a tabulated state, with that one value corrected.
+- The gap after S35 is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

@@ -94,6 +94,8 @@ export default function SliderControl({
   const rangeInput = (
     <input
       aria-label={label}
+      /* A screen reader would otherwise read the 0–1 slider position, not the distance or f-number it stands for. */
+      aria-valuetext={displayValue || undefined}
       type="range"
       min={min}
       max={max}

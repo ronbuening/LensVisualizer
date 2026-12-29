@@ -9,6 +9,7 @@ import PanelOverlay from "../PanelOverlay.js";
 import { analysisTabsForLens } from "./analysisTabs.js";
 import { summarizeDispersionQuality } from "../../../optics/chromatic.js";
 import { lensChromaticReference } from "../../../optics/chromatic.js";
+import { isMovementAxisEnabled } from "../../../optics/perspective.js";
 import { elementHasAsphericSurface } from "../../display/asphericElementUtils.js";
 import type { AnalysisTabId } from "../../../types/state.js";
 import type { ChromaticRayFanSpreadByAxis } from "../../../types/optics.js";
@@ -225,6 +226,15 @@ export default function DiagramViewport({
     return () => window.removeEventListener("keydown", handler);
   }, [zoomPanActive, onZoomPanToggle, onZoomReset, onZoomIn, onZoomOut, onPanBy]);
 
+  // Leave room for the tabs, target controls, full chart and wrapped boundary legend.
+  // Reserve it for the lens so the sliders stay still as tilt crosses zero.
+  const reserveTargetRow =
+    showPillControls &&
+    analysisDrawerOpen &&
+    !zoomPanActive &&
+    analysisDrawerTab === "mtf" &&
+    L.perspectiveControl &&
+    isMovementAxisEnabled(L.perspectiveControl.tiltRangeDeg);
   const viewportStyle = fillAvailableHeight
     ? {
         flex: minDiagramHeight ? `1 0 ${minDiagramHeight}px` : "1 1 auto",
@@ -235,7 +245,7 @@ export default function DiagramViewport({
       }
     : useSideLayout
       ? { flex: 1, minWidth: 0, position: "relative" as const }
-      : { position: "relative" as const };
+      : { position: "relative" as const, minHeight: reserveTargetRow ? 400 : undefined };
 
   const diagram = (
     <DiagramSVG

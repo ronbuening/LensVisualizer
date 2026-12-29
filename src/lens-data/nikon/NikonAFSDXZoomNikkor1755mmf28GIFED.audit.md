@@ -60,3 +60,11 @@ All14source nd/νd pairs agree with Table5 at d-line587.6nm. Source ‘special g
 | L14 | 1.846660 / 23.78 | S-TIH53 |
 
 Absolute-path candidate surface, image-circle and aperture audits pass; resolver/`assertCatalogConsistent()` pass. Nine native SVG focus/zoom states were rendered and visually inspected with zero hidden rim trim. All source indices, actual spectral constraints, and selected qualified curves are retained; no tolerance is relaxed. Shared dispersion/partial-dispersion suites passed2files/93tests earlier in this wave. Coordinator records full gates/commit integration.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20050013015A1.pdf`, Example 5, PDF pages 32-33.
+- The source tabulates all three infinity states. The focal lengths match (17.55 / 31.43 / 52.7 mm).
+- The zoom gaps after S5, S12 and S18 match the print at every station.
+- The gap after S25 is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

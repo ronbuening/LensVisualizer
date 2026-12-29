@@ -83,6 +83,22 @@ describe("lensViewUrlState", () => {
     expect(buildLensViewQuery({ comparing: true, teleconverterKey }).toString()).toBe("");
   });
 
+  it("keeps a well-formed camera choice as written, even for a camera the app does not know", () => {
+    const params = buildLensViewQuery({ sensorStack: "sony-fe.auto.r" });
+    expect(params.toString()).toBe("v=1&ss=sony-fe.auto.r");
+    expect(parseLensViewQuery("?v=1&ss=sony-fe.auto.r").sensorStack).toBe("sony-fe.auto.r");
+    /* Kept, so the control can report a retired profile instead of silently showing the source. */
+    expect(parseLensViewQuery("?v=1&ss=sony-fe.retired-profile-v0").sensorStack).toBe("sony-fe.retired-profile-v0");
+    for (const search of ["?ss=sony-fe.auto", "?v=1&ss=sony-fe", "?v=1&ss=../x.auto", "?v=1&ss=Sony.auto"]) {
+      expect(parseLensViewQuery(search).sensorStack, search).toBeUndefined();
+    }
+    expect(buildLensViewQuery({ sensorStack: null }).toString()).toBe("");
+    expect(buildLensViewQuery({ comparing: true, sensorStack: "sony-fe.auto" }).toString()).toBe("");
+    expect(buildLensViewQuery({ comparing: true, sensorStackB: "sony-fe.auto" }).toString()).toBe(
+      "v=1&b_ss=sony-fe.auto",
+    );
+  });
+
   it("carries one teleconverter per comparison pane as a_tc / b_tc and never in single-lens URLs", () => {
     const params = buildLensViewQuery({ comparing: true, teleconverterKeyA: "tc-one", teleconverterKeyB: "tc-two" });
 
@@ -282,6 +298,9 @@ describe("lensViewUrlState", () => {
       teleconverterKey: "example-teleconverter",
       teleconverterKeyA: "example-teleconverter-a",
       teleconverterKeyB: "example-teleconverter-b",
+      sensorStack: "sony-fe.auto",
+      sensorStackA: "nikon-z.nikon-z-design-v1.r",
+      sensorStackB: "auto.auto",
       selectedElementId: 4,
       selectedElementIdA: 2,
       selectedElementIdB: 9,
@@ -303,6 +322,8 @@ describe("lensViewUrlState", () => {
       selectedElementIdB: _b,
       teleconverterKeyA: _tcA,
       teleconverterKeyB: _tcB,
+      sensorStackA: _stackA,
+      sensorStackB: _stackB,
       analysisPresentation: _presentation,
       ...singleLensFields
     } = fixture;
@@ -314,6 +335,9 @@ describe("lensViewUrlState", () => {
     expect(comparing.selectedElementIdA).toBe(fixture.selectedElementIdA);
     expect(comparing.selectedElementIdB).toBe(fixture.selectedElementIdB);
     expect(comparing.selectedElementId).toBeUndefined();
+    expect(comparing.sensorStackA).toBe(fixture.sensorStackA);
+    expect(comparing.sensorStackB).toBe(fixture.sensorStackB);
+    expect(comparing.sensorStack).toBeUndefined();
     expect(comparing.patentPositions).toBeUndefined();
     expect(comparing.imageSection).toBeUndefined();
     expect(comparing.analysisPresentation).toBe("overlay");

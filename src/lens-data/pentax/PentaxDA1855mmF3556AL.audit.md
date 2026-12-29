@@ -21,3 +21,11 @@ Patent: US 7,307,794 B2, Numerical Embodiment 1
 - Normalized the display name from the duplicated `PENTAX SMC PENTAX-DA` form to `PENTAX SMC DA`.
 - Confirmed coefficient-backed catalog dispersion for seven of 12 glasses. The five remaining patent coordinate rows
   retain explicit unmatched dispositions because the catalog audit found no unique public coefficient-backed identity.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US7307794.pdf`, Example 1, PDF page 25.
+- The source tabulates both infinity states. The focal lengths match (19.1 / 55.16 mm).
+- The zoom gaps after S13, S16 and S21 match the print at every station.
+- The gap after S8 is the printed spacing less a constant 0.300 mm.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

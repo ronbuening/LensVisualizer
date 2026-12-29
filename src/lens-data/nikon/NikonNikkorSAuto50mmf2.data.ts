@@ -173,6 +173,10 @@ const LENS_DATA = {
     { label: "11", R: 274.25, d: 2.35, sd: 10.5, medium: 7 },
     { label: "12", R: -50.7, sd: 10.5 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 37.562 mm air gap after surface 12 ends within 0.001 mm of paraxial focus.",
+  },
 
   /*
    * Official Nikon history states that the closest focusing distance was 0.6 m before the 1974 redesign changed it

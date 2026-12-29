@@ -1,0 +1,1 @@
+Improved Compare to open beside the nearest lens in format, focal length and aperture

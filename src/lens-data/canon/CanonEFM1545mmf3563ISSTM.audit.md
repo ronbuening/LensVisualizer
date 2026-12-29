@@ -58,3 +58,10 @@ excluded.
 SVG glass paths, the iris and image positions are unchanged. Transmitted image intercepts agree within 4 ×
 10⁻¹⁵ mm. At infinity the largest change in either direction at 10, 30 or 45 lp/mm is below 8 × 10⁻¹⁴ across
 the four sampled field heights at wide, mid and tele, at design and best axial focus.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2016118658A.pdf`, Numerical Example 8, PDF page 27.
+- The source tabulates all three infinity states. The focal lengths match (15.45 / 30 / 44.45 mm).
+- The zoom gaps after S6, S14A, S16 and S18A match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

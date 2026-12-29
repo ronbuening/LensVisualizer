@@ -1,0 +1,1 @@
+Showed the Petzval sum to three significant figures, so nearly flat fields no longer read 0.0000
