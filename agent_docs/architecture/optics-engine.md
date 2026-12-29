@@ -907,7 +907,7 @@ outcome shows which the maker meant, so the control states the question, and a g
 changing `sensorStack.source`.
 
 **Refusals.** `sensorStackEligibility()` gives the reason, and the interface words it: not reviewed, unresolved or no
-digital sensor; folded paths, perspective control and curved image surfaces; an assembly whose last gap is scheduled
+digital sensor for native camera simulation; folded paths, perspective control and curved image surfaces; an assembly whose last gap is scheduled
 (its movement cannot be carried over to other glass); a plate ahead of a converter; finite-only focus with an image
 plane that would lose focus; a stack already simulated; and less than 0.1 mm between the last surface, over its whole
 aperture, and the first layer. Table entries interpolate linearly, so that check at every entry covers every focus,
@@ -930,14 +930,24 @@ is the source.
   `catalog.lensMounts` never decides.
 - Profile: the reader's, else the lens file's for that mount, else the lens file's own, else the source's assembly,
   else the mount's default for the image format. `null` in the file ends the search.
+- Explicit camera choices include one-way adapters from Nikon F to Z, Canon EF to RF and Sony A to E. The token
+  retains the lens mount, so a Nikon F lens can use `nikon-f.nikon-z-design-v1` without inheriting the Z default.
+  Both glass menus sort by maker and name with model numbers in numeric order.
 - A choice that cannot be honoured keeps the source on screen and stays selected, with its reason. No other camera is
   put in its place.
+
+**Glass-only comparisons.** The explicit `glass.<profile-id>[.r]` token uses a registered optical profile with no
+mount or camera default. `glass.auto` asks the reader to choose. This is the available comparison for a system
+without a native profile, including a film source with verified `comparisonAir`. It makes no assertion about adapting
+the lens or the size of the sensor. The normal clearance and geometry checks still apply. An unknown mount or stale
+profile never redirects to this mode. In a simulation the original last gap travels in the descriptor so source
+errata can still be checked against it while geometry checks use the substituted gap.
 
 **Evidence.** A profile is `measured` (every layer thickness read on a camera), `patentEquivalent` (the plate that lens
 patents for the mount design for) or `estimated` (at least one thickness assumed); the interface shows which. Defaults
 exist only where the evidence for a mount agrees. Thicknesses are never chosen by comparing a curve with a published
 chart. [Adding a Sensor-Stack Profile](../adding_a_sensor_stack_profile.md) has the rules. `npm run audit:sensor-stack`
-lists what every lens file says about its plates (`--census`) and compares source, default and other stacks by number.
+reports both plates and lenses (`--census`). Use `--census --lenses --csv` for one row per lens, including hidden designs. The impact audit accepts `--stack=glass.nikon-z-design-v1` for an explicit comparison.
 
 ### Teleconverter Composition
 

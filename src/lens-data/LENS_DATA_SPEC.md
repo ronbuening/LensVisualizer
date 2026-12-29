@@ -1,6 +1,6 @@
 # Lens Data Specification
 
-Reference for writing `*.data.ts` lens files in `src/lens-data/`, in lens-data format V2.3 (`schema: 2`). The sections
+Reference for writing `*.data.ts` lens files in `src/lens-data/`, in lens-data format V2.4 (`schema: 2`). The sections
 follow the order a file is written in. Teleconverters have their own spec,
 [TELECONVERTER_DATA_SPEC.md](TELECONVERTER_DATA_SPEC.md); the optional `*.analysis.md` companion follows
 [LENS_ANALYSIS_SPEC.md](LENS_ANALYSIS_SPEC.md).
@@ -30,6 +30,7 @@ between spec revisions requires no file changes.
 | V2.1 (2026-12-02) | [Finite-only focus](#focus-focus), including fixed focus and [zoom station far distances](#zoom-zoom). |
 | V2.2 (2026-12-22) | [Independent clear apertures](#independent-clear-apertures) on a face or in an air interval. |
 | V2.3 (2026-12-24) | [Rear-plate identities](#rear-plate-identity) and the lens's relation to [sensor glass](#sensor-stack). Both are optional and leave every trace unchanged. |
+| V2.4 (2026-12-28) | [Glass-only comparison](#sensor-stack) in a verified air gap ahead of film. The catalog checks review coverage independently of the portable schema. |
 
 ## Quick Start
 
@@ -1865,6 +1866,7 @@ sensorStack: { source: "assembly", plates: 1 },
 | `source` | see below | ✓ | What stands between the last lens surface and the image in the source prescription. |
 | `plates` | `number` | with `"assembly"` | How many trailing `rearPlates` make up the complete assembly. Each needs `owner: "camera"` and a role that can be sensor glass. Plates ahead of them stay in every simulation. |
 | `note` | `string` | without `"assembly"` | What the review rests on, in plain English. |
+| `comparisonAir` | `true` | only with `"none"` | The final gap is verified air. The only permitted rear plates are lens-owned protective windows. A comparison adds glass behind them, leaving the windows in place. |
 | `defaultMount` | mount id | | The mount a simulation starts from on a multi-mount lens. Left out, the reader is asked. |
 | `profile` | profile | | A default for this lens on every mount; see below. |
 | `byMount` | `{ [mountId]: profile }` | | A default for one mount, ahead of `profile` and of the shared default. |
@@ -1875,17 +1877,26 @@ sensorStack: { source: "assembly", plates: 1 },
 | `"air"` | The source lists no sensor glass and its last gap is physical air to the image, checked against its paraxial focus. | Puts the camera's glass into that air. |
 | `"airEquivalent"` | The last gap counts glass as air (t/n), as an "in air" back focus or a hand-made fold does. | Puts the glass in at its true length and places the image plane where the source focuses. |
 | `"unresolved"` | It was reviewed, and the plates or the gap cannot be read with confidence. | Refused, with the reason shown. |
-| `"none"` | No digital sensor stands behind the design: a film-only mount, a film camera with a fixed lens, a camera tube. | Refused, with the reason shown. |
+| `"none"` | No digital sensor stands behind the design: a film-only mount, a film camera with a fixed lens, a camera tube. | No native camera simulation. Glass-only comparison requires `comparisonAir`. |
 
-Left out, nobody has reviewed the lens, and it shows its source prescription only. A plain back focus is no evidence
-for `"air"`. Before writing it, check that the source says nothing of a filter or cover glass, that the gap is not
-labelled as an air-converted value, and that the design focuses on its own image plane.
+Every catalog lens needs a review, including hidden designs and lenses without a mount. Every rear plate in a lens or
+converter needs an identity. The portable schema still accepts unreviewed drafts. The viewer explains a missing review
+and keeps the source prescription.
+
+A plain back focus is no evidence for `"air"` or `comparisonAir`. Check the transcribed surfaces, the source notes and
+the paraxial focus at the authored zoom stations. Look for cover glass, filters and an air-converted back focus in the
+source. A filter in the lens stays in the trace. Where a printed image plane differs from paraxial focus, establish
+what it represents or keep the gap unresolved. For a mixed film/digital mount, describe the source gap independently
+of the camera a reader might choose. A reviewed film-only source stays `"none"`, even with `comparisonAir`.
+Film-era lenses and film-only mounts or formats start without sensor glass. A comparison requires an explicit
+profile choice. A published film plane can be clear even when the prescription misses focus. Keep its printed
+position and document the residual separately from the evidence for the air gap.
 
 A `profile` or a `byMount` entry is one of three things:
 
 - a string: the id of a shared profile in `src/utils/catalog/sensorStackProfiles.ts`, whose mounts must fit the lens;
 - an object: a profile for this lens alone, `{ name, kind, layers, sources, assumptions? }`, with the layers in order
-  from lens to image, each `{ role, thicknessMm, nd, vd, glass?, gapAfterMm, sd? }`. Give a fixed-lens camera with known
+  from lens to image, each `{ role, thicknessMm, nd, vd, dPgF?, glass?, gapAfterMm, sd? }`. Give a fixed-lens camera with known
   sensor glass this form;
 - `null`: no automatic default, although shared ones exist.
 

@@ -190,6 +190,11 @@ const LENS_DATA = {
     }, // L7 front (asph)
     { label: "12", R: -16.394, sd: 8.0 }, // L7 rear → BFD
   ],
+  sensorStack: {
+    source: "none",
+    note: "This fixed lens forms its image on film. The prescription has no sensor stack.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: {

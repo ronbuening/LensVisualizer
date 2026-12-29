@@ -272,8 +272,9 @@ const LENS_DATA = {
 
   /* ── Sensor glass ── how the source relates to the glass ahead of a camera's sensor, once checked against it. With
    *    plates: how many trailing ones are the camera's whole assembly. Without: "air", "airEquivalent", "unresolved" or
-   *    "none", with a note. Left out means not reviewed. See LENS_DATA_SPEC.md § Sensor Stack. */
+   *    "none", with a note. Required in the catalog. See LENS_DATA_SPEC.md § Sensor Stack. */
   // sensorStack: { source: "assembly", plates: 1 },
+  // sensorStack: { source: "none", comparisonAir: true, note: "The final air gap reaches the film plane." },
 
   /* ── Image surface ── only when the source gives the image surface a radius (curved sensor, curved film gate,
    *    Schmidt focal sphere). Shape only; the last gap still places it. See LENS_DATA_SPEC.md § Image Surface. */

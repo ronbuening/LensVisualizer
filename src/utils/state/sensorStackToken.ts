@@ -5,6 +5,8 @@
  * reported beside the source view instead of vanishing; `resolveSensorStack` decides what it comes to.
  */
 
+/** An explicit optical comparison names glass, never a mount or an automatic substitute. */
+export const GLASS_ONLY = "glass";
 const AUTO = "auto";
 const REFOCUSED = "r";
 /** `<mount|auto>.<profile|auto>`, with `.r` when the image plane follows focus. */

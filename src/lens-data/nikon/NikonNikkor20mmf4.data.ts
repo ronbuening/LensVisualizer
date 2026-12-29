@@ -281,6 +281,10 @@ const LENS_DATA = {
     { label: "18", R: -185.348, d: 1.682, sd: 6.2, medium: 11 },
     { label: "19", R: -15.222, sd: 6.2 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 34.100 mm air gap after surface 19 ends within 0.008 mm of paraxial focus.",
+  },
 
   /* ── Focus configuration ──
    * closeFocusM is the calculated object-to-image distance (566.9 mm) of the published 1/25× state, not the

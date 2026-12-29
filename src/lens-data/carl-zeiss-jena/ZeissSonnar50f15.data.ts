@@ -170,6 +170,11 @@ const LENS_DATA = {
     { label: "9", R: -11.03, d: 4.2, sd: 9.5, medium: 7 }, // L6→L7 junction (L7 front)
     { label: "10", R: -44.53, sd: 12.3 }, // L7 rear → air (d = BFD)
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: {

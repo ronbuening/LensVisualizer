@@ -193,6 +193,10 @@ const LENS_DATA = {
     { label: "19", R: 85.957, d: 6.0, sd: 18.5, medium: 10 }, // L3P front
     { label: "20", R: -85.957, d: 41.05, sd: 18.5 }, // L3P rear → image (BFD)
   ],
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source expresses back focus as an air-equivalent distance. The model has no separate sensor plate.",
+  },
 
   /* ── Focus configuration ── */
   focus: {

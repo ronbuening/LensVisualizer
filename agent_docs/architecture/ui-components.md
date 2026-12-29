@@ -63,7 +63,9 @@ Simulation). It is offered for a lens whose source lists rear plates or that has
 what is on screen: `SENSOR: SOURCE`, the simulated thickness, a request to choose, or a warning when a choice cannot be
 honoured. The panel shows thickness, layers, the basis of the numbers, assumptions, sources and the focus shift, and
 returns to the source in one click. Waiting for a mount or for a glass is not an error and is not shown as one. Profile
-names, evidence and sources are English data and carry `lang`.
+names, evidence and sources are English data and carry `lang`. Both mount and glass choices use `LensSelector`.
+The glass list filters by name or thickness and labels adapted bodies. `DropdownPanel` tracks a nested selector's
+portal so choosing a row or pressing Escape in the list leaves the surrounding dialog open.
 
 Patent-positions mode is the SLIDERS / PATENT POSITIONS group drawn by `PositionModeToggle` in `BreadcrumbBar`, ahead
 of the search link and theme toggles. Below the wide breakpoint it collapses to one PATENT on/off button so the

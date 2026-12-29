@@ -1513,7 +1513,10 @@ const LENS_DATA = {
     maxFNumber: 40,
     blades: 7,
   },
-  sensorStack: { source: "air", note: "The source table lists no cover glass or filter behind the last lens surface." },
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source expresses back focus as an air-equivalent distance. The model has no separate sensor plate.",
+  },
 
   groups: [
     {

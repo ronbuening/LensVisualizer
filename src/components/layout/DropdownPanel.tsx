@@ -7,14 +7,19 @@
  * so callers can imperatively scroll within the panel (e.g. LensSelector).
  */
 
-import { forwardRef } from "react";
+import { createContext, forwardRef, useContext, useRef } from "react";
 import ReactDOM from "react-dom";
 import type { RefObject } from "react";
 import type { Theme } from "../../types/theme.js";
 import useDismissableDropdown from "../hooks/useDismissableDropdown.js";
 
+/** A nested selector opens in its own body portal, outside the panel that owns its trigger. */
+const ChildPanel = createContext<RefObject<HTMLDivElement | null> | null>(null);
+
 export interface DropdownPanelPos {
   top: number;
+  /** Anchor the bottom edge here when the trigger is near the bottom of the viewport. */
+  above?: boolean;
   /** Left edge (px). Mutually exclusive with `right`. */
   left?: number;
   /** Right edge distance from viewport right (px). Use for right-aligned panels. */
@@ -39,11 +44,14 @@ const DropdownPanel = forwardRef<HTMLDivElement, DropdownPanelProps>(function Dr
   { open, pos, triggerRef, onClose, theme: t, children },
   ref,
 ) {
-  const innerRef = useDismissableDropdown<HTMLDivElement>(open, triggerRef, onClose);
+  const parent = useContext(ChildPanel);
+  const child = useRef<HTMLDivElement>(null);
+  const innerRef = useDismissableDropdown<HTMLDivElement>(open, triggerRef, onClose, child);
 
   // Merge forwarded ref with local ref so we can use both
   const setRef = (el: HTMLDivElement | null) => {
     innerRef.current = el;
+    if (parent) parent.current = el;
     if (typeof ref === "function") {
       ref(el);
     } else if (ref) {
@@ -59,6 +67,7 @@ const DropdownPanel = forwardRef<HTMLDivElement, DropdownPanelProps>(function Dr
       style={{
         position: "fixed",
         top: pos.top,
+        transform: pos.above ? "translateY(-100%)" : undefined,
         ...(pos.right != null ? { right: pos.right } : { left: pos.left }),
         ...(pos.width != null ? { width: pos.width } : {}),
         ...(pos.maxHeight != null ? { maxHeight: pos.maxHeight, overflowY: "scroll" } : {}),
@@ -73,7 +82,7 @@ const DropdownPanel = forwardRef<HTMLDivElement, DropdownPanelProps>(function Dr
         willChange: "transform",
       }}
     >
-      {children}
+      <ChildPanel.Provider value={child}>{children}</ChildPanel.Provider>
     </div>
   );
 

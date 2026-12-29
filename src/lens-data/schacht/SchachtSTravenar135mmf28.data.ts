@@ -137,6 +137,11 @@ const LENS_DATA = {
     { label: "7", R: 179.955, d: 3.996, sd: 18.5, medium: 4 },
     { label: "8", R: -259.335, d: 68.445, sd: 18.5 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   // 1e15 holds the lens at infinity: no reliable minimum focus distance for the product is known.

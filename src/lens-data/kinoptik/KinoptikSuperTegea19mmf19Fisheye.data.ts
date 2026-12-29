@@ -204,6 +204,11 @@ const LENS_DATA = {
     { label: "13", R: 22.888, d: 1.02, sd: 4.55, medium: 7 },
     { label: "14", R: -22.888, d: 9.28, sd: 4.55 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This early motion-picture prescription specifies no digital sensor or filter stack.",
+    comparisonAir: true,
+  },
 
   focus: { closeFocusM: 1000000, description: "Fixed focus; no moving groups are modeled." },
 
