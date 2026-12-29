@@ -268,6 +268,12 @@ const LENS_DATA = {
       d: 112.792,
     },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane. The patent leaves out the rear slip-in filter of the production lens.",
+    comparisonAir: true,
+  },
+
   focus: {
     closeFocusM: 3,
     keyframes: [0, 0.09531, 0.19061, 0.27957, 0.3717, 0.46065, 0.54961, 0.63538, 0.7153, 0.7916, 0.8642, 0.9335, 1],

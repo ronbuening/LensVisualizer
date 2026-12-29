@@ -298,8 +298,16 @@ const LENS_DATA = {
       gapAfterMm: 1.155,
       source:
         "WO 2020/119907 A1, Table 1, surfaces 23–25. The printed gap after the plate is 1.0 mm. The calculated d-line paraxial gap is 1.155 mm, consistent with the sharp axial focus in Fig. 7.",
+      identity: {
+        role: "coverGlass",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent's table names the last plate as cover glass and puts it 1 mm ahead of the image plane. The text describes the lens as an interchangeable objective for a digital single-lens reflex camera.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "10" },
