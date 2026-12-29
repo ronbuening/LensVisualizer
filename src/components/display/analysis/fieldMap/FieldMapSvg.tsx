@@ -237,6 +237,16 @@ export default function FieldMapSvg({
       )
     : 0;
 
+  // The optical axis can lie beyond the sensor. Start at the point where the keyboard ray enters the frame.
+  const startMm = frame.rect
+    ? reachMm *
+      Math.max(
+        0,
+        (Math.abs(frame.axis.xMm) - widthMm / 2) / (Math.abs(frame.axis.xMm) + widthMm / 2),
+        (Math.abs(frame.axis.yMm) - heightMm / 2) / (Math.abs(frame.axis.yMm) + heightMm / 2),
+      )
+    : 0;
+
   const probeAt = (event: PointerEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.querySelector("svg")?.getBoundingClientRect();
     if (!rect || !(rect.width > 0)) return null;
@@ -263,8 +273,8 @@ export default function FieldMapSvg({
     const step = ({ ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 } as Record<string, number>)[event.key];
     if (!step) return;
     event.preventDefault();
-    const next = (probe?.radiusMm ?? 0) + (step * reachMm) / PROBE_STEPS;
-    onProbe({ radiusMm: Math.min(reachMm, Math.max(0, next)), angleRad: keyboardAngle, pinned: true });
+    const next = (probe?.radiusMm ?? startMm) + (step * (reachMm - startMm)) / PROBE_STEPS;
+    onProbe({ radiusMm: Math.min(reachMm, Math.max(startMm, next)), angleRad: keyboardAngle, pinned: true });
   };
 
   return (

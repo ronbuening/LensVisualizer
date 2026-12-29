@@ -523,6 +523,10 @@ const LENS_DATA = {
       sd: 16.55,
     },
   ],
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source expresses back focus as an air-equivalent distance. The model has no separate sensor plate.",
+  },
   focus: {
     closeFocusM: 0.3,
     description: "Inner focus by positive L2; patent tabulates 1.61 mm objectward travel from infinity to β=-0.1.",

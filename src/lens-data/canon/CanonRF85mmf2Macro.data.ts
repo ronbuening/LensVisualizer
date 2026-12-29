@@ -289,6 +289,11 @@ const LENS_DATA = {
   /* ── Aperture configuration ── */
   aperture: { nominalFNumber: 2.06, fStops: [2.06, 2.8, 4, 5.6, 8, 11, 16, 22, 29], maxFNumber: 29, blades: 9 },
 
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source expresses back focus as an air-equivalent distance. The model has no separate sensor plate.",
+  },
+
   /* ── Group and doublet annotations ── */
   groups: [
     { text: "L1 (FRONT)", fromSurface: "1", toSurface: "12" },

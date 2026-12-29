@@ -117,3 +117,18 @@ Table 7 (PDF page 23) and repeated claim 16 (page 27) of US 4,699,475 both print
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US4699475.pdf`, Embodiment 7, PDF page 23.
+- The source tabulates all three infinity states. The focal lengths match (36.2 / 60 / 103 mm).
+- The zoom gaps after S6, S20 and S28 match the print at every station.
+- The gap after S14 is the printed spacing less a constant 0.800 mm.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-28 — Film plane and optional sensor glass
+
+US 4,699,475, columns 5–6, describes the 35 mm still-camera system and defines Bf from the third group to the
+image point. Figure 14 (PDF p. 7) shows clear space after L16. Table 7 (PDF p. 23) ends at R28 and prints Bf
+as 52.36, 65.30 and 78.24 mm. The film prescription has no sensor plate. A glass comparison uses those air
+distances, preserving the source's focus discrepancy and its unresolved erratum.

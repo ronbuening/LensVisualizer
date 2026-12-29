@@ -147,3 +147,10 @@ Text sync: header: "closeFocusM remains scalar" → per-station values record th
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JPWO2020012638A1.pdf`, Numerical Example 8, PDF pages 34-35.
+- The source tabulates all three infinity states. The focal lengths match (16.46 / 35.04 / 48.5 mm).
+- The zoom gaps after S5, S14 and S16A match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

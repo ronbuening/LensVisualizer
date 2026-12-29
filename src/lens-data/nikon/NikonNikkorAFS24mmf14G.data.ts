@@ -276,6 +276,10 @@ const LENS_DATA = {
     { label: "24", R: -49.484, d: 3.845, sd: 16.8, medium: 14 },
     { label: "25", R: -30.653, sd: 16.8 },
   ],
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source describes plate PT without a separate layer in the modeled table. The last gap represents the path to the image in air.",
+  },
 
   focus: {
     closeFocusM: 0.25,

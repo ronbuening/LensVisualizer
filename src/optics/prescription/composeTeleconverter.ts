@@ -134,6 +134,9 @@ export function composeTeleconverter(
       fromSurface: label(tc.surfaces[0].label),
       toSurface: label(tc.surfaces[tc.surfaces.length - 1].label),
     });
+  /* The composed final gap is the converter's air back focus less the host's plates, so with no host plate it already
+   * counts the converter's own reference glass as air. */
+  if (lens.sensorStack?.source === "air") lens.sensorStack.source = "airEquivalent";
   delete lens.catalog.acceptsTeleconverters;
   delete lens.catalog.opticalConfiguration;
   result.attachedTeleconverter = {

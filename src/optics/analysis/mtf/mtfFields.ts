@@ -6,13 +6,15 @@
  * radius when the lens declares an image format or circle, otherwise the modeled edge. Targets
  * map to chief-ray field angles through the same exact image-height inversion as the Distortion
  * tab (infinity) or a root solve on the aimed finite-source chief (documented conjugates).
+ * Shifted scans solve on the selected focus plane using signed fractions of sensor half-height.
  * Heights beyond the modeled edge, which the authored clear apertures leave unlit or without a
  * chief ray to place them by, are reported as outside the model rather than traced.
  */
 
+import { fieldMapFrameReachMm } from "../fieldMap/frameGeometry.js";
 import { runtimeView } from "../../prescription/runtimeView.js";
 import { IMAGE_FORMAT_BY_ID, isImageFormatId } from "../../../utils/catalog/lensTaxonomy.js";
-import type { MtfFieldGeometry, MtfOptions, MtfSupport } from "../../../types/mtf.js";
+import type { MtfFieldGeometry, MtfMapFrame, MtfOptions, MtfSupport } from "../../../types/mtf.js";
 import {
   computeFieldGeometryAtState,
   solveFieldAnglesForImageHeightsAccurateForRuntimeLens,
@@ -21,11 +23,14 @@ import { MAX_FIELD_LAUNCH_DEG, projectionLaunchSlopeForField } from "../../field
 import { halfFieldAtZoom } from "../../state/stationTables.js";
 import { isFiniteOnlyFocus } from "../../state/focusDistance.js";
 import { solveScalarRoot } from "../../math/rootSolve.js";
+import { prepareAimedPupilLaunchForState } from "../pupils/aimedPupil.js";
 import { traceEngineRay } from "../../trace/rayAdapters.js";
 import { annularStopZoneForState } from "../../field/geometry.js";
 import type { PreparedGeometry } from "../../types.js";
 import {
+  type MtfFieldLaunch,
   findMtfFieldFootprint,
+  mtfAimSpectrum,
   mtfImagePoint,
   mtfLaunchRay,
   mtfTraceOptions,
@@ -36,6 +41,10 @@ import {
 /** One requested field sample resolved to a chief-ray angle, or to a reason it is not traced. */
 export interface MtfFieldTarget {
   fraction: number;
+  sensorHeightMm?: number;
+  /** The reference chief determines a unique direction or object point for all wavelengths. */
+  launch?: MtfFieldLaunch;
+  targetFailure?: "target-undefined" | "target-unreachable";
   targetImageHeightMm: number;
   /** Chief-ray field angle in degrees; null when the height is outside the modeled field or unsolved. */
   fieldAngleDeg: number | null;
@@ -100,6 +109,17 @@ export function declaredFormatRadiusMm(state: PreparedGeometry): number | null {
 }
 
 /**
+ * Where a shifted lens's axis lands on a field-map frame.
+ *
+ * @param frame - capture rectangle, its shift and the side the shift acts along
+ * @returns axis point relative to the frame centre in mm, x along the width and y down the height
+ */
+export function mtfMapAxis(frame: MtfMapFrame): { xMm: number; yMm: number } {
+  const alongWidth = (frame.shiftSide === "long") === frame.widthMm >= frame.heightMm;
+  return alongWidth ? { xMm: -frame.shiftMm, yMm: 0 } : { xMm: 0, yMm: -frame.shiftMm };
+}
+
+/**
  * Resolve the MTF field axis for one state.
  *
  * The edge is first the largest height whose chief ray passes every clear aperture. Where that
@@ -114,6 +134,7 @@ export function declaredFormatRadiusMm(state: PreparedGeometry): number | null {
  * @param startDeg - starting edge estimate from `mtfModeledHalfField`
  * @param chiefHeight - real chief image height for this state's conjugate (see `mtfChiefHeight`)
  * @param beyond - heights past the chief's own clip; omitted to stop at the chief's edge
+ * @param scan - physical centerline or frame map whose farthest point sets the radial extent
  * @returns reference and edge heights, or null when no chief ray reaches the image
  */
 export function resolveMtfFieldGeometry(
@@ -121,8 +142,15 @@ export function resolveMtfFieldGeometry(
   startDeg: number,
   chiefHeight: MtfChiefHeight,
   beyond?: MtfBeyondChiefClip,
+  scan: Pick<MtfSupport, "shiftedSensor" | "fieldMap"> = {},
 ): MtfFieldGeometry | null {
-  const formatRadius = declaredFormatRadiusMm(state);
+  const { shiftedSensor: sensor, fieldMap } = scan;
+  // Use the actual frame dimensions, including for formats whose catalog diagonal is rounded.
+  const formatRadius = fieldMap
+    ? fieldMapFrameReachMm({ rect: fieldMap, axis: mtfMapAxis(fieldMap) })
+    : sensor
+      ? sensor.halfHeightMm + Math.abs(sensor.shiftMm)
+      : declaredFormatRadiusMm(state);
   let edge = findModeledEdge(
     chiefHeight,
     startDeg,
@@ -153,7 +181,13 @@ export function resolveMtfFieldGeometry(
     modeledEdgeAngleDeg: edge.angle,
     chiefEdgeHeightMm: capped(chiefEdge.height),
     chiefEdgeAngleDeg: chiefEdge.angle,
-    basis: formatRadius !== null ? "format-corner" : "modeled-edge",
+    basis: fieldMap
+      ? "field-map"
+      : sensor
+        ? "shifted-sensor"
+        : formatRadius !== null
+          ? "format-corner"
+          : "modeled-edge",
   };
 }
 
@@ -288,7 +322,7 @@ function solveStopHeightCrossing(
  * @param fractions - requested fractions of the reference height
  * @param chiefHeight - chief image height for this state's conjugate, traced without aperture
  *   checks so heights beyond the chief's own clip still resolve
- * @param infinity - true to use the shared exact infinity inversion up to the chief's own clip
+ * @param support - identifies finite conjugates and shifted sensor scans that need a direct chief solve
  * @returns one target per requested fraction, in request order
  */
 export function resolveMtfFieldTargets(
@@ -296,13 +330,17 @@ export function resolveMtfFieldTargets(
   geometry: MtfFieldGeometry,
   fractions: readonly number[],
   chiefHeight: MtfChiefHeight,
-  infinity: boolean,
+  support: MtfSupport,
 ): MtfFieldTarget[] {
+  const sensor = support.shiftedSensor;
   const edgeTolerance = geometry.modeledEdgeHeightMm * 1e-9 + 1e-9;
   const targets: MtfFieldTarget[] = fractions.map((fraction) => {
-    const targetImageHeightMm = fraction * geometry.referenceHeightMm;
+    // A rotation by 180° preserves both MTF magnitudes along the vertical meridian.
+    const height = fraction * (sensor?.halfHeightMm ?? geometry.referenceHeightMm);
+    const targetImageHeightMm = sensor ? Math.abs(height + sensor.shiftMm) : height;
     return {
       fraction,
+      sensorHeightMm: sensor ? height : undefined,
       targetImageHeightMm,
       fieldAngleDeg: targetImageHeightMm < HEIGHT_TOLERANCE_MM ? 0 : null,
       outsideModel: targetImageHeightMm > geometry.modeledEdgeHeightMm + edgeTolerance,
@@ -349,7 +387,8 @@ export function resolveMtfFieldTargets(
       target.fieldAngleDeg = solution.status === "converged" ? solution.root : null;
     }
   };
-  if (!infinity || mtfUsesDesignReference(state)) {
+  // The shared infinity inversion targets the authored plane. Shifted scans use the selected focus plane.
+  if (support.conjugate || sensor || support.fieldMap || mtfUsesDesignReference(state)) {
     solveOnChief(solvable, 0, geometry.modeledEdgeAngleDeg);
     return targets;
   }
@@ -398,6 +437,7 @@ export function resolveMtfFieldTargets(
  * @param options - MTF request
  * @param support - support record, including any finite conjugate
  * @param checkApertures - false to trace the chief through every surface regardless of its rim
+ * @param imagePlaneZ - plane used to place the shifted scan after any axial refocus
  * @returns lateral radial chief height on the image surface in mm, or NaN when the chief cannot be established or clips
  */
 export function mtfChiefHeight(
@@ -405,6 +445,7 @@ export function mtfChiefHeight(
   options: MtfOptions,
   support: MtfSupport,
   checkApertures = true,
+  imagePlaneZ = state.imgZ,
 ): MtfChiefHeight {
   if (mtfUsesDesignReference(state)) {
     return (fieldAngleDeg) => {
@@ -412,12 +453,27 @@ export function mtfChiefHeight(
       return point ? Math.hypot(point.x, point.y) : NaN;
     };
   }
-  const checked = mtfTraceOptions(state, options, support, support.spectralLines[0]);
+  const line = support.spectralLines[0];
+  const checked = mtfTraceOptions(state, options, support, line);
+  // In a shifted scan the requested height is a physical sensor coordinate. Aim the chief at the same
+  // wavelength as the bundle reference (555 nm for photopic), which can differ from the prescription.
+  const spectrum = support.shiftedSensor || support.fieldMap ? mtfAimSpectrum(state, support, line) : undefined;
   const traceOptions = checkApertures ? checked : { ...checked, checkSemiDiameter: false, stopOnClip: false };
   return (fieldAngleDeg) => {
     const launch = prepareMtfFieldLaunch(state, options, support, fieldAngleDeg);
     if (!launch) return NaN;
-    const point = mtfImagePoint(state, traceEngineRay(state, mtfLaunchRay(launch, 0, 0), traceOptions));
+    const chief =
+      spectrum && launch.aim
+        ? prepareAimedPupilLaunchForState(
+            state,
+            { stopSemiDiameterMm: options.stopSemiDiameterMm, launchScaleMm: options.pupilSemiDiameterMm },
+            [],
+            launch.aim,
+            spectrum,
+          )?.chief
+        : undefined;
+    const ray = chief?.status === "aimed" ? chief : mtfLaunchRay(launch, 0, 0);
+    const point = mtfImagePoint(state, traceEngineRay(state, ray, traceOptions), imagePlaneZ);
     return point ? Math.hypot(point.x, point.y) : NaN;
   };
 }
@@ -433,13 +489,19 @@ export function mtfChiefHeight(
  * @param state - prepared optical state
  * @param options - MTF request
  * @param support - support record, including any finite conjugate
+ * @param imagePlaneZ - plane used for both the checked and unchecked chief height
  * @returns radial chief height in mm, or NaN when no light reaches the image at that field or the unchecked chief
  *   cannot be traced
  */
-export function mtfBeamHeight(state: PreparedGeometry, options: MtfOptions, support: MtfSupport): MtfChiefHeight {
-  const transmitted = mtfChiefHeight(state, options, support);
+export function mtfBeamHeight(
+  state: PreparedGeometry,
+  options: MtfOptions,
+  support: MtfSupport,
+  imagePlaneZ = state.imgZ,
+): MtfChiefHeight {
+  const transmitted = mtfChiefHeight(state, options, support, true, imagePlaneZ);
   if (mtfUsesDesignReference(state)) return transmitted;
-  const reference = mtfChiefHeight(state, options, support, false);
+  const reference = mtfChiefHeight(state, options, support, false, imagePlaneZ);
   return (fieldAngleDeg) => {
     const height = transmitted(fieldAngleDeg);
     if (Number.isFinite(height)) return height;

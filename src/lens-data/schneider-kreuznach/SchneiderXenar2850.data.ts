@@ -150,6 +150,11 @@ const LENS_DATA = {
     // Published p'o scaled directly; it is not replaced by the slightly different computed BFD.
     { label: "9", R: -19.679060178165, d: 40.938446408756, sd: 8.25 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This historical prescription specifies no digital camera or sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 0.75,

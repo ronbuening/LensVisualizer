@@ -17,7 +17,12 @@ export function compileLens(ingested: IngestedPrescription<CanonicalLens>): Comp
   const cached = COMPILED_BY_CANONICAL.get(ingested.prescription);
   if (cached) return cached;
   assertValidLensData(ingested.prescription, validateCanonicalLens(ingested, descriptor));
-  const compiled = compileCanonicalUncached(ingested.prescription, ingested.provenance, descriptor);
+  const compiled = compileCanonicalUncached(
+    ingested.prescription,
+    ingested.provenance,
+    descriptor,
+    ingested.sensorStackSimulation,
+  );
   associateCanonical(compiled.source, ingested);
   COMPILED_BY_CANONICAL.set(ingested.prescription, compiled);
   return compiled;

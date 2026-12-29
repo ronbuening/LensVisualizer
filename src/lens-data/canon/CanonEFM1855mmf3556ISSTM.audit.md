@@ -29,3 +29,11 @@ Patent: US 2013/0335830 A1, Numerical Embodiment 1, Figure 1
 - The match at the middle and telephoto stations rests on surface 13's printed 9.67 mm clear diameter (sd 4.835), not on the iris. Iris alone, the three printed F-numbers need 4.9280 / 4.9013 / 4.8923 mm (spread 0.73 %; no single radius lies inside all three rounding intervals, gap 0.50 %), and the fixed iris by itself passes f/3.600 / f/4.249 / f/5.652 by direct trace with the rims ignored. At the wide station the stated marginal ray meets surface 14 at 5.4756 mm against its 5.475 mm rim, which is why that rim is named as the limiter.
 - Confirmed unchanged against the page: radius and effective diameter of all 25 surface rows (file sd = diameter / 2 on every row), the stop spacing (0.80 mm after surface 16, 2.00 mm before surface 18), and the variable gaps d3, d9, d11, d13, d19, d21. Computed EFL is 18.5707 / 27.8230 / 53.3485 mm against the printed 18.58 / 27.82 / 53.36.
 - Left open: patent surfaces 26–29 (block G) remain folded into d25 as a 2.7277 mm air equivalent rather than authored as `rearPlates`; outside this row.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20130335830A1.pdf`, Numerical Embodiment 1, PDF page 43.
+- The source tabulates all three infinity states. The focal lengths match (18.58 / 27.82 / 53.36 mm).
+- The zoom gaps after S3, S9, S11 and S13 match the print at every station.
+- The gap after S25 is the printed spacing plus a constant 2.7277 mm.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

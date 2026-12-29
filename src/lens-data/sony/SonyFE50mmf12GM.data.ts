@@ -366,8 +366,16 @@ const LENS_DATA = {
       glass: "N-BK7",
       gapAfterMm: 1.0,
       source: "JP 2022-140076 A, Example 1 Table 1 surfaces 26–27",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes FL as an optical member such as a cover glass that protects the image sensor, or a low-pass or infrared-cut filter.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "GR1", fromSurface: "1", toSurface: "7A" },

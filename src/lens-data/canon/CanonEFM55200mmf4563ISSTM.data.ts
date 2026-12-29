@@ -1177,8 +1177,16 @@ const LENS_DATA = {
       gapAfterMm: 1.73,
       source:
         "JP 2014-219616 A Example 1, surfaces 30–31: the camera-side optical block GB (¶0023, ¶0064). Its clear semi-diameter is not printed; the plate does not clip.",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent calls the block an optical block corresponding to a filter, a faceplate, a low-pass filter or an infrared-cut filter.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
   groups: [
     {
       text: "B1",

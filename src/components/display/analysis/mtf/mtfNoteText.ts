@@ -29,7 +29,12 @@ const PLAIN = {
   "blocking-surface": "mtfNotes.blocking",
   "tilted-image-plane": "mtfNotes.tiltedPlane",
   "non-forward-image-plane": "mtfNotes.backwardPlane",
+  "physical-frame": "mtfNotes.physicalFrame",
   "active-movement": "mtfNotes.movement",
+  "tilt-diffraction": "mtf.tilt",
+  "tilt-map": "fieldMap.tilt",
+  "target-unreachable": "mtf.target.unreachable",
+  "target-undefined": "mtf.target.undefined",
   "folded-diffraction": "mtfNotes.foldedDiffraction",
   "obstructed-diffraction": "mtfNotes.obstructedDiffraction",
   "both-geometric": "mtfNotes.bothGeometric",
@@ -262,10 +267,17 @@ function limitationFactsText(limitation: MtfDataLimitation, words: Words): strin
     case "short-field": {
       const height = heightFormat(limitation.referenceHeightMm - limitation.edgeHeightMm);
       return sentences([
-        msg(limitation.annular ? "mtfData.fieldEndsAnnulus" : "mtfData.fieldEndsAperture", {
-          edge: height(limitation.edgeHeightMm),
-          corner: height(limitation.referenceHeightMm),
-        }),
+        msg(
+          limitation.physicalFrame
+            ? "mtf.extent"
+            : limitation.annular
+              ? "mtfData.fieldEndsAnnulus"
+              : "mtfData.fieldEndsAperture",
+          {
+            edge: height(limitation.edgeHeightMm),
+            corner: height(limitation.referenceHeightMm),
+          },
+        ),
         msg("mtfData.uncharted", { count: limitation.uncharted, total: limitation.fields }),
       ]);
     }

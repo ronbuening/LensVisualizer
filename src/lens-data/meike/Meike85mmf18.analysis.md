@@ -17,7 +17,7 @@ Meike lists the lens, now sold as the AF 85mm F1.8 SE, at 85 mm, f/1.8 to f/22, 
 
 Nine spherical elements form six air-spaced groups: two positive singlets (L1, L2), the cemented doublet U1 (L3 + L4), the aperture stop, the cemented focusing doublet U2 (L5 + L6), the cemented doublet U3 (L7 + L8) and a positive rear singlet (L9). The patent describes the front pair with U1 and U3 with L9 as front and rear groups whose powers are arranged symmetrically about the stop and U2 (claim 3, ¶0030). The front pair (combined f = 78.4 mm) and L9 (f = 63.6 mm) carry most of the positive power; U1 (f = −434.4 mm) and U3 (f = +638.0 mm) are weak doublets of opposite sign; U2 (f = −59.3 mm) is the only strongly negative group. Every surface is spherical, and ¶0020 attributes the low cost and compact build to the nine spherical glass elements.
 
-The table prints each cemented interface twice with 0.00 mm of air between (rows 6, 11 and 15). The model merges each into one cemented surface, as the text describes, which leaves 15 refracting surfaces and the stop. Surface labels keep the patent's row numbers, so rows 6, 11 and 15 have no surface of their own and row 9 is the stop. The lens is 71.39 mm from S1 to S19, and the image plane lies 113.92 mm behind S1.
+The table prints each cemented interface twice with 0.00 mm of air between (rows 6, 11 and 15). The model merges each into one cemented surface, as the text describes, which leaves 15 refracting surfaces and the stop. Surface labels keep the patent's row numbers, so rows 6, 11 and 15 have no surface of their own and row 9 is the stop. The lens is 71.39 mm from S1 to S19, and the image plane lies 113.65 mm behind S1 (113.92 mm with the printed back gap).
 
 The example meets the patent's power and index conditions; the travel condition cannot be checked from the printed data:
 
@@ -68,7 +68,7 @@ U3 follows an 18.66 mm air space and is nearly afocal (f = +638.0 mm). The two g
 
 nd = 1.83481, νd = 42.73. Glass: H-ZLaF55D (CDGM). f = +63.6 mm.
 
-The rear positive element balances the front pair about the stop, with φ9/φ12 = 1.233 inside claim 3's range. The printed 42.53 mm air space to the image follows it.
+The rear positive element balances the front pair about the stop, with φ9/φ12 = 1.233 inside claim 3's range. The air space to the image follows it: 42.53 mm as printed, 42.262 mm in the model.
 
 ## Glass Identification and Selection
 
@@ -101,12 +101,12 @@ The printed clear apertures of S3 to S8 sit slightly inside the real f/1.8 axial
 |---|---|---|
 | Focal length | 85 mm (stated, ¶0035) | 85.645 mm (d line) |
 | F-number | 1.8 (stated); printed stop gives f/1.785 | f/1.8 stop; about f/1.83 with the printed rims |
-| S1 to image | 113.92 mm (sum of printed spacings) | 113.92 mm |
-| Last surface to image | 42.53 mm (printed) | 42.53 mm stored; paraxial back focus 42.262 mm |
+| S1 to image | 113.92 mm (sum of printed spacings) | 113.65 mm |
+| Last surface to image | 42.53 mm (printed) | 42.262 mm (re-solved for paraxial focus) |
 
 - The prescription is the patent's, not a confirmed factory one.
 - The computed focal length is 0.76 % longer than the stated 85 mm. Across the C to g lines it runs from 85.55 to 85.74 mm, so no wavelength reaches 85.0 mm and the stated value is a nominal one.
-- The stored image plane is the printed one, 0.268 mm beyond paraxial focus. The model's best axial focus lies about 0.3 mm in front of it, so sharpness at the stored plane falls short of the patent's MTF plots (Figs. 2 and 4).
+- The printed back gap would put the image plane 0.268 mm beyond paraxial focus. Fig. 3 plots all five colors' paraxial foci within −0.05 to +0.14 mm of the image plane, so the model re-solves the gap to 42.262 mm. Best axial focus then lies about 0.02 mm in front of the plane.
 - The model is static at infinity and says nothing about performance at 0.85 m.
 - All semi-diameters are the printed clear apertures, halved, except S19 (read as a transposed 34.00 mm); the stop radius follows F/1.8.
 - Dispersion rests on catalog data for the named glasses, not on production melts.

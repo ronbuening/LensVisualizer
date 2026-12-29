@@ -184,6 +184,11 @@ const LENS_DATA = {
     // Scaled published image distance 130.36 × 0.28 = 36.5008 mm.
     { label: "13", R: -15.568, d: 36.5008, sd: 5.3 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 0.9144,

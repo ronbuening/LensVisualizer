@@ -363,8 +363,16 @@ const LENS_DATA = {
       glass: "N-BK7",
       gapAfterMm: 22.81,
       source: "JP 2015-161792 A, Example 1 Table 1 surfaces 27–28",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent recommends placing a cover glass, prism, infrared-cut or low-pass filter there to suit the camera, and draws PP as a plane-parallel member assuming them. Its 22.81 mm of trailing air is a drawing convention: a plane plate's position in image space does not affect its aberrations.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1 +", fromSurface: "1", toSurface: "5" },

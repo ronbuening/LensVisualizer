@@ -268,6 +268,11 @@ const LENS_DATA = {
     { label: "23", R: 1429.65529, d: 2.885108, sd: 10.2, medium: 14 },
     { label: "24", R: -35.307566, d: 36.98621, sd: 10.5 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 0.25,

@@ -24,3 +24,10 @@ The data file cites `JPWO2015/141574A1`, Example 2. I checked the local untracke
 - Corrected `zoom.stations[0].nominalFNumber` 4→4.12 and `[2]` 5.6→5.78; middle 4.94 stays. Added `catalog.fNumber` marketing 4/design4.12. Table 2's FNO row is the source; marketed name and useful stop choices remain. No source radii, spacings, glasses or movement changed.
 - Inspected every exposed and cemented face. Figure 4A shoulders at S4/S7 belong to cemented boundaries; exposed concave arcs have no independently resolved further cap-end stroke. No cut, extension or SD change is justified. The compact G2 taper remains constrained by the literal gap geometry, without invented flat lands.
 - Surface/image-circle audits pass. All three corrected infinity stations are iris-limited (f/4.120,4.933,5.768; within 0.21% of source), and --raise proposes none. Nine actual SVG focus/zoom states have 13 finite paths with zero trim diagnostics; raster inspected. Source-coordinate/catalog-consistency checks pass; shared dispersion/parity/partial tests pass for this triad.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/WO_2015141574_A1.pdf`, Example 2, PDF page 26.
+- The source tabulates all three infinity states. The focal lengths match (56.61 / 135 / 194.07 mm).
+- The zoom gaps after S5, S10 and S23 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

@@ -491,8 +491,16 @@ const LENS_DATA = {
       ng: 1.5340786021505375,
       source:
         "JP 2019-144441 A, Numerical Example 1, p. 18, surfaces 25\u201326; C, F and g indices computed from the printed nd, \u03bdd, PgF and PdC. Rim not published.",
+      identity: {
+        role: "lowPassFilter",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent's reference signs identify the plate ahead of the image plane as LPF, a low-pass filter; it stands 1 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
   focus: {
     closeFocusM: 0.2578816,
     keyframes: [

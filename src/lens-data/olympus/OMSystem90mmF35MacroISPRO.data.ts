@@ -437,8 +437,16 @@ const LENS_DATA = {
       indexReference: "d",
       gapAfterMm: 2.045,
       source: "JP 2024-066164 A, Example 1, paragraph 0119 and surfaces 33–35.",
+      identity: {
+        role: "coverGlass",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes OF as a parallel plate, for example a cover glass, that protects the image sensor.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "9" },

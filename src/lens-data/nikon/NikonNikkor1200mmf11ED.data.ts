@@ -184,6 +184,10 @@ const LENS_DATA = {
       sd: 24.4,
     },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The patent and Nikon’s section put film 240.2 mm behind the last vertex. The air gap ends 0.14 mm behind paraxial focus.",
+  },
   focus: {
     closeFocusM: 1e15,
     description:

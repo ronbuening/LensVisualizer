@@ -54,6 +54,7 @@ export default function MountPage() {
   const prose =
     details &&
     catalogProse("mount", mountId, { era: details.era, formatNotes: details.formatNotes }, details.description);
+  /* The route preloads this mount's spec; the registry holds no other in the browser. */
   const mountSpec = MOUNT_SPECS[mountId];
   const diagramSpec = mountSpec?.mvpStatus === "not_applicable" ? undefined : mountSpec;
   const mountMakers = makersForMount(lenses);

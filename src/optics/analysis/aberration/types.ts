@@ -265,6 +265,9 @@ export interface ComaPointCloudPreviewFieldResult extends ComaRayAccounting {
   centroidSagittalImageHeight: number;
   rmsRadiusMm: number;
   rmsRadiusUm: number;
+  /** Radii about the centroid enclosing 50 % and 80 % of the traced energy; null below ten usable rays. Geometric. */
+  ee50RadiusUm: number | null;
+  ee80RadiusUm: number | null;
   tangentialSpanMm: number;
   tangentialSpanUm: number;
   sagittalSpanMm: number;

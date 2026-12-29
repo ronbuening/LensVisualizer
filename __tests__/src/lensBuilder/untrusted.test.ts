@@ -490,8 +490,26 @@ describe("builder untrusted input gate", () => {
         gapAfterMm: 1,
         sd: 20,
         source: "Source",
+        identity: { role: "coverGlass", owner: "camera", basis: "stated", evidence: "Source" },
       },
     ];
+    draft.sensorStack = {
+      source: "assembly",
+      plates: 1,
+      note: "Source",
+      defaultMount: "sony-fe",
+      profile: "sony-e-full-frame-design-v1",
+      byMount: {
+        "canon-rf": null,
+        "sony-fe": {
+          name: "Body",
+          kind: "measured",
+          layers: [{ role: "coverGlass", thicknessMm: 1, nd: 1.5, vd: 50, glass: "N-BK7", gapAfterMm: 1, sd: 20 }],
+          sources: ["Source"],
+          assumptions: "None",
+        },
+      },
+    };
     draft.imageSurface = {
       R: -80,
       asphere: { K: -0.5, A4: 1e-7 },

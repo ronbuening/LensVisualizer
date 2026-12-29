@@ -9,6 +9,7 @@ import type { ImageFormatId, LensMountId } from "../utils/catalog/lensTaxonomy.j
 import type { AsphericCoefficients } from "./asphericSchema.js";
 import type { SurfaceDispersion } from "./dispersion.js";
 import type { FocusV2Input } from "./lensDataV2.js";
+import type { RearPlateIdentity, SensorStackPolicyData, SensorStackSimulation } from "./sensorStack.js";
 import type { AttachedTeleconverterInfo } from "./teleconverter.js";
 
 /** One sparse coefficient in a rotationally symmetric optical-path polynomial W(h). */
@@ -94,6 +95,8 @@ export interface RearPlateData {
   sd?: number;
   /** Source citation, e.g. "US 2019/0000000 A1, Table 1 surfaces 27–28". */
   source?: string;
+  /** What the plate physically is and whose part it is. Metadata alone: it never changes a trace. */
+  identity?: RearPlateIdentity;
 }
 
 export type SurfaceIncidentSide = "front" | "rear" | "both";
@@ -576,6 +579,8 @@ export interface LensData {
   surfaces: SurfaceData[];
   /** Source-documented rear plates, ordered lens → image; see `RearPlateData`. */
   rearPlates?: RearPlateData[];
+  /** Reviewed relation to camera sensor glass; absent on an unreviewed lens. Never changes a trace. */
+  sensorStack?: SensorStackPolicyData;
   /** Curved image surface; absent for a flat image. */
   imageSurface?: ResolvedImageSurfaceData;
   asph?: Record<string, AsphericCoefficients>;
@@ -670,6 +675,8 @@ export interface RuntimeLens {
   readonly source: import("../optics/types.js").CanonicalLens;
   /** Composition metadata is outside authored prescription semantics. */
   readonly attachedTeleconverter?: LensData["attachedTeleconverter"];
+  /** What a simulated camera stack did to the source prescription; absent on every source prescription. */
+  readonly sensorStackSimulation?: SensorStackSimulation;
   readonly S: SurfaceData[];
   readonly N: number;
   /** Drawable element spans; synthetic rear plates are excluded. */

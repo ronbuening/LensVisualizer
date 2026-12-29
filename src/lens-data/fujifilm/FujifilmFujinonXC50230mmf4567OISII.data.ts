@@ -289,9 +289,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 51.53, nominalFNumber: 4.63 },
-      { focalLengthMm: 107.31, nominalFNumber: 5.76 },
-      { focalLengthMm: 223.44, nominalFNumber: 6.92 },
+      { focalLengthMm: 51.53, nominalFNumber: 4.63, published: true },
+      { focalLengthMm: 107.31, nominalFNumber: 5.76, published: true },
+      { focalLengthMm: 223.44, nominalFNumber: 6.92, published: true },
     ],
   },
 
@@ -355,6 +355,13 @@ const LENS_DATA = {
       glass: "Unmatched (source rear plate nd=1.54763, vd=54.98)",
       gapAfterMm: 0.81,
       source: "US 10,095,009 B2 Example 6 Table 16 surfaces 25-26; physical gaps preserved",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes PP, a plane-parallel optical member between the lens and the image plane, as standing for camera-side cover glass and filters.",
+      },
     },
     {
       label: "PP2",
@@ -365,6 +372,13 @@ const LENS_DATA = {
       gapAfterMm: 0.5,
       source:
         "US 10,095,009 B2 Example 6 Table 16 surfaces 27-30; three contiguous same-index layers 0.350 + 0.600 + 0.600 mm merged into one optically identical 1.550 mm plate",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes PP, a plane-parallel optical member between the lens and the image plane, as standing for camera-side cover glass and filters.",
+      },
     },
     {
       label: "PP3",
@@ -374,8 +388,16 @@ const LENS_DATA = {
       glass: "Unmatched (source rear plate nd=1.49784, vd=54.98)",
       gapAfterMm: 1.12,
       source: "US 10,095,009 B2 Example 6 Table 16 surfaces 31-32; physical gaps preserved",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes PP, a plane-parallel optical member between the lens and the image plane, as standing for camera-side cover glass and filters.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 3 },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "5" },

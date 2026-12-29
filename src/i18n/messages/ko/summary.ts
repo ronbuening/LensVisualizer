@@ -25,6 +25,7 @@ export const summary = {
   "summary.state.surfaces": "면 수",
   "summary.state.rearPlates": "후방 평판",
   "summary.state.rearPlatesNote": "커버 유리·필터, 추적하지만 그리지 않음",
+  "summary.state.rearPlatesSimulated": "원자료가 아닌 시뮬레이션한 카메라의 유리, 추적하지만 그리지 않음",
   "summary.state.focus": "초점",
   "summary.state.zoom": "줌",
   "summary.state.aberration": "수차 조절",

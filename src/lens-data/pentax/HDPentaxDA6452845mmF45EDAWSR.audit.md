@@ -33,3 +33,10 @@ row, the other two being the unpublished hybrid-asphere resin layers.
 Display name changed from `HD PENTAX-DA645 28-45mm f/4.5 ED AW SR` to `PENTAX HD DA645 28-45mm f/4.5 ED AW SR`. The
 2026-08-14 pass had adopted Ricoh's own styling; the catalog convention puts the maker first, as the other HD D FA
 and HD DA* entries already did, so all Pentax names now start with PENTAX. The lens key is unchanged.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2015087681A.pdf`, Numerical Example 1, PDF pages 14-15.
+- The source tabulates all three infinity states. The focal lengths match (28.7 / 35 / 43.87 mm).
+- The zoom gaps after S9, the stop, S24 and S32 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

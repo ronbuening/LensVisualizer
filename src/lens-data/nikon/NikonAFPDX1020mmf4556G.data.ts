@@ -353,12 +353,16 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 10.30993, nominalFNumber: 4.625, label: "Wide" },
-      { focalLengthMm: 14.99222, nominalFNumber: 5.233 },
-      { focalLengthMm: 19.39397, nominalFNumber: 5.828, label: "Tele" },
+      { focalLengthMm: 10.30993, nominalFNumber: 4.625, published: true, label: "Wide" },
+      { focalLengthMm: 14.99222, nominalFNumber: 5.233, published: true },
+      { focalLengthMm: 19.39397, nominalFNumber: 5.828, published: true, label: "Tele" },
     ],
     apertureModel: "fixed-iris",
     step: 0.004,
+  },
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source describes filter FL without a separate layer in the modeled table. The last gap represents the path to the image in air.",
   },
 
   focus: {

@@ -123,3 +123,10 @@ This is a scoped source/catalog assignment follow-up, not a new whole-lens shape
 | L82 | 33 | 0.5375 |
 | L83 | 34 | 0.5834 |
 | Rear block G |36–37|0.5353|
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20210003832A1-2.pdf`, Example 2, PDF page 19.
+- The source tabulates all three infinity states. The focal lengths match (103 / 225 / 490 mm).
+- The zoom gaps after S5, S10, the stop, S18, S25, S28, S30 and S35 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

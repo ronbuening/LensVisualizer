@@ -1008,6 +1008,8 @@ const LENS_DATA = {
     blades: 9,
     nominalFNumber: 2.75,
   },
+  sensorStack: { source: "air", note: "The source table lists no cover glass or filter behind the last lens surface." },
+
   groups: [
     { text: "G1a (−)", fromSurface: "1", toSurface: "6" },
     { text: "G1b (+) focus", fromSurface: "7", toSurface: "8" },

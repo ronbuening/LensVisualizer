@@ -125,7 +125,7 @@ Longitudinal spherical aberration in the model is small: −0.023, −0.034, −
 
 The patent's 2y′ = 43 mm field puts the image corner at 21.5 mm. In the model the chief ray reaching that height leaves the object side at 21.88°, a 43.8° full field, which fits the maker's 44° angle of view.
 
-The final spacing is the printed d18 = 23.7 mm. The paraxial back focus is 23.722 mm, but the patent places the image in the plane of best setting, and real rays at pupil zones 0.5–0.85 cross the axis 23.685–23.699 mm behind the last surface. The printed plane is kept.
+The final spacing is the printed d18 = 23.7 mm. The paraxial back focus is 23.722 mm, but the patent places the image in the plane of best setting, and real rays at pupil zones 0.5–0.85 cross the axis 23.685–23.699 mm behind the last surface. The printed plane is kept. On axis at 30 mm⁻¹ the model reaches about 44 % contrast there, against the patent's "more than 48 %", and about 12 % at paraxial focus.
 
 The Petzval sum is +0.0033 mm⁻¹, a Petzval radius of about 306 mm or 5.9 f′. The concave faces of L9 and L4 supply most of the negative contribution that keeps it this low.
 

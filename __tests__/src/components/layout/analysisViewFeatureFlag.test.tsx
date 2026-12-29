@@ -103,6 +103,7 @@ describe("ENABLE_ANALYSIS_VIEW disabled behavior", () => {
         onOpenAberrationsPrimer={vi.fn()}
         catalogKeys={["lens-a", "lens-b"]}
         catalogNames={{ "lens-a": "Lens A", "lens-b": "Lens B" }}
+        recentLensKeys={[]}
         configurationOptions={[]}
         activeConfigurationKey="lens-a"
         onConfigurationChange={vi.fn()}
@@ -111,6 +112,9 @@ describe("ENABLE_ANALYSIS_VIEW disabled behavior", () => {
         teleconverterOptionsB={[]}
         activeTeleconverterKeyB={null}
         onTeleconverterChange={vi.fn()}
+        sensorStackA={null}
+        sensorStackB={null}
+        onSensorStackChange={vi.fn()}
         controlsBarProps={{
           theme: themes.dark,
           showOnAxis: true,

@@ -319,9 +319,13 @@ const LENS_DATA = {
 
   zoom: {
     /* (moved from zoomPositions) ── Zoom and focus movement ── */
-    stations: [{ focalLengthMm: 82, label: "82mm" }, { focalLengthMm: 140 }, { focalLengthMm: 195, label: "195mm" }],
+    stations: [{ focalLengthMm: 82, published: true, label: "82mm" }, { focalLengthMm: 140, published: true }, { focalLengthMm: 195, published: true, label: "195mm" }],
     apertureModel: "fixed-iris",
     step: 0.004,
+  },
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The final air gap ends within 0.002 mm of paraxial focus across the modeled zoom stations.",
   },
 
   /* ── Focus configuration ── */
