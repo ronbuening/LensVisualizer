@@ -553,6 +553,12 @@ const LENS_DATA = {
     ],
     step: 0.002,
   },
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
+
   focus: {
     closeFocusM: 2.5,
     keyframes: [0, 0.107, 0.211, 0.311, 0.408, 0.501, 0.592, 0.68, 0.764, 0.846, 0.925, 1],

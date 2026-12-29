@@ -174,6 +174,12 @@ const LENS_DATA = {
     { label: "16", R: -650.128, d: 3.96, sd: 22.8, medium: 9 },
     { label: "17", R: 186.76, d: 206.912, sd: 22.8 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane. The patent leaves out the rear filter of the production lens.",
+    comparisonAir: true,
+  },
+
   focus: {
     closeFocusM: 8,
     keyframes: [0, 0.1, 0.21, 0.325, 0.455, 0.6, 0.77, 1],
