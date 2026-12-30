@@ -264,6 +264,10 @@ const LENS_DATA = {
       { focalLengthMm: 292.5, nominalFNumber: 5.87, published: true, label: "Tele 292.5 mm" },
     ],
   },
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The final air gap ends within 0.001 mm of paraxial focus across the modeled zoom stations.",
+  },
   focus: {
     closeFocusM: 1e15,
     description: "Infinity focus only. The patent gives no close-focus spacings.",
