@@ -183,6 +183,10 @@ const LENS_DATA = {
     { label: "15", R: 117.904, d: 4.592, sd: 24.5, medium: 8 },
     { label: "16", R: 49.98, d: 121.216, sd: 22.6, rimExtensionSd: 24.5 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 121.216 mm air gap after surface 16 ends within 0.004 mm of paraxial focus. The patent leaves out the rear filter of the production lens.",
+  },
   focus: {
     closeFocusM: 4.5,
     keyframes: [0, 0.111, 0.219, 0.325, 0.428, 0.529, 0.628, 0.724, 0.818, 0.91, 1],
