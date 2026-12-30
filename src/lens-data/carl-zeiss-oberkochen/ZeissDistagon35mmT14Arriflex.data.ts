@@ -185,6 +185,12 @@ const LENS_DATA = {
     { label: "14", R: -75.00255, sd: 12.7 },
   ],
 
+  sensorStack: {
+    source: "none",
+    note: "This motion-picture prescription for 35 mm film specifies no digital sensor or filter stack.",
+    comparisonAir: true,
+  },
+
   focus: {
     closeFocusM: 0.381,
     keyframes: [0, 0.297, 0.56, 0.793, 1],

@@ -273,6 +273,12 @@ const LENS_DATA = {
     ],
   },
 
+  sensorStack: {
+    source: "none",
+    note: "This fixed lens forms its image on film. The prescription has no sensor stack. The finder prism belongs to the lens and stays in the optical path. The printed 15.2 mm back focal length is kept; the calculated paraxial focus lies up to 0.069 mm behind it.",
+    comparisonAir: true,
+  },
+
   focus: {
     closeFocusM: 1e15,
     description:
