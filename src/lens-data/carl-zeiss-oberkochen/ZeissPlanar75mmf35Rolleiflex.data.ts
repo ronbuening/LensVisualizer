@@ -119,6 +119,11 @@ const LENS_DATA = {
     { label: "9", R: -38.740425, sd: 13.3 },
   ],
   doublets: [{ text: "D1", fromSurface: "5", toSurface: "7" }],
+  sensorStack: {
+    source: "none",
+    note: "This fixed lens forms its image on film. The prescription has no sensor stack.",
+    comparisonAir: true,
+  },
   focus: {
     closeFocusM: 0.9017,
     keyframes: [0, 0.23, 0.444, 0.643, 0.828, 1],
