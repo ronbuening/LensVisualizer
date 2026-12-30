@@ -66,11 +66,20 @@ export function isAnalysisPresentation(value: unknown): value is AnalysisPresent
 export interface LensSlice {
   lensKeyA: string;
   lensKeyB: string;
+  /**
+   * Whether pane B's lens came from the reader or the URL. Until it has, `lensKeyB` is only a placeholder, and entering
+   * comparison replaces it with a lens suggested for pane A.
+   */
+  lensBChosen: boolean;
   selectedConfigurationKey: string;
   /** Teleconverter mounted on the single-lens view and comparison pane A; null = bare lens. */
   teleconverterKeyA: string | null;
   /** Teleconverter mounted on comparison pane B; null = bare lens. */
   teleconverterKeyB: string | null;
+  /** Sensor-stack selection of the single-lens view and comparison pane A; null = source prescription. */
+  sensorStackA: string | null;
+  /** Sensor-stack selection of comparison pane B; null = source prescription. */
+  sensorStackB: string | null;
   comparing: boolean;
   scaleMode: "independent" | "normalized";
 }
@@ -210,6 +219,7 @@ export type LensAction =
   /* The reducer has no catalog, so the dispatcher passes the converter that still fits the new prescription. */
   | { type: "SET_OPTICAL_CONFIGURATION"; key: string; teleconverterKey?: string | null }
   | { type: "SET_TELECONVERTER"; panel: "a" | "b"; key: string | null }
+  | { type: "SET_SENSOR_STACK"; panel: "a" | "b"; token: string | null }
   | { type: "SET_DARK"; dark: boolean | null }
   | { type: "SET_HIGH_CONTRAST"; highContrast: boolean }
   | { type: "SET_MOBILE_VIEW"; mobileView: MobileView }
@@ -292,6 +302,10 @@ export interface URLState {
   /** Comparison `a_tc` / `b_tc` query values, one per pane. */
   teleconverterKeyA?: string | null;
   teleconverterKeyB?: string | null;
+  /** Single-lens `ss` and comparison `a_ss` / `b_ss` query values; null is the source prescription. */
+  sensorStack?: string | null;
+  sensorStackA?: string | null;
+  sensorStackB?: string | null;
   focus?: number;
   aberration?: number;
   aperture?: number;

@@ -34,3 +34,13 @@ with the rear group stationary. At infinity, wide-to-tele travel is +13.210962 m
 −19.869038 mm for REAR; sampled paths have no reversal. Patent metadata now follows the spaced `JP`
 contract so the header link and Japan catalog classification work. Glass remains 8/8 coefficient-backed.
 Final checks are recorded in the shared batch record.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JPA 1982019708-000000.pdf`, Example 1, PDF page 5.
+- The source tabulates all three infinity states. The heading prints only the end focal lengths, 68.092 and 36.003 mm.
+  The middle spacing, 14.397 mm, is printed with the two ends, so that state is tabulated; it traces to 50.05 mm,
+  which the file labels 50 mm.
+- The zoom gap after S7 matches the print at every station.
+- The gap after S15 is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

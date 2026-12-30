@@ -112,3 +112,10 @@ focal lengths. The file therefore carries the patent column and the default per-
   at intermediate and 28.759 mm behind it at tele. The distances do not depend on the iris radius and are unchanged.
 - Left open: whether the 1.15% spread reflects a stop that closes slightly toward tele in the design or a different
   F-number definition in the design software cannot be told from the patent.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20080218875A1.pdf`, Example 1, PDF page 19.
+- The source tabulates all three infinity states. The focal lengths match (14.71 / 32.0597 / 69.8725 mm).
+- The zoom gaps after S2, S9, S16A, S18, S20A and S25 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

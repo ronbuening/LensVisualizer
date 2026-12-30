@@ -287,8 +287,15 @@ const LENS_DATA = {
       glass: "516641/517642 BK7-family crown-glass class (supplier unresolved)",
       gapAfterMm: 0.0971,
       source: "US 2016/0341934 A1, Example 11, Table 11A, surfaces 16–17",
+      identity: {
+        role: "infraredCutFilter",
+        owner: "camera",
+        basis: "stated",
+        evidence: "The patent places an infrared filter between the last lens and the photosensor.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [],
   doublets: [],

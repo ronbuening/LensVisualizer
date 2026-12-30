@@ -4446,9 +4446,17 @@ const LENS_DATA = {
       "vd": 64.2,
       "glass": "N-BK7 equivalent",
       "gapAfterMm": 1,
-      "source": "JP 2011-186095 A, Example 2, surfaces 33\u201334"
+      "source": "JP 2011-186095 A, Example 2, surfaces 33\u201334",
+      "identity": {
+        "role": "lowPassFilter",
+        "owner": "camera",
+        "basis": "stated",
+        "evidence":
+          "The patent states that the plane-parallel plate between the fourth lens group and the image plane is a low-pass filter.",
+      },
     }
   ],
+  "sensorStack": { "source": "assembly", "plates": 1 },
   "aperture": {
     "fStops": [
       4.8,

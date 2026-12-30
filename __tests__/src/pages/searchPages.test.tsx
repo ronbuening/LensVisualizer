@@ -7,7 +7,7 @@
  * split out for suite parallelism.
  */
 
-import { cleanup, fireEvent, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Route, Routes, useLocation } from "react-router";
 import SearchPage from "../../../src/pages/SearchPage.js";
@@ -93,6 +93,40 @@ describe("search, author, and patent pages", () => {
     fireEvent.mouseDown(document.body);
     expect(screen.queryByRole("list", { name: "Catalog suggestions" })).toBeNull();
     expect(searchbox.getAttribute("aria-controls")).toBeNull();
+  });
+
+  it("moves focus through the suggestions with the arrow keys and back to the box", () => {
+    renderWithRouter(<CatalogSearchBox theme={themes.dark} showSuggestions />);
+    const searchbox = screen.getByRole("searchbox");
+    fireEvent.change(searchbox, { target: { value: "AGFA COLOR" } });
+    const links = within(screen.getByRole("list", { name: "Catalog suggestions" })).getAllByRole("link");
+    const allResults = screen.getByRole("link", { name: "View all results →" });
+
+    fireEvent.keyDown(searchbox, { key: "ArrowDown" });
+    expect(document.activeElement).toBe(links[0]);
+    fireEvent.keyDown(links[0], { key: "ArrowDown" });
+    expect(document.activeElement).toBe(links[1]);
+    fireEvent.keyDown(links[1], { key: "ArrowUp" });
+    fireEvent.keyDown(links[0], { key: "ArrowUp" });
+    expect(document.activeElement).toBe(searchbox);
+    fireEvent.keyDown(searchbox, { key: "ArrowUp" });
+    expect(document.activeElement).toBe(allResults);
+
+    /* A typed character and Escape both return to the box; Escape also closes the list. */
+    fireEvent.keyDown(allResults, { key: "x" });
+    expect(document.activeElement).toBe(searchbox);
+    fireEvent.keyDown(searchbox, { key: "ArrowDown" });
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(document.activeElement).toBe(searchbox);
+    expect(screen.queryByRole("list", { name: "Catalog suggestions" })).toBeNull();
+  });
+
+  it("focuses the search page's box only when it opens without a query", () => {
+    const { unmount } = renderPage(<SearchPage />, { initialEntries: ["/search"] });
+    expect(document.activeElement).toBe(screen.getByRole("searchbox"));
+    unmount();
+    renderPage(<SearchPage />, { initialEntries: ["/search?q=agfa"] });
+    expect(document.activeElement).not.toBe(screen.getByRole("searchbox"));
   });
 
   it("skips catalog suggestion scans when suggestions are disabled", () => {

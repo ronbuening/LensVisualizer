@@ -1,0 +1,1 @@
+Fixed the back focus reading too short on 15 lenses with the aperture behind the last element

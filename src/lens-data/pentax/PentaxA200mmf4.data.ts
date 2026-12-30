@@ -234,6 +234,10 @@ const LENS_DATA = {
       "sd": 13.3
     }
   ],
+  "sensorStack": {
+    "source": "air",
+    "note": "The prescription lists no camera glass. The 65.000 mm air gap after surface 12 ends within 0.031 mm of paraxial focus.",
+  },
   "focus": {
     "closeFocusM": 1.9,
     "description": "The patent prints no focus mechanism or close-focus data, so the model stays at its infinity state and no element moves. The 1.9 m minimum focus is the maker's figure. The image plane is set by the printed back focus, 65.00 mm at this scale."

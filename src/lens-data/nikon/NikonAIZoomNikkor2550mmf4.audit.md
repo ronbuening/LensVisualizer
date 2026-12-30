@@ -78,3 +78,11 @@ Patent: US 4,189,212, Example 8 / Claim 20.
 | 48.8 mm, 23.9° | 0.000 | −0.024 | −0.022 |
 
 - LAF9 is the closer of the two at every point, by 0.001–0.003 mm, about the width of the drawn line. Neither reaches the drawn curve; the inferred stop position and the other ten catalog curves also enter this comparison. The production supplier stays open.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US4189212.pdf`, Example 8, PDF page 22.
+- The source tabulates all three infinity states. The focal lengths match (25.5 / 35.15 / 48.805 mm).
+- The zoom gap after S21 matches the print at every station.
+- The gap after S8 is the printed spacing less a constant 0.100 mm.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

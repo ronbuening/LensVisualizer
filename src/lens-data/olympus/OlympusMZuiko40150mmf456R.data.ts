@@ -1111,8 +1111,15 @@ const LENS_DATA = {
       glass: "S-BSL7 (OHARA catalog equivalent; production supplier unspecified)",
       gapAfterMm: 0.8,
       source: "US 8,767,310 B2, Numeral Example 1-2 surfaces 25–26 (cover glass C)",
+      identity: {
+        role: "coverGlass",
+        owner: "camera",
+        basis: "stated",
+        evidence: "The patent identifies C as the cover glass of the image sensor ahead of the image plane.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
   groups: [
     {
       text: "G1 (+)",

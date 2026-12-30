@@ -55,6 +55,7 @@ const LENS_DATA = {
     sd: 22,
     source: "Synthetic: a film gate curved along the long side",
   },
+  sensorStack: { source: "none", note: "This reference models a cylindrical film gate." },
 
   focus: { closeFocusM: 1.5 },
 

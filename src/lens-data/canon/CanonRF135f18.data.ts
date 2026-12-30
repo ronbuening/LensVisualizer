@@ -327,8 +327,15 @@ const LENS_DATA = {
       glass: "S-BSL7",
       gapAfterMm: 0.8,
       source: "US 2023/0213745 A1, Numerical Example 4 surfaces 31–32",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "stated",
+        evidence: "The patent defines GB as an optical filter on the object side of the image plane.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Group annotations ── */
   groups: [

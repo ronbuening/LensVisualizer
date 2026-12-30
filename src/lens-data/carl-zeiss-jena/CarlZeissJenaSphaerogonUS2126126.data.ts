@@ -177,6 +177,11 @@ const LENS_DATA = {
     maxFNumber: 22,
     fStops: [8, 11, 16, 22],
   },
+  sensorStack: {
+    source: "none",
+    note: "This historical prescription specifies no digital camera or sensor glass at the image plane.",
+    comparisonAir: true,
+  },
   focus: {
     closeFocusM: 1e15,
     description:

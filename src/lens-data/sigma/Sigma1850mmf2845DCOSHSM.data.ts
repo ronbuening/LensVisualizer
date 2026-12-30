@@ -839,6 +839,10 @@ const LENS_DATA = {
     ],
     "step": 0.005
   },
+  "sensorStack": {
+    "source": "air",
+    "note": "The prescription lists no camera glass. The final air gap ends within 0.001 mm of paraxial focus across the modeled zoom stations.",
+  },
   "focus": {
     "closeFocusM": 0.3,
     "description": "G2 moves toward the object for near focus, but the patent prints infinity focus only, so the model stays at infinity and the focus control does not change the optics. The 0.3 m close-focus figure is Sigma's specification. Spacings are printed at 18.60, 27.99 and 48.32 mm; those between are inferred, not a published cam. The optical stabilizer shift is not modeled.",

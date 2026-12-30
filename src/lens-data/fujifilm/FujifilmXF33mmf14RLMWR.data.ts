@@ -391,8 +391,16 @@ const LENS_DATA = {
       glass: "N-BK7",
       gapAfterMm: 0.201,
       source: "US 2022/0276464 A1, Example 3 Table 9 surfaces 27–28",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes PP, a plane-parallel optical member between the lens and the image plane, as standing for camera-side cover glass and filters.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1 fixed positive", fromSurface: "1", toSurface: "10" },

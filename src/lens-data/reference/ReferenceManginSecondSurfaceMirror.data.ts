@@ -56,6 +56,10 @@ const LENS_DATA = {
       interaction: { type: "reflect", incidentSide: "front", inactiveSide: "block", mirrorKind: "second-surface" },
     },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This reference tests image formation in a folded optical path. It specifies no camera stack.",
+  },
 
   focus: { closeFocusM: 10 },
 

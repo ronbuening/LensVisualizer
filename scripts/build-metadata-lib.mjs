@@ -6,7 +6,7 @@
 import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
-import { FORMAT_ONLY_COMMITS } from "./format-only-commits.mjs";
+import { FORMAT_ONLY_COMMITS, FORMAT_ONLY_FILES } from "./format-only-commits.mjs";
 
 /* `git log` fields of one commit: committer date, id and subject. */
 const GIT_LOG_FIELDS = "%cI%x09%H%x09%s";
@@ -250,12 +250,17 @@ function indexGitHistory(raw) {
  * that `--follow` printed for a file, newest first, with the history before a rename continuing under the old path.
  * It does not follow copies: a new file that resembles an existing one starts its own history, where `--follow` gave
  * it the other file's (see agent_docs/decisions.md, page freshness).
- * Pure renames stay in `log` for publication history but do not advance freshness.
+ * Pure renames stay in `log` for publication history but do not advance freshness, and neither does a commit for a
+ * file `formatOnlyFiles` lists under it.
  *
  * A directory that is not a repository, or a git failure, leaves the history empty, so every file falls back.
  *
- * @param {{ cwd?: string, execFileImpl?: Function }} [options] - the directory file paths resolve against, inside the
- *   repository, and the `execFileSync`-compatible runner
+ * @param {{
+ *   cwd?: string,
+ *   execFileImpl?: Function,
+ *   formatOnlyFiles?: ReadonlyMap<string, ReadonlySet<string>>,
+ * }} [options] - the directory file paths resolve against, inside the repository, the `execFileSync`-compatible runner,
+ *   and the files to skip by commit id
  * @returns {{
  *   log: (filePath: string) => string,
  *   fileFreshness: (filePath: string, options?: { fallbackDate?: string }) => object | null,
@@ -263,7 +268,11 @@ function indexGitHistory(raw) {
  * }} `log` gives the `%cI%x09%H%x09%s` lines `parseGitLogDates` reads; the freshness lookups are those dates, or the
  *   fallback date's when no path has history
  */
-export function gitHistory({ cwd = process.cwd(), execFileImpl = execFileSync } = {}) {
+export function gitHistory({
+  cwd = process.cwd(),
+  execFileImpl = execFileSync,
+  formatOnlyFiles = FORMAT_ONLY_FILES,
+} = {}) {
   let index;
   const read = () => {
     try {
@@ -286,17 +295,19 @@ export function gitHistory({ cwd = process.cwd(), execFileImpl = execFileSync } 
     index ??= read();
     const { prefix, commits, touches } = index;
     const lines = [];
-    const pureRenameCommits = new Set();
+    const skippedCommits = new Set();
     let path = repoPath(filePath, prefix);
     /* Walk order is newest first, so the history before a rename is the old path's commits after the renaming one. */
     let after = -1;
     while (path !== null) {
-      const entries = touches.get(path) ?? [];
+      const touchedPath = path;
+      const entries = touches.get(touchedPath) ?? [];
       path = null;
       for (const { commit, renamedFrom, pureRename } of entries) {
         if (commit <= after) continue;
         lines.push(commits[commit]);
-        if (pureRename) pureRenameCommits.add(commits[commit].split("\t")[1]);
+        const id = commits[commit].split("\t")[1];
+        if (pureRename || formatOnlyFiles.get(id)?.has(touchedPath)) skippedCommits.add(id);
         if (renamedFrom !== undefined) {
           path = renamedFrom;
           after = commit;
@@ -304,17 +315,17 @@ export function gitHistory({ cwd = process.cwd(), execFileImpl = execFileSync } 
         }
       }
     }
-    return { raw: lines.join("\n"), pureRenameCommits };
+    return { raw: lines.join("\n"), skippedCommits };
   };
 
   const log = (filePath) => fileHistory(filePath).raw;
 
   const fileFreshness = (filePath, { fallbackDate } = {}) => {
-    const { raw, pureRenameCommits } = fileHistory(filePath);
+    const { raw, skippedCommits } = fileHistory(filePath);
     return (
       parseGitLogDates(raw, {
-        // A commit can rename this file unchanged while editing another file.
-        isFormatOnly: (entry) => pureRenameCommits.has(entry.commit) || isFormatOnlyCommit(entry),
+        // A commit can rename this file unchanged, or only annotate it, while editing another file.
+        isFormatOnly: (entry) => skippedCommits.has(entry.commit) || isFormatOnlyCommit(entry),
       }) ?? fallbackFreshness(fallbackDate)
     );
   };

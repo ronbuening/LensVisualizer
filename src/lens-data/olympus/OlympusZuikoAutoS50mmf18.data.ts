@@ -217,6 +217,11 @@ const LENS_DATA = {
       "sd": 12.784
     }
   ],
+  "sensorStack": {
+    "source": "none",
+    "note": "The source describes a film system with no sensor glass at the image plane.",
+    "comparisonAir": true,
+  },
   "focus": {
     "closeFocusM": 0.45,
     "description": "Unit focus: the whole lens moves forward 7.74 mm, the back focus growing from 37.856 mm at infinity to 45.60 mm at the marketed 0.45 m minimum, object to image. The patent prints no focus travel; the near gap is solved paraxially, and its 0.149× magnification matches the published 16 × 24 cm minimum field."

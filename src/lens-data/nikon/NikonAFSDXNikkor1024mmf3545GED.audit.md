@@ -70,3 +70,11 @@ Focused surface and image-circle checks pass. The nominal-aperture audit propose
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US8169718.pdf`, Embodiment 4, PDF pages 18-19.
+- The source tabulates all three infinity states. The focal lengths match (10.295 / 15.598 / 23.393 mm).
+- The zoom gaps after S7, S14 and S17 match the print at every station.
+- The gap after S26 is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

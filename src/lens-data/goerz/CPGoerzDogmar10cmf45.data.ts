@@ -159,6 +159,11 @@ const LENS_DATA = {
       "sd": 11.5
     }
   ],
+  "sensorStack": {
+    "source": "none",
+    "note": "The large-format prescription ends at the image plane without a digital back or cover glass.",
+    "comparisonAir": true,
+  },
   "focus": {
     "closeFocusM": 1e15,
     "description": "Infinity focus only; the patent supplies no finite-focus spacings."

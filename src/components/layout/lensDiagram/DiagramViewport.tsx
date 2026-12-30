@@ -9,6 +9,7 @@ import PanelOverlay from "../PanelOverlay.js";
 import { analysisTabsForLens } from "./analysisTabs.js";
 import { summarizeDispersionQuality } from "../../../optics/chromatic.js";
 import { lensChromaticReference } from "../../../optics/chromatic.js";
+import { isMovementAxisEnabled } from "../../../optics/perspective.js";
 import { elementHasAsphericSurface } from "../../display/asphericElementUtils.js";
 import type { AnalysisTabId } from "../../../types/state.js";
 import type { ChromaticRayFanSpreadByAxis } from "../../../types/optics.js";
@@ -225,6 +226,15 @@ export default function DiagramViewport({
     return () => window.removeEventListener("keydown", handler);
   }, [zoomPanActive, onZoomPanToggle, onZoomReset, onZoomIn, onZoomOut, onPanBy]);
 
+  // Leave room for the tabs, target controls, full chart and wrapped boundary legend.
+  // Reserve it for the lens so the sliders stay still as tilt crosses zero.
+  const reserveTargetRow =
+    showPillControls &&
+    analysisDrawerOpen &&
+    !zoomPanActive &&
+    analysisDrawerTab === "mtf" &&
+    L.perspectiveControl &&
+    isMovementAxisEnabled(L.perspectiveControl.tiltRangeDeg);
   const viewportStyle = fillAvailableHeight
     ? {
         flex: minDiagramHeight ? `1 0 ${minDiagramHeight}px` : "1 1 auto",
@@ -235,7 +245,7 @@ export default function DiagramViewport({
       }
     : useSideLayout
       ? { flex: 1, minWidth: 0, position: "relative" as const }
-      : { position: "relative" as const };
+      : { position: "relative" as const, minHeight: reserveTargetRow ? 400 : undefined };
 
   const diagram = (
     <DiagramSVG
@@ -428,35 +438,6 @@ const ViewportControls = memo(function ViewportControls({
 }: ViewportControlsProps) {
   return (
     <>
-      {/* Analysis drawer toggle (mobile) — hidden in zoom/pan mode */}
-      {showPillControls && !zoomPanActive && !analysisDrawerOpen ? (
-        <button
-          onClick={() => onAnalysisDrawerToggle(true)}
-          style={{
-            position: "absolute",
-            bottom: 10,
-            left: 10,
-            zIndex: 5,
-            borderRadius: 10,
-            cursor: "pointer",
-            padding: "4px 10px",
-            display: "flex",
-            alignItems: "center",
-            gap: 5,
-            fontSize: 9,
-            fontFamily: "inherit",
-            letterSpacing: "0.08em",
-            transition: "all 0.25s",
-            background: t.toggleBg,
-            border: `1px solid ${t.toggleBorder}`,
-            color: t.muted,
-          }}
-        >
-          <span>{msg("viewer.tools.analysis")}</span>
-          <span style={{ fontSize: 11, lineHeight: 1 }}>{"\u25B8"}</span>
-        </button>
-      ) : null}
-
       {!zoomPanActive && selectedAsphericElementId !== null ? (
         <button
           aria-label={msg("viewer.tools.asphereLabel")}
@@ -486,20 +467,36 @@ const ViewportControls = memo(function ViewportControls({
         </button>
       ) : null}
 
-      {/* Field map and zoom/pan buttons (mobile) — bottom-right, hidden when zoom mode active */}
+      {/* Analysis, field map and zoom/pan buttons (mobile) — hidden when zoom mode active. One row, so that on a phone
+          too narrow for all three the analysis button moves above the others instead of running under them. The row
+          spans the diagram, so it lets touches between the buttons through. */}
       {showZoomButton && !zoomPanActive ? (
-        <div style={{ position: "absolute", bottom: 10, right: 10, zIndex: 5, display: "flex", gap: 6 }}>
+        <div
+          style={{
+            position: "absolute",
+            bottom: 10,
+            left: 10,
+            right: 10,
+            zIndex: 5,
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "flex-end",
+            /* The full English row leaves 2 px at 360 px, a common phone width. */
+            gap: "6px 2px",
+            pointerEvents: "none",
+          }}
+        >
           {showPillControls && !analysisDrawerOpen ? (
             <button
-              aria-label={msg("viewer.tools.fieldMapLabel")}
-              onClick={() => {
-                onAnalysisTabChange("fieldMap");
-                onAnalysisDrawerToggle(true);
-              }}
+              onClick={() => onAnalysisDrawerToggle(true)}
               style={{
+                pointerEvents: "auto",
                 borderRadius: 10,
                 cursor: "pointer",
                 padding: "4px 10px",
+                display: "flex",
+                alignItems: "center",
+                gap: 5,
                 fontSize: 9,
                 fontFamily: "inherit",
                 letterSpacing: "0.08em",
@@ -509,31 +506,57 @@ const ViewportControls = memo(function ViewportControls({
                 color: t.muted,
               }}
             >
-              {msg("viewer.tools.fieldMap")}
+              <span>{msg("viewer.tools.analysis")}</span>
+              <span style={{ fontSize: 11, lineHeight: 1 }}>{"\u25B8"}</span>
             </button>
           ) : null}
-          <button
-            aria-label={msg("viewer.tools.zoomLabel")}
-            onClick={() => onZoomPanToggle(true)}
-            style={{
-              borderRadius: 10,
-              cursor: "pointer",
-              padding: "4px 10px",
-              display: "flex",
-              alignItems: "center",
-              gap: 5,
-              fontSize: 9,
-              fontFamily: "inherit",
-              letterSpacing: "0.08em",
-              transition: "all 0.25s",
-              background: t.toggleBg,
-              border: `1px solid ${t.toggleBorder}`,
-              color: t.muted,
-            }}
-          >
-            <span style={{ fontSize: 12, lineHeight: 1 }}>{"\uD83D\uDD0D"}</span>
-            <span>{msg("viewer.tools.zoom")}</span>
-          </button>
+          <div style={{ marginLeft: "auto", display: "flex", gap: 6, pointerEvents: "auto" }}>
+            {showPillControls && !analysisDrawerOpen ? (
+              <button
+                aria-label={msg("viewer.tools.fieldMapLabel")}
+                onClick={() => {
+                  onAnalysisTabChange("fieldMap");
+                  onAnalysisDrawerToggle(true);
+                }}
+                style={{
+                  borderRadius: 10,
+                  cursor: "pointer",
+                  padding: "4px 10px",
+                  fontSize: 9,
+                  fontFamily: "inherit",
+                  letterSpacing: "0.08em",
+                  transition: "all 0.25s",
+                  background: t.toggleBg,
+                  border: `1px solid ${t.toggleBorder}`,
+                  color: t.muted,
+                }}
+              >
+                {msg("viewer.tools.fieldMap")}
+              </button>
+            ) : null}
+            <button
+              aria-label={msg("viewer.tools.zoomLabel")}
+              onClick={() => onZoomPanToggle(true)}
+              style={{
+                borderRadius: 10,
+                cursor: "pointer",
+                padding: "4px 10px",
+                display: "flex",
+                alignItems: "center",
+                gap: 5,
+                fontSize: 9,
+                fontFamily: "inherit",
+                letterSpacing: "0.08em",
+                transition: "all 0.25s",
+                background: t.toggleBg,
+                border: `1px solid ${t.toggleBorder}`,
+                color: t.muted,
+              }}
+            >
+              <span style={{ fontSize: 12, lineHeight: 1 }}>{"\uD83D\uDD0D"}</span>
+              <span>{msg("viewer.tools.zoom")}</span>
+            </button>
+          </div>
         </div>
       ) : null}
 

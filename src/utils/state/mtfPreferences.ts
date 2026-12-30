@@ -4,7 +4,7 @@
  * Options normally live in localStorage. Explicit share links override them for a visit through
  * useSharedMtfPreferences without saving the link's values. This store lets comparison panes update together.
  */
-import type { MtfFocusMode, MtfGridCap, MtfMethod, MtfSpectrum } from "../../types/mtf.js";
+import type { MtfFocusMode, MtfGridCap, MtfMethod, MtfSpectrum, MtfTargetMode } from "../../types/mtf.js";
 
 import { MTF_MIN_WAVELENGTH_NM, MTF_MAX_WAVELENGTH_NM } from "../../types/mtf.js";
 
@@ -34,6 +34,7 @@ export interface MtfPreferences {
   regularSpectrum: Exclude<MtfSpectrum, "single">;
   /** Single-line wavelength in nm; retained when another spectrum is selected. */
   wavelengthNm: number;
+  targetMode: MtfTargetMode;
   focus: MtfFocusMode;
   view: MtfChartView;
   /** Regular view, retained independently of either Advanced sweep. */
@@ -65,6 +66,7 @@ export const DEFAULT_MTF_PREFERENCES: MtfPreferences = Object.freeze({
   spectrum: "photopic",
   regularSpectrum: "photopic",
   wavelengthNm: 546.074,
+  targetMode: "sensor-parallel",
   focus: "best-axial",
   view: "field",
   regularView: "field",
@@ -138,6 +140,7 @@ export function parseMtfPreferences(raw: unknown): MtfPreferences {
       stored.wavelengthNm <= MTF_MAX_WAVELENGTH_NM
         ? stored.wavelengthNm
         : defaults.wavelengthNm,
+    targetMode: stored.targetMode === "scheimpflug" ? "scheimpflug" : defaults.targetMode,
     focus: isFocus(stored.focus) ? stored.focus : defaults.focus,
     view: isView(stored.view) ? stored.view : defaults.view,
     regularView: isRegularView(stored.regularView)
@@ -161,7 +164,7 @@ export function parseMtfPreferences(raw: unknown): MtfPreferences {
     frequencyField:
       typeof stored.frequencyField === "number" &&
       Number.isFinite(stored.frequencyField) &&
-      stored.frequencyField >= 0 &&
+      stored.frequencyField >= -1 &&
       stored.frequencyField <= 1
         ? stored.frequencyField
         : defaults.frequencyField,

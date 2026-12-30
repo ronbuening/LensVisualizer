@@ -303,6 +303,10 @@ const lens = {
       sd: 16.0,
     },
   ],
+  sensorStack: {
+    source: "air",
+    note: "Only the master lens is modeled. The dummy filter in the converter example is outside this prescription.",
+  },
   focus: {
     closeFocusM: 0.45,
     description:

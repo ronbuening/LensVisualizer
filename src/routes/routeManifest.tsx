@@ -36,6 +36,7 @@ export interface RouteManifestEntry {
 /* Imported on demand: the catalog module must not ride in the entry chunk every page loads. */
 const lensCatalog = () => import("../utils/catalog/lensCatalog.js");
 const catalogProse = () => import("../i18n/catalogProse.js");
+const mountSpecs = () => import("../mounts/index.js");
 
 const routeManifest: RouteManifestEntry[] = [
   { path: "/", load: () => import("../pages/HomePage.js") },
@@ -80,7 +81,11 @@ const routeManifest: RouteManifestEntry[] = [
     path: "/mounts/:mountId",
     load: () => import("../pages/MountPage.js"),
     text: "catalog",
-    preload: async ({ mountId }) => (await catalogProse()).loadProse("mount", mountId),
+    preload: async ({ mountId }) =>
+      Promise.all([
+        catalogProse().then((prose) => prose.loadProse("mount", mountId)),
+        mountSpecs().then((mounts) => mounts.loadMountSpec(mountId)),
+      ]),
   },
   { path: "/formats", load: () => import("../pages/FormatsIndexPage.js"), text: "catalog" },
   {

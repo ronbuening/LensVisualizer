@@ -383,8 +383,16 @@ const LENS_DATA = {
       glass: "S-BSL7 (OHARA coordinate equivalent; filter material unconfirmed)",
       gapAfterMm: 1.0,
       source: "JP 2016-184136 A, Numerical Example 7, surfaces 34–35",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent disposes a filter F, a plane-parallel plate, between the third lens group and the image plane without saying whose it is. It stands 1 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1 −", fromSurface: "1", toSurface: "8" },

@@ -1,0 +1,1 @@
+Added a sensor control that puts the filter and cover glass of a chosen camera behind a lens, with thickness, sources and focus shift shown, also per lens in comparisons and in shared links

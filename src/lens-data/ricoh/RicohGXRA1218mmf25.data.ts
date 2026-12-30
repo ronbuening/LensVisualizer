@@ -291,8 +291,16 @@ const LENS_DATA = {
       glass: "N-BK7",
       gapAfterMm: 0.4478,
       source: "JP 2012-003015 A, Example 1 Table 1 surfaces 17–18 (plate-to-image 0.4478 mm derived, not printed)",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent gives the sensor's cover glass and various filters as optically equivalent transparent parallel plates.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Group and doublet annotations ── */
   groups: [

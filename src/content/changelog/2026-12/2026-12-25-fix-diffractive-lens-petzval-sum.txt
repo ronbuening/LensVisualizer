@@ -1,0 +1,1 @@
+Corrected the Petzval sum and field radius of the Nikon PF and Canon DO lenses

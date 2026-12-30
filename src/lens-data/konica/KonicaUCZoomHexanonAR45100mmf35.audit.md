@@ -37,3 +37,11 @@ Left open:
 - The patent gives this position as the stop taken for the lateral-aberration plots. It is the only stop position the source states, and no stop diameter, radius or effective aperture is printed in the example tables, the figure description or the drawings, so the stop size stays a model value.
 - The authored `STO` semi-diameter 10.2029784318 mm is the paraxial f/3.5 marginal height at the wide station for a stop 2.0 mm in front of r14. At the patent's plane that height is 10.2030669372 mm, 0.00009 mm more. The semi-diameter is left as it was and only the paraxial f-numbers it gives are restated; it does not size the wide-open iris, which is traced from `nominalFno`.
 - The modeled clear apertures were derived with the stop 2.0 mm in front of r14 and are not re-derived. Moving the stop 0.5 mm toward r14 raises the full-field (Y = 21.63 mm) chief-ray heights ahead of the stop by up to 0.20 mm (surface 1: 21.30 to 21.43 mm at 67.38 mm, 19.74 to 19.94 mm at 99.18 mm) and lowers them in C4 by up to 0.15 mm. The stored front rims are below those chief-ray heights at every station before and after (surfaces 6–8 at wide, 1–5 at middle, 1, 4 and 5 at tele): the engine's rim-limited paraxial half-field is 20.83° / 16.21° / 11.60° (20.97° / 16.32° / 11.73° before), where the real chief ray to Y = 21.63 mm enters at 25.64° / 17.72° / 11.95°. That is a rim question for the semi-diameter audit, not part of this row.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JPA 1976034741-000000.pdf`, Example 1, PDF page 6.
+- The source tabulates all three infinity states. The focal lengths match (46.76 / 67.38 / 99.18 mm).
+- The zoom gaps after S5 and S11 match the print at every station.
+- The gap after S13 is the printed d13 (6.5 / 2.5 / 7.1 mm) less a constant 1.5 mm.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

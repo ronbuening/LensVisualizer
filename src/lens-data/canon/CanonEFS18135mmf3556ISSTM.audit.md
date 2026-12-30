@@ -157,3 +157,10 @@ optical vertex fixes the launch datum. There is no documented front baffle.
 The baseline passes 110–260 of 448 wide-open pupil cells at the sampled format corner. Splitting a retained
 air path with an unlimited same-index plane adds zero clipping and zero optical path. Reopen only with
 evidence of an opaque edge.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20130088622A1-2.pdf`, Numerical Example 4, PDF page 39.
+- The source tabulates all three infinity states. The focal lengths match (18.6 / 50.99 / 130.48 mm).
+- The zoom gaps after S6, S13, S15, S17, S26 and S29 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

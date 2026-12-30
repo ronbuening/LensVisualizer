@@ -45,3 +45,11 @@ Worst loss against lands open: full loss of the outer fields before, 1.1 points 
   36-83mm focal length ... and a relative aperture of f/2.8 may be further defined by the data of Table I"; PDF p. 5,
   col. 3, l. 50 repeats "a relative aperture of f/2.8" for the 36–83 mm range. One aperture for the whole range, so the
   constant-aperture scalar applies. The stop's `nominalFNumber` 2.8 matches it.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US3975089.pdf`, Sole example, PDF page 5.
+- The source tabulates both infinity states. The focal lengths match (36 / 83 mm).
+- The zoom gaps after S6, S9 and S12 match the print at every station.
+- The gap after S21 is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

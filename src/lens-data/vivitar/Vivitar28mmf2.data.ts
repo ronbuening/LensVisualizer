@@ -276,6 +276,10 @@ const LENS_DATA = {
       "sd": 13.0
     }
   ],
+  "sensorStack": {
+    "source": "air",
+    "note": "The prescription lists no camera glass. The 38.327 mm air gap after surface 16 ends within 0.001 mm of paraxial focus.",
+  },
   "focus": {
     "closeFocusM": 1000000000000000.0,
     "description": "Infinity focus only; the patent's 1:10 close-focus state, in which L5\u2013L8 move at a different rate from L1\u2013L4, is not modeled. The image plane is the paraxial focus of the printed Table 2 prescription."

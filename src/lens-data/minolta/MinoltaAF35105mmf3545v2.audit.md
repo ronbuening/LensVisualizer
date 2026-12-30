@@ -143,3 +143,13 @@ Printed pair 1.69680 / 56.47. L3 now takes the curve of the discontinued SCHOTT 
 curve changes. On axis at infinity, relative to the d focus, g moves by +0.002 mm at wide and +0.014 mm at tele
 (+0.180 to +0.194 mm), F by +0.001 and +0.007 mm. Figs. 27a–29a (PDF page 15) draw the d line and the sine condition
 only, so there is no colour check.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US4871239.pdf`, Example 3, PDF page 48.
+- The source tabulates all three infinity states. The focal lengths match (35.998 / 59.997 / 101.996 mm).
+- The zoom gaps after S5 and S18 match the print at every station.
+- The gap after S13 is d13 less a constant 1.000 mm. The source prints d13 = 5.505 mm at wide; the file uses 15.505
+  mm, the correction its header documents. Wide is still a tabulated state, with that one value corrected.
+- The gap after S23 is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

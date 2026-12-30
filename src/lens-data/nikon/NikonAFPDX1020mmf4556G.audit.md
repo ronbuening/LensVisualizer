@@ -111,3 +111,10 @@ Left open:
 - Inspected every face and cemented boundary. Exposed concave S6 keeps clear SD 11.6 mm and now has rimExtensionSd 12.6 mm. Native source 300 dpi, vertex-span scale≈17.5 native px/mm, edge ≈241 native px, measured q≈0.868±0.008; the adopted cap lies farther out at q=0.921 to preserve the existing clear aperture. The land remains >0.1 mm.
 - Figure 3's larger L11 land crosses the compound glass/resin junction. An S3A-only extension validated numerically but left a tapered glass substrate and a narrow wing in the actual SVG. Rejected it because cemented-interface lands are unsupported; retained original S1/S2/S3A caps and heights, with the source-silhouette limitation disclosed. No other exposed cap-end land is independently resolved.
 - Surface/image-circle checks pass; nine actual SVG focus/zoom states have 16 finite paths and zero trim diagnostics, inspected after rejecting the hybrid trial. All infinity stations remain iris-limited (f/4.625/5.218/5.795, baseline parity, maximum 0.56% from the printed fixed-iris nominal values). No inferred axial-rim raise is required. Source coordinates, all 16 partial ratios, and catalog consistency pass.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/WO2021039813A1.pdf`, Example 2, PDF pages 31-32.
+- The source tabulates all three infinity states. The focal lengths match (10.30993 / 14.99222 / 19.39397 mm).
+- The zoom gaps after S10, S20, S24 and S29 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.
