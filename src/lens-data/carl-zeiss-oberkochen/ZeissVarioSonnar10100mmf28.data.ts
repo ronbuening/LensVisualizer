@@ -308,6 +308,11 @@ const LENS_DATA = {
       { focalLengthMm: 99.95, published: true, label: "Tele" },
     ],
   },
+  sensorStack: {
+    source: "none",
+    note: "This motion-picture prescription for 16 mm film specifies no digital sensor or filter stack. The printed 17.2 mm image gap is kept; the calculated paraxial focus lies up to 0.062 mm behind it.",
+    comparisonAir: true,
+  },
   focus: {
     closeFocusM: 1e15,
     description: "Infinity focus only. The patent prints no close-focus spacings and does not say which group focuses.",

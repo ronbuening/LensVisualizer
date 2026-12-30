@@ -130,6 +130,11 @@ const LENS_DATA = {
     { label: "6", R: 39.2, d: 16.0, sd: 23.8, medium: 5 },
     { label: "7", R: -92.3, d: 157.984535, sd: 23.8 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The large-format prescription ends at the image plane without a digital back or cover glass.",
+    comparisonAir: true,
+  },
   focus: {
     closeFocusM: 1e15,
     description: "Infinity focus only; the patent gives no focusing movement or close distance.",
