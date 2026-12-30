@@ -1,0 +1,53 @@
+﻿# NIKON NIKKOR Z 24-70mm f/2.8 S
+"# Source: WO 2020/136749 A1, Example 1 — Kosuke Machida, Osamu Gomibuchi, Kenichi Kitano, Mizuki Wayu, Tsuneo Watanabe, Makoto Horikoshi, Ichiro Imaei"
+"# A model of the published design, not the maker's production data."
+# CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/
+"# Credit: Surface & Stop, https://surfaceandstop.com/lens/nikkor-z-24-70-f28/"
+"# Glass is given by index, stated for the d line, which is the primary wavelength."
+"# Every position the source publishes, wide open. Each has its own thickness_mm column in the surface table."
+"# A radius is positive when its center lies toward the image. A thickness runs to the next row, the last one to the image."
+"# An object distance from the focus slider is this site's, not one the source states."
+# A clear semi-diameter that changes with the position is in the table of positions.
+"# Sag = c*r^2 / (1 + sqrt(1 - (1 + K)*c^2*r^2)) + sum of An*r^n, with c = 1/radius and r in mm."
+position,focal_length_mm,f_number,object_distance_mm,object_distance_from,stop_semi_diameter_mm,half_field_deg
+24.8mm-inf,24.74920950426678,2.92,Infinity,,8.53951906569128,40.05920274655164
+24.8mm-0.84m,24.269335089478744,2.92,704.8891232175309,focus slider,8.53951906569128,40.05920274655164
+50mm-inf,49.99605725671995,2.92,Infinity,,10.867756623339005,25.26152777193043
+50mm-1.58m,48.50388809549156,2.92,1423.5862546720364,focus slider,10.867756623339005,25.26152777193043
+67.9mm-inf,67.8740909086848,2.92,Infinity,,11.997921808462818,19.875202592863968
+67.9mm-2.1m,65.37122195927664,2.92,1926.4315225646972,focus slider,11.997921808462818,19.875202592863968
+
+surface,radius_mm,thickness_mm_24.8mm-inf,thickness_mm_24.8mm-0.84m,thickness_mm_50mm-inf,thickness_mm_50mm-1.58m,thickness_mm_67.9mm-inf,thickness_mm_67.9mm-2.1m,medium,glass,n_primary,vd,clear_semi_diameter_mm,stop,A4,A6,A8,A10,A12
+1,234.3873,2.5,2.5,2.5,2.5,2.5,2.5,L11,S-TIH53 (catalog-compatible inference; patent supplier unspecified),1.84666000,23.7779,34,,,,,,
+2,109.518,5.2,5.2,5.2,5.2,5.2,5.2,L12,S-LAH97 (catalog-compatible inference; patent supplier unspecified),1.75500000,52.3188,34,,,,,,
+3,389.6852,0.2,0.2,0.2,0.2,0.2,0.2,air,,1.00000000,,31.5,,,,,,
+4,59.0627,5.7,5.7,5.7,5.7,5.7,5.7,L13,S-LAH66 (catalog-compatible inference; patent supplier unspecified),1.77250000,49.5984,28.8,,,,,,
+5,135.3649,1.78,1.78,21.22,21.22,30.246,30.246,air,,1.00000000,,28.8,,,,,,
+6A,218.442,2,2,2,2,2,2,L21,M-NBF1 (catalog-compatible inference; patent supplier unspecified),1.74389000,49.3651,21.5,,0.00000527866,-5.41835E-9,1.33113E-11,-2.04736E-14,2.0509E-17
+7,18.6957,9.658,9.658,9.658,9.658,9.658,9.658,air,,1.00000000,,16.3,,,,,,
+8,-59.6856,1.3,1.3,1.3,1.3,1.3,1.3,L22,S-LAH66 (catalog-compatible inference; patent supplier unspecified),1.77250000,49.5984,14.5,,,,,,
+9,59.6856,0.442,0.442,0.442,0.442,0.442,0.442,air,,1.00000000,,13.853452854794,,,,,,
+10,39.2099,6.4,6.4,6.4,6.4,6.4,6.4,L23,J-SF10 (catalog-compatible inference; patent supplier unspecified),1.72825000,28.3788,14.2,,,,,,
+11,-48.6731,1.933,1.933,1.933,1.933,1.933,1.933,air,,1.00000000,,14.2,,,,,,
+12,-26.4065,1.3,1.3,1.3,1.3,1.3,1.3,L24,S-PHM52 (catalog-compatible inference; patent supplier unspecified),1.61800000,63.3335,13,,,,,,
+13,-71.7612,19.285,19.285,6.132,6.132,2.013,2.013,air,,1.00000000,,13,,,,,,
+STO,Infinity,1.712,1.712,1.712,1.712,1.712,1.712,air,,1.00000000,,,yes,,,,,
+15A,71.8876,2.5,2.5,2.5,2.5,2.5,2.5,L31,LAC13 (catalog-compatible inference; patent supplier unspecified),1.69370000,53.3581,14.2,,-0.00000455747,-1.40092E-10,-8.81384E-13,-8.42653E-15,
+16,127.6411,0.716,0.716,0.716,0.716,0.716,0.716,air,,1.00000000,,14.2,,,,,,
+17,38.7492,5.9,5.9,5.9,5.9,5.9,5.9,L32,J-PSKH1 (catalog-compatible inference; patent supplier unspecified),1.59319000,67.9006,14.8,,,,,,
+18,-105.4274,9.167,9.167,3.866,3.866,1.493,1.493,air,,1.00000000,,14.8,,,,,,
+19,67.0276,1.3,1.3,1.3,1.3,1.3,1.3,L41,J-KZFH9 (catalog-compatible inference; patent supplier unspecified),1.73800000,32.2611,14.5,,,,,,
+20,19.5126,9.7,9.7,9.7,9.7,9.7,9.7,L42,J-FKH1 (catalog-compatible inference; patent supplier unspecified),1.49782000,82.5713,14.5,,,,,,
+21,-50.5609,5.179,4.137,14.279,12.991,19.018,17.666,air,,1.00000000,,13.7,,,,,,
+22,-23.9237,1.2,1.2,1.2,1.2,1.2,1.2,L51,S-NBH8 (catalog-compatible inference; patent supplier unspecified),1.72047000,34.7081,11.795478540525604,,,,,,
+23,-56.2081,0.2,0.2,0.2,0.2,0.2,0.2,air,,1.00000000,,12.2,,,,,,
+24,103.1749,5.9,5.9,5.9,5.9,5.9,5.9,L52,J-PSKH4 (catalog-compatible inference; patent supplier unspecified),1.59349000,67.0013,13.5,,,,,,
+25,-33.0197,2.679,3.249,3.515,4.079,2.616,3.027,air,,1.00000000,,13.5,,,,,,
+26,-70.6288,3.5,3.5,3.5,3.5,3.5,3.5,L61,"792450 — dense lanthanum crown (patent nd=1.79189, νd=45.04; no exact public catalog match)",1.79189000,45.04,14.5,,,,,,
+27A,-38.2153,6.128,6.6,2.807,3.53,1.953,2.893,air,,1.00000000,,14.5,,0.0000109543,-2.36281E-8,1.42728E-10,-5.02724E-13,7.518E-16
+28,-43.9824,3,3,3,3,3,3,L71,FDS18 (catalog-compatible inference; patent supplier unspecified),1.94595000,17.9844,15,,,,,,
+29,-32.4253,0.2,0.2,0.2,0.2,0.2,0.2,air,,1.00000000,,15,,,,,,
+30A,-100.5837,1.5,1.5,1.5,1.5,1.5,1.5,L72,M-TAFD305 (catalog-compatible inference; patent supplier unspecified),1.85207000,40.1385,15,,-0.00000218913,-2.29301E-8,3.94582E-11,-9.842E-14,
+31,88.1634,7.847,7.847,7.847,7.847,7.847,7.847,air,,1.00000000,,15,,,,,,
+32,-25.2838,1.4,1.4,1.4,1.4,1.4,1.4,L73,S-BAL35 (catalog-compatible inference; patent supplier unspecified),1.58913000,61.135,16.7,,,,,,
+33,-45.3661,11.93,11.93,23.42,23.42,28.62,28.62,air,,1.00000000,,16.7,,,,,,

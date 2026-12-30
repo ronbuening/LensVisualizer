@@ -22,7 +22,7 @@ visible in a signature.
 
 ## Which Optics Module To Import From
 
-The final seam is the 16 top-level barrels below. Outside `src/optics/`, imports (including types and script-loaded
+The final seam is the 18 top-level barrels below. Outside `src/optics/`, imports (including types and script-loaded
 paths) use these barrels. Focused tests may import the internal module they test. The permanent plain-Node exception
 is `prescription/teleconverterCompatibility.ts`; `mount/` is outside this boundary.
 
@@ -30,6 +30,7 @@ is `prescription/teleconverterCompatibility.ts`; `mount/` is outside this bounda
 | --- | --- |
 | `buildLens.ts` | `buildLens` (named/default), canonical ingest, `canonicalInput`, `compileLens`, `buildCanonicalLens`, `canonicalLensFromRuntime`, `compiledLensFromRuntime`, `lensDataVersion`, `prepareRuntimeState`, `rearPlateSurfaceLabels`, `withImageSurfaceSection` |
 | `teleconverter.ts` | Converter composition, compatibility, geometry and labels |
+| `sensorStack.ts` | Camera sensor glass behind a lens: `sensorStackEligibility`, `simulateSensorStack`, the plates' paraxial shift, the smallest clearance and their types |
 | `optics.ts` | Layout and station values, RuntimeLens state adapters, exact ray adapters, focus/aperture controls, the stop rule (`stopSemiDiameterForFNumber`, `fNumberRuleStopSemiDiameter`, `wideOpenStopAtZoom`, `stopRuleGeometry`, which also takes a compiled lens), the paraxial f-numbers (`imageSpaceFNumber`, `paraxialWorkingFNumber`, `paraxialWorkingFNumberForRuntimeLens` with its unavailable reason), pupil-ray density and display formatting (`formatParaxialWorkingFNumber`, `showsParaxialWorkingFNumber`), and the meridional curved-image landing (`landImageSurfaceMeridional`) |
 | `fieldGeometry.ts` | Field and pupil geometry, the state-time obstructed-stop exit pupil (`annularExitPupilAtState`), image-height inversion, RuntimeLens chief-ray adapters and bounded chief-ray diagnostic snapshots |
 | `projection.ts` | Projection domains, fisheye mapping, slopes and bounding-sphere launch vectors |
@@ -40,6 +41,7 @@ is `prescription/teleconverterCompatibility.ts`; `mount/` is outside this bounda
 | `chromatic.ts` | Channel metadata, spectral lines, dispersion compilation/resolution/quality and chromatic ray tracing |
 | `glassCatalog.ts` | Glass entries, catalog resolution, tolerances and index evaluation |
 | `publishedStations.ts` | Published station grids, coordinates, labels and availability |
+| `prescriptionExport.ts` | The positions a lens can be exported at (`exportPositions`: its published stations, never one between them), one position as a Zemax, CODE V or OSLO file (`exportPrescription`), every position as one CSV (`exportPrescriptionTable`), the glass catalog for Zemax files (`exportGlassCatalog`), and why a format cannot hold a lens (`exportProblems`); `buildExportModel` gives the format-neutral rows to `npm run audit:prescription-export` |
 | `validation.ts` | Named `validateLensData`, `validateCanonicalLens`, `validateTeleconverterData`, the rim-cut beam rule (`validateRimCutBeams`, `rimCutBeamReach`) and its dense probe (`rimCutDenseProbe`) and schema helpers |
 | `geometry.ts` | Positional sag functions, numerical geometry constants, shared vector helpers and a surface's clear radius under a rim cut (`clearSemiDiameter`) |
 | `types.ts` | Engine types and preparation errors |
@@ -107,8 +109,10 @@ sequential partial tracing.
   the generated summaries in `src/utils/catalog/lensSummaries.ts` and the author/assignee/patent catalogs so they never
   ship full prescriptions. Mount and image-format ids come from `src/utils/catalog/lensTaxonomy.ts`.
   Teleconverters mirror the split: `src/utils/catalog/teleconverterCatalog.ts` holds full prescriptions, per-lens
-  options and `resolveLensSystemData()` for the viewer, and `src/utils/catalog/teleconverterSummaries.ts` holds the
+  options and `resolveCameraSystem()` (lens, converter and simulated camera glass) for the viewer, and `src/utils/catalog/teleconverterSummaries.ts` holds the
   generated summaries with build-time `compatibleLensKeys` for pages and search.
+  Camera sensor glass: `src/utils/catalog/sensorStackProfiles.ts` is the profile registry and
+  `src/utils/catalog/sensorStackCatalog.ts` resolves a reader's choice (`optics-engine.md`, Sensor Stack Simulation).
 - Routing: `src/routes/routeManifest.tsx` is the single source of truth for route patterns used by both
   `src/router.tsx` and `src/entry-server.tsx`; concrete prerender paths are generated into build metadata.
 - State: `src/utils/state/lensReducer.ts` exports action constants (prefer them over string literals).

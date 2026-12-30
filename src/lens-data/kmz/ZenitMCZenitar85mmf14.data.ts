@@ -11,6 +11,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  *
  * Paraxial d-line trace: EFL 84.264 mm, BFD 38.259 mm. GOST e-line indices give 84.236 / 38.221 mm, so the
  * printed f' and back focus are e-line values. The printed 38.2 mm image gap is kept; no refocus.
+ * Image plane kept as a best-focus plane (LENS_DATA_SPEC Image-Plane Consistency): paraxial
+ * offset +0.059 mm (25.6 depths); real-ray axial best focus -0.017 mm (7.6 depths at f/1.4).
  *
  * Stop: printed 5.5 mm in front of lens 5 (p. 6), so the 14.6 mm air gap is split 9.1 + 5.5 mm. Its radius
  * is derived from f/1.4; the patent prints none.
@@ -209,6 +211,10 @@ const LENS_DATA = {
       "sd": 14.87653564676422
     }
   ],
+  "sensorStack": {
+    "source": "air",
+    "note": "The prescription lists no camera glass. The 38.200 mm air gap after surface 12 ends within 0.060 mm of paraxial focus.",
+  },
   "focus": {
     "closeFocusM": 1e15,
     "description": "Infinity focus only. The patent focuses by moving the whole lens (unit focusing) and prints only the infinity state; the production lens focuses to 0.85 m. No finite-focus state is modeled."

@@ -9,6 +9,7 @@ import LensDiagramPanel from "../components/layout/LensDiagramPanel.js";
 import type { Theme } from "../types/theme.js";
 import type { FocusPairResult, AperturePairResult, ZoomPairResult, MovementPairResult } from "./comparisonSliders.js";
 import type { ComparisonLensesOk } from "./useComparisonMode.js";
+import { simulatedStackIdentity } from "../utils/catalog/sensorStackCatalog.js";
 import { lensSystemKey } from "../utils/catalog/teleconverterCatalog.js";
 import type { ComparisonAnalysisStore } from "./analysis/comparisonAnalysisStore.js";
 import type { PaneAnalysisFeed } from "../components/layout/lensDiagram/useAnalysisSession.js";
@@ -103,9 +104,12 @@ export default function ComparisonLayout({
   const shortViewport = useMediaQuery("(max-height: 800px)", { ssrDefault: false, clientOnly: true });
   const maxSvgHeight = isWide ? "none" : "42vh";
   const minHeaderHeight = isWide && maxHeaderHeight > 0 ? maxHeaderHeight : undefined;
-  /* Each pane's converter is read from the lens it was built into, so pane identity follows the built system. */
+  /* Each pane's converter and camera are read from the lens they were built into, so pane identity follows the built
+     system. */
   const teleconverterKeyA = comparisonLenses?.LA.attachedTeleconverter?.key ?? null;
   const teleconverterKeyB = comparisonLenses?.LB.attachedTeleconverter?.key ?? null;
+  const sensorStackA = simulatedStackIdentity(comparisonLenses?.LA);
+  const sensorStackB = simulatedStackIdentity(comparisonLenses?.LB);
   const publishFeeds = useMemo(
     () =>
       analysisStore && {
@@ -136,11 +140,12 @@ export default function ComparisonLayout({
         }}
       >
         <ComparisonPane
-          key={lensSystemKey(lensKeyA, teleconverterKeyA)}
+          key={lensSystemKey(lensKeyA, teleconverterKeyA, sensorStackA)}
           defaultExpanded={!shortViewport}
           minDiagramHeight={isWide ? 280 : undefined}
           lensKey={lensKeyA}
           teleconverterKey={teleconverterKeyA}
+          sensorStack={sensorStackA}
           runtimeLens={comparisonLenses?.LA}
           externalSliderInteracting={externalSliderInteracting}
           scaleRatio={scaleRatios?.a ?? null}
@@ -166,11 +171,12 @@ export default function ComparisonLayout({
         }}
       >
         <ComparisonPane
-          key={lensSystemKey(lensKeyB, teleconverterKeyB)}
+          key={lensSystemKey(lensKeyB, teleconverterKeyB, sensorStackB)}
           defaultExpanded={!shortViewport}
           minDiagramHeight={isWide ? 280 : undefined}
           lensKey={lensKeyB}
           teleconverterKey={teleconverterKeyB}
+          sensorStack={sensorStackB}
           runtimeLens={comparisonLenses?.LB}
           externalSliderInteracting={externalSliderInteracting}
           scaleRatio={scaleRatios?.b ?? null}

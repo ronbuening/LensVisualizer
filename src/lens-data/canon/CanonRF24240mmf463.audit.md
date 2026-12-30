@@ -193,3 +193,10 @@ This scoped pass preserves the completed September23 source review and October30
 | L14 / surface25 | Unmatched1.53110/55.9 source medium | E48R qualified spectral proxy | Published ZEON.AGF formula1, licensed RadiantZemax archival copy pinned36f3cd24da467375821b0a66698274fd84e19f6d; source link in analysis. Evaluated1.531160165/56.043827969; source residual+.000060165/+.143827969. Published range0.400–1.600µm,25°C. Chemistry, supplier, melt, resin identity and manufacturing process remain unspecified. |
 
 Compatible curves improve20/21→21/21. All source numeric fields, APD flags, geometric fields and controls are unchanged; no per-lens spectral override, source wavelength claim or additional optical medium is invented. This curve is a qualified approximation, not a newly identified production material.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20200142167A1.pdf`, Example 1, PDF page 24.
+- The source tabulates all three infinity states. The focal lengths match (24.72 / 85 / 232.8 mm).
+- The zoom gaps after S5, S13, S24, S31, S34 and S37 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

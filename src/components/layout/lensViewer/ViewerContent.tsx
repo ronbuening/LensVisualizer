@@ -21,6 +21,8 @@ interface ViewerContentProps {
   diagramLensKey: string;
   /** Converter mounted on the single-lens diagram; null = bare lens. */
   teleconverterKey: string | null;
+  /** Sensor-stack selection of the single-lens diagram; null = source prescription. */
+  sensorStack: string | null;
   comparisonLenses: ComparisonLensesResult;
   scaleRatios: { a: number; b: number } | null;
   maxHeaderHeight: number;
@@ -42,6 +44,7 @@ function ViewerContent({
   lensKeyB,
   diagramLensKey,
   teleconverterKey,
+  sensorStack,
   comparisonLenses,
   scaleRatios,
   maxHeaderHeight,
@@ -81,6 +84,7 @@ function ViewerContent({
       mobileView={mobileView}
       lensKey={diagramLensKey}
       teleconverterKey={teleconverterKey}
+      sensorStack={sensorStack}
       markdown={markdown}
     />
   );

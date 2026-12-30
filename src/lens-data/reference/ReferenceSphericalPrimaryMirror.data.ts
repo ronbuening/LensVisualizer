@@ -54,6 +54,10 @@ const LENS_DATA = {
     },
     { label: "M1B", R: "flat", d: 0, sd: 30 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This reference tests image formation in a folded optical path. It specifies no camera stack.",
+  },
 
   focus: { closeFocusM: 10 },
 

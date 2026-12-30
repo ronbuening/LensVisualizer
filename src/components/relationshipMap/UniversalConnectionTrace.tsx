@@ -58,8 +58,7 @@ export default function UniversalConnectionTrace({
   const names = useMemo(() => new Map(graph.nodes.map((node) => [node.id, node.name])), [graph.nodes]);
   const path = result.paths[Math.min(pathIndex, result.paths.length - 1)];
   const buttonStyle = {
-    ...toggleBtn(t, false, { flex: 0, hasRightBorder: false }),
-    border: `1px solid ${t.toggleBorder}`,
+    ...toggleBtn(t, false, { flex: 0, standalone: true }),
     borderRadius: 4,
     minHeight: 44,
     padding: "8px 12px",

@@ -52,7 +52,7 @@ The [Olympus handbook mirror](https://esif.world-traveller.org/om-sif/lensgroup/
 
 Compared with Embodiment 2, Embodiment 1 has normalized L2 thickness 0.033 instead of 0.040, d4 of 0.043 instead of 0.035, L3 thickness 0.089 instead of 0.061, central d6 of 0.235 instead of 0.234, and rear d7-prime of 0.008 instead of 0.013. Multiple radii and three glass pairs also differ. The model follows Embodiment 1 throughout.
 
-The stored image plane retains printed BF: 36.72 mm, giving an image coordinate of 65.48 mm. The printed L = 1.64 corresponds to 65.6 mm; the difference is consistent with rounding because the sum of normalized thicknesses and BF is 1.637. Likewise Embodiment 2's 1.614 rounds to its printed 1.61. Independent first-order calculation gives EFL 40.0006738713 mm, BFL 36.6520614099 mm and image coordinate 65.4120614099 mm. The calculated BF is 0.0679385901 mm shorter than the printed BF, a separate issue from L rounding.
+The printed BF is 36.72 mm after scaling, giving an image coordinate of 65.48 mm. The printed L = 1.64 corresponds to 65.6 mm; the difference is consistent with rounding because the sum of normalized thicknesses and BF is 1.637. Likewise Embodiment 2's 1.614 rounds to its printed 1.61. Independent first-order calculation gives EFL 40.0006738713 mm, BFL 36.6520614099 mm and image coordinate 65.4120614099 mm. The calculated BF is 0.0679385901 mm shorter than the printed BF, a separate issue from L rounding. Figure 3 plots the d-line paraxial focus on the image plane, so the model re-solves the final gap to 36.652061 mm.
 
 ### Stop, Rims and Field Limits
 

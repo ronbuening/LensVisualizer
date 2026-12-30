@@ -196,6 +196,11 @@ const LENS_DATA = {
       "sd": 11.04
     }
   ],
+  "sensorStack": {
+    "source": "none",
+    "note": "The source describes a film system with no sensor glass at the image plane.",
+    "comparisonAir": true,
+  },
   "focus": {
     "closeFocusM": 1000000000000000.0,
     "description": "The patent names no focusing group or motion and prints the infinity state only, so the lens is modeled at infinity with no focus movement. Asahi's retail minimum focus of 5.5 m (18 ft) is not modeled."

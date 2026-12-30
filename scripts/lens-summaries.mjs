@@ -27,6 +27,7 @@ export const SUMMARY_FIELDS = [
   "maker",
   "specs",
   "focalLengthMarketing",
+  "focalLengthDesign",
   "apertureMarketing",
   "apertureDesign",
   "nominalFno",
@@ -94,6 +95,9 @@ export function lensSummary(data) {
       maker: data.maker,
       ...data.catalog,
       focalLengthMarketing: data.catalog.focalLengthMm?.marketing,
+      /* Only where no marketed focal length stands for the lens: a field on every lens would grow each index page. */
+      focalLengthDesign:
+        data.catalog.focalLengthMm?.marketing === undefined ? data.catalog.focalLengthMm?.design : undefined,
       apertureMarketing: data.catalog.fNumber?.marketing,
       apertureDesign: data.catalog.fNumber?.design,
       nominalFno: data.aperture.nominalFNumber ?? data.zoom?.stations.map((station) => station.nominalFNumber),

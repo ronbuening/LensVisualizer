@@ -5,6 +5,7 @@ import { isImageFormatId, isLensMountId } from "../../../utils/catalog/lensTaxon
 import { lensDataStopRadiusAuthority } from "../canonical.js";
 import { usesFoldedOptics } from "../compileConstruction.js";
 import { REAR_PLATE_LABEL_PATTERN } from "../rearPlates.js";
+import { validateRearPlateIdentity, validateSensorStackPolicy } from "./sensorStack.js";
 import { TELECONVERTER_LABEL_PREFIX } from "../teleconverterCompatibility.js";
 import { validateDiffractivePhase } from "./diffractive.js";
 import { validateYzNormal, validateOpticalPath } from "./folded.js";
@@ -269,6 +270,7 @@ export function validateRearPlates(data: UntrustedLensData, errors: string[]): v
         errors.push(`${at}: ${field} must be a non-empty string when provided`);
       }
     }
+    if (plate.identity !== undefined) validateRearPlateIdentity(plate.identity, at, errors);
   });
   const folded =
     data.opticalPath !== undefined ||
@@ -549,6 +551,7 @@ export function validateTopLevel(data: UntrustedLensData, errors: string[]): voi
     }
   }
   if (data.rearPlates !== undefined) validateRearPlates(data, errors);
+  if (data.sensorStack !== undefined) validateSensorStackPolicy(data, errors);
   if (data.projection !== undefined) validateProjection(data.projection, errors);
   if (data.lensMounts !== undefined) validateLensMounts(data.lensMounts, errors);
   if (data.imageFormat !== undefined) validateImageFormat(data.imageFormat, errors);

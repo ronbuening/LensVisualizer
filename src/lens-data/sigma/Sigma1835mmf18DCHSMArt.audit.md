@@ -24,3 +24,11 @@ Earlier staged extraction, independent reconstruction, integration and diagram s
 - Rejected full lands S4→21.1 andS20→13.3: fresh canonical trials intrude 6.403 into a6.8331 mm gap (allowed 6.150), and1.289 into1.2877 mm (allowed 1.159), respectively. Retain those caps and tapered outlines. S14A's source face is continuous and its slope bound remains controlling. No additional independently resolved cap-end cut is established; no cemented interface receives an opaque land.
 - Fresh glass review confirms all **17 physical lens media** against A's exact d-line pairs. All 17 current catalog curves resolve compatibly; six-decimal nd source precision and printed νd are retained, not replaced by catalog nominal values. No source partial-dispersion column or individual C/F/g indices is supplied. Five APD tags remain inferred; no new production supplier, resin identity or spectral override is invented. Source/public glass qualifications remain synchronized.
 - Fresh canonical/surface and source-appropriate circle/field/aperture checks pass, with the pre-existing S14A tele axial restriction still disclosed rather than relaxed. Nine actual SVG states were rasterized/viewed with connected element outlines and zero hidden renderer trim. All R/d/aspheres/media, clear caps, stop/zoom/focus/aperture controls and tolerances are unchanged; the three lands preserve prior ray acceptance. Scoped catalog consistency/resolver checks and focused shared glass tests pass; root integration gates remain separate.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2014089365A.pdf`, Numerical Example 1, PDF page 16.
+- The source tabulates all three infinity states. The focal lengths match (18.6 / 26.02 / 33.78 mm).
+- The zoom gaps after S10, S17, S23 and S30A match the print at every station.
+- The close row that each conjugate declares is tabulated in the same table and matches at all three stations.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

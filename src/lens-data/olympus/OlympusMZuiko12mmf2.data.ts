@@ -231,6 +231,10 @@ const LENS_DATA = {
     { label: "20", R: 25.519, d: 3.571, sd: 8.7, medium: 11 },
     { label: "21", R: -1000.0, sd: 8.5 },
   ],
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source describes the sensor filters without a separate layer in the modeled table. The last gap represents the path to the image in air.",
+  },
 
   focus: {
     closeFocusM: 0.2,

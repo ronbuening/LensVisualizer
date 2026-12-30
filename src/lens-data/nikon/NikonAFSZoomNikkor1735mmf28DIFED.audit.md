@@ -54,3 +54,11 @@ no duplicate assignee spelling in this batch requires consolidation.
 - Freshly checked all **13 physical glass/substrate positions plus one resin layer** against every source nd/vd row. All values and the d-line convention are retained. Source does not publish θgF or C/F/g, so none is invented; source index/Abbe conditions are preserved independently. Current coefficient curves cover 13/14 media, with L2r 1.495210/56.34 still unresolved and no strict current catalog candidate. Its resin construction is stated in ¶0015; chemistry and supplier remain unasserted.
 - L8's stale unresolved-glass wording is corrected to its actual compatible E-LAKH1 coefficient proxy; production identity is not asserted. Retained Q-LASFPH3S for L1 as a qualified nonidentical proxy (1.795256/45.25 versus source 1.796681/45.37), and M-TAF1 for L2g (1.7725/49.46 versus source 1.772789/49.45). L5 J-LAF7 and all other current coordinates remain compatible without relaxed tolerances. Two ED/APD tags stay inference-qualified from Nikon's count and the proxy, not a source θgF measurement.
 - Actual final verification: focused surface and image-circle audits pass all three zooms plus the revised B2 35mm candidate (zero undersized/skipped). Aperture and format-field audits pass all 10 source stations; all reach at least 99% of the format corner with no unresolved field. Native SVGs were inspected at nine focus/zoom states per lens, zero renderer trims, with the hybrid compound connected. Source/cap-derived aspheric departures and current glass resolver/catalog consistency pass; no shared engine or tolerance change.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP_2001083421_A.pdf`, Example 1, PDF page 5.
+- The source tabulates all three infinity states. The focal lengths match (17.5 / 24 / 34 mm).
+- The zoom gaps after S9, S17 and S24 match the print at every station.
+- The gap after S14 is the printed spacing less a constant 3.300 mm.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

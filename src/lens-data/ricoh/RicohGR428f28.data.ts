@@ -197,6 +197,10 @@ const LENS_DATA = {
     }, // L31 rear → image (aspherical) — BFD
     //                                                                         └─ G3 (fixed) ─────────────────────
   ],
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The last gap includes the air-equivalent thickness of the two plates F1 and F2. The source view omits its aberrations.",
+  },
 
   /* ── Focus configuration ── */
   focus: {

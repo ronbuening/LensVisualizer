@@ -42,6 +42,19 @@ describe("HOLIDAY_THEMES", () => {
   });
 });
 
+describe("holiday trim hue", () => {
+  const hue = (color: string | undefined) => color?.match(/\d+,\d+,\d+/)?.[0];
+
+  it("recolors the header rule and leaves the other accents on the primary hue", () => {
+    for (const overrides of [HOLIDAY_THEMES.christmas.overrides.base, HOLIDAY_THEMES.christmas.overrides.light!]) {
+      expect(hue(overrides.headerBorder)).not.toBe(hue(overrides.panelBorder));
+      expect(hue(overrides.toggleActiveBorder)).toBe(hue(overrides.panelBorder));
+    }
+    const plain = HOLIDAY_THEMES.easter.overrides.base;
+    expect(hue(plain.headerBorder)).toBe(hue(plain.panelBorder));
+  });
+});
+
 describe("buildHolidayTheme", () => {
   it("returns a valid Theme (closures intact) for every variant and applies the accent", () => {
     for (const [dark, hc] of VARIANTS) {

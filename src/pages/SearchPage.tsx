@@ -48,7 +48,8 @@ export default function SearchPage() {
           <p style={{ color: t.muted, fontSize: "0.8rem", lineHeight: 1.5, marginBottom: "1rem" }}>
             {msg("search.intro")}
           </p>
-          <CatalogSearchBox theme={t} query={query} onQueryChange={setQuery} />
+          {/* Arriving without a query, the reader came to type one; with one, to read its results. */}
+          <CatalogSearchBox theme={t} query={query} onQueryChange={setQuery} autoFocus={urlQuery === ""} />
           <CatalogSearchResults query={query} theme={t} />
         </>
       )}

@@ -273,8 +273,16 @@ const LENS_DATA = {
       glass: "S-BSL7 (OHARA)",
       gapAfterMm: 12.28,
       source: "US 2016/0313535 A1, Numerical Example 1 surfaces 23–24",
+      identity: {
+        role: "unresolved",
+        owner: "unknown",
+        basis: "inferred",
+        evidence:
+          "The patent's table ends with a flat 1 mm plate 12.28 mm ahead of the image, and its text never says what the plate is.",
+      },
     },
   ],
+  sensorStack: { source: "unresolved", note: "The source never says what its last plate is." },
 
   groups: [
     { text: "L1 positive fixed / mode-changing unit", fromSurface: "1", toSurface: "18A" },

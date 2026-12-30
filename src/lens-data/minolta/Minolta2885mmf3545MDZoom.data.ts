@@ -287,11 +287,16 @@ const LENS_DATA = {
     // (moved from nominalFno) F-numbers retained from the former fixed-iris calibration; printed F3.6 / 4.0 / 4.63.
     // The working radius is derived from the design f-number and held at every station.
     stations: [
-      { focalLengthMm: 28.8, nominalFNumber: 3.637, label: "Wide" },
-      { focalLengthMm: 50, nominalFNumber: 3.967 },
-      { focalLengthMm: 82.5, nominalFNumber: 4.63, label: "Tele" },
+      { focalLengthMm: 28.8, nominalFNumber: 3.637, published: true, label: "Wide" },
+      { focalLengthMm: 50, nominalFNumber: 3.967, published: true },
+      { focalLengthMm: 82.5, nominalFNumber: 4.63, published: true, label: "Tele" },
     ],
     apertureModel: "fixed-iris",
+  },
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
   },
 
   focus: {

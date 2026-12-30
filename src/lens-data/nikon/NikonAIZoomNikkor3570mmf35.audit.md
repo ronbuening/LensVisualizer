@@ -79,3 +79,10 @@ Rim margins against the on-axis ray to the iris rim (`audit:aperture --raise`), 
 - The previous label's row, H-ZF1 (CDGM), missed by Δnd −0.00062, Δνd +0.04. PgF changes from 0.5922 to 0.5887.
 - Axial colour at infinity: the g-line focus moves by 0.002 mm at most; F moves by −0.003 mm at the wide end and up to −0.009 mm at the tele end, C by +0.002 and +0.004 mm.
 - Figure 6 (PDF p. 5, Second Embodiment) draws one spherical-aberration curve and the sine condition, with no second wavelength, so the patent gives no colour check. The production supplier stays open.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US4266860.pdf`, Embodiment 2, PDF page 9.
+- The source tabulates both infinity states. The focal lengths match (36.02194 / 68.79028 mm).
+- The zoom gaps after S8 and S19 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

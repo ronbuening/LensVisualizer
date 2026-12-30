@@ -43,3 +43,10 @@ ray against its 10.2 mm rim and is unchanged.
 The validator accepts the new value and the image-circle floor still reports nothing undersized. The wide analysis field
 now runs to 43.0° (10.20 mm, 94% of the corner), where 6A clips again; the middle and tele stations still reach 100%.
 The 6A departure at the new rim is +144.9 µm (was +91.1 µm at 12.5 mm); the analysis paragraph and table were updated.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2017090535A.pdf`, Numerical Example 1, PDF page 33.
+- The source tabulates all three infinity states. The focal lengths match (12.36 / 34.62 / 97.98 mm).
+- The zoom gaps after S5, S12, S23A, S26 and S29A match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

@@ -192,3 +192,12 @@ calculated 10.02 mm, so the stroke gaps run about 5% large. Corrected by the iri
 The text says that SP mainly cuts flare at intermediate fields and moves with zoom, and the table prints its track. It does not say
 that the opening is constant. Keep R18 omitted. A drawing at another setting or a dimensioned part would settle an opening of
 6.8–7.2 mm.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JPA 1989189622-000000.pdf`, Numerical Example 1, PDF page 4.
+- The source tabulates all three infinity states. The focal lengths match (29.09 / 50 / 67.89 mm).
+- The zoom gap after S6 matches the print at every station.
+- The gap after S17 is the sum of two printed rows.
+- The gap after S21 is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

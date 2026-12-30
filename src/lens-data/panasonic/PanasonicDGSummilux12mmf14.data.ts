@@ -382,8 +382,16 @@ const LENS_DATA = {
       glass: "BSC7 (Hoya)",
       gapAfterMm: 0.9999,
       source: "JP 2017-167327 A, Numerical Example 1 surfaces 30–31 (BF 0.9999)",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent disposes an optical filter F between the fourth lens group and the image plane without saying whose it is. It stands 1 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "12" },

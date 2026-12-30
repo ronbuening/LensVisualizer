@@ -180,3 +180,11 @@ Open:
   would be the owner's decision.
 - The resin layer 1.53420/41.73 (also on surfaces 6 and 23 of Example 2) has no name, line indices or partial dispersion
   in the patent, so it stays on Abbe-number dispersion.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20130155294A1.pdf`, Example 1, PDF page 17.
+- The source tabulates all three infinity states. The focal lengths match (18.56 / 50.01 / 130.89 mm).
+- The zoom gaps after S5, S14 and S20 match the print at every station.
+- The gap after S28 is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

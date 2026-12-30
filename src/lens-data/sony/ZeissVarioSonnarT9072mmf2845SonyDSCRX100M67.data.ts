@@ -494,9 +494,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 9.01, nominalFNumber: 2.97, label: "Wide" },
-      { focalLengthMm: 23.6, nominalFNumber: 4.16 },
-      { focalLengthMm: 66.27, nominalFNumber: 4.72, label: "Tele" },
+      { focalLengthMm: 9.01, nominalFNumber: 2.97, published: true, label: "Wide" },
+      { focalLengthMm: 23.6, nominalFNumber: 4.16, published: true },
+      { focalLengthMm: 66.27, nominalFNumber: 4.72, published: true, label: "Tele" },
     ],
   },
 
@@ -569,6 +569,13 @@ const LENS_DATA = {
       glass: "N-BK7",
       gapAfterMm: 1.251,
       source: "JP WO2019/188070 A1, Example 3 Table 7 surfaces 29–30 (scaled x9)",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent places an optical filter FL, of two plates, between the last lens group and the image plane (¶0106) without saying what each plate does. The stack belongs to a fixed-lens camera.",
+      },
     },
     {
       label: "FL",
@@ -578,8 +585,16 @@ const LENS_DATA = {
       glass: "BAL15Y",
       gapAfterMm: 0.963,
       source: "JP WO2019/188070 A1, Example 3 Table 7 surfaces 31–32 (scaled x9)",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent places an optical filter FL, of two plates, between the last lens group and the image plane (¶0106) without saying what each plate does. The stack belongs to a fixed-lens camera.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 2 },
 
   groups: [
     { text: "GR1 (+)", fromSurface: "1", toSurface: "5" },

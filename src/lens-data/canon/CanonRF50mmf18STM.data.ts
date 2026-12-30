@@ -212,6 +212,11 @@ const LENS_DATA = {
     blades: 7,
   },
 
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source expresses back focus as an air-equivalent distance. The model has no separate sensor plate.",
+  },
+
   groups: [
     { text: "LF", fromSurface: "1", toSurface: "5" },
     { text: "LR", fromSurface: "7", toSurface: "12" },

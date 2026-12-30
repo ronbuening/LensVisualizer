@@ -168,9 +168,12 @@ describe("page, markdown, and breadcrumb coverage", () => {
       lens: {
         lensKeyA,
         lensKeyB,
+        lensBChosen: true,
         selectedConfigurationKey: lensKeyA,
         teleconverterKeyA: null,
         teleconverterKeyB: null,
+        sensorStackA: null,
+        sensorStackB: null,
         comparing: true,
         scaleMode: "independent",
       },

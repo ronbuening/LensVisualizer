@@ -236,6 +236,11 @@ const LENS_DATA = {
     fStops: [1.8, 2.8, 4, 5.6, 8, 11, 16, 22],
     maxFNumber: 22,
   },
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
   focus: {
     closeFocusM: 1,
     description:

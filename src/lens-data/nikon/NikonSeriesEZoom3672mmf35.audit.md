@@ -29,3 +29,11 @@ The existing 39.353836–69.653851 mm traced range against printed 37–69 mm re
 - The previous label's row, J-LAFH3 (HIKARI), has the same nd but Δνd +0.29. PgF changes from 0.6065 to 0.6019.
 - Axial colour at infinity: the g-line focus moves by +0.02 to +0.03 mm at both ends of the zoom, F by +0.02 to +0.03 mm and C by about −0.01 mm.
 - Figure 3 (PDF p. 5, Example 1) draws one spherical-aberration curve and the sine condition, with no second wavelength, so the patent gives no colour check. The production supplier stays open.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP_S55163511_A.pdf`, Example 1, PDF page 4.
+- The source tabulates both infinity states. The focal lengths match (37 / 69 mm).
+- The zoom gap after S6 matches the print at every station.
+- The gap after S16 is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

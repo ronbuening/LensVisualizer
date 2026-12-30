@@ -40,7 +40,9 @@ export const mtfNotes = {
     "MTF를 계산하려면 광축에 수직인 상면이 필요합니다. 기울어진 상면의 방향 코사인은 모델링하지 않았습니다.",
   "mtfNotes.backwardPlane":
     "MTF를 계산하려면 앞쪽을 향한 상면이 필요합니다. 상공간의 방향 코사인 모델은 축 방향 법선이 양(+)이라고 가정합니다.",
-  "mtfNotes.movement": "틸트나 시프트를 적용하는 동안에는 MTF를 계산할 수 없습니다.",
+  "mtfNotes.physicalFrame":
+    "MTF 필드 맵과 시프트 측정에는 알려진 프레임 크기, 광축에 수직인 평면 센서와 회전 대칭 굴절 렌즈가 필요합니다.",
+  "mtfNotes.movement": "MTF를 계산하려면 렌즈 위치를 알아야 합니다.",
   "mtfNotes.foldedDiffraction":
     "여기서는 회절을 반영한 MTF를 계산할 수 없습니다. 이 추정 방식은 동공을 자신과 어긋나게 겹치고, 어긋난 방향의 광선 도달 위치에서 위상을 읽으므로, 중앙 차폐를 가로지르는 위상이 올바르지 않습니다. 접힌 광로에서의 검증과, 반사를 거치는 광로 길이의 계산도 아직 필요합니다.",
   "mtfNotes.obstructedDiffraction":

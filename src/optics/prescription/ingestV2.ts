@@ -111,6 +111,7 @@ const LENS_FIELDS: Fields<LensDataV2Input> = {
   opticalPath: true,
   perspectiveControl: true,
   rearPlates: true,
+  sensorStack: true,
   imageSurface: true,
   groups: true,
   doublets: true,
@@ -1182,6 +1183,7 @@ export function ingestLensV2(input: LensDataV2Input, request?: IngestRequest): I
   if (control) lens.aberrationControl = ingestAberrationControl(control, labelIndex, context);
   for (const field of ["projection", "opticalPath", "perspectiveControl"]) put(lens, field, data[field]);
   put(lens, "rearPlates", rearPlates);
+  put(lens, "sensorStack", data.sensorStack);
   put(lens, "imageSurface", data.imageSurface);
   put(lens, "groups", data.groups);
   put(lens, "doublets", data.doublets);
@@ -1195,6 +1197,7 @@ export function ingestLensV2(input: LensDataV2Input, request?: IngestRequest): I
       "projection",
       "opticalPath",
       "perspectiveControl",
+      "sensorStack",
       "imageSurface",
       "groups",
       "doublets",

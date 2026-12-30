@@ -279,8 +279,19 @@ const LENS_DATA = {
       gapAfterMm: 35.9416,
       source:
         "CN120276109A Example 1 p8 paragraph 0069 surfaces 23-24; sensor-protecting filter per paragraph 0063. Physical gap from S22 is 1.0000 mm.",
+      identity: {
+        role: "unresolved",
+        owner: "unknown",
+        basis: "stated",
+        evidence:
+          "The patent says that the third lens group may also have a filter to protect the sensor (¶0063). It puts the plate 1 mm behind the last lens and 35.94 mm ahead of the image, so whether it belongs to the lens or stands for the camera's glass is open.",
+      },
     },
   ],
+  sensorStack: {
+    source: "unresolved",
+    note: "Whether the plate belongs to the lens or stands for the camera's glass is open.",
+  },
 
   groups: [
     { text: "G1 (+)", fromSurface: "1", toSurface: "2" },

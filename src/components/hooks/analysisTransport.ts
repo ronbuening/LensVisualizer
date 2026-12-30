@@ -171,6 +171,8 @@ const comaReply = {
       centroidSagittalImageHeight: true,
       rmsRadiusMm: true,
       rmsRadiusUm: true,
+      ee50RadiusUm: true,
+      ee80RadiusUm: true,
       tangentialSpanUm: true,
       sagittalSpanUm: true,
       tailDirection: true,

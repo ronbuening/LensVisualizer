@@ -174,6 +174,11 @@ const LENS_DATA = {
     { label: "9", R: "flat", d: 6.296, sd: 10.4, medium: 6 },
     { label: "10", R: -20.168, d: 62.089, sd: 12.2 },
   ],
+  sensorStack: {
+    source: "none",
+    comparisonAir: true,
+    note: "This enlarging lens has no sensor glass. The model gives 62.089 mm of air after surface 10 at infinity focus.",
+  },
 
   focus: {
     closeFocusM: 0.085,

@@ -217,7 +217,7 @@ Independent computation of the final TypeScript prescription gives the numerical
 | Air-equivalent track                                 | 255.587775640 mm (physical 256.336904128 mm) |
 | `TL/EFL`                                             |                                  0.651967713 |
 | Image height at 3.16°                                |                              21.643081563 mm |
-| Petzval sum, including DOE as separate surface power |                      2.529755554×10^-5 mm^-1 |
+| Petzval sum; the DOE power contributes none          |                     -1.035516191×10^-5 mm^-1 |
 
 ### Native original shape and state review — 2026-10-30
 

@@ -200,7 +200,7 @@ describe("MTF preferences", () => {
       frequencyField: "overview",
       pixelPitchUm: null,
     });
-    for (const value of ["0.5", -0.1, 1.1, NaN, Infinity, null])
+    for (const value of ["0.5", -1.1, 1.1, NaN, Infinity, null])
       expect(parseMtfPreferences({ frequencyField: value }).frequencyField).toBe("overview");
     for (const value of ["4", 0, 7, null]) expect(parseMtfPreferences({ pixelPitchUm: value }).pixelPitchUm).toBeNull();
     expect(parseMtfPreferences({ diffractionLimit: "true" }).diffractionLimit).toBe(false);
@@ -213,6 +213,9 @@ describe("MTF preferences", () => {
     });
     resetMtfPreferencesCache();
     expect(getMtfPreferences()).toMatchObject({ diffractionLimit: true, frequencyField: 0.4, pixelPitchUm: 6 });
+    updateMtfPreferences({ frequencyField: -0.1 });
+    resetMtfPreferencesCache();
+    expect(getMtfPreferences().frequencyField).toBe(-0.1);
     updateMtfPreferences({ frequencyField: 0, pixelPitchUm: null });
     expect(getMtfPreferences()).toMatchObject({ frequencyField: 0, pixelPitchUm: null });
   });

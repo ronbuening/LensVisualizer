@@ -10,7 +10,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { MOUNT_SPECS } from "../../../../src/mounts/index.js";
+import { MOUNT_SPECS } from "../../../../src/mounts/allSpecs.js";
 import type { MountSpec, MountSpecInput, ValueStatus } from "../../../../src/types/mount.js";
 import validateMountSpec from "../../../../src/optics/mount/validateMountSpec.js";
 import { buildMountSvgDoc } from "../../../../src/optics/mount/renderMount.js";

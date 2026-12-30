@@ -50,6 +50,21 @@ describe("production sequential traversal", () => {
     expect(() => build(structuredClone(lens))).toThrow(/clearSd/);
   });
 
+  it("measures back focus from the last lens vertex when the aperture stop is the last surface", () => {
+    const lens = structuredClone(FIXTURE_PAIRS.find((pair) => pair.family === "prime")!.v2);
+    const front = computeCardinalElementsFromState(prepareRuntimeState(build(structuredClone(lens)), 0, 0))!;
+    const [stop, first, last] = lens.surfaces;
+    const gap = last.d as number;
+    lens.surfaces = [first, { ...last, d: 2 }, { ...stop, d: gap - 2 }];
+    const state = prepareRuntimeState(build(lens), 0, 0);
+    const rear = computeCardinalElementsFromState(state)!;
+    expect(state.lens.stop.surfaceIndex).toBe(2);
+    expect(rear.rearVertexZ).toBe(state.z[2]);
+    expect(rear.rearLensVertexZ).toBe(state.z[1]);
+    expect(rear.distances.bfd.valueMm).toBeCloseTo(front.distances.bfd.valueMm, 10);
+    expect(rear.distances.efl.valueMm).toBeCloseTo(front.distances.efl.valueMm, 10);
+  });
+
   it("clips at a terminal air stop without moving the image, back-focus origin or transmitted direction", () => {
     const lens = structuredClone(FIXTURE_PAIRS.find((pair) => pair.family === "prime")!.v2);
     const before = prepareRuntimeState(build(structuredClone(lens)), 0, 0);

@@ -44,3 +44,10 @@
   elements carry no single vendor) and gapAfter 1.09 mm. Paraxial check against the previous data: EFL identical and
   defocus unchanged (worst difference 1.4e-11 mm) at all three zoom stations. Physical track grows by 0.715506 mm to
   224.9999 / 224.9998 / 224.9998 mm, matching Table 9A's total lens length.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20210132345A1.pdf`, Embodiment 3, PDF page 24.
+- The source tabulates all three infinity states. The focal lengths match (72.4497 / 120.0003 / 193.0002 mm).
+- The zoom gaps after S6, S16, S18, S35, S39 and S41 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

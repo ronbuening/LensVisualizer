@@ -129,6 +129,11 @@ const LENS_DATA = {
     { label: "6", R: 16.502, d: 5.01, sd: 8.11, medium: 4 }, // L3/L4 cement → L4 glass
     { label: "7", R: -24.551, sd: 8.76 }, // L4 rear → air (BFD)
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: {
