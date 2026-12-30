@@ -183,6 +183,12 @@ const LENS_DATA = {
     { label: "17", R: -32.26413, sd: 10.65, clearSd: 10.1 },
   ],
 
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane. The printed back focus is kept; the calculated paraxial focus lies 0.042 mm ahead of it.",
+    comparisonAir: true,
+  },
+
   focus: {
     closeFocusM: 0.2,
     keyframes: [0, 0.275, 0.506, 0.699, 0.862, 1],
