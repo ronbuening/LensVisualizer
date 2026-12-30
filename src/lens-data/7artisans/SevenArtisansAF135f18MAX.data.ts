@@ -507,9 +507,17 @@ const LENS_DATA = {
       "vd": 64.198732,
       "glass": "CDGM H-K9L",
       "gapAfterMm": 1,
-      "source": "CN 122469500 A, Table 1, surfaces 31–32; physical plate thickness and air gaps as printed"
+      "source": "CN 122469500 A, Table 1, surfaces 31–32; physical plate thickness and air gaps as printed",
+      "identity": {
+        "role": "sensorStack",
+        "owner": "camera",
+        "basis": "inferred",
+        "evidence":
+          "The patent's table ends with a flat plate ahead of the image plane without saying what it is. It stands 1 mm ahead of the image, inside the camera body.",
+      },
     }
   ],
+  "sensorStack": { "source": "assembly", "plates": 1 },
   "focus": {
     "closeFocusM": 1e15,
     "description": "Infinity focus only. The patent states 0–17 mm axial travel of L7 (103), but gives no travel direction or finite-focus spacing table (paragraphs 0007 and 0033, pages 3 and 5). The marketed minimum focus distance is 0.68 m."

@@ -51,7 +51,8 @@ reproduce those quantities. Native Figure 14’s near-axis relative chromatic BF
 0.598914 mm. The structured corrected entry identifies source-summary and aberration-figure. Its source-derived
 νd = 60.6996779 is consistent with the printed rounded 60.70.
 
-The absolute final image-plane offset remains unresolved. No radius, spacing or asphere is tuned to fit the drawing.
+The printed final spacing is not this example's back focus (see Source Consistency below); the image plane is re-solved to
+paraxial focus. No radius, glass, asphere or other spacing is tuned to fit the drawing.
 
 ## Optical Architecture
 
@@ -336,9 +337,9 @@ $\mathrm{EFL}=-1/C$ and $\mathrm{BFL}=-A/C$.
 
 Correcting the transcribed S2 gap from 5.050 to the printed 6.050 mm reproduces the stated 24.6 mm EFL within 0.000598 mm with the justified material emendation. S18's A10 also changes from −1.46493e−13 to the printed −1.48493e−13; this higher-order coefficient does not change paraxial focus. The literal L10 index cannot represent a physically consistent glass and fails the patent's condition-(9) correspondence, so the corrected material value is retained.
 
-The 1.666626 mm BFL/image-plane difference remains a source inconsistency after those corrections. The source lists no rear plate and no further supported transcription change resolves it. The data preserves the printed final spacing $d_{22}=36.467\ \mathrm{mm}$ rather than tuning it to focus.
+After those corrections the printed final spacing $d_{22}=36.467\ \mathrm{mm}$ still sits 1.666626 mm short of the Gaussian BFL. The source lists no rear plate, and the printed value is not an example-specific back focus: Tables 1, 5, 6 and 7 (PDF pp. 5, 9, 10, 11) all print the same final 36.467 mm, while their own paraxial BFLs differ (Example 5 38.279, Example 6 38.134, Example 7 37.884 mm, each with EFL 24.599 mm). The model therefore re-solves $d_{22}$ to $38.133626\ \mathrm{mm}$, placing the image plane at paraxial focus; radii, glass and the asphere are unchanged.
 
-The axial track is 82.171 mm from surface 1 to surface 22 and 118.638 mm from surface 1 to the printed image plane.
+The axial track is 82.171 mm from surface 1 to surface 22 and 120.305 mm from surface 1 to the image plane (118.638 mm with the printed final spacing).
 
 ### Petzval curvature
 
@@ -367,12 +368,12 @@ limits.
 - A 49-point stop-aimed sample passes all 49 axial rays. The 0.6-field and source-edge samples pass 36 and 17 rays;
   every chief clears and no sample is unaimed. This records substantial peripheral vignetting, including some first clips
   at bonded S17, without inventing an opaque interface feature.
-- Source half-field 41.35° reaches approximately 20.922 mm on the retained printed image plane, 96.7% of the format
-  half-diagonal. The runtime's separate full-frame corner solve reaches 21.65 mm near 42.3°. A passing corner solve
-  does not remove the source plane's 1.666626 mm paraxial defocus.
+- Source half-field 41.35° reaches approximately 21.275 mm on the re-solved image plane, 98.3% of the format
+  half-diagonal (20.922 mm on the printed plane). The runtime's separate full-frame corner solve reaches 21.65 mm near
+  41.8°.
 - The first S2 cap trial of 22.5 mm with its shoulder exceeded the existing 90% gap guard: 5.451 mm versus 5.445 mm
   allowed across 6.050 mm. The adopted 22.4 mm cap fits the native reading uncertainty and retains the unchanged guard.
-  No source radius, spacing, coefficient or image plane is tuned to fit the drawing.
+  No source radius, spacing or coefficient is tuned to fit the drawing.
 
 These semi-diameters are engineering reconstructions, not patent-published dimensions. The native Figure 7 raster
 is 677 × 461 pixels at about 201 × 199 dpi; the local scale is approximately 7 px/mm with roughly ±0.5 mm reading
@@ -406,7 +407,7 @@ All R/d, media, spectral values, stops, apertures, gaps, focus/zoom controls, so
 
 ## 2026-10-31 — Full-source spectral proxy comparison
 
-Exact local original JP 1999-030743 A, Numerical Example 6, Table6 (caption PDF p9, native numerical/spectral table p10/printed cols17–18). Paragraph 0041 (PDF p4/col6) explicitly defines d/g/C/F index columns; it does not print extra numerical wavelengths. Source row 19 is L10: printed d1.613112, g1.615392, C1.600082, F1.610018 and ν60.70. The existing source-supported nd emendation1.603112 remains unchanged, as do all source errata, published image gap and resulting1.666626mm focus discrepancy. Figure 7 (middle native bitmap on PDF p13,677×461 at about 200 ppi) identifies the complete R19/R20 positive meniscus; no bonded layer or new shoulder is inferred. The completed 2026-10-30 shape review and actual 2026-09-25 correction history remain reused.
+Exact local original JP 1999-030743 A, Numerical Example 6, Table6 (caption PDF p9, native numerical/spectral table p10/printed cols17–18). Paragraph 0041 (PDF p4/col6) explicitly defines d/g/C/F index columns; it does not print extra numerical wavelengths. Source row 19 is L10: printed d1.613112, g1.615392, C1.600082, F1.610018 and ν60.70. The existing source-supported nd emendation1.603112 remains unchanged, as do all source errata, published image gap and resulting1.666626mm focus discrepancy. (The image gap was re-solved for paraxial focus on 2026-11-03, which removed that discrepancy.) Figure 7 (middle native bitmap on PDF p13,677×461 at about 200 ppi) identifies the complete R19/R20 positive meniscus; no bonded layer or new shoulder is inferred. The completed 2026-10-30 shape review and actual 2026-09-25 correction history remain reused.
 
 Use J-SK14 only as a closer full-spectrum catalog proxy. BACD14 was the initial partial-ratio lead, but the actual printed-index θgF is0.540861513688, distinct from the engine reconstruction0.540862055304 from rounded stored dPgF. BACD14 improves catalog θ residual relative to S-BSM14, yet J-SK14 fits the full C/d/F/g vector better. Anchored maximum residuals are17.28838×10⁻⁶ for S-BSM14,7.72930×10⁻⁶ for BACD14 and2.54303×10⁻⁶ for J-SK14; RMS residuals are9.33553/5.32071/1.56848×10⁻⁶. The improvement over S-BSM14 is much larger than the source's six-decimal half-rounding unit0.5×10⁻⁶. Source F−C span error improves from+0.096616% to+0.009349%. This does not make J-SK14 an exact source match: its residual still spans several printed last digits, and historical supplier, melt and chemistry remain unspecified.
 

@@ -305,10 +305,15 @@ const LENS_DATA = {
   zoom: {
     /* (moved from zoomPositions) Zoom-only source gaps plus the calculated image-plane normalization. */
     stations: [
-      { focalLengthMm: 35.9, nominalFNumber: 3.610666, label: "Wide" },
-      { focalLengthMm: 131.5, nominalFNumber: 4.55663, label: "Tele" },
+      { focalLengthMm: 35.9, nominalFNumber: 3.610666, published: true, label: "Wide" },
+      { focalLengthMm: 131.5, nominalFNumber: 4.55663, published: true, label: "Tele" },
     ],
     apertureModel: "fixed-iris",
+  },
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
   },
 
   focus: {

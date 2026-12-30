@@ -164,3 +164,10 @@ The sole broad coordinate hit is MISC POLYSTYR (Handbook of Optics Vol.II),20°C
 Source dataset: https://github.com/uasal/zmx2yaml/blob/36f3cd24da467375821b0a66698274fd84e19f6d/AGF_files/misc.agf (permission-bearing archived bytes; blob47bc6d486a6a806c4f7b1339e77a2b6aabaf4711). Ansys independently attributes POLYSTYR to Handbook of Optics Vol.II: https://ansyshelp.ansys.com/public/Views/Secured/Zemax/v251/en/OpticStudio_User_Guide/OpticStudio_Help/topics/Glass_Catalog_Sources.html . This is an attributed published material dataset, not a direct manufacturer retrieval. The other59 coordinate classes have no passing row in these two datasets.
 
 The source layer remains Unmatched. All indices, Abbe/partial/APD fields, absorption, R/d, aspheres, clear caps, connected layer boundaries, controls and existing compatible curves remain unchanged. Source material identity and production correlation remain unresolved.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20240192474A1.pdf`, Numerical Example 4, PDF page 27.
+- The source tabulates all three infinity states. The focal lengths match (24.78 / 50.31 / 102.06 mm).
+- The zoom gaps after S8, S15, S24, S34, S36, S38 and S43 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

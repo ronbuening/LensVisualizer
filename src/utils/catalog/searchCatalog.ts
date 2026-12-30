@@ -13,7 +13,9 @@ import { TELECONVERTER_SUMMARY_LIST } from "./teleconverterSummaries.js";
 import type { TeleconverterSummary } from "./teleconverterSummaries.js";
 import { canonicalPagePath } from "../seo/siteUrls.js";
 import { catalogCollator } from "./collation.js";
-import { transliterateCatalogText } from "./slugText.js";
+import { indexLensName, matchesIndexedLens, normalizeLensSearchText, normalizeSearchText } from "./searchText.js";
+
+export { matchesLensSearch, normalizeLensSearchText, normalizeSearchText } from "./searchText.js";
 
 export interface LensNameSearchMatch {
   type: "lens";
@@ -47,60 +49,9 @@ export interface CatalogSearchResults {
 
 export type CatalogSearchMatch = LensNameSearchMatch | TeleconverterSearchMatch | PatentSearchMatch | AuthorSearchMatch;
 
-/** Normalize punctuation, case, and diacritics while preserving word boundaries. */
-export function normalizeSearchText(value: string): string {
-  return transliterateCatalogText(value)
-    .toLocaleLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, " ")
-    .trim()
-    .replace(/\s+/g, " ");
-}
-
 function matchesWords(candidate: string, query: string): boolean {
   const words = query.split(" ").filter(Boolean);
   return words.length > 0 && words.every((word) => candidate.includes(word));
-}
-
-/** Preserve optical quantities before punctuation normalization loses their units and decimals. */
-export function normalizeLensSearchText(value: string): string {
-  return transliterateCatalogText(value)
-    .toLocaleLowerCase()
-    .replace(
-      /(?<![\p{L}\p{N}.])(\d+(?:\.\d+)?)\s*(?:[-–—]\s*(\d+(?:\.\d+)?)\s*)?mm\b/gu,
-      (_, start: string, end: string | undefined) =>
-        `${Number(start)}mm${end === undefined ? "" : ` ${Number(end)}mm`}`,
-    )
-    .replace(
-      /\bf\s*\/?\s*(\d+(?:\.\d+)?)(?:\s*[-–—]\s*(\d+(?:\.\d+)?))?/g,
-      (_, start: string, end: string | undefined) => `f${Number(start)}${end === undefined ? "" : ` f${Number(end)}`}`,
-    )
-    .replace(/[^\p{L}\p{N}.]+/gu, " ")
-    .replace(/(?<!\d)\.|\.(?!\d)/g, " ")
-    .replace(/\d+(?:\.\d+)?/g, (number) => String(Number(number)))
-    .trim()
-    .replace(/\s+/g, " ");
-}
-
-function indexLensName(name: string) {
-  const normalizedName = normalizeLensSearchText(name);
-  const numbers: string[] = normalizedName.match(/\d+(?:\.\d+)?/g) ?? [];
-  return { normalizedName, tokens: normalizedName.split(" "), numbers };
-}
-
-function matchesIndexedLens(candidate: ReturnType<typeof indexLensName>, words: readonly string[]): boolean {
-  return (
-    words.length > 0 &&
-    words.every((word) => {
-      if (/^\d+(?:\.\d+)?$/.test(word)) return candidate.numbers.includes(word);
-      if (/\d/.test(word)) return candidate.tokens.includes(word);
-      return candidate.normalizedName.includes(word);
-    })
-  );
-}
-
-/** Numbers match whole values; named ranges contribute endpoints, never inferred interior values. */
-export function matchesLensSearch(candidate: string, query: string): boolean {
-  return matchesIndexedLens(indexLensName(candidate), normalizeLensSearchText(query).split(" ").filter(Boolean));
 }
 
 function matchScore(candidate: string, query: string): number {

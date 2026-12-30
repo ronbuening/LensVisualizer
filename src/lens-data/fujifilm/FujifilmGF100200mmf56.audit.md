@@ -219,3 +219,10 @@ its rendered outline is the same at both.
   drawn 11.5 / 11.5 / 10.0 / 10.0 mm). Each difference is inside the ~15 % band and none of these surfaces clips the
   stated ray, so the rule does not move them.
 - The patent prints no clear apertures, so every semi-diameter remains inferred.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20190361195A1.pdf`, Example 1, PDF page 28.
+- The source tabulates all three infinity states. The focal lengths match (101.68 / 152.51 / 203.35 mm).
+- The zoom gaps after S5, S13 and S18 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

@@ -1,0 +1,1 @@
+Improved comparison MTF with a per-lens export menu and one shared link and toggle

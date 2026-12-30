@@ -13,8 +13,12 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Source image-plane contradiction: Table 3's 190.0000 mm total length
  * implies BF = 42.9273 mm, but the wide-infinity prescription gives
  * EFL = 72.160241 mm (printed 72.0974) and BFL = 42.115294 mm.
- * All Table 1-3 entries match. Retain the published track and -0.812006 mm
- * offset rather than fitting BF to focus; see the audit sidecar.
+ * All Table 1-3 entries match; Example 2 misses its own total length the
+ * same way. The one fixed back focus is re-solved for paraxial focus
+ * (LENS_DATA_SPEC Image-Plane Consistency): 42.9273 -> 42.067024 mm
+ * (offsets -0.812/-0.906/-0.855 -> +0.048/-0.046/+0.006 mm, within 2.4
+ * depths of focus). Every printed gap and the EFLs are kept; the track
+ * becomes 189.1397 mm. See the audit sidecar.
  *
  * Aperture:
  *   The patent prints no stop diameter. nominalFno holds the Table 3 f-numbers, 4.1474 / 4.0559 / 4.1269
@@ -378,14 +382,14 @@ const LENS_DATA = {
     { label: "34", R: -35.34173, d: 2.49, sd: 13, medium: 20 },
     { label: "35", R: -26.5815, d: 4.3, sd: 13 },
     { label: "36", R: -28.77171, d: 1.5, sd: 13.5, medium: 21 },
-    { label: "37", R: -77.31388, d: 42.9273, sd: 13.5 },
+    { label: "37", R: -77.31388, d: 42.067024, sd: 13.5 }, // 42.9273 by the printed total length; re-solved for paraxial focus
   ],
 
   zoom: {
     stations: [
-      { focalLengthMm: 72.0974, nominalFNumber: 4.1474, closeFocusM: 1, label: "Wide" },
-      { focalLengthMm: 122.948, nominalFNumber: 4.0559, closeFocusM: 1.25, label: "Middle" },
-      { focalLengthMm: 193.9726, nominalFNumber: 4.1269, closeFocusM: 1.5, label: "Telephoto" },
+      { focalLengthMm: 72.0974, nominalFNumber: 4.1474, closeFocusM: 1, published: true, label: "Wide" },
+      { focalLengthMm: 122.948, nominalFNumber: 4.0559, closeFocusM: 1.25, published: true, label: "Middle" },
+      { focalLengthMm: 193.9726, nominalFNumber: 4.1269, closeFocusM: 1.5, published: true, label: "Telephoto" },
     ],
     step: 0.004,
   },
@@ -424,22 +428,28 @@ const LENS_DATA = {
     "25": {
       label: "d25: G41–G42 / focus",
       values: [
-        [4.5426, 5.7312266867],
-        [2.4692, 5.183607002],
-        [2.8188, 8.6471640439],
+        [4.5426, 5.922663],
+        [2.4692, 5.372967],
+        [2.8188, 8.843058],
       ],
     },
     "28A": {
       label: "d28: G42–G43 / focus",
       values: [
-        [7.0924, 5.9037733133],
-        [9.1658, 6.451392998],
-        [8.8162, 2.9878359561],
+        [7.0924, 5.712337],
+        [9.1658, 6.262033],
+        [8.8162, 2.791942],
       ],
     },
   },
 
   aperture: { fStops: [4.1474, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 9, bladeRoundedness: 0.8 },
+
+  sensorStack: {
+    source: "unresolved",
+    note:
+      "The source table lists no cover glass or filter, and the last gap its printed total length implies ends 0.81 mm behind the prescription's own paraxial focus. The gap here is set to that focus, so what the source's gap counts is open.",
+  },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "5" },

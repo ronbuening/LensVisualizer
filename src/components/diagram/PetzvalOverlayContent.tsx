@@ -10,7 +10,7 @@ import { memo } from "react";
 import { analysisSectionAvailability } from "../../optics/analysis.js";
 import type { RuntimeLens } from "../../types/optics.js";
 import type { Theme } from "../../types/theme.js";
-import { formatPetzvalRadius } from "../../optics/optics.js";
+import { formatPetzvalRadius, formatPetzvalSum } from "../../optics/optics.js";
 import TermSentence from "./TermSentence.js";
 import { msg, splitMsg } from "../../i18n/viewerMsg.js";
 import { analysisReasonText } from "../display/analysis/analysisReasonText.js";
@@ -38,8 +38,7 @@ const PetzvalOverlayContent = memo(function PetzvalOverlayContent({ L, t }: Petz
     );
   }
   const P = L.petzvalSum;
-  const sign = P >= 0 ? "+" : "\u2212";
-  const pStr = `P = ${sign}${Math.abs(P).toFixed(4)} mm\u207b\u00b9`;
+  const pStr = `P = ${formatPetzvalSum(P)}`;
   const rStr = formatPetzvalRadius(P);
 
   const cx = SVG_W / 2;

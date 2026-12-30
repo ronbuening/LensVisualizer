@@ -243,3 +243,10 @@ notes were synchronized.
 Verification: `assertCatalogConsistent()` and fresh per-element `resolveCompatibleGlass` / compatibility checks pass.
 The existing dispersion and glass-resolution-parity suites pass (2 files, 93 tests).
 `audit:surface` passes after the glass-only changes.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2019008031A.pdf`, Example 1, PDF page 13.
+- The source tabulates all three infinity states. The focal lengths match (14.42 / 20 / 29.101 mm).
+- The zoom gaps after S8, the stop, S21, S23 and S27 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

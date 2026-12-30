@@ -119,6 +119,11 @@ const LENS_DATA = {
     { label: "7", R: -39.2, d: 3.4, sd: 10, medium: 5 },
     { label: "8", R: -26.2, d: 90.238, sd: 10 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This historical prescription specifies no digital camera or sensor glass at the image plane.",
+    comparisonAir: true,
+  },
   focus: { closeFocusM: 1e15, description: "Infinity only; von Rohr computes the lens for a distant object." },
   aperture: { nominalFNumber: 7.2, fStops: [7.2, 8, 11, 16], maxFNumber: 16 },
   projection: { kind: "rectilinear", maxTraceFieldDeg: 26.5 },

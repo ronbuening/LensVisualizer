@@ -169,6 +169,11 @@ const LENS_DATA = {
     // Image-space d is the independently recomputed BFD of the rounded, scaled prescription.
     { label: "9", R: -369.7776, d: 71.4282597274377, sd: 18.5 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The large-format prescription ends at the image plane without a digital back or cover glass.",
+    comparisonAir: true,
+  },
 
   /* (moved from var) ── Focus ── */
   focus: {

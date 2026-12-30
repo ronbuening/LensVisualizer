@@ -1,0 +1,1 @@
+Added the radii enclosing 50% and 80% of the outer spot's traced energy to the Coma tab

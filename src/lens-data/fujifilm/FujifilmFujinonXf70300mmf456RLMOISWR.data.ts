@@ -358,9 +358,9 @@ const LENS_DATA = {
   zoom: {
     /* (moved from zoomPositions) ── Zoom / focus variables ── */
     stations: [
-      { focalLengthMm: 72.053, nominalFNumber: 4.12, label: "Wide" },
-      { focalLengthMm: 127.769, nominalFNumber: 4.9 },
-      { focalLengthMm: 291.097, nominalFNumber: 5.77, label: "Tele" },
+      { focalLengthMm: 72.053, nominalFNumber: 4.12, published: true, label: "Wide" },
+      { focalLengthMm: 127.769, nominalFNumber: 4.9, published: true },
+      { focalLengthMm: 291.097, nominalFNumber: 5.77, published: true, label: "Tele" },
     ],
   },
 
@@ -427,8 +427,16 @@ const LENS_DATA = {
       dPgF: 0.00114636,
       gapAfterMm: 1.123,
       source: "US 2021/0286156 A1, Example 6 Table 16 surfaces 31–32 (patent θgF 0.55247)",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes PP, a plane-parallel optical member between the lens and the image plane, as standing for camera-side cover glass and filters.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Diagram annotations ── */
   groups: [

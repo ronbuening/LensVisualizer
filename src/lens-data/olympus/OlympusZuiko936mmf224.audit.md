@@ -21,3 +21,10 @@ Patent: US 2003/0072086 A1, Example 1
   stores 4.8248 − 1.5397 − 2.29 = 0.9951 mm (printed 1.000) and both plates keep their printed gaps after them.
   Paraxial check against the previous data: EFL identical; defocus changes by 0.00002 mm (0.9951 rounding) at every
   zoom station. Physical track grows by 0.830 mm.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20030072086A1.pdf`, Example 1, PDF page 27.
+- The source tabulates all three infinity states. The focal lengths match (9.2 / 18.2 / 35.5 mm).
+- The zoom gaps after S5, S12, the stop, S19 and S26A match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

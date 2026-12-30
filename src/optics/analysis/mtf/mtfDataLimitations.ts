@@ -10,6 +10,7 @@ import type { MtfDataLimitation, MtfResult, MtfSpectrum } from "../../../types/m
 import { annularStopZoneForState } from "../../field/geometry.js";
 import type { PreparedGeometry } from "../../types.js";
 import { channelWavelengths, CHROMATIC_CHANNEL_ORDER } from "../../chromatic/channels.js";
+import { mtfImagePlaneOffset } from "./mtfFocus.js";
 import {
   assessMtfSpectralData,
   mtfReferenceLines,
@@ -129,28 +130,35 @@ export function assessMtfDataLimitations(state: PreparedGeometry, input: MtfData
     focus.imagePlaneOffsetMm !== null &&
     (usesAuthoredPlane || automaticallyRefocused)
   ) {
-    limitations.push({
-      kind: "image-plane",
-      blocking: true,
-      offsetMm: focus.imagePlaneOffsetMm,
-      refocused: automaticallyRefocused,
-    });
+    /* Glass a reader put behind the lens moves focus on purpose; only the rest of the offset is the data's. */
+    const simulatedMm = state.lens.sensorStackSimulation?.focusShiftMm ?? 0;
+    const offsetMm = focus.imagePlaneOffsetMm - simulatedMm;
+    const limitMm = simulatedMm === 0 ? 0 : (mtfImagePlaneOffset(state, input.result!.support)?.limitMm ?? 0);
+    if (Math.abs(offsetMm) > limitMm) {
+      limitations.push({ kind: "image-plane", blocking: true, offsetMm, refocused: automaticallyRefocused });
+    }
   }
 
   const geometry = input.result?.geometry;
   const fields = input.result?.fields ?? [];
   // Match the target resolver's edge tolerance so numerical rim noise is not a data gap.
   const edgeTolerance = geometry ? geometry.modeledEdgeHeightMm * 1e-9 + 1e-9 : 0;
+  const sensor = input.result?.support.shiftedSensor;
   const uncharted =
     geometry && input.fieldFractions
       ? input.fieldFractions.filter(
-          (fraction) => fraction * geometry.referenceHeightMm > geometry.modeledEdgeHeightMm + edgeTolerance,
+          (fraction) =>
+            (sensor
+              ? Math.abs(fraction * sensor.halfHeightMm + sensor.shiftMm)
+              : fraction * geometry.referenceHeightMm) >
+            geometry.modeledEdgeHeightMm + edgeTolerance,
         ).length
       : fields.filter((field) => field.reason === "outside-modeled-field").length;
   const fieldCount = input.fieldFractions?.length ?? fields.length;
   if (geometry && uncharted > 0) {
     limitations.push({
       kind: "short-field",
+      ...(sensor || input.result?.support.fieldMap ? { physicalFrame: true } : {}),
       blocking: true,
       edgeHeightMm: geometry.modeledEdgeHeightMm,
       referenceHeightMm: geometry.referenceHeightMm,

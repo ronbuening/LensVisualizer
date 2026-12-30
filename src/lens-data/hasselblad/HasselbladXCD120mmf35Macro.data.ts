@@ -282,8 +282,15 @@ const LENS_DATA = {
       glass: "S-BSL7",
       gapAfterMm: 0.1,
       source: "US 2020/0192060 A1, Example 2 Fig. 6 surfaces 19–20",
+      identity: {
+        role: "coverGlass",
+        owner: "camera",
+        basis: "stated",
+        evidence: "The patent's lens table calls the plates ahead of the image plane COVER, a cover glass.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Group and doublet annotations ── */
   groups: [

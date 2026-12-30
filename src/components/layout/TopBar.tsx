@@ -10,6 +10,8 @@ import type { OpticalConfigurationOption } from "../../utils/catalog/lensCatalog
 import type { TeleconverterOption } from "../../utils/catalog/teleconverterCatalog.js";
 import AboutButtonRow from "../display/AboutButtonRow.js";
 import LensSelector from "../controls/LensSelector.js";
+import SensorStackControl from "../controls/SensorStackControl.js";
+import type { SensorStackControlState } from "../controls/SensorStackControl.js";
 import TeleconverterControl from "../controls/TeleconverterControl.js";
 import { msg } from "../../i18n/viewerMsg.js";
 
@@ -30,6 +32,8 @@ interface TopBarProps {
   onOpenAberrationsPrimer: () => void;
   catalogKeys: string[];
   catalogNames: Record<string, string>;
+  /** Lenses opened lately on this device, newest first; the pickers offer them behind a toggle. */
+  recentLensKeys: readonly string[];
   configurationOptions: ReadonlyArray<OpticalConfigurationOption>;
   activeConfigurationKey: string;
   onConfigurationChange: (key: string) => void;
@@ -40,7 +44,14 @@ interface TopBarProps {
   teleconverterOptionsB: ReadonlyArray<TeleconverterOption>;
   activeTeleconverterKeyB: string | null;
   onTeleconverterChange: (panel: "a" | "b", key: string | null) => void;
+  /** Camera choice of the single-lens view or comparison pane A; null hides the control. */
+  sensorStackA: SensorStackControlState | null;
+  /** Camera choice of comparison pane B; only read while comparing. */
+  sensorStackB: SensorStackControlState | null;
+  onSensorStackChange: (panel: "a" | "b", token: string | null) => void;
 }
+
+const LENS_FILTER = { placeholder: msg("viewer.lensFilter"), noMatches: msg("viewer.lensFilterNone") };
 
 function TopBar({
   theme: t,
@@ -59,6 +70,7 @@ function TopBar({
   onOpenAberrationsPrimer,
   catalogKeys,
   catalogNames,
+  recentLensKeys,
   configurationOptions,
   activeConfigurationKey,
   onConfigurationChange,
@@ -67,6 +79,9 @@ function TopBar({
   teleconverterOptionsB,
   activeTeleconverterKeyB,
   onTeleconverterChange,
+  sensorStackA,
+  sensorStackB,
+  onSensorStackChange,
 }: TopBarProps) {
   const lStyle = makeLabelStyle(t);
 
@@ -74,6 +89,7 @@ function TopBar({
     () => catalogKeys.map((key) => ({ key, label: catalogNames[key] })),
     [catalogKeys, catalogNames],
   );
+  const recentLenses = useMemo(() => ({ keys: recentLensKeys, label: msg("viewer.recentLenses") }), [recentLensKeys]);
   const selectorStyle = useMemo(() => ({ flex: isWide ? "0 1 280px" : "1 1 0%", minWidth: 0 }), [isWide]);
 
   return (
@@ -94,6 +110,8 @@ function TopBar({
         options={lensOptions}
         onChange={onSwitchLensA}
         style={selectorStyle}
+        filter={LENS_FILTER}
+        recent={recentLenses}
       />
 
       {!comparing && configurationOptions.length > 1 && (
@@ -128,6 +146,16 @@ function TopBar({
         selectorStyle={selectorStyle}
       />
 
+      {sensorStackA && (
+        <SensorStackControl
+          theme={t}
+          isWide={isWide}
+          state={sensorStackA}
+          onChange={(token) => onSensorStackChange("a", token)}
+          ariaLabel={comparing ? msg("sensorStack.labelA") : msg("sensorStack.label")}
+        />
+      )}
+
       {comparing && (
         <button
           onClick={onSwapLenses}
@@ -143,7 +171,6 @@ function TopBar({
             fontSize: 14,
             lineHeight: 1,
             flexShrink: 0,
-            outline: "none",
           }}
         >
           ⇄
@@ -160,6 +187,8 @@ function TopBar({
             options={lensOptions}
             onChange={onSwitchLensB}
             style={selectorStyle}
+            filter={LENS_FILTER}
+            recent={recentLenses}
           />
           <TeleconverterControl
             theme={t}
@@ -170,6 +199,15 @@ function TopBar({
             ariaLabel={msg("viewer.teleconverterB")}
             selectorStyle={selectorStyle}
           />
+          {sensorStackB && (
+            <SensorStackControl
+              theme={t}
+              isWide={isWide}
+              state={sensorStackB}
+              onChange={(token) => onSensorStackChange("b", token)}
+              ariaLabel={msg("sensorStack.labelB")}
+            />
+          )}
         </>
       )}
 
@@ -186,7 +224,6 @@ function TopBar({
             color: comparing ? t.toggleActiveText : t.selectorText,
             fontFamily: "inherit",
             letterSpacing: "0.08em",
-            outline: "none",
             flexShrink: 0,
             boxShadow: `0 0 6px ${t.sliderAccent}18`,
             transition: "all 0.3s",

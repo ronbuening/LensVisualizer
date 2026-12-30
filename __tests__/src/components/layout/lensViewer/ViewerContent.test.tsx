@@ -26,6 +26,7 @@ function baseProps() {
     lensKeyB: "lens-b",
     diagramLensKey: "lens-a-configured",
     teleconverterKey: null,
+    sensorStack: null,
     comparisonLenses: null,
     scaleRatios: null,
     maxHeaderHeight: 0,

@@ -11,6 +11,8 @@ import makerPrefixes from "../../generated/maker-prefixes.json";
 import { canonicalPageUrl, SITE_URL } from "../seo/siteUrls.js";
 import { lensLiteratureSource, lensPatentReference, literatureShortCitation } from "./lensPatentMetadata.js";
 import { msg } from "../../i18n/msg.js";
+import { displayList } from "../../i18n/lists.js";
+import { specTerm } from "../../i18n/lensTerms.js";
 
 const SITE_NAME = "Surface & Stop";
 const SOCIAL_IMAGE_PATH = "/branding/social-dark.png";
@@ -76,29 +78,88 @@ function truncateAtWord(value: string, maxLength = META_DESCRIPTION_MAX_LENGTH):
   return `${cut.replace(/[,\s.;:]+$/u, "")}...`;
 }
 
-function lensSpecSummary(lens: CanonicalLens, maxSpecs = 3): string {
-  return lens.catalog.specs?.slice(0, maxSpecs).join(", ") || "";
+/* The construction spec line in its plain form, e.g. "7 ELEMENTS / 6 GROUPS". A line that qualifies the count
+ * ("10 POWERED ELEMENTS / 8 GROUPS (PATENT CORE)") is left out, not shortened into a claim the file does not make. */
+const CONSTRUCTION_SPEC = /^\d+ elements? \/ \d+ groups?$/i;
+
+/** Elements and groups in sentence case, in the page's language, or null when the specs do not state them plainly. */
+function lensConstruction(lens: CanonicalLens): string | null {
+  const spec = lens.catalog.specs?.find((line) => CONSTRUCTION_SPEC.test(line.trim()));
+  return spec ? specTerm(spec.trim().toLowerCase()).text : null;
 }
 
-/** Title-case a lens name (e.g., "NIKON NIKKOR Z 50mm f/1.8 S" stays as-is since it's already styled). */
+/* Earlier company names that lens names still begin with; the maker list files such a lens under the present name. */
+const FORMER_MAKER_NAMES: Readonly<Record<string, readonly string[]>> = { leica: ["Leitz"] };
+
+function capitalizeWords(text: string): string {
+  return text.replace(/\p{L}+/gu, (word) => (word.length <= 1 ? word : word[0] + word.slice(1).toLowerCase()));
+}
+
+/** Whether `name` begins with `lead`, in any letter case, and the next character ends the word. */
+function leadsWith(name: string, lead: string): boolean {
+  return (
+    name.toUpperCase().startsWith(lead.toUpperCase()) &&
+    (name.length === lead.length || /[\s-]/.test(name[lead.length]))
+  );
+}
+
+/**
+ * The lens name as a page title prints it: the maker's name in its own case, the rest as the lens file writes it.
+ *
+ * Lens files print makers in capitals ("NIKON NIKKOR Z 50mm f/1.8 S"), which reads as shouting in a search result.
+ * Only the leading maker name changes, to the spelling the catalog already uses for that maker, or to plain
+ * capitalization where the name opens with another spelling of the company ("CARL ZEISS", "EMIL BUSCH", "LEITZ").
+ * Series names keep the file's capitals: whether NIKKOR, SUMMILUX-M or M.ZUIKO should be recased differs per maker,
+ * and several makers print them in capitals themselves. A name that opens with anything else is left as it is.
+ */
+export function lensTitleName(lens: Pick<CanonicalLens, "name" | "maker">): string {
+  const { name } = lens;
+  if (lens.maker === null) return name;
+  const maker = deriveMaker(name, lens.maker);
+  const recase = (lead: string, shown: string) => {
+    const authored = name.slice(0, lead.length);
+    /* A lead the file already wrote in mixed case is the author's styling. */
+    return authored === authored.toUpperCase() ? shown + name.slice(lead.length) : name;
+  };
+  if (leadsWith(name, maker.display)) return recase(maker.display, maker.display);
+
+  /* Another spelling of the same company shares a word with its catalog name; a series prefix (NIKKOR) does not. */
+  const makerWords = maker.display.toUpperCase().split(/[\s-]+/);
+  const spelling = MAKER_PREFIXES.find(
+    ({ prefix, slug }) =>
+      slug === maker.slug &&
+      leadsWith(name, prefix) &&
+      prefix.split(/[\s.-]+/).some((word) => makerWords.includes(word)),
+  );
+  if (spelling) return recase(spelling.prefix, capitalizeWords(name.slice(0, spelling.prefix.length)));
+  const former = FORMER_MAKER_NAMES[maker.slug]?.find((formerName) => leadsWith(name, formerName));
+  if (former) return recase(former, former);
+  const firstWord = name.split(/[\s-]/)[0];
+  if (makerWords.includes(firstWord.toUpperCase())) return recase(firstWord, capitalizeWords(firstWord));
+  return name;
+}
+
 export function lensPageTitle(lens: CanonicalLens): string {
-  return `${msg("pages.lens.title", { lens: lens.name })} | ${SITE_NAME}`;
+  return `${msg("pages.lens.title", { lens: lensTitleName(lens) })} | ${SITE_NAME}`;
 }
 
-/** Generate a meta description from lens specs and patent or literature metadata. */
+/**
+ * The meta description of a lens page. It leads with what searchers ask for: the word "diagram", the elements and
+ * groups, and the patent number. Raw design values from the spec lines stay out of it; the name carries the marketed
+ * focal length and aperture.
+ */
 export function lensPageDescription(lens: CanonicalLens): string {
-  const specStr = lensSpecSummary(lens);
-  const name = specStr ? `${lens.name} (${specStr})` : lens.name;
   const literature = lensLiteratureSource(lens);
-  if (literature) {
-    const source = literatureShortCitation(literature);
-    return truncateAtWord(msg("pages.lens.descriptionLiterature", { lens: name, source }));
-  }
-  const source = lensPatentReference(lens);
+  const patent = literature ? null : lensPatentReference(lens);
+  const source = literature
+    ? msg("pages.lens.factLiterature", { source: literatureShortCitation(literature) })
+    : /* A reference read from a subtitle may already say "Patent". */
+      patent && (/patent/i.test(patent) ? patent : msg("pages.lens.factPatent", { source: patent }));
+  const facts = [lensConstruction(lens), source].filter((fact): fact is string => Boolean(fact));
   return truncateAtWord(
-    source
-      ? msg("pages.lens.descriptionPatent", { lens: name, source })
-      : msg("pages.lens.description", { lens: name }),
+    facts.length > 0
+      ? msg("pages.lens.descriptionFacts", { lens: lens.name, facts: displayList(facts) })
+      : msg("pages.lens.description", { lens: lens.name }),
   );
 }
 

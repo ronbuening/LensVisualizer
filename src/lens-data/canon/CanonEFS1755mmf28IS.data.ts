@@ -521,11 +521,15 @@ const LENS_DATA = {
      *    Tele:  Close-focus paraxially exceeds 0.35 m MFD; uses infinity values
      */
     stations: [
-      { focalLengthMm: 17.5, label: "Wide" },
-      { focalLengthMm: 28.7 },
-      { focalLengthMm: 53.44, label: "Tele" },
+      { focalLengthMm: 17.5, published: true, label: "Wide" },
+      { focalLengthMm: 28.7, published: true },
+      { focalLengthMm: 53.44, published: true, label: "Tele" },
     ],
     step: 0.004,
+  },
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source expresses back focus as an air-equivalent distance. The model has no separate sensor plate.",
   },
 
   /* ── Focus configuration ── */

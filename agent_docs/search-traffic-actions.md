@@ -27,18 +27,7 @@ Checked 2026-11-17. Do not reopen these without new evidence.
 
 ## Actions
 
-### 1. Lens page snippet
-
-Every lens page shares this pattern, so one change reaches the whole catalog.
-
-- The title prints the catalog name in capitals ("MAMIYA SEKOR AF 55mm f/2.8 — Optical Cross-Section & Ray Tracing").
-  Print it in the same case the page heading uses.
-- The description prints raw design values ("7 ELEMENTS / 6 GROUPS, f = 54.99997 mm (DESIGN)"). Round the focal
-  length to one decimal and use sentence case.
-- Searchers say "diagram", "optical design", "elements groups" and "patent" far more often than "ray tracing".
-  Lead the description with elements and groups, the patent number and the word "diagram".
-
-### 2. Answer-first openings on existing articles
+### 1. Answer-first openings on existing articles
 
 Searchers ask questions; the articles open with context. Add a two-to-three sentence plain answer directly under the
 title and make at least one heading match the question wording. No new article is needed for these.
@@ -55,7 +44,7 @@ title and make at least one heading match the question wording. No new article i
 
 Article titles end in "— Surface & Stop" while every other page type ends in "| Surface & Stop". Use one form.
 
-### 3. Mount page title and first paragraph
+### 2. Mount page title and first paragraph
 
 Mount titles read "Leica LTM / M39 Lens Diagrams". Queries ask for the mount itself: "olympus om mount technical
 drawings", "flange of hasselblad xcd mount", "leica m flange distance", "sigma sa mount", "mamiya rb67 lens mount".
@@ -64,13 +53,13 @@ drawings", "flange of hasselblad xcd mount", "leica m flange distance", "sigma s
 - State flange distance and throat diameter in the first visible paragraph. Confirm first whether the page already
   prints them from the mount spec, and reuse that value.
 
-### 4. Format page description
+### 3. Format page description
 
 Queries: "4x5 actual exposed area of film in mm", "4x5 diagonal", "what is a normal lens on a 5x7 camera", "44x33
 sensor compared to fullframe", "mamiya rb 67 frame size". Put frame dimensions in millimetres, the diagonal and the
 normal focal length in the description and the first paragraph.
 
-### 5. Small crawl items
+### 4. Small crawl items
 
 - `/search/` is in the sitemap and indexable, and Bing shows it (4 impressions). Decide whether it should carry
   `noindex,follow` and leave the sitemap. The standing rule against mass `noindex` in
@@ -80,7 +69,7 @@ normal focal length in the description and the first paragraph.
 - `http://www.surfaceandstop.com/` (plain HTTP on the www host) returns 404. Google holds it with 3 impressions. Fix
   in Cloudflare, not in the repository.
 
-### 6. Tick the supplied inputs
+### 5. Tick the supplied inputs
 
 The Performance exports are now in hand. The exclusion exports, URL Inspection details, Core Web Vitals and PageSpeed
 reports listed in `agent_docs/seo-optimization-plan.md` are still missing; the Google ranking gap cannot be diagnosed

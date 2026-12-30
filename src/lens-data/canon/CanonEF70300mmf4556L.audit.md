@@ -110,3 +110,10 @@ Original JP2013140404A Numerical Example1 is retained: the d-line definition is 
 New CDGM H-TF3L is rejected despite its exact nominal index: θgF=.565641306 differs by+.002343906. NHG2601 H-TF3L gives θgF=.563491987, but its printed/fit partial discrepancy and weaker residual do not improve on the existing OHARA row; no duplicate catalog row is added. All19 source pairs, surfaces, clear diameters/shoulders, gaps, stop and control trajectories are unchanged. The original October30 whole-lens review and its sparse-cam, focus and source-length limitations retain their dates. This is a qualified spectral-proxy improvement, with no historical supplier, melt or chemistry identification and no repeated whole-shape claim.
 
 Catalog source reinspection: [OHARA official downloads](https://www.ohara-gmbh.com/dialog-downloads/downloads.html), retained `OHARA_260529.AGF` all-products file, literal `NM S-NBM51`/`CD` row; coefficients exactly match the existing registered S-NBM51 row. The manufacturer file is source material for the proxy, not evidence of the lens supplier.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2013140404A.pdf`, Numerical Example 1, PDF page 14.
+- The source tabulates all three infinity states. The focal lengths match (72.2 / 135 / 290 mm).
+- The zoom gaps after S5, S10, the stop, S19, S26 and S34 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

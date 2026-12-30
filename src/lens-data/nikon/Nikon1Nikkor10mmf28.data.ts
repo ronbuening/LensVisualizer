@@ -228,6 +228,13 @@ const LENS_DATA = {
       glass: "S-BSL7",
       gapAfterMm: 1.11,
       source: "JP 2011-248340 A, Example 1 (Table 1) surfaces 15–16",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent's filter group FL holds a low-pass filter, an infrared-cut filter and the like; it does not say which of the three plates is which.",
+      },
     },
     {
       thicknessMm: 1.59,
@@ -236,6 +243,13 @@ const LENS_DATA = {
       glass: "S-BSL7",
       gapAfterMm: 0.3,
       source: "JP 2011-248340 A, Example 1 (Table 1) surfaces 17–18",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent's filter group FL holds a low-pass filter, an infrared-cut filter and the like; it does not say which of the three plates is which.",
+      },
     },
     {
       thicknessMm: 0.7,
@@ -244,8 +258,16 @@ const LENS_DATA = {
       glass: "S-BSL7",
       gapAfterMm: 0.6644,
       source: "JP 2011-248340 A, Example 1 (Table 1) surfaces 19–20 (d20)",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent's filter group FL holds a low-pass filter, an infrared-cut filter and the like; it does not say which of the three plates is which.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 3 },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "2" },

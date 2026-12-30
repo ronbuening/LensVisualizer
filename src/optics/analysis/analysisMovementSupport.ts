@@ -61,6 +61,7 @@ const MOVEMENT_AWARE_SECTIONS = new Set<AnalysisSectionId>([
   "field-curvature",
   "chromatic",
   "coma",
+  "mtf",
   "bokeh",
   "distortion",
   "vignetting",

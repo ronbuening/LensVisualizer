@@ -270,8 +270,15 @@ const LENS_DATA = {
       glass: "N-BK7",
       gapAfterMm: 1.0,
       source: "JP 2015-096915 A, Example 2 Table 5 surfaces 23–24",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "stated",
+        evidence: "The patent provides an optical filter CG on the object side of the image sensor.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "7" },

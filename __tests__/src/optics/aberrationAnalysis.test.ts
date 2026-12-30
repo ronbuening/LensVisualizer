@@ -2173,6 +2173,18 @@ describe("computeComaPointCloudPreview", () => {
     expect(centerField.rmsRadiusMm).toBeCloseTo(rmsRadius, 8);
     expect(centerField.rmsRadiusUm).toBeCloseTo(rmsRadius * 1000, 8);
     expect(centerField.centroidTangentialImageHeight).toBeCloseTo(0, 8);
+
+    /* The enclosed-energy radii order themselves and stay inside the farthest ray. */
+    const farthestUm =
+      1000 *
+      Math.max(
+        ...centerField.points.map((point) =>
+          Math.hypot(point.tangentialImageHeight - tangentialCentroid, point.sagittalImageHeight - sagittalCentroid),
+        ),
+      );
+    expect(centerField.ee50RadiusUm).toBeGreaterThan(0);
+    expect(centerField.ee80RadiusUm!).toBeGreaterThanOrEqual(centerField.ee50RadiusUm!);
+    expect(centerField.ee80RadiusUm!).toBeLessThanOrEqual(farthestUm);
   });
 });
 

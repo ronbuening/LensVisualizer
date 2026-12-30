@@ -16,3 +16,21 @@ Source: local `patents/JPA 1982108817-000000.pdf`, Example 1, PDF p.3 lower righ
 The smaller source gap triggered the conservative 95% sag-budget guard, although physical surfaces retain about 0.054 mm clearance. Kept inferred apertures unchanged and set the documented gapSagFrac to 0.96; buildLens geometry checks pass. This does not alter optical positions. Updated dependent analysis, deleted Section E row and recorded the prescription correction in the changelog.
 
 Validation: focused runtime/paraxial check; full corpus gates at the ten-lens checkpoint.
+
+## 2026-12-24 — R3 transcription corrected; image plane as printed
+
+Source: `patents/JPA 1982108817-000000.pdf`, Example 1 table, PDF p. 3 (printed p. 85), read at 1000 dpi. Row 3 prints
+r = **39.382**. The third digit has the flat top and shape of the leading 3 and differs from the 5s beside it. The file
+carried 39.582, and the 2026-09-25 and 2026-11-03 passes repeated the misreading, so their "all radii match" and their
+source contradiction were wrong.
+
+| Field | Before | After | Justification |
+| --- | --- | --- | --- |
+| S3 `R` | 19.791 | 19.691 | Printed r3 = 39.382, × 0.5 |
+| S11 `d` | 35.379606 (re-solved 2026-11-03) | 34.9995 | Printed fB 69.999 × 0.5 restored |
+| L2 `focalLengthMm` | 64.158953 | 63.39346 | Follows R3 |
+| `focalLengthMm.design` | 50.248647 | 49.99468 | Follows R3 |
+
+- At patent scale the table now gives f = 99.989 and fB = 69.998 against the printed 100 and 69.999. Infinity offset
+  −0.0003 mm. The re-solve is no longer needed.
+- No other row changed. The Σd header (61.060 against the 61.050 row sum) stays the only open mismatch.

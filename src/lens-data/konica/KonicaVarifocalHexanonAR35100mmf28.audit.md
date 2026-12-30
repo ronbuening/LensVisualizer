@@ -56,3 +56,11 @@ No additional changelog entry was made.
 - `catalog.fNumber.design: 2.8` from US 3,584,935 col. 6, l. 37 (PDF p. 9), the table heading
   "[f=35.99~100.00 mm. F1:2.8]". It is a constant-aperture zoom, and the scalar `aperture.nominalFNumber` 2.8 matches
   it. No optical value changed.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US3584935.pdf`, Sole example, PDF pages 9-10.
+- The source tabulates all three infinity states. The focal lengths match (35.992 / 50.991 / 100 mm).
+- The zoom gaps after S5 and S12 match the print at every station.
+- The gap after S17 is the printed d17 (4.194 / 6.462 / 8.413 mm) less a constant 3.694 mm.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

@@ -243,6 +243,10 @@ const LENS_DATA = {
     { label: "18", R: 113.525, d: 8.0, sd: 33.5, medium: 11 },
     { label: "19", R: -254.06, d: 112.223, sd: 33.5 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 112.223 mm air gap after surface 19 ends within 0.001 mm of paraxial focus.",
+  },
 
   // Required UI field. This is the computed Example-4 close-state object-to-image-plane distance,
   // not a substituted manufacturer MFD (the patent itself publishes the 21 mm G2 travel, not MFD).

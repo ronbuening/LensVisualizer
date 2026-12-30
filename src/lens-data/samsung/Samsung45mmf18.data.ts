@@ -201,8 +201,16 @@ const LENS_DATA = {
       glass: "N-BK7",
       gapAfterMm: 0.12,
       source: "US 2013/0314588 A1, Example 1 lens data surfaces 15–16",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent places a filter 400 on the image side of the third lens group without saying whose it is; it stands 0.12 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1 (+)", fromSurface: "1", toSurface: "5" },

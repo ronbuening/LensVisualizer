@@ -134,6 +134,11 @@ const LENS_DATA = {
     // Patent omits image distance; d is the independently solved infinity-focus paraxial BFD from r8.
     { label: "8", R: -39.54, d: 88.2482462502744, sd: 11.5 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The large-format prescription ends at the image plane without a digital back or cover glass.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 1.0,
