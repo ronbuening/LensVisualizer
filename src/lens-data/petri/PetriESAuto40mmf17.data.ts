@@ -128,6 +128,12 @@ const LENS_DATA = {
 
   gaps: { "10": { label: "BF", values: [[22.584, 23.6855, 24.7888]] } },
 
+  sensorStack: {
+    source: "none",
+    note: "This fixed lens forms its image on film. The prescription has no sensor stack.",
+    comparisonAir: true,
+  },
+
   focus: {
     closeFocusM: 0.8,
     keyframes: [0, 0.524, 1],
