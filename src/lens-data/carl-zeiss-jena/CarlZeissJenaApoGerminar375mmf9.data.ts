@@ -137,6 +137,11 @@ const LENS_DATA = {
     { label: "12", R: -76.95, d: 723.436, sd: 22 },
   ],
 
+  sensorStack: {
+    source: "none",
+    note: "This finite-conjugate reproduction lens has no sensor assembly in the source.",
+  },
+
   focus: {
     closeFocusM: 1.511357,
     range: { kind: "fixed" },

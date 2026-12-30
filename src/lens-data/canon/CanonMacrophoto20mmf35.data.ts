@@ -103,6 +103,11 @@ const LENS_DATA = {
     { label: "7", R: -10.8628, sd: 4.05 },
   ],
 
+  sensorStack: {
+    source: "none",
+    note: "This bellows lens forms its image on film at finite conjugates. The source lists no sensor glass.",
+  },
+
   focus: {
     closeFocusM: 0.12328,
     range: { kind: "finite", farFocusM: 0.25604 },
