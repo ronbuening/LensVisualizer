@@ -159,6 +159,11 @@ const LENS_DATA = {
     { label: "11", R: "flat", d: 2.304, sd: 14.3 },
   ],
 
+  sensorStack: {
+    source: "none",
+    note: "This finite-conjugate reducing lens has no sensor assembly in the source.",
+  },
+
   focus: {
     closeFocusM: 1.175,
     range: { kind: "fixed" },
