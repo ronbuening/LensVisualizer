@@ -229,6 +229,11 @@ const LENS_DATA = {
     ],
     apertureModel: "fixed-iris",
   },
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane. The patent prints no back focus; one film plane lies within 0.023 mm of paraxial focus across the modeled zoom stations.",
+    comparisonAir: true,
+  },
   focus: {
     closeFocusM: 1.8,
     keyframes: [0, 0.17, 0.33, 0.48, 0.62, 0.75, 0.88, 1],
