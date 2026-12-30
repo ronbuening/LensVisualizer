@@ -188,6 +188,12 @@ const LENS_DATA = {
     { label: "12", R: -28.332, sd: 11 },
   ],
 
+  sensorStack: {
+    source: "none",
+    note: "This fixed lens forms its image on film. The prescription has no sensor stack. The image plane follows the printed overall length; the calculated paraxial focus lies 0.025 mm behind it.",
+    comparisonAir: true,
+  },
+
   focus: {
     closeFocusM: 1,
     keyframes: [0, 0.362, 0.695, 1],
