@@ -126,19 +126,7 @@ Section 4 of the technical article traces the name to Kenro Miyamoto of Nippon K
 
 **Metalenses** and other metasurfaces are outside the scope of this series.
 
-## 10. A Practical Way to Examine a PF or DO Lens
-
-This series publishes no sample images, and the site has not tested these predictions. Never use the sun for this exercise. Use a tripod and a distant streetlight against a dark background at night.
-
-- Center the light and focus on it. Hold focus and framing fixed within each series.
-- Start wide open. Take a short exposure that keeps the light unclipped and a longer one for faint flare.
-- With an adjustable aperture, repeat at smaller openings. The Canon RF 600mm and RF 800mm F11 have fixed apertures.
-- Repeat with the light near an edge, then just outside the frame. Compare with a conventional lens of similar focal length.
-- Where offered, process the same file with flare reduction off and on.[^9]
-
-Compare frames of similar brightness. With the light in the frame, does a patch near its image shrink as the aperture closes? Other blurs can shrink too, and light scattered by the steps need not. Section 10 of the technical article explains the measurement. Not every ring around a highlight comes from a diffractive element.
-
-## 11. The Main Point
+## 10. The Main Point
 
 Aperture diffraction still softens fine detail as the lens is stopped down. Inside a PF or DO lens, the designer puts diffraction to work. The ring pattern bends red light more strongly than blue and helps the surrounding glass bring both to nearly the same focus. That can make a telephoto lens shorter and lighter. The remaining challenge is to keep stray light out of the picture. A PF or DO lens is a demonstration of *controlled diffraction, not escaped diffraction*.
 
