@@ -144,7 +144,7 @@ where $c = 1/r$. The listed conic coefficient is the standard $K$ convention, no
 |---|---:|---:|---:|---:|---:|---:|
 | 12A | -65.119 mm | 0.00 | -0.41055e-4 | -0.12824e-7 | 0 | 0 |
 
-At the data-file semi-diameter of 8.3 mm, the polynomial departure is -0.199 mm relative to the spherical base. The negative fourth- and sixth-order terms deepen the concave object-side surface toward the edge. This is consistent with the patent's explanation that the final-element asphere corrects residual spherical aberration and coma while avoiding the higher cost and coma penalty of a larger front-group asphere.
+At the data-file semi-diameter of 6.25 mm, the polynomial departure is -0.0634 mm relative to the spherical base. The negative fourth- and sixth-order terms deepen the concave object-side surface toward the edge. This is consistent with the patent's explanation that the final-element asphere corrects residual spherical aberration and coma while avoiding the higher cost and coma penalty of a larger front-group asphere.
 
 ## Conditional Expressions
 

@@ -40,3 +40,16 @@ identifies Samsung's production supplier.
 - Retained `SAMSUNG 30mm f/2`: Samsung's EX-S30NB support page calls the product “30mm F2.0,” and NX is already
   represented by `lensMounts: ["samsung-nx"]`.
 - Updated the companion analysis to use the catalog-equivalent glass labels and to keep supplier/APO claims bounded.
+
+## 2026-12-31 — Cross-section and traced aperture
+
+US 2010/0149663 A1, PDF p. 2, Fig. 1 in `patents/US20100149663A1.pdf`. The axial fit is approximately 6.227 px/mm on a sheet rendered at 870 pixels along its long side. The rim dimensions are estimates.
+
+Both concavities facing the stop terminate on flat lands. Surface 4A retains its complete asphere prescription.
+
+Flat lands, listed by surface with inner and outer radii in mm — 4A (6 to 7 mm), 6 (5.6 to 6.7 mm).
+
+The centered, wide-open infinity trace remained at f/2.070. The chief ray reached 100.00% of the format corner before and 100.00% after. The geometry validator passed. Radii, axial gaps, glass and stop position are unchanged.
+
+
+The concave shoulder at S4A is represented by a depth cut. The figure's approximate cap-to-blank ratio is 6/7 = 0.857 ± 0.011 for one native pixel at each endpoint (about 23.6 px/mm from the axial fit). At 2.34 mm depth the cap ends at 5.998 mm. The uncut beam reaches 5.884 mm with 0.050 mm clearance required. The depth is inferred. The wide-open f-number and corner reach are unchanged to four decimal places.

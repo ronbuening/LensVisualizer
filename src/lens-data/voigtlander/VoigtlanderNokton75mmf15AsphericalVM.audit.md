@@ -290,3 +290,16 @@ taper, stop placement, rear cemented pair, and final asphere remain within the p
 
 Verification: `audit:image-circle`, `audit:surface`, production render diagnostics, glass reports, typecheck, formatting,
 lint, full tests, and production build all pass.
+
+## 2026-12-31 — Cross-section and traced aperture
+
+JP 2020-122918 A, PDF p. 15, Fig. 5, rotated in `patents/JPA 2020122918-000000.pdf`. The axial fit is approximately 2.302 px/mm on a sheet rendered at 870 pixels along its long side. The rim dimensions are estimates. [Cosina specifications](https://www.cosina.co.jp/wp-content/uploads/2021/10/VM-75_15-ENG-V1_0.pdf#page=7)
+
+Add the flat lands on the two faces adjacent to the stop. Neither change alters the clear radii.
+
+Flat lands, listed by surface with inner and outer radii in mm — 8 (15.2 to 17.4 mm), 10 (13.2 to 13.5 mm).
+
+The centered, wide-open infinity trace remained at f/1.553. The chief ray reached 100.00% of the format corner before and 100.00% after. The geometry validator passed. Radii, axial gaps, glass and stop position are unchanged.
+
+
+The concave shoulder at S8 is represented by a depth cut. The figure's approximate cap-to-blank ratio is 15.2/17.4 = 0.874 ± 0.009 for one native pixel at each endpoint (about 12.4 px/mm from the axial fit). At 7.88 mm depth the cap ends at 15.202 mm. The uncut beam reaches 13.590 mm with 0.050 mm clearance required. The depth is inferred. The wide-open f-number and corner reach are unchanged to four decimal places.

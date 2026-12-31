@@ -28,10 +28,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  SEMI-DIAMETERS: not published. They are inferred from exact       ║
  * ║  spherical marginal/chief-ray traces, the Figure-2 silhouette,     ║
  * ║  positive edge thickness, rim slope, cross-gap clearance, and      ║
- * ║  off-axis clipping checks. A 600 dpi Figure-2 audit reduced the    ║
- * ║  pre-stop pair and equalized the rear doublet rims to reproduce the ║
- * ║  drawing's dominant front-doublet silhouette. The thin stop-side    ║
- * ║  rim remains limited by curvature and is not a source dimension.    ║
+ * ║  off-axis clipping checks. The pre-stop heights pass the axial beam.    ║
  * ║                                                                    ║
  * ║  SPECTRAL LIMIT: only d-line nd and νd are published. nC, nF, ng, ║
  * ║  and dPgF are omitted rather than inferred.                        ║
@@ -163,13 +160,14 @@ const LENS_DATA = {
     },
   ],
 
+  // Inferred rims from US 2,646,721 A, PDF p. 2, optical section (6.135 px/mm at 870 px long side).
   surfaces: [
     { label: "1", R: 33.3045, d: 1.682, sd: 17.2, medium: 1 },
     { label: "2", R: 20.577, d: 6.635, sd: 16.15, medium: 2 },
     { label: "3", R: 98.2875, d: 0.514, sd: 16.1 },
-    { label: "4", R: 20.577, d: 6.635, sd: 11.5, medium: 3 },
-    { label: "5", R: 98.2875, d: 0.7475, sd: 11.5 },
-    { label: "6", R: 122.948, d: 2.4295, sd: 11.5, medium: 4 },
+    { label: "4", R: 20.577, d: 6.635, sd: 14.75, medium: 3 },
+    { label: "5", R: 98.2875, d: 0.7475, sd: 14.25 },
+    { label: "6", R: 122.948, d: 2.4295, sd: 13.75, medium: 4 },
     { label: "7", R: 12.494, d: 5.8405, sd: 10.25 },
     { label: "STO", R: "flat", d: 5.8405 },
     { label: "8", R: -14.7085, d: 0.981, sd: 11.5, medium: 5 },

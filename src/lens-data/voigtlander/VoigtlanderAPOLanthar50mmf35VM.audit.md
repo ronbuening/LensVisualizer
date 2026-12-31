@@ -202,3 +202,13 @@ of the fitted Cosina section and also remain within the patent drawing's lower-p
 
 Verification: `audit:image-circle`, `audit:surface`, production render diagnostics, glass reports, typecheck, formatting,
 lint, full tests, and production build all pass.
+
+## 2026-12-31 — Cross-section and traced aperture
+
+JP 2025-108279 A, PDF p. 22, Fig. 1, rotated in `patents/JPA 2025108279-000000.pdf`. The axial fit is approximately 5.129 px/mm on a sheet rendered at 870 pixels along its long side. The rim dimensions are estimates. [Cosina specifications](https://www.cosina.co.jp/voigtlander/en/vm-mount/apo-lanthar-50mm-f3-5-type-i/)
+
+Add the rear shoulder of L4 and the front shoulder of L7. Both changes preserve the original optical clear apertures.
+
+Flat lands, listed by surface with inner and outer radii in mm — 7 (5.84 to 7.76 mm), 12 (8.33 to 9.58 mm).
+
+The centered, wide-open infinity trace remained at f/3.560. The chief ray reached 100.00% of the format corner before and 100.00% after. The geometry validator passed. Radii, axial gaps, glass and stop position are unchanged.

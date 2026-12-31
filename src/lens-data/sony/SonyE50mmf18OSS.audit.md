@@ -63,3 +63,22 @@ Follow-ups:
 The patent prints a magnification and no object distance for these states. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 — Cross-section and traced aperture
+
+JP 2012-242690 A, PDF p. 17, Fig. 8, rotated in `patents/JP2012242690A.pdf`. The axial fit is approximately 3.505 px/mm on a sheet rendered at 870 pixels along its long side. The rim dimensions are estimates. [Sony production diagram](https://www.sony.jp/ichigan/products/SEL50F18/feature_1.html)
+
+The first blank spans about 114 pixels in radius for 418 pixels over the 59.65 mm glass span on the 1740-pixel sheet. L213 has a clear rear land. Surface 4 stops at 11.5 mm to keep a 0.073 mm physical air gap to surface 5 and meet the axial requirement. Its outer shoulder is inferred from the square profile. The 0.93 gap fraction allows that close approach without contact. The old 10.7/10.1 mm front element clipped the beam.
+
+Flat lands, listed by surface with inner and outer radii in mm — 4 (11.5 to 13.1 mm), 6 (10.3 to 12.4 mm).
+
+The centered, wide-open infinity trace changed from f/2.427 to f/1.850. The chief ray reached 90.49% of the format corner before and 100.00% after. The geometry validator passed. Radii, axial gaps, glass and stop position are unchanged.
+
+
+The concave shoulder at S6 is represented by a depth cut. The figure's approximate cap-to-blank ratio is 10.3/12.4 = 0.831 ± 0.010 for one native pixel at each endpoint (about 14.1 px/mm from the axial fit). At 3.90 mm depth the cap ends at 10.295 mm. The uncut beam reaches 9.825 mm with 0.050 mm clearance required. The depth is inferred. The wide-open f-number and corner reach are unchanged to four decimal places.
+
+## 2026-12-31 — Native-section audit
+
+JP 2012-242690 A, Fig. 8, PDF p. 17, rotated native image, compared to [Sony’s optical section](https://www.sony.jp/ichigan/products/SEL50F18/feature_1.html). The glass vertex span is about 843 px over 59.65 mm. Beyond the S6 cut, the native outline shows straight shoulders on the rear of L221 and front of L232. S14 ends about 116 px from the axis on a 135 px blank. S17 ends about 174 px out on a 190 px blank. These correspond to 8.2 and 12.3 mm clear radii on 9.6 and 13.5 mm blanks. The smaller factory section confirms the stepped outline but cannot determine these precise depths.
+
+Use explicit extensions. Cutting the full blanks to the measured shoulders as inferred depths would intercept the uncut beam. S6 remains a depth cut with clearance. The cap dimensions come from the outline, independently of the manufacturer MTF comparison.

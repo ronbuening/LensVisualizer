@@ -44,3 +44,9 @@ Patent: US 4,182,550
 
 - `catalog.focalLengthMm.design` = 50: `patents/US4182550.pdf` PDF p. 7 (col. 5), Table 2 (Embodiment 2) heading "f = 100  1 : 1.4  2ω = 46°", read from a render; printed f = 100 × the header's documented ×0.5 scale.
 - `catalog.fNumber.design` = 1.4: same Table 2 heading, "1 : 1.4". The stop's `nominalFNumber` 1.4 passes the 0.5% guard.
+
+## 2026-12-31 — Inferred rim heights
+
+Compared US 4,182,550, PDF p. 3 in `patents/US4182550.pdf`, with the Embodiment 2 model. The outline fit is approximately 4.76 px/mm at a page length of 870 pixels. The second cemented component has a taller seam than the cap at the stop. The change raises the seam alone.
+
+The wide-open axial ray sets the minimum clear radii in millimeters — S8 from 13.6 to 14.7. These values are inferred. The centered infinity trace changed from f/1.473 to f/1.400. The chief ray reached 100.00% of the format corner before and 100.00% after. Canonical validation passed without hidden trim. The patent does not establish the exact bevel dimensions.

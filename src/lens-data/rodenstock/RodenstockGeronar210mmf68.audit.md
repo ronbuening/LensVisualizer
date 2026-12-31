@@ -10,3 +10,11 @@ Patent: DE 28 18 394 B1, sole numerical example
 - The patent normalizes the prescription to f' = 100 at the e-line and does not publish clear-aperture semi-diameters.
 - The figure shows two smaller front elements and a much larger rear element behind the stop. Stored SDs preserve that asymmetry: 16.9/15.5 mm before the stop, a 13.342 mm stop, and 28.0 mm at the rear element.
 - No SD values changed. Current values remain inferred from the patent drawing, the normalized scaling, and large-format coverage constraints.
+
+## 2026-12-31 — Cross-section and traced aperture
+
+DE 28 18 394 B1, PDF p. 3, optical section in `patents/DE_2818394_B1.pdf`. The axial fit is approximately 8.501 px/mm on a sheet rendered at 870 pixels along its long side. The rim dimensions are estimates.
+
+Scaling by the glass span gives roughly 21 mm at the last lens. Its outline remains taller than the front pair.
+
+The centered, wide-open infinity trace remained at f/6.800. The chief ray reached 100.00% of the format corner before and 100.00% after. The geometry validator passed. Radii, axial gaps, glass and stop position are unchanged.

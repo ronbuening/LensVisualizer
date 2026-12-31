@@ -71,3 +71,19 @@ Patent: JP 2022-033487 A, Numerical Example 1, PDF pp. 15-16.
 | 0 / 1 | `focus.conjugates` | Undeclared | `1346.05` mm, `first-surface` | PDF p. 16, [可変間隔データ], 1470mm column, d0 row; offset +0.000388371 mm (+0.150038 diffraction depths), alternate +32.862534 depths; `consistent`. |
 
 The surface table lists `d0` on the object-plane row immediately before surface 1, defining the first-surface reference. The existing focus gaps match the finite column at the authored precision; only the conjugate declarations are added.
+
+## 2026-12-31 — Inferred rim heights
+
+Compared JP 2022-033487 A, PDF p. 32 in `patents/JP2022033487A.pdf`, with the Numerical Example 1 model. The outline fit is approximately 1.708 px/mm at a page length of 870 pixels. The negative element on the image side of the iris has a taller blank in the drawing. Only the limiting cap changes.
+
+The wide-open axial ray sets the minimum clear radii in millimeters — S16 from 13.6 to 14.2. These values are inferred. The centered infinity trace changed from f/1.508 to f/1.460. The chief ray reached 96.22% of the format corner before and 96.22% after. Canonical validation passed without hidden trim. The patent does not establish the exact bevel dimensions.
+
+## 2026-12-31 — Factory section and aperture refinement
+
+Rechecked [Sigma’s section](https://www.sigma-global.com/lenses/a021_35_14_specification_01_01.png) against JP 2022-033487 A, Fig. 1, PDF p. 32. On the 650 px preview of the embedded drawing, the first and last vertices span about 456 px over 102.99 mm. The scaled outlines supersede the preliminary S16 adjustment above. All rim and shoulder dimensions are estimates.
+
+The front blank reaches 25.3 mm at a 19.2 mm S2 powered radius. S2, S3, S4, S9 and S24 use flat extensions because tracing the full blank would admit rays beyond the shoulder. The concave S17 face supports an inferred 4.28 mm cut on a 15.8 mm blank. Its effective radius is 14.50 mm against an uncut beam reach of 13.71 mm. At infinity the model still traces at f/1.460 and the chief ray now reaches the full format corner, up from 96.22%.
+
+## 2026-12-31 — Native-section audit
+
+Rechecked the [Sigma section](https://www.sigma-global.com/lenses/a021_35_14_specification_01_01.png) against the 1456 px native JP 2022-033487 A Fig. 1 on PDF p. 32. The vertex span is about 1022 px over 102.99 mm. At roughly 9.92 px/mm the S17 shoulder starts about 141 px from the axis and ends about 159 px out. A 4.12 mm depth cuts a 16.0 mm blank at 14.25 mm, above the uncut 13.71 mm beam. The S4, S9 and S24 caps end at about 190, 170 and 136 px. Retain the broad first shoulders and the smaller rear land. These are inferred within stroke width. The 67.78° patent field remains wider than the marketed 63.4° field. No radius or stop was adjusted to match brightness or MTF.

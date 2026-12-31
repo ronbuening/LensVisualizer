@@ -154,6 +154,8 @@ const LENS_DATA = {
 
   /* ── Surface prescription ── */
   /* (moved from asph) ── Aspherical coefficients ── */
+  // Inferred clear radii checked against US 4,182,550, PDF p. 3 (4.76 px/mm at 870 px long side).
+  // The stated axial beam sets the minimum cap heights. See the 2026-12-31 audit.
   surfaces: [
     { label: "1", R: 37.5, d: 5.0, sd: 21.8, medium: 1 },
     { label: "2", R: 157.275, d: 0.15, sd: 20.1 },
@@ -165,7 +167,7 @@ const LENS_DATA = {
     // split as 14.0 + 15.3, scaled to 7.0 + 7.65 at production.
     { label: "STO", R: "flat", d: 7.65 },
     { label: "7", R: -16.245, d: 1.4, sd: 12.75, medium: 4 }, // capped by S6→S7 cross-gap sag
-    { label: "8", R: 400.0, d: 5.6, sd: 13.6, medium: 5 },
+    { label: "8", R: 400.0, d: 5.6, sd: 14.7, medium: 5 },
     { label: "9", R: -28.16, d: 0.15, sd: 15.8 },
     { label: "10", R: -116.34, d: 4.55, sd: 15.9, medium: 6 },
     { label: "11", R: -28.725, d: 0.15, sd: 16.8 },

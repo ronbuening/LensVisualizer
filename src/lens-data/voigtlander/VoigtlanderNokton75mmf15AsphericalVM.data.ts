@@ -160,6 +160,8 @@ const LENS_DATA = {
 
   /* ── Surface prescription: JP 2020-122918 A, Example 3 ── */
   /* (moved from asph) Patent equation uses the standard conic constant K; K = 0 is a spherical base conic. */
+  // Inferred rims from JP 2020-122918 A, PDF p. 15, Fig. 5, rotated (2.302 px/mm at 870 px long side).
+  // Flat lands from cap to blank radius on 8 (15.2 to 17.4 mm), 10 (13.2 to 13.5 mm).
   surfaces: [
     { label: "1", R: 72.787, d: 4.68, sd: 25.5, medium: 1 },
     { label: "2", R: 196.707, d: 0.3, sd: 24.8 },
@@ -168,9 +170,9 @@ const LENS_DATA = {
     { label: "5", R: 28.177, d: 8.82, sd: 22.0, medium: 3 },
     { label: "6", R: 55.879, d: 1.87, sd: 18.2 },
     { label: "7", R: 64.799, d: 4.5, sd: 17.4, medium: 4 },
-    { label: "8", R: 18.603, d: 8.24, sd: 15.2 },
+    { label: "8", R: 18.603, d: 8.24, sd: 17.4, rimCutDepthMm: 7.88 },
     { label: "STO", R: "flat", d: 5.3 },
-    { label: "10", R: -31.569, d: 1.97, sd: 13.2, medium: 5 },
+    { label: "10", R: -31.569, d: 1.97, sd: 13.2, rimExtensionSd: 13.5, medium: 5 },
     { label: "11", R: 30.427, d: 8.01, sd: 13.5, medium: 6 },
     { label: "12", R: -54.286, d: 0.48, sd: 14.0 },
     {

@@ -75,3 +75,15 @@ Text sync: analysis: 0.23 m is marketed metadata, and the close-focus label repo
 The patent prints a magnification and no object distance for this state. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 — Inferred rim heights
+
+Compared JP 2018-180366 A, PDF p. 22 in `patents/JP2018180366A.pdf`, with the Numerical Data 1 model. The outline fit is approximately 2.217 px/mm at a page length of 870 pixels. The first three components have broad rims in the drawing. The two square-edged elements retain equal heights on their paired faces.
+
+The wide-open axial ray sets the minimum clear radii in millimeters — S2 from 10.33 to 11.56, S3 from 10.33 to 11.7, S4 from 12.0 to 12.6, S5 from 12.0 to 12.6, S6 from 12.0 to 13, S7 from 12.0 to 13. These values are inferred. The centered infinity trace changed from f/1.637 to f/1.450. The chief ray reached 100.00% of the format corner before and 100.00% after. Canonical validation passed without hidden trim. The patent does not establish the exact bevel dimensions.
+
+## 2026-12-31 — Native-section audit
+
+[Canon Camera Museum section](https://global.canon/ja/c-museum/product/ef470.html) and JP 2018-180366 A, Example 1, Fig. 1, PDF p. 22, both show the rear train rising in steps. The first and last glass vertices are about 214 px apart on the 400 px factory image and 254 px apart on the 402 px patent section over 57.09 mm. The GB plate is outside that span. The last three components are about 40, 44 and 50 px tall from the axis in the factory drawing, about 45, 51 and 56 px in the patent.
+
+The drawn blanks are inferred. Use a shallow cut on S12 at the visible step, from a 9.5 mm blank to an 8.8 mm clear radius. The uncut beam reaches 8.20 mm. The S2, S17 and S18 flats approximate the nearly touching edges while preserving clearance across the 1.16 and 1.52 mm gaps. Extending the full spherical caps to the outer heights violates signed sag limits. Those flat lengths are inferred from the envelope and clearance, not printed dimensions. The site’s 14.175 mm APS-C radius extends beyond the roughly 13.41 mm corner of the EOS M50.

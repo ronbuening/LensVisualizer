@@ -171,6 +171,8 @@ const LENS_DATA = {
     },
   ],
 
+  // Inferred rims from JP 2025-108279 A, PDF p. 22, Fig. 1, rotated (5.129 px/mm at 870 px long side).
+  // Flat lands from cap to blank radius on 7 (5.84 to 7.76 mm), 12 (8.33 to 9.58 mm).
   surfaces: [
     { label: "1", R: 25.402, d: 1.1, sd: 10.63, medium: 1 },
     { label: "2", R: 16.246, d: 2.67, sd: 9.34 },
@@ -178,12 +180,12 @@ const LENS_DATA = {
     { label: "4", R: 51.591, d: 0.46, sd: 8.22 },
     { label: "5", R: 16.622, d: 5.07, sd: 7.77, medium: 3 },
     { label: "6", R: -49.139, d: 1.13, sd: 7.76, medium: 4 },
-    { label: "7", R: 11.798, d: 4.41, sd: 5.84 },
+    { label: "7", R: 11.798, d: 4.41, sd: 5.84, rimExtensionSd: 7.76 },
     { label: "STO", R: "flat", d: 3.49 },
     { label: "9", R: -34.603, d: 1.5, sd: 6.13, medium: 5 },
     { label: "10", R: 48.429, d: 3.56, sd: 6.99, medium: 6 },
     { label: "11", R: -98.252, d: 2.3, sd: 6.99 },
-    { label: "12", R: 344.13, d: 5.03, sd: 8.33, medium: 7 },
+    { label: "12", R: 344.13, d: 5.03, sd: 8.33, rimExtensionSd: 9.58, medium: 7 },
     { label: "13", R: -21.462, d: 1.46, sd: 9.58 },
     { label: "14", R: -21.458, d: 1.6, sd: 9.27, medium: 8 },
     { label: "15", R: -29.225, d: 33.14, sd: 10.63 },

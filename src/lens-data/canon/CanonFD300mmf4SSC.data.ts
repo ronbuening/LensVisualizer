@@ -153,6 +153,7 @@ const LENS_DATA = {
   ],
 
   /* ── Surfaces ── */
+  // Inferred rims from US 4,251,133, PDF p. 3, Fig. 3 (1.558 px/mm at 870 px long side).
   surfaces: [
     { label: "1", R: 444.42, d: 10.65, sd: 40.0, medium: 1 },
     { label: "2", R: -119.7, d: 7.11, sd: 39.5 },
@@ -160,8 +161,8 @@ const LENS_DATA = {
     { label: "4", R: -295.56, d: 3.06, sd: 38.0 },
     { label: "5", R: 91.83, d: 9.24, sd: 38.0, medium: 3 },
     { label: "6", R: 557.82, d: 61.92, sd: 37.0 },
-    { label: "7", R: 27.81, d: 4.5, sd: 23.5, medium: 4 },
-    { label: "8", R: 24.96, d: 15.96, sd: 22.1 },
+    { label: "7", R: 27.81, d: 4.5, sd: 20.6, medium: 4 },
+    { label: "8", R: 24.96, d: 15.96, sd: 20.6 },
     { label: "STO", R: "flat" },
     { label: "9", R: 75.9, d: 3.66, sd: 17.2, medium: 5 },
     { label: "10", R: -557.82, d: 2.04, sd: 17.0 },
