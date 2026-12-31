@@ -225,3 +225,9 @@ Open:
 L4 now carries PBH1 (OHARA), the period lead flint at the same coordinate. It moves the wide g line onto Fig. 2(a):
 paraxial −0.081 mm against −0.080 read, and −0.136 at 0.7 of the pupil against −0.117. With S-TIH1 the values were
 −0.091 and −0.146.
+
+## 2026-12-31 - Cross-section evidence
+
+JP H03-39920 A Example 1, Fig. 1, upper wide, middle intermediate and lower tele at infinity. Compared the layouts with the original Konica technical report observations in the sidecar. Fig. 3-1 p. 112 places the shutter between the G3 cemented pair and next positive and shows a practically flat entrance to G2. The cemented front menisci and three air-spaced rear elements preserve the 2/3/5/3 arrangement. The other two patent examples each lose one element. The match does not establish intermediate cams.
+
+[research.konicaminolta.com](<https://research.konicaminolta.com/jp/pdf/technology_report/1992/pdf/19.pdf>)

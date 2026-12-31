@@ -42,3 +42,9 @@ Earlier extraction, first-order, construction, catalog and staged-review records
 The patent prints a magnification and no object distance for these states. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 - Production layout check
+
+CN 120276109 A, Example 1, Fig. 1 at the long conjugate. Laowa shows the same thin remote front lens, the two taller low-dispersion positives, the cemented negative block, the short pair at the iris and the widely separated last pair. The chamfer after the greens is on the next block. The patent shows a step down from L3 to L4 and the common surface curving into L5. Retain the traced clear edge at S6 and the existing 2.60 mm S9 cut. The schematic cannot locate a second cut through the cemented joint or establish a new clear aperture for macro use.
+
+[Source 1](https://laowalens.com/camera-lens-90) · [Source 2](https://www.venuslens.net/wp-content/uploads/2025/09/18045_Lens-Structure.jpg)

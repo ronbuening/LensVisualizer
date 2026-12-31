@@ -214,3 +214,9 @@ Text sync: header: 257 → 65 control points; analysis: target-BFL error 0.00045
 | 292.45 mm | 14.947 mm | 14.922 mm | −0.0115 mm |
 
 Unclipped exact traces at all 65 stations require 14.947–14.949 mm at R18 for the iris-edge ray. The negative axial interval at the printed stations agrees with contact at radius 14.880 mm for R18 = 28.75 mm, R19 = 37.26 mm and d18 = 1.05 mm. Even the direct F/(2N) launch exceeds contact independently of stop placement. Substituting the overview d5 = 1.934 at wide or the claim N8 = 1.62041 separately still puts the iris-edge ray above 14.93 mm at R18 at all three source stations. Neither alternative explains the conflict. The aperture audit finds R18 limiting all 65 stations at f/5.264–5.266. Retain 14.2 mm and the published gaps.
+
+## 2026-12-31 - Cross-section evidence
+
+US 3,377,119 sole example, Fig. 3 (no exact station). Canon SLR Interchangeable Lenses, August 1971 p. 5, item 112198, shows a wide-like arrangement with short d5, high front three, stepped three, long gap and narrow pair before the iris, then seven rear elements. L6 looks more biconvex and the drawing separates even nominally cemented members. The illustration gives no surface dimensions. It cannot resolve the R18/R19 contact at 14.947–14.949 mm ray height. Keep the printed gaps.
+
+[pacificrimcamera.com p. 5](<https://www.pacificrimcamera.com/rl/00893/00893.pdf#page=5>) · [global.canon](<https://global.canon/en/c-museum/product/fl124.html>) · [patents.google.com](<https://patents.google.com/patent/US3377119A/en>)

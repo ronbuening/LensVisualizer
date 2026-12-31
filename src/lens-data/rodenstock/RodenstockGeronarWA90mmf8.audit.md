@@ -94,3 +94,9 @@ Metadata changes:
 Found correct: maker, name (RODENSTOCK prefix; the booklet spells GERONAR-WA), key, subtitle, specs and 4 / 4 counts (patent and both maker sources); `large-format-lens-board` and `4x5` (Copal 1 shutter lens for 4×5 in the booklet); `fNumber` 8 / 8; `fStops` 8–32 and `maxFNumber` 32 (sheet "f8–32", booklet smallest aperture 32); `patentNumber` "DE 3026282 C2", `patentYear` 1982 (C2 published 30.9.82), `authors` Josef Weiß and `assignees` Optische Werke G. Rodenstock (C2 front page; same spellings as the Geronar 210 and Grandagon-N files); filing and publication dates in the analysis header. The focus block has the same layout as RodenstockGeronar210mmf68: `closeFocusM` plus one BF gap on the last surface, paraxial and unit focus. `blades` stays unset because no source gives the Copal 1 iris blade count. After the edits, infinity EFL 89.960 mm, BFD 72.731 mm, f/8.015 paraxial, halfField 41.05° and the stop radius are unchanged, the surface validator reports no errors, and the page renders with the new labels.
 
 Open: whether Rodenstock's production melts were the Schott SSK8 / SF56 / SSK2 types is not documented, so the labels stay catalog equivalents. The aperture blade count is unknown.
+
+## 2026-12-31 - Cross-section evidence
+
+DE 3026282 C2 sole drawing at infinity. Factory ON 7711-9002 Geronar-WA 90 f/8 sheet, reproduced p. 17, shows the Copal 1 section. Broad unequal end positives, slim inward-facing menisci, narrow stepped iris shoulders and rear overhang agree. Adjacent charts at 1:30 do not certify infinity rims. Investigate stepped S4/S5 and S7 edges separately.
+
+[pacificrimcamera.com p. 7](<https://www.pacificrimcamera.com/rl/01474/01474.pdf#page=7>) · [dujingtou.com p. 17](<https://www.dujingtou.com/pdf/dujingtou.com-%E7%99%BE%E9%95%9C%E9%A3%8E%E5%8D%8ERodenstock%20GERONAR-WA%2090mm%20f8%20%E9%95%9C%E5%A4%B4%E6%B5%8B%E8%AF%95%E5%8F%8A%E6%A0%B7%E7%89%87.pdf#page=17>)

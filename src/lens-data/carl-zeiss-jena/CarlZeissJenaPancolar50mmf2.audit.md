@@ -62,3 +62,9 @@ Catalog version: local working tree, 2026-05-19
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-31 - Cross-section evidence
+
+GB 850117 Fig. 1 sole infinity. Jena Fotoobjektive für Exakta, Exa II, Exa I, p. 4 middle. Read down from positive singlet through cemented meniscus with beveled edge. Deep cups across iris, rear pair with shallow bowed seam and small positive behind agree. Catalogue shows a somewhat narrower rear cell. No exact cap or 65% iris location supplied.
+
+[allphotolenses.com p. 4](<https://allphotolenses.com/public/files/pdfs/96a6060f34381f52272296b3b4436033.pdf#page=4>)

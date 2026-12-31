@@ -45,3 +45,9 @@ Patent: US 2019/0250367 A1, Example 1
 The patent prints a magnification and no object distance for this state. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 - Cross-section evidence
+
+US 20190250367A1 Example 1 Fig. 1 infinity. Ricoh shows the same shallow oversized positive, thick first pair, smaller yellow negative, isolated singlet, long air break and two narrowing rear assemblies ending in the green asphere. Rim angles are schematic.
+
+[ricoh-imaging.co.jp](<https://www.ricoh-imaging.co.jp/english/products/lens/k/standard/hdpentax-dfa-50/>)

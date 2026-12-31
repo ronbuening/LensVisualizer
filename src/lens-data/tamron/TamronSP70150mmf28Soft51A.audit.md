@@ -114,3 +114,9 @@ Remaining source/model limits, unchanged: p. 4 prints Z9 n = 6.71300 rather than
 ## 2026-12-31 — Axial beam and facing variator surfaces
 
 [JPS55-124116](https://patents.google.com/patent/JPS55124116A/en), Fig. 1, sole example. S11 limits the last five stations, 143.80–147.36 mm, to f/2.886–2.927. At the 147.36 mm normal setting, the exact ray to the iris edge needs 16.452 mm at S7 and 16.283 mm at S11. Rounding to 16.5 and 16.3 mm would leave 0.056 and 0.082 mm of axial air in the 2.75 and 3.39 mm gaps. Both violate the default 10% reserve. A ray launched at the paraxial f/2.8 pupil edge reaches 16.906 and 16.733 mm, beyond actual contact at 16.670 and 16.499 mm respectively. Keep the 15.8 and 15.6 mm openings and the guard unchanged.
+
+## 2026-12-31 - Cross-section evidence
+
+JPS55124116A sole example Fig. 1 wide normal infinity. The 51A archive section resembles a longer zoom setting with isolated leading doublet and positive, stepped variator, low compensator and three distinct singlets behind the iris. Open d5 and short d13 cannot establish a specific station. Archive describes three soft elements but the patent spacing schedule controls. No attributable catalog plate verifies S7 or S11 clearance at 147.36 mm. Do not transfer the Dual SOFT prototype.
+
+[adaptall-2.com](<https://www.adaptall-2.com/lenses/51A.html>) · [adaptall-2.com](<https://www.adaptall-2.com/lenses/images/Adaptall-2/SP70-150F2dot8_51A_optics.jpg>) · [tamron.com](<https://www.tamron.com/jp/consumer/lenses/data/a2-lens/51a.htm>)

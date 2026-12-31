@@ -41,3 +41,9 @@ the two spherical sags total 9.6933 mm across a 9.45 mm air space. Both optical 
 The opposed bevels remain. S5 limits the transmitted axial beam to f/1.517 by the audit convention.
 The [Jena catalogue](https://www.pacificrimcamera.com/rl/00498/00498.pdf#page=9) lists the film coverage
 but supplies no clear apertures. No geometry change.
+
+## 2026-12-31 - Cross-section evidence
+
+US 1,786,916 Example 2 Fig. 2 infinity. Nasse describes Biotar lineage, but the cutaway is an Arriflex Planar. It cannot resolve the narrow central space or opposing bevels of this 50/1.4. Retain earlier S5/6 clearance decision. Zeiss Jena 1957 pp. 15–16 record the f/1.4 lineage and list the 50/1.4 for the AK16 with 14.5° field. No exact section. The AK16 history distinguishes calculations of 2 May 1950 and 10 September 1955, reporting a longer diaphragm space in the latter from factory sheets. Do not widen the original patent gap to imitate the 1955 redesign.
+
+[lenspire.zeiss.com p. 3](<https://lenspire.zeiss.com/photo/app/uploads/2018/02/en_CLB_40_Nasse_Lens_Names_Planar.pdf#page=3>) · [zoep-entertainment.de p. 15](<https://zoep-entertainment.de/wp-content/uploads/2021/01/1957-Carl-Zeiss-Jena-Photoobjektive_Optimized.pdf#page=15>) · [zoep-entertainment.de p. 16](<https://zoep-entertainment.de/wp-content/uploads/2021/01/1957-Carl-Zeiss-Jena-Photoobjektive_Optimized.pdf#page=16>) · [zeissikonveb.de](<https://zeissikonveb.de/start/objektive/normalobjektive/biotar.html>)

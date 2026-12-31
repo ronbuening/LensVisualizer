@@ -46,9 +46,9 @@ The five lens groups, their powers, and their roles during focusing are:
 
 | Group | Elements | Group f (mm) | Power | Behaviour in focus |
 |-------|----------|-------------|-------|-------------------|
-| G1 (+) | L1–L5 (5 singlets) | +36.08 | Positive | Fixed in M1; extends with G2–G4 in M2 |
+| G1 (+) | L1–L5 (5 singlets) | +36.08 | Positive | Axially fixed in M1, extends with G2–G4 in M2. L5 shifts laterally for OIS |
 | G2 (+) | L6–L7 (cemented doublet) | +178.32 | Weakly positive | Moves toward object (1st focus group) |
-| G3 (+) | L8–L9 (cemented doublet) | +363.44 | Weakly positive | Fixed; shifts laterally for OIS |
+| G3 (+) | L8–L9 (cemented doublet) | +363.44 | Weakly positive | Fixed during ordinary focusing |
 | G4 (+) | L10 (singlet) | +33.98 | Positive | Moves toward object (2nd focus group) |
 | G5 (−) | L11 (singlet) | −27.84 | Negative | Fixed (stationary throughout) |
 
@@ -75,7 +75,7 @@ At the 0.3 m close-focus limit of State M1, the effective focal length has short
 
 ### Optical Image Stabilization
 
-G3 (the L8–L9 cemented doublet) serves as the OIS compensation group. Per the patent ([0051], FIG. 1), G3 shifts perpendicular to the optical axis to compensate for camera shake. The patent's lateral aberration diagrams (FIG. 3) evaluate performance at 0.5 mm of decentering, demonstrating well-controlled asymmetric aberration in the stabilised state. Using the stationary (non-focusing) G3 for OIS avoids interference with the focusing mechanism — G2 and G4 handle focus, while G3 independently handles stabilisation.
+The thin meniscus L5, immediately before the stop, shifts sideways to compensate for camera shake. In [US 2016/0266350 A1](https://patents.google.com/patent/US20160266350A1/en), paragraph 0051 explains the arrow convention. Figure 1 places the vertical arrow under L5 and the two axial focus arrows under G2 and G4. The [published Q2 Monochrom section](https://www.shutterbug.com/content/leica-q2-monochrom-camera-review) identifies the same three movements. Figure 3 compares lateral aberration at infinity with the stabilizer centered and displaced by 0.5 mm. The viewer traces the centered state.
 
 ### Patent Conditional Expressions
 
@@ -126,7 +126,7 @@ L5 is the final element before the aperture stop. Its very high refractive index
 
 ### Aperture Diaphragm
 
-The iris diaphragm sits between G1 and G2, in the air gap d11 (6.38 mm at infinity). Its position approximately 38% of the way from front to image allows the front elements to handle the full ±40° field angle at moderate ray heights. The patent publishes no iris diameter; the model derives the working iris from the patent F-number 1.75737 (a real-ray radius of about 8.3 mm at F/1.76), and the aperture series therefore starts at f/1.76 rather than the marketed f/1.7. The production lens stops down to f/16.
+The iris diaphragm sits between G1 and G2, 2.00 mm behind L5 and 6.38 mm ahead of L6 at infinity. Its position approximately 38% of the way from front to image allows the front elements to handle the full ±40° field angle at moderate ray heights. The patent publishes no iris diameter; the model derives the working iris from the patent F-number 1.75737 (a real-ray radius of about 8.3 mm at F/1.76), and the aperture series therefore starts at f/1.76 rather than the marketed f/1.7. The production lens stops down to f/16.
 
 ### Group 2: First Focusing Doublet (L6–L7, f = +178.3 mm)
 
@@ -135,9 +135,9 @@ G2 is a cemented doublet comprising a positive meniscus and a negative meniscus,
 **L6 — Positive Meniscus (f = +24.8 mm)** — aspherical front surface (Surface 12A). nd = 1.87722, νd = 37.0; no public catalog glass reproduces this pair (Hoya M-TAFD307 is 1.88202 / 37.22), so the element carries the six-digit code 877370 and is modelled on the Abbe fallback.
 **L7 — Negative Meniscus (f = −28.9 mm)** — cemented to L6. nd = 1.76182, νd = 26.6; S-TIH14 (Ohara catalog equivalent, 1.76182 / 26.52).
 
-### Group 3: Stationary Corrector Doublet and OIS Group (L8–L9, f = +363.4 mm)
+### Group 3: Stationary Corrector Doublet (L8–L9, f = +363.4 mm)
 
-G3 is a fixed cemented doublet. Its very weak positive power means it contributes almost nothing to the system's focal length; its role is corrective and stabilising. G3 shifts perpendicular to the optical axis to provide optical image stabilisation (OIS).
+The negative L8 and positive L9 form a weakly positive cemented doublet. They remain together at a fixed axial position during ordinary focusing while the neighboring G2 and G4 translate.
 
 **L8 — Biconcave Negative (f = −21.7 mm)** — nd = 1.74077, νd = 27.8; dense flint, S-TIH13 (Ohara catalog equivalent, 1.74077 / 27.79).
 **L9 — Biconvex Positive (f = +22.5 mm)** — nd = 1.881, νd = 40.1; the same glass as L2 (TAFD33, Hoya catalog equivalent).

@@ -17,3 +17,9 @@ Catalog version: local working tree, 2026-08-07
 - No APD tag is added: the source data do not publish partial-dispersion evidence for an element-level designation.
 - The compact `G1`, `G2`, and `G3` captions remain correct and legible.
 - The production display name `MAMIYA-SEKOR SFC 150mm f/4 SOFT FOCUS` remains correct.
+
+## 2026-12-31 - Cross-section evidence
+
+JP S52-141223 A Example 1 Fig. 3 at infinity. Mamiya RB67 Interchangeable Lenses p. 3 labels the SFC 150/4 C. The tall doublet with near-flat exit and smaller biconcave center match, as do the longer gap to the final pair and strongly bowed cement line within it. Thumbnail resolves layout only. Keep inferred d5 stop and existing shoulder estimates.
+
+[ianbfoto.com p. 2](<https://ianbfoto.com/downloads/Mamiya%20RB67/Mamiya%20RB67%20Interchangeable%20Lenses.pdf#page=2>) · [ianbfoto.com p. 4](<https://ianbfoto.com/downloads/Mamiya%20RB67/Mamiya%20RB67%20150mm%20Soft%20Focus.pdf#page=4>)

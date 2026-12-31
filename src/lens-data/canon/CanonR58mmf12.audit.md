@@ -176,3 +176,9 @@ Metadata, checked and found correct. The front page reads 特許出願公告 昭
 Glass, checked and found correct. Page 1 prints N and ν with no line subscript; Fig. 2 is drawn for d and g. All seven pairs sit on d-line catalog coordinates (an e-line reading would put L3 at nd ≈ 1.749, where the nearest catalog rows have νd ≈ 35), so the file stays d-line. resid.mjs and glasscheck resolve every label: BAFD8 Δnd +2×10⁻⁵ Δνd −0.01; J-BASF6 −5×10⁻⁵/−0.03; S-TIH4 0/+0.01; FF5 0/+0.05; S-LAL8 −5×10⁻⁶/−0.02; K-LaK10 0/−0.01; LAF2 0/0. L2's boundary case is the BaSF6 type itself: Sumita BASF6, Ohara BAH26 and Hoya BAFD6 all list nd 1.66755, which the patent's four decimals round up to 1.6676; J-BASF6 is the only one of these the resolver knows and is coordinate-equal. No apd tags, correctly: the patent names no special glass and Canon marks none.
 
 Open: Fig. 1 is not drawn to vertical scale, so absolute rim heights rest on the front element's axial floor; the rear-singlet and stop-side heights remain floor- and gap-limited rather than figure-measured. No source was found that states how R lenses behave on FL/FD bodies, so the analysis does not describe it.
+
+## 2026-12-31 - Cross-section evidence
+
+JP S40-24553 B sole example, Fig. 1 at infinity. Rechecked against the recorded Canon r76 section measurements. The nearly plane back of the first meniscus, opposed doublets and two thin separate rear positives distinguish the R section. The doublet height ratio is 19/22 in the model, between the patent’s 0.85 and Canon’s 0.87. Layout supported for R only. No implication of reuse by FL.
+
+[global.canon](<https://global.canon/en/c-museum/product/r76.html>) · [global.canon](<https://global.canon/ja/c-museum/wp-content/uploads/2015/05/r76-lens-construction.gif>)

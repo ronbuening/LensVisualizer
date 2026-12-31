@@ -8,3 +8,9 @@ Patent: US 2016/0103303 A1, Numerical Embodiment 1
 - The source tabulates all three infinity states. The focal lengths match (72.06 / 100 / 194 mm).
 - The zoom gaps after S7, S15, S20 and S22 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 - Cross-section evidence
+
+US 20160103303A1 Numerical Embodiment 1 Fig. 1, wide infinity. The features to check are the G3 triplet, thin meniscus ahead of S in G4 and isolated L54. Existing 19 elements in 15 physical groups vs production 19/16 discrepancy stands. Manual p. 2 cannot identify a cement seam to split.
+
+[upload.cyfrowe.pl p. 2](<https://upload.cyfrowe.pl/cyfrowe/pdf/DFA70200-EN_1515743903.pdf#page=2>)

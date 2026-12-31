@@ -43,3 +43,9 @@ Calibrated Figure 1 scale is approximately22.8px/mm at 600 dpi/11.4nativepx/mm f
 All ten media including the optional filter match source nd/vd. Every current curve is available and qualified; no production supplier/melt is identified. The filter's J-K3 near proxy differs byΔnd+.0008/Δν+.32; N-FK5 differs from the older source crown by−.00099/+.11, andJ-LASFH2 from sourceL8 by−.0008/+.28. No source C/F/g or partial-dispersion values are supplied or invented; APDfalse means no claim, not a proved normal partial dispersion.
 
 All powered R/d, scale, nominal5.6 and fixed axial stopz36.55439 remain. Restoring refractive material before that stop automatically changes the existing f-number-rule iris1.505272246→1.481267752mm, with no authored diameter/f-number recalibration. EFL6.000000669→6.000001583/BFL10.711298133→10.711299874mm differ only by retained powered-value rounding; physical imageZ85.94782→86.336366789. There is no finite gap law. All 25 sampled axial pupil rays pass; full-vector25-sample fields30°–75°now pass25/25 versus22/16/0/0baseline at30/45/60/75. At85°–110°generic chief bracketing still fails, so220° coverage is not validated. Surface/canonical/circle/f5.6 aperture checks pass; nine actual SVG states viewed with finite paths/zero automatictrim. Shared glass suites pass3 files / 94 tests. Exact structural/source-gap snapshots are persisted for coordinator review.
+
+## 2026-12-31 - Cross-section evidence
+
+US 3524697 Example 1 Fig. 1 fixed focus. Nikon p. 55 right-hand f/5.6 section shows the broad dome and shouldered second negative, cemented pair above small filter, compact two units beneath and noticeably larger separated rear doublet. Distinguish adjacent f/2.8 drawing. Layout corroborated, unresolved extreme field chief solve independent.
+
+[cameramanuals.org p. 57](<https://cameramanuals.org/lenses/nikon_nikkor_manual_lenses.pdf#page=57>) · [imaging.nikon.com](<https://imaging.nikon.com/imaging/information/story/0006/>)
