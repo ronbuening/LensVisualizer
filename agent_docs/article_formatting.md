@@ -123,6 +123,11 @@ Use Markdown image syntax:
 - Put static assets in `public/` when they need stable public URLs.
 - The image alt text is also rendered as a caption, so write it as reader-facing caption text.
 - Prefer diagrams that directly support the article's argument.
+- A figure is either an inline React diagram that `ThemedMarkdown.tsx` substitutes for its path, or a static file in
+  `public/diagrams/diffractive-optics/`. A static file holds a dark and a light drawing in `do-dark` and `do-light`
+  groups behind a `prefers-color-scheme` query, and its root `<svg>` has `width="100%"` and a `viewBox` but no
+  `height`. The renderer shows it as an `<img>` whose `color-scheme` follows the page theme. A new folder of static
+  figures needs its path added to that rule and to the figure sweep in `ThemedMarkdown.test.tsx`.
 - Do not add HTML figure wrappers by hand unless the Markdown renderer cannot express the layout.
 
 ### Tables

@@ -329,6 +329,30 @@ function renderMarkdownImage(src: string | undefined, alt: string | undefined, t
     }
   }
 
+  if (src?.includes("/diagrams/diffractive-optics/")) {
+    /* These figures are static files that carry a dark and a light drawing behind a prefers-color-scheme query. An
+     * image answers that query from its own color-scheme, so setting it makes the figure follow the page theme rather
+     * than the system setting. The min-width matches the spherical-aberration figures above. */
+    return (
+      <figure style={{ margin: "24px 0", textAlign: "center" }}>
+        <div style={{ overflowX: "auto" }}>
+          <img
+            src={src}
+            alt={alt ?? ""}
+            style={{
+              display: "block",
+              width: "100%",
+              minWidth: 560,
+              height: "auto",
+              colorScheme: isDark ? "dark" : "light",
+            }}
+          />
+        </div>
+        {caption}
+      </figure>
+    );
+  }
+
   if (src?.includes("entrance-pupil")) {
     return (
       <figure style={{ margin: "24px 0", textAlign: "center" }}>

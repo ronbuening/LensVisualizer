@@ -107,16 +107,40 @@ describe("ThemedMarkdown article links", () => {
   });
 });
 
-/* Every `/diagrams/...` image reference in the article corpus substitutes an inline React
- * diagram. Browsers parse the root <svg> `height` attribute as an SVG length, so a CSS-only
- * value such as "auto" logs a console error per figure on every article view; responsive
- * sizing has to come from `width="100%"` plus the viewBox aspect ratio instead. The <figure>
- * must also sit outside the markdown paragraph, since HTML forbids block content in <p>.
- * Sweeping the corpus keeps a newly added figure component from reintroducing either. */
+/* Every `/diagrams/...` image reference in the article corpus renders as one of two kinds of figure. Most
+ * substitute an inline React diagram. The diffractive-optics series ships static files that hold a dark and a
+ * light drawing, shown as an <img> (jsdom drops its color-scheme style, so the theme is not checked here). Either
+ * way the root <svg> is sized by `width="100%"` and its viewBox: browsers parse a root `height` attribute as an SVG
+ * length, so a CSS-only value such as "auto" logs a console error per figure on every article view. The <figure>
+ * must also sit outside the markdown paragraph, since HTML forbids block content in <p>. Sweeping the corpus keeps
+ * a newly added figure from reintroducing either fault, and catches a reference to a static file that is not
+ * there. */
 const SVG_LENGTH = /^\d+(\.\d+)?(px|%|em|rem)?$/;
+const STATIC_FIGURES = "/diagrams/diffractive-optics/";
+const PUBLIC_DIR = join(dirname(fileURLToPath(import.meta.url)), "../../../../public");
+
+function rootSizeOffence(path: string, viewBox: string, width: string | null, height: string | null): string[] {
+  const sized = /^0 0 \d+ \d+$/.test(viewBox) && width === "100%";
+  if (sized && (height === null || SVG_LENGTH.test(height))) return [];
+  return [`${path}: viewBox="${viewBox}" width="${width}" height="${height}"`];
+}
+
+/** Checks the <img> of a static two-theme figure and the root element of the file it points at. */
+function staticFigureOffence(figure: Element, path: string): string[] {
+  const img = figure.querySelector("img");
+  if (img?.getAttribute("src") !== path) return [`${path}: rendered no <img> of the static file`];
+  let root: string;
+  try {
+    root = /<svg\b[^>]*>/.exec(readFileSync(join(PUBLIC_DIR, path), "utf8"))?.[0] ?? "";
+  } catch {
+    return [`${path}: no such file under public/`];
+  }
+  const attr = (name: string) => new RegExp(`\\s${name}="([^"]*)"`).exec(root)?.[1] ?? null;
+  return rootSizeOffence(path, attr("viewBox") ?? "", attr("width"), attr("height"));
+}
 
 describe("ThemedMarkdown article figures", () => {
-  it("renders every article diagram reference as a bare inline <svg> figure sized by width and viewBox", () => {
+  it("renders every article diagram reference as a bare figure sized by width and viewBox", () => {
     const paths = [
       ...new Set(
         Object.values(ARTICLE_CONTENT).flatMap((entry) =>
@@ -133,15 +157,16 @@ describe("ThemedMarkdown article figures", () => {
     const figures = Array.from(container.querySelectorAll("figure"));
     expect(figures).toHaveLength(paths.length);
     const offenders = figures.flatMap((figure, i) => {
+      if (figure.closest("p")) return [`${paths[i]}: <figure> nested inside <p>`];
+      if (paths[i].startsWith(STATIC_FIGURES)) return staticFigureOffence(figure, paths[i]);
       const svg = figure.querySelector("svg");
       if (!svg) return [`${paths[i]}: rendered no inline <svg>`];
-      if (figure.closest("p")) return [`${paths[i]}: <figure> nested inside <p>`];
-      const viewBox = svg.getAttribute("viewBox") ?? "";
-      const width = svg.getAttribute("width");
-      const height = svg.getAttribute("height");
-      const sized = /^0 0 \d+ \d+$/.test(viewBox) && width === "100%";
-      if (sized && (height === null || SVG_LENGTH.test(height))) return [];
-      return [`${paths[i]}: viewBox="${viewBox}" width="${width}" height="${height}"`];
+      return rootSizeOffence(
+        paths[i],
+        svg.getAttribute("viewBox") ?? "",
+        svg.getAttribute("width"),
+        svg.getAttribute("height"),
+      );
     });
     expect(offenders).toEqual([]);
   });
