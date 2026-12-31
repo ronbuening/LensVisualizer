@@ -80,3 +80,9 @@ layer's rim thickness falls from 0.206 mm at 10.6 mm to 0.075 mm at 13.5 mm, and
 US 7,301,711 B2, Numerical Example 6, Fig. 21 at wide infinity. [Manufacturer section](https://www.ricoh-imaging.co.jp/english/products/star_lens/special/sp_da16-50/).
 
 The Ricoh section is for the HD PLM AW redesign. Its rear pack and internal air breaks differ from the smc SDM model. Retain the earlier design and seek its own drawing.
+
+## 2026-12-31 - Production reference check
+
+US 7,301,711, Numerical Example 6, Fig. 21 at wide infinity. Ricoh specifies 15 elements in 12 groups for the smc SDM version. Count the modeled hybrid layer and its glass substrate together. The HD PLM drawing has a different arrangement behind the large central gap. It cannot establish the SDM rear diameters, internal contacts or front shoulders. Keep the SDM comparison open.
+
+[Source 1](https://www.ricoh-imaging.co.jp/english/products/lens/k/standard/smcpentax-das16-50/) · [Source 2](https://www.ricoh-imaging.co.jp/english/products/star_lens/special/sp_da16-50/)

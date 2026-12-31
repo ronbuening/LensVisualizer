@@ -597,3 +597,18 @@ the **third and fourth** lenses in the Leitz cut, between the **second and third
 This supports the reported variant but supplies neither a changeover serial number nor a revised
 table. Retain D in the patent position. The four separate elements are also stated in the catalogue
 at the bottom left. The drawing lower right belongs to the 250 mm Telyt-R.
+
+## 2026-12-31 — Telyt stop sensitivity
+
+The [earlier Leitz drawing, p. 13](https://www.cameramanuals.org/booklets/leica_lenses_1953.pdf#page=14)
+shows the five-element f/4.5, including a cemented front pair. The
+[1976 catalogue, p. 73](https://www.summilux.net/documents/CatalogueLeitz1976.pdf#page=60)
+identifies the four-element f/4 as 11 063 and the head as 11 069. It gives a 12° field and
+3 m close limit but no dimensioned section to date or locate the diaphragm change.
+
+A sensitivity trial placed D 6 mm behind the third lens within the 18.2 mm air gap, keeping all
+glass positions and the f/4 entrance pupil fixed. This is a test position only. At infinity the
+stop radius fell from 17.60 to 15.73 mm. The axial bundle passed in both cases, but pupil
+transmission at 6.14° fell from 78.6% to 75.3% wide open. Both passed the full pupil there at
+half radius. The available glass data do not support photopic diffraction MTF. Moving the bars
+would change off-axis tracing, so the numerical model keeps the patent's D.

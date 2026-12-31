@@ -257,7 +257,7 @@ repository validation is coordinated in the three-review batch.
   the February 7, 1989 certificate. Exact local original `patents/US4717245.pdf`, Numerical Example 2, Figures 2/5,
   columns 3–6 and Claim 6. https://patents.google.com/patent/US4717245A/en
 - Existing catalog correlation: Canon Camera Museum, **EF50mm f/1.0L USM**. The original does not name the production
-  lens or identify historical glass materials. https://global.canon/en/c-museum/product/ef295.html
+  lens or identify historical glass materials. https://global.canon/en/c-museum/product/ef283.html
 
 ## Runtime Launch Qualification - 2026-10-30
 

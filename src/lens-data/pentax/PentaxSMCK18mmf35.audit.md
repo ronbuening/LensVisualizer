@@ -135,3 +135,9 @@ Colour against Fig. 4, which plots d and g only. The model's paraxial shifts fro
 Open: Fig. 4's g curve is not reproduced, on either reading of its origin. Printed g indices or a statement of the plot's reference would settle it.
 
 Open: the off-axis fan and its legend disagree (24.3° against 30.6°) on this lens and on any rectilinear lens whose tracing limit is below its half field.
+
+## 2026-12-31 - Production reference check
+
+US 3,841,736, Table III, Fig. 3 at infinity. The lower section on printed p. 9 confirms the large diverging shell, tall second positive and much smaller following train of the 18/3.5. A narrow filter position and the proportions of the rear cemented block differ from the numerical example. The production filter wheel cannot supply the missing material, thickness or axial coordinate for a traced plate. Keep the documented family attribution open.
+
+[Source](https://allphotolenses.com/public/files/pdfs/115628ebbd0fc71e9ac76c52cfd565c0.pdf#page=10)

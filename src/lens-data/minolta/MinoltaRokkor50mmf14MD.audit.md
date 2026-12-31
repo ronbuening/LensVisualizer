@@ -50,3 +50,9 @@ Patent: US 4,182,550
 Compared US 4,182,550, PDF p. 3 in `patents/US4182550.pdf`, with the Embodiment 2 model. The outline fit is approximately 4.76 px/mm at a page length of 870 pixels. The second cemented component has a taller seam than the cap at the stop. The change raises the seam alone.
 
 The wide-open axial ray sets the minimum clear radii in millimeters — S8 from 13.6 to 14.7. These values are inferred. The centered infinity trace changed from f/1.473 to f/1.400. The chief ray reached 100.00% of the format corner before and 100.00% after. Canonical validation passed without hidden trim. The patent does not establish the exact bevel dimensions.
+
+## 2026-12-31 — Production geometry follow-up
+
+US 4,182,550 Embodiment 2 at infinity. Correct the iris reference to Fig. 3. Fig. 2 shows the aberrations of Embodiment 1. Table 2 separates L2 and L3 by 4.2 mm at f = 100. Minolta’s XD-11 brochure, p. 34, explicitly joins this pair and gives five groups for the 55 mm thread MD Rokkor-X. Withdraw the early MD I identification. The 49 mm MD II is a six-group candidate according to Lens QA Works. Its exact production section remains open. No optical changes.
+
+[Production reference](https://www.minolta.suaudeau.eu/ressources_iconographiques/XD_11.pdf#page=18) · [MD II specifications](https://minolta.su/minolta-md-rokkor-50mm-f1-4-md2/)

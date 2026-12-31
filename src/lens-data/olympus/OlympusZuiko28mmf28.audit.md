@@ -127,3 +127,9 @@ The thin front element, stepped L2 and thick L3 agree. The section supports the 
 Only the opaque lands changed. Canonical validation passed with no hidden render trims at infinity.
 At full and half stop radius the sampled pupil transmission, illumination sums and photopic diffraction
 MTF at 10 and 30 lp/mm were identical before and after at 0, 50, 85 and 100% field.
+
+## 2026-12-31 — Production drawing comparison
+
+US 4,352,544 sole example, Fig. 1, infinity. The undated Olympus leaflet repeats the cutaway’s distinctive L2 shoulder, long baffled gap, paired edge recesses on thick L3 and iris immediately behind it. The recesses do not resolve a cement line through L3. The same page prints seven glasses in six groups in multiple languages. The two drawings cannot independently establish a six-singlet production revision. Retain the patent topology and tentative identification.
+
+[Section 1](https://esif.world-traveller.org/om-sif/lensgroup/images/28mmf28_diagram.jpg) [Section 2](https://esif.world-traveller.org/om-sif/lensgroup/manuals/28mm_f2.8.pdf#page=1)

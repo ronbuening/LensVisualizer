@@ -11,7 +11,7 @@
 
 The patent describes a light five-lens retrofocus objective meant to equal the conventional designs of six or seven lenses. Table I gives f/2.8 and 2ω = 64°. Minolta's specification table lists the 35mm f/2.8 MD as five elements in five groups, with a 63° angle of view, 1 ft (0.3 m) minimum focus, f/22 minimum aperture and 49 mm filter. Construction, focal length, aperture and timing support the association, but this is a patent design associated with the product, not a confirmed factory prescription.
 
-The production version is also open. The earlier HG lenses used seven elements in six groups, while the 1977 MD W.Rokkor took a 55 mm filter, the 1978 revision a 49 mm filter, and the later MD kept 49 mm. No Minolta section drawing was found to separate them. Table III describes a second embodiment with the same f, aperture and field; Table I is used as the first embodiment, and its glass pairs fall closer to catalog types.
+The production version is also open. The earlier HG lenses used seven elements in six groups, while the 1977 MD W.Rokkor took a 55 mm filter, the 1978 revision a 49 mm filter, and the later MD kept 49 mm. The [Minolta XD-11 brochure, p. 33](https://www.minolta.suaudeau.eu/ressources_iconographiques/XD_11.pdf#page=17) shows the five-singlet layout in the 55 mm thread MD W Rokkor-X. It leaves the prescription of the later 49 mm versions open. Table III describes a second embodiment with the same f, aperture and field; Table I is used as the first embodiment, and its glass pairs fall closer to catalog types.
 
 ## Optical Architecture
 

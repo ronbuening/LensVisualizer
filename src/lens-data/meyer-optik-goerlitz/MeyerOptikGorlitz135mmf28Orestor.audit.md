@@ -17,3 +17,13 @@ The live-site follow-up found L1 and L4 still visibly undersized relative to the
 Live localhost review confirms the corrected front/rear rim proportions and source element order. Focus is disabled and there is no zoom. All five elements retain qualified catalog coverage; no additional APD classification is supported. The exact source applicant remains VEB Pentacon Dresden Kamera- und Kinowerke, separate from the lens maker.
 
 Three sampled static states report zero hidden surface trimming. Numerical finite-focus prescriptions remain unavailable.
+
+## 2026-12-31 — Orestor cemented shoulder
+
+The [Orestor history, 135 mm discussion](https://zeissikonveb.de/start/objektive/wechselobjektive-1960er/meyer-optik-goerlitz/orestor.html)
+reports that the factory advertising retained the patent outline even though the production
+cemented group was cut back to save weight and make it easier to mount. This is secondary
+evidence. In the sole DE 1 282 311 B section the last edge of the group is beveled.
+The model already tapers directly from 26.8 mm at the seam to 15.5 mm at the rear cap,
+omitting part of the shoulder. The report gives no cut dimensions for this version. Retain
+the optical openings and keep the comparison open pending measured glass or a shop drawing.

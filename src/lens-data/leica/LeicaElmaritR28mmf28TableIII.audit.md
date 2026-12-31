@@ -256,3 +256,9 @@ Other files. The data header gained two notes (the flat lands of L1 and L3, and 
 Source notes. Claim 3's reprint of r5 as −2.6916 gives f = 1.0254 when traced; the table's +2.6916 gives 1.0000. Claim 2's reprint of Table II (PDF page 5) prints νe 46.83 and 54.58 where Table II prints 46.82 and 54.48; Table III is not affected.
 
 Open. The flat lands of L1 and L3 remain chamfers on the page until the renderer can draw a rim land. L6 is 2.6% and L7 1.8% under their drawn heights for the reasons given in the first pass. The drawing is shared by three tables.
+
+## 2026-12-31 - Production layout check
+
+US 3,740,120 A, Table III, single drawing at infinity. Leitz brochure 1546 (11/70), printed p. 7, code 11 204, shows the high negative shell, thin intervening positive and smaller stepped negative, then the separated thick positive ahead of the iris and four low rear elements. The two concave faces end in flat lands. This resolves the earlier rendering limitation. Use the recorded 26.10 px/mm measurement and extend S2 and S6 to the existing 17.69 and 11.8 mm outer radii. Keep the optical caps at 13.85 and 8.3 mm. The almost touching S12–13 pair is unchanged. The later engineering sheet for a different optical version does not set these dimensions.
+
+[Source](https://www.pacificrimcamera.com/rl/01076/01076.pdf#page=9)

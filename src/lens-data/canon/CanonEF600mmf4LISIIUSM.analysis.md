@@ -53,6 +53,8 @@ The scratch published-radius boundary is 70.985900 mm (f/4.119247), agreeing wit
 exceeds the literal 55.815 mm cap by 0.005155 mm. That rounded-source boundary clip is disclosed, not exempted. Source
 aperture evidence and the runtime's paraxial aperture convention are separate conclusions.
 
+In US 2011/0090576 A1, Numerical Embodiment 3, Fig. 5 (p. 4, infinity, 584.89 mm, centered stabilization), the last doublet before the filter has R25 = −882.223 mm and R27 = −147.669 mm. At a 15 mm semi-diameter their signed sags are −0.128 and −0.764 mm respectively. The [Canon section](https://www.canon.com.cn/product/ef600f4lisii/) shows a convex entrance and a nearly flat exit. Neither focusing nor decentering the stabilizer changes the form of that doublet. Preserve the numerical prescription and keep the production identification provisional.
+
 ## Optical Architecture
 
 Example 3 is a two-unit telephoto system consisting of a strongly positive front unit LF, an aperture stop, and a much

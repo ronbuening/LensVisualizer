@@ -441,3 +441,9 @@ Text sync: header: 257 → 65 zoom positions; analysis: published positions 0/12
 US 5,264,965 A, Embodiment 4, Fig. 14 at wide infinity. [Manufacturer section](https://w5.fuji.com.tw/bigflie/PENTAXPDF/35_lenses.pdf#page=7).
 
 The adjacent FA 28–105 on printed p. 11 is the compact f/3.2–4.5 AL [IF]. Its front group cannot verify the f/4–5.6 power zoom.
+
+## 2026-12-31 - Production reference check
+
+US 5,264,965, Embodiment 4, Tables 7–8, Fig. 14 at wide infinity. The Pentax power zoom instructions name the FA 28–105/4–5.6 and illustrate the barrel. The 13/11 specification is consistent with the original version. Neither establishes the heights of the first four lenses, the long gap to the moving iris or the small intermediate block. Exclude the compact AL [IF] illustration from the comparison.
+
+[Source 1](https://c758710.r10.cf2.rackcdn.com/files/support/manual/273_1314744957-1957656331_manual.pdf#page=19) · [Source 2](https://allphotolenses.com/lenses/item/c_1398.html)

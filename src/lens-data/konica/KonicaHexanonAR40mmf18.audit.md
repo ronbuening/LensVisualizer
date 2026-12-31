@@ -6,3 +6,9 @@
 - Display: manufacturer/HEXANON AR identity retained; explicit diagram labels follow the patent component numbering. Zoom range typography uses an en dash.
 - Verification: surface and image-circle audits passed before editing; final results and shared quality gates are recorded in [the batch record](../../../agent_docs/records/konica-ar-september5-audit.md).
 - Visual check: inspected the patent crop and rasterized paths produced by the production SVG geometry helper. Live browser verification was unavailable (`No browser is available`).
+
+## 2026-12-31 — Production geometry follow-up
+
+JP S54-30821 A Example 1, Fig. 1(A) at infinity. Konica 703-140 lists six elements in five groups. The Lens Legend illustration retains the patent’s figure number and surface labels. It offers no independent production measurement for the tapered inner pair, rear cemented seam or first rim, which already carries a field margin.
+
+[Production reference](https://www.pacificrimcamera.com/rl/02831/02831.pdf)

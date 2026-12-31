@@ -155,3 +155,9 @@ S-TIH6, S-BAH27 and S-TIM22 improve both source-implied F−C and native partial
 ## 2026-12-31 — Production section comparison
 
 [Canon optical section](https://www.canon.com.cn/product/ef400f28lisii/). US 2011/0090576 Numerical Embodiment 2, Fig. 3 at infinity (392.15 mm), centered IS. Canon places the two green fluorites at L12 and L14, the deeply curved meniscus at L15 and a flat filter after the rear cluster. The focus pair sits farther from the stop in the schematic. More importantly the first cemented interface after the stop appears bowed toward the image, opposite to R16 +37.424 mm. Moving L16 cannot reverse that bend. Leave the production correlation open and preserve the table.
+
+## 2026-12-31 — Production geometry follow-up
+
+In US 2011/0090576 A1, Numerical Embodiment 2, Fig. 3 (p. 3, infinity, 392.15 mm, centered stabilization), the first cemented pair behind the stop has a positive internal radius. The p. 10 value R16 = +37.424 mm puts the interface at a 20 mm semi-diameter 5.79 mm farther imageward than its vertex. The Canon section suggests the opposite bend. Moving the focus pair can account for a change in spacing ahead of the stop, but cannot reverse this surface. Preserve the patent sign and keep the production identification provisional.
+
+[Production reference](https://www.canon.com.cn/product/ef400f28lisii/)

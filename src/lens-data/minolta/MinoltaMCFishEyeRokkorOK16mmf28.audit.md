@@ -25,3 +25,9 @@ Patent: US 3,589,798, Embodiment II
   first-order values. A literally empty slot would be 0.56 mm longer at ×16.
 - Minolta counts the built-in filter in its 11 elements / 8 groups; the header keeps that note and now states why the
   plate is left out.
+
+## 2026-12-31 — Production geometry follow-up
+
+US 3,589,798 Embodiment II, Fig. 2 at infinity. Minolta IV-45 shows the MC ROKKOR-OK engraving and a cutaway scaled by its 73 mm barrel width. The oversize beveled front, smaller second shell, cemented pair and plane-backed positive lead to the filter. Two cemented pairs behind the filter widen toward a larger isolated final positive. The front and rear blank radii read about 28 and 15 mm against 27 and 15 mm in the model. The removable G6 explains the eleventh element in the catalog and remains omitted per the recorded patent decision. The schematic supports the ordered layout without fixing clear rim dimensions.
+
+[Production reference](https://www.cameramanuals.org/minolta_pdf/minolta_mc_lenses.pdf#page=3)

@@ -53,3 +53,9 @@ No further SD change: the remaining rim differences do not provide strong eviden
 **Assignees:** reviewed the 64-name corpus inventory and this publication. The four Panasonic publications share Panasonic Intellectual Property Management Co., Ltd.; the two German publications share Ernst Leitz GmbH. Existing canonical names are already consolidated. Historical legal renames and distinct subsidiaries remain separate.
 
 **Verification:** surface/image-circle audits, five-state render diagnostics, local-site wide/tele controls (zooms), disabled focus controls, and the required typecheck/format/lint/test/build gates.
+
+## 2026-12-31 - Production reference check
+
+DE 2 222 892 A1, Example 3, sole drawing on PDF p. 10, infinity. With a 2300 px page the 24.5984 mm vertex span covers about 708 px. The inner curves meet vertical lands about 200 px from the axis. The bevels begin around 240 px. Applied that local 1.2 ratio to the retained clear caps of 7.91 and 8.05 mm on S5 and S6. The lands end at 9.5 and 9.32 mm, the latter bounded by the existing cemented rim. This preserves the short vertical and the bevel without moving either optical limit. The independent 40/2 illustration shows both steps and the opposed doublets. The CL publication identifies the lens but the provenance of that separate section remains open.
+
+[Source 1](https://plaza.rakuten.co.jp/mikhama202/diary/202401130000/) · [Source 2](https://www.pacificrimcamera.com/rl/01665/01665.pdf)

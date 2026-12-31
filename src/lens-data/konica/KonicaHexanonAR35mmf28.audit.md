@@ -20,3 +20,9 @@ The first meniscus has a land on its rear face. The second blank is shorter. The
 Flat lands, listed by surface with inner and outer radii in mm — 2 (10 to 12.6 mm).
 
 The centered, wide-open infinity trace remained at f/2.820. The chief ray reached 100.00% of the format corner before and 100.00% after. The geometry validator passed. Radii, axial gaps, glass and stop position are unchanged.
+
+## 2026-12-31 — Production geometry follow-up
+
+US 4,170,403 Example 1, Fig. 1 at infinity. Five singles including a squared first shoulder, thick second positive and three closely set rear elements. Konica 703-132 is the six-element five-group version and cannot establish the outer diameter of the later front shell.
+
+[Production reference](https://www.pacificrimcamera.com/rl/02831/02831.pdf)

@@ -23,7 +23,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  NOTE ON STOP POSITION:                                           ║
  * ║    Patent does not specify the stop as a separate surface.        ║
  * ║    Placed 14 mm (patent scale) into the D6 air gap between       ║
- * ║    L3 rear and L4 front, estimated from Fig. 2 iris placement.   ║
+ * ║    L3 rear and L4 front, estimated from Fig. 3 iris placement.   ║
  * ║    D6 = 29.3 mm split as 14.0 + 15.3 (patent) → 7.0 + 7.65     ║
  * ║    (production).                                                   ║
  * ║                                                                    ║
@@ -163,7 +163,7 @@ const LENS_DATA = {
     { label: "4", R: 38.23, d: 2.1, sd: 17.4 },
     { label: "5", R: 52.805, d: 2.0, sd: 15.8, medium: 3 },
     { label: "6", R: 15.19, d: 7.0, sd: 13.4 },
-    // STO position inferred from Fig. 2 iris placement; D6 = 29.3 mm (patent)
+    // STO position inferred from Fig. 3 iris placement; D6 = 29.3 mm (patent)
     // split as 14.0 + 15.3, scaled to 7.0 + 7.65 at production.
     { label: "STO", R: "flat", d: 7.65 },
     { label: "7", R: -16.245, d: 1.4, sd: 12.75, medium: 4 }, // capped by S6→S7 cross-gap sag

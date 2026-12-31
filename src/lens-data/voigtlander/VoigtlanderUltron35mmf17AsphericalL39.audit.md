@@ -280,3 +280,22 @@ reports six groups with no modeled movement.
   15.14 mm); the model stays at 15.0 mm.
 - The renderer has no flat annulus, so the front tips of L1, L5 and L8 remain sharper than drawn and the L5
   front rim stands 0.3 mm behind the stop plane where FIG. 1 draws about 1.0 mm.
+
+## 2026-12-31 — Land clearance at infinity
+
+[Cosina, L mount, p. 3](https://www.cosina.co.jp/wp-content/uploads/2024/01/L-wide.pdf#page=3)
+shows the August 1999 version. The thin front negative, taller positive group ahead of
+the stop, shorter cemented pair behind it and final concave asphere agree with Example 1,
+Fig. 1. Flat lands can now be drawn independently of the outer rim.
+
+At the measured 10.53 px/mm, the cap-to-rim ratios from Fig. 1 are 11.2/12.63 = 0.887 ± 0.014
+on surface 9 and 10.35/12.43 = 0.833 ± 0.014 on 14A. The ranges allow one pixel at each
+endpoint, ±(1 + q) divided by rim height in pixels. On 9 the scaled cap gives a 3.19 mm
+cut depth and 11.1655 mm radius. On 14A even a 2.20 mm trial depth clips rays. The validator
+finds a reach of 11.5494 mm. Allowing its 0.05 mm margin, a 2.87 mm depth keeps the curve
+to 11.6147 mm. Retain the 12.6 and 12.4 mm outer radii. Both surfaces of L1 need their full
+13.1 mm radius, so neither can take an inferred cut.
+
+Both cuts pass validation. A separate 41 × 41 probe at 0.5° field intervals across 21 settings
+of the fixed prescription found 577,647 rays in the beams. Neither cut clips one or encroaches
+on its margin. Refined reaches were 10.7379 and 11.5317 mm respectively.

@@ -122,11 +122,12 @@ const LENS_DATA = {
     },
   ],
 
+  // Fig. 1 (480 px page), L2 rear cap/blank about 61/80 px. Limit the land to the existing S3 rim.
   surfaces: [
     { label: "1", R: 378.28, d: 2.9204, sd: 17.1, medium: 1 },
     { label: "2", R: -422.7832, d: 0.098, sd: 16.1 },
     { label: "3", R: 63.112, d: 2.3352, sd: 14.3, medium: 2 },
-    { label: "4", R: 13.9272, d: 19.474, sd: 12.4 },
+    { label: "4", R: 13.9272, d: 19.474, sd: 12.4, rimExtensionSd: 14.3 },
     { label: "5", R: 23.5956, d: 10.7044, sd: 12.0, medium: 3 },
     { label: "6", R: -47.5944, d: 3.92, sd: 10.0 },
     { label: "STO", R: "flat", d: 1.1424 },

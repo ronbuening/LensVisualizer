@@ -43,3 +43,9 @@ Patent: US_4518229_A.pdf; source locators below use one-based PDF pages.
 | 0 / 1 | `focus.conjugates` | Absent | 3000 mm, `image-plane` | PDF p. 14, Table 9, Example 8 row, col. 10; Table 8 at the same page gives infinity d10=3.000 and d15=22.00; offset -0.00790610807519 mm (-0.730741771 depths), other reference -291.202279 depths; `consistent`, reference discriminated. |
 
 State 0/1: reference basis is audit-resolved. The finite gaps D10=14.76 and D15=10.24 mm follow the explicitly printed 11.760 mm movement. The patent gives no explicit distance reference. First-surface initially yields other-reference; image-plane recheck yields consistent. The distance, focus gaps and image plane are retained without adjustment.
+
+## 2026-12-31 — Production geometry follow-up
+
+US 4,518,229 Example 8, Fig. 22 at infinity. The archived AF 300/2.8 cutaway shows three large front lenses, a smaller internal assembly, the final doublet and a flat rear plate. The plate could account for the extra production group. An apparent iris assembly stands immediately ahead of the final doublet, far behind the model’s inferred stop in d6. The patent gives no stop station. Check the mechanism against a service drawing and the pupil across focus before relocating the stop.
+
+[Production reference](https://minolta.eazypix.de/AF/300_2,8_cross.jpg)

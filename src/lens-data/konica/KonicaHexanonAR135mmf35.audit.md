@@ -6,3 +6,9 @@
 - Display: manufacturer/HEXANON AR identity retained; explicit diagram labels follow the patent component numbering. Zoom range typography uses an en dash.
 - Verification: surface and image-circle audits passed before editing; final results and shared quality gates are recorded in [the batch record](../../../agent_docs/records/konica-ar-september5-audit.md).
 - Visual check: inspected the patent crop and rasterized paths produced by the production SVG geometry helper. Live browser verification was unavailable (`No browser is available`).
+
+## 2026-12-31 — Production geometry follow-up
+
+JP S54-55423 A Example 1, Fig. 1 at infinity. Konica automatic 703-192 supports four groups and four elements, a better candidate than the earlier preset lens. The specifications do not establish the isolated third lens’s rear chamfer or the relative heights of the two leading singlets.
+
+[Production reference](https://www.pacificrimcamera.com/rl/02831/02831.pdf)

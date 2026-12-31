@@ -8,3 +8,9 @@
 - Visual check: inspected the patent crop and rasterized paths produced by the production SVG geometry helper. Live browser verification was unavailable (`No browser is available`).
 
 Coverage improves from 4/8 to 8/8: L2/L3 use qualified S-BAL35 curves, L7 uses J-LAK7R, and L4 resolves through the newly sourced PBH23 `785262` catalog row. The two ESLint precision failures were redundant digits in standalone `fl` literals; canonical numeric spelling preserves identical JavaScript values.
+
+## 2026-12-31 — Production geometry follow-up
+
+JP S55-87117 A Example 1, Fig. 1 at infinity. Konica 703-169 lists eight air-spaced elements and 84° coverage. No usable factory section obtained for the beveled second and third shells, broad central fourth singlet or very narrow sixth-to-seventh clearance. Keep current curvature endpoints.
+
+[Production reference](https://www.pacificrimcamera.com/rl/02831/02831.pdf)

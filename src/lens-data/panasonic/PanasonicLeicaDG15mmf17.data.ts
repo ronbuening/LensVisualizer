@@ -175,10 +175,11 @@ const LENS_DATA = {
 
   /* ── Surface prescription ── */
   /* (moved from asph) ── Aspherical coefficients ── */
+  // Fig. 3 (3600 px page), L1 cap/blank ~167/207 px and L6 ~112/140 px. Keep the optical caps.
   surfaces: [
     // ── G1: Front unit (positive) — L1 through L5 ──
     { label: "1", R: -261.1028, d: 1.3211, sd: 9.8, medium: 1 }, // L1 front
-    { label: "2", R: 11.7492, d: 5.5498, sd: 8.3 }, // L1 rear → air
+    { label: "2", R: 11.7492, d: 5.5498, sd: 8.3, rimExtensionSd: 9.8 }, // L1 rear → air
     {
       label: "3A",
       R: -26.3597,
@@ -212,7 +213,7 @@ const LENS_DATA = {
     { label: "STO", R: "flat" }, // 7-blade circular aperture
 
     // ── G2: Focusing unit (positive) — L6+L7+L8 ──
-    { label: "11", R: -9.8596, d: 1.0224, sd: 7.1, medium: 6 }, // L6 front (cemented D2)
+    { label: "11", R: -9.8596, d: 1.0224, sd: 7.1, rimExtensionSd: 7.5, medium: 6 }, // L6 front (cemented D2)
     { label: "12", R: 72.3794, d: 3.368, sd: 7.5, medium: 7 }, // L6→L7 junction — elemId: 7
     {
       label: "13A",

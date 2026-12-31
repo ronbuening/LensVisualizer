@@ -35,3 +35,9 @@ meniscus, and 13.6 mm fails the 64.2° rim-slope limit. The header's front/rear 
 The validator accepts the values, the image-circle floor still reports nothing undersized, and the traced edge now
 reaches the corner (38.4° → 21.65 mm, 100%) with every rim clear. The lens is all-spherical, and the analysis file
 quotes no changed rim.
+
+## 2026-12-31 - Production reference check
+
+US 5,822,132, Embodiment 1, Fig. 1 at infinity. The plano-looking first member stands higher than the deeply hollow second. On the 480 px page the L2 rear arc runs about 61 px from the axis and a flat continues to about 80 px. Preserve the 12.4 mm cap at S4 and carry an opaque land to the existing 14.3 mm S3 height. Keep the large interval to the positive and the small rear pair. The Ricoh soft-lens reference does not independently establish these heights.
+
+[Source](https://www.ricoh-imaging.co.jp/japan/photo-life/archives/lens/001/index.html)

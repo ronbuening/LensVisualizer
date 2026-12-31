@@ -153,14 +153,15 @@ const LENS_DATA = {
   ],
 
   /* ── Surface prescription ── */
+  // DE 2 222 892, sole section (2300 px page, ~240 px to bevel vs ~200 px to cap end). Keep both inner caps and bevels beyond the lands.
   surfaces: [
     { label: "1", R: 23.9976, d: 2.8, sd: 14.2, medium: 1 },
     { label: "2", R: 54.3276, d: 0.03, sd: 13.98 },
     { label: "3", R: 12.9932, d: 3.6996, sd: 11.31, medium: 2 },
     { label: "4", R: 25.7724, d: 1.31, sd: 10.87, medium: 3 },
-    { label: "5", R: 9.1196, d: 4.8096, sd: 7.91 },
+    { label: "5", R: 9.1196, d: 4.8096, sd: 7.91, rimExtensionSd: 9.5 },
     { label: "STO", R: "flat", d: 4.8096 },
-    { label: "6", R: -12.7992, d: 1.41, sd: 8.05, medium: 4 },
+    { label: "6", R: -12.7992, d: 1.41, sd: 8.05, rimExtensionSd: 9.32, medium: 4 },
     { label: "7", R: -26.2424, d: 1.9, sd: 9.32, medium: 5 },
     { label: "8", R: -17.9808, d: 0.03, sd: 9.8 },
     { label: "9", R: -7914.48, d: 3.7996, sd: 10.96, medium: 6 },

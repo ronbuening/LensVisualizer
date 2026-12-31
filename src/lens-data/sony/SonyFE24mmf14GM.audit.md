@@ -58,3 +58,24 @@ The SEL24F14GM section reproduced by Cathay Photo agrees on the deep, shouldered
 [JP WO2019/073744 A1](https://patents.google.com/patent/JPWO2019073744A1/ja), PDF p. 37. At 2400 px page height the 15.76 mm S1–3 vertex interval spans about 110 px. L11 extends 164 px from the axis, but its rear curve ends at about 120 px. Model S1A to 23.5 mm and end S2A at 17.2 mm with the remaining shoulder opaque. The approximately 128 px step at L12–13 gives 18.3 mm on S3–4 and about 18 mm on S5.
 
 L23–24 steps down to about 103 and 99 px. Use 14.7 mm on S14–15 and 14.2 mm on S16. The earlier 0.080 mm rendering trim at the cemented interface disappears at all 21 focus samples. The section establishes the outline. These clear radii remain estimates. The stop still sets f/1.440, the corner chief ray reaches 21.65 mm and the surface and image-circle checks pass.
+
+## 2026-12-31 - Infinity corner contrast
+
+Rechecked Numerical Example 1 against [JP WO2019/073744 A1](https://patents.google.com/patent/JPWO2019073744A1/ja), PDF pp. 14–15 and 37. Tables 1–3 agree on the radii, thicknesses, glass constants, conics and polynomial coefficients, with d10 = 7.87, d22 = 2.91 and 15.51 mm behind the last surface at infinity. Fig. 2 shows both astigmatic traces bending toward the lens near Y = 21.63 mm. The small-fan model places sagittal and tangential edge focus about 0.17 and 0.21 mm ahead of the image plane with either set of rims. The edge diagnostic has a one-sided fan, so these shifts indicate direction and scale only.
+
+Isolated the aperture changes at f/1.44 and 42.37° with the same printed image plane. Pupil transmission is a 128-cell vignetting estimate. The last two columns give photopic diffraction MTF at 30 lp/mm, with sagittal first.
+
+| Openings used | Transmission | S | T |
+| --- | ---: | ---: | ---: |
+| Before the section comparison | 5.58% | 0.222 | 0.182 |
+| Change S14–16 alone | 5.58% | 0.222 | 0.182 |
+| Change S1 alone | 36.15% | 0.033 | 0.053 |
+| Change S1–2 | 45.33% | 0.013 | 0.038 |
+| Change S1–5 | 46.90% | 0.007 | 0.033 |
+| Adopted section | 46.63% | 0.008 | 0.031 |
+
+The old front rim masked much of the oblique bundle. With the adopted rims, the 10 lp/mm pair is 0.086/0.190. At half stop radius the 10 and 30 pairs are 0.645/0.657 and 0.232/0.031. Targeting the patent's 21.63 mm instead of the catalog corner gives 0.006/0.031 at full radius and 30 lp/mm. The near-zero values are comparable to the adaptive sampling tolerance. The same weak corner persists with geometric photopic MTF (0.001/0.027) and reference-wavelength diffraction (0.018/0.085).
+
+Best axial focus at −0.033 mm gives 0.122/0.040 at the edge. Shifting the plane −0.25 mm at fixed field angle gives 0.316/0.231 at 21.51 mm but drops axial 30 lp/mm contrast from 0.498 to 0.032. A separate trial with S23–24 opened to 16.9 mm gives 59.91% transmission and only 0.043/0.048 at the printed plane.
+
+[Sony's SEL24F14GM chart](https://www.sony.co.in/electronics/camera-lenses/sel24f14gm) shows substantially stronger wide-open outer-field response. The section match leaves the manufacturing prescription, exact clear apertures, dispersion and chart focus criteria unresolved. Retain the Fig. 1 outline and the printed gaps. The model's corner MTF should not be used to predict production performance.

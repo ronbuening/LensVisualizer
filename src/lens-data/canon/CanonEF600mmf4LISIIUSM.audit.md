@@ -229,3 +229,9 @@ Both runtime variants preserve θ0.5535636 because sourceX remains authoritative
 ## 2026-12-31 — Production section comparison
 
 [Canon optical section](https://www.canon.com.cn/product/ef600f4lisii/). US 2011/0090576 Numerical Embodiment 3, Fig. 5 at infinity (584.89 mm), centered IS. Both sections place the two fluorite positives second and fourth ahead of the steep meniscus, shorter focus doublet, long space, small IS cluster and flat filter. The final doublet in the Canon drawing has a noticeably convex entrance and nearly flat exit. R25 −882.223 mm is nearly flat at the entrance of the patent pair. Retain the published form and leave the rear profile unresolved.
+
+## 2026-12-31 — Production geometry follow-up
+
+In US 2011/0090576 A1, Numerical Embodiment 3, Fig. 5 (p. 4, infinity, 584.89 mm, centered stabilization), the last doublet before the filter has R25 = −882.223 mm and R27 = −147.669 mm. At a 15 mm semi-diameter their signed sags are −0.128 and −0.764 mm respectively. The Canon section shows a convex entrance and a nearly flat exit. Neither focusing nor decentering the stabilizer changes the form of that doublet. Preserve the numerical prescription and keep the production identification provisional.
+
+[Production reference](https://www.canon.com.cn/product/ef600f4lisii/)

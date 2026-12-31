@@ -69,3 +69,9 @@ so the printed plane is not a best-focus plane.
 
 Follow-ups: the r9/r12 corrections are recorded in the header, analysis and this log but have no `source.errata`
 entries in the data file.
+
+## 2026-12-31 — Production geometry follow-up
+
+JP 1969-025743 B Example 2, shared Fig. 1 at infinity. Minolta IV-51 shows the large front negative with its broad bevel, the thin next positive and a third negative before the long iris space. The small four-piece rear cluster is obscured in part by barrel engraving. The sheet identifies the 55 mm filter MC version without an unambiguous revision marker. Preserve the existing rim estimates pending a v2-specific check.
+
+[Production reference](https://www.cameramanuals.org/minolta_pdf/minolta_mc_lenses.pdf#page=9)

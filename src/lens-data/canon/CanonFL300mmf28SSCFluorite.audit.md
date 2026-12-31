@@ -78,3 +78,9 @@ The analysis now adds that Examples 2 and 3 are each six elements in five groups
 Found correct: name (matches the brochure's "FL 300mm f/2.8 S.S.C. FLUORITE"); `key`; subtitle; `canon-fl` only, because the FD version is a separately marketed successor whose manual describes new glass, and FL lenses fitting FD bodies is body compatibility, not a production variant; `135-full-frame`; focal length 300 / 300; f/2.8; `closeFocusM` 3.5; f/32 minimum aperture; 12 blades; `patentNumber` "US 3,868,174 A" (a corpus form); `patentYear` 1975 (granted 25 February 1975); author "Hideo Yokota" (kept at the owner's request); the analysis header dates (priority 3 August 1972, JP 47-77308; filed 24 July 1973; Appl. No. 382,284). Engine values are unchanged: EFL 299.964 mm, f/2.8, paraxial BFD 71.196 mm, stop radius 21.29 mm, and wide-open transmission 58.3 % at 4.1° (vig.mjs). audit:surface reports no errors, the image-circle check is clear at 4.1°, and the page renders with the new labels in the inspector.
 
 Open: the drop-in filter's thickness and position; whether the FD optics differ from the FL; the brochure says a special Extender 2× attaches to this lens, but there is no FL-mount converter in the corpus, so `acceptsTeleconverters` stays unset; the engine's built half-field reads 8.53°, against the patent's 4.12°.
+
+## 2026-12-31 — Production geometry follow-up
+
+US 3,868,174 Example 1, Fig. 1 at infinity. The Cavina comparison distinguishes the 1974 FL from the 1975 FD by the latter’s extra leading lens. The FL row supports the large positive, negative, positive sequence and very small rear doublet across a long gap. The sections are credited redrawings. Canon lists six elements in five groups, so the proposed filter explanation still needs an original FL section.
+
+[Production reference](https://global.canon/en/c-museum/product/fl116.html) · [Comparison section](https://www.marcocavina.com/articoli_fotografici/Canon_300_Fluorite/00_pag.htm)

@@ -33,3 +33,9 @@ Catalog version: local working tree, 2026-08-07
 
 - Re-measured the supplied site diagram against the isolated patent figure. The rear group differs by approximately 13–20%, below the audit procedure's approximately 25% strong-evidence threshold; leader-line contamination prevents an independent reliable measurement of the central elements.
 - No additional semi-diameter change was justified. Element shapes, D1/D2 boundaries, functional-group labels, and rounded Abbe badges agree with the prescription.
+
+## 2026-12-31 — Production drawing comparison
+
+JP 2000-028919 A, Example 1 Fig. 1 at infinity. Mamiya 7II brochure p. 18, right-hand 210 mm f/8 drawing. A front singlet almost touches the smaller cemented pair, with a long diaphragm space before the isolated weak L4. The flared negative member cemented to L6 and the taller final meniscus agree. The brochure puts L7 at about 1.26 times L1 height, compared with 1.58 in the model and about 1.3 in Fig. 1. The rear rim ordering agrees, but neither drawing specifies the optical opening. Retain the existing conservative clearances pending stronger dimensional evidence.
+
+[Section 1](https://ianbfoto.com/downloads/Brochures/Mamiya_7II_Brochure_English.pdf#page=18)

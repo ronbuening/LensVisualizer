@@ -25,3 +25,15 @@ US 2,646,721 A, PDF p. 2, optical section in `patents/US2646721.pdf`. The axial 
 The pre-stop clearances from the earlier silhouette pass clipped the axial beam. The new radii follow the beam floor. Increasing the rear cemented pair to 11.6 mm would give negative edge thickness.
 
 The centered, wide-open infinity trace changed from f/1.952 to f/1.501. The chief ray reached 100.00% of the format corner before and 100.00% after. The geometry validator passed. Radii, axial gaps, glass and stop position are unchanged.
+
+## 2026-12-31 — Prominent production section
+
+Voigtländer identifies the [50 mm f/1.5 Nokton for the Prominent](https://www.pacificrimcamera.com/rl/00960/00960.pdf#page=12).
+The [right-hand section](https://www.pacificrimcamera.com/rl/00960/00960.pdf#page=3) agrees with
+US 2,646,721, Fig. 2 at infinity. A thin front shell is cemented to the large second lens.
+The next two singlets step down toward the diaphragm, with a deep hollow facing it. A second
+cemented pair and a slightly taller last positive follow. The
+[seven-element specification](https://www.pacificrimcamera.com/rl/00599/00599.pdf#page=5) and
+[engraved 1:1.5/50 cutaway](https://www.pacificrimcamera.com/rl/00599/00599.pdf#page=7)
+identify the original version. The stepped front outline agrees in form, but neither drawing
+dimensions the bevels or justifies changing the clear radii established by the axial trace.

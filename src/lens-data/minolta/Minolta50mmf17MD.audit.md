@@ -196,3 +196,9 @@ The renderer's land is vertical, so the chamfers on L3 and L4 stay square corner
 
 - `catalog.fNumber.marketing: 1.7` from the product name, so the wide-open readout names the marked f/1.7 beside
   the design f/1.73. No optical value changed.
+
+## 2026-12-31 — Production geometry follow-up
+
+JP S60-111215 A, unnumbered taking-lens example on p. 4, Fig. 2 at infinity with no converter. Minolta’s XD-11 brochure, p. 34, shows three separated front elements and the cemented rear pair before the small positive. This is the 55 mm thread Rokkor-X, so it cannot establish the S6 and S7 lands on the later 49 mm New MD.
+
+[Production reference](https://www.minolta.suaudeau.eu/ressources_iconographiques/XD_11.pdf#page=18)

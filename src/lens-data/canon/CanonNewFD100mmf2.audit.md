@@ -18,3 +18,9 @@ JP S53-133028 A, PDF p. 3, Fig. 1, rotated in `patents/JPA 1978133028-000000.pdf
 The cemented pair shares a taller interface. The bevel of the isolated negative is represented by a taper.
 
 The centered, wide-open infinity trace remained at f/2.000. The chief ray reached 100.00% of the format corner before and 100.00% after. The geometry validator passed. Radii, axial gaps, glass and stop position are unchanged.
+
+## 2026-12-31 — Production geometry follow-up
+
+JP S53-133028 A, sole example, Fig. 1 at infinity. The MIR page explicitly couples its blue section to the New FD 100 mm f/2. It shows the large first positive, stepped rear edge of the thick doublet, beveled free negative before the stop, and smaller square-ended rear pair. Those shapes support the inferred tapers. The archive credits Canon Marketing for support without attributing this specific section to a factory publication.
+
+[Production reference](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/100mmf2optic.jpg) · [Comparison section](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/100mm.htm)
