@@ -88,3 +88,13 @@ CN 211955963/211955966 U first-surface).
 | `focus.conjugates` | 630 mm, `image-plane` | removed | LENS_DATA_SPEC § Finite conjugates: neither reading is identified; queued in `finite-conjugate-backfill.md` |
 
 The re-solved rows and `closeFocusM` 0.63 m are unchanged.
+
+## 2026-12-31 — Aperture and production evidence
+
+CN211955965U Example 1 Fig. 1, infinity. Retailer illustration shows paired broad shells, stop-facing hollow, L21/22 doublet, slim positive L23 and separated L41/42. The illustration covers multiple mounts. Retain the Sony E comparison pending a manufacturer section identifying the variant. Paragraph 0084 gives f/1.4 for the aberration plot.
+
+CN 211955965 U, paragraph 0084, p. 9. Use the f/1.4 of the aberration plot with the printed indices. The former f/1.412095 relied on an inferred higher-precision glass. Surface 3 clips the axial beam slightly. No new evidence supports a larger rim.
+
+At infinity the traced f-number changed from 1.4121 to 1.4135. The transmitted axial pupil fraction is approximately 0.981 at full opening. At full and half stop radius the largest absolute change in the converged photopic diffraction MTF samples at 10 and 30 lp/mm was 0.0099. The largest sampled relative illumination change was 0.0170. Surface validation and the image-circle check pass. No hidden trim appeared across the sampled states.
+
+[viltrox.com](https://viltrox.com/pages/af56-1-4e) · [tincheungonline.com.hk](https://www.tincheungonline.com.hk/products/viltrox-af-56mm-f1-4)

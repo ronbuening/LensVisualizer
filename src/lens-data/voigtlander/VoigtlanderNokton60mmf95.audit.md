@@ -368,3 +368,9 @@ State 0/1: paraxial image-minus-authored-plane residual +0.011641795617 mm (+9.7
 State 0/2: paraxial image-minus-authored-plane residual +0.011668885237 mm (+8.243476806 diffraction depths); alternate image-plane reference +4368.705896141 depths. Verdict: `consistent`; reference discriminated.
 
 Only the conjugate declaration is added; the published flags and all prescription geometry are retained.
+
+## 2026-12-31 — Production section
+
+JP 2021-076740 A Example 2 Fig. 5, infinity. Cosina MFT launch section reproduced by Web Cameraman shows the shallow negative, highlighted biconvex, two narrowing menisci, flat seam then deep hollow facing the smaller highlighted doublet. Next pair has a strongly curved seam and the final thin shell steps down again. Layout agrees. Squared schematic lips do not measure S11 or establish close-focus motion.
+
+[cosina.co.jp](https://www.cosina.co.jp/voigtlander/en/micro-four-thirds/nokton-60mm-f0-95/) · [cameraman.motormagazine.co.jp](https://cameraman.motormagazine.co.jp/_ct/17342234)

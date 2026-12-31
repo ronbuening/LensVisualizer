@@ -18,3 +18,15 @@ Fig. 3 (PDF page 6) draws one unlabelled spherical-aberration curve per station,
 - The gap after S14 is the printed d14 (4.20 / 11.57 / 21.55 mm) less a constant 2.23 mm.
 - The gap after S23 is the file's calculated image distance, not a transcribed row.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Aperture and production evidence
+
+JP H01-193709 A Example 1 Fig. 2 at 28.8 mm infinity. Minolta 9222-9002-06 pp. 7 and 11 specifies f/22 wide and f/28 tele plus separate 0.25 m macro mode. The 0.8 m ordinary minimum is not a macro station. No sectional evidence for the tall front group or short stop-adjacent doublet. Preserve design maxima and reconstructed normal focus.
+
+JP H01-193709 A, Example 1, p. 3. The stop position remains fixed relative to its group. Use f/3.6, f/4 and f/4.63 at the three published stations. An average inferred radius had displaced the first two values.
+
+Change the smallest selectable aperture from f/22 to f/22–28. Only the two endpoints are published. The intermediate limit follows the standard zoom interpolation.
+
+At infinity the traced f-numbers changed from 3.6370, 3.9665, 4.6295 to 3.6000, 4.0000, 4.6300. The stop limits the axial beam. At full and half stop radius the largest absolute change in the converged photopic diffraction MTF samples at 10 and 30 lp/mm was 0.0104. The largest sampled relative illumination change was 0.0073. Surface validation and the image-circle check pass. No hidden trim appeared across the sampled states.
+
+[Minolta MD Zoom Lenses 9222-9002-06, PDF p. 7](https://www.massimoscottinelweb.com/Immagini%20ridotte%20per%20SITO%20web/Minolta%20pubblicit%C3%A0%20e%20cataloghi%20d%27epoca/Libretti%20di%20Istruzione/Minolta%20MD%20Zoom%20Lenses%20Instruction%20Manual%20E-G-F-S%209222-9002-06%20N002-B1.pdf#page=7) · [Minolta MD Zoom Lenses 9222-9002-06, PDF p. 11](https://www.massimoscottinelweb.com/Immagini%20ridotte%20per%20SITO%20web/Minolta%20pubblicit%C3%A0%20e%20cataloghi%20d%27epoca/Libretti%20di%20Istruzione/Minolta%20MD%20Zoom%20Lenses%20Instruction%20Manual%20E-G-F-S%209222-9002-06%20N002-B1.pdf#page=11) · [Minolta lens catalog 532822, PDF p. 16](https://www.massimoscottinelweb.com/Immagini%20ridotte%20per%20SITO%20web/Minolta%20Cataloghi%20e%20Pieghevoli%20in%20pdf/Minolta%20Obiettivi%20-%20532822%20-%201.84.pdf#page=16)

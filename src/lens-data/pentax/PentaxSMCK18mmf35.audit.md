@@ -141,3 +141,9 @@ Open: the off-axis fan and its legend disagree (24.3° against 30.6°) on this l
 US 3,841,736, Table III, Fig. 3 at infinity. The lower section on printed p. 9 confirms the large diverging shell, tall second positive and much smaller following train of the 18/3.5. A narrow filter position and the proportions of the rear cemented block differ from the numerical example. The production filter wheel cannot supply the missing material, thickness or axial coordinate for a traced plate. Keep the documented family attribution open.
 
 [Source](https://allphotolenses.com/public/files/pdfs/115628ebbd0fc71e9ac76c52cfd565c0.pdf#page=10)
+
+## 2026-12-31 — Production evidence
+
+US3841736 Table III Fig. 3 infinity. Asahi 1976–77 printed p. 9 again shows the giant entrance shell, substantial second element and smaller inward-curved units. A thin plate appears in the train and the text separately lists four built-in filters and provision for rear gelatin. No optical constants or exact plate spacing to resolve the existing difference.
+
+[hirokun.jp, PDF p. 1](https://hirokun.jp/pentax_lens_accessory_catalog_1976-77.pdf#page=1)

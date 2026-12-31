@@ -35,3 +35,9 @@ Patent: US 7,075,731 B1, Example 1, Figure 1
 - The zoom gaps after S6, S16 and S25 match the print at every station.
 - The gap after S35A is the file's calculated image distance, not a transcribed row.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Production evidence
+
+US 7075731, sole example, Fig. 1 at wide infinity. The 2019 A09 section repeats the tall blue front block, descending G2, separate yellow relay and stepped rear unit seen in the earlier brochure. Neither reproduction separates the thin terminal layer and adjacent air spaces sufficiently to resolve the previous question.
+
+[Tamron 2019 catalog, PDF p. 11](https://cvp.com/pdf/tamron-all-lenses-2019-8-e.pdf#page=11)

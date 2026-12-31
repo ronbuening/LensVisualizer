@@ -112,3 +112,9 @@ The 2026-10-30 review directly inspected local `US4057330.pdf`: shared Figure 1 
 All five source nd/νd pairs are exact and retained, with five available S-BSM16 (twice), SF56A, FD3 and E-FD10 curves explicitly qualified as spectral proxies. The source supplies no C/F/g indices or partial dispersion. Its g-line aberration discussion and nd/νd inequalities do not establish APD or a production glass identity; no catalog spectral indices are copied into source data. The inferred stop, ×1.35 scale and calculated focus travel remain unchanged. Current f/2.8 runtime iris is 13.328008 mm, superseding the older 13.52 mm scratch estimate.
 
 Surface/circle checks pass and the infinity format corner reaches at least 99%; the axial aperture is iris-limited at f/2.800000. Nine actual SVG states have five finite, untrimmed paths. At calculated close D0=1156.0018 mm the full iris passes 25/25 aimed axial samples. Source/catalog checks and shared glass suites pass (94 tests).
+
+## 2026-12-31 — Production section
+
+US 4057330 Example 2, shared Fig. 1 at infinity. The AI drawing (No.770001, 52 mm, f/32) shows two individually stepped front menisci, cemented L3/L4 with convex internal seam returning into a cut negative, then a large gap and shallow isolated positive. Overall first-to-last vertex distance is 66.8 mm vs 66.799 modeled. The L2 rear land is less pronounced in the production sketch. No iris plane is drawn. Do not resize rims or alter the inferred stop. The earlier Q Auto has four singles.
+
+[Nikon AI drawing, PDF p. 1](https://www.mir.com.my/rb/photography/companies/nikon/nikkoresources/late70nikkor/telephoto/135mmf28.pdf#page=1) · [cameramanuals.org, PDF p. 24](https://cameramanuals.org/lenses/nikon_nikkor_manual_lenses.pdf#page=24)

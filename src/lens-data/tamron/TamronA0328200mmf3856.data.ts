@@ -53,7 +53,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  -1.73954e-12, the only reading of those characters that follows Figs. 2-4.          ║
  * ║                                                                                      ║
  * ║  Semi-diameters are not published. Values below are modeled from the patent ray      ║
- * ║  envelopes, the fixed stop inferred from the three published f-numbers, Fig. 1       ║
+ * ║  envelopes, the iris derived at each of the three design apertures and Fig. 1       ║
  * ║  relative element sizes, condition (9)'s compact-front constraint, and the           ║
  * ║  current edge/slope/conic/cross-gap geometry limits. The compact front group         ║
  * ║  intentionally permits field-dependent vignetting as described by the patent.        ║
@@ -481,11 +481,10 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 29.07, nominalFNumber: 3.696023631890291, published: true, label: "Wide" },
-      { focalLengthMm: 74.76, nominalFNumber: 5.021169537267115, published: true },
-      { focalLengthMm: 193, nominalFNumber: 5.820482752595908, published: true, label: "Tele" },
+      { focalLengthMm: 29.07, nominalFNumber: 3.69, published: true, label: "Wide" },
+      { focalLengthMm: 74.76, nominalFNumber: 5.03, published: true },
+      { focalLengthMm: 193, nominalFNumber: 5.82, published: true, label: "Tele" },
     ],
-    apertureModel: "fixed-iris",
     step: 0.004,
   },
   sensorStack: {
@@ -535,7 +534,7 @@ const LENS_DATA = {
     },
   },
 
-  aperture: { fStops: [3.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { fStops: [3.69, 3.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "6" },

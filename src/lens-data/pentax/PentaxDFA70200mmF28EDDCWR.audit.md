@@ -14,3 +14,9 @@ Patent: US 2016/0103303 A1, Numerical Embodiment 1
 US 20160103303A1 Numerical Embodiment 1 Fig. 1, wide infinity. The features to check are the G3 triplet, thin meniscus ahead of S in G4 and isolated L54. Existing 19 elements in 15 physical groups vs production 19/16 discrepancy stands. Manual p. 2 cannot identify a cement seam to split.
 
 [upload.cyfrowe.pl p. 2](<https://upload.cyfrowe.pl/cyfrowe/pdf/DFA70200-EN_1515743903.pdf#page=2>)
+
+## 2026-12-31 — Production evidence
+
+US20160103303 A1 Numerical Embodiment 1 Fig. 1 wide infinity. The D FA★ section supports the large collector, tightly nested smaller G2, blue G3, separate thin G4 and isolated positive L54 behind the stop. It cannot isolate an extra air gap to reconcile the existing 19/15 patent and 19/16 production counts. Retain the numerical contacts.
+
+[Ricoh lens catalog, PDF p. 3](https://www.ricoh-imaging.co.jp/english/support/pdf/pentax_acc.pdf#page=3)

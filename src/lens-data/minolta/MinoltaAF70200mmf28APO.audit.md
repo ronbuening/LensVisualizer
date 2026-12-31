@@ -70,3 +70,9 @@ Patent: JP 2004-109559 A, Example 1
 - The zoom gaps after S9, S18 and S23 match the print at every station.
 - The gap after S35 is the file's calculated image distance, not a transcribed row.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Production evidence
+
+JP 2004-109559 A Example 1 Fig. 1, wide infinity. The factory Dynax System table specifies 19/16 for the 70–200 SSM. The model deliberately has 19 elements in 15 air-spaced clusters. No basis for splitting one of the interfaces or adjusting the small L11–L15 rims to force the count. Retain the patent and flag production group discrepancy.
+
+[Konica Minolta Dynax System, PDF p. 13](https://kurtmunger.com/sitebuildercontent/sitebuilderfiles/dynaxsystem.pdf#page=13) · [mhohner.de](https://www.mhohner.de/sony-minolta/onelens/af70-200f28gssm)

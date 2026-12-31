@@ -86,3 +86,9 @@ The Ricoh section is for the HD PLM AW redesign. Its rear pack and internal air 
 US 7,301,711, Numerical Example 6, Fig. 21 at wide infinity. Ricoh specifies 15 elements in 12 groups for the smc SDM version. Count the modeled hybrid layer and its glass substrate together. The HD PLM drawing has a different arrangement behind the large central gap. It cannot establish the SDM rear diameters, internal contacts or front shoulders. Keep the SDM comparison open.
 
 [Source 1](https://www.ricoh-imaging.co.jp/english/products/lens/k/standard/smcpentax-das16-50/) · [Source 2](https://www.ricoh-imaging.co.jp/english/products/star_lens/special/sp_da16-50/)
+
+## 2026-12-31 — Production section
+
+US7301711 B2 Numerical Example 6 Fig. 21 wide infinity. The original smc 16–50 SDM shows tall front curves, smaller tight G2, iris space, isolated ED-led G3 and enlarged second ED-led rear block. Count the aspheric resin layer and substrate as one physical element. Neither PLM geometry nor close-focus travel inferred. This settles the variant question for the original smc layout.
+
+[Ricoh lens catalog, PDF p. 6](https://www.ricoh-imaging.co.jp/english/support/pdf/pentax_acc.pdf#page=6)

@@ -32,3 +32,11 @@ Patent: US 5,243,468, Fifth Embodiment
 - The Abbe numbers agree either way; the partial dispersion differs (P_g,F 0.5887 for SF12, 0.5939 for S-TIM22).
 - Axial colour at the paraxial focus, g from d: −0.045 → −0.049 mm; C and F move by 0.001 mm.
 - The patent has lens sections only and no aberration plots, so there is no figure to check the curve against. The label is a catalog equivalent; the production supplier stays unspecified.
+
+## 2026-12-31 — Aperture and production evidence
+
+US 5243468 Embodiment 5 Fig. 2 infinity. Nikon 35Ti instructions p.44 show f/22 at the far end of the aperture display in A mode. The Baltimore Camera Club description independently gives the same diaphragm limit. This establishes a production control, not either cemented pair or front air gap.
+
+Change the smallest selectable aperture from f/16 to f/22. Wide-open tracing and the stop radius are unchanged.
+
+[Nikon 35Ti instructions, PDF p. 44](https://www.cameramanuals.org/nikon_pdf/nikon_35_ti.pdf#page=44) · [photos.imageevent.com, PDF p. 4](https://photos.imageevent.com/baltimorecc/focalpoint2016/BCC_Focal_Point_March_2016-final.pdf#page=4)

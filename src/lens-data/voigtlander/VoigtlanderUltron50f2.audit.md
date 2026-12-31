@@ -33,3 +33,9 @@ foci move by 0.001 mm or less. That is 0.01 % of the focal length, so it was not
 ## 2026-12-31 — Axial aperture and section review
 
 [US 2,627,204](https://patents.google.com/patent/US2627204A/en), Example II, Fig. 3 on PDF p. 2. The rear cemented junction reaches about 90 pixels from the axis over a 306 px vertex span of 31.879 mm, approximately 9.4 mm with about 0.3 mm uncertainty from the stroke and registration. The inferred S8 radius rises from 9.0 to 9.5 mm to clear the f/2 axial ray at the authored precision. The adjoining face heights, air spaces and stop stay fixed. The aperture census changes from f/2.07 to f/2.00. The sampled field-edge transmitted fraction remains 17.7% at 23.73°.
+
+## 2026-12-31 — Production section
+
+US 2627204 Example II Fig. 3, infinity. Voigtländer p. 3 middle drawing marked Ultron 1:2, 50 mm Prominent listing p. 12, same focal length for Vitessa p. 11. Two tapering front menisci, a separate hollow singlet and a cemented pair with opposed bevels across the iris, curved rear join and a final separate positive. Layout agrees. The Vitessa article redraw supports the form but neither source measures the S8 junction.
+
+[Voigtländer catalog, PDF p. 3](https://www.pacificrimcamera.com/rl/00960/00960.pdf#page=3) · [Voigtländer catalog, PDF p. 12](https://www.pacificrimcamera.com/rl/00960/00960.pdf#page=12) · [oldlens.com](https://www.oldlens.com/ultron%20vitessa%2050mmf2.html)

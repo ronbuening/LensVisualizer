@@ -79,3 +79,9 @@ Movement: keyframe 0 is infinity (back focus 37.71 mm) and the last is the deriv
 Aberration plots: Fig. 2 prints d-line curves only, so no colour check is possible. Distortion at 23° is −2.67% against about −2.6% read from Fig. 2. The sagittal field matches Fig. 2 at 15°, 20° and 23° (model −0.08, −0.01 and +0.14 mm against about −0.07, +0.01 and +0.16 mm at f = 50). The meridional field runs 0.06–0.11 mm more inward than plotted (−0.08, −0.17 and −0.30 mm against about −0.01, −0.06 and −0.24 mm). Moving the iris across the clear part of the gap changes it by 0.01 mm at most, so the difference does not come from the inferred stop position.
 
 Open: L1, L7 and L8 stay 13–16% above the heights read here, for corner light, as the earlier pass's open line records; trimming only L7 and L8, to 16.0 mm, would already raise the worst loss to 2.1 points.
+
+## 2026-12-31 — Production evidence
+
+JPS40-028384 B Example 1 Fig. 1 infinity. Asahi Product 358 service drawing shows three individually retained front glasses, the iris, L04–06 between ring 7 and spacer 6, then separate rear glasses L07 and L08. Parts list p. 7 specifically groups L04–06 in 0L04. This establishes the triplet revision but the oblique exploded view cannot verify the two cement curves or L5 edge.
+
+[cameramanuals.org, PDF p. 3](https://cameramanuals.org/lenses/pentax_super_takumar_50mm_f1-4.pdf#page=3) · [cameramanuals.org, PDF p. 4](https://cameramanuals.org/lenses/pentax_super_takumar_50mm_f1-4.pdf#page=4) · [cameramanuals.org, PDF p. 7](https://cameramanuals.org/lenses/pentax_super_takumar_50mm_f1-4.pdf#page=7)
