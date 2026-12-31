@@ -43,6 +43,7 @@ npm run reports:diff               # The last preview against the committed agen
 npm run refresh:reports            # Post-merge refresh on main (CI only): rewrite agent_docs/generated/ and the README count
 npm run patents:inventory          # Record local patents/ PDF filenames in reports/data/patent-inventory.txt; -- --prune
 npm run generate:sa-figure-svgs     # Regenerate static spherical-aberration article figures from their components
+npm run generate:do-figure-svgs     # Regenerate static diffractive-optics article figures from their components
 npm run generate:holiday-branding   # Recolor the base marks into public/branding/holiday/
 npm run audit:aperture              # traced vs stated f-number per lens and zoom station, and what limits it
 npm run audit:catalog-pgf           # glass catalog PgF fields that disagree with the entry's own curve
