@@ -212,3 +212,19 @@ Add the rear shoulder of L4 and the front shoulder of L7. Both changes preserve 
 Flat lands, listed by surface with inner and outer radii in mm — 7 (5.84 to 7.76 mm), 12 (8.33 to 9.58 mm).
 
 The centered, wide-open infinity trace remained at f/3.560. The chief ray reached 100.00% of the format corner before and 100.00% after. The geometry validator passed. Radii, axial gaps, glass and stop position are unchanged.
+
+## 2026-12-31 — Native figure and manufacturer comparison
+
+[Cosina VM catalog, pp. 12–13](https://www.cosina.co.jp/wp-content/uploads/catalog/v-catalog.pdf#page=7) and JP 2025-108279 A, Fig. 1 agree on group order and the main shoulders. The catalog reproduces the section at small scale. Measurements use the patent raster, rotated clockwise. All depths are inferred. The endpoint allowance is (1 + ratio) divided by the rim height in pixels.
+
+The first and last negative menisci have short flat lands at their concave edges. The first cemented pair has a deeper shoulder at S7. The second and fifth groups retain their full cylindrical edges. S12 has a short land on a convex face, so its drawn extension remains. The axial vertex span of about 755 native pixels over 36.59 mm gives 20.6 px/mm.
+
+| Surface | Cap / rim in native pixels | Ratio with one-pixel endpoint allowance | Depth in mm | Cut radius in mm | Maximum beam radius in mm |
+| --- | --- | --- | --- | --- | --- |
+| 2 | 190 / 205 | 0.927 ± 0.010 | 3.33 | 9.854 | 9.709 |
+| 7 | 112 / 149 | 0.752 ± 0.012 | 1.59 | 5.915 | 5.847 |
+| 14 | 199 / 213 | 0.934 ± 0.009 | 2.43 | 9.919 | 9.830 |
+
+The cut on S7 moves slightly outward for beam clearance. The cap on S14 is the closest of the two outer caps to its uncut beam.
+
+The full-aperture check removes all inferred cuts together. Each final radius exceeds the largest uncut beam by at least the required 0.05 mm or 0.3% of radius, whichever is larger. Optical radii, spacing, glass and iris remain unchanged.

@@ -303,3 +303,17 @@ The centered, wide-open infinity trace remained at f/1.553. The chief ray reache
 
 
 The concave shoulder at S8 is represented by a depth cut. The figure's approximate cap-to-blank ratio is 15.2/17.4 = 0.874 ± 0.009 for one native pixel at each endpoint (about 12.4 px/mm from the axial fit). At 7.88 mm depth the cap ends at 15.202 mm. The uncut beam reaches 13.590 mm with 0.050 mm clearance required. The depth is inferred. The wide-open f-number and corner reach are unchanged to four decimal places.
+
+## 2026-12-31 — Native figure and manufacturer comparison
+
+[Cosina VM catalog, pp. 12–13](https://www.cosina.co.jp/wp-content/uploads/catalog/v-catalog.pdf#page=7) and JP 2020-122918 A, Fig. 5 agree on group order and the main shoulders. The catalog reproduces the section at small scale. Measurements use the patent raster, rotated clockwise. All depths are inferred. The endpoint allowance is (1 + ratio) divided by the rim height in pixels.
+
+The leading menisci have level rims. The third element ends in a short land at S6. The longest flat faces the stop at S8. The rear doublet starts with a smaller flat at S10, and its outer radius is close to that of the final asphere. The axial vertex span of about 682 native pixels over 54.68 mm gives 12.5 px/mm. The measurements below supersede the earlier S8 estimate based on the fitted radii.
+
+| Surface | Cap / rim in native pixels | Ratio with one-pixel endpoint allowance | Depth in mm | Cut radius in mm | Maximum beam radius in mm |
+| --- | --- | --- | --- | --- | --- |
+| 6 | 235 / 270 | 0.870 ± 0.007 | 3.29 | 18.891 | 18.764 |
+| 8 | 174 / 229 | 0.760 ± 0.008 | 6.30 | 13.954 | 13.743 |
+| 10 | 167 / 187 | 0.893 ± 0.010 | 3.00 | 13.432 | 13.313 |
+
+The full-aperture check removes all inferred cuts together. Each final radius exceeds the largest uncut beam by at least the required 0.05 mm or 0.3% of radius, whichever is larger. Optical radii, spacing, glass and iris remain unchanged.

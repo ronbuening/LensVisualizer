@@ -160,33 +160,33 @@ const LENS_DATA = {
 
   /* ── Surface prescription: JP 2020-122918 A, Example 3 ── */
   /* (moved from asph) Patent equation uses the standard conic constant K; K = 0 is a spherical base conic. */
-  // Inferred rims from JP 2020-122918 A, PDF p. 15, Fig. 5, rotated (2.302 px/mm at 870 px long side).
-  // Flat lands from cap to blank radius on 8 (15.2 to 17.4 mm), 10 (13.2 to 13.5 mm).
+  // Native figure and Cosina VM catalog, pp. 12–13. JP 2020-122918 A, Fig. 5.
+  // S6 and both stop-facing caps (S8, S10) terminate in cut lands.
   surfaces: [
     { label: "1", R: 72.787, d: 4.68, sd: 25.5, medium: 1 },
-    { label: "2", R: 196.707, d: 0.3, sd: 24.8 },
+    { label: "2", R: 196.707, d: 0.3, sd: 25.5 },
     { label: "3", R: 41.103, d: 6.79, sd: 24.2, medium: 2 },
-    { label: "4", R: 77.924, d: 0.3, sd: 22.2 },
-    { label: "5", R: 28.177, d: 8.82, sd: 22.0, medium: 3 },
-    { label: "6", R: 55.879, d: 1.87, sd: 18.2 },
-    { label: "7", R: 64.799, d: 4.5, sd: 17.4, medium: 4 },
-    { label: "8", R: 18.603, d: 8.24, sd: 17.4, rimCutDepthMm: 7.88 },
+    { label: "4", R: 77.924, d: 0.3, sd: 24.2 },
+    { label: "5", R: 28.177, d: 8.82, sd: 21.6, medium: 3 },
+    { label: "6", R: 55.879, d: 1.87, sd: 21.6, rimCutDepthMm: 3.29 },
+    { label: "7", R: 64.799, d: 4.5, sd: 18.3, medium: 4 },
+    { label: "8", R: 18.603, d: 8.24, sd: 18.3, rimCutDepthMm: 6.3 },
     { label: "STO", R: "flat", d: 5.3 },
-    { label: "10", R: -31.569, d: 1.97, sd: 13.2, rimExtensionSd: 13.5, medium: 5 },
-    { label: "11", R: 30.427, d: 8.01, sd: 13.5, medium: 6 },
-    { label: "12", R: -54.286, d: 0.48, sd: 14.0 },
+    { label: "10", R: -31.569, d: 1.97, sd: 15, rimCutDepthMm: 3, medium: 5 },
+    { label: "11", R: 30.427, d: 8.01, sd: 15, medium: 6 },
+    { label: "12", R: -54.286, d: 0.48, sd: 15 },
     {
       label: "13A",
       R: 356.22,
       d: 3.42,
-      sd: 13.8,
+      sd: 14.7,
       medium: 7,
       asphere: { K: 0, A4: 1.22362e-6, A6: -4.66525e-8, A8: 3.7835e-10, A10: -7.05913e-13, A12: 0, A14: 0 },
     },
     {
       label: "14A",
       R: -83.563,
-      sd: 13.2,
+      sd: 14.7,
       asphere: { K: 0, A4: 5.36088e-6, A6: -4.41481e-8, A8: 4.15234e-10, A10: -8.17896e-13, A12: 0, A14: 0 },
     },
   ],

@@ -25,3 +25,11 @@ Patent: US 7,106,520 B2, Embodiment 8
 - Normalized the display name from the duplicated `PENTAX SMC PENTAX-DA` form to `PENTAX SMC DA`.
 - Confirmed coefficient-backed catalog dispersion for 12 of 14 materials. L13 remains explicitly unmatched and the
   L41 hybrid layer remains resin; neither has a defensible public glass-catalog coefficient assignment.
+
+## 2026-12-31 — Manufacturer and patent sections
+
+[Pentax DA 16–45 brochure, p. 2](https://w5.fuji.com.tw/pdf/dazoom16-45.pdf#page=2) shows the telephoto grouping and a high first blank with a flat inside shoulder. US 7,106,520 B2, Figs. 29 and 31, confirms the shoulder at both ends. The paired sections also show the lower third group and the step back up at the last group. The drawing does not specify machined dimensions.
+
+G1 spans approximately 303 native pixels over 26.34 mm, or 11.5 px/mm, in Fig. 29. S2 reaches the flat at about 176/227 = 0.775 ± 0.008 of the rim using a one-pixel allowance at each endpoint. The initial cut would clip a valid beam at wide angle and focus fraction 0.45. At 8.69 mm depth the cap reaches 15.599 mm, clearing the maximum uncut reach of 15.474 mm and leaving a land to 19.8 mm. Other rims follow the group heights. The hybrid layer follows its substrate.
+
+All authored zoom stations pass the axial aperture check and reach the format corner at infinity. Glass, curvature, spacing and iris are unchanged.

@@ -20,7 +20,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * SEMI-DIAMETERS: checked against the patent's Fig. 1(a) section, which is drawn to scale (0.0882 mm/px at
  * 600 dpi; its stop opening reads 14.7 mm). L3+L4 (5: 12.9, 6/7: 14.4, 8: 14.8) and L9 (18: 15.0, 19: 16.7)
  * are estimated from that figure, where the concave front faces of L3 and L9 end at flat mounting annuli,
- * and floor-checked by exact real-ray trace at infinity and 0.45 m. The other rims are the ray-envelope
+ * and floor-checked by exact real-ray trace at infinity and 0.45 m. S4, S5, S15A and S18 have flat lands per Fig. 1(a) and Leica.
+ * The remaining rims are the ray-envelope
  * estimates, 0–7 % above the drawing, and are retained.
  * The engine derives the modeled iris radius of 14.525024382 mm by tracing the real axial ray from EFL/(2 Fno),
  * not by a paraxial stop-radius solve.
@@ -204,8 +205,8 @@ const LENS_DATA = {
     { label: "1", R: 38.4274, d: 5.523, sd: 21, medium: 1 },
     { label: "2", R: 94.1939, d: 0.3, sd: 21 },
     { label: "3", R: 43.2106, d: 1.2, sd: 18, medium: 2 },
-    { label: "4", R: 18.2117, d: 15.5101, sd: 15.5 },
-    { label: "5", R: -25.8213, d: 1.2, sd: 12.9, medium: 3 },
+    { label: "4", R: 18.2117, d: 15.5101, sd: 15.5, rimExtensionSd: 18 },
+    { label: "5", R: -25.8213, d: 1.2, sd: 12.9, rimExtensionSd: 14.4, medium: 3 },
     { label: "6", R: 27.1566, d: 0.01, sd: 14.4, medium: 10 },
     { label: "7", R: 27.1566, d: 7.53, sd: 14.4, medium: 4 },
     { label: "8", R: -56.6176, d: 0.738, sd: 14.8 },
@@ -237,7 +238,8 @@ const LENS_DATA = {
     {
       label: "15A",
       R: 16.818,
-      sd: 15,
+      sd: 12.9,
+      rimExtensionSd: 15,
       asphere: { K: -1.42129, A4: -2.12498e-08, A6: 8.60734e-09, A8: 2.95476e-11, A10: 0, A12: 0, A14: 0 },
     },
     {
@@ -255,7 +257,7 @@ const LENS_DATA = {
       sd: 16,
       asphere: { K: 0, A4: 1.74131e-05, A6: -1.58208e-08, A8: 3.47625e-11, A10: -1.23868e-13, A12: 0, A14: 0 },
     },
-    { label: "18", R: -20.1245, d: 1.2, sd: 15, medium: 9 },
+    { label: "18", R: -20.1245, d: 1.2, sd: 15, rimExtensionSd: 16.7, medium: 9 },
     { label: "19", R: -54.8364, d: 12.9, sd: 16.7 },
   ],
 
