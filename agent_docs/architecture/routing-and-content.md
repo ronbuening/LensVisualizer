@@ -131,9 +131,10 @@ The app uses React Router 8 with client-side routing plus static prerendering fo
   `src/generated/build-metadata.json`, including homepage, search, lens, patent, author, maker, mount, format, article,
   and update routes.
 - The same generator emits `src/generated/client-metadata.json` for runtime imports: lens and route public dates,
-  lens publication ordering, article display fields, maker slugs, authors, and assignees. Its projection preserves
-  collection order and excludes Git hashes, precise timestamps, and build-only route inventories. Build tooling keeps
-  using the full metadata artifact; browser modules must import the client projection.
+  lens publication ordering, article display fields, maker slugs, authors, and assignees. The projection sorts a copy
+  of the articles by latest publication or edit timestamp, retaining publication order for ties, before dropping Git
+  hashes, precise timestamps, and build-only route inventories. Browser modules import this projection. RSS reads the
+  original publication order from the full build artifact.
 - The generator also validates the changelog entry files under `src/content/changelog/` with
   `scripts/changelog-lib.mjs`, early in the run, and writes them newest first to `src/generated/changelog.json` for
   `src/utils/content/changelogData.ts`, the RSS feed, and the SEO audit. It records the archive months as build-only

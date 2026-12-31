@@ -46,13 +46,13 @@ export interface HomepageArticle {
   slug: string;
   /** Display title */
   title: string;
-  /** ISO date string for sorting/display (e.g. "2026-03-15") */
+  /** Publication day of the article or series landing page. */
   date: string;
   /** 1-2 sentence summary shown on homepage card */
   summary: string;
   /** Where the card links to: internal path (e.g. "/articles/optics-primer") */
   linkTo: string;
-  /** Last modified date used for structured data */
+  /** Last change to the article, or to any member on a series card. */
   lastModified: string;
   /** Optional category tag displayed on the card */
   tag?: "article" | "announcement" | "guide";
@@ -85,6 +85,11 @@ export interface SeriesSummary {
   members: HomepageArticle[];
 }
 
+interface ArticleListing extends HomepageArticle {
+  /** Series links in reading order, including the landing page. */
+  members?: HomepageArticle[];
+}
+
 /* ── Constants ─────────────────────────────────────────────────────── */
 
 /** Maximum articles shown on the homepage before "View all" link appears */
@@ -108,11 +113,7 @@ for (const [path, raw] of Object.entries(_mdModules)) {
 
 /* ── Articles (auto-generated from build metadata) ─────────────────── */
 
-/**
- * All articles ordered newest-first, built from generated metadata.
- * Used directly on the `/articles` archive page; the homepage consumes
- * `HOMEPAGE_ARTICLES` (below), which collapses each series to a single entry.
- */
+/** Client metadata orders individual articles by their latest publication or edit, including same-day changes. */
 export const ARTICLES: HomepageArticle[] = buildMeta.articles
   .filter((a) => MD_BY_FILE[a.file])
   .map((a) => ({
@@ -150,24 +151,22 @@ export const ARTICLE_SERIES: Record<string, SeriesSummary> = (() => {
 })();
 
 /**
- * Homepage article list — each series collapses to its landing entry so
- * the top-N feed isn't dominated by one multi-part piece. Standalone
- * articles pass through unchanged.
+ * Both listings use the first (most recently changed) member's position and date.
+ * Copy the landing page so its own dateline and the series reading order stay intact.
  */
-export const HOMEPAGE_ARTICLES: HomepageArticle[] = (() => {
+export const ARTICLE_CARDS: ArticleListing[] = (() => {
   const seen = new Set<string>();
-  const out: HomepageArticle[] = [];
+  const out: ArticleListing[] = [];
   for (const article of ARTICLES) {
-    if (article.series) {
-      if (seen.has(article.series)) continue;
-      seen.add(article.series);
-      const series = ARTICLE_SERIES[article.series];
-      if (series) {
-        out.push(series.landing);
-        continue;
-      }
+    const series = article.series && ARTICLE_SERIES[article.series];
+    if (!series) {
+      out.push(article);
+      continue;
     }
-    out.push(article);
+    if (seen.has(series.id)) continue;
+    seen.add(series.id);
+    const lastModified = article.lastModified > article.date ? article.lastModified : article.date;
+    out.push({ ...series.landing, lastModified, members: series.members });
   }
   return out;
 })();

@@ -1,14 +1,13 @@
 /**
  * SeriesCard — card representing a multi-article series in the archive.
  *
- * Renders the landing entry's title/summary/date and a nested list of
- * member articles beneath it. Visual shell matches ArticleCard so the two
- * sit alongside each other in listings without style drift.
+ * Shows the same series dateline as the homepage, with links to members
+ * in reading order below the landing entry.
  */
 
 import { Link } from "react-router";
 import type { Theme } from "../../types/theme.js";
-import type { SeriesSummary } from "../../utils/content/homepageContent.js";
+import type { HomepageArticle } from "../../utils/content/homepageContent.js";
 import { canonicalPagePath } from "../../utils/seo/siteUrls.js";
 import { withAlpha } from "../../utils/style/styles.js";
 import { msg } from "../../i18n/msg.js";
@@ -16,12 +15,12 @@ import { ENGLISH_CONTENT_LANG } from "../../i18n/pageLocale.js";
 import ArticleDateline from "./ArticleDateline.js";
 
 interface SeriesCardProps {
-  series: SeriesSummary;
+  article: HomepageArticle;
+  members: HomepageArticle[];
   theme: Theme;
 }
 
-export default function SeriesCard({ series, theme: t }: SeriesCardProps) {
-  const { landing, members } = series;
+export default function SeriesCard({ article: landing, members, theme: t }: SeriesCardProps) {
   const otherMembers = members.filter((m) => m.slug !== landing.slug);
 
   return (

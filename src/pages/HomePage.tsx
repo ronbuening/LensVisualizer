@@ -21,7 +21,7 @@ import HomeFooter from "../components/homepage/HomeFooter.js";
 import { SUMMARY_KEYS, RECENT_LENS_KEYS } from "../utils/catalog/lensSummaries.js";
 import { SITE_NAME, SITE_URL } from "../utils/catalog/lensMetadata.js";
 import { usePageThemeToggle } from "../utils/theme/usePageThemeToggle.js";
-import { HOMEPAGE_ARTICLES, HOMEPAGE_ARTICLE_LIMIT } from "../utils/content/homepageContent.js";
+import { ARTICLE_CARDS, HOMEPAGE_ARTICLE_LIMIT } from "../utils/content/homepageContent.js";
 import { publisherJsonLd, webApplicationJsonLd, websiteJsonLd } from "../utils/seo/structuredData.js";
 import useMediaQuery from "../utils/useMediaQuery.js";
 import { PAGE_BASE_STYLE } from "../utils/style/pageStyles.js";
@@ -58,8 +58,8 @@ export default function HomePage() {
   const activeHoliday = themeMode === "auto" ? holiday : null;
   const heroBrandMark = activeHoliday?.brandMark ?? "/branding/mark-card.svg";
 
-  const displayedArticles = HOMEPAGE_ARTICLES.slice(0, HOMEPAGE_ARTICLE_LIMIT);
-  const showMoreLink = HOMEPAGE_ARTICLES.length > HOMEPAGE_ARTICLE_LIMIT;
+  const displayedArticles = ARTICLE_CARDS.slice(0, HOMEPAGE_ARTICLE_LIMIT);
+  const showMoreLink = ARTICLE_CARDS.length > HOMEPAGE_ARTICLE_LIMIT;
 
   return (
     <div style={{ backgroundColor: t.bg, color: t.body, minHeight: "100vh" }}>

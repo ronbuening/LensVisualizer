@@ -19,7 +19,13 @@ import {
   ALL_TELECONVERTER_SUMMARY_LIST,
   TELECONVERTER_SUMMARY_LIST,
 } from "../../../src/utils/catalog/teleconverterSummaries.js";
-import { ARTICLE_CONTENT, ARTICLES, HOMEPAGE_ARTICLES } from "../../../src/utils/content/homepageContent.js";
+import {
+  ARTICLE_CARDS,
+  ARTICLE_CONTENT,
+  ARTICLE_SERIES,
+  ARTICLES,
+  HOMEPAGE_ARTICLE_LIMIT,
+} from "../../../src/utils/content/homepageContent.js";
 import { CATALOG_KEYS, COMPARISON_CATALOG_KEYS, LENS_CATALOG } from "../../../src/utils/catalog/lensCatalog.js";
 import { lensDisplaySubtitle } from "../../../src/utils/catalog/lensPatentMetadata.js";
 import { espacenetPatentUrl } from "../../../src/utils/catalog/patentCatalog.js";
@@ -100,7 +106,7 @@ describe("static page renders", () => {
     expect(within(indexNav).getByRole("link", { name: "Authors" }).getAttribute("href")).toBe("/authors/");
     expect(within(indexNav).getByRole("link", { name: "Articles" }).getAttribute("href")).toBe("/articles/");
     expect(screen.getByText("Articles & Guides")).toBeTruthy();
-    expect(screen.getByText(HOMEPAGE_ARTICLES[0].title)).toBeTruthy();
+    expect(screen.getByText(ARTICLE_CARDS[0].title)).toBeTruthy();
     const bodyText = document.body.textContent ?? "";
     expect(bodyText.indexOf("Patent-derived optical models")).toBeGreaterThan(bodyText.indexOf("Articles & Guides"));
     expect(screen.getByRole("link", { name: "New Lenses RSS" }).getAttribute("href")).toBe("/feeds/lenses.xml");
@@ -184,8 +190,34 @@ describe("static page renders", () => {
     expect(scrollTo).toHaveBeenCalledWith({ top: 0, left: 0 });
   });
 
+  it("shows the same newest cards on both pages and dates each series by its latest member change", () => {
+    const readCards = () =>
+      Array.from(document.querySelectorAll<HTMLAnchorElement>('a[href^="/articles/"]:has(time)'), (link) => ({
+        href: link.getAttribute("href"),
+        dates: Array.from(link.querySelectorAll("time"), (time) => time.dateTime),
+      }));
+    renderRoutes("/articles", <ArticlesPage />);
+    const archive = readCards();
+    const days = archive.map(({ dates }) => dates.at(-1));
+    expect(days).toEqual([...days].sort().reverse());
+
+    for (const { landing, members } of Object.values(ARTICLE_SERIES)) {
+      const latest = members
+        .flatMap((member) => [member.date, member.lastModified])
+        .sort()
+        .at(-1);
+      const dates = latest === landing.date ? [landing.date] : [landing.date, latest];
+      expect(archive.filter(({ href }) => href === landing.linkTo)).toEqual([{ href: landing.linkTo, dates }]);
+      expect(ARTICLE_CONTENT[landing.slug].lastModified).toBe(landing.lastModified);
+    }
+
+    cleanup();
+    renderRoutes("/", <HomePage />);
+    expect(readCards()).toEqual(archive.slice(0, HOMEPAGE_ARTICLE_LIMIT));
+  });
+
   it("renders an article page for a known slug", () => {
-    const article = HOMEPAGE_ARTICLES[0];
+    const article = ARTICLE_CARDS[0];
     const entry = ARTICLE_CONTENT[article.slug];
 
     renderRoutes(

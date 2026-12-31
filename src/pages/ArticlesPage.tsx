@@ -12,14 +12,17 @@ import ArticleCard from "../components/content/ArticleCard.js";
 import SeriesCard from "../components/content/SeriesCard.js";
 import { SITE_NAME, SITE_URL } from "../utils/catalog/lensMetadata.js";
 import { collectionPageJsonLd, itemListJsonLd } from "../utils/seo/structuredData.js";
-import { ARTICLES, ARTICLE_SERIES } from "../utils/content/homepageContent.js";
+import { ARTICLE_CARDS } from "../utils/content/homepageContent.js";
 import { H1_STYLE } from "../utils/style/pageStyles.js";
 import { ARTICLE_FEED_PATH } from "../utils/content/feedMetadata.js";
 import { textRun } from "../utils/text.js";
 import { msg } from "../i18n/msg.js";
 
+/** Keep every article in the structured list in the same order as its link on the page. */
+const ARCHIVE_ARTICLES = ARTICLE_CARDS.flatMap((card) => card.members ?? [card]);
+
 export default function ArticlesPage() {
-  const seoDescription = msg("articles.description", { count: ARTICLES.length });
+  const seoDescription = msg("articles.description", { count: ARCHIVE_ARTICLES.length });
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0 });
@@ -43,7 +46,7 @@ export default function ArticlesPage() {
             itemListJsonLd({
               name: msg("nav.articles"),
               url: `${SITE_URL}/articles`,
-              items: ARTICLES.map((article) => ({
+              items: ARCHIVE_ARTICLES.map((article) => ({
                 name: article.title,
                 url: `${SITE_URL}/articles/${article.slug}`,
               })),
@@ -56,7 +59,7 @@ export default function ArticlesPage() {
         <>
           <h1 style={H1_STYLE}>{msg("articles.heading")}</h1>
           <p style={{ fontSize: "0.875rem", color: t.muted, marginBottom: "2rem" }}>
-            <span>{textRun(msg("articles.intro", { count: ARTICLES.length }), " ")}</span>
+            <span>{textRun(msg("articles.intro", { count: ARCHIVE_ARTICLES.length }), " ")}</span>
             <a
               href={ARTICLE_FEED_PATH}
               type="application/rss+xml"
@@ -66,18 +69,13 @@ export default function ArticlesPage() {
             </a>
           </p>
 
-          {(() => {
-            const seenSeries = new Set<string>();
-            return ARTICLES.map((article) => {
-              if (article.series) {
-                if (seenSeries.has(article.series)) return null;
-                seenSeries.add(article.series);
-                const series = ARTICLE_SERIES[article.series];
-                if (series) return <SeriesCard key={`series:${series.id}`} series={series} theme={t} />;
-              }
-              return <ArticleCard key={article.slug} article={article} theme={t} />;
-            });
-          })()}
+          {ARTICLE_CARDS.map((article) =>
+            article.members ? (
+              <SeriesCard key={article.slug} article={article} members={article.members} theme={t} />
+            ) : (
+              <ArticleCard key={article.slug} article={article} theme={t} />
+            ),
+          )}
         </>
       )}
     </StaticPageShell>

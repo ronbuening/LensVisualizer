@@ -83,7 +83,7 @@ afterEach(() => {
 });
 
 describe("build metadata helpers", () => {
-  it("projects only client display fields while preserving dates, ordering, and full source records", () => {
+  it("projects only client display fields while preserving dates, tied article order, and full source records", () => {
     const freshness = {
       publishedOn: "2026-01-01",
       lastModified: "2026-02-02",
@@ -145,6 +145,32 @@ describe("build metadata helpers", () => {
     expect(client.assignees).toEqual(metadata.assignees);
     expect(metadata).toEqual(before);
     expect(projectClientMetadata(metadata)).toEqual(client);
+  });
+
+  it("ranks edits alongside new publications by exact time without reordering RSS source records", () => {
+    const article = (slug: string, publishedAt: string, lastModifiedAt = publishedAt) => ({
+      slug,
+      publishedAt,
+      publishedOn: publishedAt.slice(0, 10),
+      lastModifiedAt,
+      lastModified: lastModifiedAt.slice(0, 10),
+    });
+    const articles = [
+      { ...article("local", "2026-04-20"), publishedCommit: null },
+      article("new", "2026-04-20T12:00:00Z"),
+      article("morning-edit", "2026-04-10T08:00:00Z", "2026-04-20T09:00:00Z"),
+      article("afternoon-edit", "2026-04-01T08:00:00Z", "2026-04-20T13:00:00Z"),
+    ];
+    const client = projectClientMetadata({
+      articles,
+      lensFreshness: {},
+      routeFreshness: {},
+      makerSlugs: [],
+      authors: [],
+      assignees: [],
+    });
+    expect(client.articles.map((entry) => entry.slug)).toEqual(["local", "afternoon-edit", "new", "morning-edit"]);
+    expect(articles.map((entry) => entry.slug)).toEqual(["local", "new", "morning-edit", "afternoon-edit"]);
   });
 
   it("keeps full build metadata out of runtime imports", () => {

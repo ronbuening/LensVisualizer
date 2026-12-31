@@ -735,7 +735,28 @@ export function buildRouteFreshness({
   return routeFreshness;
 }
 
-/** Project public display metadata without shipping Git identity or build-only route inventories. */
+function articleActivityAt(article) {
+  const published = article.publishedAt ?? article.publishedOn;
+  const modified = article.lastModifiedAt ?? article.lastModified;
+  return modified > published ? modified : published;
+}
+
+/* Sort before dropping exact timestamps. Equal updates retain the original publication order. */
+function compareArticleActivity(a, b) {
+  const left = articleActivityAt(a);
+  const right = articleActivityAt(b);
+  // A new local article only has a fallback day. Keep it ahead of committed work on that day.
+  if (left.slice(0, 10) === right.slice(0, 10)) {
+    const localFirst = Number(b.publishedCommit === null) - Number(a.publishedCommit === null);
+    if (localFirst) return localFirst;
+  }
+  return right.localeCompare(left);
+}
+
+/**
+ * @param metadata Full build records in publication order, also used by RSS.
+ * @returns Public display fields with articles in activity order and no Git identity or exact timestamps.
+ */
 export function projectClientMetadata(metadata) {
   const publicFreshness = ({ publishedOn, lastModified }) => ({ publishedOn, lastModified });
   const articleFields = [
@@ -760,11 +781,13 @@ export function projectClientMetadata(metadata) {
     routeFreshness: Object.fromEntries(
       Object.entries(metadata.routeFreshness).map(([route, value]) => [route, publicFreshness(value)]),
     ),
-    articles: metadata.articles.map((article) =>
-      Object.fromEntries(
-        articleFields.filter((field) => article[field] !== undefined).map((field) => [field, article[field]]),
+    articles: metadata.articles
+      .toSorted(compareArticleActivity)
+      .map((article) =>
+        Object.fromEntries(
+          articleFields.filter((field) => article[field] !== undefined).map((field) => [field, article[field]]),
+        ),
       ),
-    ),
     makerSlugs: metadata.makerSlugs,
     authors: metadata.authors,
     assignees: metadata.assignees,

@@ -40,10 +40,10 @@ toc: true                           # optional — shows the hovering table of c
 > **Dates and RSS publication are automatic.** `publishedOn`, the exact publication timestamp, and `lastModified` are
 > derived from git history at build time. Do not add them to frontmatter. Cards and article pages show `(Updated: …)`
 > only when `lastModified` is a later calendar day than `publishedOn`; pure renames do not count as modifications.
-> Later commits sort ahead of earlier commits on the same day; articles added in one commit retain title-alphabetical
-> order. Every article, including each series member,
-> enters `/feeds/articles.xml`; its `summary` becomes the feed description, with a title-based fallback when the summary
-> is absent.
+> The homepage and archive put the most recently published or edited articles first. A series keeps its landing
+> page's publication date and uses the latest change to any member for its position and updated date. Each article
+> page shows its own dates. The RSS feed at `/feeds/articles.xml` lists individual articles in original publication
+> order, newest first. Its descriptions use the article summary or fall back to the title.
 
 ---
 
@@ -134,7 +134,7 @@ The anchor handler also forwards the `id` prop so `remark-gfm` footnote referenc
 
 - **Markdown location:** `src/content/**/*.md` (auto-discovered)
 - **Frontmatter parsing:** `scripts/generate-build-metadata.mjs` — extend here if you add a new frontmatter field
-- **Registry + series grouping:** `src/utils/content/homepageContent.ts` — `ARTICLES`, `HOMEPAGE_ARTICLES`, `ARTICLE_SERIES`, `ARTICLE_CONTENT`
+- **Registry + series grouping:** `src/utils/content/homepageContent.ts` — `ARTICLES`, `ARTICLE_CARDS`, `ARTICLE_SERIES`, `ARTICLE_CONTENT`
 - **Page rendering:** `src/pages/ArticlePage.tsx` (single article), `src/pages/ArticlesPage.tsx` (archive)
 - **TOC component:** `src/components/content/ArticleTOC.tsx`
 - **Series card:** `src/components/content/SeriesCard.tsx`
