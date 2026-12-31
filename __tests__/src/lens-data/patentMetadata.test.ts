@@ -66,18 +66,15 @@ const APERTURE_ROUNDING = 0.005;
 const NOMINAL_FASTER_THAN_DESIGN: readonly string[] = [
   "canon-powershot-g1-x-mark-ii-125-625-f20-39",
   "canon-powershot-g7x-8-8-36-8-f1-8-2-8",
-  "minolta-af-35-105mm-f3-5-4-5-v2",
   "nikkor-z-100-400-f4556",
   "nikon-1-nikkor-vr-10-30-f35-56",
   "nikon-z-dx-16-50-f3563-vr",
   "nikon-z-dx-18-140-f35-63-vr",
   "olympus-zuiko-85mm-f2",
-  "olympus-zuiko-auto-macro-90f2",
   "pentax-da-70mm-f24-limited",
   "samyang-af-35-150mm-f2-28",
   "sony-e-18-55mm-f35-56-oss",
   "sony-fe-24-f28-g",
-  "sony-sal-70-400mm-f4-56-g",
   "tamron-sp-90mm-f2-8-di-macro-vc-usd-f004",
 ];
 

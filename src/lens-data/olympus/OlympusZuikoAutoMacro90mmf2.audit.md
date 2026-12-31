@@ -72,3 +72,7 @@ Patent: US 4,792,219, Embodiment 3
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-31 — Design aperture at infinity
+
+[US 4,792,219](https://patents.google.com/patent/US4792219A/en), Embodiment 3 (PDF p. 16), gives f/2.06. Scaling the prescription by 0.9 preserves this ratio. The stop now uses f/2.06 in place of the marketed f/2. S5 still limits the axial trace to f/2.11, within 3% of the design. No rim or spacing changed.

@@ -245,11 +245,12 @@ const LENS_DATA = {
     { label: "23", R: 503.492, sd: 9.0 },
   ],
 
+  // Claim 29 gives the three design apertures for Example 3 (PDF p. 59).
   zoom: {
     stations: [
-      { focalLengthMm: 35.998, nominalFNumber: 3.5, published: true, label: "35 mm" },
+      { focalLengthMm: 35.998, nominalFNumber: 3.6, published: true, label: "35 mm" },
       { focalLengthMm: 59.997, nominalFNumber: 4.2, published: true },
-      { focalLengthMm: 101.996, nominalFNumber: 4.5, published: true, label: "105 mm" },
+      { focalLengthMm: 101.996, nominalFNumber: 4.65, published: true, label: "105 mm" },
     ],
     step: 0.004,
   },

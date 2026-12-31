@@ -153,3 +153,12 @@ only, so there is no colour check.
   mm, the correction its header documents. Wide is still a tabulated state, with that one value corrected.
 - The gap after S23 is the file's calculated image distance, not a transcribed row.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Design apertures at infinity
+
+[US 4,871,239](https://patents.google.com/patent/US4871239A/en), claim 29 (PDF p. 59), Example 3 gives f/3.6, f/4.2, f/4.65 at the three stations.
+Replaced the production settings (3.5, 4.2, 4.5) with the design values for the stop calculation.
+The catalog retains the marketed aperture. No glass geometry or clear radius changed.
+
+The axial aperture check now traces f/3.600, 4.200 and 4.659 from wide to telephoto. All three stations
+fall within 3% of the design values. The small residual telephoto rim limit remains.
