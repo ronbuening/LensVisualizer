@@ -140,3 +140,10 @@ Reference evidence: Table 1 (PDF p. 26, printed p. 24): "0(OBJ)" has "(d0)" in t
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-28 — Image plane behind surface 35
+
+WO 2025/263124 A1, Example 1, Table 1 (PDF p. 26, printed p. 24) labels row 36 IMG and gives its diameter as
+43.66 mm. The 15.53 mm air gap after surface 35 already places the image there. Removed the duplicate flat row
+with zero spacing, which acted as an extra aperture at the image and left no room to simulate a sensor stack.
+The 35 physical surfaces and all spacings are unchanged.

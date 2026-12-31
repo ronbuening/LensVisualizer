@@ -334,6 +334,28 @@ describe("MTF share links", () => {
     );
   });
 
+  it.each([
+    ["converged", false],
+    ["unconverged", true],
+  ] as const)("states the sampling caveat only beside an unconverged field (%s)", async (status, stated) => {
+    stubWorker({
+      resultForJob: ({ options, shiftMm }) => {
+        const result = memoizedMtf(focusedState, options, shiftMm);
+        const band = status === "converged" ? 100 : null;
+        return {
+          ...result,
+          fields: result.fields.map((field) =>
+            field.sagittal.length ? { ...field, status, convergedThroughLpMm: band } : field,
+          ),
+        };
+      },
+    });
+    render(tab);
+    const note = await screen.findByRole("note", { name: "MTF numerical limits" });
+    expect(note.textContent).toContain("Normal view shows converged fields");
+    expect(note.textContent!.includes("Sampling has not demonstrated stability")).toBe(stated);
+  });
+
   it("reports clipboard failure for the link action", async () => {
     stubWorker({ target: focusedState });
     vi.stubGlobal("navigator", {
@@ -490,8 +512,62 @@ describe("MTF tab", () => {
     const worker = vi.fn();
     vi.stubGlobal("Worker", worker);
     render(<MtfTab L={L} t={mockTheme} preparedState={state} currentEPSD={1} currentPhysStopSD={1} movementActive />);
-    expect(screen.getByRole("status").textContent).toContain("known lens position with zero tilt");
+    expect(screen.getByRole("status").textContent).toContain("known lens position");
     expect(worker).not.toHaveBeenCalled();
+  });
+  it("switches tilted targets without mixing results or overwriting the preferred method", async () => {
+    const lens = build({ ...constructionFixtureData(focusedL), imageFormat: "135-full-frame" });
+    const target = prepareRuntimeState(lens, 0, 0);
+    const { calls } = stubWorker({
+      resultForJob: ({ options, perspective }) => {
+        const [request, settings] = mtfInputs(target, { ...options, maxGridSize: 32 });
+        if (!perspective) return computeMtf(request, settings);
+        const trace = createPerspectiveTraceContext({ preparedState: target, ...perspective });
+        return computeMtf({ ...request, pose: trace.pose, perspectiveTraceContext: trace }, settings);
+      },
+    });
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
+    localStorage.setItem(MTF_PREFERENCES_KEY, JSON.stringify({ spectrum: "reference", method: "diffraction" }));
+    const analysisContext = createAnalysisComputationContext({
+      preparedState: target,
+      dynamicEFL: 0,
+      currentEPSD: 1,
+      currentPhysStopSD: 1,
+      perspectiveTraceContext: createPerspectiveTraceContext({
+        preparedState: target,
+        movement: { shiftMm: 0, tiltDeg: 3 },
+        tiltPivot: { frame: "camera", basis: "rear-vertex-fallback", zOffsetFromImagePlaneMm: -30 },
+      }),
+    });
+    const props = { L: lens, t: mockTheme, preparedState: target, currentEPSD: 1, currentPhysStopSD: 1 };
+    const { rerender } = render(<MtfTab {...props} analysisContext={analysisContext} />);
+    await screen.findByRole("figure", { name: /sensor height/ });
+    const selector = screen.getByRole("combobox", { name: "Subject plane" }) as HTMLSelectElement;
+    expect(selector.value).toBe("sensor-parallel");
+    expect(calls.jobs[0].perspective?.movement).toEqual({ shiftMm: 0, tiltDeg: 3 });
+    expect(calls.jobs[0].options).toMatchObject({ targetMode: "sensor-parallel", method: "geometric" });
+    expect(screen.queryByRole("button", { name: "Field map" })).toBeNull();
+    // Tilt offers no diffraction method, so its overlay and hint are not shown.
+    expect(screen.queryByRole("button", { name: "Diffraction limit" })).toBeNull();
+    expect(screen.queryByText("Requires diffraction method.")).toBeNull();
+    fireEvent.change(selector, { target: { value: "scheimpflug" } });
+    expect(screen.queryByRole("figure")).toBeNull();
+    await screen.findByRole("figure", { name: /sensor height/ });
+    expect(calls.jobs.at(-1)?.options.targetMode).toBe("scheimpflug");
+    expect(screen.getAllByText(/Hinge distance J/).length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole("button", { name: "Copy CSV" }));
+    await screen.findByText("Copied");
+    expect(writeText.mock.calls[0][0]).toContain("Target mode,Target geometry,Target angle (deg)");
+    expect(writeText.mock.calls[0][0]).toContain(",scheimpflug,plane,");
+    expect(JSON.parse(localStorage.getItem(MTF_PREFERENCES_KEY)!)).toMatchObject({
+      method: "diffraction",
+      targetMode: "scheimpflug",
+    });
+    rerender(<MtfTab {...props} />);
+    expect(screen.queryByRole("combobox", { name: "Subject plane" })).toBeNull();
+    expect((screen.getByRole("combobox", { name: "MTF method" }) as HTMLSelectElement).value).toBe("diffraction");
+    await screen.findByRole("figure");
   });
   it("sends signed sensor samples and shows the shifted axis, export and frequency cuts", async () => {
     const lens = build({ ...constructionFixtureData(focusedL), imageFormat: "135-full-frame" });
@@ -519,16 +595,16 @@ describe("MTF tab", () => {
     expect(screen.getByText("Lens axis")).toBeTruthy();
     const chart = screen.getByRole("group", { name: /MTF chart values/ });
     fireEvent.keyDown(chart, { key: "Home" });
-    expect(screen.getByText(/-12.00 mm · 6.00 mm from axis/)).toBeTruthy();
+    expect(screen.getByText(/-18.00 mm · 12.00 mm from axis/)).toBeTruthy();
     fireEvent.keyDown(chart, { key: "End" });
-    expect(screen.getByText(/12.00 mm · 18.00 mm from axis/)).toBeTruthy();
+    expect(screen.getByText(/18.00 mm · 24.00 mm from axis/)).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Copy CSV" }));
     await screen.findByText("Copied");
     expect(writeText.mock.calls[0][0]).toContain("Shift (mm),Sensor height (mm),Axis distance (mm)");
-    expect(writeText.mock.calls[0][0]).toContain("6.000,-12.000,6.000,-100,");
+    expect(writeText.mock.calls[0][0]).toContain("6.000,-18.000,12.000,-100,");
     fireEvent.click(screen.getByRole("button", { name: "Frequency" }));
-    expect(screen.getByText(/^Top · -12\.0 mm/)).toBeTruthy();
-    expect(screen.getByText(/^Bottom · 12\.0 mm/)).toBeTruthy();
+    expect(screen.getByText(/^Top · -18\.0 mm/)).toBeTruthy();
+    expect(screen.getByText(/^Bottom · 18\.0 mm/)).toBeTruthy();
     rerender(<MtfTab {...props} analysisContext={context(-6)} />);
     expect(screen.queryByRole("figure")).toBeNull();
     await screen.findByRole("figure");
@@ -601,6 +677,18 @@ describe("MTF tab", () => {
     fireEvent.click(screen.getByRole("button", { name: "Compare f/8" }));
     await vi.waitFor(() => expect(within(map).getAllByRole("img")).toHaveLength(4));
     expect(calls.jobs.at(-1)).toMatchObject({ shiftMm: 12, options: { fieldMap: true } });
+    expect(calls.jobs.at(-1)?.options.mapShiftSide).toBeUndefined();
+    // A shift along the long side puts the axis on the horizontal centre line, 12 mm from the centre.
+    fireEvent.click(screen.getByRole("button", { name: "Along long side" }));
+    await vi.waitFor(() => expect(calls.jobs.at(-1)?.options.mapShiftSide).toBe("long"));
+    await vi.waitFor(() => {
+      const svg = within(screen.getByRole("figure", { name: "Field map" })).getAllByRole("img")[0];
+      const clip = (name: string) => Number(svg.querySelector("clipPath rect")!.getAttribute(name));
+      const gradient = (name: string) => Number(svg.querySelector("radialGradient")!.getAttribute(name));
+      expect(gradient("cx")).toBeCloseTo(clip("x") + clip("width") / 6, 9);
+      expect(gradient("cy")).toBeCloseTo(clip("y") + clip("height") / 2, 9);
+      expect(gradient("r")).toBeCloseTo((clip("width") * Math.hypot(30, 12)) / 36, 9);
+    });
     const layers = renderHook(() =>
       useFieldMapLayers(
         {
@@ -1581,6 +1669,98 @@ describe("MTF chart", () => {
     );
     expect(limitCells()[1]).toEqual(["0.950 / 0.960", "0.850 / 0.880"]);
   });
+  it("clears the wrapped infinity boundary label only when the lens axis crosses it", () => {
+    const chart = (axisHeightMm: number, min = -6) => {
+      const scan: MtfResult = {
+        ...result,
+        support: {
+          ...result.support,
+          shiftedSensor: { halfHeightMm: 12, shiftMm: 10 },
+          tilt: { mode: "scheimpflug", tiltDeg: -4, pivotOffsetMm: -50 },
+        },
+        tiltedScan: {
+          axisHeightMm,
+          target: { kind: "plane", normalY: 1, normalZ: 0, distanceMm: 500, angleDeg: 90 },
+          targetSpan: { min, max: 12 },
+        },
+      };
+      return <MtfChart result={scan} view="field" frequencies={[10, 30]} t={mockTheme} />;
+    };
+    const { rerender } = render(chart(-8));
+    const marker = () => screen.getByText("Lens axis").parentElement!.querySelector("line")!;
+    const boundary = "Past infinity: no subject";
+    const label = screen.getByLabelText(boundary);
+    const lines = Array.from(label.querySelectorAll("tspan"));
+    expect(lines.length).toBeGreaterThan(1);
+    expect(lines.map((line) => line.textContent).join(" ")).toBe(boundary);
+    const top = label.parentElement!.querySelector("rect")!.getAttribute("y");
+    expect(Number(marker().getAttribute("y1"))).toBeGreaterThan(Number(lines.at(-1)!.getAttribute("y")));
+    expect(marker().getAttribute("x1")).toBe(screen.getByText("Lens axis").getAttribute("x"));
+    rerender(chart(1));
+    expect(marker().getAttribute("y1")).toBe(top);
+    rerender(chart(1, -11));
+    expect(screen.queryByLabelText(boundary)).toBeNull();
+    expect(screen.getByText(boundary)).toBeTruthy();
+  });
+
+  it("fits a narrow Scheimpflug target and shows only the verified band on the full sensor", () => {
+    const scan: MtfResult = {
+      ...result,
+      support: {
+        ...result.support,
+        shiftedSensor: { halfHeightMm: 12, shiftMm: -6.1 },
+        tilt: { mode: "scheimpflug", tiltDeg: -4.4, pivotOffsetMm: -56.5 },
+      },
+      tiltedScan: {
+        axisHeightMm: 10.42,
+        target: { kind: "plane", normalY: 0.994, normalZ: -0.109, distanceMm: 520, angleDeg: 83.72 },
+        targetSpan: { min: 11.78, max: 12 },
+      },
+      fields: [
+        {
+          ...result.fields[0],
+          fieldFraction: -1,
+          sensorHeightMm: -12,
+          status: "unavailable",
+          message: [{ code: "target-unreachable" }],
+        },
+        ...[11.78, 11.835, 11.89, 11.945, 12].map((height) => ({
+          ...result.fields[0],
+          fieldFraction: height / 12,
+          sensorHeightMm: height,
+          status: "unconverged" as const,
+          partialConvergence: true as const,
+          convergedThroughLpMm: 30,
+        })),
+      ],
+    };
+    const { rerender } = render(<MtfChart result={scan} view="field" frequencies={[10, 30, 50]} t={mockTheme} />);
+    expect(screen.getByText("The plane of focus is imaged from 11.78 to 12.00 mm.")).toBeTruthy();
+    expect(screen.getByText("11.89")).toBeTruthy();
+    expect(screen.queryByText("Lens axis")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Show full sensor" }));
+    expect(screen.getByText("Lens axis")).toBeTruthy();
+    expect(screen.getByLabelText("Past infinity: no subject").querySelectorAll("tspan")).toHaveLength(1);
+    fireEvent.keyDown(screen.getByRole("group", { name: /MTF chart values/ }), { key: "End" });
+    const readout = screen.getByText(/10 lp\/mm S/);
+    expect(readout.textContent).toContain("30 lp/mm S");
+    expect(readout.textContent).not.toContain("50 lp/mm S");
+    expect(readout.textContent).toContain("partially converged");
+    fireEvent.click(screen.getByRole("button", { name: "Zoom to this range" }));
+    expect(screen.getByText("11.89")).toBeTruthy();
+    // At infinity focus the range starts on the lens axis, so the label has to run into the plot.
+    const onAxis = { ...scan, tiltedScan: { ...scan.tiltedScan!, axisHeightMm: 11.78 } };
+    rerender(<MtfChart result={onAxis} view="field" frequencies={[10, 30, 50]} t={mockTheme} />);
+    expect(screen.getByText("Lens axis").getAttribute("text-anchor")).toBe("start");
+
+    const missed = { ...scan, tiltedScan: { ...scan.tiltedScan!, targetSpan: undefined }, fields: [scan.fields[0]] };
+    rerender(<MtfChart result={missed} view="field" frequencies={[10]} t={mockTheme} />);
+    expect(
+      screen.getByText(/The whole frame looks past the point where the plane of focus reaches infinity/),
+    ).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Zoom to this range" })).toBeNull();
+  });
+
   it("withholds unconverged frequency readouts and values beyond the converged band", () => {
     const uncertain: MtfResult = {
       ...result,
@@ -3224,9 +3404,7 @@ describe("MTF aperture sweeps", () => {
         movementActive
       />,
     );
-    expect(
-      screen.getByText("MTF needs a known lens position with zero tilt.", { selector: '[role="status"]' }),
-    ).toBeTruthy();
+    expect(screen.getByText("MTF needs a known lens position.", { selector: '[role="status"]' })).toBeTruthy();
     expect(screen.queryByText(/Aperture sweep: waiting/)).toBeNull();
     expect(calls.compute).toBe(0);
   });

@@ -570,6 +570,10 @@ const LENS_DATA = {
       },
     ],
   },
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source expresses back focus as an air-equivalent distance. The model has no separate sensor plate.",
+  },
   focus: {
     closeFocusM: 0.15,
     keyframes: [0, 0.18, 0.33, 0.45, 0.55, 0.64, 0.71, 0.77, 0.82, 0.87, 0.91, 0.94, 0.97, 1],

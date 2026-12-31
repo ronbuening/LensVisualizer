@@ -211,6 +211,11 @@ const LENS_DATA = {
       sd: 10.6,
     },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The large-format prescription ends at the image plane without a digital back or cover glass. The printed plane is retained with a paraxial offset of 0.199 mm at its largest.",
+    comparisonAir: true,
+  },
   focus: {
     closeFocusM: 1.0,
     description:

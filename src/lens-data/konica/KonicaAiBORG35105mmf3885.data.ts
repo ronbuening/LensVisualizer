@@ -782,6 +782,11 @@ const LENS_DATA = {
       },
     ],
   },
+  sensorStack: {
+    source: "none",
+    note: "This fixed lens forms its image on film. The prescription has no sensor stack.",
+    comparisonAir: true,
+  },
   focus: {
     closeFocusM: 0.8,
     description:

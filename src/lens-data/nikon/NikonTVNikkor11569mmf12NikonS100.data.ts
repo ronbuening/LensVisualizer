@@ -318,6 +318,10 @@ const LENS_DATA = {
   zoom: {
     stations: [{ focalLengthMm: 11.5, published: true, label: "Wide" }, { focalLengthMm: 28.0, published: true }, { focalLengthMm: 69.0, published: true, label: "Tele" }],
   },
+  sensorStack: {
+    source: "none",
+    note: "The television camera uses a pickup tube. The prescription specifies no digital sensor.",
+  },
 
   focus: {
     closeFocusM: 0.93,

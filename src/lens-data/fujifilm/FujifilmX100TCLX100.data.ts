@@ -302,6 +302,10 @@ const LENS_DATA = {
     { label: "22", R: 46.628, d: 2.88, sd: 12.6, medium: 12 },
     { label: "23", R: "flat", d: 5.6208142155, sd: 12.6 },
   ],
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The last gap includes the air-equivalent thickness of cover plate PP. The source view omits its aberrations.",
+  },
 
   focus: {
     closeFocusM: 0.14,

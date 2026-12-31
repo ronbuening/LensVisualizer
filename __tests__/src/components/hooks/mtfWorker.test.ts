@@ -665,7 +665,45 @@ it("keeps opposite shifts separate when reusing finished MTF fields", async () =
     const reply = await finished(id);
     expect(reply.type).toBe("result");
     if (reply.type !== "result") return;
-    expect(reply.result.fields.map((f) => f.targetImageHeightMm)).toEqual([12 - shiftMm, 6, 12 + shiftMm]);
+    expect(reply.result.fields.map((f) => f.targetImageHeightMm)).toEqual([18 - shiftMm, 6, 18 + shiftMm]);
     expect(reply.result.fields[1].diffractionLimit).not.toBeNull();
+  }
+});
+
+it("rebuilds tilted poses and separates target modes, pivot offsets and opposite tilts in cached fields", async () => {
+  const { send, finished } = await loadWorker();
+  const lens = build({ ...constructionFixtureData(buildSimplePositiveElementLens()), imageFormat: "135-full-frame" });
+  send({ type: "init", input: structuredClone(canonicalLensFromRuntime(lens)) });
+  const poses = [
+    [3, -30, "sensor-parallel"],
+    [3, -30, "scheimpflug"],
+    [-3, -30, "scheimpflug"],
+    [-3, -50, "scheimpflug"],
+  ] as const;
+  for (const [id, [tiltDeg, pivot, targetMode]] of poses.entries()) {
+    const perspective = {
+      movement: { tiltDeg, shiftMm: 0 },
+      tiltPivot: { frame: "camera", basis: "rear-vertex-fallback", zOffsetFromImagePlaneMm: pivot },
+    };
+    const options: MtfOptions = {
+      method: "geometric",
+      spectrum: "reference",
+      focus: "design",
+      pupilSemiDiameterMm: 1,
+      stopSemiDiameterMm: 1,
+      movementActive: true,
+      targetMode,
+      // The infinity-focused Scheimpflug target is real on one side of the lens axis only.
+      fieldFractions: [-Math.sign(tiltDeg) / 2],
+      maxGridSize: 32,
+    };
+    send({ type: "compute", id, job: { focusT: 0, zoomT: 0, aberrationT: 0, perspective, options } });
+    const reply = await finished(id);
+    expect(reply.type).toBe("result");
+    if (reply.type !== "result") return;
+    const axis = pivot * Math.tan((tiltDeg * Math.PI) / 180);
+    expect(reply.result.tiltedScan?.axisHeightMm).toBeCloseTo(axis, 9);
+    expect(reply.result.tiltedScan?.target.kind).toBe(targetMode === "sensor-parallel" ? "infinity" : "plane");
+    expect(reply.result.fields[0].imageHeightMm).toBeCloseTo(Math.abs(-9 * Math.sign(tiltDeg) - axis), 5);
   }
 });

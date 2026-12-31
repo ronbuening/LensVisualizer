@@ -216,6 +216,11 @@ const LENS_DATA = {
       "d": 125.11857454545458
     }
   ],
+  "sensorStack": {
+    "source": "none",
+    "note": "The source describes a film system with no sensor glass at the image plane.",
+    "comparisonAir": true,
+  },
   "focus": {
     "closeFocusM": 1e15,
     "description": "Infinity focus only; the production lens uses rear focusing to 4 m according to Canon. The patent moves the rear cemented doublet toward the image for close focus, but that movement is not modeled."

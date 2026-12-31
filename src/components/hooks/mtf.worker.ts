@@ -154,13 +154,15 @@ self.onmessage = (event: MessageEvent<MtfWorkerRequest>) => {
   }
   try {
     if (!lens) throw new Error(initializationError ?? "MTF prescription is unavailable.");
-    const { focusT, zoomT, aberrationT, shiftMm, options } = message.job;
+    const { focusT, zoomT, aberrationT, shiftMm, perspective, options } = message.job;
     const state = prepareRuntimeState(lens, focusT, zoomT, aberrationT);
     const request = createAnalysisRequest({
       preparedState: state,
-      perspectiveTraceContext: shiftMm
-        ? createPerspectiveTraceContext({ preparedState: state, movement: { shiftMm, tiltDeg: 0 } })
-        : null,
+      perspectiveTraceContext: perspective
+        ? createPerspectiveTraceContext({ preparedState: state, ...perspective })
+        : shiftMm
+          ? createPerspectiveTraceContext({ preparedState: state, movement: { shiftMm, tiltDeg: 0 } })
+          : null,
       dynamicEFL: 0,
       currentEPSD: options.pupilSemiDiameterMm,
       currentPhysStopSD: options.stopSemiDiameterMm,

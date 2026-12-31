@@ -6,13 +6,35 @@ export const mtf = {
   "mtf.axis.sensor": "Sensorhöhe (mm)",
   "mtf.overSensor": "Simulierte MTF über der Sensorhöhe",
   "mtf.axisMark": "Optische Achse",
-  "mtf.centerline": "Shift {shift} mm · Sensormittellinie von oben (−) über die Mitte (0) nach unten (+).",
+  "mtf.centerline":
+    "Shift {shift} mm · Bewegung entlang der langen Sensorseite: von oben (−) über die Mitte (0) nach unten (+).",
   "mtf.top": "Oben",
   "mtf.bottom": "Unten",
   "mtf.radius": "Achsabstand (mm)",
   "mtf.table.bySensor": "MTF nach Sensorhöhe, sagittal / tangential — {values}",
-  "mtf.tilt":
-    "Bei aktiver Verschwenkung ist keine MTF verfügbar. Für die Shift-Analyse die Verschwenkung auf 0° setzen.",
+  "mtf.tilt": "Bei Tilt ist nur die geometrische MTF verfügbar. Für Beugung und Feldkarten Tilt auf 0° setzen.",
+  "mtf.target.label": "Objektebene",
+  "mtf.target.parallel": "Sensorparallel",
+  "mtf.target.scheimpflug": "Nach Scheimpflug",
+  "mtf.target.help":
+    "„Sensorparallel“ misst ein ebenes Motiv parallel zum Sensor. Durch den Tilt bleibt davon nur ein Streifen scharf. „Nach Scheimpflug“ misst die geneigte Ebene, auf die das Objektiv scharfstellt. Sie dreht sich um eine Scharnierlinie im Abstand J = f / sin(Tilt) vom Objektiv. Beide Ebenen gehen durch den scharfgestellten Punkt auf der Objektivachse und verwenden eine Sensorlage für das gesamte Bild.",
+  "mtf.target.header": "Tilt {tilt}° · {target}",
+  "mtf.target.facing": "Objektebene {distance} vor dem Sensor",
+  "mtf.target.alongAxis": "Schärfeebene parallel zur Objektivachse · Scharnierabstand J {hinge}",
+  "mtf.target.inclined": "Schärfeebene {angle}° zur Sensorebene · Scharnierabstand J {hinge}",
+  "mtf.target.coincide": "Bei 0° Tilt sind beide Objektebenen gleich.",
+  "mtf.target.unreachable":
+    "Jenseits des Punkts, an dem die Schärfeebene das Unendliche erreicht. Dort gibt es kein Motiv, daher wird keine MTF gezeichnet.",
+  "mtf.target.virtual": "Jenseits von Unendlich: kein Motiv",
+  "mtf.target.span": "Die Schärfeebene wird von {min} bis {max} mm abgebildet.",
+  "mtf.target.full": "Ganzen Sensor zeigen",
+  "mtf.target.fit": "Auf diesen Bereich zoomen",
+  "mtf.target.none":
+    "Das gesamte Bild liegt jenseits des Punkts, an dem die Schärfeebene das Unendliche erreicht. Es gibt also kein Motiv zum Messen. Näher fokussieren, Tilt oder Shift ändern oder „Sensorparallel“ wählen.",
+  "mtf.target.partial": "teilweise konvergiert",
+  "mtf.target.verified":
+    "Jede Kurve endet bei der letzten Sensorhöhe, für die diese Frequenz bestätigt ist. Höhere Frequenzen können früher enden.",
+  "mtf.target.undefined": "Hier ließ sich keine Schärfeebene bestimmen. Versuchen Sie es mit „Sensorparallel“.",
   "mtf.physicalFocus":
     "Alle Felder haben eine gemeinsame Fokusebene. Das Diagramm verläuft von oben nach unten über den Sensor. Karten verwenden Radien von der optischen Achse bis zur entferntesten Bildecke.",
   "mtf.extent":
@@ -30,6 +52,9 @@ export const mtf = {
   "mtf.shareOfStation": "{percent} des modellierten Bildfelds je Zoomstellung",
   "mtf.notEstablished": "nicht nachgewiesen",
   "mtf.mainAperture": "Eingestellte Blende",
+  "mtf.mapShift.label": "Shift-Richtung",
+  "mtf.mapShift.short": "Entlang der kurzen Seite",
+  "mtf.mapShift.long": "Entlang der langen Seite",
   "mtf.mainAt": "f/{fNumber} (eingestellt)",
   "mtf.status.converged": "konvergiert",
   "mtf.status.unconverged": "nicht konvergiert",
@@ -38,6 +63,7 @@ export const mtf = {
   "mtf.status.withheld": "zurückgehalten",
   "mtf.status.error": "Fehler",
   "mtf.status.outsideModel": "außerhalb des Modells",
+  "mtf.status.noSubject": "kein Motiv",
   "mtf.statusCount": "{count} {status}",
   "mtf.statusPoints": "Punkte: {counts} (je ein Wertepaar sagittal/tangential)",
   "mtf.statusError": "Fehler: {error}",

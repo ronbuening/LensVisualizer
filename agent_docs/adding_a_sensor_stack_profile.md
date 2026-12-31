@@ -32,8 +32,11 @@ and the kind `estimated`.
    - `id`: camera or design family, basis and version (`sony-a7r-teardown-v1`). An id is part of shared links. When the
      optics of a profile change, add a new version and remove the old one; a link to the old one then says that it is
      no longer available. A corrected citation or wording keeps the id.
+   - `mounts`: only the mounts the glass represents. Use an empty list for a comparison reference with no interchangeable mount.
    - `layers`: in order from lens to image, with thickness, nd, νd, the catalog `glass` where the source names or
-     clearly fits one, and the air behind each. The last gap reaches the image.
+     clearly fits one, and the air behind each. The last gap reaches the image. For a high-Abbe material without
+     catalog data, supply `dPgF` from published dispersion when available so spectral MTF can use it. Follow the
+     same normal-line convention as for lens elements.
    - `sources`: full citations, each with what it establishes. Name publication numbers and links.
    - `assumptions`: everything the sources leave open: air gaps, an assumed index, whether a coating or filter glass is
      treated as clear glass.

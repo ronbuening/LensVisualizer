@@ -333,17 +333,20 @@ const OBSTRUCTED_DIFFRACTION: MtfNote = { code: "obstructed-diffraction" };
  *
  * @param state - prepared optical state
  * @param preferred - reader's preferred MTF method
+ * @param tilted - a nonzero lens tilt requires geometric MTF
  * @returns the usable method and the reason to disable diffraction, when applicable
  */
 export function resolveMtfMethod(
   state: PreparedGeometry,
   preferred: MtfMethod,
+  tilted = false,
 ): {
   method: MtfMethod;
   diffractionUnavailable: MtfNote | null;
 } {
-  const diffractionUnavailable: MtfNote | null =
-    state.traceGeometry.traversal.kind === "generalized"
+  const diffractionUnavailable: MtfNote | null = tilted
+    ? { code: "tilt-diffraction" }
+    : state.traceGeometry.traversal.kind === "generalized"
       ? FOLDED_DIFFRACTION
       : (state.surfaces[state.lens.stop.surfaceIndex]?.innerSd ?? 0) > 0
         ? OBSTRUCTED_DIFFRACTION
@@ -456,8 +459,7 @@ export function assessMtfSupport(
   }
   if (options.movementActive || options.fieldMap) {
     const context = request.perspectiveTraceContext;
-    if (options.movementActive && (!context || context.pose.movement.tiltDeg !== 0))
-      return reject("active-movement", { code: "active-movement" });
+    if (options.movementActive && !context) return reject("active-movement", { code: "active-movement" });
     const format = imageFormatMetadata(lens.source.catalog.imageFormat);
     const { point, normal } = context?.sensorPlane ?? state.imagePlane;
     if (
@@ -473,9 +475,25 @@ export function assessMtfSupport(
     )
       return reject("unsupported-path", { code: "physical-frame" });
     // Parallel translation leaves relative pupil errors unchanged. The sensor centre moves in lens coordinates.
-    const shiftMm = context?.pose.cameraToLensPoint(point)[1] ?? 0;
-    if (options.fieldMap) support.fieldMap = { widthMm: format.widthMm, heightMm: format.heightMm, shiftMm };
-    else support.shiftedSensor = { shiftMm, halfHeightMm: format.heightMm / 2 };
+    const shiftMm = context?.pose.movement.shiftMm ?? 0;
+    if (context?.pose.movement.tiltDeg) {
+      if (options.fieldMap) return reject("active-movement", { code: "tilt-map" });
+      if (options.method === "diffraction") return reject("method-unavailable", { code: "tilt-diffraction" });
+      support.tilt = {
+        tiltDeg: context.pose.movement.tiltDeg,
+        pivotOffsetMm: context.pose.pivotPoint[2] - point[2],
+        mode: options.targetMode ?? "sensor-parallel",
+      };
+    }
+    if (options.fieldMap)
+      support.fieldMap = {
+        widthMm: format.widthMm,
+        heightMm: format.heightMm,
+        shiftMm,
+        ...(options.mapShiftSide === "long" ? { shiftSide: "long" as const } : {}),
+      };
+    // The movement acts along the frame's longer side, the camera turned so that side is upright.
+    else support.shiftedSensor = { shiftMm, halfHeightMm: Math.max(format.widthMm, format.heightMm) / 2 };
   }
   if (!mtfAxialImagePlane(state)) return rejectPath();
   if (options.method === "diffraction") {
@@ -498,13 +516,16 @@ export function assessMtfSupport(
   }
   const fields = options.fieldFractions ?? MTF_FIELDS;
   const frequencies = options.frequenciesPerMm ?? MTF_FREQUENCIES;
+  // Aperture comparisons can repeat the main scan's boundary and three extra interior points.
+  const maxSignedFields =
+    2 * MTF_MAX_FIELDS - 1 + (support.tilt?.mode === "scheimpflug" && !options.sampleTargetBoundary ? 4 : 0);
   if (
     !Number.isFinite(options.pupilSemiDiameterMm) ||
     options.pupilSemiDiameterMm <= 0 ||
     !Number.isFinite(options.stopSemiDiameterMm) ||
     options.stopSemiDiameterMm <= 0 ||
     !fields.length ||
-    fields.length > (support.shiftedSensor ? 2 * MTF_MAX_FIELDS - 1 : MTF_MAX_FIELDS) ||
+    fields.length > (support.shiftedSensor ? maxSignedFields : MTF_MAX_FIELDS) ||
     fields.some((f) => !Number.isFinite(f) || f < (support.shiftedSensor ? -1 : 0) || f > 1) ||
     !frequencies.length ||
     frequencies.length > MTF_MAX_FREQUENCIES ||
@@ -512,7 +533,15 @@ export function assessMtfSupport(
     !MTF_GRID_CAPS.includes(options.maxGridSize ?? MTF_DEFAULT_GRID_CAP)
   )
     return reject("invalid-input", { code: "invalid-request" });
-  // Untyped callers (audit scripts) must name the plane too: no silent default exists.
+  if (
+    options.targetMode !== undefined &&
+    options.targetMode !== "sensor-parallel" &&
+    options.targetMode !== "scheimpflug"
+  )
+    return reject("invalid-input", { code: "invalid-request" });
+  if (options.mapShiftSide !== undefined && options.mapShiftSide !== "short" && options.mapShiftSide !== "long")
+    return reject("invalid-input", { code: "invalid-request" });
+  // Untyped callers (audit scripts) must name the image plane. Only the target mode has a default.
   if (!MTF_FOCUS_MODES.includes(options.focus)) return reject("invalid-input", { code: "focus-mode-required" });
   // Untyped callers can still pass a retired method name, which would otherwise compute as geometric.
   if (options.method !== "geometric" && options.method !== "diffraction")

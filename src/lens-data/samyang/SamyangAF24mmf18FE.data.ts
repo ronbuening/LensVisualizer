@@ -307,6 +307,10 @@ const LENS_DATA = {
     { label: "19", R: -20.832, d: 1, sd: 14, medium: 11 },
     { label: "20", R: -149.521, d: 15.994, sd: 15.2 },
   ],
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The last gap includes the air-equivalent thickness of the filter at surfaces 21–22. The source view omits its aberrations.",
+  },
 
   focus: {
     closeFocusM: 0.19,

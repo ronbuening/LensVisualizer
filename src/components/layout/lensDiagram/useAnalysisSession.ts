@@ -267,7 +267,7 @@ export default function useAnalysisSession(
         text: analysisReasonText(centeredGuard.reason),
       }
     : movementUnsupported
-      ? { kind: "movement", text: activeTab === "mtf" ? msg("mtf.tilt") : MOVEMENT_GUARD_TEXT }
+      ? { kind: "movement", text: MOVEMENT_GUARD_TEXT }
       : null;
 
   return { renderer, jobSource, held, busy, notices, guard };

@@ -182,6 +182,11 @@ const LENS_DATA = {
     // Image distance from gaps: infinity value computed from this same scaled prescription; the patent does not publish it.
     { label: "10", R: -51.565, sd: 11.6 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   // Carl Zeiss Contax literature gives 3 ft (0.9144 m) for the 50mm f/1.5; 0.9 m is the rounded value, used here as
   // the object-to-image endpoint, as in sonnar-50f15.

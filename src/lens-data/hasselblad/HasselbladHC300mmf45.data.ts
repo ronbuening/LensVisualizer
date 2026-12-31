@@ -192,6 +192,10 @@ const LENS_DATA = {
     { label: "16", R: 42.11, d: 8.54, sd: 23.0, medium: 9 }, // G32→G33 junction
     { label: "17", R: 205.07, d: 70.18, sd: 23.5 }, // G33 rear → BFD
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 70.180 mm air gap after surface 17 ends within 0.004 mm of paraxial focus.",
+  },
 
   /* ── Focus configuration ── */
   focus: { closeFocusM: 2.695, description: "Inner focus — Group 20 (G21+G22 cemented doublet) translates rearward." },

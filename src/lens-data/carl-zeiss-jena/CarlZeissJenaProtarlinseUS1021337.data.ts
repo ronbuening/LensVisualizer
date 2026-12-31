@@ -109,6 +109,11 @@ const LENS_DATA = {
     { label: "4", R: -6.6, d: 0.66, sd: 4.5, medium: 4 },
     { label: "5", R: -13.4, d: 109.1747, sd: 4.5 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This historical prescription specifies no digital camera or sensor glass at the image plane.",
+    comparisonAir: true,
+  },
   focus: { closeFocusM: 1e15, description: "Infinity focus only; the patent gives no close-focus data." },
   aperture: { nominalFNumber: 12.5, maxFNumber: 22, fStops: [12.5, 16, 22] },
   projection: { kind: "rectilinear", maxTraceFieldDeg: 5 },

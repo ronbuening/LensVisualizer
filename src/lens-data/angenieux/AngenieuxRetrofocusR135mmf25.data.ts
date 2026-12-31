@@ -165,6 +165,11 @@ const LENS_DATA = {
     // Active image gap uses the independently traced BFL; patent-scaled BFL is 36.743mm.
     { label: "11", R: -19.32, d: 37.15297793331098, sd: 8.75 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This historical prescription specifies no digital camera or sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 0.914,

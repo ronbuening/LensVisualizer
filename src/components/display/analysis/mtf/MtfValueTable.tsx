@@ -216,7 +216,7 @@ export default function MtfValueTable({
                     : null}
                   <td style={cell}>{shown ? field.validRays : ""}</td>
                   <td style={{ ...cell, textAlign: "left", color: t.muted }}>
-                    {advanced
+                    {advanced || field.partialConvergence
                       ? mtfFieldStatusLabel(field)
                       : field.reason === "outside-modeled-field"
                         ? msg("mtf.status.outsideModel")
