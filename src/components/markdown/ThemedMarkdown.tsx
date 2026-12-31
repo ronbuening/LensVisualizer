@@ -27,6 +27,7 @@ import FrontRearDefocusDiagram from "../diagram/sphericalAberration/FrontRearDef
 import SpherochromatismDiagram from "../diagram/sphericalAberration/SpherochromatismDiagram.js";
 import LensBendingDiagram from "../diagram/sphericalAberration/LensBendingDiagram.js";
 import DesignGoalsDiagram from "../diagram/sphericalAberration/DesignGoalsDiagram.js";
+import StaticThemedFigure from "../diagram/StaticThemedFigure.js";
 import type { Theme } from "../../types/theme.js";
 import { SITE_URL, canonicalPagePath, localizedPagePath, normalizeSitePageUrl } from "../../utils/seo/siteUrls.js";
 
@@ -330,23 +331,14 @@ function renderMarkdownImage(src: string | undefined, alt: string | undefined, t
   }
 
   if (src?.includes("/diagrams/diffractive-optics/")) {
-    /* These figures are static files that carry a dark and a light drawing behind a prefers-color-scheme query. An
-     * image answers that query from its own color-scheme, so setting it makes the figure follow the page theme rather
-     * than the system setting. The min-width matches the spherical-aberration figures above. */
+    /* The diffractive-optics figures are static two-theme files; StaticThemedFigure draws the page theme's half of
+     * each one inline. The min-width matches the spherical-aberration figures above. */
     return (
       <figure style={{ margin: "24px 0", textAlign: "center" }}>
         <div style={{ overflowX: "auto" }}>
-          <img
-            src={src}
-            alt={alt ?? ""}
-            style={{
-              display: "block",
-              width: "100%",
-              minWidth: 560,
-              height: "auto",
-              colorScheme: isDark ? "dark" : "light",
-            }}
-          />
+          <div style={{ minWidth: 560 }}>
+            <StaticThemedFigure src={src} alt={alt ?? ""} isDark={isDark} />
+          </div>
         </div>
         {caption}
       </figure>

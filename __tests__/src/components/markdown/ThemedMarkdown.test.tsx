@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { screen } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import katex from "katex";
 import type { Nodes } from "mdast";
 import { fromMarkdown } from "mdast-util-from-markdown";
@@ -14,7 +14,7 @@ import { mathFromMarkdown } from "mdast-util-math";
 import { gfmFootnote } from "micromark-extension-gfm-footnote";
 import { gfmTable } from "micromark-extension-gfm-table";
 import { math } from "micromark-extension-math";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import ThemedMarkdown from "../../../../src/components/markdown/ThemedMarkdown.js";
 import themes from "../../../../src/utils/theme/themes.js";
 import { ARTICLE_CONTENT } from "../../../../src/utils/content/homepageContent.js";
@@ -107,40 +107,34 @@ describe("ThemedMarkdown article links", () => {
   });
 });
 
-/* Every `/diagrams/...` image reference in the article corpus renders as one of two kinds of figure. Most
- * substitute an inline React diagram. The diffractive-optics series ships static files that hold a dark and a
- * light drawing, shown as an <img> (jsdom drops its color-scheme style, so the theme is not checked here). Either
- * way the root <svg> is sized by `width="100%"` and its viewBox: browsers parse a root `height` attribute as an SVG
- * length, so a CSS-only value such as "auto" logs a console error per figure on every article view. The <figure>
- * must also sit outside the markdown paragraph, since HTML forbids block content in <p>. Sweeping the corpus keeps
- * a newly added figure from reintroducing either fault, and catches a reference to a static file that is not
- * there. */
+/* Every `/diagrams/...` image reference in the article corpus renders as an inline <svg>. Most substitute a React
+ * diagram; the diffractive-optics series ships static two-theme files that StaticThemedFigure reads and draws
+ * inline. Browsers parse the root <svg> `height` attribute as an SVG length, so a CSS-only value such as "auto"
+ * logs a console error per figure on every article view; responsive sizing has to come from `width="100%"` plus
+ * the viewBox aspect ratio instead. The <figure> must also sit outside the markdown paragraph, since HTML forbids
+ * block content in <p>. Sweeping the corpus keeps a newly added figure from reintroducing either, and catches a
+ * static figure whose file is missing or not in the two-theme form. */
 const SVG_LENGTH = /^\d+(\.\d+)?(px|%|em|rem)?$/;
-const STATIC_FIGURES = "/diagrams/diffractive-optics/";
 const PUBLIC_DIR = join(dirname(fileURLToPath(import.meta.url)), "../../../../public");
 
-function rootSizeOffence(path: string, viewBox: string, width: string | null, height: string | null): string[] {
-  const sized = /^0 0 \d+ \d+$/.test(viewBox) && width === "100%";
-  if (sized && (height === null || SVG_LENGTH.test(height))) return [];
-  return [`${path}: viewBox="${viewBox}" width="${width}" height="${height}"`];
-}
-
-/** Checks the <img> of a static two-theme figure and the root element of the file it points at. */
-function staticFigureOffence(figure: Element, path: string): string[] {
-  const img = figure.querySelector("img");
-  if (img?.getAttribute("src") !== path) return [`${path}: rendered no <img> of the static file`];
-  let root: string;
-  try {
-    root = /<svg\b[^>]*>/.exec(readFileSync(join(PUBLIC_DIR, path), "utf8"))?.[0] ?? "";
-  } catch {
-    return [`${path}: no such file under public/`];
-  }
-  const attr = (name: string) => new RegExp(`\\s${name}="([^"]*)"`).exec(root)?.[1] ?? null;
-  return rootSizeOffence(path, attr("viewBox") ?? "", attr("width"), attr("height"));
+/** Answers fetch from `public/` plus any extra files given by path, as the site serves static figures. */
+function servePublicFiles(extra: Record<string, string> = {}) {
+  vi.stubGlobal("fetch", (url: string) => {
+    let body: string | null;
+    try {
+      body = extra[url] ?? readFileSync(join(PUBLIC_DIR, url), "utf8");
+    } catch {
+      body = null;
+    }
+    return Promise.resolve({ ok: body !== null, text: () => Promise.resolve(body ?? "") });
+  });
 }
 
 describe("ThemedMarkdown article figures", () => {
-  it("renders every article diagram reference as a bare figure sized by width and viewBox", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("renders every article diagram reference as a bare inline <svg> figure sized by width and viewBox", async () => {
+    servePublicFiles();
     const paths = [
       ...new Set(
         Object.values(ARTICLE_CONTENT).flatMap((entry) =>
@@ -156,19 +150,49 @@ describe("ThemedMarkdown article figures", () => {
 
     const figures = Array.from(container.querySelectorAll("figure"));
     expect(figures).toHaveLength(paths.length);
+    /* Static figures draw once their file has been read. */
+    await waitFor(() => expect(paths.filter((_, i) => !figures[i].querySelector("svg"))).toEqual([]));
     const offenders = figures.flatMap((figure, i) => {
-      if (figure.closest("p")) return [`${paths[i]}: <figure> nested inside <p>`];
-      if (paths[i].startsWith(STATIC_FIGURES)) return staticFigureOffence(figure, paths[i]);
       const svg = figure.querySelector("svg");
       if (!svg) return [`${paths[i]}: rendered no inline <svg>`];
-      return rootSizeOffence(
-        paths[i],
-        svg.getAttribute("viewBox") ?? "",
-        svg.getAttribute("width"),
-        svg.getAttribute("height"),
-      );
+      if (figure.closest("p")) return [`${paths[i]}: <figure> nested inside <p>`];
+      const viewBox = svg.getAttribute("viewBox") ?? "";
+      const width = svg.getAttribute("width");
+      const height = svg.getAttribute("height");
+      const sized = /^0 0 \d+ \d+$/.test(viewBox) && width === "100%";
+      if (sized && (height === null || SVG_LENGTH.test(height))) return [];
+      return [`${paths[i]}: viewBox="${viewBox}" width="${width}" height="${height}"`];
     });
     expect(offenders).toEqual([]);
+  });
+
+  it("draws a static two-theme figure in the page theme, and keeps the image when the file cannot be read", async () => {
+    const drawing = (name: string, fill: string) =>
+      `<g class="${name}" font-size="11"><rect width="8" height="4" fill="${fill}"/><text x="1" y="2">${name}</text></g>`;
+    const file =
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 4" width="100%" role="img" aria-label="Two themes">` +
+      `<style>.do-light { display: none; }</style>${drawing("do-dark", "#000")}${drawing("do-light", "#fff")}</svg>`;
+    servePublicFiles({ "/diagrams/diffractive-optics/synthetic.svg": file });
+    const markdown = "![](/diagrams/diffractive-optics/synthetic.svg)\n\n![](/diagrams/diffractive-optics/absent.svg)";
+    const page = (isDark: boolean) => (
+      <ThemedMarkdown markdown={markdown} theme={themes.dark} isDark={isDark} variant="article" />
+    );
+
+    const { container, rerender } = renderWithRouter(page(false));
+    const figure = await screen.findByRole("img", { name: "Two themes" });
+    expect(figure.tagName.toLowerCase()).toBe("svg");
+    expect(figure.querySelector("style")).toBeNull();
+    expect(figure.querySelector("rect")?.getAttribute("fill")).toBe("#fff");
+    expect(figure.querySelector("g")?.getAttribute("font-size")).toBe("11");
+    expect(figure.textContent).toBe("do-light");
+
+    rerender(page(true));
+    const darkFigure = screen.getByRole("img", { name: "Two themes" });
+    expect(darkFigure.querySelector("rect")?.getAttribute("fill")).toBe("#000");
+    expect(darkFigure.textContent).toBe("do-dark");
+
+    const fallback = container.querySelector('img[src="/diagrams/diffractive-optics/absent.svg"]');
+    expect(fallback).not.toBeNull();
   });
 });
 
