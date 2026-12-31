@@ -29,3 +29,9 @@ Patent: US 2,983,193, Fig. 2 prescription / Fig. 1 section
 - Visually rechecked `patents/US2983193.pdf`, PDF page 3. L4 remains patent coordinate `1.66700 / 32.2`.
 - CDGM H-ZF39 is within the runtime catalog-equivalent window (`Δnd = -0.000200`, `Δνd = +0.85`).
 - Relabeled only L4 as an H-ZF39 optical equivalent while leaving the production supplier unspecified; the other five unresolved glass rows remain unchanged. No prescription geometry changed.
+
+## 2026-12-31 - Production reference check
+
+US 2,983,193, Fig. 1 and normalized Fig. 2. The opposed cemented pairs face the wide central diaphragm space. Kodak M-351A, SK-8661-1B identifies the 152.58 mm f/3.5 and 93.43 mm back focus. Its text confirms the six-element Gauss form, but no readable section was recovered to choose between the printed 36 and test 36.7 spacing or assign an iris coordinate.
+
+[Source](https://www.pacificrimcamera.com/rl/01539/01539.pdf#page=3)

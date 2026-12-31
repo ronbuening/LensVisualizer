@@ -246,3 +246,16 @@ value that admits the raise, and surface 5 takes 14.2 mm. Surface 4 (14.3 mm) is
 still past its 12.949 mm turnover. After the change the validator reports no errors, the image-circle check lists no
 undersized surface, and traced corner coverage is 100 %. Wide open at design focus the vignetting tab reads RI through
 20.29° (0.61); the 23.19° corner is still refused at maximum referred deviation 0.0506, against 0.05529 before.
+
+## 2026-12-31 — L39 Nokton lands
+
+[Cosina, L mount, p. 1](https://www.cosina.co.jp/wp-content/uploads/2024/01/L-tele.pdf#page=1)
+shows the tall front positive, stepped second and third lenses, deep cups facing the stop,
+cemented rear pair and separate double-aspheric last lens. Compare JP 2000-330014 A,
+Example 2, Fig. 3 at infinity. The drawing agrees in layout, including the flat lands.
+
+Using the 0.066 mm/px measurements above, extend the drawing of surfaces 4 and 6 to
+17.2 and 15.3 mm. Surface 8 extends to the existing 15.5 mm cemented rim. A fourth
+land on surface 5 out to 15.3 mm would increase the combined sag to 1.202 mm against
+the 1.151 mm allowance in the 1.2378 mm gap. Keep that edge tapered. The three lands
+pass the surface probe with unchanged optical caps and gap limit.

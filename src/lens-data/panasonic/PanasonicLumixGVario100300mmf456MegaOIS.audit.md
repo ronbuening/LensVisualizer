@@ -301,3 +301,9 @@ half-field (6.51°), FOPEN 4.11397 and the vignetting curve are unchanged, and t
 **Open points outside this review's edit list.** The `subtitle` reads "probable production correlation" while the
 pre-deploy section above records "qualified production correlation". Gap labels read "D5" etc.; the patent prints d5,
 d8, d19, d24 and BF.
+
+## 2026-12-31 - Production reference check
+
+US 8,451,542 B2, Example 1, Fig. 1(a) at infinity, wide. The original H-FS100300 factory cutaway has the blue inner front component behind the tall leading shell, a long interval, small separated clusters and a short rear stack. The wide panel is the closest spacing comparison. Some boundaries wash out in the illustration, particularly in the final stack. Neither the seam count there nor small changes in rear rim height can be confirmed at this resolution.
+
+[Source](https://www.panasonic.com/sg/consumer/camera-camcorder/lumix-g-series/lumix-g-lens/h-fs100300.html)

@@ -23,6 +23,6 @@ The centered, wide-open infinity trace remained at f/2.820. The chief ray reache
 
 ## 2026-12-31 — Production geometry follow-up
 
-US 4,170,403 Example 1, Fig. 1 at infinity. Five singles including a squared first shoulder, thick second positive and three closely set rear elements. Konica 703-132 is the six-element five-group version and cannot establish the outer diameter of the later front shell.
+US 4,170,403 Example 1, Fig. 1 at infinity. The archived later f/22 section shows five separate elements, a deep concavity under a squared front shoulder, thick isolated second positive and a negative followed by two positives increasing in height. This distinguishes it from the earlier six-element f/16 version in sheet 703-132.
 
-[Production reference](https://www.pacificrimcamera.com/rl/02831/02831.pdf)
+[Production reference](https://www.buhla.de/Foto/Konica/Objektive/e35_28.html) · [Konica specifications](https://www.pacificrimcamera.com/rl/02831/02831.pdf)

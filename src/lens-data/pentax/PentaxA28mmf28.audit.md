@@ -121,3 +121,9 @@ Kogaku Kogyo Co., Ltd." is the catalog's spelling for all 33 Asahi files (front 
 Kaisha).
 
 Open: the iris position, as above.
+
+## 2026-12-31 - Production reference check
+
+US 4,468,100, Example 1, Fig. 1 at infinity. The middle A 28 mm on p. 36 shows the two large front shells stepping down to the third positive, then the smaller positive, flared cemented pair and thin last lens. The diaphragm marks sit closer to L4 than the modeled midpoint of d6. The earlier section estimate puts them about 4.3 mm behind S6 instead of 2.31 mm. The patent does not dimension that coordinate. Keep the station and rear opening provisional pending a better axial measurement.
+
+[Source](https://www.cameramanuals.org/lenses/pentax_smc_a_lenses.pdf#page=39)

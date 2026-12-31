@@ -28,3 +28,9 @@ from 0.722 to 0.866 at the corner. Admitting the outer rays lowers the on-axis p
 diffraction MTF at the design plane from 0.766 to 0.682 at 10 lp/mm and from 0.172 to
 0.082 at 30 lp/mm. At half stop radius those values stay at 0.917 and 0.676. Both runs
 converged at 0%, 50%, 85% and 100% field for all three stations at both stop radii.
+
+## 2026-12-31 — Production geometry follow-up
+
+JP S55-21005 A Example 1, Fig. 4 p. 10 at telephoto infinity. The archived 35–70/3.5 section is closer to wide with a large gap after four elements. A tall nearly flat front, biconvex element and two negative menisci lead into the low five-element rear with two elements after the diaphragm. Compare shape across the station change.
+
+[Production reference](https://www.buhla.de/Foto/Konica/Objektive/e35-70_35.html)

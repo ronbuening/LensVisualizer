@@ -211,3 +211,9 @@ Open: the L1 rear / resin rim (24 mm against the figure's 21.3 mm) and the slope
 field limit no longer depends on S2/S3A. The resin's `Unmatched` label cannot be improved from the patent: Table 3 gives
 only nd 1.52010 and νd 50.8, and columns 2 and 7 call it a resin layer cemented to a glass lens, with no name, no
 other line indices and no partial dispersion.
+
+## 2026-12-31 - Production reference check
+
+US 5,568,323, Example 3 at infinity. The corresponding Figs. 9–10 are incompatible with the four-unit prescription. The archived Ricoh diagram read supports a hybrid L1 with a different flange and marked rear L12–13. The overlay borrows Example 5 Fig. 17, so it cannot resolve the Example 3 openings.
+
+[Source](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/image/construct/sz-faz28-70f28.jpg)

@@ -9,6 +9,6 @@
 
 ## 2026-12-31 — Production geometry follow-up
 
-JP S54-30821 A Example 1, Fig. 1(A) at infinity. Konica 703-140 lists six elements in five groups. The Lens Legend illustration retains the patent’s figure number and surface labels. It offers no independent production measurement for the tapered inner pair, rear cemented seam or first rim, which already carries a field margin.
+JP S54-30821 A Example 1, Fig. 1(A) at infinity. Sheet 703-140 gives six elements in five groups. The archived section adds the tall first element, beveled shoulders facing the diaphragm, smaller rear doublet with a nearly straight seam and small biconvex terminal. The bevel angles remain estimates.
 
-[Production reference](https://www.pacificrimcamera.com/rl/02831/02831.pdf)
+[Production reference](https://www.buhla.de/Foto/Konica/Objektive/e40_18.html) · [Konica specifications](https://www.pacificrimcamera.com/rl/02831/02831.pdf)

@@ -189,3 +189,9 @@ axial clip and no blocked chief ray at keyframes 0 and 10. `audit:surface` repor
 4.1°.
 
 Open: the iris position and the intermediate focus law remain modelling choices, as recorded above.
+
+## 2026-12-31 - Production layout check
+
+US 4,812,026, Example 2, Fig. 5 at infinity. Compared the overlay with the earlier direct Ricoh reading of the FA★ 300/4.5 ED [IF]. The chamfer at the third lens leads into paired elements on either side of the diaphragm and the separated rear meniscus. Ricoh gives approximate L2, L3 and L4 heights of 0.90, 0.74 and 0.68 relative to L1, versus 0.91, 0.72 and 0.68 on the patent section. This supports the existing ratios. The A★ 300/4 in the Pentax-A manual is a different design and supplies no dimensions.
+
+[Source 1](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index35_others.html) · [Source 2](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/image/construct/t-fa300f45.jpg)

@@ -11,6 +11,6 @@ Coverage improves from 4/8 to 8/8: L2/L3 use qualified S-BAL35 curves, L7 uses J
 
 ## 2026-12-31 — Production geometry follow-up
 
-JP S55-87117 A Example 1, Fig. 1 at infinity. Konica 703-169 lists eight air-spaced elements and 84° coverage. No usable factory section obtained for the beveled second and third shells, broad central fourth singlet or very narrow sixth-to-seventh clearance. Keep current curvature endpoints.
+JP S55-87117 A Example 1, Fig. 1 at infinity. Sheet 703-169 gives eight singles, 84° and f/16 minimum. The paired archive diagrams associate the nested front trio, waisted fourth element and thin, almost flat final positive with the f/22 variant. The older f/16 section shows an early gap, a shorter rectangular fourth element and a compact rear cell. Leave the minimum aperture attribution open pending an original sheet for this later section.
 
-[Production reference](https://www.pacificrimcamera.com/rl/02831/02831.pdf)
+[Production reference](https://www.buhla.de/Foto/Konica/Objektive/e24_28.html) · [Konica specifications](https://www.pacificrimcamera.com/rl/02831/02831.pdf)

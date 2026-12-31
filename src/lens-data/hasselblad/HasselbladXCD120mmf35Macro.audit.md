@@ -72,3 +72,13 @@ Paragraph 0041 (PDF p. 17, printed p. 4) defines the distance from image plane 5
 | 0 / 2 | `focus.conjugates` | Undeclared | 429.9341 mm, `image-plane` | THI2 1.41023; THI7 13.39504; THI11 4.62225; THI13 42.19990; THI16 10.22703 | +0.257358038 / +10.752610 | -1469.604284 |
 
 Every added declaration is `consistent` with `referenceDiscriminated: true`. The source-published flags already include these states.
+
+## 2026-12-31 — XCD 120 Macro data sheet
+
+[Manufacturer section](https://cdn.hasselblad.com/5ba77cd9-e533-4092-b0c5-1de362ee4e63_xcd-35120mm-datasheet-en.pdf#page=1)
+
+US 2020/0192060 A1, Example 2, Fig. 5 at infinity. The thin separated front
+positive, compact block with two cemented pairs, long central space crossing
+the stop, rear positive and doublet, and isolated negative last lens agree.
+The cover plate behind it is distinct. Keep the tabulated apertures. The sheet
+does not establish group travel to 1:2.

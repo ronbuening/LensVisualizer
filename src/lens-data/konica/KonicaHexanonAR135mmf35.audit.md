@@ -9,6 +9,6 @@
 
 ## 2026-12-31 — Production geometry follow-up
 
-JP S54-55423 A Example 1, Fig. 1 at infinity. Konica automatic 703-192 supports four groups and four elements, a better candidate than the earlier preset lens. The specifications do not establish the isolated third lens’s rear chamfer or the relative heights of the two leading singlets.
+JP S54-55423 A Example 1, Fig. 1 at infinity. The later archived 135/3.5 section shows two similar-height front singlets separated from a deeply cut smaller negative and another long gap to a small, nearly flat-faced positive. The earlier version puts the negative close to the leading pair. Sheet 703-192 alone cannot resolve that distinction.
 
-[Production reference](https://www.pacificrimcamera.com/rl/02831/02831.pdf)
+[Production reference](https://www.buhla.de/Foto/Konica/Objektive/e135_35.html) · [Konica specifications](https://www.pacificrimcamera.com/rl/02831/02831.pdf)

@@ -90,3 +90,13 @@ Ksana 21mm (same source family) is the precedent.
 Follow-ups:
 
 - None.
+
+## 2026-12-31 — Simera optical section
+
+[Manufacturer section](https://thypoch.com/en/simera/50mm)
+
+CN 118244463 A, Example 1, Fig. 1 at infinity. Both views show a tall front positive,
+an ED doublet with a deep hollow facing the stop, a smaller aspheric positive,
+a second doublet and two close rear singles. The factory diagram supports the flat
+lands at 5 and 9 and the step up to the last lens. Its floating element label does
+not dimension the close spacing.

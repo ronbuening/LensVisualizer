@@ -265,3 +265,9 @@ Coordinator follow-up, same day: the two figure lands the second review proposed
 r8 `rimCutDepthMm` 5.44 (land 20.68 mm) and r16 `sd` 12.1 → 12.8 with `rimCutDepthMm` 2.14 (land 12.155 mm, outside
 the 12.096 mm tele beam by more than the 0.05 mm margin). The surface validator, including its rim-cut beam check,
 reports no errors.
+
+## 2026-12-31 — Production drawing comparison
+
+US 2004/0042087 A1 Embodiment 3 Fig. 3A at 52.468 mm infinity. The original 50–200 mm instructions show the broad front trio, the reduced-height central groups, long airspace before the stop assembly and terminal separated singlets. This corroborates the September 2010 SWD catalogue comparison recorded with the prescription, including ED positions L12, L43 and L51. The SWD announcement confirms three ED elements and 16 elements in 15 groups. The original sheet alone cannot establish SWD identity or refine near-focus motion. Retain the patent openings as estimated.
+
+[Section 1](https://lens-club.ru/public/files/pdfs/a0da92fc74aef5e7d814c782af76de82.pdf#page=1) [Section 2](https://www.sec.gov/Archives/edgar/vprr/0702/07028240.pdf#page=86)

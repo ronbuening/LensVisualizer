@@ -13,3 +13,9 @@ All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugate
 ## 2026-12-24 — L3 glass label
 
 Printed pair 1.69680 / 56.47. L3 now takes the curve of the discontinued SCHOTT LAK31 (1.69673 / 56.42; Δnd −0.0001, Δνd −0.05) in place of CDGM H-LaK12, which missed by −0.29 in νd. The trace keeps the printed nd; only the dispersion curve changes. On axis at infinity the g focus moves by −0.002 mm and the C and F foci by 0.001 mm. That is 0.01 % of the focal length, so it was not compared with the patent's figures.
+
+## 2026-12-31 — Production geometry follow-up
+
+JP S62-249119 A Example 4, Fig. 10 at infinity. The archived AF 20/2.8 section confirms the wide shallow front positive, much steeper smaller second shell, negative beside a flat-faced element, thick positive ahead of the diaphragm and stepped-up terminal pair. The diagram cannot dimension the inferred stop split in d12 or certify rear focus travel.
+
+[Production reference](https://minolta.eazypix.de/AF/20_2,8_cross.jpg)

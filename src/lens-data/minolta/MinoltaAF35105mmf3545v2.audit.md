@@ -162,3 +162,9 @@ The catalog retains the marketed aperture. No glass geometry or clear radius cha
 
 The axial aperture check now traces f/3.600, 4.200 and 4.659 from wide to telephoto. All three stations
 fall within 3% of the design values. The small residual telephoto rim limit remains.
+
+## 2026-12-31 — Production geometry follow-up
+
+US 4,871,239 Example 3, Fig. 3 at wide infinity. The AF 35–105 New cutaway corroborates the taper from the tall doublet through the thin meniscus and small variator to the long d13, then a separate positive before a cemented pair and two final elements. This establishes the layout only. The drawing cannot resolve the printed d13 or r21 departure conflict.
+
+[Production reference](https://minolta.eazypix.de/AF/35-105_3,4-4,5_new_cross.jpg)
