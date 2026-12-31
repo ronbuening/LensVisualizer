@@ -11,17 +11,17 @@ Preview the full glass report set with `npm run generate:glass-reports`.
 
 ## Summary
 
-- **1410** lenses scanned
-- **1383** visible lenses scanned
-- **892** lenses fully covered by trusted chromatic data
-- **885** visible lenses fully covered by trusted chromatic data
-- **883** lenses fully covered by strict Sellmeier data
-- **876** visible lenses fully covered by strict Sellmeier data
+- **1413** lenses scanned
+- **1386** visible lenses scanned
+- **895** lenses fully covered by trusted chromatic data
+- **888** visible lenses fully covered by trusted chromatic data
+- **886** lenses fully covered by strict Sellmeier data
+- **879** visible lenses fully covered by strict Sellmeier data
 - **9** lenses fully covered only after measured line-index data
 - **9** visible lenses fully covered only after measured line-index data
-- **13489 / 14876** non-air surfaces use strict catalog Sellmeier data
+- **13516 / 14903** non-air surfaces use strict catalog Sellmeier data
 - **90.7%** strict Sellmeier surface coverage overall
-- **13504 / 14876** non-air surfaces use trusted chromatic data
+- **13531 / 14903** non-air surfaces use trusted chromatic data
 - **90.8%** trusted chromatic coverage overall
 - **154 / 472** historical sodium D surfaces use name-verified catalog dispersion data
 - **294 / 355** native e-line surfaces use name-verified catalog Sellmeier data
@@ -730,6 +730,7 @@ Six-digit codes are not considered because their encoded coordinates are nd/νd.
 | [SAMYANG AF 85mm f/1.4 FE](../../src/lens-data/samyang/SamyangAF85mmf14.data.ts) | 11/11 | 11 | 11/11 |
 | [SIGMA 14mm f/4 (Sigma dp0 Quattro)](../../src/lens-data/sigma/SigmaDp0Quattro14mmf4.data.ts) | 11/11 | 11 | 11/11 |
 | [SIGMA 85mm f/1.4 EX DG HSM](../../src/lens-data/sigma/Sigma85mmf14EXDGHSM.data.ts) | 11/11 | 11 | 11/11 |
+| [SIGMA 8mm f/3.5 EX DG CIRCULAR FISHEYE](../../src/lens-data/sigma/Sigma8mmf35EXDGCircularFisheye.data.ts) | 11/11 | 11 | 11/11 |
 | [SIGMA 90mm f/2.8 DG DN | Contemporary](../../src/lens-data/sigma/Sigma90mmf28DGDN.data.ts) | 11/11 | 11 | 11/11 |
 | [SONY E 18-55mm f/3.5-5.6 OSS](../../src/lens-data/sony/SonyE1855mmf3556.data.ts) | 11/11 | 11 | 11/11 |
 | [SONY FE 85mm f/1.4 GM](../../src/lens-data/sony/SonyFE85mmF14GM.data.ts) | 11/11 | 11 | 11/11 |
@@ -749,6 +750,7 @@ Six-digit codes are not considered because their encoded coordinates are nd/νd.
 | [CANON NEW FD 28mm f/2](../../src/lens-data/canon/CanonNewFD28mmf2.data.ts) | 10/10 | 10 | 10/10 |
 | [CANON RF 600mm f/11 IS STM](../../src/lens-data/canon/CanonRF600mmf11ISSTM.data.ts) | 10/10 | 10 | 10/10 |
 | [CANON RF-S 14-30mm f/4-6.3 IS STM PZ](../../src/lens-data/canon/CanonRFS1430mmF463ISSTMPZ.data.ts) | 10/10 | 10 | 10/10 |
+| [CANON RF-S 55-210mm f/5-7.1 IS STM](../../src/lens-data/canon/CanonRFS55210mmf571ISSTM.data.ts) | 10/10 | 10 | 10/10 |
 | [FUJIFILM FUJINON 35mm f/4 (Fujifilm GFX100RF)](../../src/lens-data/fujifilm/FujifilmGFX100RF35mmf4.data.ts) | 10/10 | 10 | 10/10 |
 | [FUJIFILM FUJINON GF 63mm f/2.8 R WR](../../src/lens-data/fujifilm/FujifilmFujinonGf63mmf28RWR.data.ts) | 10/10 | 10 | 10/10 |
 | [FUJIFILM FUJINON XC 13-33mm f/3.5-6.3 OIS](../../src/lens-data/fujifilm/FujifilmFujinonXC1333mmf3563OIS.data.ts) | 10/10 | 10 | 10/10 |
@@ -1106,6 +1108,7 @@ Six-digit codes are not considered because their encoded coordinates are nd/νd.
 | [SCHNEIDER-KREUZNACH TECHNIKA SUPER-ANGULON 75mm f/8](../../src/lens-data/schneider-kreuznach/SchneiderTechnikaSuperAngulon75mmf8.data.ts) | 6/6 | 6 | 6/6 |
 | [SCHNEIDER-KREUZNACH XENON 50mm f/1.9](../../src/lens-data/schneider-kreuznach/SchneiderXenon1950.data.ts) | 6/6 | 6 | 6/6 |
 | [SIGMA 16.6mm f/4 (Sigma DP1x)](../../src/lens-data/sigma/Sigma16mmf4DP1X.data.ts) | 6/6 | 6 | 6/6 |
+| [TAMRON SP 300mm f/5.6 (54B)](../../src/lens-data/tamron/TamronSP300mmf5654B.data.ts) | 6/6 | 6 | 6/6 |
 | [VIVITAR SERIES 1 135mm f/2.3 AUTO TELEPHOTO](../../src/lens-data/vivitar/VivitarSeries1135mmf23.data.ts) | 6/6 | 6 | 6/6 |
 | [VIVITAR SERIES 1 200mm f/3 VMC](../../src/lens-data/vivitar/VivitarSeries1200mmf3.data.ts) | 6/6 | 6 | 6/6 |
 | [VOIGTLÄNDER COLOR-SKOPAR 35mm f/3.5 Aspherical](../../src/lens-data/voigtlander/VoigtlanderColorSkopar35mmf35Aspherical.data.ts) | 6/6 | 6 | 6/6 |
