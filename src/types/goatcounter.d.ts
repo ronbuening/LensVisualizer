@@ -9,6 +9,8 @@ interface GoatCounter {
   titled?: boolean;
   /** Set when count.js asked for the path before the document had this page's title. */
   passedOver?: boolean;
+  /** Set once a page view has been sent, and with it the query string that names a campaign. */
+  counted?: boolean;
 }
 
 interface Window {

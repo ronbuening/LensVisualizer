@@ -24,6 +24,7 @@ import { resolveOpticalConfigurationKey } from "../catalog/lensCatalog.js";
 import { resolveTeleconverterKey } from "../catalog/teleconverterCatalog.js";
 import { loadedFocusRange } from "./useLensState.js";
 import { isFixedFocus } from "../../optics/optics.js";
+import { keepUncountedCampaign } from "../pageViews.js";
 
 const URL_UPDATE_DEBOUNCE_MS = 100;
 
@@ -66,17 +67,20 @@ export default function useURLSync(
       /* A lens page that has just entered comparison is about to be left; its entry stays as it was. */
       if (isLensPage && fresh.lens.comparing) return;
       if (isLensPage || isComparePage) {
-        const url = buildRouteLensViewUrl(
-          fresh,
-          comparisonLenses,
-          window.location.pathname,
+        const url = keepUncountedCampaign(
+          buildRouteLensViewUrl(
+            fresh,
+            comparisonLenses,
+            window.location.pathname,
+            window.location.search,
+            isComparePage,
+          ),
           window.location.search,
-          isComparePage,
         );
         if (url !== window.location.pathname + window.location.search) history.replaceState(null, "", url);
       } else {
-        const url = buildLegacyLensViewUrl(fresh, comparisonLenses, window.location.search);
         const current = window.location.search;
+        const url = keepUncountedCampaign(buildLegacyLensViewUrl(fresh, comparisonLenses, current), current);
         if (url !== current) {
           history.replaceState(null, "", url || window.location.pathname);
         }
@@ -152,8 +156,8 @@ export default function useURLSync(
     if (isLensPage) return;
     // On compare pages, navigation is handled by LensViewer via React Router
     if (isComparePage) return;
-    const url = buildLegacyLensIdentityUrl(stateRef.current, window.location.search);
     const current = window.location.search;
+    const url = keepUncountedCampaign(buildLegacyLensIdentityUrl(stateRef.current, current), current);
     if (url !== current) {
       history.replaceState(null, "", url || window.location.pathname);
     }
