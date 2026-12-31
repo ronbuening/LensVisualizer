@@ -187,9 +187,11 @@ const LENS_DATA = {
   /* (moved from asph) ── Aspherical coefficients ──
    * Patent convention is the standard conic constant K. All six Example-1 aspheres use K = -1.
    */
+  // Fig. 1, S1–4 span 152 px / 12.7 mm. S2, S7 and S14A have square shoulders.
+  // S6A cap/edge = 200/235 (0.851 ± 0.008). Cut before the facing S7 land, clear of the beam.
   surfaces: [
-    { label: "1", R: 206.778, d: 2, sd: 23.4, medium: 1 },
-    { label: "2", R: 37.927, d: 0.2, sd: 23 },
+    { label: "1", R: 206.778, d: 2, sd: 25.5, medium: 1 },
+    { label: "2", R: 37.927, d: 0.2, sd: 23, rimExtensionSd: 25.5 },
     { label: "3", R: 36.117, d: 10.5, sd: 23, medium: 2 },
     { label: "4", R: "flat", d: 0.1, sd: 20.1 },
     {
@@ -204,10 +206,10 @@ const LENS_DATA = {
       label: "6A",
       R: 25.094,
       d: 10.781,
-      sd: 18.6,
+      sd: 19.2, rimCutDepthMm: 6.09,
       asphere: { K: -1, A4: 8.780333e-6, A6: 6.142542e-9, A8: 1.134598e-11, A10: -1.127929e-14, A12: 0 },
     },
-    { label: "7", R: -39.174, d: 2, sd: 16.1, medium: 4 },
+    { label: "7", R: -39.174, d: 2, sd: 16.1, rimExtensionSd: 19, medium: 4 },
     { label: "8", R: 29.583, d: 12.45, sd: 16.8, medium: 5 },
     { label: "9", R: -48.431, d: 0.1, sd: 18.7 },
     { label: "10", R: 50, d: 7.4, sd: 18.7, medium: 6 },
@@ -224,7 +226,7 @@ const LENS_DATA = {
     {
       label: "14A",
       R: 18.133,
-      sd: 15.6,
+      sd: 15.6, rimExtensionSd: 16.6,
       asphere: { K: -1, A4: -5.606567e-5, A6: 3.230809e-7, A8: -1.207755e-9, A10: 2.733286e-12, A12: -2.838987e-15 },
     },
     {

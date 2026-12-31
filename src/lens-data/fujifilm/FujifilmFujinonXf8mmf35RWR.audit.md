@@ -51,3 +51,9 @@ The printed prescription broadly reproduces Figure 21's d-line LSA, close-ray as
 ### Follow-ups
 
 Model limitation retained: the final two vignetting samples still refuse RI, at 59.2° with cosine-map-folds (maxDev 0.0147) and 62.2° with rays-not-localized (0.0784). Earlier samples retain RI. Obtain independent clear-aperture information or investigate the outer-pupil trace/domain in the shared engine before changing coefficients, shrinking rims, or claiming edge illumination. No queue file was edited within this single-lens assignment.
+
+## 2026-12-31 — Front element shoulder
+
+JP 2023-001878 A, Example 7, PDF p. 38. The concave face of the first element ends in a flat shoulder. The [manufacturer section](https://fujifilm-x.b-cdn.net/wp-content/uploads/2025/11/image-85.png?height=327&width=388) confirms the front element layout. In the patent drawing (section crop scaled to 560 px on its long side), the curved opening spans roughly 210 px across a 312 px blank. These are visual estimates for identifying the shoulder. The modeled blank diameter remains 28 mm.
+
+Extended the flat on S2 from 10.5 to 14 mm to meet the front rim. The optical semi-diameter stays at 10.5 mm. The rim clearance check passed. Sampled diffraction MTF and illumination results were unchanged at full and half stop radius at the initial focus and zoom settings.

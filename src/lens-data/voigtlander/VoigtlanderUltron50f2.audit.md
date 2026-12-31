@@ -29,3 +29,7 @@ the Dynaron 100mm f/4.5 uses for the same printed pair, in place of OHARA S-BAH2
 rows fit the coordinates equally well and differ in partial dispersion (PgF 0.5780 against 0.5837). The trace keeps
 the printed nd; only the dispersion curve changes. On axis at infinity the g focus moves by +0.005 mm; the C and F
 foci move by 0.001 mm or less. That is 0.01 % of the focal length, so it was not compared with the patent's figures.
+
+## 2026-12-31 — Axial aperture and section review
+
+[US 2,627,204](https://patents.google.com/patent/US2627204A/en), Example II, Fig. 3 on PDF p. 2. The rear cemented junction reaches about 90 pixels from the axis over a 306 px vertex span of 31.879 mm, approximately 9.4 mm with about 0.3 mm uncertainty from the stroke and registration. The inferred S8 radius rises from 9.0 to 9.5 mm to clear the f/2 axial ray at the authored precision. The adjoining face heights, air spaces and stop stay fixed. The aperture census changes from f/2.07 to f/2.00. The sampled field-edge transmitted fraction remains 17.7% at 23.73°.

@@ -23,3 +23,11 @@ The 101-position zoom sweep at three focus settings reports zero hidden surface 
 - The source tabulates all three infinity states. The focal lengths match (16.49 / 31.51 / 48.57 mm).
 - The zoom gaps after S6, S17A and S19A match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Cross-section and rim check
+
+WO 2024/057734 A1, Example 17, Fig. 35, wide and tele. The wide front rim spans about 212 px at 30.171 mm diameter. Carry the S2 land from the 11.853 mm clear radius to 15.0855 mm. The opening spans about 166 px. Fujifilm also shows the stepped first negative ahead of two smaller elements.
+
+The lands leave the optical caps unchanged. At the initial zoom and focus, sampled 10 and 30 lp/mm MTF and illumination results agree with the previous model at full and half pupil radius.
+
+[Manufacturer section](https://fujifilm-x.b-cdn.net/wp-content/uploads/2024/05/XF16-50mmF28-48-R-LM-WR_cross-1.jpg)

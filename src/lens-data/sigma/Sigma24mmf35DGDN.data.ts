@@ -192,6 +192,7 @@ const LENS_DATA = {
     },
   ],
 
+  // JP 2022-067328 A, PDF p. 21. S2 ends at 9.3 mm. Its flat land reaches the 12.1 mm front rim.
   surfaces: [
     {
       label: "1A",
@@ -201,7 +202,7 @@ const LENS_DATA = {
       medium: 1,
       asphere: { K: 0, A4: 2.22205e-05, A6: -4.69259e-08, A8: 8.56143e-10, A10: -2.54125e-12, A12: 3.90193e-15, A14: 0 },
     },
-    { label: "2", R: 10.3967, d: 8.0142, sd: 9.3 },
+    { label: "2", R: 10.3967, d: 8.0142, sd: 9.3, rimExtensionSd: 12.1 },
     { label: "3", R: -18.8622, d: 0.8, sd: 8.8, medium: 2 },
     { label: "4", R: -47.0701, d: 0.15, sd: 8.8 },
     { label: "5", R: -393.9653, d: 2.6943, sd: 8.8, medium: 3 },

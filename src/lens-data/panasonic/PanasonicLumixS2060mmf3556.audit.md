@@ -122,3 +122,11 @@ meniscus), is unchanged. The wide analysis field now runs to 47.4° (20.08 mm, 9
 - The zoom gaps after S2, S9, S17 and S19A match the print at every station.
 - The gap after S21 is a fixed length plus the change in the printed BF (0.03347 / 0.03308 / 0.00531 mm).
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Cross-section and rim check
+
+JP 2021-179551 A, Numerical Example 2, Fig. 3, middle station. The first variator element spans about 76 px at 30.8 mm diameter. S4 has a flat from 12.5 to 15.4 mm. The opening spans about 58 px. Panasonic shows the tall negative immediately behind the isolated collector. The existing clear radius is retained.
+
+The lands leave the optical caps unchanged. At the initial zoom and focus, sampled 10 and 30 lp/mm MTF and illumination results agree with the previous model at full and half pupil radius.
+
+[Manufacturer section](https://www.panasonic.com/content/dam/common/Global/Learn-More/this-is-the-optical-design-department-seventh-edition/Image_5.png)

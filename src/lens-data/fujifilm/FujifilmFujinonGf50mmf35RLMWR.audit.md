@@ -17,3 +17,9 @@ Patent: US20200166730A1.
 Reference evidence: “The object distance is a distance on the optical axis from the object to the lens surface closest to the object side.”
 
 The declared states already carry published focus flags. No prescription, gap, image-plane, or existing conjugate value changes.
+
+## 2026-12-31 — Cross-section and rim check
+
+Fig. 1. S13–14 span about 37 px / 3.63 mm. L31 has a front land from 12.4 to 15.8 mm. US20200166730A1. The GF 50mm cross-section shows the same square shoulder on the large negative member preceding the final positive element. The patent shows a smaller step at the front cemented boundary. Keep that interface continuous. Sampled MTF and relative illumination were identical at full and half pupil radius.
+
+[Manufacturer section](https://fujifilm-x.b-cdn.net/wp-content/uploads/2019/10/gf50mmf35-R-lm-wr_feature01_en-2.png?height=427&width=560)

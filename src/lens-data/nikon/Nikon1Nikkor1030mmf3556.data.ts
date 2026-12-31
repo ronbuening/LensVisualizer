@@ -197,6 +197,8 @@ const LENS_DATA = {
     },
   ],
 
+  // Fig. 13, wide end. L11 spans about 191 px at 19.8 mm diameter.
+  // Extend S2A from 8 to 9.9 mm.
   surfaces: [
     { label: "1", R: 21.1624, d: 1.3, sd: 9.9, medium: 1 },
     {
@@ -204,6 +206,7 @@ const LENS_DATA = {
       R: 9.1533,
       d: 5.6715,
       sd: 8.0,
+      rimExtensionSd: 9.9,
       asphere: { K: -0.3204, A4: -4.72344e-6, A6: 1.65253e-7, A8: -1.4879e-9, A10: -9.66922e-13 },
     },
     { label: "3", R: 183.3314, d: 1.0, sd: 8.2, medium: 2 },

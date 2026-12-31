@@ -218,3 +218,9 @@ evidence of an opaque edge.
 - The gap after S29 is the printed d29 (13.4000 / 19.9157 / 30.3717 mm) with the change in the printed BF (0.02728 /
   0.03369 / -0.06036 mm) folded in.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Front element shoulder
+
+US 2024/0192475 A1, Numerical Example 1, PDF p. 2. The concave face of the first element ends in a flat shoulder. The [manufacturer section](https://panasonic.jp/content/experience-fragments/panasonic/jp/ja/content/dc/products/S-R1428/lp4_ind1_S-R1428_cxf/master/_jcr_content/root/c_lay014/c_lay001_434717760_c_2052461972/c_lay011/c_gen003.coreimg.jpeg/1710406568965/lumix-s-14-28-img04.jpeg) confirms the front element layout. In the patent drawing (section crop scaled to 560 px on its long side), the curved opening spans roughly 168 px across a 236 px blank. These are visual estimates for identifying the shoulder. The modeled blank diameter remains 42 mm.
+
+Extended the flat on S2 from 15.2 to 21 mm to meet the front rim. The optical semi-diameter stays at 15.2 mm. The rim clearance check passed. Sampled diffraction MTF and illumination results were unchanged at full and half stop radius at the initial focus and zoom settings.

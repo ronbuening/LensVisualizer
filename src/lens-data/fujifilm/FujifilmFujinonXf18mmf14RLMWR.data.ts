@@ -275,6 +275,7 @@ const LENS_DATA = {
 
   /* ── Surface prescription ── */
   /* (moved from asph) ── Aspherical coefficients ── */
+  // US 2022/0011542 A1, PDF p. 2. S2A ends at 12.2 mm. Its flat land reaches the 14.8 mm front rim.
   surfaces: [
     {
       label: "1A",
@@ -304,6 +305,7 @@ const LENS_DATA = {
       R: 14.3565,
       d: 11.0287,
       sd: 12.2,
+      rimExtensionSd: 14.8,
       asphere: {
         K: -5.3296751,
         A4: 3.1069943e-4,

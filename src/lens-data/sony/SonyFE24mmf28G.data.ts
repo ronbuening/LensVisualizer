@@ -202,9 +202,11 @@ const LENS_DATA = {
     },
   ],
 
+  // JP 2022-030896 A, Fig. 1, PDF p. 19. The flat behind the front element
+  // continues from S2’s 7.32 mm optical radius to the 8.93 mm rim.
   surfaces: [
     { label: "1", R: 27.692, d: 0.9, sd: 8.93, medium: 1 },
-    { label: "2", R: 10.708, d: 6.301, sd: 7.32 },
+    { label: "2", R: 10.708, d: 6.301, sd: 7.32, rimExtensionSd: 8.93 },
     { label: "3", R: -29.255, d: 0.7, sd: 5.64, medium: 2 },
     { label: "4", R: 36.278, d: 0.2, sd: 5.42, medium: 3 },
     { label: "5A", R: 72.902, d: 2.215, sd: 5.41, asphere: { K: 0, A4: 1.6217e-4, A6: 5.4176e-7, A8: 1.8017e-8, A10: 0, A12: 0, A14: 0 } },

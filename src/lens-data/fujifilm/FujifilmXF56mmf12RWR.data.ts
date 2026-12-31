@@ -220,6 +220,7 @@ const LENS_DATA = {
     },
   ],
 
+  // Example 2, Fig. 4. S6–8 span 99 native px / 8.92 mm. S8 cap/edge = 137/185 (0.741 ± 0.009).
   surfaces: [
     { label: "1", R: 51.64985, d: 6.98, sd: 25.6, medium: 1 },
     { label: "2", R: -2367.27, d: 1.5, sd: 25.4, medium: 2 },
@@ -228,7 +229,7 @@ const LENS_DATA = {
     { label: "5", R: 117.41127, d: 0.5, sd: 21.3 },
     { label: "6", R: 24.69651, d: 7.59, sd: 17.8, medium: 4 },
     { label: "7", R: 899.853, d: 1.33, sd: 17.6, medium: 5 },
-    { label: "8", R: 19.00859, d: 6.81, sd: 16.4 },
+    { label: "8", R: 19.00859, d: 6.81, sd: 16.7, rimCutDepthMm: 4.57 },
     { label: "STO", R: "flat", d: 3.34 },
     {
       label: "10A",

@@ -22,7 +22,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * carries the drawn 20.5 mm rim of the square-cut L5–L6 block, the same height
  * as its rear face. Junctions 6, 18 and 24 sit 0.3–0.6 mm above the drawing so
  * the sampled off-axis rays do not first clip at a cemented interface.
- * The renderer joins unequal front and rear rims with a straight edge, so L1,
+ * The renderer joins unequal front and rear rims with a straight edge, so
  * L2, L4 and L20, drawn in Fig. 11 as square blocks with flat mounting lands,
  * show a slanted edge; their rear faces keep the drawn curve-end heights.
  * Diagram labels follow Fig. 11: elements L1–L21, groups G1 and G2, meniscus
@@ -468,9 +468,10 @@ const LENS_DATA = {
     },
   ],
 
+  // JP 2025-099854 A, PDF p. 64. S2 ends at 34.5 mm. Its flat land reaches the 44.5 mm front rim.
   surfaces: [
     { label: "1", R: 109.2625, d: 3.2, sd: 44.5, medium: 1 },
-    { label: "2", R: 56.82, d: 7.4594, sd: 34.5 },
+    { label: "2", R: 56.82, d: 7.4594, sd: 34.5, rimExtensionSd: 44.5 },
     { label: "3", R: 97.5361, d: 2.2, sd: 33.5, medium: 2 },
     { label: "4", R: 25.8504, d: 16.968, sd: 23.0 },
     { label: "5", R: -919.4422, d: 6.3047, sd: 23.0, medium: 3 },

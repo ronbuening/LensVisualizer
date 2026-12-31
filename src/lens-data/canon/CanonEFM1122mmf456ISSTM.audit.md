@@ -26,3 +26,9 @@ Patent: US 2014/0098253 A1, Numerical Example 3, Figure 5
 - The source tabulates all three infinity states. The focal lengths match (11 / 15.5 / 22 mm).
 - The zoom gaps after S6, S17A, S19 and S22 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Front element shoulder
+
+US 2014/0098253 A1, Numerical Example 3, PDF p. 6. The concave face of the first element ends in a flat shoulder. The [manufacturer section](https://global.canon/ja/c-museum/wp-content/uploads/2015/05/ef429-lens-construction2.png) confirms the front element layout. In the patent drawing (section crop scaled to 560 px on its long side), the curved opening spans roughly 138 px across a 222 px blank. These are visual estimates for identifying the shoulder. The modeled blank diameter remains 32.1 mm.
+
+Extended the flat on S2A from 10.26 to 16.05 mm to meet the front rim. The optical semi-diameter stays at 10.26 mm. The rim clearance check passed. Sampled diffraction MTF and illumination results were unchanged at full and half stop radius at the initial focus and zoom settings.

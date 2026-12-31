@@ -281,6 +281,8 @@ const LENS_DATA = {
     },
   ],
 
+  // WO 2021/199923 A1, cover section, PDF p. 1. The flat behind the front element
+  // continues from S2A’s 19.365 mm optical radius to the 26.39 mm rim.
   surfaces: [
     {
       label: "1A",
@@ -295,6 +297,7 @@ const LENS_DATA = {
       R: 15.036,
       d: 11.07,
       sd: 19.365,
+      rimExtensionSd: 26.39,
       asphere: { K: -5.94e-1, A4: 5.9716e-6, A6: -2.5549e-9, A8: -4.95e-11, A10: 8.1327e-14, A12: -3.5142e-16 },
     },
     { label: "3", R: 36.239, d: 1.5, sd: 18.41, medium: 2 },

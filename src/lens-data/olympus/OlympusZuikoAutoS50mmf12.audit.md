@@ -55,3 +55,16 @@ Patent: US 4,099,843, Example 6
 
 - `catalog.fNumber.design` = 1.2: `patents/US4099843.pdf` PDF p10, col. 7, line ~10, Embodiment 6 header "f = 100, F 1.2, f_B = 74.62". Stop `nominalFNumber` 1.2 is not faster.
 - `catalog.focalLengthMm.design` = 50: the same header states f = 100, multiplied by the documented ×0.500 scale (r₁ 82.171 → 41.086 confirms it).
+
+## 2026-12-31 — Rear group semi-diameters
+
+US 4,099,843 Fig. 1 (PDF p. 2) shows the penultimate singlet extending above and below both neighbors.
+On a 750 px high overlay its rim is about 205 px from the axis, versus 174–184 px for the modeled faces
+at roughly 11 px/mm. The figure illustrates the family and does not specify clear diameters for Embodiment 6.
+Use a conservative 17.5 mm for S10 and S11 (formerly 16 and 17 mm), inside the drawn outline.
+
+At infinity the sampled wide-open axial pupil fraction rises from 0.753 to 0.768. Clipping remains.
+The corner stays at 0.171. The drawing gives no reason to enlarge the neighboring doublet to reach f/1.2.
+
+Canonical validation and rim checks passed. Photopic diffraction MTF converged before and after at
+0, 50, 85 and 100% field with the full and half stop radii at this position.

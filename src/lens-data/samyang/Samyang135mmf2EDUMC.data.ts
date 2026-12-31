@@ -220,6 +220,7 @@ const LENS_DATA = {
     },
   ],
 
+  // Fig. 1, S1–8 span about 128 px / 40.61 mm. S5 and S8 end in flat shoulders.
   surfaces: [
     { label: "1", R: 88.0, d: 8.297, sd: 32.4, medium: 1 },
     { label: "2", R: 509.786, d: 0.1, sd: 31.71 },
@@ -231,7 +232,7 @@ const LENS_DATA = {
       sd: 26.4, // source C/2 = 24.4 mm; raised to clear the f/2.07 axial beam (see sourceErrata)
       medium: 3,
     },
-    { label: "5", R: 49.902, d: 1.257, sd: 24.29 },
+    { label: "5", R: 49.902, d: 1.257, sd: 24.29, rimExtensionSd: 28.78 },
     {
       label: "6",
       R: 50.71,
@@ -250,7 +251,7 @@ const LENS_DATA = {
       label: "8",
       R: 34.926,
       d: 35.316,
-      sd: 19.0, // source C/2 = 14.7 mm; raised to clear the f/2.07 axial beam (see sourceErrata)
+      sd: 19.0, rimExtensionSd: 23.6, // source C/2 = 14.7 mm; raised to clear the f/2.07 axial beam (see sourceErrata)
     },
     // Patent KR 101802036 B1, Example 1 Table 1, prints C = 28.56 mm clear diameter at the stop.
     { label: "STO", R: "flat", d: 0.7 },

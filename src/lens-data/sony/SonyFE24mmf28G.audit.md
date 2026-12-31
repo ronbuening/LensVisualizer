@@ -79,3 +79,9 @@ The retained rows are `consistent` under the 25-diffraction-depth criterion. Exi
 Reference evidence: 「撮影距離」は物体から光学系の最も物体側の面までの光軸上の距離である。
 
 Table 3 prints gap labels D(5) and D(7), with values 4.520/2.978 and 2.535/4.077; these values match the authored D(11) and D(16) keyframes. Paragraph 0076 explicitly defines the first-surface reference.
+
+## 2026-12-31 — Front meniscus shoulder
+
+JP 2022-030896 A, Example 1, Fig. 1, PDF p. 19. The first meniscus has a square shoulder in front of the narrow negative element before the stop. [Sony’s section](https://www.sony.jp/products/picture/y_SEL24F28G_Composition.jpg) confirms the front group layout. With the patent page scaled to 900 px on its long side, the opening spans about 55 px across a 71 px blank. Allow a few pixels for line width and resampling. These proportions identify the shoulder. The existing optical radii supply its dimensions.
+
+S2 retains its 7.32 mm clear radius. Its flat extends to the front rim at 8.93 mm. Canonical validation and the rim check passed. Sampled diffraction MTF and illumination at the initial focus and zoom settings were unchanged at full and half stop radius.

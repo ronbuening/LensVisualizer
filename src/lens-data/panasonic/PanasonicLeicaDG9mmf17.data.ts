@@ -226,10 +226,11 @@ const LENS_DATA = {
    *  Patent Table 1B. Convention: κ = K (standard conic).
    *  Verified: K values produce physically reasonable sag profiles.
    */
+  // Numerical Example 1, Fig. 1A, PDF p. 2. Estimated rims clear the design beam. See the aperture audit.
   surfaces: [
     // ── G1A: Negative front group (L1–L6) ──
     { label: "1", R: 21.5241, d: 1.3, sd: 14.2, medium: 1 },
-    { label: "2", R: 11.4951, d: 2.8898, sd: 10.1 },
+    { label: "2", R: 11.4951, d: 2.8898, sd: 10.1, rimExtensionSd: 14.2 },
     {
       label: "3A",
       R: 10.1831,
@@ -250,6 +251,7 @@ const LENS_DATA = {
       R: 6.6667,
       d: 4.6172,
       sd: 8.0,
+      rimExtensionSd: 9.5,
       asphere: { K: -7.48255e-1, A4: -2.83442e-5, A6: 9.67121e-7, A8: -8.90069e-8, A10: 1.25287e-9, A12: -6.87122e-12 },
     },
     { label: "5", R: 20.3566, d: 0.8, sd: 7.2, medium: 3 },
@@ -264,27 +266,27 @@ const LENS_DATA = {
     { label: "STO", R: "flat", d: 1.9743 },
 
     // ── G1B: Positive relay group (L7–L9) ──
-    { label: "12", R: 27.9431, d: 1.01, sd: 5.6, medium: 7 }, // L7 front; d = 1.00 + 0.01 (cement)
-    { label: "13", R: 10.5308, d: 6.1121, sd: 5.6, medium: 8 }, // L7→L8 junction
-    { label: "14", R: -20.1096, d: 0.2, sd: 5.8 },
+    { label: "12", R: 27.9431, d: 1.01, sd: 6.5, medium: 7 }, // L7 front; d = 1.00 + 0.01 (cement)
+    { label: "13", R: 10.5308, d: 6.1121, sd: 6.5, medium: 8 }, // L7→L8 junction
+    { label: "14", R: -20.1096, d: 0.2, sd: 6.9 },
     {
       label: "15A",
       R: 26.3044,
       d: 5.2209,
-      sd: 6.0,
+      sd: 7.1,
       medium: 9,
       asphere: { K: 0, A4: -4.21347e-5, A6: 1.05188e-8, A8: -1.99866e-9, A10: -8.71399e-12, A12: 9.90029e-14 },
     },
     {
       label: "16A",
       R: -15.6869,
-      sd: 5.8,
+      sd: 7.1,
       asphere: { K: 0, A4: 2.64024e-5, A6: -4.74134e-7, A8: -1.82935e-10, A10: -5.27974e-12, A12: -8.61303e-14 },
     }, // variable: G1B–G2 gap (d19)
 
     // ── G2: Focus group (L10+L11 cemented doublet) ──
-    { label: "17", R: 41.5013, d: 2.2219, sd: 5.5, medium: 10 }, // L10 front; d = 2.2119 + 0.01 (cement)
-    { label: "18", R: -187.3904, d: 0.6, sd: 5.5, medium: 11 }, // L10→L11 junction
+    { label: "17", R: 41.5013, d: 2.2219, sd: 5.9, medium: 10 }, // L10 front; d = 2.2119 + 0.01 (cement)
+    { label: "18", R: -187.3904, d: 0.6, sd: 5.9, medium: 11 }, // L10→L11 junction
     { label: "19", R: 12.6474, sd: 5.3 }, // variable: G2–G3 gap (d23)
 
     // ── G3: Field corrector (L12) ──

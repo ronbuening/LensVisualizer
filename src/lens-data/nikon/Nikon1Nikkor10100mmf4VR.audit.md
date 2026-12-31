@@ -40,3 +40,9 @@ is unchanged.
 - `catalog.closeFocusM.marketing` 0.35 m keeps the maker's figure; the focus readout names it beside the close-focus label where the two differ by more than 2 %.
 
 Text sync: analysis: the 0.35 m wide-end figure is marketed metadata; per-station values give the Table 3 close rows.
+
+## 2026-12-31 — Cross-section and rim check
+
+Fig. 18A. S6A–9 span about 35 px / 6.55 mm. S8 carries the shoulder of the compound element. US20200348497A1, page 19. Nikon’s f/4–5.6 section confirms the flat on the rear of L21. Keep the 6.1 mm cap and carry the land to the 8.1 mm substrate edge. The adjacent polymer layer extends to 8.2 mm. The smaller moving pair and rear train show no comparable cut. Sampled MTF and relative illumination were identical at full and half pupil radius.
+
+[Manufacturer section](https://nij.nikon.com/cms/products/nikkor/1mount/1_nikkor_vr_10-100mm_f4-56/img/spec/pic_03.jpg)
