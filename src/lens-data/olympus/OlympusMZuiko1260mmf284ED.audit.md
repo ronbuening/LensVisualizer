@@ -40,3 +40,9 @@ Distance-reference basis: `patent-defined`. The patent states: “OD is a subjec
 - State 2/1: D5 G1-G2=40.54294, D11 G2 float=0.77704, D19 G3-G4=0.8, BF=60.80026, D13 G2-STO=7.42963 mm. The printed finite-spacing column matches these authored gaps.
 
 Residuals retain the authored prescription and image plane. Every declared state already has its published-focus flag.
+
+## 2026-12-31 - Design aperture at infinity
+
+[US 7,583,450 B2](https://patents.google.com/patent/US7583450B2/en), Example 4, Example 4, Zooming Data at infinity (PDF p. 21).
+
+Changed the infinity apertures from f/2.8, f/3.5, f/4.0 to f/2.88, f/3.5, f/4.08. The model derives the iris radius from the design speed and preserves the marketed rating. Axial trace at full aperture in station order gives f/2.880 (STO), f/3.500 (STO), f/4.080 (STO).

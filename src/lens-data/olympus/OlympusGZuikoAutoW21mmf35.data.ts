@@ -151,13 +151,14 @@ const LENS_DATA = {
     },
   ],
 
+  // Fig. 2, scaled to f = 21 mm. The flat rear shoulders meet the front rims of L2 and L3.
   surfaces: [
     { label: "1", R: 34.1313, d: 3.9018, sd: 18.0, medium: 1 },
     { label: "2", R: 67.9665, d: 0.0966, sd: 16.0 },
     { label: "3", R: 19.6203, d: 1.4637, sd: 11.8, medium: 2 },
-    { label: "4", R: 8.6247, d: 3.7842, sd: 7.75 },
+    { label: "4", R: 8.6247, d: 3.7842, sd: 7.75, rimExtensionSd: 11.8 },
     { label: "5", R: 21.525, d: 1.4637, sd: 8.2, medium: 3 },
-    { label: "6", R: 8.6604, d: 2.6523, sd: 6.85 },
+    { label: "6", R: 8.6604, d: 2.6523, sd: 6.85, rimExtensionSd: 8.2 },
     { label: "7", R: 23.3247, d: 12.9213, sd: 7.5, medium: 4 },
     { label: "8", R: -14.8806, d: 0.78015, sd: 7.4 },
     { label: "STO", R: "flat", d: 0.78015 },

@@ -164,3 +164,7 @@ evidence of an opaque edge.
 - The source tabulates all three infinity states. The focal lengths match (18.6 / 50.99 / 130.48 mm).
 - The zoom gaps after S6, S13, S15, S17, S26 and S29 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Production section comparison
+
+[Canon optical section](https://www.canon.com.cn/product/efs18135f3556/). US 2013/0088622 Numerical Example 4, Fig. 13 at 18.6 mm infinity, centered IS. Canon confirms the front doublet and positive meniscus, broad stepped negative assembly, long middle interval and terminal aspheric pair. Canon specifies 16 elements in 12 groups. The model has 11 groups. The small drawing does not resolve a new air boundary reliably. Keep this correlation open.

@@ -196,3 +196,8 @@ nothing undersized. Field coverage traces 21.65 of 21.65 mm with the corner clea
   the figure's proportion rather than the manual reading of about 41–42 mm. If the manual's flush L2 and L3/L4 are
   preferred, the earlier 42.0 mm value passes every check equally.
 - Fig. 1 draws D at about 54 % of d7; the STO stays at the inferred midpoint, a gap split outside this review.
+
+## 2026-12-31 — Production section
+
+[OM production section archived by eSIF](https://esif.world-traveller.org/om-sif/lensgroup/images/600mmf65_diagram.jpg).
+US 3,827,781, Sole example, Fig. 1 at infinity. A tall biconvex front singlet precedes a thin negative lens and cemented pair. Across the long tube the small cemented rear pair agrees. The production figure does not set the faster patent design aperture.

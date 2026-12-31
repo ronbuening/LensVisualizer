@@ -587,3 +587,13 @@ Earned gate: `READY_FOR_BATCH`. `integrationStatus: INTEGRATION_PENDING`.
 ## 2026-11-10 — Metadata fill
 
 - `catalog.fNumber.design` = 4.0: `patents/DE_1096057_B.pdf` PDF p. 1, col. 2, heading of the sole example table "Brennweite f = 1,00; Öffnungsverhältnis 1:4,0; Bildwinkel 12°" (image-only page, read from a render); claim 4 (PDF p. 2, col. 4) repeats 1:4,0. The stop's `nominalFNumber` 4 passes the 0.5% guard.
+
+## 2026-12-31 — Diaphragm variant in the Leitz catalogue
+
+[Leitz, p. 11, upper right](https://www.pacificrimcamera.com/rl/01076/01076.pdf#page=13) shows the
+200 mm Telyt f/4, order 11 063. The first two large singlets, long separation, smaller positive
+meniscus and still smaller rear negative agree with DE 1 096 057 B. The diaphragm bars sit between
+the **third and fourth** lenses in the Leitz cut, between the **second and third** in the patent.
+This supports the reported variant but supplies neither a changeover serial number nor a revised
+table. Retain D in the patent position. The four separate elements are also stated in the catalogue
+at the bottom left. The drawing lower right belongs to the 250 mm Telyt-R.

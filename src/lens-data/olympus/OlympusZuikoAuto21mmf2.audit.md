@@ -157,3 +157,8 @@ and `focus.closeFocusM` 0.267 → 0.2 m. It remains a unit-focus stand-in for th
 **Result.** Focal length 28.49 → 21.00 mm. Passed iris area on axis 41 → 100%. The 21.6 mm corner is reached at 46.4° instead of 37.7°, against the stated 46°.
 The focal lengths of L9 (19.17 → 40.16 mm) and L10 (−105.5 → 41.0 mm) and their descriptions change with the radii.
 The article is rewritten. It had also claimed that claim 7 prints r12 = 68.49. The page prints 68.419. No Olympus chart was compared.
+
+## 2026-12-31 — Production section
+
+[OM production section archived by eSIF](https://esif.world-traveller.org/om-sif/lensgroup/images/21mmf2_diagram.jpg).
+US 4,210,388, Sole example, Fig. 7 at infinity. The front menisci cascade into two almost plane blocks. The middle and rear doublets flank the iris and the thin separated terminal lenses agree.

@@ -29,3 +29,9 @@ Patent: US 2013/0176385 A1, Numerical Example 4
 - The zoom gaps after S6, S12 and the stop match the print at every station.
 - The gap after S22A is the printed spacing less a constant 2.590 mm.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 - Design aperture at infinity
+
+[US 2013/0176385 A1](https://patents.google.com/patent/US20130176385A1/en), Numerical Example 4 (PDF p. 24).
+
+Changed the infinity apertures from f/2.8, f/4.58, f/5.8 to f/2.88, f/4.58, f/5.94. The model derives the iris radius from the design speed and preserves the marketed rating. Axial trace at full aperture in station order gives f/2.880 (STO), f/4.580 (STO), f/5.940 (STO).

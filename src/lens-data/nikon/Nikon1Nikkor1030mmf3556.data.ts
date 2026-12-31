@@ -257,11 +257,11 @@ const LENS_DATA = {
   ],
 
   zoom: {
-    // (moved from nominalFno) Endpoint values are the marketed maximum apertures; the middle value follows the patent design state.
+    // Table 4, Example 4, infinity.
     stations: [
-      { focalLengthMm: 10.3, nominalFNumber: 3.5, published: true, label: "10 mm" },
+      { focalLengthMm: 10.3, nominalFNumber: 3.63, published: true, label: "10 mm" },
       { focalLengthMm: 17.3, nominalFNumber: 4.35, published: true },
-      { focalLengthMm: 29.1, nominalFNumber: 5.6, published: true, label: "30 mm" },
+      { focalLengthMm: 29.1, nominalFNumber: 5.83, published: true, label: "30 mm" },
     ],
     step: 0.004,
   },

@@ -68,3 +68,8 @@ The corner stays at 0.171. The drawing gives no reason to enlarge the neighborin
 
 Canonical validation and rim checks passed. Photopic diffraction MTF converged before and after at
 0, 50, 85 and 100% field with the full and half stop radii at this position.
+
+## 2026-12-31 — Production section
+
+[OM production section archived by eSIF](https://esif.world-traveller.org/om-sif/lensgroup/images/50mmf12_diagram.jpg).
+US 4,099,843, Embodiment 6, Family Fig. 1 at infinity. Three front singles, opposed recesses, curved cement line behind the iris and tall penultimate lens agree. S8 limits the f/1.2 trace to f/1.395. The section shows mechanical steps and cannot establish a larger cemented opening.

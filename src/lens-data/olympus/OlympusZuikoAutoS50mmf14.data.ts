@@ -160,15 +160,16 @@ const LENS_DATA = {
 
   /* ── Surface prescription ── */
   /* (moved from asph) ── Aspherical coefficients ── */
+  // Fig. 1 at ×0.5. The iris-facing lands stop inside the clear central air gap.
   surfaces: [
     { label: "1", R: 30.735, d: 5.79, sd: 18.5, medium: 1 },
     { label: "2", R: 145.26, d: 0.095, sd: 18.5 },
     { label: "3", R: 23.69, d: 3.885, sd: 16.5, medium: 2 },
     { label: "4", R: 40.01, d: 2.34, sd: 15.5 },
     { label: "5", R: 53.085, d: 1.015, sd: 14.6, medium: 3 },
-    { label: "6", R: 13.82, d: 7.8, sd: 12.4 }, // sd/|R| = 0.897 (slope limit)
+    { label: "6", R: 13.82, d: 7.8, sd: 12.4, rimExtensionSd: 14.6 }, // sd/|R| = 0.897 (slope limit)
     { label: "STO", R: "flat", d: 8.985 }, // model choice: just behind r6's clear cap (sag 7.72 mm)
-    { label: "7", R: -14.92, d: 0.965, sd: 11.6, medium: 4 },
+    { label: "7", R: -14.92, d: 0.965, sd: 11.6, rimExtensionSd: 13.4, medium: 4 },
     { label: "8", R: 792.345, d: 5.8, sd: 14.9, medium: 5 },
     { label: "9", R: -25.565, d: 0.095, sd: 14.9 },
     { label: "10", R: -53.085, d: 4.45, sd: 15.8, medium: 6 },

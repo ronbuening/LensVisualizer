@@ -74,3 +74,9 @@ layer's rim thickness falls from 0.206 mm at 10.6 mm to 0.075 mm at 13.5 mm, and
 - The zoom gaps after S5, S21 and S28A match the print at every station.
 - The gap after S15 is the printed spacing less a constant 2.400 mm.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 - Production section comparison
+
+US 7,301,711 B2, Numerical Example 6, Fig. 21 at wide infinity. [Manufacturer section](https://www.ricoh-imaging.co.jp/english/products/star_lens/special/sp_da16-50/).
+
+The Ricoh section is for the HD PLM AW redesign. Its rear pack and internal air breaks differ from the smc SDM model. Retain the earlier design and seek its own drawing.

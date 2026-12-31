@@ -32,3 +32,9 @@ Distance-reference basis: `patent-defined`. The patent states: “Object-to-Imag
 The wide state is numerically ambiguous between references. It is retained because the source table explicitly names “Object-to-Image Distance (OID)”; the table, rather than numerical discrimination, establishes the reference.
 
 Residuals retain the authored prescription and image plane. Every declared state already has its published-focus flag.
+
+## 2026-12-31 - Design aperture at infinity
+
+[US 8,994,842 B2](https://patents.google.com/patent/US8994842B2/en), Example 1, Example 1, infinity (PDF p. 32).
+
+Changed the infinity apertures from f/3.5, f/4.5, f/5.6 to f/3.7, f/4.6, f/5.8. The listed diaphragm radii apply at the 243.2 mm conjugate. The model holds the derived infinity radius fixed through focus at each zoom setting. Axial trace at full aperture in station order gives f/3.700 (STO), f/4.600 (STO), f/5.800 (STO).

@@ -66,3 +66,9 @@ Twelve of thirteen surfaces now trace on catalog curves; the L12 resin stays on 
 - The source tabulates all three infinity states. The focal lengths match (16.48 / 24.07 / 33.95 mm).
 - The zoom gaps after S9, S15, S17A and S24A match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 - Production section comparison
+
+JP 2015-166834 A, Numerical Example 1, Fig. 1 at wide infinity. [Manufacturer section](https://www.sony.co.th/en/electronics/camera-lenses/sel1635z).
+
+Sony SEL1635Z shows a deep negative front shell, second curved negative, narrow positive rear of the first group, long gap, small opposing menisci and final cemented positive block followed by a biconcave singlet. The factory section does not establish exact zoom gaps. Retain the modeled clear apertures. The schematic does not resolve additional bevels or lands.

@@ -208,3 +208,9 @@ and both focus states, both motion overlays and all twelve inspectors. No field 
 - The zoom gaps after S3, S8, S16A, S18 and S20 match the print at every station.
 - The close row of each station (`publishedFocus: [1]`, object at 1000 mm) is tabulated on PDF page 49 and matches.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 - Production section comparison
+
+US 2013/0335617 A1, Numerical Example 4, Fig. 13(a) at wide infinity. [Manufacturer section](https://panasonic.jp/dc/products/H-FS45150.html).
+
+Panasonic H-FS45150 shows the high front doublet, lower compact negative group across the first space, positive relay, thin spaced pair and two rear menisci of unequal height. The rear face of L8 is too small in the brochure to measure the flat. Keep the patent-derived land at S13. The factory section does not establish exact zoom gaps. Retain the modeled clear apertures. The schematic does not resolve additional bevels or lands.

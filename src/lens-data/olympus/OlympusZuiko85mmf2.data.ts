@@ -165,7 +165,7 @@ const LENS_DATA = {
   gaps: { STO: { label: "D₆b", values: [[10.246, 11.789]] }, "9": { label: "BF", values: [[44.011, 54.708]] } },
 
   /* ── Aperture configuration ── */
-  aperture: { nominalFNumber: 2.0, fStops: [2, 2.5, 2.8, 3.5, 4, 5.6, 8, 11, 16] },
+  aperture: { nominalFNumber: 2.04, fStops: [2, 2.5, 2.8, 3.5, 4, 5.6, 8, 11, 16] },
 
   /* ── Group and doublet annotations ── */
   groups: [

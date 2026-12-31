@@ -202,3 +202,15 @@ Removed derived zoom stations and focus keyframes that the solves did not need; 
 Against the earlier model at the same slider position and object: added defocus ≤ 0.0072 mm (0.25 R), half-field ≤ 0.047°, stop radius ≤ 0.000 %, f-number ≤ 0.000 %, variable gaps ≤ 0.011 mm, axial diffraction MTF at 30 lp/mm +0.027 at the worst infinity point (wide open, authored plane). Kept station objects, kept gap values and every field outside the thinned arrays are unchanged; published-station EFL, f-number and half-fields are bit-identical; the validator reports no errors.
 
 Text sync: header: 257 → 65 control points; analysis: target-BFL error 0.000459 → 0.0072 mm, image-gap departure 0.002388 → 0.0092 mm (still inside the 0.01 mm reporting interval).
+
+## 2026-12-31 — Fixed iris and physical contact at R18–R19
+
+[US 3,377,119](https://patents.google.com/patent/US3377119A/en), PDF p. 1 Fig. 3 and p. 5 cols. 5–6, sole example. The drawing is schematic. At infinity, the 16.50825 mm fixed iris from the paraxial wide-end f/5 rule differs from the 16.56395 mm intercept of a real ray launched at the paraxial pupil edge. Updated the explanation. No prescription values changed.
+
+| Published focal length | R18 height at iris edge | R18 height for F/(2N) launch | R19 minus R18 axial hit coordinate at iris edge |
+| --- | --- | --- | --- |
+| 87.74 mm | 14.948 mm | 14.998 mm | −0.0116 mm |
+| 175.01 mm | 14.949 mm | 14.951 mm | −0.0118 mm |
+| 292.45 mm | 14.947 mm | 14.922 mm | −0.0115 mm |
+
+Unclipped exact traces at all 65 stations require 14.947–14.949 mm at R18 for the iris-edge ray. The negative axial interval at the printed stations agrees with contact at radius 14.880 mm for R18 = 28.75 mm, R19 = 37.26 mm and d18 = 1.05 mm. Even the direct F/(2N) launch exceeds contact independently of stop placement. Substituting the overview d5 = 1.934 at wide or the claim N8 = 1.62041 separately still puts the iris-edge ray above 14.93 mm at R18 at all three source stations. Neither alternative explains the conflict. The aperture audit finds R18 limiting all 65 stations at f/5.264–5.266. Retain 14.2 mm and the published gaps.

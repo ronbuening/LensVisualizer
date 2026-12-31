@@ -112,3 +112,9 @@ and R19 = −90.8521 (81.560 / 92.646).
 
 - `source.errata` gains an `unresolved` entry, and the lens is queued in Section G of `agent_docs/sd-audit-queue.md`.
 - No prescription value changed. The 2026-11-03 re-solve stays until the second value is found.
+
+## 2026-12-31 - Design aperture at infinity
+
+[US 9,063,253 B2](https://patents.google.com/patent/US9063253B2/en), Embodiment 7 (PDF p. 84).
+
+Changed the infinity aperture from f/2.8 to f/2.89. The model derives the iris radius from the design speed and preserves the marketed rating. Axial trace at full aperture gives f/2.890 (STO).

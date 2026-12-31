@@ -30,3 +30,12 @@ Distance-reference basis: `patent-defined`. The patent states on PDF p. 18, colu
 - State 2/1: D6=26.5, D14=0.85, D18=9.57, BF=46.6 mm. The printed finite-spacing column matches these authored gaps.
 
 Residuals retain the authored prescription and image plane. Every declared state already has its published-focus flag.
+
+## 2026-12-31 — Axial aperture
+
+[US 8,081,392 B2, Example 3](https://patents.google.com/patent/US8081392B2/en).
+At infinity S30 limits 22.08 and 34.28 mm to f/2.111 and f/2.279 against f/2.04.
+The S30–31 gap is invariant through zooming and focusing. For the −44.725 and −40.315 mm
+radii and 0.17 mm vertex gap, signed sag leaves 0.0424 mm at 10 mm. A shared 11.3 mm edge
+would leave only 0.0050 mm against the 0.017 mm minimum. The issue is the clearance margin,
+not a literal intersection. No new evidence supports unequal blank heights.

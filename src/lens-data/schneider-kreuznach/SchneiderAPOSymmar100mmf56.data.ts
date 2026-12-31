@@ -14,7 +14,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║    converted to d-line (587.6 nm) via glass catalog cross-reference.   ║
  * ║    Patent scale: f' = 101.2 mm (no rescaling applied).                 ║
  * ║    Computed d-line EFL ≈ 103.0 mm; BFD ≈ 86.0 mm.                     ║
- * ║    Patent-to-computed discrepancy ~1.8%, within stated ±5% tolerance.  ║
+ * ║    Claim 5 gives no separate tolerance on effective focal length.      ║
  * ║                                                                        ║
  * ║  NOTE ON SEMI-DIAMETERS:                                               ║
  * ║    Patent does not list SDs. Estimated via marginal + chief ray trace  ║
@@ -54,7 +54,7 @@ const LENS_DATA = {
     ],
     elementCount: 6,
     groupCount: 4,
-    focalLengthMm: { marketing: 100, design: 103.0 },
+    focalLengthMm: { marketing: 100, design: 101.2 },
     fNumber: { marketing: 5.6, design: 5.6 },
   },
 

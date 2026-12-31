@@ -186,3 +186,15 @@ row used before missed by +0.00028 / −0.27.
 Paraxial colour from the e focus at 20 mm moves from C′ +0.210, F′ −0.062, g +0.002 mm to C′ +0.230, F′ −0.099, g −0.100 mm. At the long end it moves from
 C′ +3.053, F′ −0.084, g +3.047 mm to C′ +3.123, F′ −0.210, g +2.677 mm. No sheet plots aberrations; Figs. 4–6 plot the zoom motion only, so there is no
 plot to compare.
+
+## 2026-12-31 — Two-stage zoom in the factory drawing
+
+[Schneider, Variogon zoom lenses, p. 8](https://schneiderkreuznach.com/application/files/6115/0781/8896/variogon-zoom-lenses.pdf#page=8),
+Figs. 4 and 5, shows the tall split front cell, first moving triplet assembly and compensator, stationary
+central relay, second pair of moving cells and the rear relay before the colour prism. The group movements
+agree with [US 3,912,373](https://patents.google.com/patent/US3912373A/en), Fig. 1 and Tables I and IB.
+The lower drawing brings the last negative of component 6 close to component 7. Its silhouette does not
+resolve a flat on the rear of L23. At 592 mm the 0.28 mm space leaves only 0.046 mm between S39 and S40
+at radius 8.4 mm. Extending both curves to 17.4 mm would produce 0.735 mm of overlap. The manufacturer
+drawing corroborates the layout but cannot resolve the printed spacing contradiction. Retained all nine
+stations and the printed gaps. S39 limits the first eight axial beams and S13 limits the last.

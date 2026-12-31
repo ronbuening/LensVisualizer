@@ -116,3 +116,9 @@ The rear doublet and asphere stand well above the former S12–S17 outlines. The
 Changed radii in mm — S12 5.6 → 6.5, S13 5.6 → 6.5, S14 5.8 → 6.9, S15A 6.0 → 7.1, S16A 5.8 → 7.1, S17 5.5 → 5.9, S18 5.5 → 5.9. S14 limited the model to f/2.07. The iris now limits it to f/1.77.
 
 Canonical, rim and aperture checks passed. No rendered trim at sampled positions. Image-circle coverage was at least 99% at every tested station. At the initial position, wide open at 52.31°, the old model gave 11.0% transmitted pupil and 0.385/0.604 MTF. The revision gives 11.2% transmitted pupil and 0.385/0.595 MTF. MTF is photopic diffraction at 30 lp/mm, sagittal/tangential at the design plane.
+
+## 2026-12-31 - Production section comparison
+
+US 2023/0367186 A1, Numerical Example 1, Fig. 1A at infinity. [Manufacturer section](https://shop.panasonic.com/products/g-series-9mm-f1-7-asph-leica-lens).
+
+Panasonic Leica 9 mm shows two deep menisci followed by a smaller crescent, stepped positive core and low middle single. The thick bonded pair after the opening, separated positive and thin trailing cells agree. Preserve the patent-based physical rim extensions. Retain the modeled clear apertures. The schematic does not resolve additional bevels or lands.

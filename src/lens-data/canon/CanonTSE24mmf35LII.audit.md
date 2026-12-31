@@ -24,3 +24,7 @@ Narrow surface/image-circle/aperture/full-frame-field gates pass. Reused source 
 - Remove the resolver-excluding Unmatched word from four coordinate labels so future legitimate catalog rows can be considered. Current coverage stays 12/16 and these four still have no active curve. Every source numeric field, partial, shape/control and the prior movement/runtime qualifications remain unchanged. No new full shape or whole-lens review count; no vendor/melt/chemistry claim.
 
 The retained complete official HOYA July2026 all-products AGF was subsequently located in the local source archive (`tmp/pdfs/HOYA20260707_include_obsolete.agf`, SHA25657e4b9b214570769fe4f6829a3dff16ba62d23add2212bf204e3139d924ee655). Its435 records were directly reinspected October31 and still supply no compatible row for the four retained coordinate classes. The earlier network timeout is a fresh-download limitation, not missing access to these source bytes; no new retrieval date is invented.
+
+## 2026-12-31 — Production section comparison
+
+[Canon optical section](https://www.canon.com.cn/product/tse24f35lii/). US 2010/0208366 Numerical Example 1, Fig. 1 at infinity (24.26 mm), zero shift and tilt. The Canon China section places its asphere first and UD members third, thirteenth and fifteenth. It shows a second step outside the deep front concavity. The molded blank does not define the optical cut. The stated 11 groups still differ from the 10 groups modeled. The drawing cannot locate a new air gap reliably. Preserve the numerical table.

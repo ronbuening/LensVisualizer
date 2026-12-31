@@ -133,8 +133,8 @@ where X is the axial departure measured in the direction of light propagation, H
 | A | 0 | Confirmed — paraxial radius is the vertex radius |
 | B (= A₄) | −1.172337 × 10⁻⁷ mm⁻³ | Confirmed |
 | C (= A₆) | +6.303928 × 10⁻¹¹ mm⁻⁵ | Confirmed |
-| D (= A₈) | −6.418568 × 10⁻¹⁴ mm⁻⁷ | **Inferred** — OCR partially obscured; value reconstructed from the partially legible digit sequence and cross-comparison with Examples 2–4 (D ranges −6.41 to −6.54 × 10⁻¹⁴ across all four examples) |
-| E (= A₁₀) | +2.08995 × 10⁻¹⁷ mm⁻⁹ | **Strongly inferred** — explicitly legible and identical across Examples 2, 3, and 4; same value strongly implied for Example 1 |
+| D (= A₈) | −6.621355 × 10⁻¹⁴ mm⁻⁷ | Confirmed from Example 1, column 5 |
+| E (= A₁₀) | +2.08995 × 10⁻¹⁷ mm⁻⁹ | Confirmed from the same table |
 
 The A = 0 coefficient confirms that the paraxial radius R = 78.3267 mm is the actual vertex radius; all aspherical departure is carried by the H⁴ and higher-order terms.
 
@@ -146,23 +146,24 @@ When all lengths scale by k = 0.5, each coefficient scales as B_prod = B/k³, C_
 |:------:|:----------------:|
 | B (= A₄) | −9.3787 × 10⁻⁷ mm⁻³ |
 | C (= A₆) | +2.0173 × 10⁻⁹ mm⁻⁵ |
-| D (= A₈) | −8.2158 × 10⁻¹² mm⁻⁷ |
+| D (= A₈) | −8.4753 × 10⁻¹² mm⁻⁷ |
 | E (= A₁₀) | +1.0701 × 10⁻¹⁴ mm⁻⁹ |
 
 ### 5.2 Aspherical Departure (f = 100 normalisation; all four polynomial terms included)
 
 | H (mm) | Sphere sag (mm) | Departure Δ (mm) | Δ / sag |
 |:------:|:--------------:|:----------------:|:-------:|
-|  5  | 0.1598 | −0.000072 | −0.05% |
-| 10  | 0.6410 | −0.001116 | −0.17% |
-| 15  | 1.4497 | −0.005369 | −0.37% |
-| 20  | 2.5964 | −0.016152 | −0.62% |
-| 25  | 4.0968 | −0.038205 | −0.93% |
-| 30  | 5.9729 | −0.078780 | −1.32% |
+| 5 | 0.1598 | −0.000072 | −0.05% |
+| 10 | 0.6410 | −0.001116 | −0.17% |
+| 15 | 1.4497 | −0.005375 | −0.37% |
+| 20 | 2.5964 | −0.016204 | −0.62% |
+| 25 | 4.0968 | −0.038514 | −0.94% |
+| 30 | 5.9729 | −0.080105 | −1.34% |
+| 35 | 8.2548 | −0.151493 | −1.84% |
+| 40 | 10.9838 | −0.256699 | −2.34% |
+| 44 | 13.5265 | −0.343742 | −2.54% |
 
-At the full aperture zone (H ≈ 25–30 mm at f = 100 normalisation), the departure of roughly −1% of the sphere sag is small in percentage terms but optically significant because it alters the marginal-ray refraction angle sufficiently to modify spherical aberration by several wavelengths. Production-scale departures are half the normalised values at the corresponding physical aperture heights (Δ_prod = k × Δ_norm = 0.5 × Δ_norm).
-
-> **Note on OCR:** As stated above, coefficients D and E are inferred from partial OCR. The departure values at H ≥ 20 mm are therefore dependent on inferred coefficients and should be verified against a clean scan of the patent or the original JP 54-153258 filing before use in a data file.
+The real axial ray at the edge of the iris reaches R3 at 19.95 mm in the 50 mm model, or about 40 mm on the patent scale. Departures scale linearly at corresponding heights. At the estimated outer radius of 22 mm in the model, the departure is −0.172 mm.
 
 ### 5.3 Physical Significance
 
@@ -234,7 +235,7 @@ All values computed via paraxial y-nu ray trace (ABCD transfer matrices) from th
 | L7 | +182.35 mm | +91.2 mm | Weak positive |
 | L8 | +743.87 mm | +371.9 mm | Very weak positive |
 
-### 7.3 Marginal Ray Heights at Each Surface (Normalised, EP semi-diameter = 41.67 mm)
+### 7.3 Paraxial Marginal Ray Heights at Each Surface (Normalised, EP semi-diameter = 41.67 mm)
 
 | Surface | y (norm. mm) | y (prod. mm) | Element |
 |:-------:|:------------:|:------------:|:-------:|
@@ -301,9 +302,9 @@ At maximum aperture (f/1.2), the **entrance pupil** semi-diameter is:
 
 $$\text{SD}_{\text{EP}} = \frac{f}{2 \times F/\#} = \frac{100}{2 \times 1.2} \approx 41.7 \text{ mm (normalised)} \approx 20.8 \text{ mm (production)}$$
 
-This is the image of the physical stop formed by the front group. The **physical stop** itself is smaller: a marginal ray trace from the entrance pupil (y = 41.67 mm at R1, u = 0) through the corrected production prescription gives a beam semi-diameter of approximately 28.5 mm (normalised) at the mid-gap stop position, corresponding to **14.3 mm in the production lens**. The front group (L1 through the D5 gap) images the physical stop to the entrance pupil with a lateral magnification of approximately 1.46×.
+This is the paraxial entrance pupil. Its magnification of 1.46× corresponds to a physical iris radius of 14.269 mm in the model. Pupil aberration shifts the real on-axis ray reaching the iris edge to a launch height of 21.278 mm. The values in Section 7.3 are first-order estimates.
 
-The marginal ray heights across D5 confirm the geometry: the beam contracts from ~30.6 mm (normalised) at R5 to the stop at ~28.5 mm, then continues contracting to ~26.5 mm at R6 before the rear group begins converging the rays. The large physical extent of D5 is a deliberate design choice: it gives the stop considerable axial separation from both adjacent doublets, allowing independent control of marginal and principal ray angles and supporting the wide 46° full field.
+With exact refraction, that ray passes R5 at 14.472 mm, R6 at 14.119 mm and the R7 cement at 17.230 mm. It reaches 19.122 mm at R10 before contracting to 16.857 mm at R14. The inferred rear openings accommodate this beam. The short flat land on R5 follows Fig. 1, with clearance for the off-axis bundles. The patent gives no manufacturing diameters.
 
 ---
 
@@ -324,9 +325,9 @@ A paraxial ray trace with the corrected production prescription yields:
 | Object distance | Gap D12 (production) | L1–L7 forward shift |
 |:---------------:|:-------------------:|:-------------------:|
 | ∞ | 0.194 mm | 0.000 mm |
-| 0.6 m (MFD) | ≈ 6.384 mm | ≈ 6.190 mm |
+| 0.6 m (model endpoint) | ≈ 6.384 mm | ≈ 6.190 mm |
 
-The ≈6.2 mm extension is consistent with the physical design of the Canon FD 50mm f/1.2 L focus ring mechanism. Canon's stated minimum focus distance is 0.6 m from the film plane.
+The [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd208.html) specifies 0.5 m and 0.13×. The reconstructed 6.384 mm gap focuses at 0.600 m and gives about 0.101×. The model stops short of the published close limit. Canon does not give the physical travel in this specification.
 
 ---
 
@@ -401,14 +402,14 @@ The Canon FD 50/1.2 L was succeeded in the EF mount era by the Canon EF 50mm f/1
 
 ## 14. Notes, Uncertainties, and Production Correspondence
 
-**Aspherical coefficient uncertainty:** Coefficients D and E for Example 1 are partially obscured by OCR degradation in the available PDF scan. The values D = −6.418568 × 10⁻¹⁴ mm⁻⁷ and E = +2.08995 × 10⁻¹⁷ mm⁻⁹ are inferred from the partially legible digit sequences and from the consistent pattern across Examples 2–4. These should be verified against a clean scan or the original JP 54-153258 filing before use in a data file. The aspherical departure table in Section 5.2 includes all four polynomial terms; values at H ≥ 20 mm depend on the inferred D and E.
+The [US patent scan](https://patents.google.com/patent/US4364644A/en) gives all four R3 coefficients below Example 1 on PDF page 13, column 5. The neighbouring coefficient block in column 6 continues Example 2.
 
 **Glass identification:** Six of eight elements have residuals ≤ 0.10 ν_d from catalogue standard glasses and are considered reliable identifications. L2 (Δν_d = +0.10) is a good match. L8 (Δν_d = −1.12) is flagged as provisional; Canon may have used a proprietary crown formulation for this era.
 
 **Scale factor:** The prescription normalises to EFL = 99.999 mm, yielding a clean scale factor of k = 0.50000 to reach the production f = 50 mm. All R, d, and sd values in a data file should be multiplied by 0.500.
 
-**Production correspondence:** Canon's published specifications for the FD 50mm f/1.2 L (8 elements / 6 groups, one aspherical surface, minimum focus 0.6 m, FD breech-lock mount) are fully consistent with Example 1 of this patent. The computed total optical track of 52.47 mm, combined with the 42.0 mm FD flange distance and BFD = 35.64 mm, places R14 approximately 6.4 mm behind the mounting flange face — consistent with the slight rearward protrusion of the rear element visible in photographs of the physical lens.
+**Production correspondence:** The New FD 50mm f/1.2L shares the eight-element, six-group construction of Example 1. The prescription remains a proposed match. The computed total optical track of 52.47 mm, combined with the 42.0 mm FD flange distance and BFD = 35.64 mm, places R14 approximately 6.4 mm behind the mounting flange face — consistent with the slight rearward protrusion of the rear element visible in photographs of the physical lens.
 
 ---
 
-*Analysis prepared using paraxial y-nu ray tracing (ABCD transfer matrix method). All computed values verified against patent Table 1; two OCR errors in the prescription were identified and corrected (see Section 3). Glass catalogue matches based on OHARA, Schott, and HOYA current and historical catalogues; six-digit codes derived from rounded patent values. Aspherical departure values computed from all four polynomial terms including inferred D and E. Patent coefficients D and E for Example 1 are inferred from partial OCR — see Section 5.1.*
+*Analysis prepared using paraxial y-nu ray tracing (ABCD transfer matrix method). All computed values verified against patent Table 1; two OCR errors in the prescription were identified and corrected (see Section 3). Glass catalogue matches based on OHARA, Schott, and HOYA current and historical catalogues; six-digit codes derived from rounded patent values. Section 5 uses all four polynomial terms from Example 1.*

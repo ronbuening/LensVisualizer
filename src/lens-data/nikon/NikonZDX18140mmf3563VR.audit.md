@@ -137,3 +137,9 @@ The source prints object distances without explicitly defining the reference. Th
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-31 - Design aperture at infinity
+
+[WO 2022/264542 A1](https://patents.google.com/patent/WO2022264542A1/en), Example 1, Table 1 (PDF p. 28).
+
+Changed the infinity apertures from f/3.5, f/5.0, f/6.3 to f/3.604, f/4.938, f/6.486. The former 6.5 mm cap on the resin and substrate at S15A and S16 clipped the axial bundle even at the printed speeds. In Figure 1 (PDF p. 56), scaling the L31 outline against the axial length gives about 7.3 mm of physical half-height. Use 6.8 mm clear on both faces within that outline, below the existing 7.0 mm rear radius. The clear edge is inferred. The surface and cut checks pass. Axial trace at full aperture in station order gives f/3.604 (STO), f/4.938 (STO), f/6.486 (STO).

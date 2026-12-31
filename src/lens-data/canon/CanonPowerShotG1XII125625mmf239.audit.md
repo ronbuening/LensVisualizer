@@ -101,3 +101,9 @@ The loss comparison excludes these fields.
 - The zoom gaps after S3, the stop, S22, S26A and S28 match the print at every station.
 - The gap after S9 is the printed spacing less a constant 0.100 mm.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 - Design aperture at infinity
+
+[US 2015/0219882 A1](https://patents.google.com/patent/US20150219882A1/en), Numerical Example 2 (PDF p. 31).
+
+Changed the infinity apertures from f/2.0, f/3.5, f/3.9 to f/2.06, f/3.5, f/4.02. The existing wide-end chief-ray cutoff at S4 persists. Axial trace at full aperture in station order gives f/2.060 (STO), f/3.500 (STO), f/4.020 (STO).

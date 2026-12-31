@@ -11,7 +11,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  explicitly as a 0.1 mm cemented layer.                                 ║
  * ║                                                                          ║
  * ║  Patent EFLs: 35.989 / 73.438 / 146.969 mm.                            ║
- * ║  Patent Fno: 2.07 / 2.63 / 2.90; nominal UI values use marketed F2-2.8. ║
+ * ║  Table 9 gives f/2.07, f/2.63 and f/2.90 at infinity. Samyang       ║
+ * ║  markets the zoom as f/2–2.8.                                      ║
  * ║  Special surfaces: 6A, 30A, 31A, 40A, 41A.                              ║
  * ║                                                                          ║
  * ║  Zoom variable gaps: D5, D12, D18, D41.                                 ║
@@ -439,9 +440,9 @@ const LENS_DATA = {
     /* (moved from zoomPositions) ── Zoom and focus ── */
     // (moved from publishedStations) The close-focus row is source-tabulated.
     stations: [
-      { focalLengthMm: 35.989, nominalFNumber: 2, closeFocusM: 0.331, label: "35mm", published: true, publishedFocus: [1] },
-      { focalLengthMm: 73.438, nominalFNumber: 2.5, closeFocusM: 0.528, published: true, publishedFocus: [1] },
-      { focalLengthMm: 146.969, nominalFNumber: 2.8, closeFocusM: 0.848, label: "150mm", published: true, publishedFocus: [1] },
+      { focalLengthMm: 35.989, nominalFNumber: 2.07, closeFocusM: 0.331, label: "35mm", published: true, publishedFocus: [1] },
+      { focalLengthMm: 73.438, nominalFNumber: 2.63, closeFocusM: 0.528, published: true, publishedFocus: [1] },
+      { focalLengthMm: 146.969, nominalFNumber: 2.9, closeFocusM: 0.848, label: "150mm", published: true, publishedFocus: [1] },
     ],
     step: 0.002,
   },

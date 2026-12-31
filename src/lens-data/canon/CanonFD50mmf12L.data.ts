@@ -26,12 +26,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║    All eight patent conditional expressions verified ≥ 4 sig. figs.║
  * ║                                                                    ║
  * ║  NOTE ON ASPHERICAL COEFFICIENTS (surface R3 / "3A"):             ║
- * ║    Coefficients A4 and A6 confirmed from OCR.                     ║
- * ║    A8 (= D) inferred from partial OCR and cross-comparison        ║
- * ║    with Examples 2–4 (D ranges −6.41 to −6.54 × 10⁻¹⁴ norm.).   ║
- * ║    A10 (= E) strongly inferred; explicitly legible and identical  ║
- * ║    across Examples 2–4 (E = +2.08995 × 10⁻¹⁷ norm.).            ║
- * ║    Verify A8/A10 against a clean scan or JP 54-153258.            ║
+ * ║    US 4,364,644 p. 13, col. 5 gives all four terms. The A8         ║
+ * ║    in col. 6 belongs to the following example.                     ║
  * ║                                                                    ║
  * ║  NOTE ON APERTURE STOP:                                            ║
  * ║    Stop position not tabulated in patent. Inferred from Fig. 1    ║
@@ -42,9 +38,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║    entrance pupil SD ≈ 20.8 mm (prod.); pupil mag. ≈ 1.46×.      ║
  * ║                                                                    ║
  * ║  NOTE ON SEMI-DIAMETERS:                                           ║
- * ║    Estimated from marginal ray trace (EP SD = 20.833 mm prod.)    ║
- * ║    with 9–13% mechanical clearance. All edge-thickness, slope,    ║
- * ║    and cross-gap sag checks pass.                                 ║
+ * ║    Estimated clear openings. R7–R14 admit the exact axial          ║
+ * ║    iris-edge ray. R5 has the short land of Fig. 1, about           ║
+ * ║    14.7 pixels/mm at this scale on the 300 dpi scan.               ║
  * ║                                                                    ║
  * ║  NOTE ON GLASS IDENTIFICATION (L8):                               ║
  * ║    L8 (n_d = 1.62299, ν_d = 58.2) — best catalogue match OHARA   ║
@@ -70,6 +66,7 @@ const LENS_DATA = {
     /* ── Explicit metadata ── */
     focalLengthMm: { marketing: 50, design: 50.0 },
     fNumber: { marketing: 1.2, design: 1.2 },
+    closeFocusM: { marketing: 0.5 },
   },
 
   source: {
@@ -188,15 +185,15 @@ const LENS_DATA = {
   // Patent surfaces R1–R14 plus aperture stop (STO) inserted mid-gap D5.
   // D5 (30.851 mm norm.) split at t = 15.426 mm from R5 → STO → 15.425 mm to R6.
   // Production split: surface "5" d = 7.713 mm | STO d = 7.713 mm.
-  // Variable gap: surface "12" (D12), d_inf = 0.194 mm, d_MFD = 6.384 mm.
+  // Variable gap: surface "12" (D12), d_inf = 0.194 mm, d_close = 6.384 mm.
   /* (moved from asph) ── Aspherical coefficients ── */
   // Surface "3A" (R3, front of L2). Patent formula: X = R(1−√(1−H²/R²)) + BH⁴ + CH⁶ + DH⁸ + EH¹⁰
   // A=0 (K=0), so the standard sag form applies with conic K=0 and polynomial A4–A10.
   // Normalised (f=100) → Production (f=50) scaling: A_{2n} × k^(−(2n−1)) where k=0.5.
   // A4: −1.172337×10⁻⁷ / 0.5³ = −9.378696×10⁻⁷ (confirmed)
-  // A6: +6.303928×10⁻¹¹ / 0.5⁵ = +2.017257×10⁻⁹  (confirmed)
-  // A8: −6.418568×10⁻¹⁴ / 0.5⁷ = −8.215767×10⁻¹²  (inferred — see file header)
-  // A10: +2.08995×10⁻¹⁷ / 0.5⁹ = +1.070054×10⁻¹⁴   (strongly inferred — see file header)
+  // A6: +6.303928×10⁻¹¹ / 0.5⁵ = +2.01725696×10⁻⁹  (confirmed)
+  // A8: −6.621355×10⁻¹⁴ / 0.5⁷ = −8.4753344×10⁻¹²
+  // A10: +2.08995×10⁻¹⁷ / 0.5⁹ = +1.0700544×10⁻¹⁴
   surfaces: [
     { label: "1", R: 54.337, d: 4.341, sd: 23.0, medium: 1 },
     { label: "2", R: 208.109, d: 0.146, sd: 22.0 },
@@ -206,20 +203,20 @@ const LENS_DATA = {
       d: 11.435,
       sd: 22.0,
       medium: 2,
-      asphere: { K: 0, A4: -9.378696e-7, A6: 2.017257e-9, A8: -8.215767e-12, A10: 1.070054e-14 },
+      asphere: { K: 0, A4: -9.378696e-7, A6: 2.01725696e-9, A8: -8.4753344e-12, A10: 1.0700544e-14 },
     }, // aspherical — R3 (front of L2)
     { label: "4", R: 192.181, d: 1.996, sd: 18.0, medium: 3 }, // cemented junction L2→L3
-    { label: "5", R: 20.844, d: 7.713, sd: 17.0 }, // R5 to STO (first half of D5)
+    { label: "5", R: 20.844, d: 7.713, sd: 16.1, rimCutDepthMm: 6.0 }, // R5 to STO (first half of D5)
     { label: "STO", R: "flat", d: 7.713 }, // STO to R6 (second half of D5); pos. inferred from Fig. 1
     { label: "6", R: -18.914, d: 1.163, sd: 15.0, medium: 4 },
-    { label: "7", R: 360.405, d: 8.664, sd: 15.3, medium: 5 }, // cemented junction L4→L5
-    { label: "8", R: -32.002, d: 0.146, sd: 17.0 },
-    { label: "9", R: -158.214, d: 3.876, sd: 17.0, medium: 6 },
-    { label: "10", R: -42.943, d: 0.097, sd: 17.5 },
-    { label: "11", R: 609.527, d: 3.246, sd: 17.5, medium: 7 },
-    { label: "12", R: -79.452, sd: 17.0 }, // variable focus gap D12; d_inf=0.194, d_MFD=6.384
-    { label: "13", R: 372.927, d: 1.744, sd: 17.0, medium: 8 },
-    { label: "14", R: -610.824, d: 35.636, sd: 16.5 }, // d = BFD at infinity
+    { label: "7", R: 360.405, d: 8.664, sd: 17.3, medium: 5 }, // cemented junction L4→L5
+    { label: "8", R: -32.002, d: 0.146, sd: 18.3 },
+    { label: "9", R: -158.214, d: 3.876, sd: 19.2, medium: 6 },
+    { label: "10", R: -42.943, d: 0.097, sd: 19.2 },
+    { label: "11", R: 609.527, d: 3.246, sd: 18.4, medium: 7 },
+    { label: "12", R: -79.452, sd: 18.4 }, // variable focus gap D12; d_inf=0.194, d_close=6.384
+    { label: "13", R: 372.927, d: 1.744, sd: 17.2, medium: 8 },
+    { label: "14", R: -610.824, d: 35.636, sd: 17.2 }, // d = BFD at infinity
   ],
   sensorStack: {
     source: "none",
@@ -231,13 +228,13 @@ const LENS_DATA = {
   focus: {
     closeFocusM: 0.6,
     description:
-      "Split-unit focus: L1–L7 extend forward as a rigid assembly; L8 remains fixed relative to the camera mount. Only gap D12 (between R12 and R13) changes, increasing from 0.194 mm at infinity to ≈ 6.38 mm at MFD = 0.6 m.",
+      "Split-unit focus: L1–L7 extend forward as a rigid assembly; L8 remains fixed relative to the camera mount. Only gap D12 (between R12 and R13) changes, increasing from 0.194 mm at infinity to ≈ 6.38 mm at the modeled close limit of 0.6 m.",
   },
 
   /* (moved from var) ── Variable air gaps ── */
   // Only surface "12" (D12, between L7 and fixed L8) changes during focus.
   // d_inf computed via paraxial ray trace at object distance = ∞.
-  // d_MFD computed by iterative finite-conjugate ray trace at MFD = 0.6 m from film.
+  // d_close computed by iterative finite-conjugate ray trace at the modeled close limit of 0.6 m from film.
   gaps: { "12": { label: "BF", values: [[0.194, 6.384]] } },
 
   /* ── Aperture configuration ── */

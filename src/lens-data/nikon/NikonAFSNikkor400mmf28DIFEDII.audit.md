@@ -73,3 +73,8 @@ Traced from the finite object at close focus and without rims, the lower ends at
 19.70 mm at infinity and at 18.98 and 19.23 mm close up (mean 19.3 mm). The curves therefore support one fixed opening of about 19.3 mm near S24 at both
 distances. The modeled filter rim just behind it is 19.0 mm and already stops those rays. Adding S24 would change nothing, so it
 stays omitted.
+
+## 2026-12-31 — Production section
+
+[Nikon, Nikkor Lenses, printed pp. 22–23](https://docs.ampnuts.ru/eevblog.docs/Nikon/lenses%20nikkor.pdf#page=12).
+US 6,239,919 B1, Example 4, Fig. 10, infinity. Nikon’s AF-S 400/2.8D II section agrees on the thin protective plate, two tall ED positives, much smaller isolated ED component and two narrow rear clusters. The rear interfaces cannot be resolved well enough to close the comparison.

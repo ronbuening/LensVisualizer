@@ -44,6 +44,7 @@ const LENS_DATA = {
     elementCount: 8,
     groupCount: 7,
     focalLengthMm: { marketing: [14, 42], design: [14.268, 41.185] },
+    fNumber: { marketing: 3.5, design: 3.7 },
   },
 
   source: {
@@ -229,9 +230,9 @@ const LENS_DATA = {
     // (moved from publishedStations) Patent read 2026-10-06: Close-focus gaps are the patent's infinity gaps plus Example 1 second-mode movements (G1
     // 0.75/0.76/0.86, G3 0.82/2.06/4.49 mm) published for a 243.2 mm object-to-image distance.
     stations: [
-      { focalLengthMm: 14.268, nominalFNumber: 3.5, label: "14mm", published: true, publishedFocus: [1] },
-      { focalLengthMm: 24.904, nominalFNumber: 4.5, published: true, publishedFocus: [1] },
-      { focalLengthMm: 41.185, nominalFNumber: 5.6, label: "42mm", published: true, publishedFocus: [1] },
+      { focalLengthMm: 14.268, nominalFNumber: 3.7, label: "14mm", published: true, publishedFocus: [1] },
+      { focalLengthMm: 24.904, nominalFNumber: 4.6, published: true, publishedFocus: [1] },
+      { focalLengthMm: 41.185, nominalFNumber: 5.8, label: "42mm", published: true, publishedFocus: [1] },
     ],
     step: 0.004,
   },

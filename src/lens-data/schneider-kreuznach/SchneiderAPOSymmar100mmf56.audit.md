@@ -54,3 +54,14 @@ L2 and L5 remain non-APD N-BALF5 barium light flints. The patent's environmental
   value. The patent prints 1.6052 / 65.1 at the e-line, where S-PHM53 is 1.60520 / 65.16 and PSK52 is 1.60530 / 65.14.
 - Paraxial colour from the d focus with both changes moves from C +0.082, F −0.105, g −0.082 mm to C +0.081, F −0.103, g −0.086 mm. The patent's sole figure is the lens section,
   so there is no aberration plot to compare.
+
+## 2026-12-31 — Design focal length and production identity
+
+[US 6,028,720](https://patents.google.com/patent/US6028720A/en), col. 5 and Claim 5, both give
+101.2 mm focal length and 84.3 mm back focal distance. Corrected the design focal length in the
+catalogue from the calculated 103.0 mm to 101.2 mm. The 100 mm marketing value stays. Tracing
+the ten printed radii and nine spaces with the six tabulated e-line indices gives 103.062 mm
+and 85.998 mm. The discrepancy precedes conversion to the d line. No change to glass, stop,
+gaps, rims or image plane. The [Schneider catalogue, PDF p. 10](https://kennethleegallery.com/pdf/SchneiderLargeFormatLenses.pdf#page=10)
+shows the paired outer doublets and two central menisci in a family illustration. It does not show
+a specific 100 mm L lens or establish the cuts across either 1.2 mm air space.

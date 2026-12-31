@@ -85,3 +85,9 @@ Table 3 prints gap labels D(5) and D(7), with values 4.520/2.978 and 2.535/4.077
 JP 2022-030896 A, Example 1, Fig. 1, PDF p. 19. The first meniscus has a square shoulder in front of the narrow negative element before the stop. [Sony’s section](https://www.sony.jp/products/picture/y_SEL24F28G_Composition.jpg) confirms the front group layout. With the patent page scaled to 900 px on its long side, the opening spans about 55 px across a 71 px blank. Allow a few pixels for line width and resampling. These proportions identify the shoulder. The existing optical radii supply its dimensions.
 
 S2 retains its 7.32 mm clear radius. Its flat extends to the front rim at 8.93 mm. Canonical validation and the rim check passed. Sampled diffraction MTF and illumination at the initial focus and zoom settings were unchanged at full and half stop radius.
+
+## 2026-12-31 - Design aperture at infinity
+
+[JP 2022-030896 A](https://patents.google.com/patent/JP2022030896A/en), Example 1, Example 1, Tables 1–2 (PDF p. 13).
+
+Changed the infinity aperture from f/2.8 to f/2.884. The paraxial stop radius is 5.610 mm. Table 1 lists the height at S6 as 5.769 mm. Keep that ray height separate from the paraxial radius. Axial trace at full aperture gives f/2.884 (STO).

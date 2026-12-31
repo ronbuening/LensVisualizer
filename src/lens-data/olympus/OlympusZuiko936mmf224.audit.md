@@ -28,3 +28,9 @@ Patent: US 2003/0072086 A1, Example 1
 - The source tabulates all three infinity states. The focal lengths match (9.2 / 18.2 / 35.5 mm).
 - The zoom gaps after S5, S12, the stop, S19 and S26A match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 - Design aperture at infinity
+
+[US 2003/0072086 A1](https://patents.google.com/patent/US20030072086A1/en), Example 1, Figure 11(a–c) (PDF p. 12).
+
+Changed the infinity apertures from f/2.0, f/2.18, f/2.4 to f/2.007, f/2.176, f/2.328. The short end still clips the corner chief ray at S6. Axial trace at full aperture in station order gives f/2.007 (STO), f/2.176 (STO), f/2.328 (STO).

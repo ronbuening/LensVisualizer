@@ -48,3 +48,13 @@ and tightest checks (the S2 rim and the S20-S21 air gap) are unaffected.
 The patent prints a magnification and no object distance for this state. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 - Production section comparison
+
+WO 2019/073744 A1, Numerical Example 1, Fig. 1 at infinity. [Manufacturer section](https://www.cathayphoto.com.sg/cameras/lenses/sony-fe-24-mm-f-14-gm).
+
+The SEL24F14GM section reproduced by Cathay Photo agrees on the deep, shouldered first negative, thin second lens, two positive singlets around the waist and dense curved rear block with a thin last lens.
+
+[JP WO2019/073744 A1](https://patents.google.com/patent/JPWO2019073744A1/ja), PDF p. 37. At 2400 px page height the 15.76 mm S1–3 vertex interval spans about 110 px. L11 extends 164 px from the axis, but its rear curve ends at about 120 px. Model S1A to 23.5 mm and end S2A at 17.2 mm with the remaining shoulder opaque. The approximately 128 px step at L12–13 gives 18.3 mm on S3–4 and about 18 mm on S5.
+
+L23–24 steps down to about 103 and 99 px. Use 14.7 mm on S14–15 and 14.2 mm on S16. The earlier 0.080 mm rendering trim at the cemented interface disappears at all 21 focus samples. The section establishes the outline. These clear radii remain estimates. The stop still sets f/1.440, the corner chief ray reaches 21.65 mm and the surface and image-circle checks pass.

@@ -73,3 +73,8 @@ Patent: US 4,708,445, Embodiment 6
 The patent prints a magnification and no object distance for this state. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 — Production section
+
+[OM production section archived by eSIF](https://esif.world-traveller.org/om-sif/lensgroup/images/50mmf2_diagram.jpg).
+US 4,708,445, Embodiment 6, Figs. 29 and 30. The recessed front pair, large front positive against a negative, stop, cemented rear pair, thin meniscus and cemented last unit agree. Production focus unmarked.

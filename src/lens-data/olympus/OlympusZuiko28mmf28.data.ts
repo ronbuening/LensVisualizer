@@ -132,6 +132,7 @@ const LENS_DATA = {
       role: "Rear positive singlet",
     },
   ],
+  // Fig. 1 at ×28. L2 has a 12.8 mm rear land below its 14.5 mm front rim.
   surfaces: [
     {
       label: "1",
@@ -158,6 +159,7 @@ const LENS_DATA = {
       R: 10.836,
       d: 15.064,
       sd: 9.7,
+      rimExtensionSd: 12.8,
     },
     {
       label: "5",

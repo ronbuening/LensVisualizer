@@ -17,8 +17,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║                                                                            ║
  * ║  NOTE ON APERTURE:                                                        ║
  * ║    The patent example is FNO = 1:2.5. The stop position is patent-copied, ║
- * ║    and the stop radius is derived from nominalFNumber, the production     ║
- * ║    f/2.4 at the scaled 70 mm focal length.                                ║
+ * ║    and its radius follows f/2.5 at the scaled 70 mm focal length.       ║
+ * ║    Pentax markets the production lens as f/2.4.                          ║
  * ║                                                                            ║
  * ║  NOTE ON SEMI-DIAMETERS:                                                  ║
  * ║    The patent omits clear apertures. SDs are estimated from paraxial      ║
@@ -161,7 +161,7 @@ const LENS_DATA = {
   gaps: { "11": { label: "BF", values: [[39.06501, 47.89441]] } },
 
   aperture: {
-    nominalFNumber: 2.4,
+    nominalFNumber: 2.5,
     fStops: [2.4, 2.8, 4, 5.6, 8, 11, 16, 22],
     maxFNumber: 22,
     blades: 9,

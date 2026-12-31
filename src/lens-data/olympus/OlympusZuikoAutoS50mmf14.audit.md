@@ -145,3 +145,21 @@ FIG. 2A (Sheet 1, PDF page 2) draws the d and g lines. It was read at 600 dpi wi
 | rms difference | | 0.022 | 0.006 |
 
 Changing L6 alone would have fitted the figure worse (rms 0.030 mm, g +0.015 mm on axis and +0.085 mm at full pupil), because the errors of the two previous rows partly cancelled. The two labels therefore change together. Both are catalog equivalents; neither identifies the production supplier.
+
+## 2026-12-31 — Flat rim geometry
+
+US 4,094,588 Fig. 1 (PDF p. 2) shows a square L3 shoulder and a beveled shoulder on L4.
+At 2800 px page height the 44.185 mm vertex span measures about 672 px, or 15.2 px/mm.
+The S6 land reaches the same edge as S5. Use the existing 14.6 mm front rim. The short S7
+land reaches about 204 px before the bevel, or 13.4 mm. The clear radii stay 12.4 and
+11.6 mm. The S6 and S7 lands clear the modeled iris by 0.082 and 3.448 mm respectively.
+The production drawing cannot settle the S5 opening. At a 14.9 mm height, R8 gives only
+0.14 mm of sag. The archive's cement line bows by about a tenth of its height or more.
+Treat that as a possible different version, without changing R8 or the aperture.
+
+[OM production section archived by eSIF](https://esif.world-traveller.org/om-sif/lensgroup/images/50mmf14_diagram.jpg).
+The remaining f/1.483 S5 limit involves pupil aberration. A larger mechanical rim cannot remedy it.
+
+Only the opaque lands changed. Canonical validation passed with no hidden render trims at infinity.
+At full and half stop radius the sampled pupil transmission, illumination sums and photopic diffraction
+MTF at 10 and 30 lp/mm were identical before and after at 0, 50, 85 and 100% field.

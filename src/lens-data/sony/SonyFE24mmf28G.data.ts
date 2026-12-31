@@ -23,10 +23,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  keeps the patent's 18.907 mm gap; air-equivalent BF = 21.555 mm.  ║
  * ║                                                                    ║
  * ║  Note on semi-diameters: clear apertures are patent-listed H values.║
- * ║  The stop radius is derived from f/2.8; patent Fno = 2.884.         ║
- * ║  The patent H = 5.769 mm is treated as the local                    ║
- * ║  clear/effective radius rather than the aperture stop diameter      ║
- * ║  used for entrance-pupil sizing.                                    ║
+ * ║  The stop radius follows the patent design speed of f/2.884.      ║
+ * ║  Table 1 gives H = 5.769 mm at S6. This is the real-ray height,   ║
+ * ║  distinct from the paraxially derived stop radius.                ║
  * ║                                                                    ║
  * ║  Note on partial dispersion: the patent prints only ΔPgF, the      ║
  * ║  deviation from its own line through glasses C7 (PgF 0.5393,       ║
@@ -260,7 +259,7 @@ const LENS_DATA = {
 
   gaps: { "11": { label: "D(11)", values: [[4.52, 2.978]] }, "16A": { label: "D(16)", values: [[2.535, 4.077]] } },
 
-  aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 7 },
+  aperture: { nominalFNumber: 2.884, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 7 },
 
   /* ── Cover glass CG (patent Table 1 surfaces 19–20): traced, not drawn ── */
   rearPlates: [

@@ -435,3 +435,9 @@ Removed derived zoom stations and focus keyframes that the solves did not need; 
 Against the earlier model at the same slider position and object: added defocus ≤ 0.0147 mm (0.37 R), half-field ≤ 0.074°, stop radius ≤ 0.001 %, f-number ≤ 0.000 %, variable gaps ≤ 0.018 mm, axial diffraction MTF at 30 lp/mm +0.021 at the worst infinity point (wide open, authored plane). Kept station objects, kept gap values and every field outside the thinned arrays are unchanged; published-station EFL, f-number and half-fields are bit-identical; the validator reports no errors.
 
 Text sync: header: 257 → 65 zoom positions; analysis: published positions 0/128/256 → 0/32/64, residuals 0.000818 / 0.009108 → 0.0147 / 0.0223 mm.
+
+## 2026-12-31 - Production section comparison
+
+US 5,264,965 A, Embodiment 4, Fig. 14 at wide infinity. [Manufacturer section](https://w5.fuji.com.tw/bigflie/PENTAXPDF/35_lenses.pdf#page=7).
+
+The adjacent FA 28–105 on printed p. 11 is the compact f/3.2–4.5 AL [IF]. Its front group cannot verify the f/4–5.6 power zoom.

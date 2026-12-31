@@ -25,3 +25,8 @@ Patent: US 4,568,150, Embodiment 4 / Claim 7
 - The source tabulates all three infinity states. The focal lengths match (66.923 / 113.941 / 194.149 mm).
 - The zoom gaps after S5, S12 and S15 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Production section
+
+[OM production section archived by eSIF](https://esif.world-traveller.org/om-sif/lensgroup/images/65-200mmf4_diagram.jpg).
+US 4,568,150, Embodiment 4, Fig. 2, Group IV with r26. The close doublet and singlet lead into a smaller variator, doublet compensator and five separated relay elements. L7 appears smaller in production than modeled. Verify the relative variator heights at all three infinity stations.

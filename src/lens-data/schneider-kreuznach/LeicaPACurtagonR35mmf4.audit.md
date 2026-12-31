@@ -870,3 +870,15 @@ The construction claim map (Stages 2–3) is retained and still passes, except A
   traced from νe; the catalog row now exists. Both glasses are the ones the Stage 1 search found in the 1980 Schott catalog.
 - The colour hardly moves: paraxial C′ +0.104 → +0.106, F′ −0.042 → −0.044, g −0.019 → −0.023 mm from the e focus. The drawings are lens sections only, so
   there is no aberration plot to compare.
+
+## 2026-12-31 — Leitz section for 11 202
+
+[Leitz, p. 8, upper right](https://www.pacificrimcamera.com/rl/01076/01076.pdf#page=10)
+shows the PA-Curtagon-R. Compare US 3,410,632, Fig. 2 at infinity. The front plano-convex
+lens, deeply concave second lens, long gap, two singlets, diaphragm and cemented pair ahead of
+the last meniscus agree. The small Leitz drawing shows much larger rear members relative to
+the front, and a shallower edge cut on the second lens. The
+[1983 Leitz table, p. 6](https://www.summilux.net/documents/ObjectifsLeicaR_1983.pdf#page=6)
+gives a 78° field for the full circle against 75° in the example. Neither source specifies the
+clear diameters for the shift range. Retain the Fig. 2 silhouette and keep the difference in rear
+rim proportions open.

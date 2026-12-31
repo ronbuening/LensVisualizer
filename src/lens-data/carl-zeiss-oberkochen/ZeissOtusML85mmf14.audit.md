@@ -65,3 +65,12 @@
 
 - `catalog.fNumber.marketing: 1.4` from the product name, so the wide-open readout names the marked f/1.4 beside
   the design f/1.45. No optical value changed.
+
+## 2026-12-31 — Section proportions at infinity
+
+The [ZEISS Otus ML 1.4/85 sheet, p. 1](https://www.zeiss.com/content/dam/pno/downloads/photo-lenses/datasheets/otus-ml-lenses/datasheet-zeiss-otus-ml-1485.pdf#page=1)
+shows the high outer rims of the first five singlets stepping down to the L6 pair, then L7,
+a wide stop space, three smaller cemented pairs and a final meniscus. The central and rear heights
+agree in sequence with JP 2026-093473 A, Fig. 1 at infinity. The factory drawing supplies no
+second station from which to infer a new edge cut for close focus. The difference in asphere
+markings discussed above remains open. No change.

@@ -137,3 +137,7 @@ Source fidelity, sampled runtime clearance and production correlation remain sep
 - The source tabulates all three infinity states. The focal lengths match (8.05 / 11.85 / 15.14 mm).
 - The zoom gaps after S10 and S27 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Production section comparison
+
+[Canon optical section](https://faq.canon.jp/euf/assets/cmj/ef/58/58185/lens-construction8-15.jpg). US 2012/0013996 Embodiment 1, Fig. 1 wide at infinity (8.05 mm). Canon confirms the tall front dome and flat rear shelf, descending blanks to the small isolated asphere, long gap and stepped rear relay ending in the UD pair and thin last single. The layout agrees. The S2 shelf location remains displaced by 4.976 mm in the model. Reopening to the printed 17.075 mm requires an 81.1° slope above the 64.2° guard. Keep the 15.5 mm cap and do not infer a new clear opening from the drawing. The comparison supports the layout only. No prescription change.

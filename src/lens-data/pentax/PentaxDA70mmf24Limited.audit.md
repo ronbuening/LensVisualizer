@@ -33,3 +33,9 @@ The centered, wide-open infinity trace remained at f/2.400. The chief ray reache
 
 
 The concave shoulder at S6 is represented by a depth cut. The figure's approximate cap-to-blank ratio is 9.2/10.5 = 0.876 ± 0.008 for one native pixel at each endpoint (about 21.8 px/mm from the axial fit). At 3.55 mm depth the cap ends at 9.202 mm. The uncut beam reaches 9.029 mm with 0.050 mm clearance required. The depth is inferred. The wide-open f-number and corner reach are unchanged to four decimal places.
+
+## 2026-12-31 - Design aperture at infinity
+
+[US 7,542,219 B2](https://patents.google.com/patent/US7542219B2/en), Embodiment 1, Table 1 (PDF p. 10).
+
+Changed the infinity aperture from f/2.4 to f/2.5. Uniform scaling to 70 mm preserves the f-number. The derived iris radius is 8.227 mm. Axial trace at full aperture gives f/2.500 (STO).

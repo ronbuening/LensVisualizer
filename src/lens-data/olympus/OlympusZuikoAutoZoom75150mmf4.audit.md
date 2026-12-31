@@ -151,3 +151,8 @@ Coordinator follow-up, same day: L3 (1.51821 / 65.04) moves from HOYA PC2 (νd 6
 row added to the catalog for this batch; L4 and L7 (1.61800 / 63.38) move from SCHOTT N-PSK53A, a modern glass, to HOYA
 PCD4 (1.618 / 63.4), a dense phosphate crown of the design's period with the same coordinates. Every element still traces
 on a catalog curve.
+
+## 2026-12-31 — Production section
+
+[OM production section archived by eSIF](https://esif.world-traveller.org/om-sif/lensgroup/images/75-150mmf4_diagram.jpg).
+US 3,796,481, Example 4, Fig. 2 at infinity. The production section agrees on the front singlet and pair, four-element variator, separate compensator and split terminal relay. The apparent iris sits ahead of the relay. Zoom station unmarked.

@@ -31,3 +31,13 @@ The prewar Jena origin is explicit in the patent heading. The maker and display 
 ### Second figure, glass and live-diagram review
 
 The second local-site comparison with Fig. 2 retains the SDs. Hatching, surface leaders and the small flat outer rim segments are not extra optical aperture. Element shapes, two cemented pairs, element order and the Carl Zeiss Jena display identity agree with the selected prescription. Existing catalog proxies cover all six elements; no evidence supports additional APD tags. Focus remains disabled because the source is static, and its explanation no longer exposes an internal placeholder distance.
+
+## 2026-12-31 — Physical clearance across the iris
+
+For [US 1,786,916](https://patents.google.com/patent/US1786916A/en), Fig. 2 at half scale, the refined
+infinity search reaches the modeled stop radius of 11.5222 mm from a launch height of 18.2880 mm with rim
+clipping disabled. The ray needs 11.4884 mm at S5 and 11.5346 mm at S6. At their smaller common radius
+the two spherical sags total 9.6933 mm across a 9.45 mm air space. Both optical caps cannot extend that far.
+The opposed bevels remain. S5 limits the transmitted axial beam to f/1.517 by the audit convention.
+The [Jena catalogue](https://www.pacificrimcamera.com/rl/00498/00498.pdf#page=9) lists the film coverage
+but supplies no clear apertures. No geometry change.
