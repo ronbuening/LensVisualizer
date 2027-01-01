@@ -30,3 +30,9 @@ US 2012/0147254 A1, Example 4, p. 21. The 8 mm equisolid projection focal length
 At infinity the traced f-number changed from 3.5000 to 2.9510. The projection-aware chief-ray solver converges at 0° and 45° but fails to bracket a solution at 76.5°, 89.9° and 90° with either opening. The standard field sweep skips this projection. Diffraction MTF and relative illumination are unavailable on this path. Surface validation and the image-circle check pass. No hidden trim appeared across the sampled states.
 
 [Panasonic 2025 lens catalog, PDF p. 6](https://panasonic.jp/catalog/ctlg/lens/lens.pdf#page=6) · [panasonic.com](https://www.panasonic.com/au/consumer/lumix-cameras-video-cameras/lumix-camera-lenses/lumix-g-lenses/h-f008e.html)
+
+## 2026-12-31 — Production drawing comparison
+
+US 2012/0147254 A1 Embodiment 4 Fig. 10 at infinity. Lumix G catalog shows the square shoulder on the first dome, smaller nested cup, positive and blue ED corrector, long interval to the short bonded rear group and two separate taller final lenses. No evidence for exact land depths or the 1 m gap. Maintain the patent design f/2.951 separately from f/3.5 marketing.
+
+[Panasonic Lumix G catalog, PDF p. 18](https://lens-club.ru/public/files/pdfs/a0236594e18362278e273097724f38f4.pdf#page=18)

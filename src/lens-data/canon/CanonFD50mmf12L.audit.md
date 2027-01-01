@@ -55,3 +55,9 @@ On PDF p. 2, Fig. 1 at 300 dpi spans about 773 pixels over 52.474 mm at infinity
 The aperture audit moves from f/1.301 at R9 to f/1.200 at the iris. The physical radius stays 14.269 mm. The surface, image-circle and field-coverage checks pass, with no hidden trims at five focus positions. The corner reaches 21.65 mm. At design focus, full-radius axial pupil transmission rises from 85.9% to 100%. Photopic diffraction MTF at 10/30 lp/mm changes from 0.257/0.152 to 0.437/0.176 on axis and from 0.914/0.590 to 0.917/0.598 at half radius. Four fields converge at each radius. These are model comparisons, not factory measurements.
 
 [Canon’s New FD 50mm f/1.2L specification](https://global.canon/en/c-museum/product/nfd208.html) lists 0.5 m and 0.13×. The stored 6.384 mm D12 gives 599.99 mm and 0.10081× by paraxial transfer from the object to the film. Recorded the marketing distance separately and retained the existing 0.6 m focus row. The patent describes the moving group but supplies no close travel here.
+
+## 2026-12-31 — Production variant evidence
+
+US4364644 Example 1 Fig. 1 infinity. The L-specific MIR reproduction marks the asphere in red at the entrance to the first compound. Slim front shell, broad doublet with squared upper edge and cut inner face, opposed compound then three progressively flatter separated rear pieces agree. The first compound is drawn as tall as the entry shell and the step at R5 is less distinct. No measurement of its rim or justification to extend the near model to 0.5 m. An attributed factory section is still needed.
+
+[mir.com.my](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/50mm.htm) · [mir.com.my](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/50mmf12lensoptic.jpg)

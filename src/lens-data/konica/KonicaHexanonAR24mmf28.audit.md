@@ -14,3 +14,9 @@ Coverage improves from 4/8 to 8/8: L2/L3 use qualified S-BAL35 curves, L7 uses J
 JP S55-87117 A Example 1, Fig. 1 at infinity. Sheet 703-169 gives eight singles, 84° and f/16 minimum. The paired archive diagrams associate the nested front trio, waisted fourth element and thin, almost flat final positive with the f/22 variant. The older f/16 section shows an early gap, a shorter rectangular fourth element and a compact rear cell. Leave the minimum aperture attribution open pending an original sheet for this later section.
 
 [Production reference](https://www.buhla.de/Foto/Konica/Objektive/e24_28.html) · [Konica specifications](https://www.pacificrimcamera.com/rl/02831/02831.pdf)
+
+## 2026-12-31 — Production variant evidence
+
+JP S55-87117 A Example 1 Fig. 1 infinity. The Konica Hexanon Project diagram for the compact 36 mm, 205 g AE f/22 shows the tall L2 shoulder, L4 annular relief and slender separate last positive. The patent likewise depicts a notch, absent from the modeled cylindrical L4. The secondary drawing favors f/22 over the 54 mm f/16 predecessor but there is no identified original sheet or cut specification. Keep this variant decision open.
+
+[buhla.de](https://buhla.de/Foto/Konica/eHexanonUebersicht.html) · [tinglilin.com](https://tinglilin.com/konicahexanon/wide-angle/hexanon-ar-24mm-f2-8/) · [tinglilin.com](https://tinglilin.com/wp-content/uploads/2011/10/Diagram27.png)

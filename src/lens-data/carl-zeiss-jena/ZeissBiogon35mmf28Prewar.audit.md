@@ -67,3 +67,9 @@ The stored `nC` 1.68254, `nF` 1.70455 and `ng` 1.71775 were removed. They were N
 
 Paraxial colour from the d focus moves from C +0.073, F −0.147, g −0.221 mm to C +0.074, F −0.136, g −0.212 mm. The patent's one figure is the lens section,
 so there is no aberration plot to compare.
+
+## 2026-12-31 — Production variant evidence
+
+US 2084309 sole infinity. Secondary drawing labeled 1937 Jena has a doublet before the diaphragm, a flatter cemented face after it and tall last lens across a curved air gap. The second cell omits the patent internal seam in front of the deep stop-facing cup. This secondary 6/4 layout cannot validate the patent 7/4 or first joint.
+
+[ussrphoto.com, PDF p. 28](https://ussrphoto.com/Wiki/Content/files/1681/contax%20way%20C.pdf#page=28) · [pacificrimcamera.com](https://www.pacificrimcamera.com/pp/zicontax35f28.htm)

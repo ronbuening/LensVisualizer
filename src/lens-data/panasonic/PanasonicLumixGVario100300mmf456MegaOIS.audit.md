@@ -307,3 +307,9 @@ d8, d19, d24 and BF.
 US 8,451,542 B2, Example 1, Fig. 1(a) at infinity, wide. The original H-FS100300 factory cutaway has the blue inner front component behind the tall leading shell, a long interval, small separated clusters and a short rear stack. The wide panel is the closest spacing comparison. Some boundaries wash out in the illustration, particularly in the final stack. Neither the seam count there nor small changes in rear rim height can be confirmed at this resolution.
 
 [Source](https://www.panasonic.com/sg/consumer/camera-camcorder/lumix-g-series/lumix-g-lens/h-fs100300.html)
+
+## 2026-12-31 — Production drawing comparison
+
+US 8451542 B2 Example 1 Fig. 1(a) wide infinity. Panasonic Lumix G p. 27 and system spread pp. 32–33 identify H-FS100300 MEGA OIS. Tall flat-backed collector ahead of blue ED pair, long d5, short flat-backed focusing assembly, pinched pre-stop cluster and increasing rear stack agree. Rear outlines resolve at group level only. No change to inferred edge sizing, cement seams or derived intermediate cam.
+
+[Panasonic Lumix G catalog, PDF p. 14](https://lens-club.ru/public/files/pdfs/a0236594e18362278e273097724f38f4.pdf#page=14) · [lens-club.ru, PDF p. 17](https://lens-club.ru/public/files/pdfs/6876cba1812030c8f4edc43a13c59a11.pdf#page=17)

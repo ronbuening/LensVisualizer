@@ -267,3 +267,9 @@ Surface/circle checks pass; all four catalog stations reach at least 99% of the 
 The patent prints a magnification and no object distance for these states. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 — Production variant evidence
+
+JP S62-108218 A Example 3 Table 3 shared Fig. 1 wide infinity. ФотоКурьер p.42 identifies ED members 2, 3 and 13 in the push-pull AF, 1.8 m ordinary and 1.5 m macro. The introductory cutaway is explicitly the D generation. Do not transfer rear heights. This places the third ED member one position behind model L41 (element 12). Keep the numerical example unchanged pending a marked non-D section.
+
+[lens-club.ru](https://lens-club.ru/public/files/pdfs/ef57d178ddd707c55a62b62422b62472.pdf)

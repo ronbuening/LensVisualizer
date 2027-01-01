@@ -165,3 +165,11 @@ supports it. Paraxial back focus is 17.410 mm at the d line and 17.385 mm at the
 printed plane, 0.67 at 17.32 mm and 0.14 at paraxial focus, against the patent's "more than 50 %".
 
 Follow-ups: none.
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+RU 2771147 C1 sole Fig. 1 at infinity. KMZ English Zenit M booklet identifies the Leica M 35/1 kit with 9/8, ten blades, f/16 limit and 0.8 m minimum. No annulus or inner hollow section.
+
+Record the 10 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[zenit.photo, PDF p. 2](https://www.zenit.photo/upload/iblock/21f/5rfubsp573a5q2kd7kc8dsh6tkfgg0z3/booklet_zenit_m_camera_eng.pdf#page=2)

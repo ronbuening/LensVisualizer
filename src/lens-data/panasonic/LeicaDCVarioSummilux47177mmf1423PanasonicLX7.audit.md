@@ -108,3 +108,11 @@ those figures and was updated.
 - The source tabulates all three infinity states. The focal lengths match (4.8862 / 9.1227 / 17.1948 mm).
 - The zoom gaps after S2, S8, S19A, S21A and S23 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+US 2015/0124127 A1 Embodiment 1 Fig. 1(a) wide infinity. LX7 VQT4J11 pp. 59–60 show the program line stopping at f/8 and the aperture ring range of f/1.4 to f/8 in thirds. ND operation is separate. No front land dimensions.
+
+Change the smallest selectable aperture from f/16 to f/8. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[help.na.panasonic.com, PDF p. 59](https://help.na.panasonic.com/wp-content/uploads/2023/02/DMCLX7_VQT4J11_ENG.pdf#page=59) · [help.na.panasonic.com, PDF p. 60](https://help.na.panasonic.com/wp-content/uploads/2023/02/DMCLX7_VQT4J11_ENG.pdf#page=60)

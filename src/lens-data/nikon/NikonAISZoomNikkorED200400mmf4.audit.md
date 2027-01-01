@@ -37,3 +37,9 @@ All fifteen source n/ν pairs are exact and preserved. The table does not state 
 - The source tabulates both infinity states. The focal lengths match (200 / 400 mm).
 - The zoom gaps after S5, S11 and S14 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Production variant evidence
+
+US4452513 Example 3 Fig. 15 wide. MIR credits its retouched imagery to Nikon launch material and reproduces the product sheet cover. The Ai-S lens cut shows the high G1 and reduced short variator between similar gaps, isolated G3, then three elements and distant small rear pair. Seams of the variator and compensator and exact station cannot be read.
+
+[mir.com.my](https://www.mir.com.my/rb/photography/companies/nikon/nikkoresources/zoomsMF/200400mm.htm) · [mir.com.my](https://www.mir.com.my/rb/photography/companies/nikon/nikkoresources/zoomsMF/200400mmoptic.jpg) · [mir.com.my](https://www.mir.com.my/rb/photography/companies/nikon/nikkoresources/zoomsMF/200400mmleaflet.jpg)

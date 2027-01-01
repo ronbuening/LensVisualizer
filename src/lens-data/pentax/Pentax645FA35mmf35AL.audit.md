@@ -108,3 +108,9 @@ unchanged.
 - No maker section drawing of the smc lens was found in Ricoh's product pages, the 645NII, 645D and 645Z brochures or
   the FA645 manual. The earlier overlay used Ricoh's drawing of the HD lens, which draws the rear pair joined where the
   model has a narrow air gap.
+
+## 2026-12-31 — Production variant evidence
+
+US 2001/0007512 A1 Embodiment 4 Fig. 13 infinity. The original smc product record calls out eight blades versus nine currently assumed. Ricoh 645Z catalog independently confirms 10/7 and 0.25×, unlike the 10/8, 0.20× example. The group discrepancy predates this pass. Keep the patent gap and resin layer separate from the marketed construction.
+
+[ricoh-imaging.co.jp](https://www.ricoh-imaging.co.jp/english/products/lens/645/wide/smcpentax-fa645-35/) · [us.ricoh-imaging.com](https://us.ricoh-imaging.com/wp-content/uploads/2021/06/brochure-645z.pdf)

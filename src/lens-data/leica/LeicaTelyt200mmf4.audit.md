@@ -612,3 +612,9 @@ stop radius fell from 17.60 to 15.73 mm. The axial bundle passed in both cases, 
 transmission at 6.14° fell from 78.6% to 75.3% wide open. Both passed the full pupil there at
 half radius. The available glass data do not support photopic diffraction MTF. Moving the bars
 would change off-axis tracing, so the numerical model keeps the patent's D.
+
+## 2026-12-31 — Production variant evidence
+
+DE 1096057 B sole infinity. Leitz explicitly shares this section between 200 and 280. It confirms broad positive and biconcave ahead of two smaller widely spaced singles and f/22 preset for 11 063. This shared drawing omits the stop, leaving the before/after L3 conflict unresolved.
+
+[pacificrimcamera.com, PDF p. 7](https://www.pacificrimcamera.com/rl/01191/01191.pdf#page=7)

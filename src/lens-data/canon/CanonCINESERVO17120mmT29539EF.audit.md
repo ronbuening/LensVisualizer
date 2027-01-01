@@ -89,3 +89,9 @@ rests on the three published stations. This follow-up adds no fresh source-revie
 - The source tabulates all three infinity states. The focal lengths match (17 / 51 / 119 mm).
 - The zoom gaps after S18, S26 and S29 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Production variant evidence
+
+JP2015-94867 Example 1 Fig. 1 at 17 mm infinity. Canon cinema brochure p.5 ties a three-subgroup inner-focus sketch to CN7x17 KAS S. The high entrance land and short unit before the long gap agree but the diagram puts an additional narrow element before the focus arrow and simplifies the fixed relay. No dimensions or zoom station. S/E1 manual specifies T2.95 through 91 mm, T3.9 at 120 mm, not geometric stop values.
+
+[th.canon, PDF p. 5](https://th.canon/media/migration/shared/live/products/VN/CTZ034_inside_eng_web.pdf#page=5) · [downloads.canon.com, PDF p. 96](https://downloads.canon.com/nw/camera/products/cine-lenses/cine-servo/pdfs/b-im-20237-4-web.pdf#page=96)

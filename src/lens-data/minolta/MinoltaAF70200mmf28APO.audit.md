@@ -76,3 +76,9 @@ Patent: JP 2004-109559 A, Example 1
 JP 2004-109559 A Example 1 Fig. 1, wide infinity. The factory Dynax System table specifies 19/16 for the 70–200 SSM. The model deliberately has 19 elements in 15 air-spaced clusters. No basis for splitting one of the interfaces or adjusting the small L11–L15 rims to force the count. Retain the patent and flag production group discrepancy.
 
 [Konica Minolta Dynax System, PDF p. 13](https://kurtmunger.com/sitebuildercontent/sitebuilderfiles/dynaxsystem.pdf#page=13) · [mhohner.de](https://www.mhohner.de/sony-minolta/onelens/af70-200f28gssm)
+
+## 2026-12-31 — Production variant evidence
+
+JP 2004-109559 A Example 1 Fig. 1 wide infinity. Minolta 2682-118 is listed with 19/16, nine blades and 1.2 m. The later Sony SAL70200G table also says 16 groups and 19 elements, 77 mm filter and 1.2 m. Neither table indicates which cement boundary would differ in the modeled 19/15.
+
+[mhohner.de](https://www.mhohner.de/sony-minolta/lenses.php?mount=1) · [consolemods.org, PDF p. 15](https://consolemods.org/wiki/images/8/88/2012_di_accessory_guide.pdf#page=15)

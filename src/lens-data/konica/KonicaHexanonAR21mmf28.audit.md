@@ -21,3 +21,9 @@ and the patent supports no anomalous-dispersion tag. No focus or zoom movement i
 - `catalog.fNumber.design: 2.8` from JP S55-17129 A printed p. 182 (PDF p. 4), lower left, the 第1実施例 (Example 1)
   heading "f = 1 F2.8 2W = 92° fB = 1.6446" (no text layer; read from a 110 dpi render). The stop's
   `nominalFNumber` 2.8 matches it. No optical value changed.
+
+## 2026-12-31 — Production variant evidence
+
+JP S55-17129 A Example 1 Fig. 1 infinity. Konica Hexanon Project identifies the 215 g, 39 mm AE 21/2.8. Broad L1, three progressively lower nested menisci, thick central lens, rear cemented pair and two separated shells align. Small V-shaped groove in L5 and chamfered shoulders in the archive do not establish clear radii. Keep patent L5 intact. Secondary production plate only. An attributed factory section is still needed.
+
+[tinglilin.com](https://tinglilin.com/konicahexanon/wide-angle/hexanon-ar-21mm-f2-8/) · [tinglilin.com](https://tinglilin.com/wp-content/uploads/2011/10/Diagram02.png)

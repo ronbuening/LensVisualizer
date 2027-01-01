@@ -169,3 +169,9 @@ MTF at 10 and 30 lp/mm were identical before and after at 0, 50, 85 and 100% fie
 US 4,094,588, Fig. 1, infinity. Switching examples cannot explain the rear cement line in the archived OM section. At 50 mm scale, p. 5 gives positive r8 of 792.345 mm in Embodiment 1 and 4333.05 mm in Embodiment 2. At 14.9 mm height these put the edge about 0.140 mm or 0.026 mm toward the image from the vertex. In the 292 px wide cutaway the edge is about 12 px toward the object over an 84 px half-height. Both the direction and the relative bow differ. Retain Embodiment 1 and its separate S5 aperture warning until a revision-specific section identifies the lens.
 
 [Section 1](https://esif.world-traveller.org/om-sif/lensgroup/images/50mmf14_diagram.jpg)
+
+## 2026-12-31 — Production variant evidence
+
+US 4094588 Embodiment 1 Fig. 1 infinity. The 1978 OM sales information file pairs a 7/6 specification with photographs of G.Zuiko 50/1.4 no. 148879. Text indexes the drawing but its raster could not be recovered. The separate 50/1.4 instruction sheet shows a 7/6 section with black retainers and broad central clearance but does not identify the production revision needed to assign the rear junction curvature. Retain patent and S5 warning.
+
+[alanwood.net, PDF p. 41](https://www.alanwood.net/downloads/olympus-om-sales-information-file-1978.pdf#page=41) · [esif.world-traveller.org, PDF p. 1](https://esif.world-traveller.org/om-sif/lensgroup/manuals/50mm_f14.pdf#page=1)

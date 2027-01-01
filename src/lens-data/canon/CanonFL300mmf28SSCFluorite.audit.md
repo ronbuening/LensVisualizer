@@ -84,3 +84,9 @@ Open: the drop-in filter's thickness and position; whether the FD optics differ 
 US 3,868,174 Example 1, Fig. 1 at infinity. The Cavina comparison distinguishes the 1974 FL from the 1975 FD by the latter’s extra leading lens. The FL row supports the large positive, negative, positive sequence and very small rear doublet across a long gap. The sections are credited redrawings. Canon lists six elements in five groups, so the proposed filter explanation still needs an original FL section.
 
 [Production reference](https://global.canon/en/c-museum/product/fl116.html) · [Comparison section](https://www.marcocavina.com/articoli_fotografici/Canon_300_Fluorite/00_pag.htm)
+
+## 2026-12-31 — Production variant evidence
+
+US3868174 Example 1 Fig. 1 infinity. In contrast to the earlier Cavina comparison, his 2025 synthesis assigns both the 1974 FL and 1975 FD a thin leading meniscus ahead of the fluorite positive and a separate rear filter after the remote doublet. Six elements in five groups then needs no filter in the count. Cavina distinguishes the patent precursor. This is a revised secondary reconstruction. Do not insert either unprescribed part.
+
+[nocsensei.com](https://www.nocsensei.com/camera/tecnica/marco-cavina/marcocavina/origine-ed-evoluzione-degli-obiettivi-con-lenti-in-fluorite-quarta-parte/) · [i0.wp.com](https://i0.wp.com/www.nocsensei.com/wp-content/uploads/2025/08/M_Cavina_Origine_Fluorite_63.jpg?resize=696%2C337&ssl=1) · [canonclassics.com](https://www.canonclassics.com/canon-fl-300mm-f2.8-ssc-fluorite/10-362/)

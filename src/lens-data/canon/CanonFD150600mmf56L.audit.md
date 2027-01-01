@@ -266,3 +266,9 @@ The wide traced EFL remains 1.172% above the printed 150 mm station; its cause i
 - The zoom gaps after S14 and S19 match the print at every station.
 - The gap after S24 is the printed l3 (115.327 / 29.419 / 4.089 mm) less a constant 0.500 mm.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Production variant evidence
+
+US4110006 Example 4 infinity zoom, no dedicated figure. MIR shows two broad outer members, a block of four and then separated progressively smaller cells. Its schematic omits seams and the gap before the last pair cannot fix the variator station. Cavina independently assigns L8–10 and L11–13 to the two moving units, but reports 33.8 mm focus travel rather than the 34.24 mm adopted from Example 2. His account places UD at both L5–6 and L6–7 in different paragraphs. It cannot establish Example 4 or justify changing glass or focus.
+
+[mir.com.my](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/fdzooms/150600.htm) · [mir.com.my](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/fdzooms/150600optic.jpg) · [nocsensei.com](https://www.nocsensei.com/camera/tecnica/marco-cavina/marcocavina/canon-fd-150-600mm-156-l/)
