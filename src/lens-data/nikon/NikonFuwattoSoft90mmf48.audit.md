@@ -37,3 +37,9 @@ US 5796530 Embodiment 2 Table 2 Fig. 9 soft setting infinity. Removing the back 
 Remove all stop-down settings. Keep the fixed opening at the patent value of f/4.95 and the catalog rating at f/4.8. The design opening, surface geometry and traced wide-open aperture are unchanged.
 
 [awane-camera.com](https://www.awane-camera.com/2/2/amusement_lens_kit_090-soft/index.htm) · [dc.watch.impress.co.jp](https://dc.watch.impress.co.jp/cda/item/2005/11/01/2525.html) · [imaging.nikon.com](https://imaging.nikon.com/imaging/information/story/0052/)
+
+## 2027-01-01 — Production drawing comparison
+
+US 5796530 Embodiment 2 Table 2 Fig. 9 soft setting infinity. Nikon Tale 52, lower drawing of the paired Macro and Soft sections. The detached front stop, shallow concave entrance, thin negative flaring towards a curved cement interface, strongly convex rear and flush rims agree. The gap, glass diameter and center thickness are about 131, 191 and 47 image pixels versus 20, 29 and 7.60 mm. The drawing does not state focus. The doublet and stop extend together. Keep the already corrected fixed design f/4.95.
+
+[Nikon Japan](https://imaging.nikon.com/imaging/information/story/0052/index.html) · [Nikon Japan](https://imaging.nikon.com/imaging/information/story/0052/img/img1.jpg)

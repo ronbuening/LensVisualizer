@@ -97,3 +97,9 @@ US 2015/0268449 A1 Numerical Example 2 Fig. 3 infinity. Panasonic SQT0243 p. 11 
 Record the 7 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
 
 [help.na.panasonic.com, PDF p. 11](https://help.na.panasonic.com/wp-content/uploads/2023/02/HX015_SQT0243_ENG.pdf#page=11)
+
+## 2027-01-01 — Production drawing comparison
+
+US 2015/0268449 A1 Numerical Example 2 Fig. 3 infinity. Panasonic LUMIX H-X015 plate at PDF p. 22 right shares the broad front negative, pinched second, thick positive with thinner cemented partner, slim pre-stop singlet, wide central gap, concave-front compound, broad positive and wrapping rear meniscus. Focus unmarked. Diagram too small to set bonded edge heights.
+
+[device.report, PDF p. 22](https://device.report/m/0eac5dc6728b7e8fef49a2f3cef75893d1c66a1a368514bff1ef76aa5ca09a1e.pdf#page=22)

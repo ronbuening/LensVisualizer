@@ -78,3 +78,9 @@ stays omitted.
 
 [Nikon, Nikkor Lenses, printed pp. 22–23](https://docs.ampnuts.ru/eevblog.docs/Nikon/lenses%20nikkor.pdf#page=12).
 US 6,239,919 B1, Example 4, Fig. 10, infinity. Nikon’s AF-S 400/2.8D II section agrees on the thin protective plate, two tall ED positives, much smaller isolated ED component and two narrow rear clusters. The rear interfaces cannot be resolved well enough to close the comparison.
+
+## 2027-01-01 — Production drawing comparison
+
+US 6239919 Example 4 Fig. 10 infinity. Nikon Nikkor lenses, printed p. 22 lower left, PDF 12, specifically 400/2.8D II. The full-height plate and two tall ED positives against a biconcave partner, broad gap to a much smaller negative/ED pair, two tight rear triplets and separate filter agree. Focus unmarked. The diagram cannot calibrate the close-focus path or individual clear diameters.
+
+[docs.ampnuts.ru, PDF p. 12](https://docs.ampnuts.ru/eevblog.docs/Nikon/lenses%20nikkor.pdf#page=12) · [Nikon Japan](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af-s_nikkor_ed_400mm_f28d_2_if/)
