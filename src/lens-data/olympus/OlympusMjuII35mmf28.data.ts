@@ -27,6 +27,11 @@ const LENS_DATA = {
   checks: {
     gapSagFrac: 0.94,
   },
+  sensorStack: {
+    source: "none",
+    note: "This fixed lens forms its image on film. The prescription has no sensor stack.",
+    comparisonAir: true,
+  },
   focus: {
     closeFocusM: 0.35,
     keyframes: [0, 0.25, 0.5, 0.75, 1],

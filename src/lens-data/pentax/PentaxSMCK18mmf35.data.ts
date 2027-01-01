@@ -381,6 +381,10 @@ const LENS_DATA = {
       "toSurface": "15"
     }
   ],
+  "sensorStack": {
+    "source": "air",
+    "note": "The prescription lists no camera glass. The 35.946 mm air gap after surface 21 ends within 0.002 mm of paraxial focus.",
+  },
   "focus": {
     "closeFocusM": 0.25,
     "description": "The model stays at infinity: the patent says nothing about focusing, naming no focusing lens or direction and printing no close-focus spacings. Pentax's table lists 0.25 m."

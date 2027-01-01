@@ -125,6 +125,34 @@ heights up to the chief's own clip (`chiefEdgeHeightMm`); past it its chief igno
 heights take the root solve too. Heights beyond the modeled edge are `outside-modeled-field` and are not traced.
 Fields run center, corner, then coarse to fine.
 
+**Shifted MTF.** A pure shift preserves rotational symmetry about the translated lens axis. Both geometric
+and diffraction-corrected MTF use the signed sensor centerline for a shifted chart. The centerline runs along
+the frame's longer side (±18 mm on a 36 × 24 mm frame), as if the camera were turned so the movement acts along
+that side; the other moved analyses and the Field Map tab keep the short side upright. Fractions run from −1 at
+the top through zero at the center to +1 at the bottom. For an upward shift `s`, `sensorHeightMm` stays signed
+and the radial target is `abs(sensorHeightMm + s)`. A `fieldMap` request samples radii from zero to the farthest
+corner, `hypot(widthMm / 2, heightMm / 2 + abs(s))`. With `mapShiftSide: "long"` the shift acts along the long
+side instead and the corner is `hypot(widthMm / 2 + abs(s), heightMm / 2)`; `mtfMapAxis` places the axis for both. Both physical scans solve the chief at the bundle's
+reference wavelength on the selected focus plane. They require a known format and flat axial sensor.
+The worker rebuilds the shift from the job and separates cache entries by shift and scan type.
+
+**Tilted MTF.** Geometric scans with tilt use the same signed centerline, with an optional shift.
+`mtfTiltPlane.ts` intersects the moved lens axis and each transmitted ray with one fixed sensor plane.
+Axial focus sets one common translation along the sensor normal. Both targets in `mtfTilt.ts` pass through
+the chart's own axial object, so the field on the lens axis matches the untilted chart in every focus mode.
+A sensor-parallel subject keeps the camera's orientation at that point, or stays at infinity. The Scheimpflug
+target takes its orientation from the reference-wavelength system matrix at the paraxial image of that point.
+Never conjugate the refocused sensor itself: real-ray best focus is not the paraxial image. With the axial
+object at infinity the Scheimpflug target is parallel to the lens axis at f / tan(tilt) and its infinity
+boundary lies on the lens axis. At each sensor height the incoming chief through the
+real stop fixes one point or direction for all wavelengths. A virtual subject leaves a gap. The chart traces
+one collimated chief parallel to the target to find the boundary at infinity. When this boundary falls
+inside the frame, the scan keeps the requested samples and bisects the widest real interval until it has
+at least five positions. The tilted phase check asks a quarter cycle per cell of the reported grid and half
+a cycle of the grid it is compared with. On the final pair of adjacent grids, a stable tilted field that fails
+the phase check only at higher frequencies can still report its verified lower band. The worker keeps
+the full pose and target choice in the cache key. The zero-tilt paths ignore the target preference.
+
 Generalized paths and obstructed sequential stops use an aperture-checked reference for the edge walk and height
 inversions. An obstructed stop uses the whole annulus pair's mean landing. The curve ends when the reference
 becomes incomplete, and all focus planes share the authored plane's image-height axis.
@@ -152,7 +180,7 @@ sampling: a field the aimed launch reaches only through the bounding sphere
 (`traceMtfLaunchPlaneBundle`), and reports `pupilSampling: "launch-plane"` with a note. No supported field uses it today.
 Geometric MTF accepts coaxial generalized paths with mirrors, annular surfaces or blockers, and sequential paths
 with a central hole at the stop. It refuses fisheye projections, diffractive or tilted optical surfaces, tilted or
-non-forward-facing image planes and active perspective movement. `MtfSupport.pathReasons` lists the applicable
+non-forward-facing image planes. Only ordinary sequential paths support movement. `MtfSupport.pathReasons` lists the applicable
 optical-path refusals. Rectilinear fields stay below the 89° launch cap. For clear sequential paths, the field
 axis also keeps the lit-or-dark footprint probe past the chief's own clip (`mtfBeamHeight`). Full-beam results
 depend on authored clear apertures, so estimated semi-diameters that vignette less than the production lens
@@ -824,8 +852,8 @@ What is hidden, and where:
   diagnostics, element numbering, the inspector, the Abbe diagram and fallback construction groups.
   `CompiledLens.elements` keeps every traced medium for dispersion lookup, including generated plates.
 - `maxSD` ignores synthetic surfaces, whose generated rims are deliberately non-clipping.
-- `RuntimeLens.lastLensSurfaceIdx` is the last authored surface. Cardinal BFD is measured from it, while the matrix
-  vertex (`rearVertexZ`) stays at the plate's rear face. The Summary tab counts authored surfaces and lists plates
+- `RuntimeLens.lastLensSurfaceIdx` is the last authored surface. Cardinal BFD is measured from it, or from the last lens
+  vertex ahead of it when the lens ends in a stop, while the matrix vertex (`rearVertexZ`) stays at the plate's rear face. The Summary tab counts authored surfaces and lists plates
   separately. A gap readout includes "to plate" when its next surface is a rear plate.
 - Rays are drawn exactly as traced, including the small refraction at the invisible plate faces.
 
@@ -879,7 +907,7 @@ outcome shows which the maker meant, so the control states the question, and a g
 changing `sensorStack.source`.
 
 **Refusals.** `sensorStackEligibility()` gives the reason, and the interface words it: not reviewed, unresolved or no
-digital sensor; folded paths, perspective control and curved image surfaces; an assembly whose last gap is scheduled
+digital sensor for native camera simulation; folded paths, perspective control and curved image surfaces; an assembly whose last gap is scheduled
 (its movement cannot be carried over to other glass); a plate ahead of a converter; finite-only focus with an image
 plane that would lose focus; a stack already simulated; and less than 0.1 mm between the last surface, over its whole
 aperture, and the first layer. Table entries interpolate linearly, so that check at every entry covers every focus,
@@ -902,14 +930,24 @@ is the source.
   `catalog.lensMounts` never decides.
 - Profile: the reader's, else the lens file's for that mount, else the lens file's own, else the source's assembly,
   else the mount's default for the image format. `null` in the file ends the search.
+- Explicit camera choices include one-way adapters from Nikon F to Z, Canon EF to RF and Sony A to E. The token
+  retains the lens mount, so a Nikon F lens can use `nikon-f.nikon-z-design-v1` without inheriting the Z default.
+  Both glass menus sort by maker and name with model numbers in numeric order.
 - A choice that cannot be honoured keeps the source on screen and stays selected, with its reason. No other camera is
   put in its place.
+
+**Glass-only comparisons.** The explicit `glass.<profile-id>[.r]` token uses a registered optical profile with no
+mount or camera default. `glass.auto` asks the reader to choose. This is the available comparison for a system
+without a native profile, including a film source with verified `comparisonAir`. It makes no assertion about adapting
+the lens or the size of the sensor. The normal clearance and geometry checks still apply. An unknown mount or stale
+profile never redirects to this mode. In a simulation the original last gap travels in the descriptor so source
+errata can still be checked against it while geometry checks use the substituted gap.
 
 **Evidence.** A profile is `measured` (every layer thickness read on a camera), `patentEquivalent` (the plate that lens
 patents for the mount design for) or `estimated` (at least one thickness assumed); the interface shows which. Defaults
 exist only where the evidence for a mount agrees. Thicknesses are never chosen by comparing a curve with a published
 chart. [Adding a Sensor-Stack Profile](../adding_a_sensor_stack_profile.md) has the rules. `npm run audit:sensor-stack`
-lists what every lens file says about its plates (`--census`) and compares source, default and other stacks by number.
+reports both plates and lenses (`--census`). Use `--census --lenses --csv` for one row per lens, including hidden designs. The impact audit accepts `--stack=glass.nikon-z-design-v1` for an explicit comparison.
 
 ### Teleconverter Composition
 
@@ -2033,8 +2071,8 @@ coverage. The engine refactor gate is recorded in [Decisions](../decisions.md).
 
 `analysis.ts` exposes `computeCardinalElements` and `computeCardinalElementsFromState` for the Tier 1 first-order overlay from the current focus and zoom state. It uses current
 surface spacings, receives the visible `zPos`/image-plane positions from the diagram computation pipeline, and returns
-all six cardinal points atomically plus EFL, BFD, FFD, Hiatus, and Total track spans. BFD starts at the last authored
-lens vertex, so modeled rear plates count as back focus. For ordinary same-index
+all six cardinal points atomically plus EFL, BFD, FFD, Hiatus, and Total track spans. BFD starts at the last lens
+vertex, so modeled rear plates count as back focus and a terminal aperture or flare stop does not move it. For ordinary same-index
 photographic lenses, H/N and H′/N′ are marked coincident explicitly; non-unity image-side systems compute N/N′
 independently. Axial folded reflective systems share the same paraxial transfer/interaction stepper with an enabled
 reflect branch; folded systems with tilted image planes still return no cardinal result until a rotated-frame reporting
@@ -2147,6 +2185,7 @@ composition baseline between the zero-pose ideal and the exact traced intercept.
 | Field curvature, astigmatism, and coma | Sensor-locked tangential/sagittal focus and chief-relative spot metrics in fixed-sensor axes. |
 | Chromatic field analysis | Sensor-locked focus, transverse color, field blur, and retained channel-specific fans in the fixed sensor basis. |
 | Distortion | Scene-locked displacement in sensor `u/v`: composition = posed ideal - zero-pose ideal; optical residual = actual - posed ideal; total = actual - zero-pose ideal. |
+| MTF | Signed sensor centerline along the frame's longer side for shift or tilt. Tilt requires geometric MTF. Only pure shift supports radial maps. |
 | Vignetting | Sensor-locked area-weighted aperture survival and transmitted flux. Active/zero comparisons use the same signed sensor coordinate and never renormalize to the active center. |
 | Pupils | Intrinsic EP/XP centers and sizes stay in the lens frame; their posed centers are rigid references. Field-dependent apparent pupils come from solved chief/bundle lines and report displacement in the fixed sensor basis. |
 
@@ -2544,8 +2583,8 @@ points on the line to the farthest corner through the same function and sampling
 tab's memoized result). Samples are placed by distance from the axis landing point, so samples above and below the
 axis fold onto one profile. Focus and color analyses keep only rays and channels that land inside the format, so a
 sample on the boundary is measured from a clipped fan and is left out (`FIELD_MAP_SHIFT_EDGE_INSET`); vignetting
-samples run to the corner. MTF and distortion have no shift map: MTF is not movement-aware, and moved distortion is
-scene-locked. Tilt has no map.
+samples run to the corner. Shifted MTF uses its radial frame request with the same convergence and gap rules
+as the MTF chart. Moved distortion is scene-locked. Tilt has no map.
 
 ## Bokeh
 

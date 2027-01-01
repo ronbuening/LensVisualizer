@@ -350,6 +350,10 @@ const LENS_DATA = {
     { label: "27", R: 33.792365937, d: 0.506051992, sd: 13.2, medium: 16 },
     { label: "28", R: 37.368466678, d: 7.420455809, sd: 13.2 },
   ],
+  sensorStack: {
+    source: "unresolved",
+    note: "The description calls GL plane-parallel, but Table 1 gives its first face a radius of 180.619 mm. The model ends at surface 28. Replacing GL as a flat camera stack would assume which account is correct.",
+  },
 
   focus: {
     closeFocusM: 0.88,

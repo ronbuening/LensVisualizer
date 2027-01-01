@@ -653,6 +653,10 @@ const LENS_DATA = {
       }
     ]
   },
+  "sensorStack": {
+    "source": "air",
+    "note": "The prescription lists no camera glass. The final air gap ends within 0.001 mm of paraxial focus across the modeled zoom stations.",
+  },
   "focus": {
     "closeFocusM": 1.6,
     "description": "PUBLISHED infinity and 1.6 m states at the wide, middle and tele positions. The rear group L5 (L51-L53) moves toward the image to focus closer: 0.73 mm at wide, 1.62 mm at middle and 4.82 mm at tele for 1.6 m. Intermediate focus positions and intermediate zoom positions are calculated, not factory data. Sony's marketed minimum focus is 1.2 m; the model stops at the patent's 1.6 m.",

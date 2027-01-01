@@ -209,6 +209,11 @@ const LENS_DATA = {
       "sd": 20.2
     }
   ],
+  "sensorStack": {
+    "source": "none",
+    "note": "This fixed lens forms its image on film. The prescription has no sensor stack.",
+    "comparisonAir": true,
+  },
   "focus": {
     "closeFocusM": 1e15,
     "description": "Infinity focus only; the patent provides no focusing data. Production Ermanox cameras used helical lens focusing."

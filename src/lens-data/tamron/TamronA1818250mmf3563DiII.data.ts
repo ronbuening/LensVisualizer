@@ -1199,6 +1199,10 @@ const LENS_DATA = {
     ],
     "step": 0.005
   },
+  "sensorStack": {
+    "source": "air",
+    "note": "The prescription lists no camera glass. The final air gap ends within 0.006 mm of paraxial focus across the modeled zoom stations.",
+  },
   "focus": {
     "closeFocusM": 0.45,
     "description": "Inner focus: the second group (G2) moves toward the object (paragraph 0083). The patent prints no travel, object distance or near-focus spacing, so the model stays at infinity focus and the focus slider changes nothing. 0.45 m is Tamron's stated minimum focus distance, not a modelled state."

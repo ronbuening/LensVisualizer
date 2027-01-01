@@ -434,7 +434,10 @@ const LENS_DATA = {
 
   aperture: { nominalFNumber: 2.91, fStops: [2.91, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
-  sensorStack: { source: "air", note: "The source table lists no cover glass or filter behind the last lens surface." },
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source expresses back focus as an air-equivalent distance. The model has no separate sensor plate.",
+  },
 
   // ─── Group & doublet annotations ───────────────────────────────────────────
   groups: [

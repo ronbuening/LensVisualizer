@@ -232,6 +232,10 @@ const LENS_DATA = {
       asphere: { K: 0, A4: -4.13e-5, A6: -3.36e-7, A8: 6.38e-9, A10: -2.06e-11, A12: 9.67e-15 },
     }, // L10 rear → BF [asph]
   ],
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source describes filter 101 without a separate layer in the modeled table. The last gap represents the path to the image in air.",
+  },
 
   /* ── Focus configuration ── */
   focus: {
