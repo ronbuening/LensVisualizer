@@ -59,3 +59,11 @@ Actual SVGs produce 1,105 finite closed connected paths across 65 zooms,0 hidden
 - The source tabulates all three infinity states. The focal lengths match (17.5503 / 26.0649 / 38.701 mm).
 - The zoom gaps after S7, S10, S13, S17, S24A, S26 and S29 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Cross-section and rim check
+
+CN 121454749 A, Numerical Example 1, Fig. 1. The first rim spans about 236 px at 40.4 mm diameter. Extend S2 from 16.2 to 20.2 mm. The opening spans about 178 px. Keep the slightly wider existing cap. Sigma shows the same shoulder on the first negative element.
+
+The lands leave the optical caps unchanged. At the initial zoom and focus, sampled 10 and 30 lp/mm MTF and illumination results agree with the previous model at full and half pupil radius.
+
+[Manufacturer section](https://www.sigma-global.com/lenses/a025_17_40_18_specification_01_01.png)

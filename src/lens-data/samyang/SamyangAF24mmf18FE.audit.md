@@ -35,3 +35,11 @@ each authored material and combined air distance. There is no separate aperture 
 The baseline passes 204–226 of 448 wide-open pupil cells at the sampled format corner. Splitting a retained
 air path with an unlimited same-index plane adds zero clipping and zero optical path. Reopen only with
 evidence of an opaque edge.
+
+## 2026-12-31 — Cross-section and rim check
+
+US 2024/0151940 A1, Embodiment 1, Fig. 1. The front rim spans about 338 px at 34.4 mm diameter. Extend S2 from 13.2 to 17.2 mm across the flat behind the first meniscus. The cap occupies about 262 of those pixels. The Japanese distributor also shows the broad front negative ahead of the cemented pair.
+
+The lands leave the optical caps unchanged. At the initial zoom and focus, sampled 10 and 30 lp/mm MTF and illumination results agree with the previous model at full and half pupil radius.
+
+[Kenko Tokina section](https://www.kenko-tokina.co.jp/camera-lens/mt-images/af24mmf18fe_lens.png)

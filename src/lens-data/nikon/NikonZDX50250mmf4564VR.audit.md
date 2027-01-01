@@ -112,3 +112,9 @@ No correction was required. `assertCatalogConsistent()` and the scoped resolver 
 - The source tabulates all three infinity states. The focal lengths match (51.5 / 86.28 / 242.8 mm).
 - The zoom gaps after S5, S10, S22, S25 and S29 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 - Design aperture at infinity
+
+[JP WO2020/105107 A1](https://patents.google.com/patent/JPWO2020105107A1/en), Example 1 (PDF p. 21).
+
+Changed the infinity apertures from f/4.5, f/5.1, f/6.3 to f/4.63, f/5.1, f/6.34. The model derives the iris radius from the design speed and preserves the marketed rating. Axial trace at full aperture in station order gives f/4.630 (STO), f/5.100 (STO), f/6.340 (STO).

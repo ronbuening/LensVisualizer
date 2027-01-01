@@ -112,3 +112,11 @@ The other medium has no exact catalog match and stays `Unmatched`: Element 7 (1.
 ## 2026-11-03 — Catalog row for L7
 
 HOYA's discontinued CF5 (nd 1.52310, νd 50.95, Zemax AGF 2026-07-07 including obsolete glasses) was added to the glass catalog. It lies 0.00009 in nd and 0.15 in νd from L7's printed 1.52301/50.8, inside the 0.25 νd limit used for catalog equivalents, so L7 now resolves to CF5 instead of tracing the printed pair alone. No other corpus element changed resolution.
+
+## 2027-01-01 — Production specifications and optical evidence
+
+JP S61-77818, sole example, Fig. 1 at 100 mm infinity. EOS 620/650 German p. 67 and EOS 630 lineup give 2 m, EOS-1 and EOS 700 give 1.5 m, but all four contemporary Canon tables give f/32 for the non-L 9-group 166.8 mm lens separately from the L, outweighing Museum f/22. Keep focus distinction open, including whether the shorter limit applies in macro only. The additional 69 mm setting lacks a separate section.
+
+Update the stop-down limit from f/22 to f/32. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[Canon EOS 620/650, PDF p. 68](https://cameramanuals.org/canon_pdf/canon_eos_620-650_01-ger.pdf#page=68) · [Canon EOS 630, PDF p. 8](https://www.pacificrimcamera.com/rl/02070/02070.pdf#page=8) · [Canon EOS-1, PDF p. 15](https://flynngraphics.ca/wp-content/uploads/2017/04/EOS-1-Brochure.pdf#page=15) · [Canon EOS 700, PDF p. 39](https://www.pacificrimcamera.com/rl/03804/03804.pdf#page=39) · [Canon Camera Museum](https://global.canon/en/c-museum/product/ef262.html)

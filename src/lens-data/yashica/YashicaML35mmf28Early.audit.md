@@ -259,3 +259,15 @@ distance. The focus overlay shows all four groups moving together toward the obj
 ### Open
 
 The stop position stays open, as recorded in the first section: moving it means changing `d`, which this pass does not do.
+
+## 2026-12-31 — Early ML 35 mm
+
+The [Yashica FX-1 manual, p. 91](https://www.cameramanuals.org/yashica_pdf/yashica_fx-1.pdf#page=47)
+labels its section Yashica Lens ML 35 mm f/2.8 and gives seven elements in six groups,
+a 64° field, a 52 mm filter and a 0.3 m close limit. At infinity Fig. 1 agrees with the
+section's tall front negative meniscus, broad second group with bowed cement line,
+short positive and three separate lenses of increasing diameter behind the stop.
+
+The manual shows the flat rim around the first hollow. Retain the 10.4 mm cap and
+13 mm drawn edge. The section gives no dimensions for the small steps on the rear
+lenses or numerical gaps at close focus.

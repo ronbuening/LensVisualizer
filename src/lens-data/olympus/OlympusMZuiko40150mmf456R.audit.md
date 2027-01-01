@@ -158,3 +158,9 @@ Against the earlier model at the same slider position and object: added defocus 
 The far-focus label error is the infinity defocus expressed as a distance: near the 0.003 focus cutoff a few micrometres of image-side defocus move the in-focus distance by tens or hundreds of metres. Close-focus labels at kept keyframes are unchanged.
 
 Text sync: focus.description: far-focus label error 6.5 % → 34 %; analysis: 17 → 9 focus positions, between-position defocus 0.002 / 0.003 mm → 0.007 / 0.011 mm, label error +6.5 % (320 m) → +34 % (400 m).
+
+## 2026-12-31 — Production section
+
+US8767310 B2 Numerical Example 1-2 Fig. 3(a–c). The R cutaway is closest to wide at infinity. Tall front doublet and compact G2, ED/HR cell across a large void, internal gap to the rest of G3 and two separated slender rear singlets agree. Retain the patent movement and edge limits.
+
+[Olympus lens guide, PDF p. 14](https://storage.googleapis.com/m.storage.refocus.store/manuals/olympus/olympus-12mm-f2-ed-msc-mzuiko-lens.pdf#page=14) · [Olympus lens catalog, PDF p. 14](https://m.media-amazon.com/images/I/C1JlWGLSzmS.pdf#page=14)

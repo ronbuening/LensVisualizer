@@ -34,3 +34,9 @@
   1.51680 / 64.2 resolves in the catalog) and gapAfter 1.0 mm. Paraxial check against the previous data: EFL identical
   and defocus unchanged at all six states (the old fold used the exact 2.1/1.5168 value). Physical track grows by
   0.7155 mm and now equals the patent's total lens length 157.4997 / 164.5424 / 181.8628 mm.
+
+## 2026-12-31 - Production section comparison
+
+US 2021/0055531 A1, Embodiment 1, Fig. 1(a–c) at infinity. [Manufacturer section](https://shop.panasonic.com/products/s-series-pro-24-70mm-f2-8-l-mount-lens).
+
+Panasonic S PRO 24–70 shows the high collector and stepped-down variator with steep internal cement line, long interval, narrow single and close central pack. The two smaller opposing negative shapes and final close positive group agree. The factory section does not establish exact zoom gaps. Retain the modeled clear apertures. The schematic does not resolve additional bevels or lands.

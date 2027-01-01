@@ -44,3 +44,13 @@ All three were `Unmatched` and traced from the Abbe number. Residuals are catalo
 - Axial colour against e: C′ moves from +0.094 to +0.104 mm and g from −0.067 to −0.054 mm near the axis; at full pupil g
   goes from +0.248 to +0.268 mm.
 - The patent's only figure is the section drawing, so there is no plot to check against.
+
+## 2026-12-31 — Factory drawing for the early Elmarit-R
+
+[Leitz, p. 8, upper left](https://www.pacificrimcamera.com/rl/01076/01076.pdf#page=10)
+explicitly lists seven elements in five members for 11 201. Its small section beside the 11 201
+barrel confirms the single tall front meniscus, large air gap, thick cemented component and smaller
+near-stop elements of FR 1 471 493. The large drawing at upper right belongs to the PA-Curtagon.
+The [1983 Leitz list, p. 6](https://www.summilux.net/documents/ObjectifsLeicaR_1983.pdf#page=6)
+gives seven elements in six groups for a different order number, 11 231. No air gap added. Retain
+the patent rims and the two cemented junctions.

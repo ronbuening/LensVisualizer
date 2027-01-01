@@ -44,3 +44,11 @@ Validation: surface, image-circle, and traced field-coverage audits passed. The 
 ## 2026-10-11 — Patent number in catalog form
 
 `patentNumber` is now `JP 1963-011590 B` (was `JP1963-011590`): 特公昭38-11590, published 1963-07-08, an examined patent publication, so kind code B. Written without a space after the country code, the number was not recognised as a publication number: the site showed it as plain text with no Espacenet link and listed it under "Other jurisdictions" instead of Japan. `subtitle`, the header comment and the analysis use the same form. No optical value changed.
+
+## 2027-01-01 — Production specifications and optical evidence
+
+JP 1963-011590 B Example 2 Fig. 1 infinity. AR II serial 1300751 is identified as AUTO TELE ROKKOR-PF with seven blades, f/22, 62 mm thread and 6/5. Minman independently lists f/2–22 on the non-MC. Minolta SR-T brochure printed p. 12 explicitly labels both Auto Tele and MC. The thin tall positive, almost touching bonded pair, isolated concave member, long d7 with front-biased diaphragm then shorter meniscus and stouter positive agree. No independent heights or focus travel.
+
+Update the stop-down limit from f/16 to f/22. Record 7 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[cameramanuals.org, PDF p. 14](https://cameramanuals.org/lenses/minolta_srt101-lenses.pdf#page=14) · [minolta.su](https://minolta.su/minolta-auto-tele-rokkor-pf-100mm-f2-0-ar2-review/) · [subclub.org](https://www.subclub.org/minman/1002.htm)

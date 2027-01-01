@@ -111,7 +111,7 @@ const LENS_DATA = {
 
   gaps: { "3": { label: "BF", values: [[94.77708, 144.30234]] } },
 
-  aperture: { nominalFNumber: 4.95, fStops: [4.95, 5.6, 6, 8, 11, 16], maxFNumber: 16 },
+  aperture: { nominalFNumber: 4.95, fStops: [4.95], maxFNumber: 4.95 },
 
   groups: [{ text: "G1 reversed soft-focus doublet", fromSurface: "1", toSurface: "3" }],
   doublets: [{ text: "G1", fromSurface: "1", toSurface: "3" }],

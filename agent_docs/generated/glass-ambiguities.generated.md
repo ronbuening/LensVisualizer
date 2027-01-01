@@ -12,9 +12,9 @@ Preview the full glass report set with `npm run generate:glass-reports`.
 
 ## Summary
 
-- **1407** lenses scanned
-- **14832** glass elements examined
-- **2692** elements have multiple coordinate-compatible candidates
+- **1416** lenses scanned
+- **14945** glass elements examined
+- **2693** elements have multiple coordinate-compatible candidates
 - **494** lens files are affected
 - **276** ambiguous elements retain authored dPgF at the runtime g-line, independent of the selected catalog row
 - **118** ambiguous elements provide complete C/F/g indices and bypass catalog dispersion entirely
@@ -24,7 +24,7 @@ Preview the full glass report set with `npm run generate:glass-reports`.
 | Smallest reference-index residual | 1576 |
 | Evidence-source priority | 816 |
 | Vendor context | 286 |
-| Stable canonical-name order | 12 |
+| Stable canonical-name order | 13 |
 | Smallest Abbe residual | 2 |
 
 ## Ambiguous Annotations
@@ -1363,6 +1363,7 @@ resolves for. Per-candidate residuals are one `explainCompatibleGlassResolution`
 | `806333 — coordinate class (vendor not established)` | 1.80610 / 33.30 (d) | J-LASFH6 — smallest d-line \|Δn\| (2.6e-8 vs 6.1e-7) | NBFD15 (Hoya, code, preferred code row) | 1 | [PENTAX SMC D FA645 25mm f/4 AL [IF] SDM AW](../../src/lens-data/pentax/PentaxDFA64525mmF4ALIFSDMAW.data.ts) R4 |
 | `487704 — coordinate class (vendor not established)` | 1.48749 / 70.40 (d) | N-FK5 — smallest d-line \|Δn\| (3.7e-9 vs 4.1e-8) | H-QK3L (CDGM, code, alternate code row)<br>FK5 (Sumita, code, alternate code row)<br>FC5 (Hoya, code, alternate code row) | 1 | [PENTAX SMC D FA645 25mm f/4 AL [IF] SDM AW](../../src/lens-data/pentax/PentaxDFA64525mmF4ALIFSDMAW.data.ts) R5 |
 | `589613 — coordinate class (vendor not established)` | 1.58913 / 61.20 (d) | N-SK5 — smallest d-line \|Δn\| (1.2e-7 vs 2.0e-7) | M-BACD5N (Hoya, code, alternate code row)<br>BACD5 (Hoya, code, alternate code row) | 1 | [PENTAX SMC D FA645 25mm f/4 AL [IF] SDM AW](../../src/lens-data/pentax/PentaxDFA64525mmF4ALIFSDMAW.data.ts) R7 |
+| `517642 — coordinate class (vendor not established)` | 1.51680 / 64.20 (d) | H-K9L — Stable canonical-name ordering breaks an otherwise equal match (H-K9L before H-K9LGT). | H-K9LGT (CDGM, code, alternate code row)<br>N-BK7 (Schott, code, preferred code row) | 1 | [PENTAX SMC D FA645 25mm f/4 AL [IF] SDM AW](../../src/lens-data/pentax/PentaxDFA64525mmF4ALIFSDMAW.data.ts) OP |
 | `713539 class` | 1.71300 / 53.90 (d) | LAC8 — smallest d-line \|Δn\| (1.8e-7 vs 3.0e-4) | MP-LAC8-30 (Hoya, code, alternate code row) | 1 | [PENTAX SMC DA 16-45mm f/4 ED AL](../../src/lens-data/pentax/PentaxDA1645mmF4EDAL.data.ts) L12 |
 | `497816 ED class` | 1.49700 / 81.60 (d) | H-FK61 — smallest d-line \|Δn\| (1.1e-8 vs 1.6e-7) | FCD1 (Hoya, code, alternate code row)<br>S-FPL51 (Ohara, code, preferred code row)<br>M-FCD1 (Hoya, code, alternate code row) | 1 | [PENTAX SMC DA 16-45mm f/4 ED AL](../../src/lens-data/pentax/PentaxDA1645mmF4EDAL.data.ts) L22 |
 | `805254 class` | 1.80518 / 25.40 (d) | N-SF6 — smallest d-line \|Δn\| (1.8e-7 vs 7.1e-7) | S-TIH6 (Ohara, code, preferred code row)<br>SF6 (Schott, code, alternate code row) | 1 | [PENTAX SMC DA 16-45mm f/4 ED AL](../../src/lens-data/pentax/PentaxDA1645mmF4EDAL.data.ts) L31 |

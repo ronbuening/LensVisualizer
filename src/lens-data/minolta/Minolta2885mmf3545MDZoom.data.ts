@@ -33,10 +33,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║   back focal distance from r23 at each station.                      ║
  * ║ NOTE ON STOP POSITION: inferred from Fig. 2 (S mark 2.19–2.29 mm     ║
  * ║   ahead of r15; 2.23 mm used), image-fixed with L3 (patent text;     ║
- * ║   US 4,591,235 claim 13). The stop radius is derived from the design ║
- * ║   f-number and held at every zoom station; this is not a published   ║
- * ║   size. The former fixed-iris calibration reproduced the printed     ║
- * ║   F3.6 / 4.0 / 4.63 within their print rounding.                     ║
+ * ║   US 4,591,235 claim 13). The stop stays at this axial position.     ║
+ * ║   Its radius follows the stated F3.6 / 4.0 / 4.63 at the three       ║
+ * ║   stations. The patent supplies no physical iris diameter.           ║
+ * ║                                                                      ║
  * ║ NOTE ON SEMI-DIAMETERS: modeled, not published. 1.08 × exact-ray     ║
  * ║   envelope (axial full aperture; 0.6 × half-field angle ±1.0 pupil;  ║
  * ║   full field ±0.25 pupil) over published and interpolated infinity   ║
@@ -48,8 +48,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║   11.5–11.9); E13 r22 12.4 → 14.0 and r23 13.5 → 14.4 (figure rim    ║
  * ║   14.0–14.8); r21 12.9 → 12.6 so the 2.0 mm r21/r22 air gap clears.  ║
  * ║   All other values are within ~10 % of the figure and were kept.     ║
- * ║ NOTE ON MARKETING VALUES: 28–85 mm f/3.5–4.5, 0.8 m MFD and f/22     ║
- * ║   minimum aperture are third-party; no Minolta document located.     ║
+ * ║   Minolta MD Zoom Lenses and catalog 532822 list 28–85 mm,           ║
+ * ║   f/3.5–4.5, 0.8 m and minimum apertures of f/22 to f/28.            ║
  * ║   Macro mode (1:4 at 28 mm) is not modeled.                          ║
  * ║                                                                      ║
  * ║ Optical design only: glass surfaces, stop, variable gaps. The        ║
@@ -284,14 +284,12 @@ const LENS_DATA = {
   ],
 
   zoom: {
-    // (moved from nominalFno) F-numbers retained from the former fixed-iris calibration; printed F3.6 / 4.0 / 4.63.
     // The working radius is derived from the design f-number and held at every station.
     stations: [
-      { focalLengthMm: 28.8, nominalFNumber: 3.637, published: true, label: "Wide" },
-      { focalLengthMm: 50, nominalFNumber: 3.967, published: true },
+      { focalLengthMm: 28.8, nominalFNumber: 3.6, published: true, label: "Wide" },
+      { focalLengthMm: 50, nominalFNumber: 4, published: true },
       { focalLengthMm: 82.5, nominalFNumber: 4.63, published: true, label: "Tele" },
     ],
-    apertureModel: "fixed-iris",
   },
   sensorStack: {
     source: "none",
@@ -343,8 +341,9 @@ const LENS_DATA = {
   },
 
   aperture: {
-    fStops: [4, 4.5, 5.6, 8, 11, 16, 22],
-    maxFNumber: 22, // third-party minimum aperture
+    blades: 6,
+    fStops: [3.6, 4, 4.5, 5.6, 8, 11, 16, 22, 28],
+    maxFNumber: [22, 28], // Minolta MD Zoom Lenses, Setting Aperture
   },
 
   groups: [

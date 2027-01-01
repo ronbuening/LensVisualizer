@@ -235,3 +235,9 @@ state's paraxial entrance pupil (48.17 mm across at 1:1), which over-fills the s
 fills the stop from the printed object point reaches 11.21 mm at S4A and clears it.
 
 Still open from the first section: which of Embodiments 4 and 5 is the production lens, and the unmodelled OIS shift.
+
+## 2027-01-01 — Optical layout and production evidence
+
+US 8203795 B2 Embodiment 5 Fig. 12 at 0, 0.5 and 1×. Color-coded Samsung macro section reproduced by LensTip. Tall bonded front, cyan asphere, compact compound, yellow ED stabilizer before iris and long interval to the broad rear pair and isolated biconcave tail agree at infinity-like spacing. No focus calibration or shoulder dimensions.
+
+[lenstip.com](https://www.lenstip.com/upload2/58963_sam60_bud.jpg) · [lenstip.com](https://www.lenstip.com/341.3-Lens_review-Samsung_NX_60_mm_f_2.8_Macro_ED_OIS_SSA_Build_quality_and_image_stabilization.html)

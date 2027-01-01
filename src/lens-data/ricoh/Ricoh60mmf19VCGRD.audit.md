@@ -22,3 +22,9 @@ Patent: JP 2010-164839 A, Example 4 / Figure 4.
   with 1.50000 / 64.00, so `glass` is omitted (Abbe dispersion).
 - Against the previous folded data, EFL is identical and paraxial defocus is unchanged (worst |Δ| 4.4e-16 mm). Physical
   track grows by t(1 − 1/n) = 0.500 mm, from 45.944199 to 46.444199 mm.
+
+## 2026-12-31 — Production variant evidence
+
+JP2010164839A Example 4 Fig. 4 infinity. DC Watch reports Ricoh retained the III lens. The developers separately confirm a thinner low-pass filter on IV. Two different patent examples therefore cannot establish a production optical redesign. The 1.50 mm versus 1.24 mm equivalent plates represent assemblies that include more than the low-pass filter. Preserve the two patent records pending a section.
+
+[dc.watch.impress.co.jp](https://dc.watch.impress.co.jp/docs/news/477693.html) · [dc.watch.impress.co.jp](https://dc.watch.impress.co.jp/docs/news/interview/490285.html) · [ricoh-imaging.co.jp](https://www.ricoh-imaging.co.jp/english/r_dc/press/release/nr_gr_digital4.html)

@@ -67,3 +67,9 @@ Patent: JP 2016-6455 A.
 - State 0/1: paraxial image offset +0.00228109974074 mm (+0.122543786751 diffraction depths); alternate reference -0.646594776997 mm (-35.2570510218 depths). Verdict: `consistent`; reference discriminated: true. The patent gives the distance without a reference definition. The conjugate audit identifies the image-plane reference (`referenceBasis=audit-resolved`).
 - State 1/1: paraxial image offset +0.00206921254193 mm (+0.0842441926978 diffraction depths); alternate reference -1.7112261981 mm (-73.1975989257 depths). Verdict: `consistent`; reference discriminated: true. The patent gives the distance without a reference definition. The conjugate audit identifies the image-plane reference (`referenceBasis=audit-resolved`).
 - State 2/1: paraxial image offset +0.00386537986272 mm (+0.100954764394 diffraction depths); alternate reference -4.13873653805 mm (-122.013556901 depths). Verdict: `consistent`; reference discriminated: true. The patent gives the distance without a reference definition. The conjugate audit identifies the image-plane reference (`referenceBasis=audit-resolved`).
+
+## 2026-12-31 — Production section
+
+JP2016006455 A Numerical Example 2 Fig. 10 wide compared with the three infinity states. Ricoh shows the deployed 18–50 RE with a tall, strongly curved front, descending hybrid cluster and central waist. The short G1–2 separation and larger space behind G2 are consistent with tele (D7 2.50, D12 15.48, D16 2.20 mm). Supports the layout only, no resin boundary or clear rim measurement.
+
+[Ricoh lens catalog, PDF p. 9](https://www.ricoh-imaging.co.jp/english/support/pdf/pentax_acc.pdf#page=9)

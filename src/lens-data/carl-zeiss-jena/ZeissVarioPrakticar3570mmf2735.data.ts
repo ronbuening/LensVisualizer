@@ -111,10 +111,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║    recorded as uncorroborated. It is retained, and elementCount /    ║
  * ║    groupCount count it.                                              ║
  * ║                                                                      ║
- * ║  NOTE ON MOUNT TAXONOMY: the production Vario-Prakticar uses the     ║
- * ║    Praktica B bayonet, which has no canonical id in the current      ║
- * ║    lensTaxonomy revision, so lensMounts is omitted rather than       ║
- * ║    mislabelled. The same formula was sold in M42 as the              ║
+ * ║  The Vario-Prakticar uses the Praktica B bayonet. The same formula  ║
+ * ║    was also sold in M42 as the                                       ║
  * ║    Vario-Pancolar 35-70mm f/2.7-3.5 MC.                              ║
  * ║                                                                      ║
  * ║  SOURCE DISCREPANCIES CARRIED OPENLY (not corrected here):           ║
@@ -163,7 +161,7 @@ const LENS_DATA = {
     /* ── Explicit metadata ──
      *   focalLengthDesign / nominalFno are the computed values of THIS model at the two
      *   published stations; the marketing pair is the manufacturer's engraved 35-70mm f/2.7-3.5.
-     *   lensMounts intentionally omitted — see NOTE ON MOUNT TAXONOMY in the header. */
+     */
     focalLengthMm: { marketing: [35, 70], design: [34.998, 65.241] },
     fNumber: {
       marketing: 2.7,
@@ -408,6 +406,7 @@ const LENS_DATA = {
   },
 
   aperture: {
+    blades: 6,
     fStops: [2.7, 3.5, 4, 5.6, 8, 11, 16, 22],
     maxFNumber: 22, // marketed minimum aperture, half-stop detents
   },

@@ -31,3 +31,15 @@ Patent: US 2015/0077859 A1, Numerical Example 4
 - The source tabulates all three infinity states. The focal lengths match (28.82 / 44.26 / 67.9 mm).
 - The zoom gaps after S6, S14A and S16A match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 - Design aperture at infinity
+
+[US 2015/0077859 A1](https://patents.google.com/patent/US20150077859A1/en), Numerical Example 4, Table 15 (PDF p. 24).
+
+Changed the infinity apertures from f/3.5, f/4.5, f/5.6 to f/3.59, f/4.5, f/5.74. The model derives the iris radius from the design speed and preserves the marketed rating. Axial trace at full aperture in station order gives f/3.590 (STO), f/4.500 (STO), f/5.740 (STO).
+
+## 2026-12-31 - Production section comparison
+
+US 2015/0077859 A1, Numerical Example 4, Fig. 13 at infinity, wide through telephoto. [Manufacturer section](https://www.sony.ca/en/electronics/camera-lenses/sel2870).
+
+Sony SEL2870 shows the three stepped front elements with a deep leading negative, short central positive and close cemented cell, then a separate taller rear positive meniscus. Changes in cell spacing are consistent with the sequence of panels. The factory section does not establish exact zoom gaps. Retain the modeled clear apertures. The schematic does not resolve additional bevels or lands.

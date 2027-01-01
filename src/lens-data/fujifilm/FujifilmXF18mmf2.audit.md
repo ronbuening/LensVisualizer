@@ -129,3 +129,9 @@ The analysis element tables and glass summary now quote the six-decimal Table 7 
 
 - Why the old value differed: derived unit-focus travel; 0.18 m is the old (production) value.
 - `catalog.closeFocusM.marketing` 0.18 m keeps the maker's figure; the focus readout names it beside the close-focus label where the two differ by more than 2 %.
+
+## 2026-12-31 — Front element shoulder
+
+US 2014/0240851 A1, Example 4, PDF p. 3. The concave face of the first element ends in a flat shoulder. The [manufacturer section](https://fujifilm-x.b-cdn.net/wp-content/uploads/2025/09/xf18mmf2-r_cross.webp?height=327&width=560) confirms the front element layout. In the patent drawing (section crop scaled to 560 px on its long side), the curved opening spans roughly 228 px across a 294 px blank. These are visual estimates for identifying the shoulder. The modeled blank diameter remains 15.2 mm.
+
+Extended the flat on S2 from 6.8 to 7.6 mm to meet the front rim. The optical semi-diameter stays at 6.8 mm. The rim clearance check passed. Sampled diffraction MTF and illumination results were unchanged at full and half stop radius at the initial focus and zoom settings.

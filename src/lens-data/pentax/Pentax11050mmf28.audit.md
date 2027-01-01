@@ -44,3 +44,11 @@ Patent: US 4,289,385, Example 1
 
 - `catalog.fNumber.design` set to 2.8: US 4,289,385, PDF p. 8, col. 5, Appendix I, Example 1 (FIG. 1) table header
   "F_NO 1:2.8". The stop's `nominalFNumber` 2.8 matches it.
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+US 4289385 Example 1 Fig. 1 infinity. Leaflet 06636 (June 1979) specification table on the reverse confirms 5/5, 0.9 m and a common f/2.8–13.5 programmed diaphragm including the 50 mm. The prior f/16 control disagreed with this body program. No scale to establish the external stop spacing or waist aperture.
+
+Change the smallest selectable aperture from f/16 to f/13.5. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[cameramanuals.org, PDF p. 3](https://www.cameramanuals.org/pentax_pdf/pentax_auto_110_lens.pdf#page=3)

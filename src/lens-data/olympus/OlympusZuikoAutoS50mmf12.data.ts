@@ -16,6 +16,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  NOTE ON SEMI-DIAMETERS:                                          ║
  * ║    Estimated from combined marginal + chief ray trace              ║
  * ║    (offAxisFieldFrac = 0.60) with 8% clearance.                   ║
+ * ║    S10–11 adjusted to the Fig. 1 profile.                        ║
  * ║    Front group capped by 49 mm filter thread constraint            ║
  * ║    (max SD ≈ 21 mm).  r6 (R = 17.15 mm) limited by slope         ║
  * ║    check at sd/|R| = 0.90.                                        ║
@@ -159,8 +160,8 @@ const LENS_DATA = {
     { label: "7", R: -16.41, d: 1.555, sd: 13.5, medium: 4 },
     { label: "8", R: -52.885, d: 5.745, sd: 14.5, medium: 5 },
     { label: "9", R: -23.831, d: 0.095, sd: 16.0 },
-    { label: "10", R: -81.709, d: 5.475, sd: 16.0, medium: 6 },
-    { label: "11", R: -28.759, d: 0.095, sd: 17.0 },
+    { label: "10", R: -81.709, d: 5.475, sd: 17.5, medium: 6 },
+    { label: "11", R: -28.759, d: 0.095, sd: 17.5 },
     { label: "12", R: 87.025, d: 2.91, sd: 17.0, medium: 7 },
     { label: "13", R: -217.749, sd: 16.5 },
   ],

@@ -41,3 +41,11 @@ All six catalog curves remain compatible. Ordinary glass colors remain appropria
 - Reconciled: a 330 dpi crop of 第3図 shows both spherical-aberration curves reaching the top line labelled 1:2.8,
   so Example 1 is plotted wide open at 1:2.8. The page 2 description assumes the same aperture (口径比が2.8前後).
   Example 1's table names no f-number, so the aberration figure is the example-level source.
+
+## 2027-01-01 — Production specifications and optical evidence
+
+JP S51-053823 A Example 1 Fig. 1 infinity. JAPB’s Auto EC 35 mm f/2.8 specimen has six straight blades and stops to f/16. The external views and aperture data leave the rear shoulder and clear radius unresolved.
+
+Record 6 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[japb.net](https://japb.net/gear/gear-review-index/ds_miranda-35f28-ec/)

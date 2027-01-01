@@ -74,3 +74,11 @@ borrowed curves change νd by at most 0.1.
 - The close row of each station (`publishedFocus: [1]`) is supported by PDF page 18, which prints the focus travel for
   0.5 m as 0.691 / 1.750 / 6.822 mm; the file's rows are the infinity rows moved by exactly that.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+EP2469319A2 Example 2 Fig. 3A–C, wide through tele. Samsung’s XL1017 service manual, table 1-1, and NX200 lens table give seven blades and f/22. The exploded parts view treats the optical barrel as a unit. It cannot resolve the moving OIS cell.
+
+Record 7 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[Samsung service manual, PDF p. 3](https://nxfiles.ydns.eu/files/Lens/Service-Manual/XL1017_LENS_ENG_120914_18-200mm.pdf#page=3) · [Samsung NX200 manual, PDF p. 138](https://nxfiles.nx.tc/files/NX200/Manual/NX200_English.pdf#page=138) · [news.samsung.com](https://news.samsung.com/kr/nx%EA%B5%90%ED%99%98%EB%A0%8C%EC%A6%88-%EB%9D%BC%EC%9D%B8%EC%97%85-%ED%99%95%EB%8C%80)

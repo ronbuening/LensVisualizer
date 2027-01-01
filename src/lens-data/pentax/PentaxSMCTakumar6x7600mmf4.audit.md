@@ -114,3 +114,11 @@ the distance from the first face to the focal plane) and Fig. 2a.
 - Aperture, image-circle, field-coverage and surface-probe audits are unchanged.
 
 Follow-ups: none.
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+US 3502393 sole example Fig. 1 at infinity scaled 6×. PentaxForums and AllPhotoLenses record a manual twelve-blade diaphragm, f/45 and 12 m for the Takumar family. Neither supplies a calibrated section through the thin L4 or a basis to change the patent normalization.
+
+Record 12 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[allphotolenses.com](https://allphotolenses.com/lenses/item/c_4428.html) · [pentaxforums.com](https://www.pentaxforums.com/lensreviews/SMC-Pentax-Takumar-67-600mm-F4-Lens.html) · [cameramanuals.org, PDF p. 24](https://www.cameramanuals.org/pentax_pdf/pentax_6x7_system.pdf#page=24)

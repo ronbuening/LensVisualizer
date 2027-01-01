@@ -171,6 +171,8 @@ const LENS_DATA = {
    * by the inferred STO; its two modeled pieces sum exactly to 5.8492 mm.
    * Final surface d = published B.F. 1.37 × 28 = 38.36 mm.
    */
+  // Inferred clear radii checked against JP 1976-026535 A, PDF p. 5 (3.66 px/mm at 870 px long side).
+  // The stated axial beam sets the minimum cap heights. See the 2026-12-31 audit.
   surfaces: [
     { label: "1", R: 69.8964, d: 1.9796, sd: 21.5, medium: 1 },
     { label: "2", R: 24.0772, d: 7.0504, sd: 19.5 },
@@ -180,13 +182,13 @@ const LENS_DATA = {
     { label: "6", R: 17.0072, d: 8.4588, sd: 13.1 },
     { label: "7", R: 28.2884, d: 9.2988, sd: 10.2, medium: 4 },
     { label: "8", R: 296.8308, d: 4.3288, sd: 10.2 },
-    { label: "9", R: "flat", d: 4.3988, sd: 10, medium: 5 },
-    { label: "10", R: -32.1608, d: 1.16984, sd: 10 },
+    { label: "9", R: "flat", d: 4.3988, sd: 10.2, medium: 5 },
+    { label: "10", R: -32.1608, d: 1.16984, sd: 10.2 },
     { label: "STO", R: "flat", d: 4.67936 },
     { label: "11", R: -20.5604, d: 4.7992, sd: 9.6, medium: 6 },
     { label: "12", R: 82.9164, d: 1.3804, sd: 9.6 },
-    { label: "13", R: -68.0652, d: 4.0012, sd: 9.6, medium: 7 },
-    { label: "14", R: -20.8572, d: 0.2996, sd: 9.6 },
+    { label: "13", R: -68.0652, d: 4.0012, sd: 10.1, medium: 7 },
+    { label: "14", R: -20.8572, d: 0.2996, sd: 10.1 },
     { label: "15", R: 131.6672, d: 4.0992, sd: 13.3, medium: 8 },
     { label: "16", R: -46.4996, d: 38.36, sd: 13.3 },
   ],

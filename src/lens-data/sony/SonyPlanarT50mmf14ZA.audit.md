@@ -36,3 +36,9 @@ Patent: US 2014/0071331 A1, Example 4
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-31 — Inferred rim heights
+
+Compared US 2014/0071331 A1, PDF p. 8 in `patents/US20140071331A1.pdf`, with the Numerical Example 4 model. The outline fit is approximately 4.151 px/mm at a page length of 870 pixels. The section shows larger blanks around the second doublet and after the stop. The raised caps remain within their outer edges.
+
+The wide-open axial ray sets the minimum clear radii in millimeters — S6 from 16.1 to 16.2, S10 from 13.6 to 14.8, S11 from 14.3 to 14.9, S12 from 14.3 to 14.6, S13 from 14.1 to 14.2. These values are inferred. The centered infinity trace changed from f/1.535 to f/1.450. The chief ray reached 100.00% of the format corner before and 100.00% after. Canonical validation passed without hidden trim. The patent does not establish the exact bevel dimensions.

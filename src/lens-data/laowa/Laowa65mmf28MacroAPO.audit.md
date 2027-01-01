@@ -90,3 +90,17 @@ All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugate
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+CN 110161666A Example 2 Fig. 3 infinity. Venus specifies nine blades for the stills APO. The T2.9 cinema version is excluded. The low-dispersion count does not locate the macro gaps.
+
+Record 9 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[venuslens.net](https://www.venuslens.net/product/laowa-65mm-f-2-8-2x-ultra-macro-apo/)
+
+## 2027-01-01 — Production section and element profiles
+
+CN 110161666 A Example 2 Fig. 3 infinity. Laowa’s APS-C diagram shows the tall front bonded shell, long space before G2, green second positive of G2, closely cupped center with lower flanking rims, narrow negative, green biconcave after the rear positive and separate higher exit. The large initial interval supports infinity. Relative G3 rim differences do not dimension bevels or establish manufacturing radii.
+
+[Laowa specifications](https://www.venuslens.net/product/laowa-65mm-f-2-8-2x-ultra-macro-apo/) · [Laowa optical diagram](https://www.venuslens.net/wp-content/uploads/2020/01/65mm28_LensStructure-05-1024x531.jpg)

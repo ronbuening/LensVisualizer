@@ -140,7 +140,7 @@ The fixed-aperture diaphragm ahead of L6 is not the F-number-determining stop. I
 
 The review re-extracted Table 1, split the L3-to-L4 air gap at the patent VAD position, split the L5-to-L6 air gap at the patent FAD position, and reran paraxial tracing independently. Native-scale results are EFL = 67.7300 mm, BFD = 37.7982 mm, f12 = 28.7525 mm, fF = 107.5567 mm, fR = 82.7204 mm, f6 = 43.2075 mm, and Petzval sum = +0.002107 mm⁻¹. These reproduce the patent's f = 67.74 mm, fB = 37.80 mm, and Table 6 condition values to rounding.
 
-The delivered data file scales the prescription by 1.0335152966. Re-running the same paraxial trace on the scaled prescription gives EFL = 70.0000 mm and infinity BFD = 39.0650 mm. The stop semi-diameter is set to 8.570 mm at the scaled patent stop position, giving an entrance pupil semi-diameter of 14.583 mm and a nominal f/2.4 aperture at 70 mm. The patent f/2.5 aperture would correspond to a scaled stop semi-diameter of approximately 8.226 mm.
+The delivered data file scales the prescription by 1.0335152966. Re-running the same paraxial trace on the scaled prescription gives EFL = 70.0000 mm and infinity BFD = 39.0650 mm. At the scaled focal length, the design aperture of f/2.5 gives a 14.000 mm entrance pupil radius and a stop radius of approximately 8.23 mm. The production lens is marked f/2.4.
 
 Semi-diameters are not patent-published. The data file uses constrained estimates rather than claiming production clear apertures. The estimates satisfy the renderer's spherical rim limit, retain positive edge thickness in each element, preserve plausible front/rear element diameter ratios, and keep signed cross-gap sag clearance positive.
 

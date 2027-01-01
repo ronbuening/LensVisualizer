@@ -116,3 +116,9 @@ After the edits the validator passes at the default limit, the image-circle chec
 | g | −0.058 | −0.020 |
 
 Limitation: this patent has no color evidence. Figures 2 and 3 plot spherical aberration, sine condition, astigmatism and distortion at one wavelength, and Table II has no chromatic column, so neither trace can be checked against the source. The choice rests on the printed νd and on the pair recurring in four other Minolta prescriptions, which makes it a real coordinate rather than a typo. Whether it is a house melt is not established.
+
+## 2026-12-31 — Production geometry follow-up
+
+US 3,936,153 Embodiment 1, Table I, Fig. 1 at infinity. Minolta’s XD-11 brochure, p. 33, identifies the 55 mm thread MD W Rokkor-X. The tall first negative with a beveled inner edge, isolated positive, narrow opposed rear pair and taller terminal element agree in form. The section does not decide between numerical examples or establish the later 49 mm version.
+
+[Production reference](https://www.minolta.suaudeau.eu/ressources_iconographiques/XD_11.pdf#page=17)

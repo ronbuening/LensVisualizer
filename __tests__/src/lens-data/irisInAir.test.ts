@@ -31,7 +31,6 @@ const IRIS_STROKE_SAMPLES = 256;
  */
 const IRIS_IN_GLASS: Readonly<Record<string, string>> = {
   "canon-ef-24mm-f14-l-ii-usm": "agent_docs/sd-audit-queue.md Section I, iris in glass",
-  "nikon-ai-zoom-nikkor-25-50mm-f4": "agent_docs/sd-audit-queue.md Section I, iris in glass",
   "zeiss-hologon-15f8": "agent_docs/sd-audit-queue.md Section I, `iris`: the design's embedded glass stop",
 };
 

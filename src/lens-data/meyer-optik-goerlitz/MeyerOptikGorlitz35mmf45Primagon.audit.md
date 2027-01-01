@@ -54,3 +54,11 @@ once).
     single value is isolated and there is no erratum.
 
 Follow-ups: none.
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+DE 1749770 U sole p. 6 at infinity. VEB 1961 Primagon 4.5/35 leaf shows deep front cup followed after long gap by small positive with nearly flat rear, smaller negative, stop and last positive. The 1956 factory photograph shows depth scale through 22 and distinguishes preset SLR from click-stop Altix. Two secondary specifications corroborate f/22 and ten blades. No clear evidence for extra lip bevel.
+
+Change the smallest selectable aperture from f/16 to f/22. Record the 10 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[allphotolenses.com, PDF p. 1](https://allphotolenses.com/public/files/pdfs/208f663055d4b94d5b5ebd446ccdf684.pdf#page=1) · [allphotolenses.com, PDF p. 1](https://allphotolenses.com/public/files/pdfs/03d94088c7c8f3a5e4677afd38e5078d.pdf#page=1) · [japb.net](https://japb.net/gear/gear-review-index/ds_meyer-optik-primagon-35f45/) · [filmphotography.eu](https://filmphotography.eu/objektiv/meyer-optik-goerlitz-primagon-35mm-f-4-5-v/)

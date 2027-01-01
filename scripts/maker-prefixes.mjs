@@ -27,6 +27,7 @@ export const MAKER_PREFIXES = [
   { prefix: "ISCO", display: "ISCO", slug: "isco" },
   { prefix: "KONICA", display: "Konica", slug: "konica" },
   { prefix: "KINOPTIK", display: "Kinoptik", slug: "kinoptik" },
+  { prefix: "KIRON", display: "Kiron", slug: "kiron" },
   { prefix: "KMZ", display: "KMZ", slug: "kmz" },
   { prefix: "KODAK", display: "Kodak", slug: "kodak" },
   { prefix: "LAOWA", display: "Laowa", slug: "laowa" },

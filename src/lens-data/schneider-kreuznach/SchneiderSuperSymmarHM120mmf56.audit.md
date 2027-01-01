@@ -48,3 +48,15 @@ The patent does not publish clear-aperture diameters. Fig. 1 was therefore measu
 - Why the old value differed: focus description: 1.0 m is a modeled UI endpoint, not a manufacturer MFD.
 
 Text sync: focus.description: the 1.0 m object-distance endpoint is about 1.19 m object to image.
+
+## 2026-12-31 — Inferred rim heights
+
+Compared US 4,773,745, PDF p. 2 in `patents/US4773745.pdf`, with the Embodiment 1 model. The outline fit is approximately 3.913 px/mm at a page length of 870 pixels. The thin element immediately before the stop has nearly equal front and rear heights. Its outline stays inside the hatched rim.
+
+The wide-open axial ray sets the minimum clear radii in millimeters — S6 from 9.8 to 10.4, S7 from 9.5 to 10.3. These values are inferred. The centered infinity trace changed from f/6.022 to f/5.600. The chief ray reached 100.00% of the format corner before and 100.00% after. Canonical validation passed without hidden trim. The patent does not establish the exact bevel dimensions.
+
+## 2026-12-31 — Native-section audit
+
+US 4,773,745, Fig. 1, PDF p. 2, shows eight elements. Calibrating the drawing at the axis rather than anchoring the front rim gives about 7.84 px/mm (about 596 px over 75.97 mm on a 1750 px page). Measure heights relative to the locally sloped axis. The first rim is about 204 px high and the front of L4 about 130 px. The L3 taper, shoulder of L4b and the two outer rear bevels are approximated by unequal face heights. The L1 rear cap is limited to 19.2 mm by signed clearance against L2. The diagonal bevel is not a vertical land.
+
+These radii are inferred from the patent. The factory sheet cited in the analysis could not be reopened to verify its section. The earlier 21.5 mm normalization clipped the entire sampled beam at the published f/22 edge. The new section transmits rays at 105.5 mm radius without moving the inferred iris or changing the prescription powers. Passing rays alone does not certify image quality at that edge.

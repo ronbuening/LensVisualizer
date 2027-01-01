@@ -179,3 +179,9 @@ block at one height. The S10→S11 air gap then needs `checks.gapSagFrac` 0.97 (
 0.21 mm of air at the rim). The rendered step from L5 shrinks from 2.7 to 2.0 mm and from L8 from 2.1 to 1.4 mm.
 Off-axis transmission rises slightly (83.5 → 85.2 % at 12.6° wide; 95.7 → 97.7 % at 1° tele); on-axis stays 100 %,
 f/2.8 at all 33 stations, and the engine half-field and stop radius are unchanged.
+
+## 2026-12-31 - Production layout check
+
+US 5,572,276, Embodiment 1, Fig. 1, infinity. Compared the group outlines with the recorded tele reading of Ricoh’s FA★ 80–200 section. The nearly level negative second block, third-unit singlet and doublet, diaphragm immediately behind L13–14 and isolated L16 agree. G2, L15 and L16 are about 56%, 36% and 49% of the front height in the factory reading. Retain the existing ray-tested estimates. The comparison uses the archived measurements and does not transfer the tele spacings to other stations.
+
+[Source 1](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index35_others.html) · [Source 2](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/image/construct/tz-faz80-200f28.jpg)

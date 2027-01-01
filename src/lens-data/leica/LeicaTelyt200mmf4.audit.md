@@ -587,3 +587,42 @@ Earned gate: `READY_FOR_BATCH`. `integrationStatus: INTEGRATION_PENDING`.
 ## 2026-11-10 — Metadata fill
 
 - `catalog.fNumber.design` = 4.0: `patents/DE_1096057_B.pdf` PDF p. 1, col. 2, heading of the sole example table "Brennweite f = 1,00; Öffnungsverhältnis 1:4,0; Bildwinkel 12°" (image-only page, read from a render); claim 4 (PDF p. 2, col. 4) repeats 1:4,0. The stop's `nominalFNumber` 4 passes the 0.5% guard.
+
+## 2026-12-31 — Diaphragm variant in the Leitz catalogue
+
+[Leitz, p. 11, upper right](https://www.pacificrimcamera.com/rl/01076/01076.pdf#page=13) shows the
+200 mm Telyt f/4, order 11 063. The first two large singlets, long separation, smaller positive
+meniscus and still smaller rear negative agree with DE 1 096 057 B. The diaphragm bars sit between
+the **third and fourth** lenses in the Leitz cut, between the **second and third** in the patent.
+This supports the reported variant but supplies neither a changeover serial number nor a revised
+table. Retain D in the patent position. The four separate elements are also stated in the catalogue
+at the bottom left. The drawing lower right belongs to the 250 mm Telyt-R.
+
+## 2026-12-31 — Telyt stop sensitivity
+
+The [earlier Leitz drawing, p. 13](https://www.cameramanuals.org/booklets/leica_lenses_1953.pdf#page=14)
+shows the five-element f/4.5, including a cemented front pair. The
+[1976 catalogue, p. 73](https://www.summilux.net/documents/CatalogueLeitz1976.pdf#page=60)
+identifies the four-element f/4 as 11 063 and the head as 11 069. It gives a 12° field and
+3 m close limit but no dimensioned section to date or locate the diaphragm change.
+
+A sensitivity trial placed D 6 mm behind the third lens within the 18.2 mm air gap, keeping all
+glass positions and the f/4 entrance pupil fixed. This is a test position only. At infinity the
+stop radius fell from 17.60 to 15.73 mm. The axial bundle passed in both cases, but pupil
+transmission at 6.14° fell from 78.6% to 75.3% wide open. Both passed the full pupil there at
+half radius. The available glass data do not support photopic diffraction MTF. Moving the bars
+would change off-axis tracing, so the numerical model keeps the patent's D.
+
+## 2026-12-31 — Production variant evidence
+
+DE 1096057 B sole infinity. Leitz explicitly shares this section between 200 and 280. It confirms broad positive and biconcave ahead of two smaller widely spaced singles and f/22 preset for 11 063. This shared drawing omits the stop, leaving the before/after L3 conflict unresolved.
+
+[pacificrimcamera.com, PDF p. 7](https://www.pacificrimcamera.com/rl/01191/01191.pdf#page=7)
+
+## 2027-01-01 — Production section and aperture review
+
+DE 1096057 B sole infinity. Lippisches Kamera Museum reports twenty leaves on the illustrated 1969 black 11063, four separate elements, E58, 3 m and f/4–22. Atelier Leica also lists twenty leaves, 3 m and E58 under the 4/200 heading, though its focal-length field mistakenly says 400 mm. Restrict that count to this documented version. A separate fifteen-leaf listing lacks a serial breakpoint. The diaphragm’s axial location remains disputed. Keep the stop before the third element as drawn in the patent.
+
+Use the documented twenty-leaf 1969 example. No serial breakpoint is assumed. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[lippisches-kameramuseum.de](https://lippisches-kameramuseum.de/Aktuelle_Kameras/Leitz_Telyt-V_1_4_200mm_Visoflex.htm) · [at-leica.com](https://at-leica.com/catalog/telyt200mm/) · [kamerastore.com](https://kamerastore.com/en-us/products/leica-200mm-f4-telyt-teloo-11063-leica-m?_pos=97&_sid=34122ea4f&_ss=r)

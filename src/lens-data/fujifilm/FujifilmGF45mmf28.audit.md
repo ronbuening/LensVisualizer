@@ -20,3 +20,9 @@ Patent: US 2020/0174231 A1, Example 1
   and dPgF −0.00152 from the printed θgF, gapAfter 4.617 mm. The focus gaps D6/D17 are unaffected.
 - Paraxial check against the previous data: EFL identical and defocus unchanged (worst |Δ| 3.5e-10 mm) at infinity and
   the modeled close focus. Physical track grows by 1.0903 mm to the patent's 110.197 mm.
+
+## 2026-12-31 — Front element shoulder
+
+US 2020/0174231 A1, Example 1, PDF p. 2. The concave face of the first element ends in a flat shoulder. The [manufacturer section](https://fujifilm-x.b-cdn.net/wp-content/uploads/2025/09/gf45mmf28-r-wr_cross.webp?height=327&width=560) confirms the front element layout. In the patent drawing (section crop scaled to 560 px on its long side), the curved opening spans roughly 216 px across a 280 px blank. These are visual estimates for identifying the shoulder. The modeled blank diameter remains 41 mm.
+
+Extended the flat on S2 from 16.5 to 20.5 mm to meet the front rim. The optical semi-diameter stays at 16.5 mm. The rim clearance check passed. Sampled diffraction MTF and illumination results were unchanged at full and half stop radius at the initial focus and zoom settings.

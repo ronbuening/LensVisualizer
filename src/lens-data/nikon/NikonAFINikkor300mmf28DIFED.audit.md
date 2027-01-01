@@ -53,3 +53,17 @@ Patent: JP H04-294310 A.
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2027-01-01 — Service aperture measurement
+
+JP H04-294310 A Example 1 Fig. 1 infinity and R=2500. Nikon JAA32651 R.3311.A pp. 22–23 separate the second and third assemblies. The aperture adjustment guide p. 37 gives 35.92 mm inside diameter of part 34 as a guide at production f/2.8. That check measures a physical aperture. The entrance pupil is its optical image. Preserve the patent f/2.9 and inferred stop station. buildLens gives 34.286 mm at the design aperture. The different f-number and inferred axial station preclude direct substitution.
+
+[manualslib.com](https://www.manualslib.com/manual/4051333/Nikkor-Af-I.html?page=37)
+
+## 2027-01-01 — Production section and aperture review
+
+JP H04-294310 A Example 1 Fig. 1 infinity and R=2500. AllPhotoLenses reports nine blades on the 2950 g 39 mm AF-I, consistent with NikonDB. The 2.5 m minimum agrees with the near station. This does not establish the diameter at which to perform the service check.
+
+Record 9 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[allphotolenses.com](https://allphotolenses.com/lenses/item/c_1701.html) · [nikondb.com](https://nikondb.com/lenses/v/1113/Nikkor-AF-I-300mm-f2.8D-IF-ED)

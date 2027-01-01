@@ -232,3 +232,9 @@ Only this lens's three files were edited; no generation, global tests, build or 
 ## 2026-10-23 — Coordinator follow-up to the second review
 
 Added element `focalLengthMm` values (in-air thick-lens focal length from each element's own faces) so the element inspector shows them; optics unchanged.
+
+## 2026-12-31 — Production drawing comparison
+
+JP 2006-201524 A Example 1 Fig. 1, wide infinity. The Olympus instructions p. 18 (PDF p. 5) show three large front elements, a much smaller stepped variator, isolated cemented focus doublet and a relay with a thin biconcave element and a final separated singlet. The short first group gap and two much larger spaces around the focus doublet agree with wide spacing (19.6268/45.2255/43.8896 mm) rather than tele (75.4497/6.3585/26.9324 mm). The drawing does not determine focus distance. Retain the wider L7 opening needed for the tele beam and the patent focus stations.
+
+[Section 1](https://allphotolenses.com/public/files/pdfs/6415e27a38a4af6ad48bcfdcd711bfc1.pdf#page=5)

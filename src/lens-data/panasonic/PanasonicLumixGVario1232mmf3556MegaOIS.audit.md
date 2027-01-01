@@ -257,3 +257,9 @@ printed 1.80755/40.9, a difference of 0.00002 in index and 0.07 in Abbe number. 
 catalog, the 14–42mm II and the PZ 45–175mm, already use it for the same printed pair. Both elements now carry it as an
 equivalent, so their dispersion comes from the catalog curve in place of the estimate from νd. The d-line prescription
 is unchanged and the supplier stays unconfirmed. L7 (1.5436/56.0) still has no catalog match.
+
+## 2026-12-31 - Production section comparison
+
+US 2015/0097989 A1, Numerical Example 2, Fig. 3(a) at wide infinity. [Manufacturer section](https://panasonic.jp/dc/products/H-FS12032.html).
+
+Panasonic H-FS12032 explicitly illustrates the extended wide state at left. The deep negative lead, two thin elements, large gap to a short positive and paired cell, biconcave singlet and tall biconvex rear lens agree. Exclude the 24 mm storage position at right. Retain the modeled clear apertures. The schematic does not resolve additional bevels or lands.

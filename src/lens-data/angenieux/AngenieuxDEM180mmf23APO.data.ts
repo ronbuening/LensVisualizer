@@ -253,7 +253,7 @@ const LENS_DATA = {
     "14": { label: "BF", values: [[80.47563, 97.945026]] }, // printed 80.622 (BF 44.79 × 1.8); close 98.046 was our completion; both re-solved for paraxial focus
   },
 
-  aperture: { nominalFNumber: 2.3, fStops: [2.3, 2.8, 4, 5.6, 8, 11, 16] },
+  aperture: { nominalFNumber: 2.3, fStops: [2.3, 2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 9 },
 
   groups: [
     { text: "I", fromSurface: "1", toSurface: "2" },

@@ -24,3 +24,12 @@ Patent: US 2,745,315, Example 1
 - `catalog.fNumber.design: 2` from US 2,745,315 p. 2, col. 2, lines 49–51 ("equivalent focal length f=100 mm. and a
   relative aperture F:2", the sentence introducing Example 1). The stop's `nominalFNumber` 2 matches it. No optical
   value changed.
+
+## 2026-12-31 — Aperture at the height plotted in Fig. 2
+
+[US 2,745,315](https://patents.google.com/patent/US2745315A/en), Fig. 2, plots the marginal
+height at 25 on the 100 mm scale. On the 50 mm model an infinity ray at 12.5 mm reaches S3
+at 11.573 mm with clipping disabled. The full modeled iris ray needs 11.702 mm at S3 and
+11.216 mm at S4. Fig. 1 suggests about 11 mm at the second element. The aberration plot
+does not specify a mechanical rim, and the [Super Silette booklet, p. 35](https://cameramanuals.org/agfa_ansco/agfa_super_silette_solagon.pdf#page=36)
+supplies depth of field rather than a section. Retain the 11.2 mm rim pending independent evidence.

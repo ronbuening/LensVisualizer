@@ -41,3 +41,11 @@ Follow-up validation: typecheck, formatting, lint and all 2,717 tests in 276 fil
   spacing were compared after the file's ×9 scale. The file stores the traced focal lengths.
 - The zoom gaps after S5, S12A, S19, S22, S26A and S28A match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+JPWO2019188070A1 Numerical Example 3 Figs. Sony’s VI and VII specification tables both give f/11 at wide. Their individual product sheets also support seven leaves. Use f/11 as the common documented control limit. The wide-end specification alone does not certify the mechanism at every focal length. A published RX100 VII exposure at 64 mm equivalent corroborates f/11 away from the wide end.
+
+Update the stop-down limit from f/16 to f/11. Record 7 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[sony.com](https://www.sony.com/electronics/support/compact-cameras-dsc-rx-series/dsc-rx100m6/specifications) · [sony.com](https://www.sony.com/electronics/support/compact-cameras-dsc-rx-series/dsc-rx100m7/specifications) · [sony.jp, PDF p. 2](https://www.sony.jp/overseas/contents/pdf/DSC-RX100M6.pdf#page=2) · [sony.jp](https://www.sony.jp/cyber-shot/products/DSC-RX100M7/spec.html) · [dc.watch.impress.co.jp](https://dc.watch.impress.co.jp/docs/column/joy/1260904.html)

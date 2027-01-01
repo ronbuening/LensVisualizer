@@ -39,3 +39,13 @@ State 0/1 is retained on that explicit table definition: both references lie wit
 The close entry uses the printed D0 = 200.04902 mm, not the TL=0.2m column heading. Paragraph 0125 (PDF p. 17, printed p. 15) defines TL as "a distance from an object to the image plane IMG"; the D0 object-row reference is independently explicit in Table 1. The contradictory heading is not used to replace D0 or the authored gaps.
 
 The published flags already include the declared keyframes. All gap values, surfaces, image-plane settings and existing focus controls are retained.
+
+## 2026-12-31 — AF 24 mm FE
+
+[Manufacturer section](https://www.lksamyang.com/en/products/57/af-24mm-f28-fe)
+
+WO 2020/230915 A1, Embodiment 1, Fig. 1 at infinity. The opposing front
+shells, central positive and two small menisci facing across the stop
+agree, as do the broad positive and remote thin negative at the rear.
+The diagram shows a shoulder at the deep hollow just after the stop but
+does not specify a working aperture there or the clearance at close focus.

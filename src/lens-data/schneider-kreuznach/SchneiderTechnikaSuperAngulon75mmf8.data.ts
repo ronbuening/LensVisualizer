@@ -170,7 +170,7 @@ const LENS_DATA = {
   /* (moved from var) ── Unit-focus back-focus change ── */
   gaps: { "10": { label: "BF", values: [[56.152788, 66.57548]] } },
 
-  aperture: { nominalFNumber: 8, fStops: [8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { nominalFNumber: 8, fStops: [8, 11, 16, 22, 32, 45], maxFNumber: 45 },
 
   // Schneider publishes 100° coverage stopped to f/22; full-aperture coverage is 92°.
   projection: { kind: "rectilinear", fullFieldDeg: 100, maxTraceFieldDeg: 50 },

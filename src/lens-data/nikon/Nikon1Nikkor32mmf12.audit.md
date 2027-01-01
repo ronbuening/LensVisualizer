@@ -51,3 +51,11 @@ Reviewed local untracked patent file `patents/WO2014061226A1.pdf`, Example 1 / T
 The patent prints a magnification and no object distance for these states. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 — Cross-section and rim check
+
+WO 2014/061226 A1, Example 1, Cover section. The first rim spans about 198 px at 31 mm diameter. Extend S8 from 9 to 9.5 mm and S10 from 8.6 to 9 mm on either side of the iris. Nikon shows the same waist between the forward menisci and the cemented pair. The patent resolves the short radial strokes more clearly.
+
+The lands leave the optical caps unchanged. At the initial zoom and focus, sampled 10 and 30 lp/mm MTF and illumination results agree with the previous model at full and half pupil radius.
+
+[Manufacturer section](https://nij.nikon.com/cms/products/nikkor/1mount/1_nikkor_32mm_f12/img/spec/pic_02.png)

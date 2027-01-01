@@ -121,3 +121,14 @@ Labels, tags and movement re-checked on the page: the nine inspectors show the n
 Stop moved, with the owner's approval. Following the SMC PENTAX-A manual (printed p. 36, PDF p. 39), the stop now sits in d11, 0.9 mm behind r11. Only the air around it was redistributed, so each printed spacing stays whole: r9 d 3.33 → 4.44 (the printed d9), STO d 1.11 → 1.668 after r11, r11 d 2.568 → 0.9 (0.9 + 1.668 = the printed d11). Every R, nd, νd and lens-vertex position is unchanged, and the track stays 86.877 mm. r9 `sd` 6.75 → 7.0: with the stop behind L6, 6.75 costs 5.3 points of light at 27° against the package rims, over the budget, and 7.0 is within 4 % of the 6.73 mm drawn. Engine stop radius 5.763 → 6.600 mm; F/2.80 and EFL unchanged. Transmission at 21°, 36° and 42°: 88.8, 68.2 and 50.6 % → 100.0, 80.9 and 51.4 %. `rimcost.mjs --loo` worst loss 2.4 points at 27°. Restoring an element wins back: C1 0.7 at 36°, r9 1.9 at 27°, L8 0.1 at 36°, L9 2.6 at 42°, and nothing for L1, L2 or L7. Every cut stays as slight. The 42° chief ray lands at 21.10 mm (21.03 before). Distortion is −2.59 % at 32°, −2.83 % at 36° to 38° and −2.33 % at 42°. Fig. 2(d)'s astigmatism is now matched in form but not in size: at 32° the model gives −1.12 sagittal and −1.50 tangential, against about −0.77 for both (F = 100). L5's and L6's roles no longer place the stop in d9. The surface validator passes, the aperture audit finds no rim, trace or iris limit, the image-circle audit does not flag the lens, and field coverage stays 97 % (declared 42°, corner 42.7° clear). `clearap.mjs` finds no chief ray with this stop at 38° and above; an exact trace finds the 42.7° chief ray clear of every rim, closest at r4 (9.13 against 9.4 mm).
 
 Open: `tracingHalfField` is 34.27° (37.99° with the stop in d9), so off-axis analyses stop short of the patent's 42°. The limit is the engine's paraxial chief-ray estimate at r4, which the rim-slope limit holds at 9.4 mm, not a rim the real chief ray meets: the real 42° chief ray crosses r4 at 9.02 mm.
+
+## 2026-12-31 — Second meniscus shoulder
+
+The [Asahi Pentax 1976–77 catalog](https://hirokun.jp/pentax_lens_accessory_catalog_1976-77.pdf#page=2)
+shows the rear face of the second element ending in a flat annulus. [US 3,938,883, Fig. 1](https://patents.google.com/patent/US3938883A/en)
+shows a shorter flat and a bevel at the outside edge. The catalog outline is approximated by carrying the flat
+from the existing 9.4 mm optical radius of S4 to the 13.2 mm rim of S3. Both radii remain inferred.
+The 10.464 mm sphere cannot extend to the full blank. The first element retains its patent bevel.
+
+The canonical and beam checks passed. At the initial focus setting the sampled illumination and diffraction MTF
+were unchanged at full and half stop radius.

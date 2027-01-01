@@ -50,3 +50,9 @@ Patent: JP 2020-086133 A.
 - State 0/1: paraxial image offset -0.00262287735043 mm (-0.128104016842 diffraction depths); alternate reference +1.79017819439 mm (+83.5329057269 depths). Verdict: `consistent`; reference discriminated: true. Reference evidence: PDF p. 28: "単位：mm" and surface table "物面 ∞ ∞" immediately before surface 1; PDF p. 30 variable-spacing table names the object-side interval d0.
 - State 1/1: paraxial image offset -0.0026538151769 mm (-0.125045023365 diffraction depths); alternate reference +4.5532509673 mm (+190.21365629 depths). Verdict: `consistent`; reference discriminated: true. Reference evidence: PDF p. 28: "単位：mm" and surface table "物面 ∞ ∞" immediately before surface 1; PDF p. 30 variable-spacing table names the object-side interval d0.
 - State 2/1: paraxial image offset -0.002484794098 mm (-0.102553719224 diffraction depths); alternate reference +14.2983537858 mm (+412.736998951 depths). Verdict: `consistent`; reference discriminated: true. Reference evidence: PDF p. 28: "単位：mm" and surface table "物面 ∞ ∞" immediately before surface 1; PDF p. 30 variable-spacing table names the object-side interval d0.
+
+## 2026-12-31 - Production section comparison
+
+JP 2020-086133 A, Numerical Example 6, Fig. 66 at wide infinity. [Manufacturer section](https://panasonic.jp/dc/products/S-R70200.html).
+
+Panasonic S-R70200 shows a high positive front doublet, widely curved singlet, small nested variator, low thin relay lenses and a dense rear group terminating in a sharply divergent negative. Relative heights and the large front-to-centre gap agree. The factory section does not establish exact zoom gaps. Retain the modeled clear apertures. The schematic does not resolve additional bevels or lands.

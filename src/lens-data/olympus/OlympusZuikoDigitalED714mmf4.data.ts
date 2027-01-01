@@ -28,8 +28,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * it. S4 = 18.2 mm and S5 = 17.1 mm follow the drawing (the Olympus construction drawing also carries L2's rear
  * face far out); the faces do not cross, and checks.gapSagFrac 0.99 is the smallest two-decimal value that admits
  * the pair across the 11.6 mm S4→S5 gap. L3's flat rear land is a rim cut: S6 runs to 17.1 mm with a cut 5.35 mm
- * from its vertex (land at the former 14.7 mm rim). L2's rear land is not cut: S4A turns over near 22 mm, so its sd
- * cannot reach the 24 mm a land at 18.2 mm would need.
+ * from its vertex (land at the former 14.7 mm rim).
+ * Fig. 3(a) and the Olympus section show flat shoulders behind both front menisci. The opaque lands on S2 and
+ * S4A reach the respective blank radii of 33.5 and 24.8 mm. The asphere ends at 18.2 mm, before its turnover.
  * S2 = 24.2 mm lies inside the r2 rim drawn in Fig. 3(a) (about 24.5–25 mm) and needs a 66.5° rim slope
  * (checks.maxRimAngleDeg 67); with it the chief ray reaches the 10.82 mm Four Thirds corner at every station (the
  * patent plots image heights of 10.59 mm at wide and 11.45 mm at middle and tele). The stop diameter is not printed;
@@ -311,6 +312,7 @@ const LENS_DATA = {
       R: 26.39,
       d: 8.3,
       sd: 24.2,
+      rimExtensionSd: 33.5,
     },
     {
       label: "3A",
@@ -331,6 +333,7 @@ const LENS_DATA = {
       label: "4A",
       R: 9.03,
       sd: 18.2,
+      rimExtensionSd: 24.8,
       asphere: {
         K: -0.8703,
         A4: -5.31e-5,

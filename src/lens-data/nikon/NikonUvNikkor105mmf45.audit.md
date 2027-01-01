@@ -9,3 +9,9 @@ All six source nd/νd pairs remain: SiO₂ 1.45851/67.93 at E1/E4/E6 and CaF₂ 
 Continuous rim restorations match the paired Figure 4 outlines: S2 15.75→15.9, S4 16.15→16.65, S6 15.7→16.35, S7 12.0→12.1, S12 12.55→12.7 mm. S10/S11 remain at 11.45 mm. Continuing both to 12.7 mm would overlap across the literal 0.11655 mm gap. Their source curves are continuous, so a flat-land workaround or additional concave-end trim would be unsupported. No numerical gap or tolerance was changed.
 
 Source powered radii, physical gaps, inferred stop, unit-focus extension and aperture are unchanged. Canonical/surface, image-circle, format-corner and nominal-aperture checks pass; all nine actual SVG states are finite with zero hidden trim. The finite focus motion remains an estimated unit-focus model, not source-published finite spacings.
+
+## 2026-12-31 — Production drawing comparison
+
+JP S61-090115 A Example 4 Fig. 4 at infinity. The Japanese UV-Nikkor 105/4.5 brochure, PDF p. 3, shows the thin biconcave front singlet, taller closely spaced positive lenses, long central space and isolated negative ahead of the broad rear positive and meniscus. The drawn rim progression agrees. The schematic cannot refine the tight S10/S11 clearance or specify the focus setting.
+
+[Section 1](https://www.macrolenses.de/bilder/test/UV%20Nikkor%20105mm%20brochure%20jap.pdf#page=3)

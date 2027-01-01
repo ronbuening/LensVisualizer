@@ -435,3 +435,31 @@ Removed derived zoom stations and focus keyframes that the solves did not need; 
 Against the earlier model at the same slider position and object: added defocus ≤ 0.0147 mm (0.37 R), half-field ≤ 0.074°, stop radius ≤ 0.001 %, f-number ≤ 0.000 %, variable gaps ≤ 0.018 mm, axial diffraction MTF at 30 lp/mm +0.021 at the worst infinity point (wide open, authored plane). Kept station objects, kept gap values and every field outside the thinned arrays are unchanged; published-station EFL, f-number and half-fields are bit-identical; the validator reports no errors.
 
 Text sync: header: 257 → 65 zoom positions; analysis: published positions 0/128/256 → 0/32/64, residuals 0.000818 / 0.009108 → 0.0147 / 0.0223 mm.
+
+## 2026-12-31 - Production section comparison
+
+US 5,264,965 A, Embodiment 4, Fig. 14 at wide infinity. [Manufacturer section](https://w5.fuji.com.tw/bigflie/PENTAXPDF/35_lenses.pdf#page=7).
+
+The adjacent FA 28–105 on printed p. 11 is the compact f/3.2–4.5 AL [IF]. Its front group cannot verify the f/4–5.6 power zoom.
+
+## 2026-12-31 - Production reference check
+
+US 5,264,965, Embodiment 4, Tables 7–8, Fig. 14 at wide infinity. The Pentax power zoom instructions name the FA 28–105/4–5.6 and illustrate the barrel. The 13/11 specification is consistent with the original version. Neither establishes the heights of the first four lenses, the long gap to the moving iris or the small intermediate block. Exclude the compact AL [IF] illustration from the comparison.
+
+[Source 1](https://c758710.r10.cf2.rackcdn.com/files/support/manual/273_1314744957-1957656331_manual.pdf#page=19) · [Source 2](https://allphotolenses.com/lenses/item/c_1398.html)
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+US 5264965 Embodiment 4 Tables 7–8 Fig. 14 wide infinity. FA manual printed pp. 34–35 specifically identifies the 13/11 zoom, 0.43 m, 0.33×, 515 g and 58 mm. The smallest aperture is f/22–32. This is the power zoom. The later AL [IF] section cannot establish the original G1 steps or diaphragm position.
+
+Change the smallest selectable aperture from f/22 to f/22–32. Intermediate limits follow the standard zoom interpolation between the published endpoints. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[Pentax FA lens manual, PDF p. 36](https://allphotolenses.com/public/files/pdfs/3ee0d46a6dba0477fce85c4aff2e2b16.pdf#page=36) · [Pentax FA lens manual, PDF p. 37](https://allphotolenses.com/public/files/pdfs/3ee0d46a6dba0477fce85c4aff2e2b16.pdf#page=37)
+
+## 2027-01-01 — Production specifications and optical evidence
+
+US 5264965 Embodiment 4 Tables 7–8 Fig. 14 wide infinity. K-Mount Page and PentaxForums give nine blades on the original FA 28–105 mm f/4–5.6 Power Zoom. Exclude the faster f/3.2–4.5 and D FA versions. No intermediate zoom section establishes relative rim heights.
+
+Record 9 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[kmp.pentaxians.eu](https://kmp.pentaxians.eu/lenses/short/fa28-105f4-5-6-i/) · [pentaxforums.com](https://www.pentaxforums.com/lensreviews/SMC-Pentax-FA-28-105mm-F4-5.6-Power-Zoom-Lens.html?reviewasc=0&reviewsort=rec)

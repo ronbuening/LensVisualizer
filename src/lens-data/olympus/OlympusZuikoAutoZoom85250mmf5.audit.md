@@ -99,3 +99,8 @@ Left open:
 - The gap after S12 is the printed D2 (45.0 / 27.54 / 1.49 mm) less a constant 0.75 mm.
 - The gap after S26 is the file's calculated image distance, not a transcribed row.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Production section
+
+[OM production section archived by eSIF](https://esif.world-traveller.org/om-sif/lensgroup/images/85-250mmf5_diagram.jpg).
+US 4,025,167, Embodiment 2, Fig. 2, infinity. The sequence agrees through the compensator and long split relay. The open recess behind the compensator does not establish a blade plane. An alternate fixed iris 1.5 mm ahead of r16 gives substantially different corner transmission. Retain the prior inference.

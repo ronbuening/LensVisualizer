@@ -158,3 +158,9 @@ The patent prints a magnification and no object distance for this state. The dis
 Where the print sits: M is in the header block of Table 1 (FNO., f, M, W, fB), not in a per-state column, and the symbol list of ¶0053 does not define it. ¶0054 says the variable spacing is printed in the order infinity, closest photographic distance, so the closest state (d15 13.27) is the table's only finite state and the only one a non-zero M can describe. Tables 2 and 3 print the same M with different close spacings (13.30, 13.18). Two independent readings of the patent agree on the printed value, its location and the gaps.
 
 All radii, thicknesses, glasses, gaps, image-plane distances and focus keyframes are retained.
+
+## 2026-12-31 - Cross-section evidence
+
+US 20100073777A1 Example 1 Fig. 1 infinity through −0.173×. Existing Ricoh section audit identifies anomalous L8 within the 9/8 layout. The concave lands at L3 rear and L5 front remain drawing-derived. Retain D15 movement.
+
+[ricoh-imaging.co.jp](<https://www.ricoh-imaging.co.jp/english/products/lens/k/telephoto/smcpentax-das55/>)

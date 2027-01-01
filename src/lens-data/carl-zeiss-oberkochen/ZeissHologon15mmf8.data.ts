@@ -27,8 +27,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║    patent redraw whose spherical arcs match the tabulated radii,    ║
  * ║    then scaled to f ≈ 15 mm. Near-hemispherical rims are kept       ║
  * ║    just inside exact tangent/full-radius limits so renderer and     ║
- * ║    validation geometry remain stable. The stop SD is the f/8        ║
- * ║    physical aperture: 15 / (2 × 8) = 0.9375 mm.                    ║
+ * ║    validation geometry remain stable. The embedded stop radius      ║
+ * ║    is inferred from the patent f/8 entrance pupil via the           ║
+ * ║    paraxial height ratio 0.817927 at the center of L_II.            ║
  * ║                                                                    ║
  * ║  IMPORTANT: This file describes ONLY the optical design:           ║
  * ║    ✓ Glass elements and surfaces (front element to image plane)   ║
@@ -119,7 +120,7 @@ const LENS_DATA = {
     { label: "1", R: 11.64, d: 7.9785, sd: 11.45, medium: 1 }, // L_I front (r₁)
     { label: "2", R: 3.843, d: 2.703, sd: 3.82 }, // L_I rear → air (r₂)
     { label: "3", R: 5.6685, d: 3.8243, sd: 3.83, medium: 2 }, // L_II front (r₃)
-    { label: "STO", R: "flat", d: 3.8243, sd: 0.9375, medium: 2, stopPlacement: "inside-element" }, // Internal stop inside L_II
+    { label: "STO", R: "flat", d: 3.8243, sd: 0.766858, medium: 2, stopPlacement: "inside-element" }, // Internal stop inside L_II
     { label: "4", R: -5.508, d: 2.4045, sd: 3.83 }, // L_II rear → air (r₄)
     { label: "5", R: -3.6285, d: 5.2365, sd: 3.6, medium: 3 }, // L_III front (r₅)
     { label: "6", R: -8.9835, sd: 8.84 }, // L_III rear → BFD (r₆)

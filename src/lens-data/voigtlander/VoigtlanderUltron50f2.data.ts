@@ -3,7 +3,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 /** US2627204 Example II, table p.6 and Figure3 p.2, normalized prescription scaled50×.
  * Rounded radii, thicknesses and source stop split retained. Example II d2=.06395
  * is preferred over conflicting claim4=.08393 because it reproduces source power/back focus.
- * Optical-rim comparison at600dpi does not justify changing the existing approximate SDs.
+ * The inferred S8 junction clears the f/2 axial beam within the Fig. 3 rim.
  * Unit focusing to an assumed1m object-image distance is reconstructed, not a patent station.
  * Commercial glass names are coordinate proxies; source chemistry and suppliers are unknown.
  * No cover glass or filter belongs to this prescription.
@@ -128,7 +128,7 @@ const LENS_DATA = {
     { label: "6", R: 13.548, d: 4.697, sd: 9.8 }, // L3 rear → air (b₁ to stop)
     { label: "STO", R: "flat", d: 4.747 }, // aperture stop (b₂ to L4)
     { label: "7", R: -13.222, d: 1.099, sd: 8.8, medium: 4 }, // L4 front
-    { label: "8", R: 38.502, d: 4.847, sd: 9.0, medium: 5 }, // L4/L5 cemented junction
+    { label: "8", R: 38.502, d: 4.847, sd: 9.5, medium: 5 }, // L4/L5 cemented junction
     { label: "9", R: -18.617, d: 0.15, sd: 10.0 }, // L5 rear → air
     { label: "10", R: 188.312, d: 3.897, sd: 10.0, medium: 6 }, // L6 front
     { label: "11", R: -39.691, sd: 9.8 }, // L6 rear → air (BFD)

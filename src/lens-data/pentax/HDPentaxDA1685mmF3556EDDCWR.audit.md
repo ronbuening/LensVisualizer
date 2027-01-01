@@ -95,3 +95,9 @@ at the interval midpoint, and the other two stations state what that iris gives.
 - The source tabulates all three infinity states. The focal lengths match (16.48 / 35 / 82.45 mm).
 - The zoom gaps after S5, S15, S23 and S30 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 - Production section comparison
+
+JP 2016-114800 A, Numerical Example 1, Fig. 1 at wide infinity. [Manufacturer section](https://www.ricoh-imaging.co.jp/english/products/lens/k/standard/hdpentax-da-16-85/).
+
+Ricoh’s DA 16–85 drawing agrees on the front doublet, tall thin third element, abrupt drop to a small negative–positive cluster, broad interval and close rear blocks. The final biconvex lens extends above the narrower preceding element. The factory section does not establish exact zoom gaps. Retain the modeled clear apertures. The schematic does not resolve additional bevels or lands.

@@ -20,7 +20,7 @@ const LENS_DATA = {
   key: "kodak-enlarging-ektar-100mm-f45",
   maker: "Kodak",
   name: "KODAK ENLARGING EKTAR 100mm f/4.5",
-  subtitle: "US 2,279,384 Example 6 — Eastman Kodak / Altman",
+  subtitle: "US 2,279,384 Example 6 — Altman patent design, disputed 4-inch production association",
 
   catalog: {
     lensMounts: ["enlarging-lens"],

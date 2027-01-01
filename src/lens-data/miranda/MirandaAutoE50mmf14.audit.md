@@ -193,3 +193,20 @@ READY_FOR_BATCH is earned for the final nine-file dossier and its stated default
 Rechecked Figure 1 (US_3634001_A.pdf p.2) against the local page. The square front rim and stepped central doublets remain appropriate; no additional SD change is supported. All seven named spectral proxies still resolve. Infinity-only focus stays disabled. Miranda is one canonical assignee; its spelled-out Company Limited source variant is now guarded against reintroduction.
 
 All six release lenses retain 81/81 catalog-backed elements; no additional curve is needed to fill a coverage gap. Surface, image-circle and aperture audits pass at all ten infinity/zoom stations. The sole field-coverage limitation is Miranda's explicitly declared 22.5° half-field (94% of the full-frame corner); no rim clips its corner chief ray. No new changelog entry was added.
+
+## 2026-12-31 — Inferred rim heights
+
+Compared US 3,634,001 A, PDF p. 2 in `patents/US_3634001_A.pdf`, with the Example I model. The outline fit is approximately 4.865 px/mm at a page length of 870 pixels. The two outer singlets keep parallel rims. The tapers on the two stop-side components remain approximate.
+
+The wide-open axial ray sets the minimum clear radii in millimeters — S1 from 18 to 18.6, S2 from 18 to 18.6, S3 from 16.2 to 16.7, S4 from 16.2 to 16.7, S5 from 12 to 12.1, S8 from 15 to 15.5, S9 from 15.4 to 16.2, S10 from 15.4 to 16.2. These values are inferred. The centered infinity trace changed from f/1.447 to f/1.400. The chief ray reached 94.06% of the format corner before and 94.06% after. Canonical validation passed without hidden trim. The patent does not establish the exact bevel dimensions.
+
+## 2026-12-31 — Auto Miranda E section
+
+The [Auto Sensorex EE manual, p. 32](https://cameramanuals.org/miranda_pdf/miranda_auto_sensorex_ee.pdf#page=33)
+shows the f/1.4 at lower left. As in US 3,634,001, Example I, Fig. 1 at infinity, a tall
+singlet leads two cemented pairs with deep concavities facing the iris. The second pair is
+a little shorter. Two separate thin positives follow, the last rising slightly above the
+penultimate member. The adjacent f/1.8 drawing lacks this split rear end.
+The [technical table](https://cameramanuals.org/miranda_pdf/miranda_auto_sensorex_ee.pdf#page=5)
+independently distinguishes seven elements in five groups from six in four. The small drawing
+confirms form but cannot dimension the bevels around the stop.

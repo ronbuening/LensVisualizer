@@ -535,7 +535,7 @@ const LENS_DATA = {
   gaps: { "41": { label: "D(44)", values: [[11.8183, 8.5685]] }, "43": { label: "BF", values: [[67.2829, 70.5327]] } },
 
   /* ── Aperture configuration ── */
-  aperture: { nominalFNumber: 14, fStops: [14, 16, 22, 32, 40], maxFNumber: 40 },
+  aperture: { nominalFNumber: 14, fStops: [14, 16, 22, 32, 40], maxFNumber: 40, blades: 7 },
 
   sensorStack: { source: "air", note: "The source table lists no cover glass or filter behind the last lens surface." },
 

@@ -159,3 +159,11 @@ Only L22's glass/role strings and synchronized prose/header change. All twelve s
 - The zoom gaps after S5 and S10 match the print at every station.
 - The gap after S23 is the file's calculated image distance, not a transcribed row.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+US 2008/0112063 A1 Numerical Embodiment 2 Fig. 5, 56.9 mm at infinity. The original EF-S 55–250 IS entry and instructions give f/22–32. They do not establish the shoulders of the small stabilizing unit or the rim just ahead of the long gap to L3.
+
+Change the smallest selectable aperture from f/32 to f/22–32. Intermediate limits follow the standard zoom interpolation between the published endpoints. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[Canon Camera Museum](https://global.canon/en/c-museum/product/ef396.html) · [media.the-digital-picture.com, PDF p. 11](https://media.the-digital-picture.com/Owners-Manuals/Canon-EF-S-55-250mm-f-4-5.6-IS-Lens.pdf#page=11)

@@ -14,3 +14,9 @@ Direct source: `patents/JPB 1963026133-000000.pdf`, PDF p.1 sole prescription/d-
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-31 - Cross-section evidence
+
+JP S38-26133 B sole example Fig. 1 at infinity. Nikon L-20 and Nikkor-H Auto brochure agree on thin broad front positive, much deeper second meniscus, long gap to a small positive, iris and three short spaced glasses. Neither drawing quantifies the beveled edge of L2.
+
+[pacificrimcamera.com p. 5](<https://www.pacificrimcamera.com/rl/00766/00766.pdf#page=5>) · [cameramanuals.org p. 13](<https://cameramanuals.org/lenses/nikon_nikkor_manual_lenses.pdf#page=13>)

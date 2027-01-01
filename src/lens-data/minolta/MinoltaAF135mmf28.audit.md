@@ -162,3 +162,9 @@ E3's printed 1.6710/51.7 has no exact catalog row. CDGM H-LaK67 (1.6700/51.7) is
 The patent prints a magnification and no object distance for this state. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 — Production geometry follow-up
+
+US 4,610,514 Embodiment 3, Table 3, Fig. 7 at infinity. The archived AF 135/2.8 cutaway shows the cylindrical step between E3 and E4, the short bevel into the concave cut, a small movable doublet after the iris and isolated rear singlet. The small-group and final radii are roughly 0.51 and 0.67 of the first. Retain the modeled E4 land and the existing field margins.
+
+[Production reference](https://minolta.eazypix.de/AF/135_2,8_cross.jpg)

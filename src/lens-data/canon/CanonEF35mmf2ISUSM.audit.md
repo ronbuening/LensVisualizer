@@ -80,3 +80,7 @@ Independent finite-conjugate sampling also identifies an existing interpolation 
 ## Source-stated focal metadata — 2026-10-30
 
 Original US2015/0205081A1, First Numerical Embodiment / paragraph0060, PDF p.19 / printed5, Various Data states focal length34.49mm. Retained computed EFL34.5015mm is a model result. This metadata correction preserves all R/d, material pairs, clear caps, source stops and focus/zoom controls. The earlier shape/glass review dates and results are retained; no additional lens review is counted.
+
+## 2026-12-31 — Production section comparison
+
+[Canon optical section](https://www.canon.com.cn/product/ef35f2isusm/). US 2015/0205081 First Numerical Embodiment, Fig. 1 at infinity (34.49 mm), centered IS. The tall stepped front menisci, recessed biconcave singlet and opposed rear compounds flanking the stop and stabilizer all agree. Canon shades the final meniscus aspherical. The front step and the thick negative lens show air-facing flats, with no basis for an extra cemented cut. The comparison supports the layout only. No prescription change.

@@ -390,6 +390,7 @@ const LENS_DATA = {
     "description": "The model stays at infinity: the patent says nothing about focusing, naming no focusing lens or direction and printing no close-focus spacings. Pentax's table lists 0.25 m."
   },
   "aperture": {
+    "blades": 5,
     "nominalFNumber": 3.5,
     "fStops": [
       3.5,

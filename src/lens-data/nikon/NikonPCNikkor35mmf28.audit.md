@@ -16,3 +16,9 @@ Source: `patents/DE_1497540_A1.pdf`, PDF pp.15–16 Beispiel III table and p.22 
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 32. `fStops` lists f/22 and f/32, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-31 - Cross-section evidence
+
+DE 1497540A1 Example III Abb. 3 at infinity with shift centered. PC-Nikkor 35/2.8 p. 48 has two descending nested negatives, near-flat thick L3, large convex compound ahead of iris and three closely spaced shorter rear singlets. Retain inferred d9 split and infinity-only focus for this version.
+
+[cameramanuals.org p. 50](<https://cameramanuals.org/lenses/nikon_nikkor_manual_lenses.pdf#page=50>)

@@ -336,3 +336,17 @@ Removed derived zoom stations and focus keyframes that the solves did not need; 
 Against the earlier model at the same slider position and object: added defocus ≤ 0.0135 mm (0.35 R), half-field ≤ 0.037°, stop radius ≤ 0.003 %, f-number ≤ 0.000 %, variable gaps ≤ 0.013 mm, axial diffraction MTF at 30 lp/mm -0.004 at the worst infinity point (wide open, authored plane). Kept station objects, kept gap values and every field outside the thinned arrays are unchanged; published-station EFL, f-number and half-fields are bit-identical; the validator reports no errors.
 
 Text sync: analysis: 198 → 38 unpublished positions. The 0.0785 mm residual claim holds (it sits at the printed middle station). The stated diffraction-MTF check was rerun on the thinned model: 21 zoom positions × 5 fields, all converged, no failed-ray notes.
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+JP 2010-186010 A Numerical Example 1 Fig. 1(a–c), infinity. Original ED14–42 instructions and Japanese announcement agree on 9/8, whereas the later II R cannot identify the extended unit spacing or rear profile. The launch table assigns seven blades to 14–42 and five to 17/2.8.
+
+Record 7 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[Olympus Japan](https://www.olympus.co.jp/jp/news/2009a/nr090616zuikoj.html) · [learnandsupport.getolympus.com, PDF p. 4](https://learnandsupport.getolympus.com/sites/default/files/media/files/2018/04/M.ZUIKO_Digital_ED14-42mm_F35-56_Instructions_JP_EN_FR_ES_KR_CT_CS.pdf#page=4)
+
+## 2027-01-01 — Optical layout and production evidence
+
+JP 2010-186010 A Numerical Example 1 Fig. 1(a–c), infinity. Original ED 9/8 barrel section with height step on the first rim, shell behind, special-glass pair, two low positives and curved last lens consistent with Fig. 1 on PDF p. 17. The gap is intermediate between a and b and focus is unmarked. Discarded stale Fig. 7 overlay. Do not import II R geometry.
+
+[lenstip.com](https://www.lenstip.com/upload3/3067_LensDiagram_1442mm.jpg) · [lenstip.com](https://www.lenstip.com/235.3-Lens_review-Olympus_M.Zuiko_Digital_14-42_mm_f_3.5-5.6_ED_Build_quality.html)

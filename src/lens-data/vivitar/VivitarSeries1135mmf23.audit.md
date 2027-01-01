@@ -30,3 +30,11 @@ The source's computed 135.2107 mm remains unscaled against marketed 135 mm. Its 
 Surface, image-circle, source-format field and aperture checks pass: corner ≥99%, design f/2.3 within 3%. The full cut guard reports no errors or untraced fields. Finite-point diagnostics at both authored near keys use independently derived paraxial object conjugates and the retained image plane. Separate trials also test the approximate 1500 mm source distance from both first surface and image plane, plus the extrapolated 900 mm image-plane endpoint; both guards pass. No finite-MTF certification is added. R/d, focus, aperture and tolerances remain invariant.
 
 Actual nine-state SVGs were rasterized and viewed: connected shapes and zero hidden trim. The identical d-line collimated grid gives 121866 retained, 0 lost, 2814 gained and 19725 blocked in both versions, out of 144405 samples. Counts are not flux. Existing dispersion, resolver and partial-line suites pass: 3 files / 94 tests. No shared engine/catalog change.
+
+## 2027-01-01 — Production specifications and optical evidence
+
+GB1408910 Table II Fig. 3 infinity. Ponder & Best September 1974 Section 3 Series 1 p. 6 half-section. Tall positive pair with beveled second, stepped biconcave L3, broad iris cavity then a small biconvex and two thin opposed menisci. Short gap to the separately seated compensator is infinity-like. Stated BFL 59.78 mm versus modeled 59.67. The parts explosion separates carriers without resolving the exact S6 cut depth. March 1976 parts list 746030, printed pp. 9 and 11, gives quantity eight for blade set 513017 (item 8, U/N/O) and 513107 (item 98, M/K/C).
+
+Record 8 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[allphotolenses.com, PDF p. 1](https://allphotolenses.com/public/files/pdfs/2b6e6bd9ff7c390f5035a76a01fabefc.pdf#page=1) · [Vivitar 746030, PDF p. 4](https://allphotolenses.com/public/files/pdfs/cfa6f30f2828ed54cfdb5671419cefed.pdf#page=4) · [Vivitar 746030, PDF p. 10](https://allphotolenses.com/public/files/pdfs/cfa6f30f2828ed54cfdb5671419cefed.pdf#page=10) · [Vivitar 746030, PDF p. 12](https://allphotolenses.com/public/files/pdfs/cfa6f30f2828ed54cfdb5671419cefed.pdf#page=12)

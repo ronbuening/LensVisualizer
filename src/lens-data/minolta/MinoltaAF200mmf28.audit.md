@@ -33,3 +33,9 @@ Patent: US 4,786,152, Embodiment 3 / Table 3
   Nearby FCD1/S-FPL51-class glasses are not exact and are not supplier proof.
 - Retained both explicit `493836` Minolta AD fluorophosphate labels, patent-backed APD status, and
   patent-derived partial dispersion. No glass name or geometry was changed.
+
+## 2026-12-31 — Production geometry follow-up
+
+US 4,786,152 Embodiment 3, Fig. 7 at infinity. The archived first-generation AF 200/2.8 section has four large separated front elements. L4 widens over L3 and is strongly beveled toward the stop. The cemented pair in the focusing assembly, smaller negative meniscus and isolated taller positive agree in order. The drawing suggests a wider L4 blank than the current clear aperture. No dimensions establish its land or bevel.
+
+[Production reference](https://minolta.eazypix.de/AF/200_2,8_cross.jpg)

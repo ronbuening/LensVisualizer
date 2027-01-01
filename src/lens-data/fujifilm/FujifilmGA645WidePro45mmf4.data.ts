@@ -150,23 +150,25 @@ const LENS_DATA = {
     },
   ],
 
+  // Inferred rims from US 5,621,575, PDF p. 12, Fig. 11, rotated (8.220 px/mm at 870 px long side).
+  // Flat lands from cap to blank radius on 2 (10.7 to 12.8 mm), 11 (10.6 to 12.8 mm).
   surfaces: [
-    { label: "1", R: 20.93175, d: 1.782, sd: 15.0, medium: 1 },
-    { label: "2", R: 13.39335, d: 10.08, sd: 12.0 },
-    { label: "3", R: 21.7755, d: 5.328, sd: 11.5, medium: 2 },
-    { label: "4", R: -135.45675, d: 2.2455, sd: 9.2, medium: 3 },
-    { label: "5", R: 28.5327, d: 2.2275, sd: 7.5 },
+    { label: "1", R: 20.93175, d: 1.782, sd: 12.8, medium: 1 },
+    { label: "2", R: 13.39335, d: 10.08, sd: 10.7, rimExtensionSd: 12.8 },
+    { label: "3", R: 21.7755, d: 5.328, sd: 7.4, medium: 2 },
+    { label: "4", R: -135.45675, d: 2.2455, sd: 7.4, medium: 3 },
+    { label: "5", R: 28.5327, d: 2.2275, sd: 7.4 },
 
     // Stop position inferred from Fig. 11; the patent table gives only the total surface 5-to-6 air gap.
     { label: "STO", R: "flat", d: 2.2275 },
 
-    { label: "6", R: 55.26495, d: 9.9, sd: 8.0, medium: 4 },
-    { label: "7", R: -16.12305, d: 1.197, sd: 10.0, medium: 5 },
-    { label: "8", R: 57.39075, d: 1.179, sd: 9.0 },
-    { label: "9", R: -143.3475, d: 3.069, sd: 9.0, medium: 6 },
-    { label: "10", R: -28.8747, d: 5.931, sd: 11.25 },
-    { label: "11", R: -13.39335, d: 1.782, sd: 12.0, medium: 7 },
-    { label: "12", R: -24.1605, sd: 15.0 },
+    { label: "6", R: 55.26495, d: 9.9, sd: 8, medium: 4 },
+    { label: "7", R: -16.12305, d: 1.197, sd: 8, medium: 5 },
+    { label: "8", R: 57.39075, d: 1.179, sd: 9 },
+    { label: "9", R: -143.3475, d: 3.069, sd: 9, medium: 6 },
+    { label: "10", R: -28.8747, d: 5.931, sd: 9.6 },
+    { label: "11", R: -13.39335, d: 1.782, sd: 10.6, rimExtensionSd: 12.8, medium: 7 },
+    { label: "12", R: -24.1605, sd: 12.8 },
   ],
   sensorStack: {
     source: "none",

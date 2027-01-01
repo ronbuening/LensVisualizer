@@ -29,3 +29,15 @@ Patent: US 2013/0176385 A1, Numerical Example 4
 - The zoom gaps after S6, S12 and the stop match the print at every station.
 - The gap after S22A is the printed spacing less a constant 2.590 mm.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 - Design aperture at infinity
+
+[US 2013/0176385 A1](https://patents.google.com/patent/US20130176385A1/en), Numerical Example 4 (PDF p. 24).
+
+Changed the infinity apertures from f/2.8, f/4.58, f/5.8 to f/2.88, f/4.58, f/5.94. The model derives the iris radius from the design speed and preserves the marketed rating. Axial trace at full aperture in station order gives f/2.880 (STO), f/4.580 (STO), f/5.940 (STO).
+
+## 2026-12-31 — Production variant evidence
+
+US2013/0176385 Example 4 Fig. 7 at 15.57 mm infinity. Canon confirms original four-unit rear focus and UA glass. Both contemporary specification reproductions report three double-sided aspheres, including two UA. The model has two double-sided aspheres and a single aspheric face on the rear focus lens. The reports may share one source. Do not add a sixth asphere without a numerical source.
+
+[dpreview.com](https://www.dpreview.com/reviews/6221156707/canong1x/) · [prod.photographyblog.com](https://prod.photographyblog.com/reviews/canon_powershot_g1_x_review) · [media.canon-asia.com, PDF p. 34](https://media.canon-asia.com/shared/live/products/EN/PowerShot%202H2012%20Range%20Brochure.pdf#page=34) · [michaeldanielho.com, PDF p. 8](https://michaeldanielho.com/story_of_the_g1_x.pdf#page=8) · [downloads.canon.com, PDF p. 4](https://downloads.canon.com/cpr/software/camera/2012CES_0162W812.pdf#page=4)

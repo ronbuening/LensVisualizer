@@ -213,3 +213,9 @@ Second-pass final local gates: typecheck, format check, lint, 5,131 tests across
 eight glass-report suites (9 checks), and production build (1,687 prerendered routes)
 passed. Source limitations above remain qualified; no heuristic failure was relabeled
 as a pass. Existing UTC changelog entries are unchanged. No patent or scratch file is staged.
+
+## 2026-12-31 — Production drawing comparison
+
+US 2006/0007561 A1 Example 1 Fig. 1 at infinity. Fujifilm R&D No. 50 (2005) p. 7 Fig. 8 shows Natura S. The slim negative, high joined positive block with a short shoulder, separate hatched L4, thicker L5 and strongly curved, much taller rear pair agree. Shading identifies both aspheric elements L4 and L6. The outer rear lands remain schematic. No close spacing is supplied.
+
+[asset.fujifilm.com, PDF p. 11](https://asset.fujifilm.com/www/jp/files/2019-10/149818eb9709e88bec881b43333b916a/rd_report_ff_rd050_all.pdf#page=11)

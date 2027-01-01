@@ -139,3 +139,9 @@ about 7 % smaller.
 - Stop position (mid-d₅) and iris diameter are model choices.
 - Production facts in the analysis (f/16, 10 blades, 1.0 m MFD, 40 mm filter, dimensions, weight, production
   volume, designer biography) are not in the patent and were not re-verified.
+
+## 2026-12-31 - Cross-section evidence
+
+US 2,681,594 sole example Fig. 1 at infinity. Canon-Serenar Lenses No. 202 (10-52), p. 29 identifies the chrome Serenar with 40 mm thread. The large front meniscus, long bevel on the first doublet, stepped narrow negative after the stop and smaller final positive agree. The brochure lists about 280 g against museum 270 g. Use this pre-revision section in preference to the improved lens in publication 327B.
+
+[pentax-manuals.com p. 29](<https://pentax-manuals.com/manuals/range/serenar.pdf#page=29>) · [pentax-manuals.com p. 52](<https://pentax-manuals.com/manuals/range/serenar.pdf#page=52>) · [global.canon](<https://global.canon/en/c-museum/product/s18.html>) · [pacificrimcamera.com p. 20](<https://www.pacificrimcamera.com/rl/00331/00331.pdf#page=20>) · [pentaxlens.hatenablog.com](<https://pentaxlens.hatenablog.com/entry/2023/12/21/225356>)

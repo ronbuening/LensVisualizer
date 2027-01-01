@@ -99,3 +99,11 @@ to 1603.70 mm from the first surface (paraxial magnification 0.11999).
 | `focus.conjugates[0].objectDistanceMm` | 1597.49 | 1603.7 | `npm run audit:finite-conjugates` solved distance on the re-solved close row |
 
 - Verdict consistent, 0.00 depths, magnification matches the solve. No gap, radius or image-plane value changed.
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+US 4726669 A Example 1 Fig. 1a at infinity. ePHOTOzine independently lists f/22, M82 and 14° for the 180/2.3 APO. This corroborates the Hungarian owner’s f/22. Neither resolves an APO group edge or the moving group at close focus. The owner account also reports nine blades.
+
+Update the stop-down limit from f/16 to f/22. Record 9 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[ephotozine.com](https://www.ephotozine.com/equipment/item/angenieux-180mm-f-2-3-apo-773) · [hispan.hu](https://hispan.hu/angenieux-dem-180-23-apo/)

@@ -120,3 +120,9 @@ establish four physical edges. Retain the complete cover glass and rear separati
 [CN 216772097 U](https://patents.google.com/patent/CN216772097U/en), Figs. 1–8 (PDF 17–24), was read in full. The aberration sheets plot spherical aberration,
 astigmatism and distortion only. The sections draw the working stop S and no other opening. The plane rows have no edge in this source.
 They stay omitted.
+
+## 2026-12-31 - Production section comparison
+
+CN 216772097 U, Example 1, Fig. 1 at infinity. [Manufacturer section](https://panasonic.jp/dc/products/S-S35.html).
+
+Panasonic S-S35 shows a thin entrance shell followed by opposed inner concavities. The cemented middle block and stepped pair ahead of the narrow focusing lens agree. The separated positive and larger final negative flare out as drawn. The schematic does not dimension the thin bonds. Retain the modeled clear apertures. The schematic does not resolve additional bevels or lands.

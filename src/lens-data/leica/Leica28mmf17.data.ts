@@ -11,7 +11,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  3 aspherical elements (5 aspherical surfaces).                   ║
  * ║  Focus: floating inner focus — G2 (cemented doublet) and G4      ║
  * ║  (singlet) move toward object; G1, G3, G5 fixed.                 ║
- * ║  G3 (L8–L9 doublet) shifts laterally for OIS.                    ║
+ * ║  L5 in G1 shifts laterally for OIS (Fig. 1).                    ║
  * ║                                                                    ║
  * ║  NOTE ON SEMI-DIAMETERS:                                           ║
  * ║    No clear-aperture table is published. L1–L9 rims are the       ║
@@ -125,7 +125,7 @@ const LENS_DATA = {
       focalLengthMm: 80.2,
       glass: "TAFD35 (HOYA catalog equivalent; patent nd=1.91082, νd=35.2, vendor unspecified)",
       apd: false,
-      role: "Ultra-high-index field lens guiding chief ray into stop",
+      role: "High-index field lens and lateral OIS element immediately before the stop",
     },
     {
       id: 6,
@@ -163,7 +163,7 @@ const LENS_DATA = {
       focalLengthMm: -21.7,
       glass: "S-TIH13 (OHARA catalog equivalent; patent nd=1.74077, νd=27.8, vendor unspecified)",
       apd: false,
-      role: "Chromatic corrector in OIS doublet",
+      role: "Chromatic corrector in the fixed G3 doublet",
       cemented: "D2",
     },
     {
@@ -176,7 +176,7 @@ const LENS_DATA = {
       focalLengthMm: 22.5,
       glass: "TAFD33 (HOYA catalog equivalent; patent nd=1.881, νd=40.1, vendor unspecified)",
       apd: false,
-      role: "OIS doublet positive — same glass as L2",
+      role: "Positive member of G3 — same glass as L2",
       cemented: "D2",
     },
     {
@@ -243,7 +243,7 @@ const LENS_DATA = {
     { label: "13", R: -20.3412, d: 0.7, sd: 9.0, medium: 7 }, // L6→L7 junction
     { label: "14", R: -274.05, sd: 9.2 }, // L7 rear → air
 
-    // ── G3: Stationary OIS doublet (L8–L9), shifts laterally for stabilisation ──
+    // ── G3: Stationary corrector doublet (L8–L9) ──
     { label: "15", R: -22.7936, d: 0.9, sd: 10.0, medium: 8 }, // L8 front
     { label: "16", R: 55.5503, d: 5.0027, sd: 10.5, medium: 9 }, // L8→L9 junction
     { label: "17", R: -29.5541, sd: 12.0 }, // L9 rear → air

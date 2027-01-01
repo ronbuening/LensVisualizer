@@ -265,3 +265,9 @@ Open limitations: the bevel on L14 and the tapers on L3, L6, L13 and L17 remain;
 The patent prints a magnification and no object distance for these states. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 — Production drawing comparison
+
+JP 2024-066164 A Example 1 Fig. 2 infinity. The OM System barrel cutaway confirms two dense units separated by a long air space. The maker’s focus illustration identifies two moving cells and the stabilizer. The color-coded section shows the descending first eight glasses, stepped L3–4 and L6–7 contacts, long mid gap, positive L9–11 cell, stepped bonded stabilizer pair and separated L16 preceding L17–18. L18 projects slightly higher than L17 in the schematic, reversing the small patent height step. No transfer of blank margins. Four Thirds confirms 18/13 and 0.224 m at 2×. The cutaway cannot validate compressed macro spacings.
+
+[OM System lens cutaway](https://jp.omsystem.com/shop/g/gV335150BW000) · [OM Digital Solutions press release](https://prtimes.jp/main/html/rd/p/000000036.000071595.html) · [four-thirds.org](https://www.four-thirds.org/en/lens/m-zuiko-digital-ed-90mm-f35-macro-is-pro/) · [kenrockwell.com](https://www.kenrockwell.com/om/90mm-f35.htm) · [kenrockwell.com](https://www.kenrockwell.com/om/images/90mm-f35/construction.png)

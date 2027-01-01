@@ -321,6 +321,7 @@ const LENS_DATA = {
     },
   ],
 
+  // Example 2, Fig. 3, PDF p. 24. Estimated rims clear the design beam. See the aperture audit.
   surfaces: [
     {
       label: "1A",
@@ -340,10 +341,10 @@ const LENS_DATA = {
     { label: "3", R: -26.163, d: 3.1, sd: 9.5, medium: 2 },
     { label: "4", R: -17.394, d: 1.0, sd: 9.5, medium: 3 },
     { label: "5", R: -45.31, d: 0.3, sd: 9.5 },
-    { label: "6", R: 35.585, d: 3.33, sd: 8.5, medium: 4 },
-    { label: "7", R: -500.0, d: 0.31, sd: 8.5 },
-    { label: "8", R: 51.264, d: 3.86, sd: 8.6, medium: 5 },
-    { label: "9", R: -51.262, d: 1.0, sd: 8.6, medium: 6 },
+    { label: "6", R: 35.585, d: 3.33, sd: 8.9, medium: 4 },
+    { label: "7", R: -500.0, d: 0.31, sd: 8.9 },
+    { label: "8", R: 51.264, d: 3.86, sd: 8.8, medium: 5 },
+    { label: "9", R: -51.262, d: 1.0, sd: 8.8, medium: 6 },
     { label: "10", R: 98.206, d: 3.48, sd: 8.6 }, // printed 3.84; see source.errata
     { label: "STO", R: "flat" },
     { label: "12", R: -19.549, d: 1.0, sd: 9.0, medium: 7 },

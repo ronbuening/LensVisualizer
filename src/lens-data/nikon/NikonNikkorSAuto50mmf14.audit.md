@@ -39,3 +39,9 @@ Surface, image-circle, nominal f/1.4 aperture and direct field checks pass (≥9
 - The previous label's row, E-FD2 (HOYA), missed by Δnd −0.00062, Δνd +0.04. PgF changes from 0.5924 to 0.5887.
 - Axial colour at infinity: C, F and g foci all move by 0.003 mm at most.
 - Figure 2 (PDF p. 1, Example 1) draws one spherical-aberration curve and the sine condition, with no second wavelength, so the patent gives no colour check. The production supplier stays open.
+
+## 2026-12-31 - Cross-section evidence
+
+US 3560079 Example 1 Fig. 1 infinity. Nikon March 1972 L-27 shows shallow front, opposed cemented pairs with beveled deep hollows either side of iris, thin airspaced final positives and nearly flat exit. Other catalogue confirms bevels. No change to existing cuts.
+
+[pacificrimcamera.com p. 2](<https://www.pacificrimcamera.com/rl/00767/00767.pdf#page=2>)

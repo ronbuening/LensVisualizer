@@ -36,7 +36,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║    marginal + chief ray traces with mechanical clearance.          ║
  * ║    Validated against: edge thickness, rim slope < 64.2°,          ║
  * ║    cross-gap sag intrusion < 0.90 × gap, and SD ratio ≤ 1.25.    ║
- * ║    S1 (10.5 mm): limited by L1 edge thickness at L1/L2 step.     ║
+ * ║    S1 (7.7 mm) follows Fig. 2 and the lower front rim of L1.     ║
  * ║    S2 (5.8 mm) and S9 (6.5 mm): limited by cross-gap intrusion.  ║
  * ║                                                                    ║
  * ║  NOTE ON APERTURE STOP:                                            ║
@@ -173,7 +173,7 @@ const LENS_DATA = {
    */
   /* (moved from asph) ── Aspherical coefficients ── */
   surfaces: [
-    { label: "1", R: 13.014, d: 3.0018, sd: 10.5, medium: 1 }, // L1 front — convex
+    { label: "1", R: 13.014, d: 3.0018, sd: 7.7, medium: 1 }, // L1 front — convex
     { label: "2", R: 20.1284, d: 1.4029, sd: 5.8 }, // L1 rear → air; limited by cross-gap
     { label: "3", R: -52.9508, d: 1.0006, sd: 6.5, medium: 2 }, // L21 front — concave
     { label: "4", R: 13.8128, d: 3.4531, sd: 6.3, medium: 3 }, // L21→L22 cement (S4)
@@ -208,7 +208,7 @@ const LENS_DATA = {
   gaps: { "10": { label: "BF", values: [[20.992, 24.318]] } },
 
   /* ── Aperture configuration ── */
-  aperture: { nominalFNumber: 2.88, fStops: [2.88, 4, 5.6, 8, 11, 16] },
+  aperture: { blades: 7, nominalFNumber: 2.88, fStops: [2.88, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
   /* ── Group and doublet annotations ── */
   groups: [

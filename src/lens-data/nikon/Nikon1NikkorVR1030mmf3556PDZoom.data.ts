@@ -192,9 +192,10 @@ const LENS_DATA = {
     },
   ],
 
+  // US 2018/0196240 A1, Fig. 30A, wide end. S2 ends at 6.8 mm. Its flat land reaches the 8.4 mm front rim.
   surfaces: [
     { label: "1", R: 131.926, d: 0.8, sd: 8.4, medium: 1 },
-    { label: "2", R: 9.887, d: 2.207, sd: 6.8 },
+    { label: "2", R: 9.887, d: 2.207, sd: 6.8, rimExtensionSd: 8.4 },
     {
       label: "3A",
       R: 22.899,

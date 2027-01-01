@@ -79,3 +79,9 @@ Final `rimcost.mjs` worst loss: 2.97 points at 6.12°. Each front rim shadows it
 **Focus.** There is no zoom. The patent's only uses of the word are "focusing performance" (cols. 1 to 3), which mean image quality. It names no focusing group, direction or close-focus spacing. `focus.description` says the model is static, the slider's far end reads "Not modeled", and the movement overlay reports no modeled group movement. No focus table was added.
 
 Limitations: the two Open lines in the validation section stand. The maker's rim widths read here 26.2, 25.9, 25.9, 14.9, 11.7 and 13.0 mm by outermost stroke centre, up to 0.25 mm above the first pass's reading of the same crop. That spread is the reading noise of the crop, and it was used as a check only.
+
+## 2026-12-31 - Production layout check
+
+US 4,550,987, Example 1, Fig. 1 at infinity. The left section on p. 38 of the SMC Pentax-A manual shows three nearly equal-height front components, a long empty interval, the small positive followed immediately by the diaphragm ticks, then the short negative and slightly taller positive. This supports the existing d8 iris placement and the measured rim progression. The adjacent A★ 300 mm drawing has a different middle block.
+
+[Source](https://www.cameramanuals.org/lenses/pentax_smc_a_lenses.pdf#page=41)

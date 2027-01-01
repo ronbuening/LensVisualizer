@@ -62,3 +62,11 @@ once).
   - No single radius change within ±0.5 restores both values, so there is no isolated misprint and no erratum.
 
 Follow-ups: none.
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+DE 1794971 U sole p. 6 at infinity. VEB 1964 Lydith leaflet shows broad front cup with annular land, long gap, taller positive, shorter positive, biconcave and last positive. The 1967 drawing confirms the stop after L4. The rear opening to front blank ratio is roughly three quarters, consistent with 13.7/17.6 but insufficient for bevel measurements. The 1964 specification gives f/22 and 0.33 m.
+
+Change the smallest selectable aperture from f/16 to f/22. Record the 10 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[VEB Lydith leaflet, 1964, PDF p. 1](https://allphotolenses.com/public/files/pdfs/e85a6d215a4935883c3c8785bff4ae7f.pdf#page=1) · [VEB Lydith leaflet, 1964, PDF p. 2](https://allphotolenses.com/public/files/pdfs/e85a6d215a4935883c3c8785bff4ae7f.pdf#page=2) · [allphotolenses.com, PDF p. 1](https://allphotolenses.com/public/files/pdfs/009b9008a80e1d4944650988b92e9a46.pdf#page=1) · [japb.net](https://japb.net/gear/gear-review-index/ds_meyer-optik-lydith-30f35/)
