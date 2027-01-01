@@ -1,6 +1,6 @@
 ---
-translatedFrom: ffdc7549
-era: Mittelformatbajonett des Hasselblad-V-Systems, 1940er- bis 2000er-Jahre
+translatedFrom: 5e810c73
+era: Mittelformatbajonett des Hasselblad-V-Systems, 1957 bis 2000er-Jahre
 formatNotes: Überwiegend Mittelformat 6×6, auch mit Digitalrückteilen
 ---
 

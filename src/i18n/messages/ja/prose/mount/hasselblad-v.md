@@ -1,6 +1,6 @@
 ---
-translatedFrom: ffdc7549
-era: ハッセルブラッドVシステムの中判マウント、1940～2000年代
+translatedFrom: 5e810c73
+era: ハッセルブラッドVシステムの中判マウント、1957年～2000年代
 formatNotes: 主に中判の6×6判、デジタルバックでも使用
 ---
 

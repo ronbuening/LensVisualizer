@@ -1,6 +1,6 @@
 ---
-translatedFrom: ffdc7549
-era: 핫셀블라드 V 시스템 중형 마운트, 1940년대~2000년대
+translatedFrom: 5e810c73
+era: 핫셀블라드 V 시스템 중형 마운트, 1957년~2000년대
 formatNotes: 주로 6×6 중형, 디지털 백 사용 포함
 ---
 
