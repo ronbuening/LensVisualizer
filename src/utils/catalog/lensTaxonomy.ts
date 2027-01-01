@@ -83,6 +83,7 @@ export const LENS_MOUNTS = [
   { id: "pentax-q", label: "Pentax Q", sortOrder: 720 },
   { id: "pentacon-six", label: "Pentacon Six / Praktisix", sortOrder: 725 },
   { id: "pentina", label: "Pentina", sortOrder: 727 },
+  { id: "petri-breech-lock", label: "Petri Breech-lock", sortOrder: 729 },
   { id: "praktina", label: "Praktina", sortOrder: 730 },
   { id: "praktica-b", label: "Praktica B", sortOrder: 735 },
   { id: "rollei-6000", label: "Rollei 6000", sortOrder: 740 },
@@ -323,6 +324,16 @@ export const IMAGE_FORMATS = [
     diagonalMm: 30,
     aspectRatio: 4 / 3,
     sortOrder: 250,
+  },
+  {
+    // Reference frame 26.5 × 26.5 mm, the size printed on Petri's optical data sheet for a 34 mm f/2.8 lens.
+    id: "126",
+    label: "126",
+    widthMm: 26.5,
+    heightMm: 26.5,
+    diagonalMm: Math.hypot(26.5, 26.5),
+    aspectRatio: 1,
+    sortOrder: 280,
   },
   {
     id: "135-full-frame",
