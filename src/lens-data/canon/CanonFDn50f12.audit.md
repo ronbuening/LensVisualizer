@@ -103,3 +103,11 @@ close-focus extension 6.2 → 6.15 mm and labelled as calculated.
 ## 2026-12-31 — Axial limit under the current stop rule
 
 [US 4,364,643](https://patents.google.com/patent/US4364643A/en), Embodiment 3, Fig. 3. At infinity a ray launched at the paraxial f/1.2 pupil radius (20.834 mm) reaches R4 at 17.355 mm. The exact axial ray to the derived iris edge launches at 21.417 mm and reaches R4 at 17.839 mm. Both exceed the R4/R5 contact radius of 16.860 mm. The latter ray requires a 0.198 mm axial step back to R5. Do not raise the 16.6 mm rims. The current iris-referenced aperture audit gives f/1.290 at R4. Earlier f/1.24 and f/1.25 estimates refer to direct entrance-pupil limits.
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+US 4364643 Embodiment 3 Fig. 3 at infinity. Canon Camera Museum identifies the non-L New FD with eight blades. The exterior product panel does not resolve the opposed inner edges or establish axial clearance.
+
+Record 8 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[Canon Camera Museum](https://global.canon/ja/c-museum/product/nfd207.html)

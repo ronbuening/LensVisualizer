@@ -43,3 +43,11 @@ Patent: JP 1981-035116 A, Example 1 / Figure 1
 JP S56-35116 A Example 1 Fig. 1 at infinity. Nikon sales guide p.111 explicitly couples the 5.5 m IF-ED model, 2.7 kg and 374 mm extension, to f/22 on both scales. MIR reports f/32. Nikon JAA509AD is a different 5 m, 2.8 kg, 387.5 mm model with f/32. Retain f/22 and the early patent IF gap. No factory plate to check the rear steps.
 
 [pacificrimcamera.com, PDF p. 111](https://www.pacificrimcamera.com/rl/00594/00594.pdf#page=111) · [makofoto.cz, PDF p. 120](https://www.makofoto.cz/nikon/navody_k_fotakum/Nikon_CD_Katalog_EN.pdf#page=120) · [mir.com.my](https://www.mir.com.my/rb/photography/companies/nikon/nikkoresources/late70nikkor/telephoto/600mm.htm)
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+JP S56-35116 A Example 1 Fig. 1 infinity. Nikomat distinguishes AI 1977 7/6 f/22 at 5.5 m from AI-S f/32. Destoutz specifically reports nine leaves and f/22 for the AI sample. The serial boundary in the table conflicts with that sample. No transferable rim scale for the IF cell.
+
+Record 9 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[nikomat.org](https://nikomat.org/lens/speclist.html) · [destoutz.ch](https://www.destoutz.ch/lens_600mm_f5.6_176092.html)

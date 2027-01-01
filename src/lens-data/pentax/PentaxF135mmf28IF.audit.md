@@ -157,3 +157,11 @@ The model follows both figures within about 0.03. The Fig. 3 marginal row uses t
 The patent prints a magnification and no object distance for this state. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+US 4793698 Example 1 Fig. 1 infinity. K-mount and 35mm entries agree on nine blades for the F 135/2.8 [IF], distinguished from FA. Neither specifies differential doublet travel or resolves the chamfered rear edges.
+
+Record 9 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[35mm.org](https://35mm.org/lens/pentax-smc-pentax-f-135mm-f2-8-if) · [kmp.pentaxians.eu](https://kmp.pentaxians.eu/lenses/tele/f135f2-8/)

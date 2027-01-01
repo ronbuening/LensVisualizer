@@ -42,3 +42,11 @@ US 2003/0072086 A1 Example 1 Fig. 1 wide infinity. E-10 basic manual p. 33 and O
 Change the smallest selectable aperture from f/16 to f/11. The design opening, surface geometry and traced wide-open aperture are unchanged.
 
 [olympus.co.jp](https://www.olympus.co.jp/jp/news/2000b/nr000822e10spj.html) · [olympus.co.jp](https://www.olympus.co.jp/jp/news/2001b/nr010913e20spj.html) · [upload.cyfrowe.pl, PDF p. 33](https://upload.cyfrowe.pl/cyfrowe/instrukcje/aparaty/olympus/instrukcja_olympus_e10_eng.pdf#page=33)
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+US 2003/0072086 A1 Example 1 Fig. 1(a–c), infinity. Olympus America E-10 white paper printed p. 5. The spacing of the reduced four-element variator most closely resembles the intermediate setting in Fig. 1(b). The drawing gives no station. Large front doublet and nested positive, compact variator with deep cup, opposed Gauss units, L9 and L14 aspheres, ED near the rear and distinct splitter agree. No scaled transfer of air gaps. Text identifies seven blades.
+
+Record 7 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[Olympus E-10 white paper, PDF p. 7](https://philip.greenspun.com/photography/equipment/olympus-e10-overview.pdf#page=7)

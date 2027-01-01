@@ -85,3 +85,11 @@ Open: L1, L7 and L8 stay 13–16% above the heights read here, for corner light,
 JPS40-028384 B Example 1 Fig. 1 infinity. Asahi Product 358 service drawing shows three individually retained front glasses, the iris, L04–06 between ring 7 and spacer 6, then separate rear glasses L07 and L08. Parts list p. 7 specifically groups L04–06 in 0L04. This establishes the triplet revision but the oblique exploded view cannot verify the two cement curves or L5 edge.
 
 [cameramanuals.org, PDF p. 3](https://cameramanuals.org/lenses/pentax_super_takumar_50mm_f1-4.pdf#page=3) · [cameramanuals.org, PDF p. 4](https://cameramanuals.org/lenses/pentax_super_takumar_50mm_f1-4.pdf#page=4) · [cameramanuals.org, PDF p. 7](https://cameramanuals.org/lenses/pentax_super_takumar_50mm_f1-4.pdf#page=7)
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+JP S40-028384 B Example 1 Fig. 1 infinity. DC Watch groups [1]–[2] describe the early cemented triplet replaced by a doublet, and [3] the increase from six blades to eight. The separate eight-element specimen listing corroborates six blades. March 1969 Honeywell p. 9 specifically lists the later seven-element version. Neither sets both cement curvatures.
+
+Record 6 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[dc.watch.impress.co.jp](https://dc.watch.impress.co.jp/docs/review/special/1160648.html) · [lenscrazy.blogspot.com](https://lenscrazy.blogspot.com/2015/01/the-first-version-of-super-takumar-50mm.html) · [pacificrimcamera.com, PDF p. 9](https://www.pacificrimcamera.com/rl/00072/00072.pdf#page=9)

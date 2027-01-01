@@ -259,7 +259,7 @@ const LENS_DATA = {
   },
 
   /* ── Aperture configuration ── */
-  aperture: { nominalFNumber: 3.8, fStops: [3.8, 4, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32 },
+  aperture: { nominalFNumber: 3.8, fStops: [3.8, 4, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32, blades: 8 },
 
   /* ── Group and doublet annotations ── */
   groups: [

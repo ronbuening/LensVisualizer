@@ -196,7 +196,7 @@ const LENS_DATA = {
   gaps: { "10": { label: "BF", values: [[85.97, 112.71]] } },
 
   /* ── Aperture configuration ── */
-  aperture: { nominalFNumber: 5.6, fStops: [5.6, 8, 11, 16, 22, 32, 45], maxFNumber: 45 },
+  aperture: { nominalFNumber: 5.6, fStops: [5.6, 8, 11, 16, 22, 32, 45, 64], maxFNumber: 64 },
 
   groups: [
     { text: "G1 — Front doublet", fromSurface: "1", toSurface: "3" },

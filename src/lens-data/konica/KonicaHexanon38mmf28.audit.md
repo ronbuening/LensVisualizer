@@ -14,3 +14,11 @@ Patent: US 3,615,126, Embodiment I / Claim 2
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+US 3615126 Embodiment I Fig. 1 infinity. Konica C35 Features PDF 9 identifies 38 mm, rear combined shutter and diaphragm with normal EE ending at f/14.3 and 1/650 s. The multilingual p. 58 likewise gives f/14.3 with two leaves despite a 35 mm label error. Do not infer flash limits from the programmed endpoint. No proof of cemented rim geometry.
+
+Update the stop-down limit from f/22 to f/14.3 in normal EE mode. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[Konica C35 instructions, PDF p. 9](https://www.cameramanuals.org/konica/konica_c35.pdf#page=9) · [Konica C35 instructions, PDF p. 59](https://cameramanuals.org/konica/konica_c35-lang.pdf#page=59)

@@ -372,6 +372,7 @@ const LENS_DATA = {
   aperture: {
     fStops: [2, 2.2, 2.5, 2.8, 3.2, 3.5, 3.9, 4, 4.5, 5, 5.6, 6.3, 7.1, 8, 9, 10, 11, 13, 14, 16],
     maxFNumber: 16,
+    blades: 9,
   },
 
   /* ── Sensor/filter optical block (patent surfaces 29–30): traced, not drawn ── */

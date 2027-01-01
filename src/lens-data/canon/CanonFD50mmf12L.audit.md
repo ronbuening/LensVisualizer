@@ -61,3 +61,11 @@ The aperture audit moves from f/1.301 at R9 to f/1.200 at the iris. The physical
 US4364644 Example 1 Fig. 1 infinity. The L-specific MIR reproduction marks the asphere in red at the entrance to the first compound. Slim front shell, broad doublet with squared upper edge and cut inner face, opposed compound then three progressively flatter separated rear pieces agree. The first compound is drawn as tall as the entry shell and the step at R5 is less distinct. No measurement of its rim or justification to extend the near model to 0.5 m. An attributed factory section is still needed.
 
 [mir.com.my](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/50mm.htm) · [mir.com.my](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/50mmf12lensoptic.jpg)
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+US 4364644 Example 1 Fig. 1 infinity. The Japanese Museum entry specifies eight blades for the L. Keep the earlier front shoulder and near-focus questions open. The shared f/1.2 rating does not justify substituting the non-L drawing.
+
+Record 8 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[Canon Camera Museum](https://global.canon/ja/c-museum/product/nfd208.html)

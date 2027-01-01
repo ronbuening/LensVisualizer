@@ -120,3 +120,11 @@ The ten 1.84666/23.78 rows previously named `H-ZF88A (CDGM)`. The shared resolve
 The patent prints a magnification and no object distance for this state. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+CN 210573001 U, Example 1, Fig. 1. Venus specifies seven blades for the original straight probe. The launch exploded view separates the relay from the larger rear optics and shows the light at the tip. Exploded spacing cannot locate the clear relay shoulders. Exclude the later Periprobe.
+
+Record 7 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[venuslens.net](https://www.venuslens.net/product/laowa-24mm-f-14-2x-macro-probe/) · [cined.com](https://www.cined.com/laowa-24mm-f-14-macro-probe-lens-now-on-kickstarter/)

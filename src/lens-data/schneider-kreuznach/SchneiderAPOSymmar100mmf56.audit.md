@@ -65,3 +65,11 @@ and 85.998 mm. The discrepancy precedes conversion to the d line. No change to g
 gaps, rims or image plane. The [Schneider catalogue, PDF p. 10](https://kennethleegallery.com/pdf/SchneiderLargeFormatLenses.pdf#page=10)
 shows the paired outer doublets and two central menisci in a family illustration. It does not show
 a specific 100 mm L lens or establish the cuts across either 1.2 mm air space.
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+US 6028720 Embodiment 2 Fig. 1 infinity. Schneider The Best in the Business table identifies 100 Apo-Symmar at f/5.6–64, 72°, 145 mm circle, agreeing with Cambo. Horseman gives 95.5 mm flange and shutter 0. Supports terminal f/64. No independent cemented outline.
+
+Update the stop-down limit from f/45 to f/64. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[pacificrimcamera.com, PDF p. 3](https://www.pacificrimcamera.com/rl/02994/02994.pdf#page=3) · [cambo.com, PDF p. 2](https://www.cambo.com/download/161#page=2) · [kenko-pi.co.jp, PDF p. 1](https://www.kenko-pi.co.jp/horseman/e/lens_list.pdf#page=1)

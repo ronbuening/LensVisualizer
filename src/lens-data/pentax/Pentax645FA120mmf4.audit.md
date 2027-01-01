@@ -35,3 +35,11 @@ US 6154324 Table 1, p. 18. Use f/3.8 at infinity and retain the derived opening 
 At infinity the traced f-number changed from 4.0000 to 3.8000. The stop limits the axial beam. At full and half stop radius the largest absolute change in the converged photopic diffraction MTF samples at 10 and 30 lp/mm was 0.0748. The largest sampled relative illumination change was 0.0257. Surface validation and the image-circle check pass. No hidden trim appeared across the sampled states.
 
 [ricoh-imaging.co.jp](https://www.ricoh-imaging.co.jp/english/products/lens/645/macro/smcpentax-fa645-macro-120/)
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+US 6154324 Embodiment 1 Fig. 2 at infinity. Japanese FA645 Macro register explicitly specifies both floating elements and an independently moving iris, 1:1 at 0.395 m, 9/7 and eight blades. The older A drawing cannot calibrate the variable stop distances or establish identical shoulders.
+
+Record 8 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[Ricoh Imaging](https://www.ricoh-imaging.co.jp/japan/products/lens/645/macro/smcpentax-fa645-macro-120/)

@@ -18,3 +18,11 @@ DE 28 18 394 B1, PDF p. 3, optical section in `patents/DE_2818394_B1.pdf`. The a
 Scaling by the glass span gives roughly 21 mm at the last lens. Its outline remains taller than the front pair.
 
 The centered, wide-open infinity trace remained at f/6.800. The chief ray reached 100.00% of the format corner before and 100.00% after. The geometry validator passed. Radii, axial gaps, glass and stop position are unchanged.
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+DE 2818394 B1 sole section at infinity. Rodenstock dimensions p. 22 lists M49, 195.3 mm flange, Copal 1 and terminal f/64. The 1982 BMC Rodenstock Division sheet 564RK282 p. 11 independently specifies 160-204 at f/6.8–64 in three separate elements. Supports f/64 for this shutter. Neither table measures the middle bevel.
+
+Update the stop-down limit from f/45 to f/64. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[manuals.plus, PDF p. 11](https://manuals.plus/m/951cdb7ee8667a37848f36b78dd89cc5226ccc7a478c61c8382faa816d0e073a.pdf#page=11) · [pacificrimcamera.com, PDF p. 22](https://www.pacificrimcamera.com/rl/00817/00817.pdf#page=22)

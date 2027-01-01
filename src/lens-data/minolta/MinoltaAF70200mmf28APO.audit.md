@@ -82,3 +82,11 @@ JP 2004-109559 A Example 1 Fig. 1, wide infinity. The factory Dynax System table
 JP 2004-109559 A Example 1 Fig. 1 wide infinity. Minolta 2682-118 is listed with 19/16, nine blades and 1.2 m. The later Sony SAL70200G table also says 16 groups and 19 elements, 77 mm filter and 1.2 m. Neither table indicates which cement boundary would differ in the modeled 19/15.
 
 [mhohner.de](https://www.mhohner.de/sony-minolta/lenses.php?mount=1) · [consolemods.org, PDF p. 15](https://consolemods.org/wiki/images/8/88/2012_di_accessory_guide.pdf#page=15)
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+JP 2004-109559 A Example 1 Fig. 1 wide infinity. Minolta printed p. 17 gives four AD elements and nine circular diaphragm blades. Specifications confirm 19/16, f/32 and 1.2 m. The modeled group count is 15. The guide has no cement boundaries or evidence to split the patent prescription.
+
+Record 9 diaphragm blades. Production controls do not establish the exact production prescription. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[Minolta lens catalog, PDF p. 10](https://allphotolenses.com/public/files/pdfs/271b36bce0b5b57b39eb8636ffc300b2.pdf#page=10) · [Minolta lens catalog, PDF p. 13](https://allphotolenses.com/public/files/pdfs/271b36bce0b5b57b39eb8636ffc300b2.pdf#page=13)

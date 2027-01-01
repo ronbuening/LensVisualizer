@@ -251,3 +251,11 @@ Coordinator follow-up, same day: L8 and L13 relabelled "S-NPH53 (Ohara equivalen
 Both rows sit on the printed 1.84666 / 23.9 (νd 23.886 vs 23.884); PBH53 is the dense flint of the 1981 period, while
 S-NPH53 is a later niobophosphate glass. R24/R25 stay at 9.9 mm (a 10.3 mm rim would pass but is within reading
 noise).
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+US 4432615 Example 2 Fig. 5, 36.2 mm infinity. Use Canon’s constant-speed 15-element, 72 mm filter model with five blades. The 14-element variable-speed lens is a separate design. Neither its travel nor its rim heights carry over.
+
+Record 5 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[Canon Camera Museum](https://global.canon/ja/c-museum/product/nfd245.html)
