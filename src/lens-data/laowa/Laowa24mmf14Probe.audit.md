@@ -128,3 +128,9 @@ CN 210573001 U, Example 1, Fig. 1. Venus specifies seven blades for the original
 Record 7 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
 
 [venuslens.net](https://www.venuslens.net/product/laowa-24mm-f-14-2x-macro-probe/) · [cined.com](https://www.cined.com/laowa-24mm-f-14-macro-probe-lens-now-on-kickstarter/)
+
+## 2027-01-01 — Production section and element profiles
+
+CN 210573001 U Example 1 Fig. 1, PDF p. 15. Original straight F14 Probe drawing matches the very small front negative, colored cluster ahead of two broad blocks, opposed relay bonds, separate larger positive and green rear compound, isolated focus lens and tall rear pair. Foc lies closer to the green compound than to the final pair as drawn. Schematic placement cannot calibrate the infinity to 1× focus stroke or supply a 2× gap.
+
+[Laowa specifications](https://www.venuslens.net/product/laowa-24mm-f-14-2x-macro-probe/) · [Laowa optical diagram](https://www.venuslens.net/wp-content/uploads/2018/08/opticaldiagram-3.jpg)

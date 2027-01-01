@@ -618,3 +618,11 @@ would change off-axis tracing, so the numerical model keeps the patent's D.
 DE 1096057 B sole infinity. Leitz explicitly shares this section between 200 and 280. It confirms broad positive and biconcave ahead of two smaller widely spaced singles and f/22 preset for 11 063. This shared drawing omits the stop, leaving the before/after L3 conflict unresolved.
 
 [pacificrimcamera.com, PDF p. 7](https://www.pacificrimcamera.com/rl/01191/01191.pdf#page=7)
+
+## 2027-01-01 — Production section and aperture review
+
+DE 1096057 B sole infinity. Lippisches Kamera Museum reports twenty leaves on the illustrated 1969 black 11063, four separate elements, E58, 3 m and f/4–22. Atelier Leica also lists twenty leaves, 3 m and E58 under the 4/200 heading, though its focal-length field mistakenly says 400 mm. Restrict that count to this documented version. A separate fifteen-leaf listing lacks a serial breakpoint. The diaphragm’s axial location remains disputed. Keep the stop before the third element as drawn in the patent.
+
+Use the documented twenty-leaf 1969 example. No serial breakpoint is assumed. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[lippisches-kameramuseum.de](https://lippisches-kameramuseum.de/Aktuelle_Kameras/Leitz_Telyt-V_1_4_200mm_Visoflex.htm) · [at-leica.com](https://at-leica.com/catalog/telyt200mm/) · [kamerastore.com](https://kamerastore.com/en-us/products/leica-200mm-f4-telyt-teloo-11063-leica-m?_pos=97&_sid=34122ea4f&_ss=r)

@@ -40,3 +40,11 @@ Patent: DE 1 228 820 B, sole claimed prescription
 - Printed pair 1.51895 / 57.3. L4 now takes the curve of the discontinued SCHOTT K4 (1.51895 / 57.40; Δnd 0.0000, Δνd +0.10), for which no coefficients were available in the earlier entries, in place of Hikari J-K3, which missed by −0.0007 in nd and +1.52 in νd. The trace keeps the printed nd; only the dispersion curve changes.
 - On axis at infinity, relative to the d focus, g moves from −0.152 to −0.178 mm, F from −0.134 to −0.148 mm and C from +0.098 to +0.104 mm.
 - The only drawing (PDF page 2) is the lens section. The patent has no aberration figure, so there is no colour check.
+
+## 2027-01-01 — Production section and aperture review
+
+DE 1228820 sole infinity. The Exakta 24/4 listed at 198 g, 52 mm filter and 7/7 uses seven blades according to both registers. The two entries could share data. Do not transfer observations from the 24/3.5 or later Macro-Ennalyt.
+
+Record 7 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[thelensdb.com](https://thelensdb.com/lenses/enna-munchen-lithagon-24mm-f4-1960) · [lens-database.com](https://lens-database.com/lens/107009-enna-munchen-lithagon-24mm-f4)

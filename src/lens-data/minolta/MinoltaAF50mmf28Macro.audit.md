@@ -170,3 +170,9 @@ JP S59-228220 A Embodiment 3 Fig. 3 infinity. Scotti 3410519, 1985–93, p. 2. T
 Record 7 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
 
 [massimoscottinelweb.com, PDF p. 2](https://www.massimoscottinelweb.com/Immagini%20ridotte%20per%20SITO%20web/Minolta%20schede%20in%20pdf%20-%20Obiettivi/50mm%20f.2.8%20Macro%20Minolta%20AF%20ed.1985-93%20-%20Matricola%20n.3410519.pdf#page=2)
+
+## 2027-01-01 — Production section and element profiles
+
+JP S59-228220 A Embodiment 3 Fig. 3 infinity. The Minolta AF archive cutaway shows the deeply recessed first positive, smaller biconvex, thick negative with broad bevel toward the iris, lower bonded pair with bowed seam, separate positive and rising terminal negative. This independently supports Scotti’s 3410519 outline. The near-touching rear elements indicate a retracted setting. Exact bevel widths and focus travel remain unmeasured.
+
+[Minolta AF section](https://minolta.eazypix.de/AF/50_2,8_macro_cross.jpg) · [massimoscottinelweb.com, PDF p. 2](https://www.massimoscottinelweb.com/Immagini%20ridotte%20per%20SITO%20web/Minolta%20schede%20in%20pdf%20-%20Obiettivi/50mm%20f.2.8%20Macro%20Minolta%20AF%20ed.1985-93%20-%20Matricola%20n.3410519.pdf#page=2)

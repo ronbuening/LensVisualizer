@@ -20,3 +20,9 @@ Both end menisci have flat shoulders facing inward. The middle cemented pair is 
 Flat lands, listed by surface with inner and outer radii in mm — 2 (10.7 to 12.8 mm), 11 (10.6 to 12.8 mm).
 
 The centered, wide-open infinity trace remained at f/4.080. The chief ray reached 100.00% of the format corner before and 100.00% after. The geometry validator passed. Radii, axial gaps, glass and stop position are unchanged.
+
+## 2027-01-01 — Production evidence and identification limits
+
+US 5621575 Embodiment 6 Fig. 11 infinity. The Taiwanese repairer separated and recemented a failed rear doublet on a GA645W. This supports the post-stop D2 bond independently of the manual. No complete cell section or measured flange.
+
+[lens-cla.blogspot.com](https://lens-cla.blogspot.com/2026/01/fujifilm-ga645w-professional-fixing.html) · [mobile01.com](https://www.mobile01.com/topicdetail.php?f=255&t=616935)

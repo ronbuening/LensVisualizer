@@ -7,3 +7,11 @@
 - Figure 4 supports continuous paired-height increases S2 81.5→82.0, S4 80.5→81.5, S6 79→80, S8 78→78.5, S13 35→37.5, S14 31.5→33.5 and S17 33→33.5 mm. No opaque land on cemented interfaces. S11 concave rear has a distinct end stroke: source q ≈0.84 at ~130 native edge-radius pixels, one-native-pixel band ±0.014 before ink ambiguity. Adopt S11 outer45→46, inferred depth6.25/cap39.074608/q = 0.84945. Other shallow concave faces remain continuously curved.
 - Surface/circle/nominal aperture/≥99% field checks pass. Dense S11 probe: 1×21 states/grid41/0.5°, 116,220 rays, reach32.5230 <39.074608−0.1172, zero clipped/margin/unlaunchable. Nine actual SVG states inspected, finite outlines/zero hidden trim. Current minimum element edge +0.726383 mm and maximum rim slope26.343618° remain as in the previous arrays. No source R/d/materials/stop convention/published21mm focus travel/controls/tolerances or β contradiction is changed.
 - Triad validation: all 27 source pairs/27 unchanged compatible curve selections and spectral channels; source prescription and control invariants verified. Shared dispersion/glass consistency tests 2 files/93 tests passed; AST 3 files/128 objects, zero duplicate keys/parse errors. Candidate copies only; no shared catalog, engine, source PDF or report changes.
+
+## 2027-01-01 — Production section and aperture review
+
+US 4732459 Example 4 Fig. 4 infinity. Nikon Lens Specifications identifies the 7100 g Ai-S 300/2 IF-ED by its 4 m minimum, f/16 limit and nine leaves. The nine-blade count agrees with NikonDB and 35mm.org. It does not locate ED boundaries or rim widths.
+
+Record 9 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[35mm.org](https://www.35mm.org/lens/nikon-300-mm-f-2-ed-if) · [nikondb.com](https://nikondb.com/lenses/v/1115/Nikkor-Ai-S-300mm-f2-IF-ED) · [johnmeister.com](https://johnmeister.com/TECH/NIKON/www.photosynthesis.co.nz/nikon/specs.html)

@@ -120,3 +120,11 @@ Remaining source/model limits, unchanged: p. 4 prints Z9 n = 6.71300 rather than
 JPS55124116A sole example Fig. 1 wide normal infinity. The 51A archive section resembles a longer zoom setting with isolated leading doublet and positive, stepped variator, low compensator and three distinct singlets behind the iris. Open d5 and short d13 cannot establish a specific station. Archive describes three soft elements but the patent spacing schedule controls. No attributable catalog plate verifies S7 or S11 clearance at 147.36 mm. Do not transfer the Dual SOFT prototype.
 
 [adaptall-2.com](<https://www.adaptall-2.com/lenses/51A.html>) · [adaptall-2.com](<https://www.adaptall-2.com/lenses/images/Adaptall-2/SP70-150F2dot8_51A_optics.jpg>) · [tamron.com](<https://www.tamron.com/jp/consumer/lenses/data/a2-lens/51a.htm>)
+
+## 2027-01-01 — Production section and aperture review
+
+JP S55-124116 A sole Fig. 1 wide normal infinity. Kamerastore and AllPhotoLenses agree on eight blades for the 14/10 model with 0.98 m close focus. Tamron specifies three soft settings and f/32. These establish the controls without settling the plate’s zoom position or relieving the five axial limits.
+
+Record 8 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[kamerastore.com](https://kamerastore.com/en-jp/products/tamron-70-150mm-f2-8-sp-soft-51a-tamron-adaptall) · [allphotolenses.com](https://allphotolenses.com/lenses/item/c_1106.html) · [tamron.com](https://www.tamron.com/jp/consumer/lenses/data/a2-lens/51a.htm)

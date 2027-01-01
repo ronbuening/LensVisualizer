@@ -13,3 +13,9 @@ US 4147410 Embodiment 1 Fig. 1 wide 24.513 mm infinity. MD III sample confirms s
 Record 6 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
 
 [minolta.su](https://minolta.su/minolta-md-24-50mm-f4-0-zoom/) · [photography-fyi.com, PDF p. 10](https://photography-fyi.com/resources/files/minolta-lens-system-guide#page=10)
+
+## 2027-01-01 — Production evidence and identification limits
+
+US 4147410 Embodiment 1 Fig. 1 wide 24.513 mm infinity. New MD register no. 22 identifies a 390 g two-component design with negative front and positive rear. It and Kamerastore record five leaves against Lens QA Works’ six. Eazypix p. 5 separates MD III 676-818 from the 1978 395 g Rokkor(-X) MD I version. Unresolved iris count and gap after I-3.
+
+[allphotolenses.com, PDF p. 5](https://allphotolenses.com/public/files/pdfs/bd1e9fc9e75364f560c0c08d0efc8355.pdf#page=5) · [shimpeio.yu-nagi.com](https://shimpeio.yu-nagi.com/CAMERA/Lens/NMD_data.htm) · [kamerastore.com](https://kamerastore.com/en-us/products/minolta-24-50mm-f4-md-zoom-minolta-md) · [minolta.su](https://minolta.su/minolta-md-24-50mm-f4-0-zoom/)

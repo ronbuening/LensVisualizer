@@ -311,3 +311,9 @@ All twelve media retain the seven printed d-line nd/νd pairs. Their rounded coo
   the embodiments' design: "光圈可以做到F1.8" (the aperture reaches F1.8). Example 1 (¶¶0090–0098, PDF pp. 12–13)
   prints no example-specific f-number; this is the only one the source states. The stop's `nominalFNumber` 1.8
   matches it.
+
+## 2027-01-01 — Production evidence and identification limits
+
+CN 209606699 U Example 1 Fig. 1. LensTip measures 55 and 28 mm visible front and rear diameters against 56 and 32 mm modeled, with 14 leaves to f/16. Both ends reportedly stay fixed, in tension with the patent’s moving rear group. The review does not identify the moving internal cell, so retain the infinity-only model.
+
+[lenstip.com](https://www.lenstip.com/560.3-Lens_review-Viltrox_PFU_RBMH_20_mm_f_1.8_ASPH_Build_quality.html)

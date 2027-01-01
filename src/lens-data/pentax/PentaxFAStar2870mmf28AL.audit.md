@@ -225,3 +225,9 @@ US 5568323 Example 3 Figs. 9–10 infinity (disputed). Both registers give eight
 Record 8 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
 
 [kmp.pentaxians.eu](https://kmp.pentaxians.eu/lenses/short/fa28-70f2-8/) · [Canon PowerShot brochure](https://www.pentaxforums.com/lensreviews/smc-pentax-fa-star-28-70mm-f2.8-macro-power-zoom-lens.html)
+
+## 2027-01-01 — Production evidence and identification limits
+
+US 5568323 Example 3 Figs. 9–10 infinity (disputed). Akagi photographs the actual 28–70 nameplate but explicitly questions the engraved diagram. Its stylized equal-height stacks and expanding image cone do not identify the zoom setting, hybrid boundary or exact spacing. Keep the example attribution open.
+
+[photoandculture-tokyo.com](https://photoandculture-tokyo.com/contents.php?i=719) · [photoandculture-tokyo.com](https://photoandculture-tokyo.com/dat/contents/719/cb62c6b1eab29e7.jpg)

@@ -73,3 +73,9 @@ so there is no aberration plot to compare.
 US 2084309 sole infinity. Secondary drawing labeled 1937 Jena has a doublet before the diaphragm, a flatter cemented face after it and tall last lens across a curved air gap. The second cell omits the patent internal seam in front of the deep stop-facing cup. This secondary 6/4 layout cannot validate the patent 7/4 or first joint.
 
 [ussrphoto.com, PDF p. 28](https://ussrphoto.com/Wiki/Content/files/1681/contax%20way%20C.pdf#page=28) · [pacificrimcamera.com](https://www.pacificrimcamera.com/pp/zicontax35f28.htm)
+
+## 2027-01-01 — Production evidence and identification limits
+
+US 2084309 sole infinity. The reproduced 1937 Jena section shows a tall, hollow front lens and oversized rear member like the patent. The deeply curved last bond and nearly straight internal line in front of the diaphragm diverge from the modeled section. The caption also excludes IIa and IIIa fit. Do not move a refracting surface from this secondary rendering.
+
+[ussrphoto.com, PDF p. 28](https://ussrphoto.com/Wiki/Content/files/1681/contax%20way%20C.pdf#page=28)

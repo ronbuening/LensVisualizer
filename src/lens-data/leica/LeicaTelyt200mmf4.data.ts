@@ -59,7 +59,6 @@ const LENS_DATA = {
     fNumber: { marketing: 4, design: 4.0 },
   },
 
-  // lensMounts omitted: the Visoflex mount (M39 thread at 91.3 mm register) has no taxonomy id.
   source: {
     patentNumber: "DE 1 096 057 B",
     example: { label: "Sole example", id: null },
@@ -154,7 +153,7 @@ const LENS_DATA = {
   gaps: { "8": { label: "BF", values: [[103.5982, 119.2969]] } },
 
   /* ── Aperture configuration ── */
-  aperture: { nominalFNumber: 4, fStops: [4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { blades: 20, nominalFNumber: 4, fStops: [4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
   groups: [
     { text: "FRONT MEMBER", fromSurface: "1", toSurface: "4" },

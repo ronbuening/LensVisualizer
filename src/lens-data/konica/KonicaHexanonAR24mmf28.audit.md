@@ -28,3 +28,11 @@ JP S55-87117 A Example 1 Fig. 1 infinity. Konica TC-X multilingual instructions,
 Update the stop-down limit from f/16 to f/22. The design opening, surface geometry and traced wide-open aperture are unchanged.
 
 [cameramanuals.org, PDF p. 46](https://cameramanuals.org/konica/konica_tc-x-lang.pdf#page=46) · [tinglilin.com](https://tinglilin.com/konicahexanon/wide-angle/hexanon-ar-24mm-f2-8/)
+
+## 2027-01-01 — Production section and aperture review
+
+JP S55-87117 A Example 1 Fig. 1 infinity. The Japanese specimen report distinguishes the 36 mm, 205 g f/22 revision from the 54 mm, 280 g original and specifically reports six blades when viewed from the rear. AllPhotoLenses separately lists six for version 2. These exterior views cannot measure the L4 recess.
+
+Record 6 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[allphotolenses.com](http://allphotolenses.com/lenses/item/c_3266.html#prettyPhoto) · [allphotolenses.com](https://allphotolenses.com/lenses/item/c_4307.html)

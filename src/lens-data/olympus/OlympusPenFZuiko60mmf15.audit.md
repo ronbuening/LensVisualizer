@@ -114,3 +114,11 @@ Movement: unit focus. Gap index 0 is infinity, with BF 30.0887 mm, and the last 
 After the edits, the surface validator reports no errors and the image-circle check finds no undersized surface. Corner coverage is 100%, and the clearance trace shows no clipped axial or blocked chief ray (ω 14.20° at infinity, 12.89° at 0.8 m). The engine is unchanged: EFL 60.003 mm, FOPEN 1.500, stop radius 10.92 mm, half-field 21.31°. Wide-open infinity transmission is also unchanged, at 100 / 88.5 / 71.9 / 52.1% at 0 / 4.7 / 9.5 / 14.2°.
 
 Open: the patent prints no stop position, clear apertures or glass names, and the table gives only n and ν for each of the seven glasses on page 1, so the catalog equivalents stay unconfirmed.
+
+## 2027-01-01 — Production section and aperture review
+
+JP S38-9224 B sole Fig. 1 infinity. AllPhotoLenses identifies the 270 g 60 mm Pen lens with a 49 mm thread and eight blades to f/16. Lens Database also reports eight leaves. The Japanese repair record describes a stuck-open iris, without a drawing of the bonded groups. The two catalogues may share a source.
+
+Record 8 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[allphotolenses.com](https://allphotolenses.com/lenses/item/c_1869.html) · [lens-database.com](https://lens-database.com/lens/163255-olympus-gzuiko-auto-t-60mm-f15) · [japanlensassociation.com](https://japanlensassociation.com/olympus-g-zuiko-aout-t-60mm-f1-5-repair-record/)

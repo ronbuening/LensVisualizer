@@ -43,3 +43,11 @@ All fifteen source n/ν pairs are exact and preserved. The table does not state 
 US4452513 Example 3 Fig. 15 wide. MIR credits its retouched imagery to Nikon launch material and reproduces the product sheet cover. The Ai-S lens cut shows the high G1 and reduced short variator between similar gaps, isolated G3, then three elements and distant small rear pair. Seams of the variator and compensator and exact station cannot be read.
 
 [mir.com.my](https://www.mir.com.my/rb/photography/companies/nikon/nikkoresources/zoomsMF/200400mm.htm) · [mir.com.my](https://www.mir.com.my/rb/photography/companies/nikon/nikkoresources/zoomsMF/200400mmoptic.jpg) · [mir.com.my](https://www.mir.com.my/rb/photography/companies/nikon/nikkoresources/zoomsMF/200400mmleaflet.jpg)
+
+## 2027-01-01 — Production section and aperture review
+
+US 4452513 Example 3 Fig. 15 wide. NikonDB gives nine blades for the 3650 g, 122 mm Ai-S ED. The 35mm.org record agrees on nine and identifies the manual 15/10 system with 4 m minimum. It gives no dimensional basis for altering the front blank.
+
+Record 9 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[nikondb.com](https://nikondb.com/lenses/v/1183/Nikkor-Ai-S-200-400mm-f4-ED) · [35mm.org](https://www.35mm.org/lens/nikon-200-400-mm-f-4-ed)

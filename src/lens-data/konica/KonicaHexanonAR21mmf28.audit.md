@@ -27,3 +27,11 @@ and the patent supports no anomalous-dispersion tag. No focus or zoom movement i
 JP S55-17129 A Example 1 Fig. 1 infinity. Konica Hexanon Project identifies the 215 g, 39 mm AE 21/2.8. Broad L1, three progressively lower nested menisci, thick central lens, rear cemented pair and two separated shells align. Small V-shaped groove in L5 and chamfered shoulders in the archive do not establish clear radii. Keep patent L5 intact. Secondary production plate only. An attributed factory section is still needed.
 
 [tinglilin.com](https://tinglilin.com/konicahexanon/wide-angle/hexanon-ar-21mm-f2-8/) · [tinglilin.com](https://tinglilin.com/wp-content/uploads/2011/10/Diagram02.png)
+
+## 2027-01-01 — Production section and aperture review
+
+JP S55-17129 A Example 1 Fig. 1 infinity. Kamerastore and PROCAM each specify six blades for the Hexanon AR 21 mm f/2.8. The 62 × 40 mm external dimensions reported by Kamerastore do not identify the edges of individual elements.
+
+Record 6 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[kamerastore.com](https://kamerastore.com/en-ca/products/konica-21mm-f2-8-hexanon-ar-konica-ar) · [procam.com](https://procam.com/products/used-konica-hexanon-ar-21mm-f-2-8-vintage-lens)

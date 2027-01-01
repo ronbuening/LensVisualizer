@@ -27,3 +27,11 @@ The assignee is the canonical **Nippon Kogaku K.K.**, already connected to the N
 - The previous label's row, H-ZF1 (CDGM), missed by Δnd −0.00062, Δνd +0.04. PgF changes from 0.5922 to 0.5887.
 - Axial colour at infinity does not move: C, F and g foci stay within 0.001 mm, because L1 is a weak element.
 - Figure 4(B) (PDF p. 4, Example 2) draws one spherical-aberration curve and the sine condition, so the patent gives no colour check for this example; the g curve in Figure 2(B) belongs to Example 1. The production supplier stays open.
+
+## 2027-01-01 — Production section and aperture review
+
+US 3635546 Example 2 Fig. 3 infinity. Kamerastore and Nikon Lens Specifications agree on seven blades for the K pre-AI 28 mm f/2.8. The latter gives 7/7, 240 g and a 44.5 mm length. The 35mm.org AI register agrees on seven blades. Do not substitute the later Ai-S CRC section.
+
+Record 7 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[kamerastore.com](https://kamerastore.com/en-us/products/nikon-28mm-f2-8-nikkor-pre-ai-nikon-f?variant=46486948675917) · [johnmeister.com](https://johnmeister.com/TECH/NIKON/www.photosynthesis.co.nz/nikon/specs.html) · [35mm.org](https://www.35mm.org/lens/nikon-nikkor-28mm-f-2-8-ai)
