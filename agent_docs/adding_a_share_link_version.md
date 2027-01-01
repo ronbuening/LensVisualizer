@@ -22,7 +22,7 @@ long as the `lens` parameter, the version before the dot and every `CODECS` entr
 
 ## When to add a version
 
-Each version stays on the site for good, with its decoder and about 15 KB of dictionary and glass list. Add one for a
+Each version stays on the site for good, with its decoder and about 22 KB of dictionary and glass list. Add one for a
 clear gain (links at least a fifth shorter on held-out catalog lenses, say) or for content version 1 cannot carry. A new
 glass, field or catalog lens needs no version: the codec takes any JSON text and only spends more characters on what it
 has not seen.

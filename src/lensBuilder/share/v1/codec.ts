@@ -31,7 +31,7 @@ function squash(x: number): number {
 const STRETCH = new Int16Array(4096).fill(2047);
 for (let x = -2047, next = 0; x <= 2047; x++) for (const end = squash(x); next <= end; next++) STRETCH[next] = x;
 
-const TABLE_BITS = 18;
+const TABLE_BITS = 19;
 const CONTEXTS = 10;
 const MIXERS = 3;
 /** Weight sets per mixer. */

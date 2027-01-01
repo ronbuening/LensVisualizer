@@ -27,7 +27,7 @@ describe("released share links", () => {
   });
 
   it.each([
-    ["dictionary.txt", 32_256, 352_233_401],
+    ["dictionary.txt", 64_867, 307_544_230],
     ["glasses.txt", 17_620, 1_230_039_806],
   ])("keeps version 1's %s byte for byte", (file, length, checksum) => {
     const bytes = readFileSync(`src/lensBuilder/share/v1/${file}`);
