@@ -1,1 +1,1 @@
-Corrected lens profiles, aperture controls and off-axis ray tracing across the catalog
+Corrected lens profiles, rim heights and aperture controls across the catalog
