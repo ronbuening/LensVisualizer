@@ -243,6 +243,11 @@ const LENS_DATA = {
       "sd": 16.5
     }
   ],
+  "sensorStack": {
+    "source": "none",
+    "comparisonAir": true,
+    "note": "This projection lens has no sensor glass. The model gives 31.898 mm of air after surface 62 at infinity focus.",
+  },
   "focus": {
     "closeFocusM": 1000000.0,
     "description": "Projection lens modeled at the patent's infinity conjugate only, with no focusing movement modeled. Schneider publishes no minimum projection distance; the projectionist sets the throw with the lens's FOCUS screw."

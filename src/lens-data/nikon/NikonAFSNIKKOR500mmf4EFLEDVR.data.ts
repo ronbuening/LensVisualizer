@@ -332,6 +332,10 @@ const LENS_DATA = {
     // Rear air normalized after omitting patent protective filter glass FLG (surfaces 1–2).
     { label: "31", R: -136.0401, d: 87.868557, sd: 18.0 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 87.869 mm air gap after surface 31 ends within 0.001 mm of paraxial focus.",
+  },
 
   /* ── Focus configuration ── */
   focus: {

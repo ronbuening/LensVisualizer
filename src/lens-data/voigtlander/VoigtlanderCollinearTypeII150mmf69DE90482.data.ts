@@ -155,6 +155,11 @@ const LENS_DATA = {
     { label: "7", R: -16.7, d: 2, sd: 14, medium: 6 },
     { label: "8", R: -49.4, d: 139.199, sd: 14 }, // computed paraxial back focus
   ],
+  sensorStack: {
+    source: "none",
+    note: "This historical prescription specifies no digital camera or sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 1e15,

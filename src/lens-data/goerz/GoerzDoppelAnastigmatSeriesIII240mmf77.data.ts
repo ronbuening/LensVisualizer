@@ -165,6 +165,11 @@ const LENS_DATA = {
     { label: "7", R: 54.324, d: 7.334, sd: 18, medium: 6 }, // R7
     { label: "8", R: -45.835, d: 223.265, sd: 18 }, // R8; computed paraxial back focus (printed FD 223.275)
   ],
+  sensorStack: {
+    source: "none",
+    note: "The large-format prescription ends at the image plane without a digital back or cover glass.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 1e15,

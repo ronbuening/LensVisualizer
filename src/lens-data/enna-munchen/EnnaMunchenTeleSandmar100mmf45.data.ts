@@ -151,6 +151,11 @@ const LENS_DATA = {
       "sd": 9
     }
   ],
+  "sensorStack": {
+    "source": "none",
+    "note": "The source describes a film system with no sensor glass at the image plane.",
+    "comparisonAir": true,
+  },
   "focus": {
     "closeFocusM": 1e15,
     "description": "Infinity focus only; the production lens couples to the Argus C3 rangefinder."

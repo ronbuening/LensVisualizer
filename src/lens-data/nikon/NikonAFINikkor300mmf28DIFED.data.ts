@@ -233,6 +233,10 @@ const LENS_DATA = {
     // Stop position is inferred from Fig. 1; the patent does not publish a numeric axial station or diameter.
     { label: "STO", R: "flat", d: 99.42930976284507 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 99.429 mm air gap after surface STO ends within 0.001 mm of paraxial focus.",
+  },
 
   // Patent R=2500 mm is measured object-plane to the source-defined image/reference plane.
   focus: {

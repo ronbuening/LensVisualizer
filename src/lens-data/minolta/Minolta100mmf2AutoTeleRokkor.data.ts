@@ -157,6 +157,11 @@ const LENS_DATA = {
     // Computed infinity paraxial BFD; no image-plane spacing is published after r11.
     { label: "11", R: -57.218, d: 37.7959835413548, sd: 16.1 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 1.2192,

@@ -204,6 +204,11 @@ const LENS_DATA = {
       "sd": 14.5
     }
   ],
+  "sensorStack": {
+    "source": "none",
+    "note": "The source describes a film system with no sensor glass at the image plane.",
+    "comparisonAir": true,
+  },
   "focus": {
     "closeFocusM": 1000000000000000.0,
     "description": "Infinity focus only; the patent gives no close-focus spacings or focus travel."

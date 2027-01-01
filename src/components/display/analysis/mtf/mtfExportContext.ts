@@ -13,7 +13,14 @@ import { displayList } from "../../../../i18n/lists.js";
 import { ENGLISH_WORDS, msg } from "../../../../i18n/viewerMsg.js";
 import type { MtfPreferences } from "../../../../utils/state/mtfPreferences.js";
 import { mtfErrorText, mtfLimitationText, mtfNoteText, mtfNotesText } from "./mtfNoteText.js";
-import { mtfShiftLabel, mtfSweepCaption, mtfSweepLabel, type MtfSweepPolicy } from "./mtfPresentation.js";
+import {
+  mtfTiltLabel,
+  mtfTargetLabel,
+  mtfShiftLabel,
+  mtfSweepCaption,
+  mtfSweepLabel,
+  type MtfSweepPolicy,
+} from "./mtfPresentation.js";
 import type { SensorStackSimulation } from "../../../../types/sensorStack.js";
 import { SITE_NAME } from "../../../../utils/catalog/lensMetadata.js";
 import { literatureCitation } from "../../../../utils/catalog/lensPatentMetadata.js";
@@ -116,6 +123,27 @@ export function buildMtfExportContext(input: MtfExportInput): MtfExportContext {
   const { comparisonAperture, designFNumber, marketedFNumber } = facts;
   const marketedLabel = facts.marketedWholeRange ? "catalog marketed" : "marketed wide-open";
   const sweepCaption = input.sweep && mtfSweepCaption(input.sweep, ENGLISH_WORDS);
+  const tiltContext = (scan?: MtfResult | null, prefix = ""): Record<string, string> => {
+    if (!scan?.support.tilt || !scan.tiltedScan) return {};
+    const { target, axisHeightMm } = scan.tiltedScan;
+    const { mode, tiltDeg, pivotOffsetMm } = scan.support.tilt;
+    const geometry = {
+      lens_tilt_deg: tiltDeg,
+      pivot_offset_from_sensor_mm: pivotOffsetMm,
+      axis_height_mm: axisHeightMm,
+      target_mode: mode,
+      target_geometry: target.kind,
+      ...(target.kind === "plane"
+        ? {
+            target_angle_deg: target.angleDeg,
+            target_perpendicular_distance_from_original_sensor_center_mm: target.distanceMm,
+            target_normal_y: target.normalY,
+            target_normal_z: target.normalZ,
+          }
+        : {}),
+    };
+    return Object.fromEntries(Object.entries(geometry).map(([key, value]) => [prefix + key, String(value)]));
+  };
   const conjugate = result.support.conjugate;
   const finiteOnly = isFiniteOnlyFocus(lens);
   const stationDistance = conjugate
@@ -140,6 +168,23 @@ export function buildMtfExportContext(input: MtfExportInput): MtfExportContext {
     lens_name: lens.source.name,
     lens_key: lens.source.key,
     source: facts.source.join("; ") || "not recorded",
+    ...tiltContext(result),
+    ...tiltContext(comparison, "comparison_"),
+    ...(result.support.shiftedSensor
+      ? {
+          lens_shift_mm: String(result.support.shiftedSensor.shiftMm),
+          sensor_half_height_mm: String(result.support.shiftedSensor.halfHeightMm),
+        }
+      : {}),
+    ...(result.support.fieldMap
+      ? {
+          lens_shift_mm: String(result.support.fieldMap.shiftMm),
+          frame_mm: `${result.support.fieldMap.widthMm} x ${result.support.fieldMap.heightMm}`,
+          ...(result.support.fieldMap.shiftMm
+            ? { shift_along: result.support.fieldMap.shiftSide === "long" ? "long side" : "short side" }
+            : {}),
+        }
+      : {}),
     ...(lens.sensorStackSimulation ? { sensor_glass: simulatedGlass(lens.sensorStackSimulation) } : {}),
     station: `${input.focalLengthMm} mm; ${stationDistance}; zoom ${input.zoomT}; focus ${input.focusT}`,
     aperture: [
@@ -190,7 +235,11 @@ export function buildMtfExportContext(input: MtfExportInput): MtfExportContext {
         : preferences.view === "aperture"
           ? "aperture"
           : preferences.view === "field"
-            ? "image height"
+            ? result.support.fieldMap
+              ? "field map"
+              : result.support.shiftedSensor
+                ? "sensor height"
+                : "image height"
             : "spatial frequency",
     ...(preferences.view === "aperture"
       ? {
@@ -292,14 +341,18 @@ function captionStation(input: MtfExportInput, facts: ReturnType<typeof exportFa
       ]),
     }),
     `${input.focalLengthMm.toFixed(1)} mm`,
-    conjugate
-      ? msg(conjugate.distanceReference === "image-plane" ? "mtfImage.fromImagePlane" : "mtfImage.fromFirstSurface", {
-          distance: conjugate.objectDistanceMm.toFixed(1),
-        })
-      : msg(!isFiniteOnlyFocus(input.lens) && input.focusT === 0 ? "mtfImage.infinity" : "mtfImage.noDistance"),
-    ...(input.result.geometry
-      ? [msg("mtfImage.referenceHeight", { height: input.result.geometry.referenceHeightMm.toFixed(2) })]
-      : []),
+    input.result.support.tilt && input.result.tiltedScan
+      ? [mtfTiltLabel(input.result.support.tilt), mtfTargetLabel(input.result.tiltedScan.target)].join(" · ")
+      : conjugate
+        ? msg(conjugate.distanceReference === "image-plane" ? "mtfImage.fromImagePlane" : "mtfImage.fromFirstSurface", {
+            distance: conjugate.objectDistanceMm.toFixed(1),
+          })
+        : msg(!isFiniteOnlyFocus(input.lens) && input.focusT === 0 ? "mtfImage.infinity" : "mtfImage.noDistance"),
+    ...(input.result.support.shiftedSensor
+      ? [msg("mtf.centerline", { shift: String(input.result.support.shiftedSensor.shiftMm) })]
+      : input.result.geometry
+        ? [msg("mtfImage.referenceHeight", { height: input.result.geometry.referenceHeightMm.toFixed(2) })]
+        : []),
   ];
 }
 

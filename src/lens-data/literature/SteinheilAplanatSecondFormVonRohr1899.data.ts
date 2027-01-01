@@ -113,6 +113,11 @@ const LENS_DATA = {
     { label: "5", R: -11, d: 1.05, sd: 6.85, medium: 4 },
     { label: "6", R: -26.3, d: 87.125, sd: 6.85 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This historical prescription specifies no digital camera or sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 1e15,

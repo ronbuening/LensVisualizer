@@ -80,6 +80,8 @@ export interface SensorStackLayer {
   /** d-line index and Abbe number. */
   nd: number;
   vd: number;
+  /** Relative partial dispersion deviation from the engine's d-line normal line. */
+  dPgF?: number;
   /** Catalog glass whose dispersion the trace uses; left out, dispersion is estimated from the Abbe number. */
   glass?: string;
   /** Physical air after the layer in mm; the last layer's reaches the image. */
@@ -133,6 +135,8 @@ export interface SensorStackPolicyData {
   plates?: number;
   /** What the classification rests on, where the plates' own evidence does not already say. */
   note?: string;
+  /** Verified air to a non-digital image plane. Allows only an explicit optical comparison. */
+  comparisonAir?: true;
   /** Mount a camera simulation starts from on a multi-mount lens. */
   defaultMount?: LensMountId;
   /** Lens-wide default profile. `null` turns automatic defaults off; left out, the mount's default applies. */
@@ -161,6 +165,8 @@ export interface SensorStackSimulation {
   glassMm: number;
   /** Air ahead of the first layer at the first zoom station and focus row, in mm. */
   frontGapMm: number;
+  /** Last surface spacing before glass substitution, for checking source corrections. */
+  sourceLastGapMm?: number;
   /** How far the stack moves the paraxial image from the image plane, positive away from the lens, in mm. */
   focusShiftMm: number;
   /** How far the image plane moved from its source position, positive away from the lens, in mm. */

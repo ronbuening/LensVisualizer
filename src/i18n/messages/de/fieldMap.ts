@@ -2,6 +2,11 @@ import type { TranslationOf } from "../../types.js";
 import type { fieldMap as source } from "../en/fieldMap.js";
 
 export const fieldMap = {
+  "fieldMap.photo": "Foto",
+  "fieldMap.sensor": "Sensor",
+  "fieldMap.orientation": "Kartenausrichtung",
+  "fieldMap.photoNote": "Das aufrechte Foto kehrt das auf den Sensor projizierte Bild um.",
+  "fieldMap.mapHelp": "Interpolierte radiale MTF. Schraffur kennzeichnet Bereiche ohne nutzbare Messpunkte.",
   "fieldMap.title": "Feldkarte",
   "fieldMap.help":
     "Jede Größe entspricht der Kurve ihres eigenen Reiters, um die optische Achse gedreht und auf das Bildformat beschnitten. Ringe markieren runde Werte der ersten Größe; die Farbe zeigt die zweite, als stufenlosen Verlauf oder in Bändern zwischen runden Werten. „Feinheit“ bestimmt den Abstand der Ringe und Bänder, „Palette“ und „Skala“ die Farben und wie viel davon der Wertebereich dieses Objektivs ausschöpft. In schraffierten Flächen liegen keine Werte vor.",

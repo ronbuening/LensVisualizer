@@ -175,6 +175,11 @@ const LENS_DATA = {
     /* ── Body-mounted rear shutter/aperture stop ── */
     { label: "STO", R: "flat", d: 20.53 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: {

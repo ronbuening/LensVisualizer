@@ -122,6 +122,10 @@ const LENS_DATA = {
     // Patent examples omit a physical stop; position inferred from the patent text's "just posterior to L3" allowance.
     { label: "STO", R: "flat", d: 39.07402 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 39.074 mm air gap after surface STO ends within 0.001 mm of paraxial focus.",
+  },
 
   /* ── Focus configuration ── */
   /* (moved from var) ── Variable air spacings ── */

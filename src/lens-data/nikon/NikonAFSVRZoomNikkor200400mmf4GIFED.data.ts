@@ -454,6 +454,10 @@ const LENS_DATA = {
     ],
     apertureModel: "fixed-iris",
   },
+  sensorStack: {
+    source: "air",
+    note: "The lens filter stays in the optical path. The table lists no separate sensor glass. The final air gap ends within 0.002 mm of paraxial focus across the modeled zoom stations.",
+  },
 
   focus: {
     closeFocusM: 2,

@@ -146,6 +146,11 @@ const LENS_DATA = {
     // paraxial BFD; the back focus is re-solved to that paraxial focus.
     { label: "8", R: -12.6, d: 34.854758, sd: 5.7 }, // printed s′ 101 (35.35 at scale); re-solved for paraxial focus
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* (moved from var) ── Focus ── */
   focus: {

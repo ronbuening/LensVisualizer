@@ -267,6 +267,10 @@ const LENS_DATA = {
       },
     }, // L9 rear → image (asph)
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 14.231 mm air gap after surface 17A ends within 0.001 mm of paraxial focus.",
+  },
 
   /* ── Focus configuration ── */
   focus: { closeFocusM: 0.2, description: "Inner focus — G2 (L6–L8) translates toward object. Stepping motor drive." },

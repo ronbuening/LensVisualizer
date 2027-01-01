@@ -201,6 +201,11 @@ const LENS_DATA = {
     { label: "12", R: -14.4668, d: 5.493, sd: 12.2, medium: 8 }, // R5
     { label: "13", R: -34.3072, sd: 16.3 }, // R5′; d = patent s′∞ × 40
   ],
+  sensorStack: {
+    source: "none",
+    note: "This historical prescription specifies no digital camera or sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: {

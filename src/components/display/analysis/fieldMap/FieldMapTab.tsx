@@ -35,6 +35,7 @@ import type { AnalysisDrawerInputs } from "../../../layout/lensDiagram/analysisT
 import { AnalysisEmptyState } from "../analysisUi.js";
 import { formatCompactTick, formatTickAtSpacing } from "../charts/chartMath.js";
 import MtfDataWarning from "../mtf/MtfDataWarning.js";
+import FieldMapOrientation, { mapAxis } from "./FieldMapOrientation.js";
 import FieldMapSvg, { type FieldMapProbe } from "./FieldMapSvg.js";
 import { fieldMapRamp, rampColor, rampPosition } from "./fieldMapColor.js";
 import {
@@ -90,6 +91,7 @@ function frameCaption(frame: FieldMapFrame): string {
 export default function FieldMapTab({ L, t, preparedState, analysisContext, inputs }: FieldMapTabProps) {
   const [view, updateView] = useFieldMapView();
   const { lines: linesId, fill: fillId, layout, mtfFrequency, detail, shading, palette, scale } = view;
+  const [photo, setPhoto] = useState(true);
   const [probe, setProbe] = useState<FieldMapProbe | null>(null);
 
   const cylindrical = L.imageSurface?.kind === "cylindrical";
@@ -102,7 +104,7 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
     cylindrical ? [null, null] : [linesId, fillId],
     mtfFrequency,
   );
-  const frame = fieldMapFrame(L.source.catalog.imageFormat, shiftAxis ?? undefined);
+  const frame = fieldMapFrame(L.source.catalog.imageFormat, shiftAxis ? mapAxis(shiftAxis, photo) : undefined);
   // One measure chosen for both lines and colour is one layer for the notes and the readout.
   const layers = [lines, fill].filter(
     (layer, i, all): layer is FieldMapLayer =>
@@ -274,6 +276,16 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
                 </select>
               </label>
             ) : null}
+            {shiftAxis && (
+              <FieldMapOrientation
+                t={t}
+                photo={photo}
+                onChange={(value) => {
+                  setPhoto(value);
+                  setProbe(null);
+                }}
+              />
+            )}
             {usesMtf ? (
               <label style={labelStyle}>
                 <span>{msg("fieldMap.mtfAt")}</span>
@@ -298,8 +310,9 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
             </div>
           </div>
 
+          {/* An MTF profile arrives from the axis outward. Its temporary hatching can look like a coverage limit. */}
           {layers.map((layer) =>
-            layer.note || (layer.pending && !layer.profile) ? (
+            layer.note || (layer.pending && (!layer.profile || layer.metric.family === "mtf")) ? (
               <p key={layer.metric.id} style={{ color: t.muted, fontSize: 10.5, margin: "0 0 6px" }}>
                 {msg("fieldMap.note", { measure: layer.label, note: layer.note ?? msg("charts.calculating") })}
               </p>
@@ -330,7 +343,10 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
               </MtfDataWarning>
               <p style={{ color: t.muted, fontSize: 10, margin: "6px 0 0" }}>
                 {shiftAxis
-                  ? msg("fieldMap.frameShift", { frame: frameCaption(frame), shift: msg("fieldMap.shift") })
+                  ? msg("fieldMap.frameShift", {
+                      frame: frameCaption(frame),
+                      shift: msg(photo ? "fieldMap.photoNote" : "fieldMap.shift"),
+                    })
                   : frameCaption(frame)}
               </p>
             </>
@@ -354,7 +370,7 @@ function contoursLabel(measure: string, step: string | null, fine: string | null
 }
 
 /** Colour scale and contour key for the layers on screen. */
-function FieldMapLegend({
+export function FieldMapLegend({
   lines,
   fill,
   view: { detail, shading, palette, scale },
@@ -417,7 +433,7 @@ function FieldMapLegend({
 }
 
 /** Values of every layer at the probed radius, with the way to release a pinned reading. */
-function FieldMapReadout({
+export function FieldMapReadout({
   layers,
   probe,
   onClear,

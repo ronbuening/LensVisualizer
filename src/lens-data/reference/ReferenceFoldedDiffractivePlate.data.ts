@@ -100,6 +100,10 @@ const LENS_DATA = {
     },
     { label: "FOLDB", R: "flat", d: 0, sd: 20, interaction: { type: "refract", normal: { z: 1, y: 1 } } },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This reference tests image formation in a folded optical path. It specifies no camera stack.",
+  },
 
   focus: { closeFocusM: 10 },
 

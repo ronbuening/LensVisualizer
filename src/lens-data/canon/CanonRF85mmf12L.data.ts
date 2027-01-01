@@ -356,7 +356,10 @@ const LENS_DATA = {
     maxFNumber: 16, // production minimum aperture f/16
   },
 
-  sensorStack: { source: "air", note: "The source table lists no cover glass or filter behind the last lens surface." },
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source expresses back focus as an air-equivalent distance. The model has no separate sensor plate.",
+  },
 
   /* ── Group and doublet annotations ── */
   groups: [

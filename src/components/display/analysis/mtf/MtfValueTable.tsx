@@ -91,7 +91,7 @@ export default function MtfValueTable({
         <caption style={{ textAlign: "left", color: t.muted, paddingBottom: 4 }}>
           {captionSentences(
             [
-              msg("mtf.table.byField", { values }),
+              msg(result.support.shiftedSensor ? "mtf.table.bySensor" : "mtf.table.byField", { values }),
               showLimit && MTF_DIFFRACTION_LIMIT_LABEL,
               pixelPitchUm !== null && mtfNyquistLabel(pixelPitchUm),
             ],
@@ -105,8 +105,13 @@ export default function MtfValueTable({
                 {msg("mtf.table.aperturePlane")}
               </th>
             ) : null}
+            {result.support.shiftedSensor && (
+              <th style={cell} scope="col">
+                {msg("mtf.axis.sensor")}
+              </th>
+            )}
             <th style={cell} scope="col">
-              {msg("mtf.table.height")}
+              {msg(result.support.shiftedSensor || result.support.fieldMap ? "mtf.radius" : "mtf.table.height")}
             </th>
             {columns.map((f) => (
               <th key={f} style={cell} scope="col">
@@ -171,6 +176,11 @@ export default function MtfValueTable({
                       {label}
                     </th>
                   ) : null}
+                  {source.support.shiftedSensor && (
+                    <th style={cell} scope="row">
+                      {field.sensorHeightMm?.toFixed(2) ?? "—"}
+                    </th>
+                  )}
                   <th style={cell} scope="row">
                     {height !== null ? height.toFixed(2) : "—"}
                   </th>
@@ -206,7 +216,7 @@ export default function MtfValueTable({
                     : null}
                   <td style={cell}>{shown ? field.validRays : ""}</td>
                   <td style={{ ...cell, textAlign: "left", color: t.muted }}>
-                    {advanced
+                    {advanced || field.partialConvergence
                       ? mtfFieldStatusLabel(field)
                       : field.reason === "outside-modeled-field"
                         ? msg("mtf.status.outsideModel")

@@ -185,6 +185,11 @@ const LENS_DATA = {
       "toSurface": "7"
     }
   ],
+  "sensorStack": {
+    "source": "none",
+    "note": "This fixed lens forms its image on film. The prescription has no sensor stack.",
+    "comparisonAir": true,
+  },
   "focus": {
     "closeFocusM": 1000000000000000,
     "description": "Infinity focus only; the patent prints one set of spacings and describes no focusing movement, so the focus control does not move the lens."

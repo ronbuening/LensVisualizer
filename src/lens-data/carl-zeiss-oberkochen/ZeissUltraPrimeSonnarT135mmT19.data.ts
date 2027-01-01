@@ -224,6 +224,10 @@ const LENS_DATA = {
     { label: "19", R: 109.02, d: 3.9, sd: 18.2, medium: 8 }, // L8 front
     { label: "20", R: 2511.9, d: 33.2175, sd: 18.2 }, // L8 rear → image; model paraxial BFL
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 33.218 mm air gap after surface 20 ends within 0.001 mm of paraxial focus.",
+  },
 
   /* ── Focus configuration ── */
   /* (moved from var) ── Variable air spacings ── none: no finite-object spacings are published */
