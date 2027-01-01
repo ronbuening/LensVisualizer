@@ -50,6 +50,8 @@ export type SensorStackRefusal =
   | "clearance";
 
 export interface SensorStackRequest {
+  /** Explicit comparison of glass alone, independent of camera compatibility. */
+  glassOnly?: boolean;
   profileId: string;
   profile: SensorStackProfileData;
   mountId: LensMountId | null;
@@ -73,10 +75,12 @@ type SimulatedSource = SensorStackSimulation["sourceState"];
  * Decide from the prescription alone whether a stack can be simulated behind it.
  *
  * @param input - authored or canonical lens, possibly composed with a converter
+ * @param glassOnly - compare glass without assuming a compatible camera
  * @returns how the source space is read, or the first refusal
  */
 export function sensorStackEligibility(
   input: LensDataV2Input | CanonicalLens,
+  glassOnly = false,
 ): { ok: true; sourceState: SimulatedSource } | { ok: false; reason: SensorStackRefusal } {
   const { prescription: lens, sensorStackSimulation, attachedTeleconverter } = canonicalInput(input);
   const refuse = (reason: SensorStackRefusal) => ({ ok: false as const, reason });
@@ -89,7 +93,8 @@ export function sensorStackEligibility(
   const policy = lens.sensorStack;
   if (!policy) return refuse("unreviewed");
   if (policy.source === "unresolved") return refuse("unresolved");
-  if (policy.source === "none") return refuse("no-sensor");
+  if (policy.source === "none" && !(glassOnly && policy.comparisonAir && !attachedTeleconverter))
+    return refuse("no-sensor");
   if (lens.imageSurface !== undefined) return refuse("curved-image");
   if ((attachedTeleconverter?.platesAhead ?? 0) > 0) return refuse("plate-ahead-of-converter");
   const plateCount = lens.rearPlates?.length ?? 0;
@@ -97,7 +102,7 @@ export function sensorStackEligibility(
     const lastGap = rearPlateSurfaceLabels(plateCount - 1)[1];
     if (lens.gaps.some((gap) => gap.surface === lastGap)) return refuse("scheduled-plate-gap");
   }
-  return { ok: true, sourceState: policy.source };
+  return { ok: true, sourceState: policy.source === "none" ? "air" : policy.source };
 }
 
 /** Physical length of a run of layers and the air behind each, in mm. */
@@ -125,7 +130,7 @@ function sameOptics(plates: readonly CanonicalRearPlate[], layers: readonly Sens
         plate.gapAfterMm === layer.gapAfterMm &&
         plate.sd === layer.sd &&
         plate.indexReference === "d" &&
-        plate.dPgF === undefined &&
+        plate.dPgF === layer.dPgF &&
         plate.nC === undefined &&
         plate.nF === undefined &&
         plate.ng === undefined
@@ -182,7 +187,7 @@ export function simulateSensorStack(
   input: LensDataV2Input | CanonicalLens,
   request: SensorStackRequest,
 ): SensorStackSimulationResult {
-  const eligibility = sensorStackEligibility(input);
+  const eligibility = sensorStackEligibility(input, request.glassOnly === true && request.mountId === null);
   if (!eligibility.ok) return eligibility;
   const { sourceState } = eligibility;
   const source = canonicalInput(input);
@@ -204,6 +209,7 @@ export function simulateSensorStack(
     sourceName: source.prescription.name,
     sourceState,
     imagePlane,
+    sourceLastGapMm: source.prescription.surfaces.at(-1)!.d,
     sourceGlassMm: glassThickness(replaced),
     glassMm: glassThickness(profile.layers),
     frontGapMm,

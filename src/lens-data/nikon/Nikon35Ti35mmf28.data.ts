@@ -185,6 +185,11 @@ const LENS_DATA = {
     { label: "9", R: -9.1485, d: 1.6513, sd: 6.5, medium: 6 }, // L4 front — concave; limited by cross-gap
     { label: "10", R: -20.4741, sd: 8.5 }, // L4 rear → image (BFD, variable)
   ],
+  sensorStack: {
+    source: "none",
+    note: "This fixed lens forms its image on film. The prescription has no sensor stack.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: {

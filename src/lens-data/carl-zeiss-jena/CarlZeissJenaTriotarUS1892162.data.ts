@@ -158,6 +158,11 @@ const LENS_DATA = {
     nominalFNumber: 4.5,
     fStops: [4.5, 5.6, 8, 11, 16],
   },
+  sensorStack: {
+    source: "none",
+    note: "This historical prescription specifies no digital camera or sensor glass at the image plane.",
+    comparisonAir: true,
+  },
   focus: {
     closeFocusM: 1000000000000000.0,
     description: "Infinity focus only; the patent gives no close-focus data.",

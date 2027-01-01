@@ -199,6 +199,11 @@ const LENS_DATA = {
       { focalLengthMm: 69.137, published: true, label: "Tele" },
     ],
   },
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 0.35,

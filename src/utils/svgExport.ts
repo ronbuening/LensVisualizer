@@ -104,15 +104,15 @@ export function truncate(text: string, width: number): string {
     : `${segments.slice(0, prefixEnd(segments, width - 1)).join("")}…`;
 }
 
-/** Break into lines of at most `width` columns, at a space where one is past the middle of the line. */
-export function wrap(text: string, width: number): string[] {
+/** Break at a space past `minLineWidth` columns, or at the column limit. Use zero to prefer whole words. */
+export function wrap(text: string, width: number, minLineWidth = width / 2): string[] {
   const segments = graphemes(xmlSafeText(text).replace(/\s+/g, " "));
   const lines: string[] = [];
   let start = 0;
   let end = prefixEnd(segments, width, start);
   while (end < segments.length) {
     const space = segments.lastIndexOf(" ", end);
-    if (space > start && textWidth(segments.slice(start, space)) > width / 2) end = space;
+    if (space > start && textWidth(segments.slice(start, space)) > minLineWidth) end = space;
     lines.push(segments.slice(start, end).join(""));
     start = end;
     while (segments[start] === " ") start++;

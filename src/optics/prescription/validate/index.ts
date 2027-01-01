@@ -80,7 +80,7 @@ export function validateCanonicalLens(
   if (scheduleErrors.length) return scheduleErrors;
   const data = diagnosticRecords(ingested);
   if (descriptor) data.attachedTeleconverter = descriptor;
-  const errors = validate(data);
+  const errors = validate({ ...data, sensorStackSimulation: ingested.sensorStackSimulation });
   if (errors.length === 0 && focus.range) validateFiniteFocusRows(ingested, errors);
   return authoredMessages(errors, ingested);
 }

@@ -180,6 +180,10 @@ const LENS_DATA = {
     // Patent omits d13; this is the derived infinity paraxial BFD to the image plane.
     { label: "13", R: -1085.328, d: 47.041149, sd: 15.3 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 47.041 mm air gap after surface 13 ends within 0.001 mm of paraxial focus.",
+  },
 
   /* ── Focus configuration ── */
   focus: {

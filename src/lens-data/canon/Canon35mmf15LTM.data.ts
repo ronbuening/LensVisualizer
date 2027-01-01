@@ -252,6 +252,11 @@ const LENS_DATA = {
       "sd": 13.5
     }
   ],
+  "sensorStack": {
+    "source": "none",
+    "note": "The source describes a film system with no sensor glass at the image plane.",
+    "comparisonAir": true,
+  },
   "focus": {
     "closeFocusM": 1,
     "description": "Unit focus: the whole optical unit moves forward on the non-revolving helicoid, so only the back focus changes, from 20.143 mm at infinity to 21.458 mm at Canon's 1 m minimum (object to film), a 1.315 mm extension. The patent prints the infinity state only; the near state is a paraxial calculation."

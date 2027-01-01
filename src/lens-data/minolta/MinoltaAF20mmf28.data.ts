@@ -212,6 +212,10 @@ const LENS_DATA = {
     // Infinity r19→IMG spacing is the independently solved scaled paraxial BFD.
     { label: "19", R: -25.3204, sd: 11.1 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 35.830 mm air gap after surface 19 ends within 0.001 mm of paraxial focus.",
+  },
 
   focus: {
     closeFocusM: 0.25,

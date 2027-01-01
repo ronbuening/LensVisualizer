@@ -162,6 +162,11 @@ const LENS_DATA = {
       sd: 12.4,
     },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This historical prescription specifies no digital camera or sensor glass at the image plane. The printed plane is retained with a paraxial offset of 0.290 mm at its largest.",
+    comparisonAir: true,
+  },
   focus: {
     closeFocusM: 1e15,
     description: "Infinity focus only; the patent gives no close-focus data.",

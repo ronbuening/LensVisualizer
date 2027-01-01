@@ -208,6 +208,11 @@ const LENS_DATA = {
     { label: "16", R: 322.113, d: 3.846, sd: 15.5, medium: 9 }, // L8 front
     { label: "17", R: -54.857, sd: 15.0 }, // L8 rear → BFD
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: {

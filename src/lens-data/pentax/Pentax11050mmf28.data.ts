@@ -158,6 +158,11 @@ const LENS_DATA = {
     // behind the lens mount).  d = remaining BFD to image plane (fixed).
     { label: "STO", R: "flat", d: 23.14 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: {

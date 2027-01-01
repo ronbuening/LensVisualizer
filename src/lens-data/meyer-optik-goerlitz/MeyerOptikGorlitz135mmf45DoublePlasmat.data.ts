@@ -177,6 +177,11 @@ const LENS_DATA = {
     // Computed infinity-focus BFD of the final scaled prescription; not a published patent spacing.
     { label: "10", R: -36.4635, d: 115.80154476172397, sd: 19 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This historical prescription specifies no digital camera or sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* (moved from var) ── Focus: fixed patent state only ── */
   focus: {

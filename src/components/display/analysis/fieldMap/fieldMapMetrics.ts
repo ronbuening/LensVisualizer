@@ -178,16 +178,17 @@ export function mtfFieldMapProfile(
   result: MtfResult,
   frequency: number,
   axis: "sagittal" | "tangential",
+  diagnostic = false,
 ): RadialProfile {
   const index = result.frequenciesPerMm.indexOf(frequency);
   return radialProfile(
     sortedFields(result).flatMap((field): RadialProfileNode[] => {
-      const height = fieldHeight(field);
+      const height = result.support.fieldMap ? field.targetImageHeightMm : fieldHeight(field);
       if (height === null) return [];
       return [
         {
           radiusMm: Math.abs(height),
-          value: curveValue(field, field[axis], index, frequency, false),
+          value: curveValue(field, field[axis], index, frequency, diagnostic),
           fieldAngleDeg: field.fieldAngleDeg,
         },
       ];

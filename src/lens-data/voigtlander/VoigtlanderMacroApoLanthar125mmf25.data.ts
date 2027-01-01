@@ -229,6 +229,10 @@ const LENS_DATA = {
     { label: "18", R: 68.141, d: 5.625, sd: 18.4, medium: 10 }, // L62 front
     { label: "19", R: -83.065, d: 46.662, sd: 18.4 }, // L62 rear → image (BFD)
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 46.662 mm air gap after surface 19 ends within 0.002 mm of paraxial focus.",
+  },
 
   /* ── Focus configuration ── */
   focus: {
