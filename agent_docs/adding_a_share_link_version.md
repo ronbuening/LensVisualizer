@@ -22,9 +22,10 @@ long as the `lens` parameter, the version before the dot and every `CODECS` entr
 
 ## When to add a version
 
-Each version stays on the site for good, with its decoder and about 15 KB of dictionary and glass list. Add one for a clear gain (links
-at least a fifth shorter on held-out catalog lenses, say) or for content version 1 cannot carry. A new glass, field or
-catalog lens needs no version: the codec takes any JSON text and only spends more characters on what it has not seen.
+Each version stays on the site for good, with its decoder and about 15 KB of dictionary and glass list. Add one for a
+clear gain (links at least a fifth shorter on held-out catalog lenses, say) or for content version 1 cannot carry. A new
+glass, field or catalog lens needs no version: the codec takes any JSON text and only spends more characters on what it
+has not seen.
 
 ## Steps
 
@@ -37,8 +38,8 @@ catalog lens needs no version: the codec takes any JSON text and only spends mor
 4. Bound the work of a hostile link before doing it, as `MAX_TEXT_BYTES` does.
 5. Add the version to `CODECS` in `src/lensBuilder/share/shareLink.ts` and make it `CURRENT_VERSION`. Keep every earlier
    entry.
-6. Append sample links to `releasedShareLinks.json` and the codec to the test's `CODECS`. Before release, round-trip every
-   catalog lens once in a scratch script; do not commit that sweep.
+6. Append sample links to `releasedShareLinks.json` and the codec to the test's `CODECS`. Before release, round-trip
+   every catalog lens once in a scratch script; do not commit that sweep.
 
 Choose the dictionary from public catalog lenses, some of them rewritten as the builder would save them, and score it on
 lenses it does not contain. Commit it as a file: a
@@ -47,6 +48,6 @@ dictionary built from the catalog would change with every lens correction.
 ## Changes to the draft format
 
 The version covers the packing only. The text inside is a draft with its own `schema`, and `parseUntrustedDraft` refuses
-unknown fields, so renaming or removing a `LensDataV2Input` field would make old links decode and then fail. Such a change
-needs an upgrade step for old drafts in `openSharedLens`, between `decode` and `parseUntrustedDraft`, with a sample link
-that uses the old field. Autosaved drafts and exported JSON files need the same step.
+unknown fields, so renaming or removing a `LensDataV2Input` field would make old links decode and then fail. Such a
+change needs an upgrade step for old drafts in `openSharedLens`, between `decode` and `parseUntrustedDraft`, with a
+sample link that uses the old field. Autosaved drafts and exported JSON files need the same step.
