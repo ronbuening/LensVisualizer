@@ -65,6 +65,13 @@ export const MOUNT_DETAILS: Record<LensMountId, MountDetails> = {
     description:
       "ARRI Standard locates the lens with a cylindrical fitting and locking arrangement. Period Kinoptik brochures illustrate ARRIFLEX versions alongside C-thread and barrel variants. Later Bayonet and PL fittings are different interfaces; a modern remount does not establish the original production variant.",
   },
+  b4: {
+    era: "2/3-inch broadcast and digital cinema cameras; standardized in Japan as BTA S-1005 in 1992",
+    formatNotes: "2/3-inch three-chip video, 11 mm image diagonal",
+    summary: "The bayonet of 2/3-inch three-chip video cameras, which place a beam-splitter prism behind the lens.",
+    description:
+      "B4 is the common lens mount of 2/3-inch studio, broadcast and early digital cinema cameras. A locking ring on the camera clamps the lens flange, and a pin sets its rotation. The nominal flange distance is 48 mm in air.\n\nThe camera splits the light with a glass prism in front of three separate image sensors for red, green and blue. That glass is part of the optical path, so a B4 lens is corrected with several centimetres of prism glass behind it and has a long back focus. A lens designed for film or for a single sensor lacks that correction, and an adapter that only matches the bayonet does not supply it.",
+  },
   "c-mount": {
     era: "Cinema, television and industrial imaging",
     formatNotes: "16 mm and Super 8 cinema, video and industrial sensors; coverage varies",
