@@ -47,6 +47,7 @@
  *   2026-11-17  Added the Projection Optics maker entry and Karl Martin's Omnar to the Busch entry.
  *   2026-12-22  Added the Petri maker entry.
  *   2026-12-23  Added the Irix maker entry.
+ *   2026-12-23  Added the Kiron maker entry.
  */
 
 export interface MakerDetails {
@@ -189,6 +190,20 @@ export const MAKER_DETAILS: Record<string, MakerDetails> = {
     history:
       "Irix dates its founding to 2016 and describes the brand as the joint work of Korean engineers and of photographers and designers from Europe. Its product-safety notice names TH Swiss AG of Baar, Switzerland, as the manufacturer and Next77 of Kraków, Poland, as the responsible company in the European Union.\n\nBy 2018 Irix was known for two wide-angle lenses, the 15mm f/2.4 and the 11mm f/4. In September of that year it announced the 150mm f/2.8 Macro 1:1, a telephoto macro with internal focusing for the Canon EF, Nikon F and Pentax K mounts.",
     notableDesigns: "15mm f/2.4, 11mm f/4, 150mm f/2.8 Macro 1:1",
+  },
+  // Company, founding, Nerima headquarters, US subsidiary, trademark, Vivitar work and 1989 merger:
+  // https://en.wikipedia.org/wiki/Kiron_Corporation
+  // Vivitar serial numbers beginning with 22: https://www.cameraquest.com/VivLensManuf.htm
+  // 105mm macro specifications: Kiron's instruction manual,
+  // https://allphotolenses.com/public/files/pdfs/aca0d147718b70e44a68009ddcc0711a.pdf
+  kiron: {
+    founded: 1959,
+    headquarters: "Nerima, Tokyo, Japan (Kino Precision Industries, the parent company)",
+    summary:
+      "Lens brand of the Japanese manufacturer Kino Precision Industries, which made Vivitar lenses before selling its own manual-focus SLR lenses, among them the 105mm f/2.8 1:1 macro, in the 1980s.",
+    history:
+      "Kiron was the own brand of Kino Precision Industries, Ltd. (キノ精密工業), founded in 1959 by Tatsuo Kataoka to make lenses for 8 mm movie cameras. From the early 1970s the company made lenses under contract for the American distributor Vivitar, including the Series 1 70-210mm f/3.5; collectors attribute Vivitar lenses with serial numbers beginning with 22 to it.\n\nThe Kiron name was first used in September 1979, and Kiron Corporation, a subsidiary in Carson, California, was set up in 1980 to sell the lenses in the United States. They were made in Japan and offered in the mounts of the main 35 mm manual-focus SLR systems. The line included a 28mm f/2, a 105mm f/2.8 macro that focuses to life size without an extension tube, and several zooms. The macro was also sold under the Vivitar name.\n\nDemand for manual-focus lenses shrank after autofocus SLRs arrived in 1985, and Kiron Corporation had closed by 1988. In 1989 Kino Precision merged with Melles Griot Japan to form Kino-Melles Griot.",
+    notableDesigns: "28mm f/2, 105mm f/2.8 Macro 1:1, 28-85mm f/2.8-3.8 varifocal, 28-210mm varifocal zoom",
   },
   // Founding, wartime work, postwar products and later company history: https://de.wikipedia.org/wiki/ISCO_G%C3%B6ttingen
   // 30 March 1936 founding and Tronnier: https://cinelenswiki.com/mfg:isco

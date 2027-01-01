@@ -18,5 +18,32 @@ export function countPageView(path: string): void {
   counter.titled = true;
   /* count.js has counted this view, or will as it loads or the tab is first shown. */
   if (isFirstView && !counter.passedOver) return;
-  counter.count?.({ path, title: document.title });
+  if (!counter.count) return;
+  counter.count({ path, title: document.title });
+  counter.counted = true;
+}
+
+/** Query parameters GoatCounter reads for a campaign's name and its source. */
+const CAMPAIGN_PARAMETERS = ["utm_campaign", "campaign", "utm_source", "ref", "src", "source"];
+
+/**
+ * Keep a campaign tag on an address the viewer is about to write, until the first view has been counted.
+ *
+ * count.js sends `location.search` with each view and GoatCounter reads the campaign from it. The viewer rebuilds the
+ * query from its own state, which would drop the tag if count.js loaded late or the tab opened in the background.
+ *
+ * @param url - the address or query string about to be written
+ * @param currentSearch - the query string now in the address bar
+ * @returns `url`, with the campaign parameters of `currentSearch` appended while no view has been counted
+ */
+export function keepUncountedCampaign(url: string, currentSearch: string): string {
+  const counter = window.goatcounter;
+  if (!import.meta.env.PROD || !counter || counter.counted) return url;
+  const current = new URLSearchParams(currentSearch);
+  const kept = new URLSearchParams();
+  for (const name of CAMPAIGN_PARAMETERS) {
+    const value = current.get(name);
+    if (value !== null) kept.set(name, value);
+  }
+  return kept.size ? `${url}${url.includes("?") ? "&" : "?"}${kept}` : url;
 }
