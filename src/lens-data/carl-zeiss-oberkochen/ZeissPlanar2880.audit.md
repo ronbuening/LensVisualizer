@@ -35,3 +35,11 @@ Companion analysis now lists the actual runtime glass curves and preserves sourc
 Reviewed the live SVG against the exact local patent figure cited above, including glass bodies, cemented interfaces, element identifiers, dispersion colors, and aperture/stop annotations. The model is a prime; no zoom travel is authored. Infinity prescription only. The Rolleiflex moves the complete lens panel for focus; travel is not modeled.
 
 Glass labels now name the actual selected catalog curve and explicitly separate the dispersion proxy from historical supplier identity. The selected curves have no positive ΔPgF large enough to justify an inferred APD tag; unsupported APD tags were not added.
+
+## 2026-12-31 — Taking lens of the twin-lens Rolleiflex
+
+[H. H. Nasse, ZEISS, Planar, p. 4](https://lenspire.zeiss.com/photo/app/uploads/2022/02/technical-article-lens-names-planar.pdf#page=4)
+uses the left half for the 2.8/80 and the right half for the 3.5/75. The 80 mm side shows the
+tall cemented front pair, thick lens with a deep cut toward the diaphragm, thin opposed meniscus
+and broad final positive lens of US 2,724,994, Fig. 2. The drawing includes the barrel and mask.
+Their edges cannot establish new clear diameters. Retain the patent contours and stop.

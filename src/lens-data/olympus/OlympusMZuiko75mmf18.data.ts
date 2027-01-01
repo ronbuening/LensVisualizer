@@ -17,8 +17,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * faces at its drawn 10.1 mm rim. Surfaces 6 and 8 stop where the drawn curves
  * end (14.5 and 13 mm): carried to the rim, surface 6 would pass 0.37 mm behind
  * L4's front corner and surface 8 0.19 mm behind the stop plane, where Fig. 1
- * keeps both in front. The renderer joins those unequal faces with a straight
- * edge where the figure shows a flat annulus and a cylindrical rim. Every rim
+ * keeps both in front. Flat annuli now join those caps to their full rims.
+ * L6 still uses its full optical cap. Every rim
  * clears the exact F/1.79 axial ray and the Y = 10.80 mm chief ray. No
  * geometry-policy override or optical fitting.
  * Source surface20 is planar; this overrides the source prose's meniscus label.
@@ -201,15 +201,17 @@ const LENS_DATA = {
     },
   ],
 
+  // Fig. 1. The 400 dpi transverse scale is 12.65 px/mm.
+  // Extend S6 and S8 to the 17 and 15.3 mm rims of L3 and L4.
   surfaces: [
     { label: "1", R: 61.9043, d: 7.02, sd: 25, medium: 1 },
     { label: "2", R: 2139.6178, d: 0.2, sd: 25 },
     { label: "3", R: 38.9573, d: 7.0, sd: 22, medium: 2 },
     { label: "4", R: 122.7186, d: 3.63, sd: 22 },
     { label: "5", R: 27.5314, d: 5.1, sd: 17, medium: 3 },
-    { label: "6", R: 52.7129, d: 1.63, sd: 14.5 },
+    { label: "6", R: 52.7129, d: 1.63, sd: 14.5, rimExtensionSd: 17 },
     { label: "7", R: 143.8344, d: 1.2, sd: 15.3, medium: 4 },
-    { label: "8", R: 22.6517, d: 5.76, sd: 13 },
+    { label: "8", R: 22.6517, d: 5.76, sd: 13, rimExtensionSd: 15.3 },
     { label: "STO", R: "flat", d: 3.02 },
     { label: "10", R: 39.0179, d: 5.12, sd: 12.4, medium: 5 },
     { label: "11", R: 926.6937, sd: 12.4 },

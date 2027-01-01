@@ -1,7 +1,8 @@
 /**
  * Commits that change only how lens data is written, listed by id where their subject cannot say so: a conversion
  * batch merged under another title, a revert, a rollback with `--to-version 1`, a fix-up, or an annotation of many
- * files that leaves every prescription as it was. A page's modified date skips them (`isFormatOnlyCommit` in
+ * files that leaves every prescription as it was. A catalog-wide audit whose pages keep their dates by decision is
+ * listed too, and its comment says so. A page's modified date skips them (`isFormatOnlyCommit` in
  * build-metadata-lib.mjs), as it skips a commit whose subject begins with a conversion step's ID.
  *
  * Each entry is a full 40-character commit id, with a comment naming what the commit was.
@@ -39,6 +40,29 @@ export const FORMAT_ONLY_COMMITS = new Set([
   "11cc9170e95f053d79a820b0a0cd5e8c4fc27f6b",
   "e5650f89f1c6f3f832bf452baaac3676ca179822",
   "09cd9733c07141e5372939918dc1cc3994959a62",
+  // #1147, merged with its commits kept: the December rim, stop and aperture audit of 296 lens files. Optics changed in
+  // many of them; listed by decision (2027-01-01) so that their pages keep their dates.
+  "422cbee5c0c0e3a58b92d8aa489e217cc1776b9f",
+  "7eda4e18a1b3187949a15a1490e0d5d9df8f509a",
+  "2da9abe345ccc03040ed06a037690015c5e14d16",
+  "8e055009a74a6ff209356ba3f3691bed9d8f1c70",
+  "bb9aca1dead5e01e492e308db6f540283d3967b9",
+  "dcab27ef34793e53c0793586e6b718b28cb8cb6b",
+  "025d83125185bc08395c6c83745f03e1fca493d4",
+  "80286d9e565d69dabc77132e5841f3f9ebdd0e96",
+  "ef8f39f8614bdac919b5f1a38296431a49b98717",
+  "e7a0e6253e816eafa3944d3c1fc36d74eda991d4",
+  "3d1e73b219f77b901a0a7d1b81e52541fcf3104d",
+  "f510b2233a6d344bdef4d197d3b3a7340e3557eb",
+  "121dd8ee259c320422f16bdcba7f50ddd276855a",
+  "73d399cfc6491fefc056251911a3c741285e4222",
+  "bdcd7c36f3d052ed96d68ff0ec1d8cfbcb52bea7",
+  "17a59d6fb6899406b0064fca6a1cec88d4305be2",
+  "f4ff059bbd02088d53a7f00fd04f077e1c146905",
+  "f44fa26929da3058fd34cc6968df4a3d1e00ff62",
+  "c2feca130e65d52e5d8148545c0eec9ac90f51ea",
+  "9cfb3a7617122d52c497bbfcfea8c2957606301b",
+  "f831129c0b1f87ee1954845260754ff59fd82fee",
 ]);
 
 /**

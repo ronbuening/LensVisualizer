@@ -359,3 +359,9 @@ At infinity and at closest focus the L5–L6 pair is a flat-topped block level w
 ## 2026-10-11 — Moulded-glass labels
 
 The labels of L9 and L21 are now the names the patent lists, `MC-TAF401 (HOYA; source-listed example)` and `MC-NBFD130 (HOYA; source-listed example)`, without the "M-TAF401 / M-NBFD130 dispersion data" suffix that was there only so the label would resolve. The glass catalog now carries MC-TAF401 and MC-NBFD130 as aliases of M-TAF401 and M-NBFD130: HOYA's 2026-07-07 catalog file gives each pair the same nd, νd and dispersion coefficients. Both elements resolve to the same catalog rows as before, and their stored C, F and g indices are unchanged.
+
+## 2026-12-31 — Front element shoulder
+
+JP 2025-099854 A, Numerical Example 3, PDF p. 64. The concave face of the first element ends in a flat shoulder. The [manufacturer section](https://www.sigma-global.com/lenses/15_14_dgdnfisheye_a024_specification_01_1.png) confirms the front element layout. In the patent drawing (section crop scaled to 560 px on its long side), the curved opening spans roughly 242 px across a 310 px blank. These are visual estimates for identifying the shoulder. The modeled blank diameter remains 89 mm.
+
+Extended the flat on S2 from 34.5 to 44.5 mm to meet the front rim. The optical semi-diameter stays at 34.5 mm. The rim clearance check passed. At full and half stop radius, the entrance pupil radius was unchanged. The engine does not support diffraction MTF or relative illumination on this fisheye path.

@@ -118,3 +118,9 @@ A review traced Examples 1–4 of JP 2015-041012 A with catalog-class indices in
 still miss their printed back focus, by +0.41 to +0.43 mm, so the printed gap leaves out a fixed distance rather than
 carrying rounding error. What it leaves out is not stated. The header and analysis no longer name rounding as the cause.
 The re-solved values are unchanged.
+
+## 2026-12-31 - Production section comparison
+
+JP 2015-041012 A, Example 1, Fig. 2 at infinity. [Manufacturer section](https://www.sony.co.nz/electronics/camera-lenses/sel35f28z).
+
+Sony SEL35F28Z shows the thin front doublet, stop gap, small biconvex and biconcave elements, steep bonded rear pair and taller, isolated last meniscus. Retain the unequal outer heights. Retain the modeled clear apertures. The schematic does not resolve additional bevels or lands.

@@ -283,7 +283,7 @@ const LENS_DATA = {
    * Patent F number 1:4.1 at both stations. The wide-open iris is traced per station from it: 7.7842 mm at 36 mm
    * and 10.3442 mm at 68.5 mm. The iris limits the axial beam at both stations, and both trace f/4.10.
    */
-  aperture: { nominalFNumber: 4.1, fStops: [4.1, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { nominalFNumber: 4.1, fStops: [4.1, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 6 },
 
   groups: [
     { text: "FRONT GROUP (-)", fromSurface: "1", toSurface: "6" },

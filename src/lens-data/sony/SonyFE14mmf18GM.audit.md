@@ -113,3 +113,9 @@ The retained rows are `consistent` under the 25-diffraction-depth criterion. Exi
 The distance reference is audit-resolved: the patent gives no explicit reference definition, and only the retained reference is consistent. The conjugate source string records that qualification.
 
 The supplied JPA 1999231209-000000.pdf is an unrelated apodization patent. Evidence is from the matching local WO2021199923A1.pdf. Table 3 does not explicitly define the distance reference; the discriminating audit identifies image-plane.
+
+## 2026-12-31 — Front meniscus shoulder
+
+WO 2021/199923 A1, Numerical Example 1, cover section, PDF p. 1. L1 has a squared rim around the smaller L2 meniscus. The separated final element identifies the illustrated layout. [Sony’s section](https://www.sony.jp/products/picture/y_SEL14F18GM_Composition.jpg) confirms the front group layout. With the patent page scaled to 900 px on its long side, the opening spans about 120 px across a 172 px blank. Allow a few pixels for line width and resampling. These proportions identify the shoulder. The existing optical radii supply its dimensions.
+
+S2A retains its 19.365 mm clear radius. Its flat extends to the front rim at 26.39 mm. Canonical validation and the rim check passed. Sampled diffraction MTF and illumination at the initial focus and zoom settings were unchanged at full and half stop radius.

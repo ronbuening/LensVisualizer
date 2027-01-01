@@ -263,3 +263,13 @@ glass name, other line index or partial-dispersion value. The twelve catalog lab
 Limits: the rear group (L7–L12) stays 2–7 % taller against L1 than Fig. 7 draws it, held by light or by step order;
 L13/L14 stays 0.7 mm inside the drawn rim. The overlay of the final outlines on Fig. 7 is kept with the session renders,
 not in the repo.
+
+## 2026-12-31 — Phase One 28 mm flyer
+
+[Manufacturer section](https://www.phaseone.com/wp-content/uploads/2024/01/28mm_lens_flyer_A4_2021.pdf#page=2)
+
+JP 2006-300972 A, Example 3, Fig. 7 at infinity. Reading the flyer from top to
+bottom confirms the stepped front cups and their flat shoulders, two cemented
+groups before the narrowest pair, then a singlet, doublet, slim meniscus and
+flat-fronted last pair. Keep the existing lands. The flyer gives no independent
+clear diameter for S18 or spacings at 0.35 m.

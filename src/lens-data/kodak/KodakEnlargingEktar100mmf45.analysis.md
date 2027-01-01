@@ -8,11 +8,11 @@
 **Assignee:** Eastman Kodak Company, Rochester, N.Y.
 **Title:** Photographic Objective
 
-Example 6 is a five-element, three-group modified triplet objective. The patent gives the example as a 100 mm f/4.5 design with 26° covering power, where the patent defines covering power as the half angle of the covered field. The worked example is not named as a production Kodak Enlarging Ektar in the patent itself. The identification as the Kodak Enlarging Ektar 100mm f/4.5 is therefore a production cross-identification, not a literal patent label.
+Altman’s Example 6 is a 100 mm f/4.5 enlarging objective. The 26° covering power is the half angle. Its two cemented doublets flank a single negative element. The patent does not name the commercial lens. The calculations below describe that five-element patent example.
 
-The match rests on convergent evidence. The patent example is exactly f/4.5 at f = 100 mm, it uses the five-element 2-1-2 modified-triplet form associated with the Kodak f/4.5 enlarging Ektar family, and the patent text states that Example 6 is deliberately adjusted for finite-conjugate use in an enlarger. A Kodak enlarging-equipment brochure lists a Kodak Enlarging Ektar Lens, 4-inch f/4.5, for negatives up to approximately 2¼ × 3¼ inches, and describes the Enlarging Ektar lenses as specially color-corrected for close working distances in enlarging and copying. The optical match is strong enough to use Example 6 as the representative prescription for the 100 mm / 4-inch f/4.5 Enlarging Ektar, but it should not be read as proof that every production barrel carried this exact patent prescription.
+**The 4-inch production identification is disputed.** In the [Kodak Enlarging Ektar illustration reproduced by Marco Cavina](https://www.marcocavina.com/articoli_fotografici/Kodak_Ektar_100mm_4%2C5/00_pag.htm), the 2- and 3-inch sections show the doublets. The 4-inch section has four separate elements, with two negative lenses between positive outer lenses. [George H. Aklin’s US 2,338,614](https://patents.google.com/patent/US2338614A/en), Figs. 1 and 2, illustrates this arrangement at 100 mm f/4.5. The [Kodak specification table](https://www.pacificrimcamera.com/rl/00346/00346.pdf#page=17) confirms the marketed aperture and format but does not resolve which version a particular barrel contains.
 
-The patent includes a certificate of correction dated June 30, 1942. The corrections affect several typographical errors in the printed specification but do not alter the numerical prescription of Example 6.
+Altman’s patent includes a certificate of correction dated June 30, 1942. The corrections affect several typographical errors in the printed specification but do not alter the numerical prescription of Example 6.
 
 ## Optical Architecture
 

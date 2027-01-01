@@ -28,3 +28,9 @@ Named the existing compatible spectral proxies explicitly while retaining coordi
 ### Live geometry and travel follow-up
 
 Retained SDs after comparison with FIG. 2. The seven-element version, source IA/IIA/IB/IC–IVC labels and three macro-groups agree with the source. All seven elements are air-spaced. Focus remains explicitly not modeled. No zoom travel applies to this prime lens.
+
+## 2026-12-31 — Production geometry follow-up
+
+US 3,973,832 Example 2, Fig. 2 at infinity. Minolta’s XD-11 brochure, p. 33, identifies the 55 mm thread MD W Rokkor-X with seven separate elements. Two nested and successively shorter menisci precede the isolated thick positive. The closely spaced rear four preserve the pinched center and slightly taller last positive. The front outline supports chamfers but gives no dimensions. This comparison covers the 7/7 version only.
+
+[Production reference](https://www.minolta.suaudeau.eu/ressources_iconographiques/XD_11.pdf#page=17)

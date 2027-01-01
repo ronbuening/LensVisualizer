@@ -110,3 +110,9 @@ The chromatic caveat is unchanged.
 The data file now declares the field Fig. 3 plots, `projection: { kind: "rectilinear", fullFieldDeg: 2.46,
 maxTraceFieldDeg: 1.23 }` (Fig. 3 reread in `patents/US3507556.pdf`). The traced 2.06° put the diagram's off-axis rays
 at 1.65°, outside the frame; they are now drawn at 0.98°, where both reference rays reach the image.
+
+## 2026-12-31 - Cross-section evidence
+
+US 3507556 Emb. 1 Fig. 1 infinity. Nikon plate confirms weak front corrector, short spaced secondary, deep air path, annular primary with two distinct thin correctors in its bore. Flat filter behind optics shown separately, not in published prescription. No inference of actual obscuration diameter.
+
+[cameramanuals.org p. 36](<https://cameramanuals.org/lenses/nikon_nikkor_manual_lenses.pdf#page=36>)

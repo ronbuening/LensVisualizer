@@ -147,3 +147,17 @@ Coordinator follow-up (2026-10-19): the two items above were applied. Every elem
 `focalLengthMm` (+155.7, +182.5, −80.5, +162.8, −220.0, +112.5, −64.6, +61.6, −46.4, +67.5 mm), so the inspector no
 longer prints "FL = —". L7's label states that its pair recurs in Example 2 and that CF2/KF2 (nd 1.52630) lie
 outside source precision; it stays Unmatched rather than borrowing a catalog nd 0.0005 low.
+
+## 2026-12-31 — Flat rim geometry
+
+Fig. 1 of JP H05-042643 B2 (PDF p. 5) shows a stroke parallel to the front face of L3
+where r6 reaches its edge. At 1200 px page height the half-heights read about 82 and 98 px
+for the cap and shoulder at about 2.65 px/mm after scaling by 1.8. Extend the drawing from the
+31.8 mm clear radius to the 36.8 mm blank. L4 ends at 31.6 mm inside this band throughout focusing.
+
+[OM production section archived by eSIF](https://esif.world-traveller.org/om-sif/lensgroup/images/180mmf2_diagram.jpg).
+The stepped front singlets, narrow focusing group and isolated rear singlet and doublet agree with the production layout.
+
+Only the opaque lands changed. Canonical validation passed with no hidden render trims at infinity.
+At full and half stop radius the sampled pupil transmission, illumination sums and photopic diffraction
+MTF at 10 and 30 lp/mm were identical before and after at 0, 50, 85 and 100% field.

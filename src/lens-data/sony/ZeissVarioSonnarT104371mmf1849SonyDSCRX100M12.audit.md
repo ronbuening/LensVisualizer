@@ -133,3 +133,11 @@ cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
 - The source tabulates all three infinity states. The focal lengths match (11.007 / 19.615 / 35.426 mm).
 - The zoom gaps after S4, the stop, S13A and S15A match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+US 20130314585A1 Example 3 Fig. 9, infinity at all three zoom stations. Sony’s original and Mark II manual-exposure guides both end at f/11 at wide and tele. The Japanese launch and Mark II feature pages specify seven blades. Keep the design opening at each zoom station.
+
+Update the stop-down limit from f/16 to f/11. Record 7 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[helpguide.sony.net](https://helpguide.sony.net/dsc/1210/v1/en/contents/02/03/07/07.html) · [helpguide.sony.net](https://helpguide.sony.net/gbmig/44659691/v1/eng/contents/03/03/07/07.html) · [sony.jp](https://www.sony.jp/CorporateCruise/Press/201206/12-0606/) · [sony.jp](https://www.sony.jp/cyber-shot/products/DSC-RX100M2/feature_1.html)

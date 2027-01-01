@@ -6,12 +6,12 @@ value in air at the reference line. Mirrors and flat plates are classified befor
 ## Summary
 
 - **1416** lenses scanned
-- **14962** total elements examined
+- **14963** total elements examined
 - **14801** refractive lens elements with authored focal length compared
 - **27** mirrors and Mangin mirrors (not compared)
-- **53** plane-parallel plates and prisms (not compared)
+- **54** plane-parallel plates and prisms (not compared)
 - **81** remaining elements with no authored focal length (not compared)
-- **134** elements with no authored focal length across all classes (included above)
+- **135** elements with no authored focal length across all classes (included above)
 - **113** refractive elements differ by more than 1% (0.8% of compared)
 - **48** refractive elements differ by more than 5% (0.3% of compared)
 
@@ -14946,6 +14946,7 @@ hidden blocker fixture, whose blocking behavior is outside the focal-length form
 | [NIKON R-UW AF MICRO-NIKKOR 50mm f/2.8](../../src/lens-data/nikon/NikonRUWMicroNikkor50mmf28.data.ts) | PL | Parallel Flat Plate | ∞ | ∞ | ∞ (explicit infinity) |
 | [NIKON TV-NIKKOR 11.5-69mm f/1.2 (Nikon S-100)](../../src/lens-data/nikon/NikonTVNikkor11569mmf12NikonS100.data.ts) | P | Plane-Parallel Plate | absent | ∞ | absent (no authored focal length) |
 | [OLYMPUS ZUIKO 9-36mm f/2-2.4 (Olympus E-10 / E-20)](../../src/lens-data/olympus/OlympusZuiko936mmf224.data.ts) | P1 | Plane-Parallel Prism | 0 | ∞ | 0 (zero-power sentinel) |
+| [PENTAX SMC D FA645 25mm f/4 AL [IF] SDM AW](../../src/lens-data/pentax/PentaxDFA64525mmF4ALIFSDMAW.data.ts) | OP | Plane-Parallel Plate | absent | ∞ | absent (no authored focal length) |
 | [PENTAX SMC FA* 300mm f/2.8 ED [IF]](../../src/lens-data/pentax/PentaxFAStar300mmF28EDIF.data.ts) | F | Plane-Parallel Plate | absent | ∞ | absent (no authored focal length) |
 | [REFERENCE Annular Ring Blocker](../../src/lens-data/reference/ReferenceAnnularRingBlocker.data.ts) | MASK | Annular Blocker | absent | ∞ | absent (no authored focal length) |
 | [REFERENCE Folded Diffractive Plate](../../src/lens-data/reference/ReferenceFoldedDiffractivePlate.data.ts) | PF | Diffractive Phase Plate | 200 | ∞ | No zero-power convention; authored power is not modeled by the refractive formula |

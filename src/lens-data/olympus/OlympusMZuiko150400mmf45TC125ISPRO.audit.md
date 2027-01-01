@@ -234,3 +234,9 @@ Every one of the 21 OUT and 28 IN element glass labels, plus each physical camer
 The known Example 5 d15 “variable” cell on p. 82, without a corresponding schedule, remains disclosed as the sibling-supported 1.5 mm reconstruction; no forbidden thickness correction was made. No new radius, spacing, index, marketing or bibliographic mismatch was found. The viewed title page gives JP 2021-96331 A, 2021-06-24, application 2019-226608 filed 2019-12-16, Olympus Corporation, and inventors Kubota / Yamada, consistent with the existing data's Yuki Kubota / Yasuharu Yamada. Production cam, production glass identity, exact physical rims and decentered IS remain unproven. The only rim refinement left for coordinator judgment is the explicitly unadopted S43 square-rim trial above.
 
 Coordinator follow-up (same day): the aspheric surfaces on L8 are now labelled 13A and 14A in both configuration files (corpus A-suffix convention; parity unchanged).
+
+## 2026-12-31 — Production drawing comparison
+
+JP 2021-096331 A, Example 5 Fig. 5 at wide infinity. The factory section actually shows the converter engaged. In the Imaging Resource interview the Olympus engineers explain that all seven converter elements swing out of the path. Removing just the photographed singlet, doublet, triplet and singlet leaves the broad rear doublet behind the stabilizer assembly, as in Fig. 5. The large front singlet and cemented Super ED pair, much smaller variator and large EDA element match both settings. Nearly equal spaces around the variator correspond to wide d5/d11 of 56.53/56.77 mm. The drawing does not establish focus or refine the reconstructed d15.
+
+[Section 1](https://jp.omsystem.com/cms/content/000113671.jpg) [Section 2](https://www.imaging-resource.com/news/a-deep-technical-dive-on-the-amazing-olympus-150-400mm-super-tele-zoom/) [Section 3](https://media.imaging-resource.com/2021/03/03232035/ACT44fid17d9409f150-400_tc_lg_trimmed_645.jpg)

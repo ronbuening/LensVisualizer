@@ -86,3 +86,9 @@ resolve. `nd`, `νd`, `nC`, `nF`, `ng`, glass labels and surfaces were not touch
 - The source tabulates all three infinity states. The focal lengths match (16.48 / 28.2 / 48.5 mm).
 - The zoom gaps after S4, S14, S16A and S18A match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 - Production section comparison
+
+US 2015/0316753 A9, Example 1, Fig. 1 at wide infinity. [Manufacturer section](https://www.sony.com.tw/zh/electronics/camera-lenses/selp1650).
+
+Sony SELP1650 shows the long first air gap after the deep negative front and thin second meniscus. The low positive before the cemented pair, biconcave waist and flared last element agree. The schematic does not define the flat around the first asphere. The factory section does not establish exact zoom gaps. Retain the modeled clear apertures. The schematic does not resolve additional bevels or lands.

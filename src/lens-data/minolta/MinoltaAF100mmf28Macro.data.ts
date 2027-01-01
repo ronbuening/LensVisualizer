@@ -22,11 +22,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║    F.No. = 2.83 at infinity focus.                                 ║
  * ║                                                                    ║
  * ║  NOTE ON SEMI-DIAMETERS:                                           ║
- * ║    The patent gives no clear apertures. Semi-diameters are         ║
- * ║    paraxial estimates constrained by the 55 mm production filter   ║
- * ║    thread, element edge thickness, and cross-gap sag clearance.    ║
- * ║    They are visualization clear apertures, not measured Minolta    ║
- * ║    mechanical diameters.                                           ║
+ * ║    Fig. 8 and the AF Macro cutaway put L1 just above L2.          ║
+ * ║    Their rim ratio gives a 21.5 mm estimate at S1 and S2 for     ║
+ * ║    the retained 20.4 mm L2. No clear diameters are printed.       ║
  * ╚══════════════════════════════════════════════════════════════════════╝
  */
 
@@ -161,8 +159,8 @@ const LENS_DATA = {
   ],
 
   surfaces: [
-    { label: "1", R: -526.906, d: 3.2, sd: 27.0, medium: 1 },
-    { label: "2", R: -112.249, d: 0.15, sd: 27.0 },
+    { label: "1", R: -526.906, d: 3.2, sd: 21.5, medium: 1 },
+    { label: "2", R: -112.249, d: 0.15, sd: 21.5 },
     { label: "3", R: 38.629, d: 5.0, sd: 20.4, medium: 2 },
     { label: "4", R: 144.829, d: 0.15, sd: 20.4 },
     { label: "5", R: 26.209, d: 5.5, sd: 16.8, medium: 3 },

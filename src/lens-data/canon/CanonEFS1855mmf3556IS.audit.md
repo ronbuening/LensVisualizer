@@ -150,3 +150,11 @@ Only the L41 / N10 glass annotation changes to the qualified POLYCARB proxy; the
 - The zoom gaps after S8, the stop and S17 match the print at every station.
 - The gap after S21 is the file's calculated image distance, not a transcribed row.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+US 2007/0058265 A1 Numerical Example 2 Fig. 4, 18.69 mm at infinity. The lower IS drawing in the comparison places the tall thin first shell over a stepped front assembly. The long gap, isolated IS member, curved pair before SP, short negative unit and stepped final positive agree at the wide end. The drawing rounds the ledge at the front and does not dimension the transition. The upper STM and C21-0343 IS II parts sheet are different versions. Canon EOS 500D instructions p. 217 give f/22–36.
+
+Change the smallest selectable aperture from f/36 to f/22–36. Intermediate limits follow the standard zoom interpolation between the published endpoints. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[Canon Camera Museum](https://global.canon/en/c-museum/product/ef394.html) · [gdlp01.c-wss.com, PDF p. 217](https://gdlp01.c-wss.com/gds/7/0300002157/01/eosrti-eos500d-im-en.pdf#page=217) · [radojuva.com](https://radojuva.com/2014/05/canon-ef-s-18-55mm-is-stm/) · [uscamera.com, PDF p. 2](https://www.uscamera.com/wp-content/uploads/woocommerce_uploads/2016/12/efs1855-3556isII-1.pdf#page=2)

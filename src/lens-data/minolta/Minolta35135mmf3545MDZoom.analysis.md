@@ -24,7 +24,7 @@ The correlation with the production Minolta MD Zoom 35-135mm f/3.5-4.5 is strong
 
 The resulting interpretation is therefore narrower than “this patent is the production-lens patent.” The evidence supports a close centered-formula correlation, plausibly a later stabilization adaptation of an existing optical design. It does not establish that US 5,249,079 originated the production lens.
 
-The data file keeps marketed and modeled quantities separate. The production designation is 35-135mm f/3.5-4.5, while paraxial calculation from the transcribed d-line prescription gives 35.958411 mm and 131.527694 mm at the two source zoom endpoints. The modeled wide-open f-numbers are f/3.610666 and f/4.556630; these come from the inferred fixed stop radius described below rather than from a published physical diaphragm diameter.
+The data file keeps marketed and modeled quantities separate. The production designation is 35-135mm f/3.5-4.5, while paraxial calculation from the transcribed d-line prescription gives 35.958411 mm and 131.527694 mm at the two source zoom endpoints. The viewer uses the f/3.608 and f/4.56 values from Table 4.
 
 ## Optical Architecture
 
@@ -196,7 +196,7 @@ Two independently coded first-order methods—a sequential height/reduced-angle 
 | Patent Table 4 focal length | 35.9 mm | 131.5 mm |
 | Residual | +0.058411 mm | +0.027694 mm |
 | Calculated BFD from r27 | 53.268774 mm | 78.369634 mm |
-| Modeled f-number | 3.610666 | 4.556630 |
+| Design f-number | 3.608 | 4.56 |
 | r1-r27 vertex track | 88.740 mm | 88.740 mm |
 
 The wide-end EFL differs from the printed 35.9 mm by 0.058411 mm, slightly more than a strict half-last-digit interval of 0.05 mm. That discrepancy is retained explicitly. The accepted comparison uses 0.10 mm because both the system focal length and many prescription entries are printed to finite precision; no patent value is silently adjusted.
@@ -207,7 +207,7 @@ The surface-by-surface Petzval sum, using `phi/(n·n′)` at each refracting sur
 
 Table 4 publishes no r27-to-image distance. The model therefore appends the independently calculated d-line paraxial infinity-focus BFD at each endpoint: 53.268774 mm at wide and 78.369634 mm at tele. These values are deterministic normalization distances, not patent-published `d27` spacings.
 
-The patent locates the diaphragm at r14 but gives no physical aperture diameter. Solving from the two published f-numbers independently implies stop semi-diameters of approximately 9.0784 mm and 9.0650 mm. The model uses their rounded mean, 9.071709 mm, as a fixed inferred physical stop radius. With that radius, the final prescription produces f/3.610666 and f/4.556630. Agreement with the nominal model values is calibration consistency, not an independent measurement of the manufactured iris.
+The patent locates the diaphragm at r14. Its endpoint f-numbers imply paraxial stop radii of approximately 9.0784 and 9.0650 mm. The viewer sizes the stop at each endpoint and interpolates the design f-number in between. [Minolta’s MD Zoom Lenses manual](https://www.massimoscottinelweb.com/Immagini%20ridotte%20per%20SITO%20web/Minolta%20pubblicit%C3%A0%20e%20cataloghi%20d%27epoca/Libretti%20di%20Istruzione/Minolta%20MD%20Zoom%20Lenses%20Instruction%20Manual%20E-G-F-S%209222-9002-06%20N002-B1.pdf#page=7) gives minimum apertures of f/32 at 35 mm and f/38 at 135 mm.
 
 ### Modeled semi-diameters and geometry
 

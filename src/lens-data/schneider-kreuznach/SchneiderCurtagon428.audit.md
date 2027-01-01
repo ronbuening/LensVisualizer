@@ -32,3 +32,11 @@ Direct local-site review against US2824495 p. 1 confirms the retained front meni
 Added CDGM H-QK1 from the manufacturer’s June 2022 Optical Glass Data Sheet, printed p. 66 / PDF p. 68. Its nd 1.470470 / νd 66.88 differs from L4's patent coordinate by −0.000230 / −0.32, within the unchanged compatibility guard. All six Sellmeier constants, including negative L3, were visually checked in the PDF; the catalog passes its coordinate/spectral-order consistency checks. L4 now has a compatible spectral proxy and all seven elements are covered. The modern curve is not evidence that CDGM supplied the production glass. No catalog line indices, APD flag or partial dispersion is copied into the patent prescription. Named the six existing proxies as well so annotations agree with the live dispersion readout.
 
 The local US2824495 title page abbreviates the assignee as Jos. Schneider & Co., Kreuznach. US3005379 p. 2 names the same Kreuznach organization as Jos. Schneider & Co., Optische Werke. Consolidated the shortened metadata name into that existing canonical entity, retained the exact source wording in the analysis, and added shared alias guardrails. The later GmbH & Co. KG legal style remains separate. Focus stays disabled with no zoom travel; the caption distinguishes the 3 ft production specification from the fixed patent model.
+
+## 2027-01-01 — Production specifications and optical evidence
+
+US 2824495 sole at infinity. JAPB documents the Retina DKL 28/4 as 7/6, near 90 cm, five straight blades. Kamerastore independently lists five. No transfer of Exakta glass margins or motion from external focus throw.
+
+Record 5 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[japb.net](https://japb.net/gear/gear-review-index/ds_schneider-kreuznach_28f4-retina-curtagon/) · [kamerastore.com](https://kamerastore.com/en-us/products/schneider-kreuznach-28mm-f4-retina-curtagon)

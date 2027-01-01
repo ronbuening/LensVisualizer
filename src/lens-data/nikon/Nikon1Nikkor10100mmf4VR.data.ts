@@ -43,6 +43,7 @@ const LENS_DATA = {
     elementCount: 19,
     groupCount: 12,
     focalLengthMm: { marketing: [10, 100], design: [10.3026, 96.99284] },
+    fNumber: { marketing: 4, design: 4.12 },
     closeFocusM: { marketing: 0.35 },
   },
 
@@ -293,6 +294,7 @@ const LENS_DATA = {
     },
   ],
 
+  // Fig. 18A. S6A–9 span about 35 px / 6.55 mm. S8 carries the shoulder of the compound element.
   surfaces: [
     { label: "1", R: 145.1831, d: 1.7, sd: 19.9, medium: 1 },
     { label: "2", R: 36.639, d: 8.1, sd: 19.8, medium: 2 },
@@ -308,7 +310,7 @@ const LENS_DATA = {
       asphere: { K: 19, A4: 9.17458e-5, A6: -6.51986e-7, A8: 2.6989e-9, A10: -1.23751e-11 },
     },
     { label: "7", R: 87.0031, d: 1.1, sd: 8.1, medium: 5 },
-    { label: "8", R: 8.3001, d: 5.35, sd: 6.1 },
+    { label: "8", R: 8.3001, d: 5.35, sd: 6.1, rimExtensionSd: 8.1 },
     { label: "9", R: -12.6073, d: 1, sd: 5.3, medium: 6 },
     { label: "10", R: -32.7993, d: 0.8, sd: 5.4 },
     { label: "11", R: 41.1197, d: 2.95, sd: 5.5, medium: 7 },
@@ -356,9 +358,9 @@ const LENS_DATA = {
   zoom: {
     // (moved from publishedStations) The close-focus row is source-tabulated.
     stations: [
-      { focalLengthMm: 10.3026, nominalFNumber: 4, closeFocusM: 0.398, label: "Wide", published: true, publishedFocus: [1] },
-      { focalLengthMm: 30, nominalFNumber: 5.6, closeFocusM: 0.498, published: true, publishedFocus: [1] },
-      { focalLengthMm: 96.99284, nominalFNumber: 5.6, closeFocusM: 0.698, label: "Tele", published: true, publishedFocus: [1] },
+      { focalLengthMm: 10.3026, nominalFNumber: 4.12, closeFocusM: 0.398, label: "Wide", published: true, publishedFocus: [1] },
+      { focalLengthMm: 30, nominalFNumber: 5.48, closeFocusM: 0.498, published: true, publishedFocus: [1] },
+      { focalLengthMm: 96.99284, nominalFNumber: 5.81, closeFocusM: 0.698, label: "Tele", published: true, publishedFocus: [1] },
     ],
     step: 0.004,
   },

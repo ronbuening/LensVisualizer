@@ -225,7 +225,7 @@ const LENS_DATA = {
 
   gaps: { "13": { label: "D13", values: [[6.53, 34.05, 61.58]] } },
 
-  aperture: { nominalFNumber: 4, fStops: [4, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32 },
+  aperture: { blades: 8, nominalFNumber: 4, fStops: [4, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32 },
 
   groups: [
     { text: "1a", fromSurface: "1", toSurface: "8" },

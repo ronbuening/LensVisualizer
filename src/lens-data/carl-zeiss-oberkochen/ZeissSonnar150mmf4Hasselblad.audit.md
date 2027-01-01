@@ -190,3 +190,12 @@ The F5 row it used before missed by +0.00202 / −0.27.
 
 Paraxial colour from the d focus moves from C +0.161, F −0.132, g −0.040 mm to C +0.171, F −0.159, g −0.091 mm. For the f/4 marginal ray, g moves
 from +0.538 to +0.474 mm. The patent has no aberration figures, only the four sections, so there is no plot to compare.
+
+## 2026-12-31 — CF production section
+
+[Zeiss, Sonnar T* 4/150 CF, 10 11 14, p. 1](https://125px.com/docs/manuals/lenses/medium_format/hasselblad_200_500/hasselblad_cf/Sonnar4_150mm_CF_101114_e.pdf#page=1)
+shows the tall front singlet, first cemented pair with stepped rim, wide diaphragm space and smaller
+rear doublet widening at its exit. Rear and front heights measure about 128 and 147 pixels on the
+same page, close to the 19.7/22.6 ratio of the model. This corroborates the form in US 2,720,140,
+Fig. 3. The pupil differences above still preclude treating the factory and patent tables as identical.
+Retained the S5 and S6 lands and the patent stop position.

@@ -24,3 +24,13 @@ Narrow surface/image-circle/aperture/full-frame-field gates pass. Reused source 
 - Remove the resolver-excluding Unmatched word from four coordinate labels so future legitimate catalog rows can be considered. Current coverage stays 12/16 and these four still have no active curve. Every source numeric field, partial, shape/control and the prior movement/runtime qualifications remain unchanged. No new full shape or whole-lens review count; no vendor/melt/chemistry claim.
 
 The retained complete official HOYA July2026 all-products AGF was subsequently located in the local source archive (`tmp/pdfs/HOYA20260707_include_obsolete.agf`, SHA25657e4b9b214570769fe4f6829a3dff16ba62d23add2212bf204e3139d924ee655). Its435 records were directly reinspected October31 and still supply no compatible row for the four retained coordinate classes. The earlier network timeout is a fresh-download limitation, not missing access to these source bytes; no new retrieval date is invented.
+
+## 2026-12-31 — Production section comparison
+
+[Canon optical section](https://www.canon.com.cn/product/tse24f35lii/). US 2010/0208366 Numerical Example 1, Fig. 1 at infinity (24.26 mm), zero shift and tilt. The Canon China section places its asphere first and UD members third, thirteenth and fifteenth. It shows a second step outside the deep front concavity. The molded blank does not define the optical cut. The stated 11 groups still differ from the 10 groups modeled. The drawing cannot locate a new air gap reliably. Preserve the numerical table.
+
+## 2026-12-31 — Production geometry follow-up
+
+US 2010/0208366 A1, Numerical Example 1, Fig. 1 (p. 2, infinity, 24.26 mm, centered with zero tilt and shift). At 2600 pixels on the long page axis the first two blanks have approximate half-heights of 298 and 192 pixels. Their rear concavities terminate at about 192 and 159 pixels, then continue flat to the rims. At roughly 11.9 px/mm these breaks agree with the tabulated clear semi-diameters of 16.425 and 13.32 mm to within the drawing precision. Extend only the opaque lands on 2A and 4 to the opposite-face radii of 24.965 and 15.72 mm. The production illustrations suggest an additional outer step whose dimensions remain unknown. Shared interfaces 8, 11, 15, 18, 19 and 24 leave ten air-separated groups among sixteen elements. The illustrations do not locate the extra separation implied by Canon’s eleven groups.
+
+[Production reference](https://www.canon.com.cn/product/tse24f35lii/) · [Comparison section](https://www.marcocavina.com/articoli_fotografici/Canon_24mm_evolution/00_pag.htm)

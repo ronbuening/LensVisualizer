@@ -29,3 +29,11 @@ Follow-up validation: typecheck, formatting, lint and all 2,717 tests in 276 fil
 ## 2026-09-21 — Maker normalization
 
 Changed `maker` from `Carl Zeiss` to the established `Carl Zeiss Oberkochen` catalog family. The CARL ZEISS display branding and `Carl Zeiss AG` patent assignee are retained as separate metadata.
+
+## 2027-01-01 — Production specifications and optical evidence
+
+US 20170307860 Example 1 Fig. 7 infinity. Cinematechnic specifically distinguishes ten iris leaves in the 135 mm Ultra Prime from nine on other Ultra Primes. ARRI’s focal specification identifies the T1.9 PL version. No section of the moving optical cell.
+
+Record 10 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[cinematechnic.com](https://cinematechnic.com/optics/cinematechnic_zeiss_cine_primes_part-2/) · [arri.com](https://www.arri.com/en/cine-lenses/arri-zeiss-fujinon-lenses/legacy/ultra-prime-lenses/arri-ultra-prime-lenses-technical-data)

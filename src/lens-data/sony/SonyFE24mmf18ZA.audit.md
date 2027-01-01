@@ -36,3 +36,9 @@ All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugate
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-31 — Production drawing comparison
+
+US 2013/0033768 A1 Numerical Example 2 Fig. 4 at infinity. Sony’s fall 2012 catalog p. 60 shows the broad cut on the first shell, two descending menisci, long air gap and the deep recess facing that gap in the cemented unit. The marked aspheric positive, thinner negative and separate tall ED exit agree. The diagram cannot establish the sizes of the flats or the changes in D12 and D14 at close focus.
+
+[Sony Alpha catalog, fall 2012, PDF p. 31](https://static.digitecgalaxus.ch/Files/9/6/2/4/7/6/Alpha_Lens_Brochure_Fall_2012.pdf#page=31)

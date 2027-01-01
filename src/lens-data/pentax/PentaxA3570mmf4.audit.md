@@ -284,3 +284,11 @@ Left open:
 - The gap after S6 is the printed d6 (41.111 / 3.821 mm) less a constant 1.9105 mm.
 - The gap after S14 is the file's calculated image distance, not a transcribed row.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+US 4812022 Example 3 Fig. 9 wide infinity. Mubou-an references Nakamura’s 使うペンタックス and distinguishes 7/7, 58 mm, 330 g from the 7/6 FA35–80. PentaxForums and K-mount agree on six blades. No scalable section at either 36 or 68.5 mm patent station.
+
+Record 6 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[note.com](https://note.com/2378tcdf/n/n3c0ab49644b6) · [pentaxforums.com](https://www.pentaxforums.com/lensreviews/SMC-Pentax-A-35-70mm-F4-Zoom-Lens.html?page=2) · [kmp.pentaxians.eu](https://kmp.pentaxians.eu/lenses/medium/a35-70f4/)

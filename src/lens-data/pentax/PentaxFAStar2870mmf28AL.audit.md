@@ -211,3 +211,23 @@ Open: the L1 rear / resin rim (24 mm against the figure's 21.3 mm) and the slope
 field limit no longer depends on S2/S3A. The resin's `Unmatched` label cannot be improved from the patent: Table 3 gives
 only nd 1.52010 and νd 50.8, and columns 2 and 7 call it a resin layer cemented to a glass lens, with no name, no
 other line indices and no partial dispersion.
+
+## 2026-12-31 - Production reference check
+
+US 5,568,323, Example 3 at infinity. The corresponding Figs. 9–10 are incompatible with the four-unit prescription. The archived Ricoh diagram read supports a hybrid L1 with a different flange and marked rear L12–13. The overlay borrows Example 5 Fig. 17, so it cannot resolve the Example 3 openings.
+
+[Source](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/image/construct/sz-faz28-70f28.jpg)
+
+## 2027-01-01 — Production specifications and optical evidence
+
+US 5568323 Example 3 Figs. 9–10 infinity (disputed). Both registers give eight blades for the FA★ 28–70 mm f/2.8 AL power zoom. They do not resolve the attribution of the moving units and hybrid asphere to this example.
+
+Record 8 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[kmp.pentaxians.eu](https://kmp.pentaxians.eu/lenses/short/fa28-70f2-8/) · [Canon PowerShot brochure](https://www.pentaxforums.com/lensreviews/smc-pentax-fa-star-28-70mm-f2.8-macro-power-zoom-lens.html)
+
+## 2027-01-01 — Production evidence and identification limits
+
+US 5568323 Example 3 Figs. 9–10 infinity (disputed). Akagi photographs the actual 28–70 nameplate but explicitly questions the engraved diagram. Its stylized equal-height stacks and expanding image cone do not identify the zoom setting, hybrid boundary or exact spacing. Keep the example attribution open.
+
+[photoandculture-tokyo.com](https://photoandculture-tokyo.com/contents.php?i=719) · [photoandculture-tokyo.com](https://photoandculture-tokyo.com/dat/contents/719/cb62c6b1eab29e7.jpg)

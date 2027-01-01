@@ -119,3 +119,9 @@ Every added declaration is `consistent` with `referenceDiscriminated: true`. The
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 32. `fStops` lists f/22 and f/32, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-31 — Flat rim correction
+
+US 2020/0319427 A1, Example 1, Fig. 1(a), PDF p. 2. The XCD 65 mm section confirms the second cemented pair and its small rear shoulder. S6 on L14 extends from 8.35 to 9.85 mm. The [section from Hasselblad](https://cdn.hasselblad.com/datasheets/xcd-lenses/XCD65-Datasheet-en.pdf#page=1) corroborates the outline. The flat spans use the existing clear radii and the adjacent rim heights in the model. The drawings establish the shape, with no change to the optical apertures.
+
+Canonical validation and the rim check passed. Sampled diffraction MTF and illumination at the initial focus and zoom settings were unchanged at full and half stop radius.

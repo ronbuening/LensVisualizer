@@ -9,19 +9,19 @@
 **Filed:** March 15, 1978
 **Granted:** January 8, 1980
 **Title:** Modified Gauss Type Lens System
-**Example details:** Table 2
+**Example details:** Table 2, Fig. 3
 
 **US Patent 4,182,550**, "Modified Gauss Type Lens System." Inventor: Tamikazu Yamaguchi. Assignee: Minolta Camera Kabushiki Kaisha, Osaka, Japan. Filed March 15, 1978; granted January 8, 1980. Japanese priority date: March 23, 1977 (JP 52-32728). A Certificate of Correction was issued July 15, 1980, correcting condition (5) from $N_3 < 1.67, N_4 < 1.67$ to $N_3 > 1.67, N_4 > 1.67$.
 
-The prescription used here is **Embodiment 2** (Table 2), the f/1.4 variant. The patent discloses three embodiments: Embodiment 1 at f/1.2 with 2ω = 46°, Embodiment 2 at f/1.4 with 2ω = 46°, and Embodiment 3 at f/1.8 with 2ω = 52°. Embodiment 2 is identified as the design corresponding to the production Minolta MD 50mm f/1.4 lens based on the following convergent evidence:
+The prescription used here is **Embodiment 2** (Table 2), the f/1.4 variant. The patent discloses three embodiments: Embodiment 1 at f/1.2 with 2ω = 46°, Embodiment 2 at f/1.4 with 2ω = 46°, and Embodiment 3 at f/1.8 with 2ω = 52°. The likely production counterpart is the 49 mm filter-thread MD Rokkor 50mm f/1.4. The following evidence supports this attribution, though the patent names no production model.
 
-1. **Element and group count.** The patent specifies 7 elements in 6 groups; the production MD 50mm f/1.4 (MD-I and later MD-III versions) is documented at 7 elements in 6 groups.
+1. **Element and group count.** The patent specifies seven elements in six groups. [Lens QA Works](https://minolta.su/minolta-md-rokkor-50mm-f1-4-md2/) records that arrangement for the 49 mm MD II. The earlier 55 mm MD Rokkor-X has five groups.
 2. **Aperture.** Embodiment 2 specifies f/1.4, matching the production lens exactly.
 3. **Field angle.** The patent specifies 2ω = 46°; the production lens covers a 46–47° field on 35mm film.
 4. **Focal length.** At the patent's normalized $f = 100$, a ×0.5 scale yields $f ≈ 50$ mm, matching the production focal length.
 5. **Close focus distance.** The production lens focuses to 0.45 m, consistent with the MD series that succeeded the MC Rokkor-PG (which focused to 0.55 m).
 6. **Back focal distance.** The patent states $f_b' = 72.35$ (72.4% of focal length). At production scale this gives 36.2 mm, which is physically compatible with the Minolta SR mount's 43.5 mm flange distance — the last surface sits approximately 7.3 mm inside the barrel from the mount flange.
-7. **Patent timing.** The Japanese priority date of March 1977 aligns with the transition from the MC Rokkor-PG series (1973–1977, 5-group design) to the redesigned MD series.
+7. **Patent timing.** The Japanese priority date of March 1977 precedes the 1979 MD II specimen type catalogued by Lens QA Works.
 
 The earlier MC Rokkor-PG 50mm f/1.4 used a 7-element, 5-group optical formula — one fewer air-separated group. The patent text notes that the six-group, seven-element modified Gauss topology was already established in the prior art, citing nine or more existing designs of this type. What distinguishes this patent from its predecessors is not the 6-group topology itself, but rather the specific set of seven design conditions (detailed in the Aberration Correction Strategy section below) that enable an unusually long back focal distance — exceeding 70% of the focal length even at f/1.2 — while maintaining well-corrected aberrations. The patent states that this combination "is not disclosed by any of the lens system in the aforementioned prior art."
 
@@ -174,7 +174,7 @@ The six-group, seven-element modified Gauss type was well established by the lat
 
 What the patent claims as novel is the specific parametric framework — seven design conditions governing surface-power ratios, refractive indices, spacing proportions, and Abbe-number ordering — that together enable a back focal distance greater than 70% of the focal length at f/1.2 and approximately 80% at f/1.8, while maintaining acceptable aberration correction across a 46–52° field. The patent states this combination is "not disclosed by any of the lens system in the aforementioned prior art." In essence, the novelty lies not in the architecture but in the balance: Yamaguchi found a region of the parameter space where the long BFD demanded by SLR mirror clearance coexists with well-corrected spherical aberration, flare, and field curvature at extreme apertures.
 
-Within Minolta's own product lineage, the transition from the MC Rokkor-PG (7 elements, 5 groups, introduced 1973) to the MD series (7 elements, 6 groups, introduced circa 1977) adopted the 6-group topology. Whether the MC Rokkor-PG's 5-group formula derived from a Minolta in-house design or a different patent is not established in this document. The MC Rokkor-PG had a minimum focus distance of 0.55 m and a 55 mm filter thread; the MD series improved the MFD to 0.45 m. All MD variants — MD-I (55 mm filter), MD-II, and MD-III/New MD (49 mm filter, lighter construction) — share the same 7-element, 6-group optical formula described in this patent.
+Minolta’s [XD-11 brochure, p. 34](https://www.minolta.suaudeau.eu/ressources_iconographiques/XD_11.pdf#page=18) shows a seven-element, five-group 50mm f/1.4 MD Rokkor-X with a 55 mm filter thread. Its second and third elements share an interface. In Fig. 3 of the patent, a 4.2 mm air gap at the normalized scale separates those elements. This distinction rules out the early MD I as a direct layout match. A six-group specification alone cannot confirm the exact prescription of later versions.
 
 ---
 
@@ -200,9 +200,9 @@ The marginal ray was launched at the entrance pupil semi-diameter of 35.71 mm ($
 
 All estimated semi-diameters were verified against four constraints: sd/|R| < 0.88 for all surfaces (well within the 0.90 spherical limit, providing margin), positive edge thickness ≥ 0.3 mm at each element, cross-gap sag intrusion ≤ 90% of the air gap, and element front-to-rear SD ratio ≤ 1.25. Three surfaces required capping at their sd/|R| limits: R3 (L2 front, 0.83), R6 (L3 rear, 0.88), and R7 (L4 front, 0.78). R7 is further capped at 12.75 mm by the full S6→S7 central air-lens clearance across the stop gap, keeping the two strongly curved facing surfaces inside the renderer's 90% intrusion threshold. The most constrained elements by edge thickness are L1 (0.45 mm at the rim) and L7 (0.33 mm).
 
-At production scale (×0.5), the front element semi-diameter is 21.8 mm (43.6 mm diameter), which is comfortably within both the 55 mm filter thread of the MD-I/MD Rokkor and the 49 mm filter thread of the later MD-III.
+At the chosen scale, the modeled front element has a semi-diameter of 21.8 mm. The 49 mm filter thread provides only a rough size comparison.
 
-**Stop position.** The patent does not specify the aperture stop as a separate surface. It was placed 14 mm (patent scale) into the 29.3 mm air gap $D_6$ between L3 rear and L4 front, estimated from the Fig. 2 cross-section iris placement. This splits $D_6$ into 14.0 + 15.3 mm (patent), or 7.0 + 7.65 mm at production scale.
+**Stop position.** The patent does not specify the aperture stop as a separate surface. It was placed 14 mm (patent scale) into the 29.3 mm air gap $D_6$ between L3 rear and L4 front, estimated from the Fig. 3 cross-section iris placement. This splits $D_6$ into 14.0 + 15.3 mm (patent), or 7.0 + 7.65 mm at production scale.
 
 ---
 

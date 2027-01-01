@@ -38,3 +38,9 @@ attributed the difference to the L6/L7 gap; the header and analysis are correcte
 The other six examples of US 8,248,716 B2 were counted: none has eleven elements in eight groups (Example 6, the only
 other eleven-element f/2 design, has ten groups and a third aspherical element). Olympus marks ED glass at L9 and
 Super HR glass at L5; Example 1 prints nd 1.88300 / νd 40.80 at L9 and nd 1.72151 at L5, and its νd 70.23 glass at L4.
+
+## 2026-12-31 - Cross-section evidence
+
+US 8248716B2 Numerical Example 1 Fig. 1a/b infinity and 200 mm. Reconfirmed Olympus 11/8 with apparent L3–5 triple against 0.635 mm patent gap giving 11/9. Trial S2 clear 8.5 plus rear land to 10.4 approximated front shoulder but cut full-opening 42° transmission from 27.20% to 24.97%. Reject transfer from this differing production design.
+
+[jp.omsystem.com](<https://jp.omsystem.com/cms/content/000114305.jpg>)

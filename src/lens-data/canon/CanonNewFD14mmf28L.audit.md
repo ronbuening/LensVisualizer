@@ -37,3 +37,9 @@ Surface 2, the steep rear of the L1 meniscus, needs 23.80 mm, past the default 6
 The validator accepts the new values and the image-circle floor still reports nothing undersized. The field-coverage
 audit reads 98%: the declared 57° field ends at 21.22 mm, and barrel distortion puts the corner at 57.5°. The analysis
 note quotes no semi-diameter values, so it is unchanged.
+
+## 2026-12-31 — Production geometry follow-up
+
+JP S57-64716 A, sole prescription, Fig. 1 (p. 4, infinity). On a 3400-pixel page the large front meniscus has an outer radius near 300 pixels. Its rear curve ends about 235 pixels off axis and runs vertically to roughly 273 pixels before a bevel returns to the outside edge. At approximately 9.7 px/mm, keep the 24.3 mm clear radius required by the wide field and add an opaque land to 28.1 mm on R2. The manufacturer lists fourteen elements in ten groups. Confirmation of the shoulder against an original factory section remains open.
+
+[Production reference](https://global.canon/en/c-museum/product/nfd195.html)

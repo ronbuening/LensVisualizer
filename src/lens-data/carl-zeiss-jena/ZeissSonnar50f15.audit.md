@@ -48,3 +48,9 @@ N-SF8 row used before missed by −0.00006 / +0.31. N-SF8 is a modern lead-free 
 
 Paraxial colour from the d focus moves from C +0.095, F −0.164, g −0.233 mm to C +0.090, F −0.154, g −0.226 mm. Fig. 2 compares the spherical aberration of
 two designs with one curve each and names no line, so there is no colour plot to compare.
+
+## 2027-01-01 — Production evidence and identification limits
+
+US 1975678 Fig. 1 infinity. Leitz lot A00961 explicitly describes the scale on no. 1415914, a 1932 example, as ending at f/8. Pacific Rim independently dates f/11 to 1934 and f/16 to 1935. The wider range in the model spans later versions and must not be attributed to the earliest barrel.
+
+[leitz-auction.com](https://www.leitz-auction.com/en/Carl-Zeiss-Jena-f.-Contax-Sonnar-1.5-5cm/A00961) · [pacificrimcamera.com](https://www.pacificrimcamera.com/pp/zicontax50f15.htm)

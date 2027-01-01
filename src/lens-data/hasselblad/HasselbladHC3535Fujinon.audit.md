@@ -324,3 +324,9 @@ Second-pass final local gates: typecheck, format check, lint, 5,131 tests across
 eight glass-report suites (9 checks), and production build (1,687 prerendered routes)
 passed. Source limitations above remain qualified; no heuristic failure was relabeled
 as a pass. Existing UTC changelog entries are unchanged. No patent or scratch file is staged.
+
+## 2026-12-31 — Front shoulders and central clearance
+
+The [Hasselblad HC 3.5/35 sheet](https://www.robisa.es/wp-content/uploads/2021/03/hc35-v3_en.pdf#page=1) and US 2004/0136095 A1 Fig. 1 show the square outer rims of L2 and L3 with flat annuli at the rear. Using the 16.182 mm S17 reference and the 760 px section (about 5.8 px/mm), the corresponding outer radii are approximately 25.2 and 18.6 mm. Use clear caps of 17.4 and 14.7 mm at S4 and S6. The first estimate is clearance limited against S5. These are inferred lands. The drawing gives no independent axial cut depths.
+
+L5 and L6 reach about 10.6 mm on their outer faces. The inner faces cannot both reach that radius. Their relative sag would consume 0.24 mm in a 0.18 mm gap. Preserve the 8.8 mm facing radii and the axial warning. The aperture audit still reports f/3.7145 against f/3.6, limited by S11. This diagnostic scales the stop-rule f-number by the transmitted pupil fraction. It differs from the entrance-equivalent value in the original analysis. No changes to S17, iris, radii of curvature or spacings.

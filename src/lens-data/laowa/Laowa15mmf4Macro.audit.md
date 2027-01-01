@@ -87,3 +87,9 @@ All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugate
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 32. `fStops` lists f/22 and f/32, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-31 - Cross-section evidence
+
+CN 205427291U Example 2 Fig. 3 infinity. Laowa 2021 catalogue printed p. 13 shows oversized thin front dome, stepped high-index shells, green ED waist, thick SF rear block and smaller MF assembly behind a long gap. Retain 16 mm f/4.1 design versus 15/4 marketing.
+
+[laowa.nl p. 8](<https://laowa.nl/wp-content/uploads/sites/15/2025/05/LAOWA_Product-catalogue_2021.pdf#page=8>)

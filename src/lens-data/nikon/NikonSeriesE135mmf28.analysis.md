@@ -144,7 +144,7 @@ All four elements satisfy the index and dispersion inequalities under the printe
 
 The patent omits clear-aperture semi-diameters. The data-file semi-diameters are inferred rather than patent-transcribed. The governing constraints were the on-axis f/2.8 marginal-ray bundle, the 52 mm front filter thread of the production lens, element front/rear semi-diameter ratio not exceeding 1.25, positive edge thickness at all rims, and signed cross-gap sag intrusion not exceeding 90% of the air gap.
 
-The selected front semi-diameter is 25.785 mm after production scaling, intentionally close to the physical aperture implied by a 52 mm filter thread. The inferred stop semi-diameter is 12.285 mm after scaling. This produces the correct f/2.8 entrance pupil in the paraxial trace for the adopted stop position. Wide-open full-diagonal off-axis rays vignette at the front group; this is an expected consequence of the compact 135mm f/2.8 geometry rather than a transcription error.
+The selected front semi-diameter is 24.9 mm after scaling the production drawing. The inferred stop semi-diameter is 12.285 mm after scaling. This produces the correct f/2.8 entrance pupil in the paraxial trace for the adopted stop position. Wide-open full-diagonal off-axis rays vignette at the front group; this is an expected consequence of the compact 135mm f/2.8 geometry rather than a transcription error.
 
 ## Verification Summary
 
@@ -183,4 +183,4 @@ The design should be compared against the contemporary AI Nikkor 135mm f/2.8, no
 
 ## F-mount Outline Recheck
 
-Both halves of the common patent Fig. 1 show a vertical seat at the concave surface-6 end. The measured source cap/edge share is approximately 0.75 ± 0.010 at native 300ppi. The model preserves its existing 20.52mm clear cap and extends the opaque land to the opposite face’s 21.6mm rim; its adopted cap share is 0.95. Surface 2 follows a continuous curve to the common 25.785mm front-element rim. These inferred outlines preserve the numerical prescription and the source’s beveled L2 edge. Surface, image-circle and nominal f/2.8 aperture checks pass, with no hidden trimming in nine sampled renderer states.
+The three embodiments share Fig. 1 of US 4,303,314. [Nikon’s Series E 135mm section](https://imaging.nikon.com/imaging/information/story/0076/img/pic_01.jpg) gives more specific proportions for the production lens. Scaling the glass vertices gives an estimated 24.9 mm front radius and 13.8 mm rear radius. The third element has a chamfer beside the stop. The model approximates it with a flat cut 5.07 mm from the vertex of surface 6, leaving about 15.59 mm of clear radius inside the 18.7 mm blank. The stop position remains an estimate.

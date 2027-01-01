@@ -34,3 +34,9 @@ Patent: US 3,459,469, Example 1
 - Confirmed coefficient-backed catalog dispersion for four of five elements. L3 exactly matches an archival Sumita
   SK1 index/Abbe row, but no source-verified dispersion coefficients are available in the retained official catalogs;
   it therefore remains a vendor-unspecified SK1 class on the Abbe fallback rather than receiving invented provenance.
+
+## 2026-12-31 — Cross-section refinement
+
+The five-element [Asahi Pentax SL booklet, printed p. 24](https://cameramanuals.org/pentax_pdf/pentax_sl.pdf#page=27) shows the low negative element before the stop and the slightly larger final positive. US 3,459,469 Fig. 1 spans approximately 674 native pixels over 76.23 mm, or 8.84 px/mm. The isolated negative measures about 110 px at the front and 96 px at the rear bevel. Model it at 12.5 and 10.9 mm, with the last blank at 13.8 mm. The short diagonal chamfers are approximated with unequal radii. There is no square shoulder to cut. The outer front heights retain clearance for the 27 mm entrance beam.
+
+The axial aperture check passes. The 9° field limit reaches 99.5% of the corner height at infinity. The full corner would require approximately 9.04°. Optical curvature, glass, spacing and iris remain unchanged.

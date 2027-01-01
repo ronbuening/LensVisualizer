@@ -53,3 +53,9 @@ Residuals retain the authored prescription and image plane. Every declared state
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-31 — Production section
+
+US20150168697 A1 Example 4 Fig. 4A–C. Olympus 40–150/2.8 PRO shows the wide configuration. Tall ED front block next to smaller negative unit, long central opening, isolated EDA, tight cluster dropping to a small waist and wider spaced rear assembly agree. Cannot read the two focus travels from this section.
+
+[Olympus lens catalog, PDF p. 9](https://m.media-amazon.com/images/I/C1JlWGLSzmS.pdf#page=9)

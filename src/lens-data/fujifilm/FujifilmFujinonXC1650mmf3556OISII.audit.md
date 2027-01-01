@@ -115,3 +115,11 @@ The analysis rim-departure table and aperture/illumination prose now use the rev
 - The source tabulates all three infinity states. The focal lengths match (16.49 / 27.98 / 48.56 mm).
 - The zoom gaps after S3, S9 and S21 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+US 2014/0368925 A1 Example 1 Fig. 1 wide infinity. Fujinon JA-7 specifically names XC16–50 OIS II, 12/10 with three aspheres and one ED, 7 blades to f/22 and 15 cm wide versus 35 cm tele macro. The II has 65.2 to 98.3 mm barrel travel endpoints. No evidence that the earlier drawing transfers the internal clearances.
+
+Change the smallest selectable aperture from f/16 to f/22. Record the 7 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[dl.fujifilm-x.com, PDF p. 8](https://dl.fujifilm-x.com/support/manual/lenses/lens_xc16-50mmf35-56_2_xc50-230mmf45-67_2_manual_17lang_05.pdf#page=8)

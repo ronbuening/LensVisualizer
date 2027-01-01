@@ -12,7 +12,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Semi-diameters estimated from FIG. 3 (iris-mark and vertex-span scales), floor-checked
  * by real-ray trace at f/5; not factory data. r18 stays 14.2 mm (its sphere meets r19
  * at 14.88 mm, below the 15.0 mm f/5 marginal-ray height), so the axial beam is
- * clipped to about f/5.28; f/5 would require overlapping glass.
+ * clipped to about f/5.27; f/5 would require overlapping glass.
  * Fig. 3 is schematic and its spacings match no published zoom station.
  * Both focus states repeat infinity geometry; the marketed 4 m limit is not modelled.
  */

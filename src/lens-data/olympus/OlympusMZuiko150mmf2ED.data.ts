@@ -30,7 +30,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║                                                                    ║
  * ║  NOTE ON SEMI-DIAMETERS:                                           ║
  * ║    The patent does not publish clear apertures. Semi-diameters     ║
- * ║    are inferred from paraxial marginal/chief-ray traces, then      ║
+ * ║    follow Fig. 1A, checked against real wide-open beams and        ║
  * ║    constrained by the production 82 mm filter thread, signed       ║
  * ║    cross-gap sag clearance, and front/rear element SD ratios.      ║
  * ║    Full-field wide-open front-group rays are necessarily clipped   ║
@@ -256,28 +256,30 @@ const LENS_DATA = {
     },
   ],
 
+  // Fig. 1A, 8.10 native px/mm. S5 retains the clear cap. S6, S11 and S19
+  // terminate in opaque cuts with clearance across the full focus range.
   surfaces: [
     { label: "1", R: 279.889, d: 9.12, sd: 41.0, medium: 1 },
     { label: "2", R: -653.223, d: 0.2, sd: 41.0 },
-    { label: "3", R: 86.709, d: 10.53, sd: 41.0, medium: 2 },
-    { label: "4", R: 672.762, d: 3.06, sd: 36.0 },
-    { label: "5", R: -372.773, d: 4.46, sd: 35.5, medium: 3 },
-    { label: "6", R: 115.609, d: 7.86, sd: 36.0 },
-    { label: "7", R: 103.086, d: 11.7, sd: 36.5, medium: 4 },
-    { label: "8", R: -247.813, sd: 35.5 },
-    { label: "9", R: 89.628, d: 12.3, sd: 35.0, medium: 5 },
-    { label: "10", R: -137.907, d: 3.85, sd: 33.0, medium: 6 },
-    { label: "11", R: 80.187, sd: 31.0 },
-    { label: "12", R: 36.976, d: 9.0, sd: 24.0, medium: 7 },
-    { label: "13", R: 548.969, d: 5.19, sd: 21.5, medium: 8 },
+    { label: "3", R: 86.709, d: 10.53, sd: 39.5, medium: 2 },
+    { label: "4", R: 672.762, d: 3.06, sd: 39.5 },
+    { label: "5", R: -372.773, d: 4.46, sd: 35.5, rimExtensionSd: 37.7, medium: 3 },
+    { label: "6", R: 115.609, d: 7.86, sd: 37.7, rimCutDepthMm: 5.36 },
+    { label: "7", R: 103.086, d: 11.7, sd: 36.2, medium: 4 },
+    { label: "8", R: -247.813, sd: 36.2 },
+    { label: "9", R: 89.628, d: 12.3, sd: 33.5, medium: 5 },
+    { label: "10", R: -137.907, d: 3.85, sd: 32.8, medium: 6 },
+    { label: "11", R: 80.187, sd: 32.8, rimCutDepthMm: 5.16 },
+    { label: "12", R: 36.976, d: 9.0, sd: 22.2, medium: 7 },
+    { label: "13", R: 548.969, d: 5.19, sd: 21.0, medium: 8 },
     { label: "14", R: 30.722, d: 3.1, sd: 17.6 },
-    { label: "15", R: 55.913, d: 4.4, sd: 17.6, medium: 9 },
-    { label: "16", R: 148.254, d: 3.6, sd: 16.5 },
+    { label: "15", R: 55.913, d: 4.4, sd: 19.0, medium: 9 },
+    { label: "16", R: 148.254, d: 3.6, sd: 19.0 },
     { label: "STO", R: "flat" },
-    { label: "18", R: -672.762, d: 2.6, sd: 14.5, medium: 10 },
-    { label: "19", R: 38.839, d: 7.3, sd: 14.5 },
-    { label: "20", R: 104.607, d: 4.2, sd: 15.0, medium: 11 },
-    { label: "21", R: -301.318, d: 44.577741, sd: 15.0 },
+    { label: "18", R: -672.762, d: 2.6, sd: 18.7, medium: 10 },
+    { label: "19", R: 38.839, d: 7.3, sd: 18.7, rimCutDepthMm: 2.97 },
+    { label: "20", R: 104.607, d: 4.2, sd: 17.0, medium: 11 },
+    { label: "21", R: -301.318, d: 44.577741, sd: 17.0 },
   ],
 
   focus: {

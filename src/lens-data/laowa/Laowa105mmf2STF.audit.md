@@ -48,3 +48,9 @@ Only two glass-label strings change in the prescription. All source pairs, numer
 The patent prints a magnification and no object distance for this state. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 - Production reference check
+
+CN 104991330 B, Example 1, Fig. 1 at infinity. In the overlay the dark absorber sits between the two stop marks. The prior maker reading indicates a different outer profile on this block. Keep the repeated S4/S5 vertex and the printed absorber geometry through the 0.15× station.
+
+[Source](https://www.venuslens.net/product/laowa-105mm-f2/)

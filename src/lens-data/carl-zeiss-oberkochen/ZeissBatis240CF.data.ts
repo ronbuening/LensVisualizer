@@ -8,13 +8,8 @@ element, so the group brackets read L1-L5 and the elements are E1-E9.
 NOTE ON SEMI-DIAMETERS: the patent prints no clear apertures. Rims are estimated from patent FIG. 1 (infinity
 panel, 11.2 px/mm at 400 dpi; scale set by 16 vertex crossings, and the drawn stop opening reads 12.1 mm against the
 derived 12.159 mm): E2 16.0, E3 13.2, E4 14.7, E5 12.7, E6 12.3, E7/E8 13.2, E9 14.2. E1 (19.2; figure 19.7) is
-the as-authored value, within measurement noise of the figure. The figure draws every element square-cut, so each
-carries one height on both faces; the flat lands it draws beyond the curve ends on the E1 rear, E3 front, E5 rear,
-E8 rear and E9 front (curve ends 12.5) cannot be rendered. Floor-checked by real-ray trace: the stop-filling axial
-beam clears every rim from infinity to the close endpoint (least margin 0.03 mm at 7A at close focus) and the corner
-chief ray is clear; off-axis vignetting at the drawn rims is retained (the patent's own FIG. 2B fans are truncated
-more than the model's). With both E9 faces at 14.2 the engine's paraxial half-field estimate is 28.68 deg (27.52 deg
-with the front at 13.0); no real ray inside the patent's 27.44 deg field reaches surface 17 above 12.6 mm.
+the as-authored value, within measurement noise of the figure. Five flat lands terminate the optical caps at 2A, 5, 11, 16 and 17.
+See the audit for the S5 clearance allowance and drawing measurements.
 Patent source image plane is retained despite Gaussian focus offsets.
 No source-listed rear plates. The patent heads its index column Nd and states the d-line, but the printed values
 are e-line indices paired with d-line Abbe numbers: five of the nine equal HOYA/OHARA catalog ne to five decimals
@@ -218,12 +213,12 @@ const LENS_DATA = {
       label: "2A",
       R: 29.0985,
       d: 12.4057,
-      sd: 19.2,
+      sd: 16, rimExtensionSd: 19.2,
       asphere: { K: 0, A4: 5.65334e-06, A6: -1.4367e-08, A8: 1.97422e-11, A10: -2.41721e-14, A12: 0, A14: 0 },
     },
     { label: "3", R: 170.9861, d: 4.9865, sd: 16, medium: 2 },
     { label: "4", R: -68.1355, sd: 16 },
-    { label: "5", R: -35.978, d: 1.2, sd: 13.2, medium: 3 },
+    { label: "5", R: -35.978, d: 1.2, sd: 12.3, rimExtensionSd: 13.2, medium: 3 },
     { label: "6", R: -454.1711, d: 2.5504, sd: 13.2 },
     {
       label: "7A",
@@ -241,7 +236,7 @@ const LENS_DATA = {
     },
     { label: "STO", R: "flat", d: 0.2 },
     { label: "10", R: 104.2271, d: 1.0224, sd: 12.7, medium: 5 },
-    { label: "11", R: 23.8723, sd: 12.7 },
+    { label: "11", R: 23.8723, sd: 11, rimExtensionSd: 12.7 },
     {
       label: "12A",
       R: 43.8452,
@@ -258,8 +253,8 @@ const LENS_DATA = {
     },
     { label: "14", R: 33.3772, d: 5.9035, sd: 13.2, medium: 7 },
     { label: "15", R: 266.453, d: 1.2815, sd: 13.2, medium: 8 },
-    { label: "16", R: 19.5017, d: 12.2639, sd: 13.2 },
-    { label: "17", R: -20.7323, d: 1.2, sd: 14.2, medium: 9 },
+    { label: "16", R: 19.5017, d: 12.2639, sd: 11.4, rimExtensionSd: 13.2 },
+    { label: "17", R: -20.7323, d: 1.2, sd: 12.5, rimExtensionSd: 14.2, medium: 9 },
     { label: "18", R: -33.4231, d: 17.5658, sd: 14.2 },
   ],
 

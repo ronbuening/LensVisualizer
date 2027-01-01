@@ -18,3 +18,9 @@ Patent: US 10,191,254 B2, Numerical Example 10
 - Surface 18 now stores the patent's 15.309 mm, with a `rearPlates` entry (N-BK7 class; S-BSL7 is the 1.51633
   variant) and gapAfter 1.000 mm. Plate check against the previous data: EFL identical; paraxial defocus unchanged
   (|Δ| < 1e-14 mm) at infinity and at the 0.25 m close-focus keyframe. Physical track grows by 0.852 mm.
+
+## 2026-12-31 - Production section comparison
+
+US 10,191,254 B2, Numerical Example 10, Fig. 10 at infinity. [Manufacturer section](https://www.sony.co.nz/electronics/camera-lenses/sel28f20-series).
+
+Sony SEL28F20 shows a tall front meniscus, a shorter nested second element, a tight middle block and opposed inner menisci. The separated, deeply curved rear pair has the same relative heights. Retain the modeled clear apertures. The schematic does not resolve additional bevels or lands.

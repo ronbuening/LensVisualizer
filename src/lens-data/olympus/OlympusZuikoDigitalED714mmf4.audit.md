@@ -255,3 +255,11 @@ Coordinator follow-up, same day: L3's rear land is applied as an inferred rim cu
 `rimCutDepthMm` 5.35, land at the former 14.7 mm rim; beams reach 13.87 mm there). The proposed S4A land (sd 24.0,
 cut 15.65) is declined: `audit:surface --scan 4A` shows the asphere turning over near 22 mm, and an asphere's `sd`
 must not go past its turnover. The surface validator, including its rim-cut beam check, reports no errors.
+
+## 2026-12-31 — Front meniscus shoulders
+
+US 7,280,284 B2 Example 3, Fig. 3(a), and the [Olympus Four Thirds instruction sheet, PDF p. 2](https://www.biofos.com/esystem/_img/elenses/7to14.pdf#page=2) show flat rear lands on both large front menisci. The large separation between the narrow last front-group element and the compact rear group identifies the 7.1 mm wide configuration. Figs. 3(b) and 3(c) retain the same front rims. The fixed L1–L2 pair stays together when L3–L8 move for 250 mm focus.
+
+Extended S2 and S4A with opaque vertical lands from the existing 24.2 and 18.2 mm clear edges to the front-face heights of 33.5 and 24.8 mm. This preserves the earlier decision to stop tracing S4A before its turnover. The lands sit 15.864 and 15.641 mm behind the respective vertices, leaving about 3.44 and 8.21 mm of glass at the outer rims. S3A clears the S2 land by 3.28 mm at its start. S5 ends inside the S4A clear radius. The S6 cut and all traced surfaces are unchanged.
+
+Surface validation passed. Neither model required a hidden trim in 1,029 sampled zoom/focus states. Infinity pupil transmission, illumination and photopic diffraction MTF at 10 and 30 lp/mm were identical at the three published zoom stations, full and half stop radius, and 0, 50, 85 and 100% field. At 250 mm focus, wide and tele axial MTF also agreed. Finite off-axis samples remained unavailable because of the modeled field limit or a failed chief ray.

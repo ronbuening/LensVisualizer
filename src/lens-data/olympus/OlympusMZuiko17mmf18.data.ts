@@ -240,7 +240,7 @@ const lensData = {
 
   gaps: { STO: { label: "d9", values: [[7.1972, 5.7877]] }, "14A": { label: "d14", values: [[2.0857, 3.4951]] } },
 
-  aperture: { nominalFNumber: 1.8, fStops: [1.8, 2, 2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { nominalFNumber: 1.716, fStops: [1.716, 1.8, 2, 2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
   /* ── Sensor-side cover plate (patent surfaces 17–18): traced, not drawn ── */
   rearPlates: [

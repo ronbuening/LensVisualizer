@@ -173,3 +173,9 @@ All18 glass substrates and3 explicit layers match source nd/νd exactly; source 
 Identical-launch shape samples:132432retained/0lost/0gained/11973bothblocked.
 
 Verification: all52 modeled nd/νd pairs freshly source-checked(48physical glass substrates+4explicit hybrid layers); source R/d/asphere coefficients/focus/stop positions/tolerances invariant. Focused surface/image-circle/field/aperture pass:17stations≥99% source-format corner, all17apertures within3%; full shared inferred-cut guard0errors/no untracedfields. Actual nine-state SVGs per lens rasterized and viewed: connected compounds, max hidden trim0. Existing dispersion/resolver/partial-line3suites94tests pass. Exact identical collimated sample comparisons use144405rays/lens and the same baseline iris to isolate shape; not flux or a finite-conjugate transmission certificate. Updated B028 aperture is independently checked by its source-FNO guard/aperture run.
+
+## 2027-01-01 — Optical layout and production evidence
+
+JP 2010-044103 A sole Fig. 1 wide by gaps despite caption, infinity. Tamron Lens Catalogue p. 24 upper left, original B003. The diagonal bonded front seam and detached AD shell step down to a high-shouldered hybrid and compact variator. Long central gap, LD doublet, narrow extra hybrid and broad final group with pinched middle match the expanded LensTip reproduction. Focus unmarked. No quantitative rim transfer.
+
+[device.report, PDF p. 24](https://device.report/m/a9cc582c246bd17c21d12696ec6ca8869b35f709a26579d479407fc28fff476c.pdf#page=24) · [lenstip.com](https://www.lenstip.com/upload3/3141_tam_18-270_bud.jpg) · [tamron.com](https://www.tamron.com/jp/consumer/lenses/data/af-lens/b003/)

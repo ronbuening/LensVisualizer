@@ -23,3 +23,9 @@ Patent: JP 2023-029039 A, Example 2
 
 - Why the old value differed: printed close row states no distance; 0.5 m is the old (production) value.
 - `catalog.closeFocusM.marketing` 0.5 m keeps the maker's figure; the focus readout names it beside the close-focus label where the two differ by more than 2 %.
+
+## 2026-12-31 — Cross-section and rim check
+
+Example 2, Fig. 4. S6–8 span 99 native px / 8.92 mm. S8 cap/edge = 137/185 (0.741 ± 0.009). JP2023029039A, page 25. The factory drawing confirms the shoulder on the concave face of the ED doublet toward the iris. At 16.7 mm outer radius the 4.57 mm cut ends at 12.363 mm. Maximum beam height was 12.170 mm through focus. The shallow steps on the other side of the doublet are at the bonded interface. Sampled MTF and relative illumination were identical at full and half pupil radius.
+
+[Manufacturer section](https://fujifilm-x.b-cdn.net/wp-content/uploads/2022/09/xf56mmf12-r-wr_specifications_mv_ja_qwer.jpg?height=327&width=388)

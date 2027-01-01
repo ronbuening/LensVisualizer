@@ -27,7 +27,7 @@ US 8,049,968 does not identify a commercial Sony lens. The production attributio
 
 Embodiment 5 remains a plausible alternative because its 70.7231 mm wide-end focal length and f/4.05 wide-end aperture are closer to the marketed endpoints. It is a weaker overall match, however: it uses rear focus by the negative sixth group and gives only 0.2598× when independently solved at 1.5 m. Embodiment 6 is selected because focus architecture and close-focus magnification are more discriminating than small patent-to-production differences in nominal focal length or f-number.
 
-Sony's published production specifications take precedence where they differ from the patent: 70–400 mm, f/4–5.6, 1.5 m minimum focus, 0.27× maximum magnification, 77 mm filter thread, nine aperture blades, Sony A mount, 135 full-frame coverage, and body-integrated rather than lens-based stabilization. The companion data file therefore uses production nominal maximum apertures of f/4.0, f/4.5, and f/5.6 at its wide, 167 mm, and tele control points. The middle value follows the documented production aperture interval of f/4.5 from 100 through 200 mm; the patent's f/4.11, f/5.18, and f/5.79 remain design values rather than `nominalFno` values.
+Sony specifies a 70–400 mm f/4–5.6 zoom with a 1.5 m minimum focus distance, 0.27× maximum magnification, a 77 mm filter thread and nine aperture blades. The A-mount lens covers the 135 format and relies on in-body stabilization. The production lens opens to f/4.5 at 167 mm. The model follows Embodiment 6 at all three zoom stations, so the maximum apertures for tracing are f/4.11, f/5.18 and f/5.79.
 
 ## Optical Architecture
 

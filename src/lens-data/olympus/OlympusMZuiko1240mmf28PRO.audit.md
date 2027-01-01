@@ -126,3 +126,9 @@ Residuals retain the authored prescription and image plane. Every declared state
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-31 — Production section
+
+US20140139720 A1 Example 5 Fig. 5A–C. Original 12–40 PRO section is consistent with the intermediate panel, with conspicuous front meniscus separated from a stepped DSA/ED block, pink element beyond the stop gap, reduced green focus cell and larger rear pair. Preserve the patent 250 mm close station.
+
+[Olympus lens guide, PDF p. 12](https://storage.googleapis.com/m.storage.refocus.store/manuals/olympus/olympus-12mm-f2-ed-msc-mzuiko-lens.pdf#page=12) · [Olympus lens catalog, PDF p. 9](https://m.media-amazon.com/images/I/C1JlWGLSzmS.pdf#page=9)

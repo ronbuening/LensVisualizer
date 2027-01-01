@@ -27,3 +27,11 @@ Wide-to-tele order is correct: G1 moves imageward, G2 objectward, and the plate 
 L6 remains unresolved in its native e-line coordinates. Removed the stale numerical nearest-match claim; other catalog labels remain explicitly qualified spectral proxies.
 
 Follow-up validation: typecheck, formatting, lint and all 2,717 tests in 276 files passed; the production build prerendered 1,397 pages. Glass reports retain 63/67 resolved batch elements and zero catalog mismatches. All six surface audits pass, the five applicable image-circle audits report no undersized surfaces, and renderer diagnostics report zero SD trim at five zoom positions and both focus-control endpoints. No additional changelog entry was added.
+
+## 2027-01-01 — Production section and aperture review
+
+DE 3602859 A1 Fig. 1 and the wide and telephoto limits. JAPB lists six blades forming a star-shaped iris with clicks through f/22. Burgard describes nine lenses in eight groups including a flat plate, consistent with the modeled two units. The lens extends toward 35 mm and has a separate macro function at 70 mm. The leaf count alone does not describe the opening.
+
+Record 6 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[japb.net](https://japb.net/gear/gear-review-index/ds_carlzeissjena-vario-prakticar-35-70/) · [nikolaus-burgard.de](https://www.nikolaus-burgard.de/objektivvorstellungen-lens-reviews/carl-zeiss-jena/carl-zeiss-jena-vario-prakticar-35-70mm-f2-7-3-5/)

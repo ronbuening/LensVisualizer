@@ -27,7 +27,7 @@ Group I contains three air-separated elements: two large biconvex positive low-d
 
 Rear group II has a verified standalone focal length of −802.037 mm. Subunit II-1 is weakly positive at +423.178 mm; its first surface is concave to the object side and is the surface governed by the patent's first conditional expression. Subunit II-2 is the moving negative focus group at −74.055 mm. Subunit II-3 is a final positive cemented doublet at +133.218 mm.
 
-The patent does not publish a stop coordinate or clear semi-diameters. For the data file, the stop is inserted in the long $d_6 = 78.00$ mm air gap, 7.00 mm after surface 6 and 71.00 mm before surface 7. That preserves the patent axial spacing while keeping the inferred front clear aperture inside the production lens's 114 mm front-filter envelope. Semi-diameters are therefore inferred rather than patent-listed.
+The patent gives no stop coordinate or clear semi-diameters. The [archived Minolta AF 300 mm cutaway](https://minolta.eazypix.de/AF/300_2,8_cross.jpg) shows a diaphragm assembly immediately ahead of the last doublet. The model places the iris about 3 mm before surface 16, fixed relative to this doublet. The drawing supports the location but gives no dimension. The full gap from surface 15 to 16 remains 22.00 mm at infinity and 10.24 mm at 3 m. The inferred rims retain the 114 mm front-filter constraint.
 
 ## Element-by-Element Analysis
 

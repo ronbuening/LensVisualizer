@@ -79,3 +79,11 @@ Text sync: closeFocusM comment: the patent close row, object to image; Sigma's 2
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+JP 2014-126652 A Example 3 Fig. 11 p. 16 at infinity, G1 translates for the near state. Sigma specifies seven blades and f/2.8 through f/16. The previous f/22 limit followed an unsourced shortcut. Keep the example’s f/2.91 opening. The oblique camera cutaway cannot establish the rear profiles.
+
+Update the stop-down limit from f/22 to f/16. Record 7 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[sigma-global.com](https://www.sigma-global.com/en/cameras/dp3-merrill/) · [sigma-global.com, PDF p. 10](https://www.sigma-global.com/en/support/download/DP3Merrill_Catalog2013_EN_PrinterRes.pdf#page=10)

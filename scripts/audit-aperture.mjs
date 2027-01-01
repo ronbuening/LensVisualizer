@@ -141,23 +141,30 @@ function irisBeamRadius(state, statedRadius) {
   };
   const ceiling = 2 * Math.max(statedRadius, first.sd ?? 0);
   let inside = 0;
-  let outside = null;
-  for (let step = 1; step <= SCAN_STEPS && outside === null; step++) {
+  let upper = null;
+  let crossed = false;
+  for (let step = 1; step <= SCAN_STEPS; step++) {
     const height = (ceiling * step) / SCAN_STEPS;
     const radius = atStop(height);
-    if (!Number.isFinite(radius)) return null;
-    if (radius > iris) outside = height;
-    else inside = height;
+    if (!Number.isFinite(radius) || radius > iris) {
+      upper = height;
+      crossed = Number.isFinite(radius);
+      break;
+    }
+    inside = height;
   }
-  if (outside === null) return null;
+  if (upper === null) return null;
+  // A coarse step can jump past both the iris rim and the last traceable ray.
+  // Narrow a failed interval, but accept a crossing only on a real hit beyond the rim.
   for (let i = 0; i < BISECTIONS; i++) {
-    const middle = (inside + outside) / 2;
+    const middle = (inside + upper) / 2;
     const radius = atStop(middle);
-    if (!Number.isFinite(radius)) return null;
-    if (radius > iris) outside = middle;
-    else inside = middle;
+    if (!Number.isFinite(radius) || radius > iris) {
+      upper = middle;
+      crossed = Number.isFinite(radius);
+    } else inside = middle;
   }
-  return inside;
+  return crossed ? inside : null;
 }
 
 const requested = args.filter((arg) => arg.endsWith(".data.ts")).map((arg) => resolve(arg));

@@ -29,3 +29,9 @@ The remaining group envelopes agree with Figures 1 and 4 within the drawing tole
 - The source tabulates all three infinity states. The focal lengths match (153.5 / 260 / 440 mm).
 - The zoom gaps after S6, S9, the stop, S26 and S33 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 - Production section comparison
+
+US 2016/0327774 A1, Numerical Embodiment 1, Fig. 1 at wide infinity. [Manufacturer section](https://www.ricoh-imaging.co.jp/english/products/lens/k/telephoto/hdpentax-dfa-150-450/).
+
+Ricoh’s D FA 150–450 shows a tall front doublet and separate positive, a much smaller pair after a long gap, compact middle group, split rear blocks and an isolated short final negative. Keep the L54 profile of the wide panel. The factory section does not establish exact zoom gaps. Retain the modeled clear apertures. The schematic does not resolve additional bevels or lands.

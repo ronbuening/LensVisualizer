@@ -51,3 +51,9 @@ are to scale. The stray-light stop (Streulichtblende), l3 = 4.68 mm behind it, l
 In the present model it stops nothing, because S5 and S6 end at 6.9 mm. The same drawing carries those faces to about 8.2 and 8.0 mm. The stored rims
 also stop 7% of the axial beam. With the drawn rims the axial beam passes in full, and the stray-light stop then takes 3% at 10°
 off axis and less than 1% beyond 20°. Add the stop when the S5 and S6 rims are corrected in a rim review.
+
+## 2026-12-31 — Inferred rim heights
+
+Compared DE 27 29 831 B1, PDF p. 3 in `patents/DE_2729831_B1.pdf`, with the Sole example model. The outline fit is approximately 12.016 px/mm at a page length of 870 pixels. The two inward-facing components have beveled edges. The stop-side clear cap increases slightly within that outline.
+
+The wide-open axial ray sets the minimum clear radii in millimeters — S5 from 6.9 to 7.2. These values are inferred. The centered infinity trace changed from f/6.029 to f/5.800. The chief ray reached 100.00% of the format corner before and 100.00% after. Canonical validation passed without hidden trim. The patent does not establish the exact bevel dimensions.

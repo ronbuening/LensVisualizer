@@ -176,3 +176,9 @@ Coordinator follow-up (same day): each element now carries its in-air thick-lens
 ## 2026-10-26 — Unit focus
 
 On the owner's question whether the lens should focus as a unit, focus was changed from infinity-only to unit focus, matching every other Canon LTM lens in the catalog (Serenar 28, 35, 50, 85 and 100, 50mm f/1.2 and 50mm f/2.8), which all model Canon's 1 m minimum the same way. Evidence: Canon's products guide (p. 18) describes the lens head as non-collapsible and non-revolving with a 1–20 m distance scale, and the Canon Camera Museum gives 1 m closest focus; no Canon document states the mechanism outright, so unit focus is an inference from the helicoid, rangefinder-coupled construction. The last surface's spacing moved from `d` to a `BF` gap of 20.143466 mm at infinity and 21.458164 mm at 1 m object-to-film, from a paraxial solve (object 948.51 mm before r1, magnification −0.0375). The infinity prescription, rims and engine half-field (31.347°) are unchanged; audit:surface, image-circle and field-coverage pass, and the focus slider now moves the whole lens.
+
+## 2026-12-31 — Production geometry follow-up
+
+JP S39-8148 Y1 sole example, Fig. 1 at infinity. The blue inset on Canon publication 327B, printed p. 18, resolves the two stepped front doublets, narrow central stop, triplet and separate tall biconvex terminal element. The first meniscus projects above its cemented partner in both sections. Keep the published surface radii. The schematic does not fix the stepped rim dimensions.
+
+[Production reference](https://www.pacificrimcamera.com/rl/00331/00331.pdf#page=18)

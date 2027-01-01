@@ -50,3 +50,11 @@ Patent: US 4,392,724, Example 1. Page locators below are one-based PDF pages.
 Reference basis: audit-resolved. The patent prints the distance without an explicit datum definition. The first-surface reference is identified by the conjugate audit, which discriminates the image-plane alternative. The declaration records `referenceBasis: audit-resolved` in its source string because the conjugate schema has no separate reference-basis field.
 
 All declared states are consistent within the audit’s 25-depth threshold. Existing published-state flags already include these keyframes; the spacings and authored image plane are retained.
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+US 4392724 Example 1 Fig. 1 infinity. Nikon Japan lists 7 blades, 10/9 and f/32, with 105 mm shortening to 82 mm at 0.41 m. Rockwell reports seven straight blades, corroborated by Glassbodies. This outweighs Imaging Resource listing nine. The distance endpoints alone cannot reconstruct the CRC shift.
+
+Correct the diaphragm count from nine to 7 blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[Nikon Japan](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_micro-nikkor_105mm_f28s/spec.html) · [kenrockwell.com](https://www.kenrockwell.com/nikon/105mm-f28.htm) · [glassbodies.com](https://glassbodies.com/ja/lenses/micro-nikkor-105mm-f28/) · [imaging-resource.com](https://www.imaging-resource.com/lenses/nikon-105mm-f-2-8-ais-micro-nikkor/specifications/)

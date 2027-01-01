@@ -118,7 +118,7 @@ The source's `K` is therefore entered directly; no conversion from an alternativ
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 4A | +0.02 | +1.107210×10⁻⁵ | +1.837000×10⁻⁷ | 0 | 0 | 0 | 0 |
 
-At the verified authored semi-diameter of 7.85 mm, the complete asphere departs from the corresponding `K = 0` spherical surface by **+0.136995 mm** in axial sag. The positive conic and polynomial terms add positive sag toward the rim. The modeled semi-diameter remains below the conservative conic-domain limit and below the validated actual-rim-slope threshold.
+At the verified authored semi-diameter of 6 mm, the complete asphere departs from the corresponding `K = 0` spherical surface by **+0.031026 mm** in axial sag. The positive conic and polynomial terms add positive sag toward the rim. The modeled semi-diameter remains below the conservative conic-domain limit and below the validated actual-rim-slope threshold.
 
 No dimensional scaling was applied to the patent prescription. The radii, spacings, semi-diameter model, and image-plane coordinates remain in the patent's millimeter scale, and the aspheric coefficients are not transformed.
 

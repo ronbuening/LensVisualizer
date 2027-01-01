@@ -242,7 +242,7 @@ const LENS_DATA = {
     "16": { label: "D16", values: [[17.8751, 6.61878517523645]] },
   },
 
-  aperture: { nominalFNumber: 4.11, fStops: [4.11, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { blades: 9, nominalFNumber: 4.11, fStops: [4.11, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
   groups: [
     { text: "G1", fromSurface: "3", toSurface: "11" },

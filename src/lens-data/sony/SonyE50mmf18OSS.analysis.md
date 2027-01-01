@@ -71,7 +71,7 @@ L214 is the patent's image-stabilization lens. It is a single biconcave negative
 
 Its independently recovered standalone focal length is -56.69091 mm, reproducing the patent's published `fvr = -56.69 mm` (¶0059). The element is substantially weaker than L213 in standalone power, consistent with the patent's stated intent to keep stabilization-lens refractive power modest (¶0023, ¶0029-¶0032).
 
-The active axial model represents L214 in its centered position. Its inferred semi-diameters include clearance for the patent's ±0.43 mm transverse stabilization travel; the patent does not publish those semi-diameters.
+The active axial model represents L214 in its centered position. The drawing gives an estimated 10.9 mm radius. The patent describes ±0.43 mm of transverse travel.
 
 ### L215-L216 — Cemented Corrective Doublet
 
@@ -150,7 +150,7 @@ The stabilization mechanism is one of the defining features of the patent. L214 
 
 For Example 2, the patent's transverse-aberration figures use a +0.43 mm and -0.43 mm displacement of L214 to shift the image by approximately ±0.3° (¶0064). Independent conjugate tracing of the final prescription gives 0.43044 mm for a 0.3° shift, reproducing the source value at its stated precision.
 
-The final data stores the centered axial prescription; it does not introduce a separate dynamic decenter control. The inferred L214 semi-diameters reserve the published ±0.43 mm motion in addition to the verified centered ray envelope.
+The final data stores the centered axial prescription; it does not introduce a separate dynamic decenter control. The centered model does not test the displaced beam.
 
 ## Conditional Expressions
 
@@ -176,7 +176,7 @@ At infinity focus, independent sequential y-ν tracing and ABCD composition give
 
 The patent's optional 2.0 mm, nd = 1.5168, νd = 64.2 cover glass CG is modeled in `rearPlates` (N-BK7 catalog equivalent), followed by the printed 9.15 mm of air to IMG. Surface 18 stores the printed physical d18 = 5.0 mm, so the physical rear distance from surface 18 to IMG is 16.15 mm; its paraxial air equivalent, 5.0 + 2.0/1.5168 + 9.15 = 15.468565 mm, is unchanged. The plate is traced by every analysis but not drawn, and no powered surface is altered.
 
-The authored semi-diameters are modeling inferences. They are not patent clear-aperture values. They were constrained by the centered marginal and chief rays, all three published focus states, the full-field chief ray, the published L214 stabilization travel, direct Figure 8 silhouette comparison, and the production filter-diameter context. The final review tightened L211 to 10.7/10.1 mm, L212 to 10.0/9.6 mm, L213 and L214 to 9.0 mm, L215-L216 to 9.6 mm, L221 to 8.5 mm, and L232 to 9.8 mm. The remaining difference from the schematic's very small central drawing is intentional: the modeled f/1.85 stop and verified ray envelope set a harder lower bound. The final geometry passes the project's surface-domain, edge-thickness, rim-slope, image-circle, and ray-containment checks at all three published focus states.
+Figure 8 and Sony’s production section show L211 as the tallest lens. The 16.2 mm front semi-diameter is inferred from the patent drawing. The rear faces of L212 and L213 have flat shoulders in the model. At infinity the centered system passes the f/1.85 axial beam and the chief ray reaches the format corner. These checks do not establish the exact production apertures or the clearance with the stabilizer displaced.
 
 The surface-by-surface Petzval sum, evaluated as `Σ φ/(n·n′)`, is +0.00302765 mm⁻¹. This is a computed design quantity; the patent does not publish a Petzval radius for Example 2.
 

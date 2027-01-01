@@ -68,3 +68,9 @@ These agree within the 5 % reading noise and keep the drawn height order (L1 > L
 ## 2026-11-04 — S4 rim slope
 
 At the owner's request, S4 was raised from 7.06 mm (the least height passing the 47.7° corner chief ray) to 7.4 mm, where Fig. 3 ends the face, with `checks.maxRimAngleDeg` 70 for the resulting 69.8° rim slope on R = 7.884 mm (default about 64.2°). `audit:surface` stays OK and the f-number, EFL and stop are unchanged. Wide-open transmission at infinity, before → after: 71.8 → 72.1 % at 41.1°, 55.6 → 60.8 % at 44.1°, 36.2 → 46.2 % at 47.0°; every field inside 38° is unchanged. The engine's tracing half-field rises from 36.72° to 38.02°.
+
+## 2026-12-31 - Production layout check
+
+US 4,062,622, Example 2, Fig. 3 at infinity. The upper section on printed p. 10 of the SMC Pentax catalog shows the M 20/4 with a very tall thin front shell, a deeply recessed second element with a flat rear shoulder, a beveled third meniscus and the distinctive long block with indented sides. The short rear cluster steps up to the curved last lens. The S4 land and S6 bevel already distinguish these two rim treatments. The drawing does not set their exact clear limits.
+
+[Source](https://allphotolenses.com/public/files/pdfs/115628ebbd0fc71e9ac76c52cfd565c0.pdf#page=11)

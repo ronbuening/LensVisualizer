@@ -70,3 +70,9 @@ Patent: JP 2023-183894 A, Example 1
 - Visually rechecked Example 1 in local `patents/JP2023183894A.pdf`; L4 remains `1.76450 / 49.10`.
 - OHARA's 2026-07-01 catalog publishes low-softening L-LAH91 at the same coordinate with vendor Sellmeier coefficients.
 - Relabeled L4 as an L-LAH91 catalog equivalent while leaving Sigma's production supplier unspecified. No geometry changed.
+
+## 2026-12-31 — Cross-section and traced aperture
+
+Compared JP2023183894A, Fig. 1 (PDF p. 34, about 1,905 pixels across 107.85 mm of glass and air) with [Sigma’s production section](https://www.sigma-global.com/lenses/a023_50_14_specification_01.png). Scaled the outer heights from the section. The rims are estimates, rounded to 0.1 mm.
+
+Retained the 18.3 mm clear radii at S4 and S5 and the 14 mm clear radii at S24 and S25. Continuing the powered profiles to the edges would overlap the facing glass by about 1.1 and 1.6 mm respectively. The full untrimmed beams reach beyond those radii, so the four flats are explicit lands. S16A runs to 16 mm with a flat to 17.8 mm. The infinity trace retains f/1.45 and the full corner chief ray.

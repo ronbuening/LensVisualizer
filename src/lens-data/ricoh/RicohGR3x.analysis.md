@@ -61,11 +61,13 @@ Solving the rounded lens matrix for the assumed 0.20 m image-to-object distance 
 
 The source equation in paragraph 134 uses the standard (1+K) convention. Published S1 and S13 coefficients are retained exactly, including K=0 for both. Source S12 carries an asphere star but has no coefficient block in Example 3. Its zero-coefficient spherical fallback remains explicitly unresolved. The header distinguishes two modeled aspheres from this missing source prescription; the star is not evidence that an all-zero polynomial is the true shape. No molding-process inference can supply the missing coefficients.
 
-The printed S2 row reads “0 224.908”, with malformed surface numbering. The retained R=24.908 mm is an inferred layout repair supported by calculated EFL=26.051151313 mm and Figure 3, not an independently verified corrected publication. The source conditional-expression summary also contains copied index values that disagree with Table 3; optical rows take precedence.
+The U.S. table runs the S2 surface number and radius together as “0 224.908”. [Japanese patent JP 7243304 B2](https://patents.google.com/patent/JP7243304B2/ja), Example 3, Table 3, separates them and confirms a radius of 24.908 mm. That table also marks S12 aspherical and supplies coefficients only for S1 and S13.
 
 ## Semi-diameter notes
 
-Figure 3 was inspected from the original at 600 dpi. Lens-only vertex span is 16.46 mm; the drawing's optical rims are approximately 10–15% larger than the existing estimated radii, within the procedure's drawing tolerance and below its strong-revision threshold. The existing SDs are retained rather than claiming exact measured clear apertures. Surface and image-circle audits pass, as do render diagnostics without hidden rim trimming at infinity, half slider and closest focus. The missing S12 prescription remains a limit on optical accuracy regardless of these checks.
+Figure 3 and [Ricoh’s GR IIIx section](https://www.ricoh-imaging.co.jp/english/products/gr-3/feature/img/fea01_art1_03.png) show two stepped doublets, two smaller singlets before the stop and a taller rear meniscus. The patent provides no clear diameters. The model estimates rim heights from Figure 3 at about 24.8 native pixels per millimetre. Each cemented pair shares a single junction radius, so the larger blank’s overhang is approximate.
+
+A literal fit of the drawn curves would make adjacent elements intersect. The first doublet ends in a flat shoulder at S3. A short modeled flat at S4 preserves the height of the next element while allowing clearance. At the rear, S11 ends at 4.85 mm to clear the spherical approximation of S12. The final meniscus extends to 5.9 mm on both faces. The absence of S12 coefficients particularly limits confidence in the gap and off-axis illumination.
 
 ## Sources
 

@@ -42,7 +42,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║ Runtime Sellmeier curves and dPgF are catalog-derived, not patent melt ║
  * ║ measurements. imageFormat is the canonical 35mm-cinema id (22 x 16 mm, ║
  * ║ 27.2 mm diagonal), covered by the patent's 28 mm image diagonal; the   ║
- * ║ taxonomy has no PL mount id, so lensMounts stays unset.                ║
+ * ║ production lenses use the ARRI PL mount.                               ║
  * ╚════════════════════════════════════════════════════════════════════════════╝
  *
  * MTF image-plane audit (2026-09-25): US8508864B2 Example 2, Table 3
@@ -398,7 +398,7 @@ const LENS_DATA = {
   },
 
   /* ── Aperture configuration ── */
-  aperture: { nominalFNumber: 1.4, fStops: [1.4, 2, 2.8, 4, 5.6, 8, 11, 16] },
+  aperture: { blades: 11, nominalFNumber: 1.4, fStops: [1.4, 2, 2.8, 4, 5.6, 8, 11, 16] },
 
   groups: [
     { text: "G1", fromSurface: "3", toSurface: "19" },

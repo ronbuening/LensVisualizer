@@ -132,3 +132,17 @@ rewritten as attribution; unsupported "non-thoriated" and redesign-reason statem
 The patent prints a magnification and no object distance for this state. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 — Production variant evidence
+
+US 3748022 Fig. 1 sole example infinity. Canon’s Museum assigns f/16 to S.S.C. I. The undifferentiated 35/2 S.S.C. chart lists f/22. Without revision evidence the generic listing cannot supersede the concave-front model or certify its L2 recess.
+
+[Canon Camera Museum](https://global.canon/en/c-museum/product/fd142.html) · [cameramanuals.org, PDF p. 9](https://cameramanuals.org/lenses/canon_fd_lenses-lang.pdf#page=9)
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+US 3748022 Fig. 1 sole example infinity. Canon’s first FD S.S.C. entry gives eight blades. Keep its f/16 endpoint separate from the later version and the undifferentiated chart.
+
+Record 8 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[Canon Camera Museum](https://global.canon/ja/c-museum/product/fd142.html)

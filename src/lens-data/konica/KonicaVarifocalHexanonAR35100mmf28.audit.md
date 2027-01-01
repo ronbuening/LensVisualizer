@@ -64,3 +64,9 @@ No additional changelog entry was made.
 - The zoom gaps after S5 and S12 match the print at every station.
 - The gap after S17 is the printed d17 (4.194 / 6.462 / 8.413 mm) less a constant 3.694 mm.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Production geometry follow-up
+
+US 3,584,935 sole example, Fig. 1 at 100 mm infinity. Sheet 703-157 shows the large d5 and nearly closed d12, tall paired front and separate meniscus, stepped transition from C2 to smaller C3 and curved final positive in the relay. The drawing cannot establish parfocality.
+
+[Production reference](https://www.pacificrimcamera.com/rl/01702/01702.pdf#page=3)

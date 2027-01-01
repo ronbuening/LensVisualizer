@@ -38,3 +38,11 @@ Printed pair 1.69680 / 56.47. L5 now takes the curve of the discontinued SCHOTT 
 Δνd −0.05) in place of CDGM H-LaK12, which missed by −0.29 in νd. The trace keeps the printed nd; only the dispersion
 curve changes. On axis at infinity the g focus moves by +0.004 mm and the C and F foci by 0.002 mm or less. That is
 0.014 % of the focal length, so it was not compared with the patent's figures.
+
+## 2027-01-01 — Production specifications and optical evidence
+
+US 4493536 Embodiment 1 Fig. 1 infinity. Verified six blades and f/22 on serial 9084875 (5/5). The same values occur on 8072626 (7/7), which prevents using the iris to identify the drawing.
+
+Record 6 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[minolta.su](https://minolta.su/minolta-md-28mm-f2-8-5el5gr/) · [minolta.su](https://minolta.su/minolta-md-28mm-f2-8-7el7gr/)

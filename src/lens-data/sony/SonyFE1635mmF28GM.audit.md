@@ -103,3 +103,9 @@ Follow-ups:
 - The source tabulates all three infinity states. The focal lengths match (16.5 / 22.91 / 33.95 mm).
 - The zoom gaps after S9, S11, the stop, S21A and S31 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 - Production section comparison
+
+WO 2018/139160 A1, Numerical Example 4, Fig. 13 at wide infinity. [Manufacturer section](https://www.sony.com.sg/electronics/camera-lenses/sel1635gm).
+
+Sony SEL1635GM shows the exceptionally deep first shell, stepped negative front cell, isolated thin middle crescent, dense cemented core and narrow biconcave element near the rear. Count the resin on L2 with its substrate. The factory section does not establish exact zoom gaps. Retain the modeled clear apertures. The schematic does not resolve additional bevels or lands.

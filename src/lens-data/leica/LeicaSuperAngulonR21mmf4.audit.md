@@ -78,3 +78,13 @@ elements use catalog Sellmeier dispersion for the colour trace (axial colour 62 
 toggles work, the stop mark renders between L7 and L8 at about 60% of the gap, and the console shows no errors. The
 browser pane was hidden during the final pass, so the post-edit page was inspected through its DOM rather than a
 screenshot.
+
+## 2026-12-31 — Factory section for 11 813
+
+[Leitz, p. 6, upper right](https://www.pacificrimcamera.com/rl/01076/01076.pdf#page=8)
+shows the retrofocus 21 mm f/4 separate from the symmetric f/3.4. The tall first lens, two
+successively smaller negative menisci, broad middle doublets, narrow diaphragm region and compact
+rear cell follow US 3,512,874, Fig. 3. The
+[1983 table, p. 6](https://www.summilux.net/documents/ObjectifsLeicaR_1983.pdf#page=6)
+also gives ten elements in eight groups. The small factory diagram does not refine the clear
+diameters or the contours at the cemented edges. No change.

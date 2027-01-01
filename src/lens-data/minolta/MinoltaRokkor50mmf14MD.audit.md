@@ -44,3 +44,23 @@ Patent: US 4,182,550
 
 - `catalog.focalLengthMm.design` = 50: `patents/US4182550.pdf` PDF p. 7 (col. 5), Table 2 (Embodiment 2) heading "f = 100  1 : 1.4  2ω = 46°", read from a render; printed f = 100 × the header's documented ×0.5 scale.
 - `catalog.fNumber.design` = 1.4: same Table 2 heading, "1 : 1.4". The stop's `nominalFNumber` 1.4 passes the 0.5% guard.
+
+## 2026-12-31 — Inferred rim heights
+
+Compared US 4,182,550, PDF p. 3 in `patents/US4182550.pdf`, with the Embodiment 2 model. The outline fit is approximately 4.76 px/mm at a page length of 870 pixels. The second cemented component has a taller seam than the cap at the stop. The change raises the seam alone.
+
+The wide-open axial ray sets the minimum clear radii in millimeters — S8 from 13.6 to 14.7. These values are inferred. The centered infinity trace changed from f/1.473 to f/1.400. The chief ray reached 100.00% of the format corner before and 100.00% after. Canonical validation passed without hidden trim. The patent does not establish the exact bevel dimensions.
+
+## 2026-12-31 — Production geometry follow-up
+
+US 4,182,550 Embodiment 2 at infinity. Correct the iris reference to Fig. 3. Fig. 2 shows the aberrations of Embodiment 1. Table 2 separates L2 and L3 by 4.2 mm at f = 100. Minolta’s XD-11 brochure, p. 34, explicitly joins this pair and gives five groups for the 55 mm thread MD Rokkor-X. Withdraw the early MD I identification. The 49 mm MD II is a six-group candidate according to Lens QA Works. Its exact production section remains open. No optical changes.
+
+[Production reference](https://www.minolta.suaudeau.eu/ressources_iconographiques/XD_11.pdf#page=18) · [MD II specifications](https://minolta.su/minolta-md-rokkor-50mm-f1-4-md2/)
+
+## 2027-01-01 — Production specifications and optical evidence
+
+US 4182550 Embodiment 2 Fig. 3 infinity. MD II serial 4077444 is a 49 mm 7/6 Rokkor with six blades and f/16. The same control data hold for MD III 8271095 and the earlier 7/5 MD I 3196170. The review distinguishes two glass shapes between MD II and MD III.
+
+Record 6 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[minolta.su](https://minolta.su/minolta-md-rokkor-50mm-f1-4-md2/) · [minolta.su](https://minolta.su/minolta-md-50mm-f1-4/) · [minolta.su](https://minolta.su/minolta-md-rokkor-50mm-f1-4-md1/)

@@ -26,3 +26,17 @@ Text sync: header and focus.description: the close rows were aimed at the 0.05 /
 - The source tabulates all three infinity states. The focal lengths match (9.06 / 16.39 / 35.69 mm).
 - The zoom gaps after S3, S9, the stop, S15, S17 and S21 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 - Design aperture at infinity
+
+[US 2016/0062096 A1](https://patents.google.com/patent/US20160062096A1/en), Numerical Example 1 (PDF p. 17).
+
+Changed the infinity apertures from f/1.8, f/2.54, f/2.8 to f/1.85, f/2.54, f/2.88. The model derives the iris radius from the design speed and preserves the marketed rating. Axial trace at full aperture in station order gives f/1.850 (STO), f/2.540 (STO), f/2.880 (STO).
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+US 2016/0062096 Example 1 Fig. 1 at 9.06 mm infinity. The paired Canon brochure and 2014 guide identify the original G7 X and its nine-blade diaphragm. The decorative floating glass in the guide spans multiple cameras and cannot be assigned to this prescription.
+
+Record 9 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[Canon PowerShot brochure, PDF p. 4](https://downloads.canon.com/nw/brochures/pdf/camera/brochures/powershot-g1x-markii-and-g7x-brochure.pdf#page=4) · [downloads.canon.com, PDF p. 5](https://downloads.canon.com/nw/brochures/pdf/camera/brochures/new-product-guide-pssx60hs-psg7x-psn2-eos7dmkii-ef400mm-11314.pdf#page=5)

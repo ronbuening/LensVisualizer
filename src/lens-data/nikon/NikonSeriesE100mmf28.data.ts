@@ -23,7 +23,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║                                                                    ║
  * ║  NOTE ON SEMI-DIAMETERS:                                           ║
  * ║    The patent does not list clear semi-diameters. Values below were ║
- * ║    estimated from paraxial marginal/chief-ray footprints, the       ║
+ * ║    estimated from Nikon’s section and checked against the           ║
  * ║    f/2.8 entrance pupil, the 52 mm production filter-thread         ║
  * ║    constraint, the sd/|R| < 0.90 rim limit, element front/rear SD   ║
  * ║    ratio ≤ 1.25, and signed cross-gap sag clearance.               ║
@@ -119,22 +119,19 @@ const LENS_DATA = {
     },
   ],
 
-  // 2026-10-29: US4303314 Fig.1, PDF p2, native300ppi. The common schematic
-  // scale≈13.2 native px/mm from a ~707px S1–S8 span /53.55mm. It
-  // has an exposed vertical land at the concave S6 end (q≈.75±.010;
-  // outer edge≈181native px). Retain the existing optical cap and extend
-  // the opaque rim to S5's height. S2 is continuously curved to L1's
-  // common outer rim, so its clear SD rises to match S1; no seat is invented.
+  // US 4,303,314 Fig. 1 is common to all three embodiments. Scale the
+  // individual blanks from Nikon Tale 80, Fig. 1 (about 6.11 px/mm at
+  // 390 px width). S6 approximates the chamfer with a beam-safe flat cut.
   surfaces: [
-    { label: "1", R: 41.0, d: 5.3, sd: 21.2, medium: 1 },
-    { label: "2", R: 298.19, d: 0.75, sd: 21.2 },
-    { label: "3", R: 29.92, d: 9.8, sd: 20.6, medium: 2 },
-    { label: "4", R: 71.72, d: 1.8, sd: 19.2 },
-    { label: "5", R: 149.221, d: 4.5, sd: 18.5, medium: 3 },
-    { label: "6", R: 19.836, d: 14.7, sd: 16.8, rimExtensionSd: 18.5 },
+    { label: "1", R: 41.0, d: 5.3, sd: 19.0, medium: 1 },
+    { label: "2", R: 298.19, d: 0.75, sd: 19.0 },
+    { label: "3", R: 29.92, d: 9.8, sd: 17.0, medium: 2 },
+    { label: "4", R: 71.72, d: 1.8, sd: 15.0 },
+    { label: "5", R: 149.221, d: 4.5, sd: 15.0, medium: 3 },
+    { label: "6", R: 19.836, d: 14.7, sd: 15.0, rimCutDepthMm: 3.47 },
     { label: "STO", R: "flat", d: 14.7 },
-    { label: "7", R: 71.0, d: 2.0, sd: 15.5, medium: 4 },
-    { label: "8", R: 227.07, sd: 15.5 },
+    { label: "7", R: 71.0, d: 2.0, sd: 13.7, medium: 4 },
+    { label: "8", R: 227.07, sd: 13.7 },
   ],
   sensorStack: {
     source: "air",

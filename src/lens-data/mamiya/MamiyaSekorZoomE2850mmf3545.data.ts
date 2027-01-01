@@ -190,12 +190,12 @@ const LENS_DATA = {
     { label: "8", R: 53.34, sd: 9.6 },
     // STO position inferred from patent Fig. 1: fixed 1.4000 mm before r9 after the ×28 scale.
     { label: "STO", R: "flat", d: 1.4 },
-    { label: "9", R: 35.0784, d: 2.548, sd: 7, medium: 5 },
-    { label: "10", R: -81.6256, d: 0.196, sd: 7 },
-    { label: "11", R: 21.322, d: 4.256, sd: 7, medium: 6 },
+    { label: "9", R: 35.0784, d: 2.548, sd: 8.5, medium: 5 },
+    { label: "10", R: -81.6256, d: 0.196, sd: 8.5 },
+    { label: "11", R: 21.322, d: 4.256, sd: 7.3, medium: 6 },
     // Cemented n6→n7 junction: downstream element L7 owns the interface.
-    { label: "12", R: -22.5708, d: 1.7556, sd: 7, medium: 7 },
-    { label: "13", R: 24.6008, d: 5.5104, sd: 7 },
+    { label: "12", R: -22.5708, d: 1.7556, sd: 7.3, medium: 7 },
+    { label: "13", R: 24.6008, d: 5.5104, sd: 7.3 },
     { label: "14", R: 78.9936, d: 1.47, sd: 8.8, medium: 8 },
     { label: "15", R: 23.156, d: 1.2852, sd: 8.8 },
     { label: "16", R: 166.6084, d: 2.94, sd: 7.5, medium: 9 },

@@ -124,3 +124,30 @@ No rim of this lens was raised. Every rim stands at least 1 % above the on-axis 
 - Reconciled: a 400 dpi crop of FIG. 2 (PDF p. 1) shows the C, e, F and g curves running just past the top 17.5 tick,
   to about 18 mm, so the sole example is plotted to the 17.9 height that the text equates with 1:2.8 at f = 100. That
   makes 1:2.8 the example's wide-open aperture, as the analysis's 17.88 mm entrance-pupil semi-diameter also shows.
+
+## 2026-12-31 — Diaphragm ahead of the middle doublet
+
+[US 2,995,980](https://patents.google.com/patent/US2995980A/en), sole example, Fig. 1, shows no iris.
+Leitz places it behind the front singlet in the [English leaflet, p. 5](https://www.pacificrimcamera.com/rl/00337/00337.pdf#page=5)
+and its [French counterpart, p. 5](https://www.summilux.net/documents/Leitz-Objectifs-pour-le-Leica-1968.pdf#page=5).
+The [Leica and Leicaflex catalogue, printed p. 9](https://www.pacificrimcamera.com/rl/01076/01076.pdf#page=11),
+pairs the lower right drawing with the **11 129** barrel. The two right-hand descriptions appear transposed.
+The lower drawing has the two cemented doublets and the 11 129 barrel, while the upper one has four separate
+components and the reflex barrel. The two leaflets independently establish which version is meant.
+
+In the 144 px square crop of the 11 129 drawing the r₂ and r₃ vertices are about 17 px apart and the iris is
+about 7 px behind r₂. That puts the plane about 2.6 mm into the 6.3 mm scaled gap, with roughly half a millimetre
+of reading uncertainty. Adopted 2.5 mm. Both stops below are inferred.
+
+| Quantity | Previous | Revised |
+| --- | ---: | ---: |
+| First air space (mm) | 6.30 | 2.50 + 3.80 |
+| Second air space (mm) | 3.10 + 1.22 | 4.32 |
+| Paraxial entrance radius (mm) | 16.091 | 16.091 |
+| Derived iris radius (mm) | 12.797 | 14.282 |
+| Infinity ray meeting iris rim, launch height (mm) | 15.785 | 15.737 |
+
+At the 15 mm r₃ edge the sag toward the stop is 2.63 mm, leaving 1.17 mm of air. The aperture remains
+iris-limited at f/2.8. Surface and image-circle checks pass and the corner chief ray reaches 21.65 mm.
+Neither glass rims nor the unit-focus extension changed. The layout match does not identify the production
+prescription.

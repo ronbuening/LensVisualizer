@@ -102,3 +102,11 @@ number below was read from the rendered page image, not from the text layer.
   the era-correct label.
 - All `sd` values remain ray-trace estimates; the patent publishes no clear apertures and the figure is schematic.
 - The patent's 45° field is 0.9° short of the 135 diagonal; the model traces to the format corner regardless.
+
+## 2027-01-01 — Production section and aperture review
+
+US 3649104 Example 3 Fig. 1 infinity. Leica Society International describes the original KE-7A lens with four air-spaced elements, ten diaphragm blades, f/2 through f/16 and close focus at 30 inches. The account does not measure the inferred iris position.
+
+Record 10 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[leicasocietyinternational.org](https://leicasocietyinternational.org/blog/2018/09/rare-earth-glass-leica-lenses-a-quick-and-quirky-overview)

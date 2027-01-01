@@ -62,3 +62,8 @@ All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugate
 - The patent's Fourth Embodiment (Table 4, PDF p. 28) prints n(G) = 1.67323 for 1.64831 / 33.75. With the index held at the printed nd, SF12 gives 1.67320 and S-TIM22 gives 1.67327. Scaled to the printed Abbe number as well, the misses are −0.00002 and +0.00009.
 - Axial colour at the paraxial focus, g from d: −0.012 → −0.008 mm; C and F move by 0.001 mm.
 - The patent has lens sections only and no aberration plots. The label is a catalog equivalent; the production supplier stays unproven.
+
+## 2026-12-31 — Production section
+
+[Nikon production section](https://nij.nikon.com/cms/products/nikkor/fmount/ai_af_micro-nikkor_60mm_f28d/img/spec/02.png).
+US 5,751,485, Embodiment 1, Fig. 1 at infinity. The thin first positive, two menisci, recessed face and nearly straight cement line behind the stop, followed by a thin singlet and two taller rear lenses, match Nikon’s D model. The patented transverse displacement is not a feature of the production lens.

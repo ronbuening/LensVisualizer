@@ -295,3 +295,14 @@ as a pass. Existing UTC changelog entries are unchanged. No patent or scratch fi
   `agent_docs/lens-mount-format-backfill.md`.
 - Patent metadata stays out: the sheet, not DD 301 976, supplies every number, and the Example 3 match is the archive's
   suggestion. A production minimum focus distance is still unsourced; the 1e15 sentinel stays.
+
+## 2026-12-31 — Glass edges
+
+Checked the M 1:1 section and both diameter rows on the Zeiss Jena factory sheet
+(`patents/PI-Flektogon_30mm_datasheet.jpg`). The first blank carries a correction
+from 11 to 11.2 mm. The other blank diameters are 11, 11, 18, 18, 23 and 25 mm.
+The Ø14 note at S6 marks the start of the 45° bevel. Ten external faces now
+extend beyond the clear apertures. S4 and S7 remain cemented interfaces, so the
+connecting edges approximate the bevels rather than reproducing their exact angles.
+All twelve clear diameters and the front stop are unchanged. Canonical validation
+passed with no hidden trim.

@@ -36,3 +36,9 @@ Patent: JP2010072639A; Example 4, paragraph 0098, Table 11, 300mm column; refere
 Reference: patent-defined. The patent states: “図１２は、実施例４の撮像光学系の「像面から３００ｍｍにある物体における収差曲線図」”.
 
 The paraxial image offset is -0.003429943 mm (-0.777216 diffraction depths); verdict `ambiguous-reference`, `referenceDiscriminated: false`. The alternative `first-surface` reference gives -0.022555610 mm (-5.117709 depths). The explicit source definition supports the declaration even though the numerical check cannot discriminate the references. All authored prescription, focus-gap and image-plane values are retained.
+
+## 2026-12-31 — Production variant evidence
+
+JP2010072639A Example 4 Fig. 4 infinity to 300 mm. DC Watch coverage of Ricoh’s launch reports a 150 µm rearward macro shift of the front unit. Direction agrees with 100 µm imageward at the patent 300 mm state. Macro is a different endpoint. No rear-group travel or scaled front-rim geometry there, so do not extrapolate. Launch reporting says the IV retained this lens. Its distinct patent example does not prove a new production prescription.
+
+[dc.watch.impress.co.jp](https://dc.watch.impress.co.jp/docs/news/305311.html) · [dc.watch.impress.co.jp](https://dc.watch.impress.co.jp/docs/news/477693.html)

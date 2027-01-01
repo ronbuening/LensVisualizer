@@ -377,3 +377,9 @@ f/2.93, wide stop radius 8.5946 mm. Aspheric rim departures are unchanged (1A +5
 - The source tabulates all three infinity states. The focal lengths match (14.5 / 17.97 / 23.15 mm).
 - The zoom gaps after S10, S13, S18 and S32A match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Front element shoulder
+
+JP 2020-042221 A, Numerical Example 1, PDF p. 1. The concave face of the first element ends in a flat shoulder. The [manufacturer section](https://www.sigma-global.com/lenses/a019_14_24_28_specification_01.png) confirms the front element layout. In the patent drawing (section crop scaled to 560 px on its long side), the curved opening spans roughly 206 px across a 316 px blank. These are visual estimates for identifying the shoulder. The modeled blank diameter remains 67 mm.
+
+Extended the flat on S2 from 23.0 to 33.5 mm to meet the front rim. The optical semi-diameter stays at 23.0 mm. The rim clearance check passed. Sampled diffraction MTF and illumination results were unchanged at full and half stop radius at the initial focus and zoom settings.
