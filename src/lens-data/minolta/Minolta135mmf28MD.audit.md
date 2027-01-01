@@ -39,3 +39,11 @@ Validation: surface, image-circle, and traced field-coverage audits passed. The 
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2027-01-01 — Production specifications and optical evidence
+
+US 4214816 Example 1 Fig. 1 infinity. MD III serial 8037989 has five singlets, six blades and f/22. The separate 55 mm four-element version remains unsuitable for validating the aperture position in the patent.
+
+Record 6 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[minolta.su](https://minolta.su/minolta-md-135mm-f2-8/)

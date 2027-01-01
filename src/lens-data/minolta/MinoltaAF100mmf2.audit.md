@@ -21,3 +21,9 @@ Patent: JP 1987-244010 A, Example 2
 The patent prints a magnification and no object distance for this state. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 — Production geometry follow-up
+
+JP S62-244010 A Example 2, Fig. 4 at infinity. The archived AF 100/2 section shows two stepped positives ahead of the beveled, deeply concave L3. Behind the cemented pair are two shallow lenses, with the last separated by a short gap consistent with the infinity state. The drawing’s taller back rims do not determine the clear heights or the 16.339 mm near gap.
+
+[Production reference](https://minolta.eazypix.de/AF/100_2_cross.jpg)

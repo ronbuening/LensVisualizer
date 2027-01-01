@@ -156,3 +156,8 @@ All selected curves are qualified spectral proxies; source coordinates and any s
 - The source tabulates all three infinity states. The focal lengths match (24.7 / 50 / 116.5 mm).
 - The zoom gaps after S16, S26, S31 and S38 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Production section
+
+[Nikon No. 58](https://imaging.nikon.com/imaging/information/story/0058/), [Nikon production section](https://imaging.nikon.com/imaging/information/story/0058/img/img1.jpg).
+US 5,734,508 A, Working Example 1, Fig. 2 at 24.7 mm infinity. Nikon No. 58 Fig. 1 agrees on the broad front doublet and singlet, stepped second group, wide gap to the stop and separated small rear groups. Thin aspheric layers in the prescription are not independent blanks.

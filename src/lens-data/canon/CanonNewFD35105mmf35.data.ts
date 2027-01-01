@@ -1101,7 +1101,8 @@ const LENS_DATA = {
       16,
       22
     ],
-    "maxFNumber": 22
+    "maxFNumber": 22,
+    "blades": 5
   },
   "layout": {
     "yScFill": 0.3

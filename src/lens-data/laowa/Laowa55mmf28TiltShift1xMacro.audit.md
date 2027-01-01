@@ -220,3 +220,9 @@ Retain all 8 active curves,6 unmatched media,2 inferred APD tags and source qual
 The patent prints a magnification and no object distance for these states. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 - Production layout check
+
+CN 118671950 A, Example 1, Fig. 1 at infinity, centered. The patent overlay and prior direct Laowa measurements agree on the flat-fronted block, nearly contacting first interface, long interval, descending rear group and square L12–13 pair. The factory illustration makes L14 shorter relative to L4. The approximately 0.75 ratio conflicts with 0.97 in the patent. Keep the patent-based height through focus and shift. The L1 taper around the limited rear sphere remains a separate shoulder question.
+
+[Source](https://www.venuslens.net/product/laowa-55mm-f-2-8-tilt-shift-1x-macro/)

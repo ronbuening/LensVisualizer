@@ -179,7 +179,7 @@ const LENS_DATA = {
 
   gaps: { "12": { label: "BF", values: [[63.3142, 72.482]] } },
 
-  aperture: { nominalFNumber: 4.5, fStops: [4.5, 5.6, 8, 11, 16, 22, 32, 45, 64], maxFNumber: 64 },
+  aperture: { nominalFNumber: 4.5, fStops: [4.5, 5.6, 8, 11, 16, 22, 32, 45], maxFNumber: 45 },
 
   projection: { kind: "rectilinear", fullFieldDeg: 105, maxTraceFieldDeg: 52.5 },
 

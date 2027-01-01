@@ -185,7 +185,7 @@ const LENS_DATA = {
       "Focus travel is not modeled: JP 1969-025743 B, Example 2 supplies one fixed optical state only; 0.6 m is production minimum-focus metadata and no internal focus motion is modeled.",
   },
 
-  aperture: { nominalFNumber: 3.499999895, fStops: [3.5, 4, 5.6, 8, 11, 16] },
+  aperture: { blades: 6, nominalFNumber: 3.499999895, fStops: [3.5, 4, 5.6, 8, 11, 16] },
 
   groups: [
     { text: "FRONT NEGATIVE GROUP", fromSurface: "1", toSurface: "6" },

@@ -54,3 +54,19 @@ used.
 The validator accepts the new values. The traced field now reaches 46.53° and 21.57 mm, 99.6% of the corner (it was
 40.4° / 17.29 mm, 80%), stopped by the surface-4 rim 0.012 mm short of the corner chief ray; the patent's own
 ω = 46° clears it by 0.06 mm. The image-circle floor still reports nothing undersized. All surfaces are spherical.
+
+## 2026-12-31 — Flat rim geometry
+
+Embodiment 3 uses Fig. 2 (US 3,884,556, PDF pp. 2 and 9). At 3100 px page height the curved
+backs of L2 and L3 run approximately 130 and 116 px from the axis. The steps continue to about
+210 and 150 px respectively. At roughly 17–18 px/mm these are consistent with the existing powered
+radii of 7.75 and 6.85 mm and the front rims of 11.8 and 8.2 mm. Draw the two lands to those rims.
+The minimum S4–5 and S6–7 clearances are 0.388 and 0.319 mm. Beyond the curved portions the gaps open.
+The V in L4 is a groove in the outer circumference, outside the supported face geometry.
+
+[OM production section archived by eSIF](https://esif.world-traveller.org/om-sif/lensgroup/images/21mmf35_diagram.jpg).
+The three declining front menisci and the shoulders agree. The middle positive element and three rear singlets also correspond.
+
+Only the opaque lands changed. Canonical validation passed with no hidden render trims at infinity.
+At full and half stop radius the sampled pupil transmission, illumination sums and photopic diffraction
+MTF at 10 and 30 lp/mm were identical before and after at 0, 50, 85 and 100% field.

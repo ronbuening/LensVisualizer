@@ -32,7 +32,7 @@ const LENS_DATA = {
   visible: false,
 
   catalog: {
-    lensMounts: ["canon-ef", "sony-fe", "nikon-z", "fujifilm-x", "canon-rf", "l-mount", "nikon-f"],
+    lensMounts: ["canon-ef", "sony-fe", "nikon-z", "fujifilm-x"],
     imageFormat: "135-full-frame",
     specs: ["12 ELEMENTS / 9 GROUPS", "DESIGN f = 174.92 mm", "DESIGN F/4.6", "MF AND AF FOCUS CONFIGURATIONS"],
     elementCount: 12,
@@ -249,7 +249,7 @@ const LENS_DATA = {
     "18": { label: "D18", values: [[26.4211, 25.9068, 23.0282]] },
   },
 
-  aperture: { nominalFNumber: 4.6, fStops: [4.6, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32, blades: 9 },
+  aperture: { nominalFNumber: 4.6, fStops: [4.6, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 9 },
 
   rearPlates: [
     {

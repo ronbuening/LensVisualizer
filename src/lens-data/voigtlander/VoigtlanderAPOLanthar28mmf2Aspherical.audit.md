@@ -114,3 +114,13 @@ either way.
 
 - Both rows are within the 10-depth limit, so neither is re-solved.
 - No radius, index, asphere or semi-diameter changed.
+
+## 2026-12-31 — Axial beam and section review
+
+[JP 2026-98935 A](https://patents.google.com/patent/JP2026098935A/en), Example 2, Fig. 3, PDF p. 24, infinity. Registration at an 870 px page length gives about 3.65 px/mm. Allow 1–2 px for the ink and registration. The drawing constrains shape. The estimated clear radii come from the on-axis design ray rounded up to 0.1 mm, keeping square pairs level.
+
+The nearly equal square rims at L3 and L4 remain below the adjacent L2. The revised L3 radius is within one line width of the section. [Cosina’s VM section](https://www.cosina.co.jp/wp/wp-content/uploads/2026/02/Voigtlander-2026-products.pdf#page=4) confirms the layout.
+
+Changed radii in mm — S6 8.5 → 8.9, S7 8.5 → 8.9, S8 8.6 → 8.8, S9 8.6 → 8.8. S6 limited the model to f/2.13. The iris now limits it to f/2.06.
+
+Canonical, rim and aperture checks passed. No rendered trim at sampled positions. Image-circle coverage was at least 99% at every tested station. At the initial position, wide open at 37.00°, the old model gave 33.5% transmitted pupil and 0.643/0.270 MTF. The revision gives 35.9% transmitted pupil and 0.624/0.224 MTF. MTF is photopic diffraction at 30 lp/mm, sagittal/tangential at the design plane.

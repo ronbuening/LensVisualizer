@@ -396,3 +396,9 @@ All 15 element nd/νd pairs and the rear plate were freshly checked against the 
 Coverage: 15/15 modeled media, representing 15 physical lens elements. Rear plate checked separately: 1.51633/64.14 (S-BSL7). Compatible catalog curves remain spectral proxies, not production supplier/melt identifications.
 
 Verification: focused surface/inferred-beam and image-circle audits; aperture census for the new cuts; actual native SVG outlines and render diagnostics over nine zoom/focus states; current-label resolver and catalog-coordinate sweep, `assertCatalogConsistent()`, and the shared dispersion/partial-dispersion consistency tests. Full repository gates are recorded by the coordinator at commit time.
+
+## 2026-12-31 — Production section
+
+JP 2026-057675 A, Example 1, Fig. 1. The F072 section reproduced by LensTip shows two LD lenses in the tall front assembly, a thin waist, compact compound block and a widely isolated LD positive before the flared negative and last shell. The long space after G4 and the narrow opening before G3 distinguish infinity from 1:1. The section does not specify radial clearances.
+
+[lenstip.com](https://www.lenstip.com/682.3-Lens_review-Tamron_90_mm_f_2.8_Di_III_Macro_VXD_Build_quality.html)

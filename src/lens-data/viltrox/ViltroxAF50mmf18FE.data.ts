@@ -265,7 +265,7 @@ const LENS_DATA = {
     "18A": { label: "D2", values: [[8.61, 2.918201]] }, // printed 8.61 / 2.86; 0.5 m row re-solved for paraxial focus
   },
 
-  aperture: { nominalFNumber: 1.8, fStops: [1.8, 2, 2.8, 4, 5.6, 8, 11, 16] },
+  aperture: { blades: 9, nominalFNumber: 1.8, fStops: [1.8, 2, 2.8, 4, 5.6, 8, 11, 16] },
 
   rearPlates: [
     {

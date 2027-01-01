@@ -113,3 +113,11 @@ edge (L3, 0.2418 mm) are unchanged.
 - The zoom gaps after S6, S14, S23A, S25 and S27A match the print at every station.
 - The gap after S29 is the file's calculated image distance, not a transcribed row.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+US 2015/0103211 A1 Numerical Example 1 Fig. 1(a) wide infinity. Panasonic SQW0419 aperture-priority and manual exposure tables both give f/2.8 to f/8.0. The body instructions do not set the edge of L1 or establish the G4 turnaround.
+
+Change the smallest selectable aperture from f/16 to f/8. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[help.na.panasonic.com, PDF p. 86](https://help.na.panasonic.com/wp-content/uploads/2023/02/DMCFZ300_SQW0419_ENG.pdf#page=86) · [help.na.panasonic.com, PDF p. 88](https://help.na.panasonic.com/wp-content/uploads/2023/02/DMCFZ300_SQW0419_ENG.pdf#page=88)

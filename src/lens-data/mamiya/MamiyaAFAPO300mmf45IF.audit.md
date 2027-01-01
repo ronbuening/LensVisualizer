@@ -87,3 +87,9 @@ d8 + d12 is 28.945 in both columns either way.
 
 - |m| 0.1134 → 0.1692. Infinity row, back focus and EFL unchanged. `catalog.closeFocusM.marketing` 3.0 m stays.
 - The printed row's 3.03 m and 0.113× had looked like the production 3.0 m and 0.11×. That match is not patent evidence.
+
+## 2026-12-31 — Production section
+
+JPH10-206729 A Example 1 Fig. 1 infinity. Both scans show Mamiya diagram ⑩. Four large separated front glasses, narrower paired moving elements, long gap to the stop and two distant thin elements, positive then negative, support the design. The last lens is roughly 42/76 of front width in the section versus 15.02/38.31 in modeled semi-diameters. Unscaled silhouettes do not identify clear edges. Retain the prescription and flag the rim ratio for better evidence. Both reproductions show the same illustration.
+
+[cameramanuals.org, PDF p. 21](https://cameramanuals.org/mamiya_pdf/mamiya_645af_interchange_lens-lang.pdf#page=21) · [cameramanuals.org, PDF p. 9](https://www.cameramanuals.org/mamiya_pdf/mamiya_645af_lenses.pdf#page=9)

@@ -141,7 +141,7 @@ const LENS_DATA = {
       "Infinity focus only. The patent publishes one prescription and no close-focus spacings, so focus travel is not modeled. The 1.5 m minimum focus distance is product information.",
   },
 
-  aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { blades: 6, nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
   groups: [],
   doublets: [],

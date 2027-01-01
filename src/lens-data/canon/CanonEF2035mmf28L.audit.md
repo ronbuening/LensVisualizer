@@ -136,3 +136,9 @@ blocker, no inferred cut to exempt, and no tolerance relaxation or source-prescr
 - The zoom gaps after S8, S13 and S19 match the print at every station.
 - The gap after S28 is the file's calculated image distance, not a transcribed row.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Production drawing comparison
+
+US5000550 Example 1 Fig. 1 at 20.6 mm infinity. Canon service manual EF20–35 L technical information pp.3–5 confirms the front asphere and rear subgroup of the split first unit moving alone to focus. Groups 2 and 4 travel together, which agrees with D13+D19 = 8.207 mm at all three stations. Iris travels with G3. The parts catalog independently labels G5/6, G8,9/10 and G14/15, consistent with all three bonded pairs. MIR cutaway shows the green entrance asphere, split first unit, long gap, reduced pair plus positive, short third unit and tall terminal doublet matching wide. The entrance step is simplified. The finite D4 and outer flange dimensions remain estimates.
+
+[phsc.ca, PDF p. 35](https://phsc.ca/repair/Canon/canon_lens_80-200_20-35.pdf#page=35) · [cfargo.com, PDF p. 8](https://cfargo.com/pdf/Canon/EF%2020-35%202.8L.pdf#page=8) · [mir.com.my](https://www.mir.com.my/rb/photography/hardwares/classics/eos/EF-lenses/EF2035mmf28L/index.htm) · [mir.com.my](https://www.mir.com.my/rb/photography/hardwares/classics/eos/EF-lenses/EF2035mmf28L/EF2035f28LSideview.jpg)

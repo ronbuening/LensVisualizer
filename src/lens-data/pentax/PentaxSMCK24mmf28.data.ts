@@ -212,6 +212,7 @@ const LENS_DATA = {
       R: 10.464,
       d: 5.544,
       sd: 9.4,
+      rimExtensionSd: 13.2, // L2 shoulder in the Pentax section
     },
     {
       label: "5",

@@ -112,3 +112,32 @@ Clearance and field after the edit: the surface validator reports no errors, the
 Maker diagram: the AUTO-W leaflet section (axis vertical, about 7.2 px/mm at native scale) shows a thin front meniscus, a stepped-shoulder negative meniscus, a thick biconvex L3, the iris and then a stack of thin rear elements. Relative to L3, the rear elements are drawn at about 0.92 (middle pair) and 1.08 (last element), against 0.75 and 0.95 in Fig. 1. The raster is too coarse to count the rear elements, and its text says 7/6. It marks no special glass or aspheres. Fig. 1 governs.
 
 Open: the engine's 35.46° heuristic half-field remains below the patent's 37.5° because the r4 arc is at its curvature limit; traced coverage reaches the 38.2° corner regardless.
+
+## 2026-12-31 — Flat rim geometry
+
+In Fig. 1 of US 4,352,544 (PDF p. 2), at 850 px page height, the back of L2 reaches
+about 45 px from the axis and the vertical land about 59–60 px. L2's front reaches 68 px.
+At roughly 4.65 px/mm on the 28 mm scale these support 9.7 mm of clear radius, a land
+out to about 12.8 mm and a short bevel to 14.5 mm. S5 clears the land by over 11 mm.
+The production revision remains open because of the conflicting leaflets.
+
+[OM production section archived by eSIF](https://esif.world-traveller.org/om-sif/lensgroup/images/28mmf28_diagram.jpg).
+The thin front element, stepped L2 and thick L3 agree. The section supports the shoulder independently of the unresolved rear count.
+
+Only the opaque lands changed. Canonical validation passed with no hidden render trims at infinity.
+At full and half stop radius the sampled pupil transmission, illumination sums and photopic diffraction
+MTF at 10 and 30 lp/mm were identical before and after at 0, 50, 85 and 100% field.
+
+## 2026-12-31 — Production drawing comparison
+
+US 4,352,544 sole example, Fig. 1, infinity. The undated Olympus leaflet repeats the cutaway’s distinctive L2 shoulder, long baffled gap, paired edge recesses on thick L3 and iris immediately behind it. The recesses do not resolve a cement line through L3. The same page prints seven glasses in six groups in multiple languages. The two drawings cannot independently establish a six-singlet production revision. Retain the patent topology and tentative identification.
+
+[Section 1](https://esif.world-traveller.org/om-sif/lensgroup/images/28mmf28_diagram.jpg) [Section 2](https://esif.world-traveller.org/om-sif/lensgroup/manuals/28mm_f2.8.pdf#page=1)
+
+## 2027-01-01 — Production specifications and optical evidence
+
+US 4352544 sole Fig. 1 infinity. Dutch sample record identifies the MC as 170 g, 6/6, six blades. AllPhotoLenses corroborates six blades and f/22. This adds support for the iris specification but does not disprove the extra seam depicted on sheet 0181.
+
+Record 6 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[laagwater.com](https://laagwater.com/jalbumsMF/om28/index.html) · [allphotolenses.com](https://allphotolenses.com/lenses/item/c_503.html)

@@ -143,3 +143,9 @@ Correction to the second review above: the file carries `apd: "patent"` on L12 a
 The patent prints a magnification and no object distance for this state. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 - Cross-section evidence
+
+US 7715116B2 Embodiment 7 Fig. 19 infinity. Existing Ricoh drawing measurements corroborate three tall front singlets, doublets around iris and rear meniscus. L2/L3 relative heights .95/.94 vs .96/.92. Square L3 vs chamfer and C2 rear land do not decide Embodiment 6 vs 7. Keep d9+d12 fixed to near.
+
+[ricoh-imaging.co.jp](<https://www.ricoh-imaging.co.jp/english/products/lens/k/telephoto/smcpentax-das300/>)

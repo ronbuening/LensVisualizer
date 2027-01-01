@@ -190,6 +190,7 @@ const LENS_DATA = {
 
   /* ── Surface prescription ── */
   /* (moved from asph) ── Aspherical coefficients ── */
+  // Fig. 1. S13–14 span about 37 px / 3.63 mm. L31 has a front land from 12.4 to 15.8 mm.
   surfaces: [
     { label: "1", R: 80.042, d: 1.03, sd: 9.8, medium: 1 },
     { label: "2", R: 16.036, d: 3.44, sd: 8.2, medium: 2 },
@@ -253,7 +254,7 @@ const LENS_DATA = {
         A19: 2.6087053e-20,
       },
     },
-    { label: "13", R: -24.341, d: 3.63, sd: 12.4, medium: 8 },
+    { label: "13", R: -24.341, d: 3.63, sd: 12.4, rimExtensionSd: 15.8, medium: 8 },
     { label: "14", R: -117.508, d: 4.62, sd: 15.8 },
     { label: "15", R: "flat", d: 4.86, sd: 21.5, medium: 9 },
     { label: "16", R: -62.542, d: 22.01, sd: 22.0 },

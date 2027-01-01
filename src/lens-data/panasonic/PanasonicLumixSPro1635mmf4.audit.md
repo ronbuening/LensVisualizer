@@ -141,3 +141,9 @@ Follow-ups: none for the image plane. A re-solve claims no misprint, so `source.
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-31 - Production section comparison
+
+JP 2021-076829 A, Embodiment 1, Fig. 1 at wide infinity. [Manufacturer section](https://shop.panasonic.com/products/s-series-pro-16-35mm-f4-l-mount-lens).
+
+Panasonic S-R1635 has a deep, high front shell, a smaller nested meniscus, two thin opposed lenses and a clear interval before L5. The short cemented pair behind the iris, the flared group and the larger last pair align. The factory step at the front does not locate the clear edge. Retain the 9.9 mm L5 cap below the aspheric turnover. The factory section does not establish exact zoom gaps. Retain the modeled clear apertures. The schematic does not resolve additional bevels or lands.

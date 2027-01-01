@@ -269,3 +269,8 @@ Removed derived zoom stations and focus keyframes that the solves did not need; 
 Against the earlier model at the same slider position and object: added defocus ≤ 0.0055 mm (0.36 R), half-field ≤ 0.180°, stop radius ≤ 0.000 %, f-number ≤ 0.000 %, variable gaps ≤ 0.005 mm, axial diffraction MTF at 30 lp/mm -0.033 at the worst infinity point (wide open, authored plane). Kept station objects, kept gap values and every field outside the thinned arrays are unchanged; published-station EFL, f-number and half-fields are bit-identical; the validator reports no errors.
 
 Text sync: analysis: 129 → 33 positions, published 0/64/128 → 0/16/32; the analytic second-derivative bound (0.000356 mm) is not re-derived for the coarser spacing and is replaced by the sampled maximum, 0.0055 mm; "analytically bounded" → "sampled densely". The 0.015858 mm fixed-plane maximum holds.
+
+## 2026-12-31 — Production section
+
+[OM production section archived by eSIF](https://esif.world-traveller.org/om-sif/lensgroup/images/35-70mmf36_diagram.jpg).
+US 4,153,338 A, Embodiment 3, Fig. 3 at middle zoom and infinity. Deep front bowl and cemented menisci, two much thinner divergent singles, positive lens at the stop, cemented rear group and terminal split pair agree. The production zoom station is unmarked.

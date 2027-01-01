@@ -8,13 +8,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  Production correlation: smc PENTAX-D FA645 25mm F4 AL[IF] SDM AW.      ║
  * ║  Patent model: 12 refractive elements; 3 aspherical surfaces.            ║
  * ║                                                                            ║
- * ║  FILTER NORMALIZATION:                                                     ║
- * ║    Patent OP surfaces 10–11 are a 3.00 mm n_d=1.51680 flat plate.        ║
- * ║    Filters/dummy plates are excluded from the ordinary sequential model.   ║
- * ║    Surface 9→12 is therefore 26.3478481013 mm of air, preserving the      ║
- * ║    plate region's paraxial reduced distance: 5.00 + 3/1.51680 + 19.37.   ║
- * ║    The normalized model track is 1.0221518987 mm shorter than the raw     ║
- * ║    patent physical track; source L=195.91 mm remains a patent fact.       ║
+ * ║  OP: fixed internal filter or compensating plate, Table 1, S10–11.      ║
+ * ║    The twelve powered elements retain their manufacturer count.         ║
+ * ║    The drawn filter adds a separate component in the physical path.     ║
  * ║                                                                            ║
  * ║  FOCUS — CONSTRAINED_RECONSTRUCTION:                                      ║
  * ║    Patent text fixes R3–R7 (surfaces 16–22) as one rigid inner-focus      ║
@@ -24,10 +20,6 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║    9.38→6.3976987030 mm and surface 22→IMG changes                         ║
  * ║    62.01→64.9923012970 mm. The solution predicts 0.11241×, consistent    ║
  * ║    with the manufacturer's rounded 0.11× maximum reproduction ratio.      ║
- * ║    Because OP is omitted by air-equivalent normalization, closeFocusM      ║
- * ║    remains production metadata rather than a literal sum of modeled        ║
- * ║    axial coordinates.                                                       ║
- * ║                                                                            ║
  * ║  SCALING: none. Patent dimensions and asphere coefficients are unscaled.   ║
  * ║                                                                            ║
  * ║  SEMI-DIAMETERS: not published by the patent. SDs are modeled from exact   ║
@@ -59,7 +51,7 @@ const LENS_DATA = {
     lensMounts: ["pentax-645"],
     imageFormat: "645",
     specs: [
-      "12 REFRACTIVE ELEMENTS / 7 MODELED GROUPS",
+      "12 REFRACTIVE ELEMENTS / 8 GROUPS INCLUDING OP",
       "f = 25.6946 mm (DESIGN)",
       "F/4.1 (DESIGN)",
       "2ω = 109.4°",
@@ -67,7 +59,7 @@ const LENS_DATA = {
       "INNER FOCUS",
     ],
     elementCount: 12,
-    groupCount: 7,
+    groupCount: 8,
     focalLengthMm: { marketing: 25, design: 25.69457925693763 },
     fNumber: { marketing: 4, design: 4.1 },
   },
@@ -235,20 +227,33 @@ const LENS_DATA = {
       diagramLabel: "R7",
       cemented: "R6–R7",
     },
+    {
+      id: 13,
+      name: "OP",
+      label: "Internal filter OP",
+      type: "Plane-Parallel Plate",
+      nd: 1.5168,
+      vd: 64.2,
+      glass: "517642 — coordinate class (vendor not established)",
+      role: "Table 1 specifies this fixed plate. A compensating plate replaces the filter when it is removed. Its clear radius is estimated by ray tracing.",
+      diagramLabel: "OP",
+    },
   ],
 
   /* ── Surface prescription ── */
   /* (moved from asph) ── Aspherical coefficients ── */
   surfaces: [
     { label: "1", R: 78.423, d: 3, sd: 40.5, medium: 1 },
-    { label: "2", R: 30.589, d: 11, sd: 27 },
+    { label: "2", R: 30.589, d: 11, sd: 27, rimExtensionSd: 40.5 },
     { label: "3A", R: 56.395, d: 7, sd: 25, medium: 2, asphere: { K: 0, A4: 1.088e-5, A6: -4.936e-9, A8: 1.22e-12 } },
-    { label: "4A", R: 27.48, d: 16.17, sd: 20.5, asphere: { K: 0, A4: 7.529e-6, A6: -2.475e-9, A8: -3.269e-11 } },
+    { label: "4A", R: 27.48, d: 16.17, sd: 20.5, rimExtensionSd: 25, asphere: { K: 0, A4: 7.529e-6, A6: -2.475e-9, A8: -3.269e-11 } },
     { label: "5", R: -112.052, d: 2.5, sd: 21.7, medium: 3 },
     { label: "6", R: 44.248, d: 5.16, sd: 19.8 },
     { label: "7", R: 60.515, d: 11.92, sd: 20.3, medium: 4 },
     { label: "8", R: -39.126, d: 2.5, sd: 20.3, medium: 5 },
-    { label: "9", R: -109.767, d: 26.347848101265825, sd: 20.3 },
+    { label: "9", R: -109.767, d: 5, sd: 20.3 },
+    { label: "10", R: "flat", d: 3, sd: 18, medium: 13 },
+    { label: "11", R: "flat", d: 19.37, sd: 35 },
     { label: "12", R: 55.742, d: 6, sd: 13, medium: 6 },
     { label: "13", R: -25.052, d: 1.2, sd: 12.5, medium: 7 },
     { label: "14", R: -173.995, d: 3.2, sd: 12 },
@@ -270,7 +275,7 @@ const LENS_DATA = {
   focus: {
     closeFocusM: 0.4,
     description:
-      "CONSTRAINED_RECONSTRUCTION: patent-prescribed rigid R3–R7 inner-focus block moves 2.982301297 mm objectward at the official 0.4 m MFD; reconstruction was solved in the raw patent physical coordinates before OP-filter air-equivalent normalization and predicts 0.11241× magnification.",
+      "CONSTRAINED_RECONSTRUCTION: patent-prescribed rigid R3–R7 inner-focus block moves 2.982301297 mm objectward at the official 0.4 m MFD; reconstruction was solved in the raw patent physical coordinates and predicts 0.11241× magnification.",
   },
 
   /* (moved from var) ── Variable air spacings (focus mechanism) ── */

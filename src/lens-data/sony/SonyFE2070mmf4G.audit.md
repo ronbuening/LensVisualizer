@@ -39,3 +39,9 @@ All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugate
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-31 — Flat rim correction
+
+WO 2023/153076 A1, Example 8, Fig. 92, PDF p. 225. The Sony FE 20–70 mm section shows the stepped negative lens L21 behind the cemented front pair. S5 extends from 11.78 to 16.44 mm. Fig. 157 on p. 290 belongs to Example 13 and was excluded. The [section from Sony](https://www.sony.jp/products/picture/y_SEL2070G_Composition.jpg) corroborates the outline. The flat spans use the existing clear radii and the adjacent rim heights in the model. The drawings establish the shape, with no change to the optical apertures.
+
+Canonical validation and the rim check passed. Sampled diffraction MTF and illumination at the initial focus and zoom settings were unchanged at full and half stop radius.

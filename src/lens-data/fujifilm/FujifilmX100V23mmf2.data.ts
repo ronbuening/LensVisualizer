@@ -324,7 +324,7 @@ const LENS_DATA = {
   gaps: { "8A": { label: "D(G2–G3)", values: [[1.1, 7.98]] } },
 
   /* ── Aperture configuration ── */
-  aperture: { nominalFNumber: 2.06, fStops: [2.06, 2.8, 4, 5.6, 8, 11, 16] },
+  aperture: { nominalFNumber: 2.06, fStops: [2.06, 2.8, 4, 5.6, 8, 11, 16], blades: 9 },
 
   /* ── Optical member PP (patent surfaces 16–17): traced, not drawn ── */
   rearPlates: [

@@ -21,7 +21,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║                                                                            ║
  * ║  NOTE ON SEMI-DIAMETERS:                                                   ║
  * ║  The patent does not publish clear apertures. Semi-diameters are estimated  ║
- * ║  from paraxial marginal/chief-ray requirements, a 55 mm filter-thread       ║
+ * ║  from Fig. 2 (especially the variator), ray heights, a 55 mm filter-thread ║
  * ║  front-group constraint, and renderer safety checks: sd/|R| < 0.90, element ║
  * ║  SD ratio <= 1.25, positive edge thickness, and cross-gap sag intrusion     ║
  * ║  <= 90% of the relevant air gap at every zoom position. These SDs describe  ║
@@ -231,13 +231,13 @@ const LENS_DATA = {
     { label: "4", R: 88.051, d: 4.6, sd: 26.2, medium: 3 },
     { label: "5", R: "flat", sd: 25.8 },
 
-    { label: "6", R: -212.454, d: 1.7, sd: 12.4, medium: 4 },
-    { label: "7", R: 24.101, d: 3.4, sd: 12.4, medium: 5 },
-    { label: "8", R: 35.649, d: 4.0, sd: 12.4 },
+    { label: "6", R: -212.454, d: 1.7, sd: 16.8, medium: 4 },
+    { label: "7", R: 24.101, d: 3.4, sd: 14.5, medium: 5 },
+    { label: "8", R: 35.649, d: 4.0, sd: 14.5 },
     { label: "9", R: -53.172, d: 1.6, sd: 12.2, medium: 6 },
     { label: "10", R: 95.653, d: 0.64, sd: 12.2 },
-    { label: "11", R: 68.31, d: 3.2, sd: 16.4, medium: 7 },
-    { label: "12", R: -233.9318, sd: 16.4 },
+    { label: "11", R: 68.31, d: 3.2, sd: 14.5, medium: 7 },
+    { label: "12", R: -233.9318, sd: 14.5 },
 
     { label: "13", R: 117.339, d: 5.8, sd: 15.5, medium: 8 },
     { label: "14", R: -30.722, d: 2.0, sd: 15.5, medium: 9 },

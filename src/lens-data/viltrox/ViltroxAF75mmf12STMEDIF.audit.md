@@ -70,3 +70,9 @@ and the image spacing unchanged.
 The baseline passes 100 of 448 wide-open pupil cells at the modeled edge of 12.124 mm. Splitting a retained air
 path with an unlimited same-index plane adds zero clipping and zero optical path. Reopen only with evidence of
 an opaque edge.
+
+## 2026-12-31 - Cross-section evidence
+
+CN 114755806A Example 1 Fig. 1 infinity. Secondary production section agrees on broad stepped G1 but cannot reconcile substantial terminal L16 with Table 1 thin meniscus. Keep the numerical table and the separate glass plate.
+
+[lens-filters.com](<https://www.lens-filters.com/viltrox-af-75mm-f-1-2-xf-pro-fujifilm-x>)

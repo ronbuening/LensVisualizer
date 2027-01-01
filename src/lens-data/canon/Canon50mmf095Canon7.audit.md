@@ -122,3 +122,9 @@ Found correct: element names L1–L7 are the patent's own designations; every el
 ### Movement
 
 Unit focus: the back-focus gap grows from 19.743 mm at infinity to 22.479 mm at 1 m, so all five groups travel 2.74 mm toward the object together; the focus overlay shows the same equal travel and direction, index 0 is infinity, and the slider's far end reads 1.00 m with a computed 1000.00 mm object-to-film distance. The patent prints only the infinity state, so the endpoint remains a reconstruction.
+
+## 2026-12-31 — Production geometry follow-up
+
+JP S39-10178 B sole example, Fig. 1 at infinity. Canon s43’s previously documented construction section and the illustrated teardown agree on the two entrance menisci, oppositely oriented cemented pairs narrowing sharply toward the stop and much smaller final positive. The short bevels at R7–8 remain tapers in the model. The camera-side asymmetric cutout lies outside this axial section.
+
+[Production reference](https://global.canon/ja/c-museum/wp-content/uploads/2015/05/s43-lens-construction.gif) · [Comparison section](https://hispan.hu/canon-ltm-50-095/)

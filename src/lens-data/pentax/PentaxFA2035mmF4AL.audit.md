@@ -199,3 +199,9 @@ Removed derived zoom stations and focus keyframes that the solves did not need; 
 Against the earlier model at the same slider position and object: added defocus ≤ 0.0064 mm (0.34 R), half-field ≤ 0.045°, stop radius ≤ 0.010 %, f-number ≤ 0.000 %, variable gaps ≤ 0.009 mm, axial diffraction MTF at 30 lp/mm -0.040 at the worst infinity point (wide open, authored plane). Kept station objects, kept gap values and every field outside the thinned arrays are unchanged; published-station EFL, f-number and half-fields are bit-identical; the validator reports no errors.
 
 Text sync: no count or residual claims outside this log.
+
+## 2026-12-31 - Production section comparison
+
+US 6,246,529 B1, Example 5, Fig. 17 at wide infinity. [Manufacturer section](https://w5.fuji.com.tw/bigflie/PENTAXPDF/35_lenses.pdf#page=7).
+
+Pentax FA 20–35 mm f/4 AL, printed p. 11. The deep front pair and thin third meniscus lead into a short cemented positive cell and two compact rear blocks. The existing front-rim estimate remains uncertain. The factory section does not establish exact zoom gaps. Retain the modeled clear apertures. The schematic does not resolve additional bevels or lands.

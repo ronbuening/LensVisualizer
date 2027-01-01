@@ -45,3 +45,9 @@ Patent: US 7,289,274 B1, Embodiment 5 / Table 5
 - The zoom gaps after S9 and S16 match the print at every station.
 - The gap after S21 is the printed d21 (13.18 / 3.01 / 3.58 mm) less a constant 1.00 mm.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Production section
+
+US7289274 B1 Numerical Example 5 Fig. 17 wide infinity. Pentax sheet 21660 and Ricoh catalog agree on separated 10F/10R, tightly stacked short elements behind the latter, an isolated cell before KS and spaced rear triplet. ED arrows land at L3, L11 and L14. The section shows KS but cannot establish the separate flare stop FS or its opening.
+
+[fovi.no, PDF p. 1](https://fovi.no/filemanager/download_file/file/729952#page=1) · [Ricoh lens catalog, PDF p. 6](https://www.ricoh-imaging.co.jp/english/support/pdf/pentax_acc.pdf#page=6)

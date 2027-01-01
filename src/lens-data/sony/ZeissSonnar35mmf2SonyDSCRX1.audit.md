@@ -93,3 +93,11 @@ review remain with the coordinator under this assignment's scope.
 The patent prints a magnification and no object distance for these states. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+US 20140071333A1 Numerical Example 4 Fig. 13 infinity. Sony’s Japanese RX1 specification gives a nine-blade iris and the manual on p. 69 gives f/22. The macro ring changes the distance range. Keep the ordinary infinity state for the comparison.
+
+Update the stop-down limit from f/16 to f/22. Record 9 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[sony.jp](https://www.sony.jp/cyber-shot/products/DSC-RX1/spec.html) · [Sony RX1 instructions, PDF p. 69](https://www.sony.jp/cyber-shot/emdown/data/RX1_im.pdf#page=69)

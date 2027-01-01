@@ -20,12 +20,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  Continuous interpolation between those endpoints is a viewer       ║
  * ║  interpolation, not a source-published zoom cam.                    ║
  * ║                                                                      ║
- * ║  STOP: r14 is the published diaphragm location. Its physical size   ║
- * ║  is not published. The stop radius is derived from the design       ║
- * ║  f-number and held at every zoom station; it is not independent     ║
- * ║  evidence of a manufactured iris diameter. Station nominalFNumber   ║
- * ║  values retain the modeled f-numbers from the former mean-radius    ║
- * ║  calibration to the source f-numbers at wide and tele.              ║
+ * ║  STOP: Table 4 places the diaphragm at r14. Each endpoint uses      ║
+ * ║  its stated f-number to derive the radius. No physical radius       ║
+ * ║  or zoom-dependent iris schedule is published.                      ║
  * ║                                                                      ║
  * ║  SEMI-DIAMETERS: no numerical apertures are published. Values are   ║
  * ║  modeled from exact meridional ray envelopes at the two source      ║
@@ -305,10 +302,9 @@ const LENS_DATA = {
   zoom: {
     /* (moved from zoomPositions) Zoom-only source gaps plus the calculated image-plane normalization. */
     stations: [
-      { focalLengthMm: 35.9, nominalFNumber: 3.610666, published: true, label: "Wide" },
-      { focalLengthMm: 131.5, nominalFNumber: 4.55663, published: true, label: "Tele" },
+      { focalLengthMm: 35.9, nominalFNumber: 3.608, published: true, label: "Wide" },
+      { focalLengthMm: 131.5, nominalFNumber: 4.56, published: true, label: "Tele" },
     ],
-    apertureModel: "fixed-iris",
   },
   sensorStack: {
     source: "none",
@@ -354,8 +350,8 @@ const LENS_DATA = {
   },
 
   aperture: {
-    fStops: [3.5, 4, 4.5, 5.6, 8, 11, 16, 22],
-    maxFNumber: 22, // production minimum aperture per the MINOLTA Manual Lens List (A min 22); the patent publishes none
+    fStops: [3.608, 4, 4.5, 5.6, 8, 11, 16, 22, 32, 38],
+    maxFNumber: [32, 38], // Minolta MD Zoom Lenses, Setting Aperture
   },
 
   /* The patent places diaphragm E inside L3 (d14 is fixed, d13 varies), so L3 starts at the stop. */

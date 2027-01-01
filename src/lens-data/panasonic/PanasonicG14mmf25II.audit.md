@@ -84,3 +84,9 @@ S6 remains deferred because its attachment through focus is unresolved. At its t
 infinity position, a separate 3.100 mm S6 trial already blocks most rays rejected by S7.
 Adding S7 to that trial changes full-field error only from 0.12955 to 0.12946 at the same axial
 focus. The modeled S7 opening supplies no evidence for how S6 moves.
+
+## 2027-01-01 — Production drawing comparison
+
+US 2013/0148006 A1 Embodiment 1 Fig. 1 infinity. Panasonic LUMIX H-H014A catalog PDF p. 30 top left. Front pair of unequal heights, broad intervening gap to a noticeably smaller waisted compound, pink convex asphere and isolated thin negative tail at larger height support Fig. 1 layout. Focus unmarked. Tiny section cannot certify L3 clear edge, adhesive or flare plate.
+
+[device.report, PDF p. 30](https://device.report/m/0eac5dc6728b7e8fef49a2f3cef75893d1c66a1a368514bff1ef76aa5ca09a1e.pdf#page=30) · [web.archive.org](https://web.archive.org/web/20230725051918id_/https://panasonic.jp/dc/lens/products/lumix_g_14_2/img/lumix_g_14_2_bnr01_pc.jpg)

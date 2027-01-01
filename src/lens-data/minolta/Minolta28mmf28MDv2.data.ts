@@ -132,7 +132,7 @@ const LENS_DATA = {
       "Focus travel is not modeled: 0.3 m is production metadata only; US 4,493,536 Example 1 publishes no finite-object spacing state, so the optical model remains at the published infinity prescription.",
   },
 
-  aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { blades: 6, nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
   groups: [],
   doublets: [],

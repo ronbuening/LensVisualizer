@@ -190,3 +190,9 @@ low-dispersion tags stay `inferred`.
 Focus movement. Index 0 of each variable gap is infinity (D15 3.2000, D19 8.2253) and index 1 the 255 mm state
 (8.5816, 2.8436): G2 moves 5.3816 mm toward the image while G1, the stop and G3 stay fixed, as ¶0066 states and the
 figure's focus arrow shows. The movement overlay on the page shows the same 5.38 mm imageward travel.
+
+## 2026-12-31 — Front element shoulder
+
+JP 2022-073433 A, Numerical Example 1, PDF p. 20. The concave face of the first element ends in a flat shoulder. The [manufacturer section](https://www.sigma-global.com/lenses/c021_24_2_specification_01.png) confirms the front element layout. In the patent drawing (section crop scaled to 560 px on its long side), the curved opening spans roughly 190 px across a 264 px blank. These are visual estimates for identifying the shoulder. The modeled blank diameter remains 36.4 mm.
+
+Extended the flat on S2 from 13.1 to 18.2 mm to meet the front rim. The optical semi-diameter stays at 13.1 mm. The rim clearance check passed. Sampled diffraction MTF and illumination results were unchanged at full and half stop radius at the initial focus and zoom settings.

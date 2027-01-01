@@ -22,3 +22,11 @@ Patent: DE 2818435 B1, sole worked example.
 | L6 | `apd: "inferred"` | `apd: false` | Same N-SK16 reasoning as L3. |
 
 The structured `dPgF`, `nC`, `nF`, and `ng` values remain in the data file to preserve chromatic interpolation quality. The change only removes misleading APD badges from the UI.
+
+## 2026-12-31 — Cross-section and traced aperture
+
+DE 2818435 B1, PDF p. 3, optical section in `patents/DE_2818435_B1.pdf`. The axial fit is approximately 8.765 px/mm on a sheet rendered at 870 pixels along its long side. The rim dimensions are estimates.
+
+The two faces flanking the stop were below the axial requirement. [Rodenstock Enlarging Lenses, p. 8](https://www.photocornucopia.com/archive/62/Rodenstock%20Enlarging%20Lenses.pdf#page=8) confirms the two outer doublets and the smaller stepped blanks facing the stop. The patent section spans about 547 pixels over 36.44 mm between outer vertices in the enlarged crop. The modeled outer radii are about 15.1 and 13.7 mm. Lands approximate the short bevels. The facing surfaces at S3–4 and S7–8 retain a small clearance instead of drawing literal contact.
+
+The centered, wide-open infinity trace changed from f/4.218 to f/4.000. The chief ray reached 100.00% of the format corner before and 100.00% after. The geometry validator passed. Radii, axial gaps, glass and stop position are unchanged.

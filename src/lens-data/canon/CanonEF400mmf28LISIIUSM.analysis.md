@@ -35,6 +35,8 @@ The prescription is not scaled. The patent focal length remains 392.15 mm, while
 EFL of 392.260742 mm. The production name remains the marketed 400 mm. Likewise, the data keeps the marketed f/2.8
 separate from the patent/model design value `nominalFno = 2.90`.
 
+In US 2011/0090576 A1, Numerical Embodiment 2, Fig. 3 (p. 3, infinity, 392.15 mm, centered stabilization), the first cemented pair behind the stop has a positive internal radius. The p. 10 value R16 = +37.424 mm puts the interface at a 20 mm semi-diameter 5.79 mm farther imageward than its vertex. The [Canon section](https://www.canon.com.cn/product/ef400f28lisii/) suggests the opposite bend. Moving the focus pair can account for a change in spacing ahead of the stop, but cannot reverse this surface. Preserve the patent sign and keep the production identification provisional.
+
 ## Optical Architecture
 
 Example 2 is a fixed-focal-length, all-spherical telephoto. The front unit `LF` spans L11 through the cemented L16 focus

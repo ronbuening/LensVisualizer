@@ -23,7 +23,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  NOTE ON STOP POSITION:                                           ║
  * ║    Patent does not specify the stop as a separate surface.        ║
  * ║    Placed 14 mm (patent scale) into the D6 air gap between       ║
- * ║    L3 rear and L4 front, estimated from Fig. 2 iris placement.   ║
+ * ║    L3 rear and L4 front, estimated from Fig. 3 iris placement.   ║
  * ║    D6 = 29.3 mm split as 14.0 + 15.3 (patent) → 7.0 + 7.65     ║
  * ║    (production).                                                   ║
  * ║                                                                    ║
@@ -154,6 +154,8 @@ const LENS_DATA = {
 
   /* ── Surface prescription ── */
   /* (moved from asph) ── Aspherical coefficients ── */
+  // Inferred clear radii checked against US 4,182,550, PDF p. 3 (4.76 px/mm at 870 px long side).
+  // The stated axial beam sets the minimum cap heights. See the 2026-12-31 audit.
   surfaces: [
     { label: "1", R: 37.5, d: 5.0, sd: 21.8, medium: 1 },
     { label: "2", R: 157.275, d: 0.15, sd: 20.1 },
@@ -161,11 +163,11 @@ const LENS_DATA = {
     { label: "4", R: 38.23, d: 2.1, sd: 17.4 },
     { label: "5", R: 52.805, d: 2.0, sd: 15.8, medium: 3 },
     { label: "6", R: 15.19, d: 7.0, sd: 13.4 },
-    // STO position inferred from Fig. 2 iris placement; D6 = 29.3 mm (patent)
+    // STO position inferred from Fig. 3 iris placement; D6 = 29.3 mm (patent)
     // split as 14.0 + 15.3, scaled to 7.0 + 7.65 at production.
     { label: "STO", R: "flat", d: 7.65 },
     { label: "7", R: -16.245, d: 1.4, sd: 12.75, medium: 4 }, // capped by S6→S7 cross-gap sag
-    { label: "8", R: 400.0, d: 5.6, sd: 13.6, medium: 5 },
+    { label: "8", R: 400.0, d: 5.6, sd: 14.7, medium: 5 },
     { label: "9", R: -28.16, d: 0.15, sd: 15.8 },
     { label: "10", R: -116.34, d: 4.55, sd: 15.9, medium: 6 },
     { label: "11", R: -28.725, d: 0.15, sd: 16.8 },
@@ -188,7 +190,7 @@ const LENS_DATA = {
   gaps: { "13": { label: "BF", values: [[36.175, 42.42]] } },
 
   /* ── Aperture configuration ── */
-  aperture: { nominalFNumber: 1.4, fStops: [1.4, 2, 2.8, 4, 5.6, 8, 11, 16] },
+  aperture: { blades: 6, nominalFNumber: 1.4, fStops: [1.4, 2, 2.8, 4, 5.6, 8, 11, 16] },
 
   /* ── Group and doublet annotations ── */
   groups: [

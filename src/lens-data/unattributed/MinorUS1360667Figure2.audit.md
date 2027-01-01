@@ -119,3 +119,11 @@ is rejected. r1 = 32.0 matches the front radius of Figures 3 and 4 (32.2 and 32.
 it the leading candidate, but Figure 2's other radii also differ from those examples. None of
 the edits reproduces 65 mm. The patent prints no aberration curves and no family publication is
 on file, so no edit meets the two-evidence errata standard; the literal table is retained.
+
+## 2026-12-31 — Entrance diameter bound
+
+The 38 mm largest diameter in [US 1,360,667](https://patents.google.com/patent/US1360667A/en),
+Fig. 2 and its accompanying text, limits the axial entrance diameter at infinity even before
+refraction at the first surface. The literal table gives 85.9066 mm focal length, hence at best
+f/2.261 through 38 mm. An f/2 entrance diameter would be 42.9533 mm. The ambiguous 65 mm
+dimension cannot establish a replacement radius or spacing. Retain the printed table and rims.

@@ -362,3 +362,9 @@ Open. The site writes group names as a row of text without bracket lines, so G2 
 
 Coordinator follow-up, same day — group row. The parent `G2` entry was removed from `groups`, leaving G1, G2a, G2b, G3, G4. The site writes group names as one row of text without bracket lines, so "G2" stood between "G2a" and "G2b" with no visible span; the two sub-group names carry the patent's notation on their own. This closes the first sentence of the open note above. Recorded for the owner, not changed: Figure 4 ends at the printed F1.34 ray, a 14.7 mm aperture at S11 would reproduce the printed F1.30 / F1.34 near-focus values, and paragraph 0067 names a flare-cut stop the figure does not draw; the model keeps one iris at its infinity setting.
 
+
+## 2026-12-31 — Production drawing comparison
+
+JP 2019-023693 A Example 1 Fig. 1. The 45/1.2 PRO cutaway highlights one small biconcave focusing lens behind the thick central assembly, with a compact rear cluster. The closely spaced front trio, large post-stop cemented pair and broad triplet agree. The highlighted lens is close to the preceding glass with a larger airspace behind it, consistent with infinity (d16/d18 of 1.7/9.5346 mm) and unlike the nearest station (6.9499/4.2847 mm). Perspective prevents measuring the triplet rim or inferring a further flat. Retain the published three focus states.
+
+[Section 1](https://jp.omsystem.com/product/lens/single/pro/45_12pro/feature.html) [Section 2](https://jp.omsystem.com/cms/content/000096883.jpg)

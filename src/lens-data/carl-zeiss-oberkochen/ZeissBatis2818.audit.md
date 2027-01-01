@@ -134,3 +134,9 @@ Patent: JP2016188967A.
 The patent prints the distance without defining its datum. The first-surface reference is identified by the conjugate audit (`referenceBasis: audit-resolved`), which discriminates the alternative. This basis is recorded in the declaration’s `source` and the accompanying results; the current conjugate schema has no separate reference-basis field.
 
 The declared states already carry published focus flags. No prescription, gap, image-plane, or existing conjugate value changes.
+
+## 2026-12-31 — Flat rim correction
+
+JP 2016-188967 A, Example 1, Fig. 1, PDF p. 27. The Zeiss Batis 2.8/18 section and the patent both show square rims on L11 and L12. S2 extends from 14.0 to 19.8 mm and S4 from 10.3 to 14.4 mm. The [section from Zeiss](https://www.zeiss.de/content/dam/pno/downloads/photo-lenses/datasheets/batis-lenses/datasheet-zeiss-batis-2818.pdf#page=1) corroborates the outline. The flat spans use the existing clear radii and the adjacent rim heights in the model. The drawings establish the shape, with no change to the optical apertures.
+
+Canonical validation and the rim check passed. Sampled diffraction MTF and illumination at the initial focus and zoom settings were unchanged at full and half stop radius.

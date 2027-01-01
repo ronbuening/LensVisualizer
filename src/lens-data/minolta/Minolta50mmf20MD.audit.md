@@ -36,3 +36,11 @@ Compared the rendered local-site diagram directly with the exact local patent fi
 The six-element/five-group silhouette and L4/L5 cemented bracket agree with Fig. 9 at 0.5x scale. The small source bevels are mechanical edge outlines, not additional optical surfaces. No zoom applies; focus stays disabled because Example 5 has no finite-focus spacing law. L3 (683321) and L5 (720521) remain unresolved; nearby old HOYA candidates do not support a confident spectral identification. Coverage remains 4/6.
 
 Validation: surface, image-circle, and traced field-coverage audits passed. The batch render sweep covered 918 zoom/focus states with zero hidden rim trim; catalog consistency and mismatch checks passed. Full typecheck, formatting, lint, 287 test files / 2,833 tests, and production build passed. The existing changelog is unchanged. Fuji capitalization and Minolta translated corporate-style aliases now have shared metadata regression guards; distinct historical entities remain separate.
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+US 4444473 Example 5 Fig. 9 infinity. Minolta.su and JAPB agree on six blades for MD III. The earlier MC 50/2 has five and 55 mm filter. The MD III identification does not by itself validate the shape of the rear cement.
+
+Record 6 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[minolta.su](https://minolta.su/minolta-md-50mm-f2-0/) · [japb.net](https://japb.net/gear/gear-review-index/ds_minolta-md3-50f2/)

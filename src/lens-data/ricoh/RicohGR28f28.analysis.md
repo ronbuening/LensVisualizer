@@ -148,7 +148,9 @@ larger than the final element.
 
 The revised front rims are 6.5/6.2 mm, the front doublet remains 6.2 mm,
 and the rear triplet uses 6.3 mm with a 6.5 mm exit. The final component
-uses 6.9/8.0 mm rims. These are constrained drawing estimates. A 7.2 mm
+uses 6.9/8.0 mm clear radii. An opaque land extends the front of that last element
+to the 8.0 mm blank radius, following [Ricoh’s section in Fig. 1](https://jp.ricoh.com/-/Media/Ricoh/Sites/jp_ricoh/technology/techreport/23/pdf/127_130.pdf#page=2).
+These are constrained drawing estimates. A 7.2 mm
 front rim on the final asphere exceeded the slope guard, and a 6.8 mm
 preceding exit infringed the inter-element clearance allowance; those
 trial values were rejected. The accepted geometry passes surface validation

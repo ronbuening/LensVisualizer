@@ -154,3 +154,9 @@ Text sync: header: "closeFocusM remains scalar" → per-station values record th
 - The source tabulates all three infinity states. The focal lengths match (16.46 / 35.04 / 48.5 mm).
 - The zoom gaps after S5, S14 and S16A match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 - Design aperture at infinity
+
+[WO 2020/012638 A1](https://patents.google.com/patent/JPWO2020012638A1/en), Numerical Example 8, Numerical Example 8, Japanese republication (PDF p. 34).
+
+Changed the infinity apertures from f/3.5, f/5.3, f/6.3 to f/3.56, f/5.35, f/6.36. The model derives the iris radius from the design speed and preserves the marketed rating. Axial trace at full aperture in station order gives f/3.560 (STO), f/5.350 (STO), f/6.360 (STO).

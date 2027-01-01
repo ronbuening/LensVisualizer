@@ -169,7 +169,7 @@ All first-order values below were recomputed from the Example 3 prescription usi
 | Full-frame half-field | 4.12° | 36 × 24 mm format at 300 mm |
 | Conditional expressions | all satisfied | Patent conditions (1)–(4) |
 
-The semi-diameters in the data file are not patent-published values. They are inferred values constrained by the f/4 marginal ray, off-axis chief-ray geometry, Canon's 85 mm maximum barrel diameter, positive edge thickness, surface slope, and cross-gap sag clearance. The most restrictive surface is $R_8$, whose 22.1 mm semi-diameter remains below the spherical $0.90|R|$ renderer limit.
+The semi-diameters in the data file are not patent-published values. They are inferred values constrained by the f/4 marginal ray, off-axis chief-ray geometry, Canon's 85 mm maximum barrel diameter, positive edge thickness, surface slope, and cross-gap sag clearance. The most restrictive surface is $R_8$, whose 20.6 mm semi-diameter remains below the spherical $0.90|R|$ renderer limit.
 
 ## Design Heritage and Context
 

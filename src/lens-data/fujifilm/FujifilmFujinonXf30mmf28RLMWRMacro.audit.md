@@ -61,3 +61,9 @@ Patent: CN116500768A.
 Reference evidence: “在实施例1中，从最靠物体侧的透镜面至最近物体为止在光轴上的距离为18.2mm(毫米)。”
 
 The declared states already carry published focus flags. No prescription, gap, image-plane, or existing conjugate value changes.
+
+## 2026-12-31 — Cross-section and rim check
+
+Fig. 1. S8–9 span 43 px / 3.71 mm. Keep ED/2 at S2A, S4 and S10 under the outer lands. CN116500768A, page 47. The first two concave rear faces and the front of L15 have short square sections. Use the front partner radius of 7.3 mm and rounded outer heights of 7.4 and 8.5 mm. The factory diagram supports the steps. No change to the published effective diameters. Sampled MTF and relative illumination were identical at full and half pupil radius.
+
+[Manufacturer section](https://fujifilm-x.b-cdn.net/wp-content/uploads/2022/10/xf30mmf28-r-lm-wr-macro_mv_ja_zxcv.jpg?height=327&width=388)

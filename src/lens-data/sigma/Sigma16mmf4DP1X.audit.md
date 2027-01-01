@@ -47,3 +47,11 @@ Patent: JP 2008-040033 A. PDF pages below use the one-based PDF page index.
 "Ｏｂｊは被写体からレンズ第１面までの距離を示す。" (¶0017, PDF p. 4; Obj is the distance from the subject to the first lens surface). This defines the declared distance from the object plane to the first surface.
 
 The published flags already include the declared keyframes. All gap values, surfaces, image-plane settings and existing focus controls are retained.
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+JP 2008040033A Example 1 Fig. 1, infinity. The Japanese DP1x manual, printed p. 43, gives f/4 through f/11 in thirds. The separate catalog is needed for the section. The selected stops are shortcuts within that range.
+
+Update the stop-down limit from f/16 to f/11. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[Sigma DP1x manual, PDF p. 44](https://www.sigma-global.com/jp/support/download/DP1xUsers_Manual_jp.pdf#page=44) · [sigma-global.com, PDF p. 17](https://www.sigma-global.com/jp/support/download/DP1x_2010_Catalog_JP_240dpi.pdf#page=17)

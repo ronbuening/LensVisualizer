@@ -29,6 +29,8 @@ lens to this patent:
 4. The final prescription has a computed BFD of 35.9197 mm, longer than its 23.9994 mm EFL, which is consistent with the
    patent's stated retrofocus architecture for an SLR wide-angle lens.
 
+The [archived comparison of the two versions](https://www.buhla.de/Foto/Konica/Objektive/e24_28.html) associates the closely nested front elements of Fig. 1 with the later f/22 version. The earlier f/16 section opens a gap behind the first negative and has a shorter fourth element. The [Konica TC-X instructions](https://cameramanuals.org/konica/konica_tc-x-lang.pdf#page=46) list the compact 36 mm long, 205 g lens with a minimum aperture of f/22. The model follows that version.
+
 The manufacturer sheet gives the production lens as 24 mm, f/2.8–16, 8 elements in 8 groups, 84° angle of view, and a
 0.25 m minimum focus measured from the film plane. Those marketed specifications are kept separate from the exact
 modeled design quantities.

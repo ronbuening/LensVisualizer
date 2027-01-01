@@ -159,7 +159,7 @@ const LENS_DATA = {
       "Infinity focus only. The patent gives one prescription and no close-focus data. The Bessa II's 1.0 m focusing-scale endpoint is product information; focus travel is not modeled.",
   },
 
-  aperture: { nominalFNumber: 3.5, fStops: [3.5, 4, 5.6, 8, 11, 16] },
+  aperture: { nominalFNumber: 3.5, fStops: [3.5, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
   groups: [
     { text: "FRONT MEMBER", fromSurface: "1", toSurface: "3" },

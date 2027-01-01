@@ -66,3 +66,9 @@ Additional compatible curves (catalog minus source coordinates):
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-31 - Cross-section evidence
+
+GB 978797 Example 1 sole drawing infinity. Jena p. 3 top Flektogon 4/20. Wide shallow outer shell, second deeper shell tucked under rim, steep drop to narrow third, thick central pair with clipped corners and tiny rear blocks agree. Keep patent clearances. Coarse reproduction cannot size the cement shoulders.
+
+[allphotolenses.com p. 3](<https://allphotolenses.com/public/files/pdfs/96a6060f34381f52272296b3b4436033.pdf#page=3>)

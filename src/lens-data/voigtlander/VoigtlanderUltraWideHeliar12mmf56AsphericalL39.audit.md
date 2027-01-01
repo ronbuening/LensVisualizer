@@ -312,3 +312,17 @@ Open limitations.
 - With `?focus=1` in the address the focus readout prints the infinity sentinel as "1000000000000000 m". The
   slider cannot be moved to that state by hand; the readout belongs to the application, not to this file.
 - The element names L31–L42 sit beside the product name's mount designation L39, which is not an element.
+
+## 2026-12-31 — Flat lands on L11, L12, L21 and L41
+
+[Cosina, original L mount, p. 1](https://www.cosina.co.jp/wp-content/uploads/2024/01/L-S-wide.pdf#page=1)
+confirms the descending negative menisci, smaller center block and two cemented pairs behind
+the stop of Example 1, Fig. 1 at infinity. The last pair has a shallow recess at the front
+and a strongly convex aspheric exit. The straight diagonal joins described above are obsolete.
+
+The remeasured 422.5 px over 46.56 mm give 9.07 px/mm. Fig. 1 puts the blank radii at
+17.38, 12.60, 8.06 and 8.25 mm respectively. Use the existing opposite rims of 17, 12.6, 8
+and 8.2 mm as the ends of opaque lands on surfaces 2, 4, 8 and 17. The optical caps stay at
+11.3, 8.5, 6.5 and 5.2 mm, including the small departures from the printed curve ends
+described above. The new lands pass surface validation without relaxing the existing gap
+limit or changing the traced optical openings.

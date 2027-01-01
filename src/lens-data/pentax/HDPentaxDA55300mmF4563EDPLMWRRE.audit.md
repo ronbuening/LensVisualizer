@@ -153,3 +153,9 @@ The source package carried no audit log; this file starts at deployment validati
 - Open: the diagram's element-label rows sit inside G1's lower rim at every zoom position, so "L12" overlaps the
   bottom corners of L11 and L12, as the bare "2" did before. This comes from the renderer's label-row placement
   under a 22.7 mm front group, not from the data.
+
+## 2026-12-31 - Production section comparison
+
+US 2017/0329112 A1, Numerical Embodiment 1, Fig. 1 at wide infinity. [Manufacturer section](https://www.ricoh-imaging.co.jp/english/products/lens/k/telephoto/hdpentax-da-55-300_re/).
+
+Ricoh’s HD DA 55–300 PLM shows the front singlet and deep cemented pair, short compact variator, two stepped cells either side of the iris and the last thin meniscus and negative element. Internal heights agree despite differences in group spacing. The factory section does not establish exact zoom gaps. Retain the modeled clear apertures. The schematic does not resolve additional bevels or lands.

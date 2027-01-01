@@ -341,7 +341,7 @@ const LENS_DATA = {
     },
   },
 
-  aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32 },
+  aperture: { blades: 9, nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32 },
 
   groups: [
     { text: "G1 (+) / FOCUS → OBJ", fromSurface: "1", toSurface: "5" },

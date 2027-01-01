@@ -104,3 +104,9 @@ included in propagation. It supplies no field-stop boundary.
 The baseline passes 156–288 of 448 wide-open pupil cells at the sampled format corner. Splitting a retained
 air path with an unlimited same-index plane adds zero clipping and zero optical path. Reopen only with
 evidence of an opaque edge.
+
+## 2026-12-31 - Production section comparison
+
+US 2017/0059832 A1, Numerical Example 4, Fig. 7 at infinity. [Manufacturer section](https://www.panasonic.com/nl/consumer/cameras-camcorder/lumix-lenzen/h-h025e.html).
+
+Panasonic H-H025 shows the tall front positive, deep negative in the first cemented pair, separate positive before the stop and much thinner negative behind the second positive. The broad rear positive and closely nested last negative agree. Keep the square shoulders on the patent drawing separate from the L6 and L7 optical limits at 9.1 and 10.6 mm. Retain the modeled clear apertures. The schematic does not resolve additional bevels or lands.

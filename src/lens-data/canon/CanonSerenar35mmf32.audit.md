@@ -91,3 +91,9 @@ table repeated in claim 5 (col. 4). Both copies were read on the rendered page i
 - Production details in the analysis (≈7,719 made, 34 mm filter, 6 blades, 165 g, June 1951 release, f/22 minimum)
   are not in the patent and were not re-verified here.
 - Production glass supplier unknown; all labels are catalog equivalents of the printed nd/νd.
+
+## 2026-12-31 - Cross-section evidence
+
+US 2,645,975 sole example Fig. 1 at infinity. Canon-Serenar Lenses No. 202 (10-52), p. 22 shows a slim broad meniscus, doublets with a flatter first seam, opposed stop-side bevels and a shallower rear positive narrower than the front. The drawing supports the 10 to 7.7 to 5.3 mm taper without specifying clear heights. Retain patent f/3.0 and marketed f/3.2.
+
+[pentax-manuals.com p. 22](<https://pentax-manuals.com/manuals/range/serenar.pdf#page=22>) · [pentax-manuals.com p. 52](<https://pentax-manuals.com/manuals/range/serenar.pdf#page=52>) · [cameramanuals.org p. 45](<https://www.cameramanuals.org/canon_pdf/canon_model_iii.pdf#page=45>)

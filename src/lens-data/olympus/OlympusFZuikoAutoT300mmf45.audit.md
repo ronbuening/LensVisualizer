@@ -184,3 +184,8 @@ Engine before and after: EFL 299.845 mm, f/4.5, half-field 4.0°, stop radius 18
 
 Open: the stop stays at the midpoint of d7 (PhotonsToPhotos); only a maker drawing or service document can place it.
 Open: the rear doublet stays 4–6 % above the figure reading.
+
+## 2026-12-31 — Production section
+
+[OM production section archived by eSIF](https://esif.world-traveller.org/om-sif/lensgroup/images/300mmf45_diagram.jpg).
+US 3,819,253, Sole example, Fig. 1 at infinity. Front positive and negative singlets, beveled cemented pair and much smaller rear doublet beyond the iris agree. The rear cement line bows toward the object.

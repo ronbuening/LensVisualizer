@@ -56,3 +56,9 @@ they give S19 no size. It stays omitted.
 - The zoom gap after S6 matches the print at every station.
 - The gap after S18 is the sum of two printed rows.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Production section
+
+JP2015011156 A Numerical Example 1 Figs. 1 and 4 tele and wide infinity. Ricoh 20–40 Limited shows high nested shells stepping down to isolated L13, small blue-marked pair ahead of the stop, thin glass then another pair behind. G1–2 spacing is intermediate between published endpoints. The drawing does not test the inferred 0.28 m motion.
+
+[Ricoh lens catalog, PDF p. 7](https://www.ricoh-imaging.co.jp/english/support/pdf/pentax_acc.pdf#page=7)

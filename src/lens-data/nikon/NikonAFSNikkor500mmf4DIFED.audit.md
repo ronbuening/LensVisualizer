@@ -76,3 +76,8 @@ Traced from the finite object at close focus and without rims, the lower ends cr
 (Y = 21.6 and 15.1 mm) and at 14.40, 17.47 and 17.30 mm at the closest distance (21.6, 15.1 and 10.8 mm). One circle there does not explain them.
 The text also names a field stop S3 behind the filter. Table 2 and Fig. 4 omit it. No plane behind the filter gathers the five ends
 to a scatter below 0.5 mm. Keep S24 omitted. A dimensioned rear filter section would settle it.
+
+## 2026-12-31 — Production section
+
+[Nikon, Nikkor Lenses, printed pp. 22–23](https://docs.ampnuts.ru/eevblog.docs/Nikon/lenses%20nikkor.pdf#page=12).
+US 5,745,306 A, Example 2, Fig. 4, infinity. The AF-S 500/4D II drawing has a widely separated third ED component but the target is the earlier AF-S 500/4D. The II section cannot establish the earlier rear contours.

@@ -184,3 +184,9 @@ Against the earlier model at the same slider position and object: added defocus 
 The far-focus label error is the infinity defocus expressed as a distance: near the 0.003 focus cutoff a few micrometres of image-side defocus move the in-focus distance by tens or hundreds of metres. Close-focus labels at kept keyframes are unchanged.
 
 Text sync: header: 62 → 30 intermediate zoom stations, 16 → 11 intermediate focus keyframes, ST is zoom.stations[32] → [16]; analysis: 65 / 18 → 33 / 13 positions and their spacing, the stale "225 m reads 246 m (+9.4 %)" sentence replaced by the measured far-focus error, interpolation residual 0.008 → 0.009 mm at infinity and 0.019 mm across focus.
+
+## 2027-01-01 — Production drawing comparison
+
+US 2008/0062534 A1 Example 1 Fig. 1(a–c) at infinity and OD 900 mm tables. Olympus VH761301 p. 1 top-right レンズ構成 closely follows Fig. 1(a), identifiable by the wide G2–G3 space. Large front pair, high curved singlet, narrow G2 cluster, positive followed by a bonded pair, spaced rear curves and isolated terminal meniscus agree. Drawing does not dimension the ED seat, focus motion or rear rim.
+
+[learnandsupport.getolympus.com, PDF p. 1](https://learnandsupport.getolympus.com/sites/default/files/media/files/2018/03/Zuiko_Digital_ED_40-150mm_F40-56_Instructions_JP_KR_CS_CT_EN_FR_DE_ES.pdf#page=1)

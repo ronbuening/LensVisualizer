@@ -31,3 +31,9 @@ The [official Nikon/Hikari archive](https://www.nikon.com/business/components/li
 Bounded negative for four SLD positions: OHARA's 2026-05-29 all-products AGF S-FPL51Y row evaluates 1.497003244 / 81.138165, PgF 0.538099. Its +1.838165 Abbe residual fits the broad window, but the curve's F−C span 0.0061253942 is 2.264837% below the printed-pair span 0.0062673392, well beyond source rounding. No published partial evidence, glass identity or measured production spectrum supports accepting that known error at all four positions merely to increase catalog coverage. Keep their existing unmatched/source-pair fallback, which preserves the source-derived span while C/F placement and g remain approximate. This is a source-aware rejection, not a relaxed or new global tolerance. Source νd 79.3 and maker-position APD-inferred notes remain exactly unchanged.
 
 Coverage 14/20 → 16/20; four SLD media remain unresolved. Parsed numeric/spectral/APD/control equality excluding only L4/L11 glass labels and d-line runtime equality verify no source, shape, iris or cam changes. The earlier source aperture discrepancy, field/finite-focus limitations and production qualifications remain applicable.
+
+## 2026-12-31 — Production drawing comparison
+
+JP 2001-108902 A Example 1 Fig. 1 wide infinity. The Sigma catalog on PDF p. 7 places the EX RF and RF HSM together. The section matches the tall front cemented pair and meniscus, much lower variator and long gap to two short positive components. The blue low-dispersion positions agree at L2, L3, L8 and L9. Beyond the stop, the narrow waist and two distinct aft clusters reproduce the wide arrangement. Fine shoulders, clear heights and the rear focusing travel remain patent estimates. The later stabilized f/4.5 zoom is a separate design.
+
+[Sigma EX lens catalog, PDF p. 7](https://w5.fuji.com.tw/pdf/SIGMA-lens-English.pdf#page=7)

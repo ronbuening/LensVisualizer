@@ -6,3 +6,9 @@
 - Display: manufacturer/HEXANON AR identity retained; explicit diagram labels follow the patent component numbering. Zoom range typography uses an en dash.
 - Verification: surface and image-circle audits passed before editing; final results and shared quality gates are recorded in [the batch record](../../../agent_docs/records/konica-ar-september5-audit.md).
 - Visual check: inspected the patent crop and rasterized paths produced by the production SVG geometry helper. Live browser verification was unavailable (`No browser is available`).
+
+## 2026-12-31 — Production geometry follow-up
+
+JP S54-55423 A Example 1, Fig. 1 at infinity. The later archived 135/3.5 section shows two similar-height front singlets separated from a deeply cut smaller negative and another long gap to a small, nearly flat-faced positive. The earlier version puts the negative close to the leading pair. Sheet 703-192 alone cannot resolve that distinction.
+
+[Production reference](https://www.buhla.de/Foto/Konica/Objektive/e135_35.html) · [Konica specifications](https://www.pacificrimcamera.com/rl/02831/02831.pdf)

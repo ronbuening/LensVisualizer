@@ -300,3 +300,11 @@ to disclose beyond `s = 1`.
 ### Patent-rim review — 2026-09-12 UTC
 
 US20120063011A1.pdf, page 2, Fig. 1 was visually inspected at 600 dpi. Automated crops were contaminated by ray bundles and leaders, so their scales were rejected. The direct vertex-span and optical-rim measurements described above support the L7 reduction to 9.5 mm; other apertures are retained. Surface validation and image-circle audits pass.
+
+### Front rim review — 2026-12-31
+
+US 2012/0063011 A1, Fig. 1 shows a flat shoulder on the rear face of L1. The
+[Hasselblad HC 3,5/50-II data sheet](https://www.robisa.es/wp-content/uploads/2021/03/HC50-II_EN_v3.pdf#page=1)
+shows the same step ahead of L2. The model extends the flat from the existing 20.5 mm clear radius of S2 to the
+27.2 mm rim of S1. Both dimensions remain estimates. The sampled illumination and diffraction MTF at the initial
+focus position were unchanged at full and half stop radius.

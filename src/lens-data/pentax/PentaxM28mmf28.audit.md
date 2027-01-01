@@ -67,3 +67,9 @@ Open: L1 and L2 are drawn with a flat top and a chamfered rear corner (S2 at abo
 and L3 with a flat land before the chamfer to the S6 tip. The model keeps square tops on L1 and L2 and a single
 bevel on L3, which leaves fewer rims changed. Fig. 5 is a schematic, so readings carry about 2 px (0.1 mm) of noise.
 - 2026-11-04 coordinator change: L1 relabelled N-BK10 (SCHOTT). The row (Sellmeier from the SCHOTT Zemax catalog 2017-01-20b; nd 1.49782, νd 66.95, PgF 0.5303, code 498670) was added to the repo glass catalog; Δnd 0, Δνd +0.15.
+
+## 2026-12-31 - Production layout check
+
+US 4,143,945, Example III, Fig. 5 at infinity. The middle section on printed p. 11 identifies the M 28/2.8. Its closely nested thin front shells, thicker hollow third element, isolated positive and three rear singles with increasing heights distinguish it from the 28/2 above and the 28/3.5 below. The catalog squares the third blank at its recessed back while the patent tapers to the rear curve. Retain the patent bevel at S6. The retail cut depth remains uncertain.
+
+[Source](https://allphotolenses.com/public/files/pdfs/115628ebbd0fc71e9ac76c52cfd565c0.pdf#page=12)

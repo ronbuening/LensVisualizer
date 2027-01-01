@@ -43,3 +43,12 @@ Validation: focused runtime/paraxial check; full corpus gates at the ten-lens ch
 - The source tabulates all three infinity states. The focal lengths match (20.6007 / 26.5009 / 34.0012 mm).
 - The zoom gaps after S2, S8 and S18 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Axial aperture
+
+[US 5,490,012, Embodiment 1](https://patents.google.com/patent/US5490012A/en).
+At underwater infinity only the 34 mm station flags, f/3.146 at S10 against f/2.88.
+[JPH05188290A, paragraph 0029](https://patents.google.com/patent/JPH05188290A/en) supports f/2.88. The unresolved leading digits and d6/d7 exchange
+still affect the reconstruction. The S10–11 air gap opens toward the edge because the facing
+radii are −69.274 and +39.429 mm. The issue here is source uncertainty rather than contact
+between those two faces. The in-air AF Zoom-Nikkor is a different design.

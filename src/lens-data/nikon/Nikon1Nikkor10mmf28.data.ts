@@ -159,6 +159,8 @@ const LENS_DATA = {
    * coma curves of Fig. 2 end. The land on surface 10 is the one drawn in Fig. 1.
    */
   /* (moved from asph) Patent tabulates κ in sqrt(1 − κ h²/R²); standard renderer K = κ − 1. */
+  // Fig. 1. The first negative spans about 166 px at 10.2 mm diameter.
+  // Extend S4A to the 5.1 mm front rim behind the protective glass.
   surfaces: [
     { label: "1", R: 160.5145, d: 1.55, sd: 9.5, medium: 1 },
     { label: "2", R: -160.544, sd: 8.5 },
@@ -168,6 +170,7 @@ const LENS_DATA = {
       R: 4.8842,
       d: 3.95,
       sd: 4.35,
+      rimExtensionSd: 5.1,
       asphere: { K: -0.4472, A4: 7.226e-5, A6: -3.0492e-6, A8: 2.2154e-7, A10: -7.9802e-10 },
     },
     { label: "5", R: 9.014, d: 2.5, sd: 4.35, medium: 3 },

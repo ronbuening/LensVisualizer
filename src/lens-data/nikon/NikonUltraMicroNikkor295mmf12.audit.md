@@ -42,3 +42,9 @@ Patent: GB 1,050,055, Example 1
   The patent leaves the image distance unspecified. The 0.81 m object-to-image setting is the rounded sum of the
   object distance, 214.327 mm lens track and final spacing.
 - Synchronized the analysis and confirmed the patent's `νd` column heading on pp. 2–3.
+
+## 2026-12-31 - Cross-section evidence
+
+GB 1050055A Example 1 Fig. 1 at 1/25 reduction. Upper dimensioned section for 29.5/1.2 shows the slim meniscus and thick positive far ahead of the compact triplet, short positive, doublet and beveled exit glass. Marked 592.2 mm object and 214.42 mm track closely support modeled 591.996 and 214.327 mm. Retain calculated 3.578 mm e-line image gap and inferred stop.
+
+[marcocavina.com p. 21](<https://www.marcocavina.com/articoli_fotografici/articolo_nikon_ultra_micro-nikkor.pdf#page=21>)

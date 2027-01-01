@@ -35,3 +35,11 @@ Surface geometry and image-circle floors pass with no undersized or skipped entr
 At the same 39.1 µm/px scale, direct top/bottom readings in Fig. 1 place L3/L5/L6 near 7.3–7.8 mm. Leader curves inflated the automated envelope readings. The live diagram showed the rear positive lenses standing above L2, unlike the figure. S5/S6/S10/S11/S12 change from 9.5/8.2/9.1/9.65/9.65 to 8.0/8.0/8.0/8.0/8.0 mm; the modest allowance preserves the format-corner chief ray. Other rims remain unchanged. Labels now read L1–L6, matching the source element names.
 
 All six catalog curves remain compatible. Ordinary glass colors remain appropriate; there is no new source-backed APD classification. The focus control correctly reads “Not modeled”: the static patent does not establish travel direction or endpoints. There is no zoom control. The source applicant remains consolidated under Miranda Camera Co., Ltd.
+
+## 2027-01-01 — Production specifications and optical evidence
+
+JP S51-074627 A sole Fig. 1 infinity. JAPB records six straight blades on the 55 mm filter Auto Miranda EC specimen weighing 356 g. The click list ends at f/16. Keep the DX-3 chart’s f/22 limit pending evidence that this applies to a distinct production version. The chart gives no shoulder dimensions.
+
+Record 6 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[japb.net](https://japb.net/gear/gear-review-index/ds_miranda-135f28-ec/)

@@ -220,9 +220,11 @@ const LENS_DATA = {
 
   /* ── Surface prescription: Example 5 Table 21, native millimeters ── */
   /* (moved from asph) ── Aspheres: Example 5 Table 24; patent k maps directly to standard K ── */
+  // JP 2023-44106 A, Fig. 53, PDF p. 91, wide end. The flat behind the front element
+  // continues from S2’s 14.735 mm optical radius to the 19.35 mm rim.
   surfaces: [
     { label: "1", R: 41.45, d: 1.5, sd: 19.35, medium: 1 },
-    { label: "2", R: 17.1, d: 5.52, sd: 14.735 },
+    { label: "2", R: 17.1, d: 5.52, sd: 14.735, rimExtensionSd: 19.35 },
     {
       label: "3A",
       R: 27.918,

@@ -22,7 +22,8 @@ At the wide position, the design is retrofocus in the strict optical sense: the 
 
 Zooming is produced by changing the air separation d8 between the two principal groups from 35.412 mm at 25.50 mm to 15.342 mm at 35.15 mm and 0.503 mm at 48.805 mm. The patent describes both the diverging and converging groups as movable while maintaining a fixed image plane. Nikon's design history adds the production detail that the first group moves internally without moving the front end or filter thread, and that the aperture moves with the second group while its diameter is adjusted to preserve f/4 across the zoom range.
 
-The current data model represents the aperture stop as a stop surface in the inter-group gap immediately ahead of L5. The physical production iris was zoom-cammed, and the model traces its wide-open radius from the constant f/4 at each zoom station: 8.356 mm at 25.50 mm, 9.616 mm at 35.15 mm, and 11.479 mm at 48.805 mm, where r8's concave rim sags past the stop plane, the trace steps back to the stop as a sequential trace does, and the beam traces about f/4.08, limited by the rim of surface 17. The stop in the data file is therefore a layout and nominal-aperture approximation, not a separate patent-published surface.
+[Nikon's production section](https://imaging.nikon.com/imaging/information/story/0046/img/img1.jpg) shows the diaphragm inside the converging group, between the positive L7 and the high-index negative L8. The patent gives 3.8 mm between their vertices. The model places the blades about 1.4 mm behind $r_{15}$, an estimate from the drawing. At infinity the derived stop radii are 6.16, 7.22 and 8.73 mm from wide to telephoto. The on-axis trace reaches f/4 at all three positions. The exact blade position affects the field illumination even when the axial f-number stays fixed.
+
 
 ## Element-by-Element Analysis
 

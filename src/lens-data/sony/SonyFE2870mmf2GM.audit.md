@@ -147,3 +147,9 @@ WO 2025/263124 A1, Example 1, Table 1 (PDF p. 26, printed p. 24) labels row 36 I
 43.66 mm. The 15.53 mm air gap after surface 35 already places the image there. Removed the duplicate flat row
 with zero spacing, which acted as an extra aperture at the image and left no room to simulate a sensor stack.
 The 35 physical surfaces and all spacings are unchanged.
+
+## 2026-12-31 - Production section comparison
+
+WO 2025/263124 A1, Example 1, Fig. 1, cover sheet, infinity zoom sequence. [Manufacturer section](https://www.sony.com.my/electronics/e-mount-lenses/sel2870gm).
+
+Sony SEL2870GM shows the tall near-flat collector doublet, separate thick meniscus and descending variator, low narrow cell across the gap, dense central stack and paired final cells. Differences in the middle spacing are consistent with group travel. The factory colors do not identify individual glass melts. The factory section does not establish exact zoom gaps. Retain the modeled clear apertures. The schematic does not resolve additional bevels or lands.

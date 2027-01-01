@@ -285,6 +285,7 @@ const LENS_DATA = {
     },
   ],
 
+  // Example 4, page 125. S1A–2A span about 17 px / 3.31 mm. Lands at S2A, S4 and S20A.
   surfaces: [
     {
       label: "1A",
@@ -309,7 +310,7 @@ const LENS_DATA = {
       label: "2A",
       R: 23.0054,
       d: 7.02,
-      sd: 17.6165,
+      sd: 17.6165, rimExtensionSd: 24.2475,
       asphere: {
         K: 0,
         A4: 7.6550363079e-5,
@@ -324,7 +325,7 @@ const LENS_DATA = {
       },
     },
     { label: "3", R: 50.33, d: 1.23, sd: 17.045, medium: 2 },
-    { label: "4", R: 20.0711, d: 7.4, sd: 14.4195 },
+    { label: "4", R: 20.0711, d: 7.4, sd: 14.4195, rimExtensionSd: 17.045 },
     { label: "5", R: 438.6617, d: 1, sd: 13.87, medium: 3 },
     { label: "6", R: 25.3736, d: 0.7976, sd: 12.966 },
     { label: "7", R: 31.0189, d: 8.77, sd: 12.92, medium: 4 },
@@ -346,7 +347,7 @@ const LENS_DATA = {
       label: "20A",
       R: -17.8071,
       d: 1.67,
-      sd: 9.3595,
+      sd: 9.3595, rimExtensionSd: 11.143,
       medium: 12,
       asphere: {
         K: 0,

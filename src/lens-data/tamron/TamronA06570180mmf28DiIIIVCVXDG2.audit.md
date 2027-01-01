@@ -512,3 +512,9 @@ Verification: focused surface/inferred-beam and image-circle audits, aperture ce
 - The zoom gaps after S5, S15, S29A and S32 match the print at every station.
 - The close row that each conjugate declares is tabulated in the same table and matches at all three stations.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Production section
+
+JP 2025-033505 A, Numerical Example 1, Fig. 1 at wide infinity. The A065 illustration reproduced by Big Camera Taiwan steps down after the tall front block to a compact G2. Behind the long interval, G3 ends at a molded positive, then a small negative, isolated positive and distinctive blue hybrid rear cup. The last two isolated lenses distinguish this from the original A056. No dimensions for the shoulders.
+
+[bigcamera.com.tw](https://www.bigcamera.com.tw/goods_view.php?no=6124)

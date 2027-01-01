@@ -22,11 +22,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║ to G4 front. The scaled 3.62425 mm gap is therefore split 1.00000 mm +     ║
  * ║ 2.62425 mm. The stop radius is derived from the design f-number, F/2.8.    ║
  * ║                                                                            ║
- * ║ SEMI-DIAMETERS: The patent supplies none. SDs are inferred from exact       ║
- * ║ marginal/chief-ray envelopes, the 31°–32° published field, the Fig. 1       ║
- * ║ silhouette, and geometry limits. Equal front/rear SDs are used per element; ║
- * ║ the default 18.6° displayed off-axis fan is contained, while the full 31°   ║
- * ║ field retains the natural pupil vignetting expected of the compact design.  ║
+ * ║ SEMI-DIAMETERS: Fig. 1 and the Mamiya CS chart guide the blanks. The      ║
+ * ║ S2 cut clears the full uncut beam. G4 and G5 taper to preserve the         ║
+ * ║ tight air gap. See the audit for scale and beam measurements.              ║
  * ║ The G4–G5 facing surfaces require gapSagFrac = 0.97 to retain the F/2.8     ║
  * ║ on-axis bundle while preserving a positive 0.0399 mm rim air gap.          ║
  * ║                                                                            ║
@@ -141,19 +139,19 @@ const LENS_DATA = {
   ],
 
   surfaces: [
-    { label: "1", R: 38.394615, d: 1.66215, sd: 12.6, medium: 1 },
-    { label: "2", R: 14.048895, d: 13.2223, sd: 12.6 },
-    { label: "3", R: 23.545095, d: 10.9837, sd: 10.6, medium: 2 },
-    { label: "4", R: -36.329615, d: 0.9002, sd: 10.6 },
-    { label: "5", R: -42.85715, d: 1.466465, sd: 8.0, medium: 3 },
-    { label: "6", R: -141.27435, d: 1.0, sd: 8.0 },
+    { label: "1", R: 38.394615, d: 1.66215, sd: 13.9, medium: 1 },
+    { label: "2", R: 14.048895, d: 13.2223, sd: 13.9, rimCutDepthMm: 5.95 },
+    { label: "3", R: 23.545095, d: 10.9837, sd: 9.35, medium: 2 },
+    { label: "4", R: -36.329615, d: 0.9002, sd: 9.35 },
+    { label: "5", R: -42.85715, d: 1.466465, sd: 9.35, medium: 3 },
+    { label: "6", R: -141.27435, d: 1.0, sd: 9.35 },
     { label: "STO", R: "flat", d: 2.62425 },
-    { label: "7", R: -21.00588, d: 1.1732, sd: 6.55, medium: 4 },
+    { label: "7", R: -21.00588, d: 1.1732, sd: 9.35, medium: 4 },
     { label: "8", R: 43.26119, d: 1.1242, sd: 6.55 },
     { label: "9", R: -36.92598, d: 2.54205, sd: 7.25, medium: 5 },
-    { label: "10", R: -15.39804, d: 0.09765, sd: 7.25 },
-    { label: "11", R: 49.41062, d: 1.85745, sd: 8.7, medium: 6 },
-    { label: "12", R: -159.97968, d: 37.519912978297, sd: 8.7 },
+    { label: "10", R: -15.39804, d: 0.09765, sd: 9.35 },
+    { label: "11", R: 49.41062, d: 1.85745, sd: 9.35, medium: 6 },
+    { label: "12", R: -159.97968, d: 37.519912978297, sd: 9.35 },
   ],
   sensorStack: {
     source: "none",

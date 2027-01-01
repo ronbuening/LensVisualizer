@@ -198,3 +198,11 @@ S12/L07 has a long square land at the L06/L07 block's outer edge. Added `rimExte
 All fifteen nd/νd rows and GL match the source. Thirteen lens media resolve to the already qualified catalog curves; L04 (1.949/17.942), L12 (1.7292/56.685) and GL remain Abbe fallbacks. L04's proposed printing error remains explicitly unconfirmed. Source prose gives Abbe bounds for L06/L08/L11, not measured partial dispersion; inferred badges and supplier uncertainty are retained. No source line indices or dPgF were supplied or invented.
 
 `audit:surface` and `audit:image-circle` passed. Nine SVG control probes were generated and rasterized: fifteen finite element paths and zero renderer trim each. This infinity-only prime has no independent focus or zoom schedule, so these are repeated static geometry checks. Shared dispersion/resolver/partial-dispersion checks passed (3 files/94 tests).
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+CN 120871380 A, Example 1, Fig. 1. Viltrox specifies an eleven-blade iris through f/16 on the FE and Z versions. The earlier restriction to one opening followed the wide-open fit. Preserve that fitted radius and design label. The assembly illustration cannot establish any larger clear diameter.
+
+Update the stop-down limit from a single wide-open setting to f/16. Record 11 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[viltrox.com](https://viltrox.com/products/af-50mm-f1-4-fe) · [viltrox.com](https://viltrox.com/products/af-50mm-f1-4-z)

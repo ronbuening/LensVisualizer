@@ -88,3 +88,9 @@ Coverage remains 13/16; all source numeric/spectral/APD, geometry and control fi
 The patent prints a magnification and no object distance for this state. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 - Production layout check
+
+CN 205720849 U, Example 2, Fig. 3 at infinity. The Venus launch artwork reproduced by No Film School and Kakaku shows the nested tall front shells, abrupt reduction to the ED cup and flatter stack behind it, a small waist and a rising rear cluster ending in a thin asphere. The existing S2, S4 and S6 clear caps and opaque lands preserve this sequence. The schematic rounds the front outside corner and cuts the third blank differently. It gives no measured bevel depth or reason to move a cap at close focus.
+
+[Source 1](https://nofilmschool.com/2016/07/introducing-worlds-fastest-12mm-lens-ultra-wide-laowa-12mm-f28) · [Source 2](https://news.kakaku.com/prdnews/cd%3Dcamera/ctcd%3D1050/id%3D92950/)

@@ -99,3 +99,11 @@ At infinity the passed iris area falls from 97.0 to 67.3% at 70% field and from 
 passes in full at both distances. At f/5.6 the stops do nothing. Iris, entrance pupil, vertices and image plane are unchanged,
 and the only drawing change is the land. No manufacturer chart was found on Nikon's current site. As sensitivity only, 30 lp/mm S/T at 90% field changes .53/.77 →
 .69/.78 and corner illumination .293 → .266.
+
+## 2026-12-31 — Cross-section and rim check
+
+JP 2011-248340 A, Example 1, Fig. 1. The first negative spans about 166 px at 10.2 mm diameter. Extend S4A to the 5.1 mm front rim behind the protective glass. The drawn opening spans about 122 px. Retain the wider modeled 4.35 mm cap. Nikon’s standard 10 mm section shows the same recessed negative element.
+
+The lands leave the optical caps unchanged. At the initial zoom and focus, sampled 10 and 30 lp/mm MTF and illumination results agree with the previous model at full and half pupil radius.
+
+[Manufacturer section](https://nij.nikon.com/cms/products/nikkor/1mount/1_nikkor_10mm_f28/img/spec/pic_02.png)

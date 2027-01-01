@@ -174,7 +174,7 @@ where $c = 1/R$. In this patent convention, $k=0$ is a spherical base conic. All
 | 15A | L134 front | +28.017 | 0 | +4.393e-5 | -5.539e-8 | +1.026e-9 | -4.000e-13 |
 | 16A | L134 rear | +217.238 | 0 | +6.097e-5 | -6.809e-8 | +1.937e-9 | -2.882e-12 |
 
-Using the estimated data-file clear semi-diameters, the polynomial departures from the base conic are approximately -496 µm at surface 4A ($h = 12.4$ mm), +483 µm at surface 15A ($h = 10.0$ mm), and +812 µm at surface 16A ($h = 10.3$ mm). These are verified at the semi-diameters used in the prescription file; they should not be read as patent-published clear-aperture values, because the patent does not list semi-diameters.
+At the inferred clear radii, the polynomial departures from the base conic are approximately −447 µm at 4A (12.1 mm), +755 µm at 15A (11 mm) and +1112 µm at 16A (11 mm).
 
 Surface 4A has negative fourth-order departure on a positive-power surface and reduces marginal power relative to the spherical base. Surfaces 15A and 16A both use positive fourth-order departures and are located in the rear group, where they act chiefly on oblique-field correction. The patent does not explicitly divide distortion, coma, astigmatism, and field-curvature correction among these two surfaces.
 

@@ -11,7 +11,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  explicitly as a 0.1 mm cemented layer.                                 ║
  * ║                                                                          ║
  * ║  Patent EFLs: 35.989 / 73.438 / 146.969 mm.                            ║
- * ║  Patent Fno: 2.07 / 2.63 / 2.90; nominal UI values use marketed F2-2.8. ║
+ * ║  Table 9 gives f/2.07, f/2.63 and f/2.90 at infinity. Samyang       ║
+ * ║  markets the zoom as f/2–2.8.                                      ║
  * ║  Special surfaces: 6A, 30A, 31A, 40A, 41A.                              ║
  * ║                                                                          ║
  * ║  Zoom variable gaps: D5, D12, D18, D41.                                 ║
@@ -322,6 +323,8 @@ const LENS_DATA = {
 
   /* ── Surfaces ── */
   /* (moved from asph) ── Aspherical surfaces ── */
+  // Fig. 9, wide end. The 25 mm bar spans about 148 px.
+  // S8 ends at 15.6 mm. Its shoulder extends to about 113 px (19.1 mm).
   surfaces: [
     { label: "1", R: 107.905, d: 2.3, sd: 35.8, medium: 1 },
     { label: "2", R: 69.35, d: 8.98, sd: 35.1, medium: 2 },
@@ -344,7 +347,7 @@ const LENS_DATA = {
       },
     },
     { label: "7", R: 84.704, d: 1.0, sd: 15.8, medium: 5 },
-    { label: "8", R: 25.193, d: 9.356, sd: 15.6 },
+    { label: "8", R: 25.193, d: 9.356, sd: 15.6, rimExtensionSd: 19.1 },
     { label: "9", R: -62.158, d: 1.0, sd: 15.6, medium: 6 },
     { label: "10", R: 51.255, d: 0.1, sd: 15.7 },
     { label: "11", R: 44.212, d: 3.43, sd: 16.2, medium: 7 },
@@ -437,9 +440,9 @@ const LENS_DATA = {
     /* (moved from zoomPositions) ── Zoom and focus ── */
     // (moved from publishedStations) The close-focus row is source-tabulated.
     stations: [
-      { focalLengthMm: 35.989, nominalFNumber: 2, closeFocusM: 0.331, label: "35mm", published: true, publishedFocus: [1] },
-      { focalLengthMm: 73.438, nominalFNumber: 2.5, closeFocusM: 0.528, published: true, publishedFocus: [1] },
-      { focalLengthMm: 146.969, nominalFNumber: 2.8, closeFocusM: 0.848, label: "150mm", published: true, publishedFocus: [1] },
+      { focalLengthMm: 35.989, nominalFNumber: 2.07, closeFocusM: 0.331, label: "35mm", published: true, publishedFocus: [1] },
+      { focalLengthMm: 73.438, nominalFNumber: 2.63, closeFocusM: 0.528, published: true, publishedFocus: [1] },
+      { focalLengthMm: 146.969, nominalFNumber: 2.9, closeFocusM: 0.848, label: "150mm", published: true, publishedFocus: [1] },
     ],
     step: 0.002,
   },

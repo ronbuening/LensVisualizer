@@ -164,3 +164,21 @@ evidence of an opaque edge.
 - The source tabulates all three infinity states. The focal lengths match (18.6 / 50.99 / 130.48 mm).
 - The zoom gaps after S6, S13, S15, S17, S26 and S29 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Production section comparison
+
+[Canon optical section](https://www.canon.com.cn/product/efs18135f3556/). US 2013/0088622 Numerical Example 4, Fig. 13 at 18.6 mm infinity, centered IS. Canon confirms the front doublet and positive meniscus, broad stepped negative assembly, long middle interval and terminal aspheric pair. Canon specifies 16 elements in 12 groups. The model has 11 groups. The small drawing does not resolve a new air boundary reliably. Keep this correlation open.
+
+## 2026-12-31 — Production geometry follow-up
+
+US 2013/0088622 A1, Numerical Example 4, Fig. 13 (p. 23, infinity, 18.60 mm, centered stabilization). The lower Lensrentals section identifies the STM variant by its shifted stabilizer location, front UD member and terminal aspheric assembly. It corroborates the Canon outline including the shoulders of the negative unit. The numerical prescription shares glass boundaries at 3, 12, 22, 25 and 28, giving eleven groups among sixteen elements. Neither section reliably locates an additional air space to account for the published twelve groups. Preserve all five interfaces through zoom and focus.
+
+[Production reference](https://www.canon.com.cn/product/efs18135f3556/) · [Comparison section](https://www.lensrentals.com/blog/2012/07/canons-18-135mm-is-gets-an-stm-makeover/)
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+US 2013/0088622 A1 Numerical Example 4 Fig. 13 at 18.60 mm, infinity with IS centered. Canon lists f/22–36 for the STM. Keep the eleven modeled groups. The product lists twelve and the available drawing does not identify a defensible split among the five shared boundaries.
+
+Change the smallest selectable aperture from f/16 to f/22–36. Intermediate limits follow the standard zoom interpolation between the published endpoints. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[Canon Camera Museum](https://global.canon/en/c-museum/product/ef418.html)

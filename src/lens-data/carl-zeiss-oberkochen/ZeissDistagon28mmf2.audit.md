@@ -31,3 +31,7 @@ Catalog version: local working tree, 2026-06-25
 - Paraxial colour from the d focus moves from C +0.063, F −0.053, g −0.001 mm to C +0.066, F −0.058, g −0.014 mm. For the full-aperture marginal ray, g
   moves from +0.150 to +0.128 mm.
 - Figures 1 to 13 of DE 2359156 A1 are all lens sections. It has no aberration figures, so there is no plot to compare.
+
+## 2026-12-31 — Axial aperture and section review
+
+[DE 2 359 156 A1](https://patents.google.com/patent/DE2359156A1/en), Example 12, Fig. 7 on PDF p. 44. The [Contax/Yashica section](https://125px.com/docs/manuals/lenses/35mm/slr/zeiss_contax_yashica/Distagon2_28mm_e.pdf#page=1) corroborates the rear layout. On the 1400 px patent page the S1–S11 span is about 575 px over 60.799 mm. The two faces beside the stop reach roughly 93 px from the axis, about 9.8 mm with several tenths of a millimeter uncertainty. The inferred clear radii move only as far as the design axial beam requires, S11 from 9.1 to 9.5 mm and S12 from 8.85 to 9.06 mm. The stop and vertex gaps are unchanged. The aperture census changes from f/2.18 to f/2.10. The sampled edge transmission at 36.70° remains 24.0%.

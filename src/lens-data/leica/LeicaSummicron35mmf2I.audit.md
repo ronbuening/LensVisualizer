@@ -38,3 +38,11 @@ Companion analysis now lists the actual runtime glass curves and preserves sourc
 Reviewed the live SVG against the exact local patent figure cited above, including glass bodies, cemented interfaces, element identifiers, dispersion colors, and aperture/stop annotations. The model is a prime; no zoom travel is authored. Approximate unit focus from infinity to 0.7112 m: all elements move together away from the fixed image plane. Intermediate distances are interpolated.
 
 Glass labels now name the actual selected catalog curve and explicitly separate the dispersion proxy from historical supplier identity. The selected curves have no positive ΔPgF large enough to justify an inferred APD tag; unsupported APD tags were not added.
+
+## 2026-12-31 — Eight-element production section
+
+[Leitz, Objectifs Leica, 1969, 35 mm Summicron](https://www.summilux.net/documents/ObjectifsLeica1969.pdf#page=10)
+shows the eight-element version. The outer menisci, cemented pairs with near-plane internal boundaries
+and much smaller inner menisci on either side of the stop follow US 3,006,249, Example II, Fig. 2.
+The drawing supports the layout but is too small to distinguish bevel depths or establish exact clear
+diameters. Retain the patent rims.

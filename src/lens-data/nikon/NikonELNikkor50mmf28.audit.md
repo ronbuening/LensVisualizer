@@ -240,3 +240,9 @@ Surface audit: OK, no validation errors. Image circle: no undersized surface. Fi
 reaches the 21.65 mm corner, clear. The real-ray trace at Y = 21.63 mm (ω = 23.36°) shows no axial clip and no blocked
 chief ray. Engine half-field 29.99° and F/2.500, wide-open transmission 100, 98.8, 95.6, 90.4, 84.8, 78.1, 68.1 and
 55.5 % at 0, 5.8, 8.8, 11.7, 14.6, 17.5, 20.5 and 23.4°: all unchanged, as no value in the data file changed.
+
+## 2026-12-31 - Cross-section evidence
+
+US 2906174 sole drawing at infinity. The original Nikon EL-Nikkor 50/2.8 sheet p. 2 shows a tall first positive, deeply concave cemented front pair, smaller meniscus following the stop and chamfered rear doublet. Its relative heights agree with the design. Exclude the N version shown in the other two sheets. The infinity model does not simulate the enlargement ratio.
+
+[savazzi.net p. 2](<https://www.savazzi.net/download/manuals/El-Nikkor-1.pdf#page=2>) · [marcocavina.com](<https://www.marcocavina.com/articoli_fotografici/Nikon_EL-Nikkor_lenses/00_pag.htm>)

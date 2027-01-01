@@ -144,3 +144,11 @@ The only edit is a header line.
   - The finite 1,000,010 mm "infinity" accounts for only +0.0098 mm.
 
 Follow-ups: none.
+
+## 2027-01-01 — Production specifications and optical evidence
+
+US 8508864 B2 Example 3 Table 5 Fig. 15. Duclos and B&H 11 408 F both specify fifteen iris leaves for the 100 mm. Do not project the 40 mm count onto this station or substitute a T-stop for a physical f-number.
+
+Record 15 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[ducloslenses.com](https://www.ducloslenses.com/collections/summilux/products/100mm-t1-4-summilux-c) · [bhphotovideo.com](https://www.bhphotovideo.com/c/product/1233348-REG/leica_11_408_f_summilux_c_100mm_lens_feet.html)

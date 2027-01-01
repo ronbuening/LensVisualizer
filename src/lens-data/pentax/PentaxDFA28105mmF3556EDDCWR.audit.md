@@ -33,3 +33,9 @@ unchanged. `PentaxDFA28105mmF3556EDDCWR.analysis.md` quotes those values and the
 - The source tabulates all three infinity states. The focal lengths match (28.7 / 54.99 / 102.38 mm).
 - The zoom gaps after S5, S14, S20, S23 and S28 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 - Production section comparison
+
+US 2017/0068075 A1, Numerical Embodiment 2, Fig. 7 at wide infinity. [Manufacturer section](https://www.ricoh-imaging.co.jp/english/products/lens/k/standard/hdpentax-dfa-28-105/).
+
+Ricoh’s D FA 28–105 shows the high collector doublet and stepped meniscus, lower negative cluster, wide interval and short triplet near the stop. A very thin negative precedes the large rear singlet and deep cemented pair. The factory section does not establish exact zoom gaps. Retain the modeled clear apertures. The schematic does not resolve additional bevels or lands.

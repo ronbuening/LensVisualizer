@@ -45,3 +45,11 @@ Patent: JP H04-238311 A, Example 5
 - Rechecked all 9 active lens media and the source-listed rear filter against the printed d-line nd/νd table. Retained all coordinates and compatible catalog curves; qualified the rear-filter J-BK7A label and removed unsupported fluorophosphate chemistry from the public analysis. The source supplies no C/F/g indices or partial dispersion; none are authored. ED-position flags remain inferred, not APD measurements.
 - Surface and image-circle audits pass; the infinity aperture remains iris-limited at f/4.110000. Actual renderer output at 3 focus x 3 secondary-control states has 10 finite element paths and zero trim diagnostics per state; inspected the SVG raster. Four cardinal full-iris marginal rays clear at infinity and the authored 6.0 m endpoint using the fixed physical iris.
 - Existing front-plate omission, corrected rear focus-table gap, and constrained production-distance focus endpoint remain disclosed. Shared dispersion, glass-resolution-parity, and partial-dispersion tests pass (3 files / 94 tests for this triad); catalog consistency passes.
+
+## 2027-01-01 — Production section and aperture review
+
+JP H04-238311 A Example 5 Fig. 9 infinity. The 6050 g AF-I 600 mm is documented with nine blades in The Lens DB, AllPhotoLenses and the Nikon Lens Specifications table. The latter lists both 417 and 425 mm for this model. They are distinct length conventions. Neither changes the optical prescription.
+
+Record 9 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[thelensdb.com](https://thelensdb.com/lenses/nikon-af-i-nikkor-600mm-f4d-ed-if-1992) · [allphotolenses.com](https://allphotolenses.com/lenses/item/c_1704.html) · [johnmeister.com](https://johnmeister.com/TECH/NIKON/www.photosynthesis.co.nz/nikon/specs.html)

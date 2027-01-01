@@ -152,7 +152,7 @@ The negative power of L3 diverges the converging bundle just before it reaches t
 
 The strongly curved rear surface R₆ is also the single largest magnitude contributor to Petzval field curvature correction. Its short radius and negative power pull the Petzval sum in the negative direction, partially compensating the positive Petzval contributions from L1 and L2.
 
-**Sphere constraint at R₆:** The short radius of curvature at R₆ (16.264 mm) imposes a hard physical limit on this surface's clear aperture. The maximum semi-diameter for which the surface slope remains below the manufacturing/validation threshold (64.2°) is approximately 14.6 mm. At f/1.2, the paraxial marginal ray height at this surface is approximately 16.5 mm, which exceeds this limit. This means the full f/1.2 marginal bundle is vignetted by L3's rear surface — the extreme marginal rays at the edge of the aperture are physically clipped. This is a designed-in characteristic: the marginal vignetting at S6 contributes to the lens's well-known soft, luminous rendering wide open, with performance sharpening markedly by f/2–f/2.8 as the stop reduces the beam to within L3's unvignetted clear aperture.
+**Rear surface of L3.** Its 16.264 mm radius limits the usable spherical cap. The model ends the curve at 14.5 mm and tapers from a taller front face. A paraxial estimate at this steep surface cannot establish axial clipping.
 
 ### Aperture Stop
 
@@ -249,21 +249,13 @@ The patent provides aberration curves for the nominal design (Figures 2–4). Th
 
 **Distortion (Figure 4):** Distortion is well-controlled, staying within ±2% over the full field. This is typical of near-symmetric Gauss designs, which inherently have low distortion due to the pupil symmetry about the stop.
 
-The all-spherical construction means that at f/1.2, the wide-open performance is limited by residual higher-order spherical aberration and sphero-chromatism, compounded by the marginal vignetting at L3's rear surface (see Section 5, Group III). Users consistently report a characteristic soft, "glowing" rendering wide open that sharpens considerably by f/2.0–2.8. This is inherent to the optical design rather than a manufacturing defect.
+The all-spherical construction means that at f/1.2, the wide-open performance is limited by residual higher-order spherical aberration and sphero-chromatism. Users consistently report a characteristic soft, "glowing" rendering wide open that sharpens considerably by f/2.0–2.8. This is inherent to the optical design rather than a manufacturing defect.
 
 ---
 
 ## 9. Semi-Diameter Estimation and Vignetting
 
-Semi-diameters were estimated by combined marginal and chief ray trace (off-axis field fraction = 0.60) with approximately 5–8% mechanical clearance, then constrained by three binding physical limits:
-
-**Filter thread constraint (front group):** The 55 mm filter thread limits the front element semi-diameter to approximately 23 mm. The entrance pupil semi-diameter (22.9 mm at f/1.2) fits within this limit with minimal mechanical clearance.
-
-**Edge thickness constraint (L1 and L2):** L1 achieves a positive edge thickness of approximately 0.59 mm at SD = 23.0 mm. L2's steeper curvatures (R₃ = 25.86 mm) force a more aggressive SD cap of approximately 19.5 mm to maintain ET ≥ 0.5 mm. At the raw marginal ray height of 21.3 mm, L2's edge thickness would go negative — confirming that the element's physical diameter is smaller than the unvignetted beam.
-
-**Sphere constraint at S6 (L3 rear):** As discussed in Section 5, the short radius R₆ = 16.264 mm limits the rear surface of L3 to SD ≤ 14.6 mm. The marginal ray at this surface is approximately 16.5 mm, exceeding the physical limit by roughly 13%. This is the most significant source of internal vignetting in the design.
-
-These constraints are consistent with a lens that delivers its nominal f/1.2 specification at the entrance pupil while accepting deliberate marginal vignetting internally. The f/1.2 marking is standard practice — it reflects the geometric aperture ratio at the entrance pupil, not the effective transmission ratio accounting for internal losses.
+The semi-diameters are inferred from Figure 1 and the axial trace. The first lens has a 23.5 mm front radius. The pre-stop negative tapers from 18.7 to 14.5 mm. With the rear group sized for the same beam, the modeled axial aperture is approximately f/1.20. This result describes the centered model and leaves off-axis vignetting and mechanical tolerances uncertain.
 
 ---
 
@@ -291,7 +283,7 @@ The choice to remain all-spherical at f/1.2 was partly dictated by manufacturing
 
 6. **Compact for its speed.** The total track of 90.1 mm (1.64× the focal length) is efficient for an f/1.2 modified Gauss design, validating the patent's claim that the cemented doublet construction reduces overall length.
 
-7. **Designed-in marginal vignetting at f/1.2.** The rear surface of L3 (R₆ = 16.26 mm) imposes a sphere-limited clear aperture of approximately 14.6 mm, while the f/1.2 marginal ray reaches 16.5 mm at this surface. This intentional clipping contributes to the lens's characteristic soft wide-open rendering and sharpening on stopping down.
+7. **Stop-side geometry.** The short-radius surface on L3 requires a steep taper. The axial trace reaches f/1.2 without establishing how the production barrel clips off-axis light.
 
 8. **Petzval sum and field curvature.** The normalized Petzval sum is +0.151, yielding a Petzval radius of −364 mm. This moderate backward field curvature is partially compensated by residual astigmatism, a standard compromise in fast Gauss-type designs.
 

@@ -23,7 +23,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║   diaphragm region lies in d7, between L3 and L4. The STO surface splits  ║
  * ║   d7 equally as a neutral reconstruction; this midpoint is not a patent   ║
  * ║   dimension. Semi-diameters are a normalized reconstruction of the rim    ║
- * ║   progression in Fig. 1, anchored at surface 1 and constrained by          ║
+ * ║   progression in Fig. 1, scaled by vertex span and constrained by         ║
  * ║   spherical-rim, edge-thickness, and signed cross-gap-sag checks. They     ║
  * ║   are representative drawing apertures, not published mechanical sizes.   ║
  * ║                                                                            ║
@@ -175,22 +175,24 @@ const LENS_DATA = {
   ],
 
   /* ── Surfaces, object to image ── */
+  // Inferred clear radii checked against US 4,773,745, PDF p. 2 (3.913 px/mm at 870 px long side).
+  // Blank heights follow the glass vertex span. See the 2026-12-31 native-section audit.
   surfaces: [
-    { label: "1", R: 47.596191, d: 3.059859, sd: 21.5, medium: 1 },
-    { label: "2", R: 24.582207, d: 4.267027, sd: 17.0 },
-    { label: "3", R: 36.003494, d: 8.05143, sd: 17.0, medium: 2 },
-    { label: "4", R: 106.126181, d: 6.038268, sd: 16.5, medium: 3 },
-    { label: "5", R: 36.467882, d: 8.50974, sd: 13.5 },
-    { label: "6", R: 58.616304, d: 2.41555, sd: 9.8, medium: 4 },
-    { label: "7", R: 67.969723, d: 2.013161, sd: 9.5 },
+    { label: "1", R: 47.596191, d: 3.059859, sd: 25.9, medium: 1 },
+    { label: "2", R: 24.582207, d: 4.267027, sd: 19.2 },
+    { label: "3", R: 36.003494, d: 8.05143, sd: 21.4, medium: 2 },
+    { label: "4", R: 106.126181, d: 6.038268, sd: 19.3, medium: 3 },
+    { label: "5", R: 36.467882, d: 8.50974, sd: 14.4 },
+    { label: "6", R: 58.616304, d: 2.41555, sd: 11.9, medium: 4 },
+    { label: "7", R: 67.969723, d: 2.013161, sd: 11.4 },
     { label: "STO", R: "flat", d: 2.013161 },
-    { label: "8", R: 390.835331, d: 23.477157, sd: 13.5, medium: 5 },
-    { label: "9", R: -23.108806, d: 2.41555, sd: 13.5, medium: 6 },
-    { label: "10", R: -34.015861, d: 0.410899, sd: 13.5 },
-    { label: "11", R: -142.764258, d: 7.10077, sd: 16.5, medium: 7 },
-    { label: "12", R: -54.520687, d: 3.140094, sd: 16.5 },
-    { label: "13", R: -34.616406, d: 3.059859, sd: 20.5, medium: 8 },
-    { label: "14", R: 159.818992, sd: 20.5 },
+    { label: "8", R: 390.835331, d: 23.477157, sd: 16.5, medium: 5 },
+    { label: "9", R: -23.108806, d: 2.41555, sd: 16.5, medium: 6 },
+    { label: "10", R: -34.015861, d: 0.410899, sd: 17.2 },
+    { label: "11", R: -142.764258, d: 7.10077, sd: 17.7, medium: 7 },
+    { label: "12", R: -54.520687, d: 3.140094, sd: 20.0 },
+    { label: "13", R: -34.616406, d: 3.059859, sd: 19.7, medium: 8 },
+    { label: "14", R: 159.818992, sd: 24.4 },
   ],
   sensorStack: {
     source: "none",

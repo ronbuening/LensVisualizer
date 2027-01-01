@@ -203,6 +203,7 @@ const LENS_DATA = {
   gaps: { "11": { label: "D11", values: [[3.2, 15.0, 33.8]] } },
 
   aperture: {
+    blades: 8,
     nominalFNumber: 3.0,
     fStops: [3, 4, 5.6, 8, 11, 16, 22],
     maxFNumber: 22,
