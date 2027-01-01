@@ -8,6 +8,8 @@ import { builderInputStyle } from "./CommitInput.js";
 async function copyWhenReady(text: Promise<string>): Promise<void> {
   if (typeof ClipboardItem === "function" && typeof navigator.clipboard?.write === "function") {
     const blob = text.then((value) => new Blob([value], { type: "text/plain" }));
+    /* A refused copy may never read this promise; the caller reports a failed link from its own. */
+    blob.catch(() => {});
     await navigator.clipboard.write([new ClipboardItem({ "text/plain": blob })]);
   } else await navigator.clipboard.writeText(await text);
 }
