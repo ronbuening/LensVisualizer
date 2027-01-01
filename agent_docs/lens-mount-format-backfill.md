@@ -45,6 +45,7 @@ with remaining compatibility questions explained in the lens analysis.
 | Meyer Kino-Plasmat 100mm; Double-Plasmat 135mm | Historical barrel/specimen evidence and normalized patent scaling do not select a standard factory camera mount. |
 | Mamiya Macro 120mm f/4 (JP 2003-185916 A Design) | The example fits the Mamiya 645 AF 120mm f/4 Macro by specification only (9/8, 32°, 1:1); no maker section was found to confirm the product, so no mount is assigned. |
 | 7ARTISANS 40mm f/5.6 (CN 221175107 U Design) | CN 221175107 U names no product and no 7Artisans lens with this prescription is documented, so no production mount is assigned. |
+| Steinheil Cassar 50mm f/3.5 | Sold in barrel or shutter. The patent names no camera, and the 1933 Burke & James catalogue lists the 5 cm size by plate, not by camera fitting. |
 | Minor Photographic Objective 65mm f/2 | US 1,360,667 Figure 2 establishes no production manufacturer, mount, camera format, or image circle. The approximately 65° field and ambiguous focal distance do not establish a format. |
 | Russar-21; Russar-22 | Experimental prescription sources lack a manufacturer-issued standardized production fitting. |
 | Voigtländer Dynar | Normalized patent model lacks a selected commercial installation; leave mount and format unset. |
@@ -87,6 +88,7 @@ patent scaling, angular field, or circular image into an unsupported rectangular
 | Nikon S-100 | [Nikon’s history](https://imaging.nikon.com/imaging/information/chronicle/cousins20-e/) confirms a pickup tube but gives no size. Tape widths and the unrelated COOLPIX S100/JVC S-100 do not establish its active format. |
 | Apple iPhone 7 Wide; iPhone 12 Wide | Apple’s cited product specifications do not give active sensor dimensions or establish the patent’s production identity. The iPhone 12 patent image circle remains explicit; neither receives a guessed inch-type format. |
 | Kinoptik Super-Tegea 1.9mm | Manufacturer brochures establish an 8.7 mm circular image and multiple applications, not a single rectangular capture frame. Keep `imageCircleMm`. |
+| Steinheil Cassar 50mm f/3.5 | The 1933 Burke & James catalogue gives a 1 × 1½ inch plate for the 5 cm size, which has no canonical format id. |
 | Nikon Ultra-Micro-Nikkor 29.5mm | Fixed-conjugate photolithography objective; its reduction ratio/field does not imply a consumer film or sensor class. |
 | Goerz Double Objective 240mm f/7.6; Steinheil Orthostigmat Type II 493mm and 476mm; Voigtländer Collinear Type II 150mm | The patents give focal lengths and apertures but no plate size; their field angles and von Rohr's describe coverage, not a recording frame. A period catalog listing the plate size for the matching focal length is needed. |
 | Goerz Doppel-Anastigmat Series III 240mm f/7.7 | A collector record lists the Series III No. 4 for whole-plate (6½ × 8½ in), which has no canonical format id; the Goerz catalogue's plate sizes for the series were not seen. |
