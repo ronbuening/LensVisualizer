@@ -141,3 +141,9 @@ JP 2021-015312 A Example 3 Fig. 3 wide and tele infinity. Fujinon manual EN-8 gi
 Change the smallest selectable aperture from f/16 to f/22. Record the 7 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
 
 [dl.fujifilm-x.com, PDF p. 16](https://dl.fujifilm-x.com/support/manual/lenses/lens_xc15-45mmf35-56_manual_17lang_05.pdf#page=16)
+
+## 2027-01-01 — Optical layout and production evidence
+
+JP 2021-015312 A Example 3 Fig. 3 wide and tele infinity. The Taiwanese XC 15–45 PZ product sheet reproduces a color-coded section. Its long gap from G1 to the iris and short space after the focusing negative indicate a wide-like position. The lens has a tall stepped front shell, a recessed asphere and a thin positive, then a low positive before the iris. Behind it the bonded unit, cupped asphere, isolated ED stabilizer, slim negative focusing asphere and tall last positive agree with the example. The drawing does not dimension the front land or specify focus. Retain the clearance-limited rims and the patent’s 1 m close state.
+
+[fujiaddict.com](https://fujiaddict.com/2018/01/31/fujinon-xc15-45mm-f3-5-5-6-ois-pz-press-release/) · [mall.iopenmall.tw](https://mall.iopenmall.tw/062045/index.php?action=product_detail&prod_no=P6204509908002) · [mall.iopenmall.tw](https://mall.iopenmall.tw/website/uploads_product/website_62045/11157fada628f5318bc9aa292c5c028a.png?hash=7199)

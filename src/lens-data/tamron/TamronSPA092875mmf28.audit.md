@@ -49,3 +49,9 @@ US 7075731 sole example Fig. 1, wide infinity. The Tamron specification table li
 Change the smallest selectable aperture from f/16 to f/32. The design opening, surface geometry and traced wide-open aperture are unchanged.
 
 [Tamron lens catalog, PDF p. 16](https://www.handleiding.guide/pdf/627870#page=16)
+
+## 2027-01-01 — Optical layout and production evidence
+
+US 7075731 sole Fig. 1 wide infinity. Tamron p. 25 middle left and Di Series p. 14 top, A09. Tall XR pair, deep separated crescent, strong shoulder and tight negative cluster, broad intergroup interval, rounded center, separate thin lens and thick LD positive and pinched cement at exit match. Focus and resin thickness unresolved by the plate.
+
+[device.report, PDF p. 25](https://device.report/m/a9cc582c246bd17c21d12696ec6ca8869b35f709a26579d479407fc28fff476c.pdf#page=25) · [allphotolenses.com, PDF p. 14](https://allphotolenses.com/public/files/pdfs/49edb3b00544e483b7029f3356d0d660.pdf#page=14)

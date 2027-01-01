@@ -22,3 +22,9 @@ US 3615126 Embodiment I Fig. 1 infinity. Konica C35 Features PDF 9 identifies 38
 Update the stop-down limit from f/22 to f/14.3 in normal EE mode. The design opening, surface geometry and traced wide-open aperture are unchanged.
 
 [Konica C35 instructions, PDF p. 9](https://www.cameramanuals.org/konica/konica_c35.pdf#page=9) · [Konica C35 instructions, PDF p. 59](https://cameramanuals.org/konica/konica_c35-lang.pdf#page=59)
+
+## 2027-01-01 — Additional production evidence
+
+US 3615126 Embodiment I Fig. 1 infinity. Japanese C35 restoration identifies 38 mm 4/3. DSCN1471 shows the shutter and aperture in place, DSCN1474 the two curved blades removed. Independent physical confirmation of the combined mechanism. No regular polygon or axial cemented edge follows.
+
+[endoscopy.jp](https://endoscopy.jp/moto/camera/camera_repair/c35/index.htm) · [endoscopy.jp](https://endoscopy.jp/moto/camera/camera_repair/c35/pic/DSCN1474.jpg)

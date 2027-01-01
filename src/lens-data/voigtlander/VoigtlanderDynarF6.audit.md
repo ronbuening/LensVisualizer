@@ -18,3 +18,9 @@ skips it; this pass is figure evidence constrained by the local geometry validat
 
 An all-10 mm rear trial failed the L5 edge-thickness check. The final
 `npm run audit:surface -- src/lens-data/voigtlander/VoigtlanderDynarF6.data.ts --sd 1=10 2=10 3=10 4=10 5=10 6=9.8 7=9 8=9` trial passed every local check.
+
+## 2027-01-01 — Optical layout and production evidence
+
+US 765006 sole normalized fD 100 drawing, infinity. The 1906 factory catalog, printed pp. 12–13, shows the mounted Dynar and the threaded Dynar cells separately. Both agree with the thick convex entrance crown and shallow bond to thin flint, detached biconcave waist in the front cell, shutter interval and more strongly bowed rear cement joint with a thick convex exit. Rims nearly level. Match restricted to this normalized optical form. No production focal length, exact stop coordinate or rim measurement inferred.
+
+[antiquecameras.net, PDF p. 14](https://antiquecameras.net/images/Voigt1906abcd.pdf#page=14) · [antiquecameras.net, PDF p. 13](https://antiquecameras.net/images/Voigt1906abcd.pdf#page=13)

@@ -47,3 +47,9 @@ US 8081392 Numerical Example 3 Fig. 3(a–c) infinity. Olympus 2007 announcement
 Record the 9 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
 
 [sec.gov, PDF p. 87](https://www.sec.gov/Archives/edgar/vprr/0702/07028240.pdf#page=87)
+
+## 2027-01-01 — Optical layout and production evidence
+
+US 8081392 Numerical Example 3 Fig. 3(a–c) infinity. Photographed color-coded SWD plate against wide panel a. Tall nested front, high-shouldered pink negative, thin prism-like G2R, long iris gap, two post-stop positives and cupped waist then green and orange rear positives agree. The illustration does not license enlarging the limiting pupil.
+
+[lenstip.com](https://www.lenstip.com/upload2/34834_oly_1435_1.jpg) · [lenstip.com](https://www.lenstip.com/260.3-Lens_review-Olympus_Zuiko_Digital_ED_14-35_mm_f_2.0_SWD_Build_quality.html) · [sec.gov, PDF p. 87](https://www.sec.gov/Archives/edgar/vprr/0702/07028240.pdf#page=87)

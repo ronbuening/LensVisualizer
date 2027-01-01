@@ -118,3 +118,9 @@ and R19 = −90.8521 (81.560 / 92.646).
 [US 9,063,253 B2](https://patents.google.com/patent/US9063253B2/en), Embodiment 7 (PDF p. 84).
 
 Changed the infinity aperture from f/2.8 to f/2.89. The model derives the iris radius from the design speed and preserves the marketed rating. Axial trace at full aperture gives f/2.890 (STO).
+
+## 2027-01-01 — Optical layout and production evidence
+
+US 9063253 Embodiment 7 Fig. 25 infinity. 2013 original F004 plate. Stepped shoulder and tall XLD members L2 and L4, isolated LD before the paired compounds, thick positive and deep biconcave end match. Infinity-like form only, with no focus scale or exact edge detail.
+
+[lenstip.com](https://www.lenstip.com/upload3/3782_F004_schemat_budowy.jpg) · [lenstip.com](https://www.lenstip.com/361.3-Lens_review-Tamron_SP_90_mm_f_2.8_Di_MACRO_1%3A1_VC_USD_Build_quality_and_image_stabilization.html)

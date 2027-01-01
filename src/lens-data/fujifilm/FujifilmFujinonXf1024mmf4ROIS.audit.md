@@ -45,3 +45,9 @@ US 2015/0131163 A1 Example 1 Fig. 1 wide infinity. Non-WR XF10–24 R OIS sheet 
 Change the smallest selectable aperture from f/16 to f/22. Record the 7 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
 
 [dl.fujifilm-x.com, PDF p. 16](https://dl.fujifilm-x.com/support/manual/lenses/lens_xf10-24_xf18-55_xf55-200_manual_03.pdf#page=16) · [m.media-amazon.com, PDF p. 1](https://m.media-amazon.com/images/I/71lAvPSrqLS.pdf#page=1)
+
+## 2027-01-01 — Optical layout and production evidence
+
+US 2015/0131163 A1 Example 1 Fig. 1 wide infinity. Fujifilm Indonesia’s original XF 10–24 mm R OIS section shows the stepped front meniscus and nested aspheric shell followed by the ED negative and nearby positive. The large interval behind that group resembles the wide state. The small post-stop asphere and doublet, narrow bonded middle unit, isolated positive, rear ED pair and tall final asphere agree. The drawing has no focus annotation or shoulder dimensions. Keep the patent spacings and clear radii.
+
+[fujifilm-x.id](https://fujifilm-x.id/en/product/instax/lens/xf10-24mmf4-r-ois) · [fujifilm-x.id](https://fujifilm-x.id/app/default/assets/product_lens_specification/86f471d70eec38f33fcb5da66baa7765.jpg?v=1643307465)

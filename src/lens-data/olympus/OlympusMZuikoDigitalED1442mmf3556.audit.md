@@ -344,3 +344,9 @@ JP 2010-186010 A Numerical Example 1 Fig. 1(a–c), infinity. Original ED14–42
 Record 7 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
 
 [Olympus Japan](https://www.olympus.co.jp/jp/news/2009a/nr090616zuikoj.html) · [learnandsupport.getolympus.com, PDF p. 4](https://learnandsupport.getolympus.com/sites/default/files/media/files/2018/04/M.ZUIKO_Digital_ED14-42mm_F35-56_Instructions_JP_EN_FR_ES_KR_CT_CS.pdf#page=4)
+
+## 2027-01-01 — Optical layout and production evidence
+
+JP 2010-186010 A Numerical Example 1 Fig. 1(a–c), infinity. Original ED 9/8 barrel section with height step on the first rim, shell behind, special-glass pair, two low positives and curved last lens consistent with Fig. 1 on PDF p. 17. The gap is intermediate between a and b and focus is unmarked. Discarded stale Fig. 7 overlay. Do not import II R geometry.
+
+[lenstip.com](https://www.lenstip.com/upload3/3067_LensDiagram_1442mm.jpg) · [lenstip.com](https://www.lenstip.com/235.3-Lens_review-Olympus_M.Zuiko_Digital_14-42_mm_f_3.5-5.6_ED_Build_quality.html)

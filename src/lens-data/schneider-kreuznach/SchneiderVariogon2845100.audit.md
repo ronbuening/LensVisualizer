@@ -31,3 +31,9 @@ Assignee audit: source-era Schneider names are consolidated as `Jos. Schneider &
 - Paraxial colour from the d focus: at 48 mm, C +0.106 → +0.102, F −0.139 → −0.125, g −0.157 → −0.132 mm; at 96 mm, C +0.107 → +0.100, F −0.113 → −0.091,
   g −0.087 → −0.040 mm.
 - US 3,482,900 has two figures, the section and the zoom motion. It has no aberration figures, so there is no plot to compare.
+
+## 2027-01-01 — Additional production evidence
+
+US 3482900 Table I, Fig. 1, infinity settings at 48, 72, 85 and 96 mm. Marco Cavina reports a change from a common cemented radius at L5–6 to an air space in the production 14-element, 11-group Variogon. He describes the modification as undocumented. Without separate surface radii and a measured gap, retain the bonded pair and all ten patent groups.
+
+[marcocavina.com](https://www.marcocavina.com/articoli_fotografici/Schneider_compendium/00_pag.htm) · [photobutmore.de](https://photobutmore.de/exakta/schneider/)
