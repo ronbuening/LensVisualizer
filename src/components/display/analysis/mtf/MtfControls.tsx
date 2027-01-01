@@ -27,6 +27,7 @@ interface MtfControlsProps {
   /** Effective settings from resolveMtfPreferences, including lens-specific view fallback. */
   preferences: MtfPreferences;
   method: MtfMethod;
+  tilted?: boolean;
   diffractionUnavailable?: MtfNote | null;
   folded?: boolean | "mixed";
   onChange: (patch: Partial<MtfPreferences>) => void;
@@ -37,6 +38,13 @@ interface MtfControlsProps {
   comparisonFNumber: MtfComparisonFNumber;
   result?: MtfResult | null;
   isZoom?: boolean;
+  shifted?: boolean;
+  map?: {
+    active: boolean;
+    open: () => void;
+    frequency: MtfChartFrequency;
+    select: (frequency: MtfChartFrequency) => void;
+  };
 }
 
 const METHODS: ReadonlyArray<[MtfMethod, string]> = [
@@ -91,6 +99,7 @@ export default function MtfControls({
   t,
   preferences,
   method,
+  tilted,
   diffractionUnavailable,
   folded = false,
   onChange,
@@ -99,12 +108,14 @@ export default function MtfControls({
   comparisonFNumber,
   result = null,
   isZoom = false,
+  shifted = false,
+  map,
 }: MtfControlsProps) {
   const view = preferences.view;
   const isSweep = view === "aperture" || view === "zoom";
   const comparisonAvailable = comparisonFNumbers.includes(comparisonFNumber);
   const views: ReadonlyArray<[MtfChartView, string]> = [
-    ["field", msg("mtf.chart.field")],
+    ["field", msg(shifted ? "mtf.sensor" : "mtf.chart.field")],
     ["frequency", msg("mtf.chart.frequency")],
     ...(preferences.advanced ? [["aperture", msg("mtf.chart.aperture")] as [MtfChartView, string]] : []),
     ...(preferences.advanced && isZoom ? [["zoom", msg("mtf.chart.zoom")] as [MtfChartView, string]] : []),
@@ -151,6 +162,21 @@ export default function MtfControls({
           options={FOCUS}
           onChange={(focus) => onChange({ focus })}
         />
+        {tilted ? (
+          <Select<MtfPreferences["targetMode"]>
+            t={t}
+            label={msg("mtf.target.label")}
+            help={msg("mtf.target.help")}
+            touchHelp={touchHelp}
+            style={selectStyle}
+            value={preferences.targetMode}
+            options={[
+              ["sensor-parallel", msg("mtf.target.parallel")],
+              ["scheimpflug", msg("mtf.target.scheimpflug")],
+            ]}
+            onChange={(targetMode) => onChange({ targetMode })}
+          />
+        ) : null}
         <Select
           t={t}
           label={msg("mtf.sampling")}
@@ -197,14 +223,19 @@ export default function MtfControls({
             <Toggle
               key={choice}
               t={t}
-              active={view === choice}
-              last={i === 1 || i === views.length - 1}
+              active={!map?.active && view === choice}
+              last={i === 1 || (!map && i === views.length - 1)}
               separator={choice === "aperture"}
               onClick={() => onChange({ view: choice })}
             >
               {text}
             </Toggle>
           ))}
+          {map && (
+            <Toggle t={t} active={map.active} last onClick={map.open}>
+              {msg("fieldMap.title")}
+            </Toggle>
+          )}
         </ToggleGroup>
         <ToggleGroup label={msg("mtf.fieldStep")} t={t}>
           {MTF_FIELD_STEPS.map((step, i) => (
@@ -220,21 +251,24 @@ export default function MtfControls({
             </Toggle>
           ))}
         </ToggleGroup>
-        <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-          <ToggleGroup label={msg("mtf.limit")} t={t}>
-            <Toggle
-              t={t}
-              active={preferences.diffractionLimit && method === "diffraction"}
-              disabled={method === "geometric"}
-              title={method === "geometric" ? msg("mtf.limitNeedsDiffraction") : undefined}
-              last
-              onClick={() => onChange({ diffractionLimit: !preferences.diffractionLimit })}
-            >
-              {msg("mtf.limitButton")}
-            </Toggle>
-          </ToggleGroup>
-          {method === "geometric" ? <span style={{ color: t.muted }}>{msg("mtf.limitNeedsDiffraction")}</span> : null}
-        </span>
+        {/* Tilt has no diffraction method to switch to, so the overlay and its hint would lead nowhere. */}
+        {tilted ? null : (
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+            <ToggleGroup label={msg("mtf.limit")} t={t}>
+              <Toggle
+                t={t}
+                active={preferences.diffractionLimit && method === "diffraction"}
+                disabled={method === "geometric"}
+                title={method === "geometric" ? msg("mtf.limitNeedsDiffraction") : undefined}
+                last
+                onClick={() => onChange({ diffractionLimit: !preferences.diffractionLimit })}
+              >
+                {msg("mtf.limitButton")}
+              </Toggle>
+            </ToggleGroup>
+            {method === "geometric" ? <span style={{ color: t.muted }}>{msg("mtf.limitNeedsDiffraction")}</span> : null}
+          </span>
+        )}
         {view !== "field" ? (
           <>
             <Select<MtfFrequencyField>
@@ -252,7 +286,8 @@ export default function MtfControls({
                     field.fieldFraction,
                     msg("mtf.fieldsAt", {
                       percent: (field.fieldFraction * 100).toFixed(0),
-                      height: (field.imageHeightMm ?? field.targetImageHeightMm)?.toFixed(2) ?? "—",
+                      height:
+                        (field.sensorHeightMm ?? field.imageHeightMm ?? field.targetImageHeightMm)?.toFixed(2) ?? "—",
                     }),
                   ]),
               ]}
@@ -340,9 +375,9 @@ export default function MtfControls({
               <Toggle
                 key={frequency}
                 t={t}
-                active={preferences.frequencies.includes(frequency)}
+                active={map?.active ? map.frequency === frequency : preferences.frequencies.includes(frequency)}
                 last={i === MTF_CHART_FREQUENCIES.length - 1}
-                onClick={() => toggleFrequency(frequency)}
+                onClick={() => (map?.active ? map.select(frequency) : toggleFrequency(frequency))}
               >
                 {frequency}
               </Toggle>

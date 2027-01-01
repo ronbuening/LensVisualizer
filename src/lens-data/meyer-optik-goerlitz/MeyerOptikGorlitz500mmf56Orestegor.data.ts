@@ -140,6 +140,11 @@ const LENS_DATA = {
     { label: "7", R: -185, d: 6, sd: 29.0, medium: 4 },
     { label: "8", R: 130, d: 90.923433, sd: 29.0 }, // printed 90 (s' = 18 ×5); re-solved for paraxial focus
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 6,

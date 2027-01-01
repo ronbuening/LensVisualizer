@@ -131,6 +131,11 @@ const LENS_DATA = {
     { label: "6", R: 10.8813, d: 6.2136, sd: 6.3, medium: 4 }, // L3/L4 cement junction
     { label: "7", R: -24.3598, sd: 7.0 }, // L4 rear (convex) → BFD
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: {

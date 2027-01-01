@@ -194,6 +194,10 @@ const LENS_DATA = {
     // Patent omits the image distance; d is the solved paraxial BFD from r42 to IMG.
     { label: "12", R: -68.5062, sd: 12.0 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 7.347 mm air gap after surface 12 ends within 0.001 mm of paraxial focus.",
+  },
 
   focus: {
     closeFocusM: 0.9,

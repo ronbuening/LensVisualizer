@@ -260,6 +260,11 @@ const LENS_DATA = {
       "sd": 18.5
     }
   ],
+  "sensorStack": {
+    "source": "none",
+    "note": "The source describes a film system with no sensor glass at the image plane.",
+    "comparisonAir": true,
+  },
   "focus": {
     "closeFocusM": 1e15,
     "description": "Infinity focus only. The patent tabulates the infinity state alone and gives no focusing motion. The production lens focuses to 0.7 m; a secondary source describes a floating rear group, which Olympus literature does not confirm, so no close-range state is modelled."

@@ -170,6 +170,10 @@ const LENS_DATA = {
     // Computed paraxial infinity BFL from r13; the patent prints 0.638 f.
     { label: "13", R: -69.948, sd: 15.4 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 37.006 mm air gap after surface 13 ends within 0.001 mm of paraxial focus.",
+  },
 
   focus: {
     closeFocusM: 0.6,

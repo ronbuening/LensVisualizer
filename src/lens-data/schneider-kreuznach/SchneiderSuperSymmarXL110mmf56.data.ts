@@ -191,6 +191,11 @@ const LENS_DATA = {
     { label: "10", R: -30.837, d: 3.3, sd: 16.0, medium: 6 }, // L5 front
     { label: "11", R: 152.036, sd: 17.5 }, // L5 rear → image (BFD)
   ],
+  sensorStack: {
+    source: "none",
+    note: "The large-format prescription ends at the image plane without a digital back or cover glass.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: {

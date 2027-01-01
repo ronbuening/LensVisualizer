@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { countPageView } from "../../../src/utils/pageViews.js";
+import { countPageView, keepUncountedCampaign } from "../../../src/utils/pageViews.js";
 
 const CONFIG = readFileSync("public/goatcounter-config.js", "utf8");
 
@@ -81,5 +81,36 @@ describe("counting page views", () => {
     loadCountScript();
     commitPage("/ja/lens/example/", "Example");
     expect(views).toEqual([]);
+  });
+});
+
+describe("holding a campaign tag until the view is counted", () => {
+  const TAGGED = "?focus=1&utm_campaign=launch&utm_source=forum";
+  const rewritten = () => keepUncountedCampaign("/lens/example/?focus=0.5", window.location.search);
+
+  it("keeps the tag on a rewritten address until count.js counts the first view", () => {
+    serveDocument(`/lens/example/${TAGGED}`, "Example", "/lens/example/");
+    expect(rewritten()).toBe("/lens/example/?focus=0.5&utm_campaign=launch&utm_source=forum");
+    expect(keepUncountedCampaign("", window.location.search)).toBe("?utm_campaign=launch&utm_source=forum");
+    loadCountScript();
+    expect(rewritten()).toBe("/lens/example/?focus=0.5");
+  });
+
+  it("keeps the tag on a passed-over shell until the app counts the view", () => {
+    serveDocument(`/ja/lens/example/${TAGGED}`, "Surface & Stop");
+    loadCountScript();
+    expect(rewritten()).toContain("utm_campaign=launch");
+    window.history.replaceState(null, "", `/ja/lens/example/${TAGGED}`);
+    document.title = "Example";
+    countPageView("/ja/lens/example/");
+    expect(rewritten()).toBe("/lens/example/?focus=0.5");
+  });
+
+  it("leaves an address alone without a campaign tag or outside production builds", () => {
+    serveDocument("/lens/example/?focus=1", "Example", "/lens/example/");
+    expect(rewritten()).toBe("/lens/example/?focus=0.5");
+    vi.stubEnv("PROD", false);
+    window.history.replaceState(null, "", `/lens/example/${TAGGED}`);
+    expect(rewritten()).toBe("/lens/example/?focus=0.5");
   });
 });

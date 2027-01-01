@@ -257,6 +257,10 @@ const LENS_DATA = {
     { label: "21", R: 18.9814, d: 5.9849, sd: 11.5, medium: 12 }, // L11→L12 junction — elemId: 12
     { label: "22", R: 242.9593, d: 37.45, sd: 11.5 }, // L12 rear → BFD
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 37.450 mm air gap after surface 22 ends within 0.003 mm of paraxial focus.",
+  },
 
   /* ── Focus configuration ── */
   focus: {

@@ -1,6 +1,34 @@
 /** Plain-text export of the MTF value table, in English on every page (see `mtfExportCsv.ts`). */
 import { mtfLimitValue, mtfValueVisible } from "./mtfPresentation.js";
-import type { MtfResult } from "../../../../types/mtf.js";
+import type { MtfFieldResult, MtfResult } from "../../../../types/mtf.js";
+
+/** Partial bands still carry the full-field failure in the numerical diagnostics. */
+export function mtfCsvStatus(field?: MtfFieldResult): string {
+  if (field?.partialConvergence) return "partially converged";
+  return field?.reason ?? field?.status ?? "";
+}
+
+export const TILT_COLUMNS = [
+  "Tilt (deg)",
+  "Axis height (mm)",
+  "Target mode",
+  "Target geometry",
+  "Target angle (deg)",
+  "Perpendicular distance from original sensor center (mm)",
+];
+
+/** A sweep station has its own predicted plane, so every row states it. */
+export function mtfTiltCells(result?: MtfResult | null) {
+  const target = result?.tiltedScan?.target;
+  return [
+    result?.support.tilt?.tiltDeg ?? "",
+    result?.tiltedScan?.axisHeightMm ?? "",
+    result?.support.tilt?.mode ?? "",
+    target?.kind ?? "",
+    target?.kind === "plane" ? target.angleDeg : "",
+    target?.kind === "plane" ? target.distanceMm : "",
+  ];
+}
 
 /**
  * CSV of sagittal and tangential MTF per field at the displayed frequencies.
@@ -29,8 +57,16 @@ export function mtfCsv(
     diffractionLimit && result.method === "diffraction"
       ? [{ result, prefix: "" }, ...(comparison ? [{ result: comparison, prefix: comparisonPrefix }] : [])]
       : [];
+  const sensor = result.support.shiftedSensor;
+  const map = result.support.fieldMap;
   const header = [
-    "Image height (mm)",
+    ...(result.support.tilt ? TILT_COLUMNS : []),
+    ...(comparison?.support.tilt ? TILT_COLUMNS.map((col) => comparisonPrefix + col) : []),
+    ...(map
+      ? ["Frame width (mm)", "Frame height (mm)", "Shift (mm)", "Axis distance (mm)"]
+      : sensor
+        ? ["Shift (mm)", "Sensor height (mm)", "Axis distance (mm)"]
+        : ["Image height (mm)"]),
     "Field (%)",
     ...columns.flatMap((f) => [`${f} lp/mm sagittal`, `${f} lp/mm tangential`]),
     "Status",
@@ -76,7 +112,7 @@ export function mtfCsv(
               ? [compared.sagittal[j].toFixed(4), compared.tangential[j].toFixed(4)]
               : ["", ""];
           }),
-          compared?.reason ?? compared?.status ?? "",
+          mtfCsvStatus(compared),
           diagnostic ? "diagnostic estimates included" : "converged band only",
           compared?.convergedThroughLpMm ?? "",
           comparison.focus?.mode ?? "",
@@ -84,10 +120,17 @@ export function mtfCsv(
         ]
       : [];
     return [
+      ...(result.support.tilt ? mtfTiltCells(result) : []),
+      ...(comparison?.support.tilt ? mtfTiltCells(comparison) : []),
+      ...(map
+        ? [map.widthMm, map.heightMm, map.shiftMm]
+        : sensor
+          ? [sensor.shiftMm.toFixed(3), field.sensorHeightMm?.toFixed(3) ?? ""]
+          : []),
       height !== null ? height.toFixed(3) : "",
-      (field.fieldFraction * 100).toFixed(0),
+      (field.fieldFraction * 100).toFixed(result.tiltedScan?.targetSpan ? 4 : 0),
       ...values,
-      field.reason ?? field.status,
+      mtfCsvStatus(field),
       diagnostic ? "diagnostic estimates included" : "converged band only",
       field.convergedThroughLpMm ?? "",
       ...appended,

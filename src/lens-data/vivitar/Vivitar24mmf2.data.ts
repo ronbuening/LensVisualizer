@@ -294,6 +294,10 @@ const LENS_DATA = {
       "sd": 12.5
     }
   ],
+  "sensorStack": {
+    "source": "air",
+    "note": "Table 1 gives 38.16 mm to the film at this scale. This air gap places the film near zonal best focus, 0.166 mm ahead of paraxial focus.",
+  },
   "focus": {
     "closeFocusM": 1000000000000000.0,
     "description": "Infinity focus only; the patent's 1:10 close-focus state (Table 7), in which all elements move forward and the four rear elements L5-L8 move faster, closing the air space between L4 and L5, is not modeled. The production lens focuses to 0.3 m."

@@ -2,6 +2,11 @@ import type { Message } from "../../types.js";
 
 /** The Field Map tab: two measures drawn over the whole frame. */
 export const fieldMap = {
+  "fieldMap.photo": "Photo",
+  "fieldMap.sensor": "Sensor",
+  "fieldMap.orientation": "Map orientation",
+  "fieldMap.photoNote": "The upright photo reverses the image projected onto the sensor.",
+  "fieldMap.mapHelp": "Interpolated radial MTF. Hatching marks areas without usable samples.",
   "fieldMap.title": "Field map",
   "fieldMap.help":
     "Each measure is its own tab's curve, revolved about the optical axis and cropped by the frame. Rings mark round values of the first measure; color shows the second, as a smooth ramp or in bands between round values. Detail sets how closely the rings and bands are spaced; Palette and Scale set the colors and how much of them this lens's range uses. Hatched areas have no sample.",
