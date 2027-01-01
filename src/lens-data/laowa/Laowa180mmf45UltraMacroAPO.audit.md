@@ -48,3 +48,11 @@ All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugate
 CN 120276109 A, Example 1, Fig. 1 at the long conjugate. Laowa shows the same thin remote front lens, the two taller low-dispersion positives, the cemented negative block, the short pair at the iris and the widely separated last pair. The chamfer after the greens is on the next block. The patent shows a step down from L3 to L4 and the common surface curving into L5. Retain the traced clear edge at S6 and the existing 2.60 mm S9 cut. The schematic cannot locate a second cut through the cemented joint or establish a new clear aperture for macro use.
 
 [Source 1](https://laowalens.com/camera-lens-90) · [Source 2](https://www.venuslens.net/wp-content/uploads/2025/09/18045_Lens-Structure.jpg)
+
+## 2027-01-01 — Production section and aperture review
+
+CN 120276109 A Example 1 Fig. 1 AF configuration infinity. Laowa’s drawing agrees on the long space behind the first positive, tall ED pair, chamfered middle member and pink crescent, lower pre-stop pair, short G3a negative and bonded pair and distant taller G3b. The missing sensor plate in a marketing diagram is inconclusive. Laowa and its Japanese distributor distinguish the AF hardware through f/22 from manual-only versions through f/32. The Sony E review includes f/22 samples. Keep design f/4.6.
+
+Update the stop-down limit from f/32 to f/22. Restrict the AF entry to Canon EF, Sony E, Nikon Z and Fujifilm X. The manual path also applies on AF hardware. Its f/32 endpoint is specific to the manual-only barrels. Retain the patent’s f/4.6 opening. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[Laowa specifications](https://www.venuslens.net/product/laowa-180mm-f-4-5-1-5x-ultra-macro-apo/) · [Laowa optical diagram](https://www.venuslens.net/wp-content/uploads/2025/09/18045_Lens-Structure.jpg) · [Laowa Japan](https://www.laowa.jp/cat1/180mmf4.5-um.html) · [dkamera.de](https://www.dkamera.de/news/neu-laowa-af-180mm-f45-15x-ultra-macro-apo/) · [sonyalpha.blog](https://sonyalpha.blog/2025/10/15/laowa-180mm-f4-5-macro-1-5x/)

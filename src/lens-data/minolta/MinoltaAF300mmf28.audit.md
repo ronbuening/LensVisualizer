@@ -49,3 +49,13 @@ State 0/1: reference basis is audit-resolved. The finite gaps D10=14.76 and D15=
 US 4,518,229 Example 8, Fig. 22 at infinity. The archived AF 300/2.8 cutaway shows three large front lenses, a smaller internal assembly, the final doublet and a flat rear plate. The plate could account for the extra production group. An apparent iris assembly stands immediately ahead of the final doublet, far behind the model’s inferred stop in d6. The patent gives no stop station. Check the mechanism against a service drawing and the pupil across focus before relocating the stop.
 
 [Production reference](https://minolta.eazypix.de/AF/300_2,8_cross.jpg)
+
+## 2027-01-01 — Production section and aperture review
+
+US 4518229 Example 8 Fig. 22 infinity. Minolta AF mechanical section shows the tall positive pair, slightly reduced biconcave, long air gap, stepped pair of menisci, cemented pair, lower biconcave, and isolated final doublet. A separate rear filter supports the 11/9 count. The assembly immediately ahead of the last doublet has opposed thin leaves and a carrier next to the mount linkage. The long front gap contains barrel steps without a similar mechanism. The drawing gives no filter thickness or focus label.
+
+The patent does not locate the stop. Infer a fixed iris roughly 3 mm in front of S16 from the leaf carrier, about one third of the final doublet’s 8.6 mm axial thickness away from its first vertex. This is a schematic estimate. A dimensioned repair drawing could refine it. Restore S6–7 to 78 mm and remove the former stop 7 mm behind S6. D15 now ends at the iris, varying from 19.00 to 7.24 mm. Including the 3 mm after the iris preserves the patent’s S15–16 gaps of 22.00 and 10.24 mm and the 11.76 mm focusing movement.
+
+At infinity the physical stop radius changes from 40.78 to 18.23 mm with a 50.86 mm entrance pupil radius in both cases. The axial trace stays at f/2.900. At the common outer field, full-radius pupil transmission changes from 64.6% to 62.8% and relative illumination from 61.0% to 61.4%. Photopic diffraction MTF at 30 lp/mm, sagittal/tangential, changes from 0.164/0.391 to 0.118/0.403. At half radius the pair changes from 0.639/0.397 to 0.380/0.291. At the 3 m endpoint full-radius outer-field transmission falls from 79.2% to 65.4%. The change follows the mechanical evidence. The aperture was not optimized for contrast.
+
+[Minolta AF section](https://minolta.eazypix.de/AF/300_2,8_cross.jpg)
