@@ -523,6 +523,19 @@ URL so a reload restores the autosave instead of asking again. Autosave stores t
 a draft the diagram has rendered is kept, and `src/lensBuilder/untrusted.ts` bounds the numbers that drive per-render
 work (`layout` scale, `maxInteractions`).
 
+"Copy link" (`ShareLinkControl`) encodes a valid draft into `/lens-builder/#lens=<version>.<payload>` through
+`src/lensBuilder/share/shareLink.ts`. The fragment is never sent to a server, so nothing is stored and the draft stays
+out of logs and analytics; for the same reason the page title never names the lens. Each released encoding is frozen in
+its own folder and fetched only when a link needs it (`agent_docs/adding_a_share_link_version.md`). The link is shown in
+a field, with its length, in case the browser blocks copying, and goes away with the next edit. Past 2,000 characters
+the control points to JSON Export, because chat apps cut off or refuse long messages.
+
+A `lens` fragment renders `SharedLensPreview` in place of the editor: the full-width viewer under a notice that a visitor
+made the lens and nobody checked it. The decoded text passes the same `parseUntrustedDraft` gate as an import, and the
+preview leaves out the citation's outside link. It never touches the autosave. "Edit a copy" hands the whole draft to the
+editor, after a question when the autosave holds more than the untouched template (`hasSavedWork`); Back returns to the
+preview. `BuilderFrame` and `useBuilderViewer` hold the page chrome and viewer state both share.
+
 The editor pane is an optical train read from the object (top) to the image (bottom), built on the element model in
 `src/lensBuilder/elementModel.ts` (its doc comments are the contract). `BuilderEditor` derives the model from the draft
 on each change; `OpticalTrain` applies every edit as a pure model operation and writes it back with

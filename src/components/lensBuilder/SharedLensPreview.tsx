@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { Link } from "react-router";
 import SingleLensContent from "../layout/SingleLensContent.js";
 import { validateDraft, type DraftValidation } from "../../lensBuilder/draft.js";
@@ -62,7 +62,13 @@ export default function SharedLensPreview({ value, onEditCopy }: SharedLensPrevi
       return;
     onEditCopy(draft);
   };
-  const button = { ...builderButtonStyle(t), fontSize: 11, minHeight: isWide ? 26 : 36 };
+  const button: CSSProperties = {
+    ...builderButtonStyle(t),
+    border: `1px solid ${t.sliderAccent}`,
+    color: t.title,
+    fontSize: 11,
+    minHeight: isWide ? 26 : 36,
+  };
   return (
     <BuilderFrame
       viewer={viewer}
