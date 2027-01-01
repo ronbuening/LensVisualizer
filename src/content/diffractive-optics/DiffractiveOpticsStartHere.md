@@ -17,7 +17,7 @@ Inside these lenses, a pattern of fine rings puts the same physics to a differen
 
 The two articles in this series explain the same subject at different depths.
 
-## The Idea in One Minute
+## The Idea, Briefly
 
 - **The rings add focusing power.** The curved surface under the rings still bends light by refraction, and the spacing of the rings sets how much more bending diffraction adds for each color.
 - **The colors come to a focus in reverse order.** A positive glass lens brings blue light to a focus nearer the lens than red, and a positive diffractive pattern brings red nearer than blue.[^2] [^3]
@@ -49,7 +49,7 @@ The technical article also draws on catalog models of the Canon [EF 400mm f/4 DO
 
 ## The Main Point
 
-A diffractive element does not defeat diffraction. Aperture diffraction still softens fine detail as any lens is stopped down. Inside a PF or DO lens, the designer has made diffraction predictable enough to give it a job. The useful questions are how much of the lens's color correction the pattern carries, where it sits, what it lets the rest of the lens give up, and how the light it misdirects is kept out of the picture. A PF or DO lens is a demonstration of *controlled diffraction, not escaped diffraction*.
+A diffractive element does not defeat diffraction. Aperture diffraction still softens fine detail as any lens is stopped down. Inside a PF or DO lens, the designer has made diffraction predictable enough to give it a purpose. The useful questions are how much of the lens's color correction the pattern carries, where it sits, what it lets the rest of the lens give up, and how the light it misdirects is kept out of the picture. A PF or DO lens is a demonstration of *controlled diffraction*.
 
 Begin with the [concise photographer-focused guide](/articles/diffractive-optics-essentials/), or proceed directly to the [full technical article](/articles/diffractive-optics-technical/).
 
