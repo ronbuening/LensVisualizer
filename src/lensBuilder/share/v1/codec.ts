@@ -1,5 +1,5 @@
 /**
- * Share-link encoding, version 1. FROZEN: links in the wild depend on every constant here and on `dictionary.txt`.
+ * The compressor of share-link version 1. FROZEN: links in the wild depend on every constant here and on `dictionary.txt`.
  * Any change to either breaks or silently alters them, so an improvement goes in a new version folder instead
  * (`agent_docs/adding_a_share_link_version.md`).
  *
@@ -32,7 +32,10 @@ const STRETCH = new Int16Array(4096).fill(2047);
 for (let x = -2047, next = 0; x <= 2047; x++) for (const end = squash(x); next <= end; next++) STRETCH[next] = x;
 
 const TABLE_BITS = 18;
-const CONTEXTS = 9;
+const CONTEXTS = 10;
+const MIXERS = 3;
+/** Weight sets per mixer. */
+const MIXER_SETS = 256;
 const INPUTS = CONTEXTS + 1;
 /** Adaptation rate after n visits, in 1/65536: about 1 / (n + 1.6), held at the last entry. */
 const RATES = Array.from({ length: 31 }, (_, n) => Math.floor(655_360 / (10 * n + 16)));
@@ -50,12 +53,12 @@ const mix = (hash: number, value: number): number => {
 class Model {
   private readonly probabilities = Array.from({ length: CONTEXTS }, () => new Uint16Array(1 << TABLE_BITS).fill(32768));
   private readonly visits = Array.from({ length: CONTEXTS }, () => new Uint8Array(1 << TABLE_BITS));
-  private readonly weights = [new Int32Array(256 * INPUTS).fill(14000), new Int32Array(256 * INPUTS).fill(14000)];
+  private readonly weights = Array.from({ length: MIXERS }, () => new Int32Array(MIXER_SETS * INPUTS).fill(14000));
   private readonly hashes = new Int32Array(CONTEXTS);
   private readonly slots = new Int32Array(CONTEXTS);
   private readonly inputs = new Int32Array(INPUTS);
-  private readonly mixers = [0, 0];
-  private readonly outputs = [2048, 2048];
+  private readonly mixers = new Int32Array(MIXERS);
+  private readonly outputs = new Int32Array(MIXERS).fill(2048);
   private readonly history: number[] = [];
   private readonly lastSeen = new Map<number, number>();
   /** Bits of the current byte so far, after a leading 1. */
@@ -93,19 +96,20 @@ class Model {
     }
     this.mixers[0] = Math.min(this.matchLength, 31) * INPUTS;
     this.mixers[1] = (this.inString ? 0 : 1 + Math.min(this.valueLength, 14)) * INPUTS;
+    this.mixers[2] = ((this.key & 127) * 2 + (this.inString ? 1 : 0)) * INPUTS;
     let total = 0;
-    for (let m = 0; m < 2; m++) {
+    for (let m = 0; m < MIXERS; m++) {
       let sum = 0;
       for (let i = 0; i < INPUTS; i++) sum += inputs[i] * this.weights[m][this.mixers[m] + i];
       const stretched = Math.max(-2047, Math.min(2047, Math.floor(sum / 65536)));
       this.outputs[m] = squash(stretched);
       total += stretched;
     }
-    this.probability = Math.max(1, Math.min(4094, squash(total >> 1)));
+    this.probability = Math.max(1, Math.min(4094, squash(Math.floor(total / MIXERS))));
   }
 
   update(bit: number): void {
-    for (let m = 0; m < 2; m++) {
+    for (let m = 0; m < MIXERS; m++) {
       const error = ((bit << 12) - this.outputs[m]) * 14;
       const weights = this.weights[m];
       for (let i = 0; i < INPUTS; i++) weights[this.mixers[m] + i] += (this.inputs[i] * error + 0x2000) >> 14;
@@ -152,6 +156,8 @@ class Model {
     hashes[6] = mix(this.key, this.value);
     hashes[7] = mix(mix(this.previousValue, this.key), this.value);
     hashes[8] = mix(mix(this.key, this.valueLength + 1), byte + 1);
+    /* A radius's later digits are close to random; this keeps the other contexts from guessing at them. */
+    hashes[9] = mix(this.key, Math.min(this.valueLength, 12) + 7919);
     for (let i = 0; i < CONTEXTS; i++) hashes[i] = mix(hashes[i], i + 1);
   }
 

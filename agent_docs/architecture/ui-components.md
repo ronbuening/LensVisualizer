@@ -526,13 +526,14 @@ work (`layout` scale, `maxInteractions`).
 "Copy link" (`ShareLinkControl`) encodes a valid draft into `/lens-builder/#lens=<version>.<payload>` through
 `src/lensBuilder/share/shareLink.ts`. The fragment is never sent to a server, so nothing is stored and the draft stays
 out of logs and analytics; for the same reason the page title never names the lens. Each released encoding is frozen in
-its own folder and fetched only when a link needs it (`agent_docs/adding_a_share_link_version.md`). The link is shown in
+its own folder and fetched only when a link needs it (`agent_docs/adding_a_share_link_version.md`). Links leave out the
+explanatory notes a catalog copy brings along (`src/lensBuilder/share/notes.ts`); JSON Export keeps them. The link is shown in
 a field, with its length, in case the browser blocks copying, and goes away with the next edit. Past 2,000 characters
 the control points to JSON Export, because chat apps cut off or refuse long messages.
 
 A `lens` fragment renders `SharedLensPreview` in place of the editor: the full-width viewer under a notice that a visitor
 made the lens and nobody checked it. The decoded text passes the same `parseUntrustedDraft` gate as an import, and the
-preview leaves out the citation's outside link. It never touches the autosave. "Edit a copy" hands the whole draft to the
+preview leaves out the citation's outside link. It never touches the autosave. "Edit a copy" hands the shared draft to the
 editor, after a question when the autosave holds more than the untouched template (`hasSavedWork`); Back returns to the
 preview. `BuilderFrame` and `useBuilderViewer` hold the page chrome and viewer state both share.
 

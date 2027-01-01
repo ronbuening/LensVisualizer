@@ -1,5 +1,5 @@
 /**
- * Shares a builder draft as a link that carries the whole prescription, so nothing is stored on a server.
+ * Shares a builder draft as a link that carries the whole design, so nothing is stored on a server.
  *
  * The draft sits in the URL fragment as `#lens=<version>.<payload>`. Browsers never send a fragment, which keeps
  * drafts out of server logs and out of GoatCounter, whose script reports the query string. The version names a codec
@@ -9,6 +9,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 import { loadChunkWithReload } from "../../utils/chunkLoadRetry.js";
 import { localizedPagePath } from "../../utils/seo/siteUrls.js";
 import { parseUntrustedDraft, requireUntrustedDraft } from "../untrusted.js";
+import { withoutNotes } from "./notes.js";
 
 /** One frozen encoding between a draft's JSON text and URL-safe characters (`A-Z a-z 0-9 - _`). */
 export interface ShareCodec {
@@ -38,11 +39,11 @@ export function sharedLensValue(hash: string): string | null {
 
 /**
  * @param draft - draft to share
- * @returns absolute link to the read-only preview of this exact draft
+ * @returns absolute link to the read-only preview of this draft, without its notes
  * @throws when the draft fails the input rules or is too large for a link
  */
 export async function buildShareLink(draft: LensDataV2Input): Promise<string> {
-  const text = JSON.stringify(requireUntrustedDraft(draft));
+  const text = JSON.stringify(withoutNotes(requireUntrustedDraft(draft)));
   const { default: codec } = await CODECS[CURRENT_VERSION]();
   let payload: string;
   try {

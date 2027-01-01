@@ -8,6 +8,7 @@ import { clearBrowserState, installMatchMediaMock, installResizeObserverMock, re
 import { parseUntrustedDraft } from "../../../src/lensBuilder/untrusted.js";
 import { createTemplate } from "../../../src/lensBuilder/draft.js";
 import { exportDataTs, exportJson } from "../../../src/lensBuilder/serialize.js";
+import { withoutNotes } from "../../../src/lensBuilder/share/notes.js";
 import { buildShareLink } from "../../../src/lensBuilder/share/shareLink.js";
 import { STORAGE_KEY } from "../../../src/lensBuilder/storage.js";
 import {
@@ -343,7 +344,7 @@ describe("lens builder page", () => {
       expect((screen.getByLabelText("Name") as HTMLInputElement).value).toBe("My own work");
     });
 
-    it("asks before a copy replaces saved work, then edits and saves the whole shared draft", async () => {
+    it("asks before a copy replaces saved work, then edits and saves the shared draft", async () => {
       localStorage.setItem(STORAGE_KEY, exportJson({ ...createTemplate(), name: "My own work" }));
       const confirm = vi.spyOn(window, "confirm").mockReturnValue(false);
       await openShared();
@@ -354,7 +355,7 @@ describe("lens builder page", () => {
       fireEvent.click(screen.getByRole("button", { name: "Edit a copy" }));
       await screen.findByText("Valid prescription");
       expect((screen.getByLabelText("Name") as HTMLInputElement).value).toBe("A visitor's triplet");
-      expect(localStorage.getItem(STORAGE_KEY)).toBe(exportJson(sharedDraft()));
+      expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!)).toEqual(withoutNotes(sharedDraft()));
     });
 
     it("does not ask when the saved draft is the untouched template", async () => {

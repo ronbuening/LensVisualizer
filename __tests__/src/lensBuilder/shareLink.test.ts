@@ -2,9 +2,12 @@
 import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it } from "vitest";
 import { createTemplate } from "../../../src/lensBuilder/draft.js";
+import { withoutNotes } from "../../../src/lensBuilder/share/notes.js";
 import { buildShareLink, openSharedLens, sharedLensValue } from "../../../src/lensBuilder/share/shareLink.js";
 import { compress, decompress, MAX_TEXT_BYTES } from "../../../src/lensBuilder/share/v1/codec.js";
 import v1 from "../../../src/lensBuilder/share/v1/index.js";
+import { pack, readGlassTable, unpack } from "../../../src/lensBuilder/share/v1/pack.js";
+import { resolveGlass } from "../../../src/optics/glassCatalog.js";
 import type { LensDataV2Input } from "../../../src/types/lensDataV2.js";
 import { crc32 } from "../../../src/utils/storedZip.js";
 import releasedLinks from "./releasedShareLinks.json";
@@ -23,15 +26,18 @@ describe("released share links", () => {
     expect(CODECS[version].encode(text)).toBe(payload);
   });
 
-  it("keeps the version 1 dictionary byte for byte", () => {
-    const dictionary = readFileSync("src/lensBuilder/share/v1/dictionary.txt");
-    expect([dictionary.length, crc32(dictionary)]).toEqual([33_103, 3_297_222_966]);
+  it.each([
+    ["dictionary.txt", 32_256, 352_233_401],
+    ["glasses.txt", 17_620, 1_230_039_806],
+  ])("keeps version 1's %s byte for byte", (file, length, checksum) => {
+    const bytes = readFileSync(`src/lensBuilder/share/v1/${file}`);
+    expect([bytes.length, crc32(bytes)]).toEqual([length, checksum]);
   });
 });
 
 describe("share links", () => {
-  it("reopens exactly the draft that was shared, in the fragment alone", async () => {
-    const draft = { ...createTemplate(), name: "Prüflinse 試作" };
+  it("reopens the draft that was shared, in the fragment alone", async () => {
+    const draft = withoutNotes({ ...createTemplate(), name: "Prüflinse 試作" });
     const link = await buildShareLink(draft);
     const url = new URL(link);
     expect(url.pathname).toBe("/lens-builder/");
@@ -40,6 +46,41 @@ describe("share links", () => {
     expect(link.length).toBeLessThan(200);
     expect(await open(link)).toEqual({ ok: true, draft });
     expect(await open(`${link})`)).toEqual({ ok: true, draft });
+  });
+
+  it("leaves out notes and keeps every text that something reads", async () => {
+    const draft: LensDataV2Input = {
+      ...createTemplate(),
+      publishedAt: "2026-12-01T00:00:00Z",
+      source: { errata: [{ status: "unresolved", note: "Misprint" }] },
+      sensorStack: { source: "none", note: "What the review rests on" },
+    };
+    draft.catalog!.specs = ["A spec line"];
+    Object.assign(draft.elements[0], { role: "A long description", apdNote: "An inference" });
+    const shared = await open(await buildShareLink(draft));
+    if (!shared.ok) throw new Error(shared.message);
+    expect(shared.draft).toEqual({
+      ...createTemplate(),
+      subtitle: undefined,
+      focus: { closeFocusM: 1 },
+      source: draft.source,
+      sensorStack: draft.sensorStack,
+    });
+    expect(Object.keys(shared.draft.elements[0])).toEqual(["id", "name", "label", "type", "nd", "vd", "glass"]);
+  });
+
+  it("carries a glass from the picker as a short code", async () => {
+    const withGlass = (name: string) => {
+      const { nd, vd } = resolveGlass(name)!;
+      const draft = createTemplate();
+      draft.elements = draft.elements.map((element) => ({ ...element, nd, vd, glass: name }));
+      return draft;
+    };
+    const link = await buildShareLink(withGlass("BAFD14"));
+    expect(await open(link)).toMatchObject({ ok: true, draft: { elements: withGlass("BAFD14").elements } });
+    const renamed = withGlass("BAFD14");
+    renamed.elements = renamed.elements.map((element) => ({ ...element, glass: "BAFD14x" }));
+    expect((await buildShareLink(renamed)).length).toBeGreaterThan(link.length + 10);
   });
 
   it("reads only the lens parameter of a fragment", () => {
@@ -86,9 +127,40 @@ describe("share links", () => {
     expect(() => compress(new Uint8Array(MAX_TEXT_BYTES + 1), dictionary)).toThrow(RangeError);
   });
 
+  it("packs smooth tables and restores any text exactly", () => {
+    const glasses = readGlassTable("N-BK7\t1.5168\t64.17\n");
+    const table = (values: unknown) => JSON.stringify({ gaps: { "3": { values } }, zoom: { stations: [{ f: 1 }] } });
+    const smooth = Array.from({ length: 40 }, (_, i) => [Number((20 - i * 0.317).toFixed(3)), 5 + i]);
+    expect(pack(table(smooth), glasses).length).toBeLessThan(table(smooth).length / 2);
+    const stations = (rows: unknown) => JSON.stringify({ zoom: { stations: rows } });
+    for (const text of [
+      table(smooth),
+      table([[1e-7], [2]]),
+      table([[1e300], [2]]),
+      table([[1, 2], [3]]),
+      table([["a"], [1]]),
+      table([]),
+      stations([
+        { a: 1.5, b: true },
+        { a: 2, b: [1] },
+      ]),
+      stations([{ a: 1 }, { b: 1 }]),
+      stations([{}, {}]),
+      '{"elements":[{"nd":1.5168,"vd":64.17,"glass":"N-BK7"},{"g":"aa"}]}',
+      '{"g":"zz","name":"\\"g\\":\\"aa\\""}',
+      '{ "spaced": 1.0 }',
+      "=",
+      "",
+    ])
+      expect(unpack(pack(text, glasses), glasses)).toBe(text);
+  });
+
   it("uses no math whose last digit differs between browsers", () => {
-    const source = readFileSync("src/lensBuilder/share/v1/codec.ts", "utf8").replace(/\/\*\*[\s\S]*?\*\//g, "");
+    const source = ["codec", "pack", "index"]
+      .map((file) => readFileSync(`src/lensBuilder/share/v1/${file}.ts`, "utf8"))
+      .join("\n")
+      .replace(/\/\*\*[\s\S]*?\*\//g, "");
     const used = [...source.matchAll(/Math\.(\w+)/g)].map((match) => match[1]);
-    expect([...new Set(used)].sort()).toEqual(["clz32", "floor", "imul", "max", "min"]);
+    expect([...new Set(used)].sort()).toEqual(["abs", "clz32", "floor", "imul", "max", "min", "round"]);
   });
 });

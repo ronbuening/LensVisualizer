@@ -46,7 +46,7 @@ export default function ShareLinkControl({ draft, theme: t, disabled, touch, but
     <>
       <button
         type="button"
-        title="Copy a link that holds this whole lens"
+        title="Copy a link that holds this lens, without its notes"
         disabled={disabled}
         style={buttonStyle}
         onClick={() => void copyLink()}
@@ -69,7 +69,7 @@ export default function ShareLinkControl({ draft, theme: t, disabled, touch, but
                 current.copied
                   ? `Link copied (${current.link.length.toLocaleString("en")} characters).`
                   : "The browser blocked copying. Copy the link from the field above."
-              } Anyone with it can open this lens, source notes included. Later edits need a new link.`}
+              } Anyone with it can open this lens. Notes stay out; JSON Export keeps them. Later edits need a new link.`}
             </p>
             {current.link.length > LONG_LINK_CHARACTERS && (
               <p style={{ margin: "3px 0 0", color: t.label }}>
