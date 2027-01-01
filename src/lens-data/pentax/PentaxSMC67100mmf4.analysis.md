@@ -131,7 +131,7 @@ The patent's variable data are for the main lens as used with the close-up attac
 | 0.75 | 0.591 | 11.0100 | 104.613917 |
 | 1 | 0.443 | 11.5800 | 129.208309 |
 
-At 0.443 m the back focus has grown 51.78 mm, 52.38 mm beyond the floated-d11 infinity BFD, and Newton's relation gives a magnification of −0.519, against the published 0.52×; with d11 held at 13.30 mm the same distance would give −0.510. The f/4 axial beam passes every surface unclipped at the 0.886, 0.591 and 0.443 m rows. The rows between infinity and 0.443 m are derived so the focus label, which interpolates inverse distance between rows, stays within 3.3 % of the distance each slider position focuses at; two rows alone left a 57 % gap at mid-travel.
+At 0.443 m the back focus has grown 51.78 mm, 52.38 mm beyond the floated-d11 infinity BFD, and Newton's relation gives a magnification of −0.519, against the published 0.52×; with d11 held at 13.30 mm the same distance would give −0.510. The f/4 axial beam passes every surface unclipped at the 0.886, 0.591 and 0.443 m rows. The rows between infinity and 0.443 m are derived so the slider keeps an even scale of inverse distance: every position focuses within 3.3 % of 0.443 m divided by its slider value, where two rows alone left a 57 % gap at mid-travel. The focus label reports where each position focuses.
 
 The focus type should not be overstated. The patent's simplified numerical table shows a single changing internal separation. Published descriptions may call the production lens a floating-focus macro design, but the patent table alone supports only a two-group separation change for the main lens in the attachment configuration.
 

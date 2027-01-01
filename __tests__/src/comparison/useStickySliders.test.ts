@@ -197,6 +197,12 @@ describe("useStickySliders", () => {
     }
   });
 
+  it("reaches the close end when the two lenses' close distances differ by a hair", () => {
+    const { result } = renderHook(() => useStickySliders(dispatch, makeFocusPair(0.998), null));
+    act(() => result.current.handleSharedFocusChange(1));
+    expect(dispatchMock).toHaveBeenLastCalledWith({ type: SET_SHARED_FOCUS_T, value: 1 });
+  });
+
   it("does not stick when commonPoint is near 0 or 1", () => {
     /* CP at 0.005 (< 0.01) — sticky should not activate.
      * The slider should still dispatch normally without entering the stuck state.

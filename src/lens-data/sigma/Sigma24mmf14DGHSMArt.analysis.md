@@ -222,9 +222,10 @@ at slider position 0.5 it misses the paraxial image plane by −0.723271 mm.
 
 Across 1,025 slider positions, the path's largest paraxial residual at the printed
 image plane is 0.00132912 mm. That is an image-plane result, **not an object-distance
-accuracy bound**. The paraxial conjugate has a pole near slider position 0.000473904,
-where the distance label is about 522.46 m; below it the paraxial object conjugate is
-virtual. The largest sampled relative label error, 92.9%, is not a continuous maximum.
+accuracy bound**. The paraxial conjugate has a pole near slider position 0.000473904;
+below it the paraxial object conjugate is virtual. The distance label removes the infinity
+state's residual and fades it out by the first inferred position. The largest sampled
+difference is at slider position 0.003, where the label starts: 85 m against a 97 m conjugate.
 Distance labels near infinity must not support quantitative claims; use the printed
 positions for comparison with the patent. MTF is not computed at intermediate positions.
 

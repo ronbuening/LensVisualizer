@@ -262,9 +262,10 @@ The finite model's paraxial magnification is -0.137541 and its predicted image
 distance is 17.180650 mm, close to the authored 17.1800 mm plane.
 
 The intermediate model uses linear interpolation of those gaps, not a published
-continuous cam law. With inverse-distance focus labels, tested intermediate
-states in the original five-position check have up to 0.356 mm of paraxial
-defocus at the fixed image plane. A denser 1,000-position scan finds a maximum
+continuous cam law. For an object at the close-focus distance divided by the
+slider position, tested intermediate states in the original five-position check
+have up to 0.356 mm of paraxial defocus at the fixed image plane; the distance
+label reports where the interpolated gaps focus instead. A denser 1,000-position scan finds a maximum
 sampled magnitude of 0.358193 mm near focusT = 0.540. That
 limitation does not change the published endpoints and is not hidden by moving
 the image plane. The marketed 245 mm minimum focus is outside the modeled native

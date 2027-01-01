@@ -98,7 +98,7 @@ Surface validation passes and image-circle audit reports zero undersized lenses.
 
 ## Runtime Launch Qualification - 2026-10-30
 
-This is a runtime-only supplement to the dated source/shape/glass review above. No original PDF was reinspected for this supplement; source review dates, prescription values, controls and review counts remain unchanged. Earlier pupil/chief grids labeled near or close sampled **collimated rays through focus-adjusted geometry**. Those labels identify the control geometry, not finite-object illumination. Independently computed finite paraxial residuals and exact-working-f-number probes remain separate; the latter use the runtime distance-label object plane.
+This is a runtime-only supplement to the dated source/shape/glass review above. No original PDF was reinspected for this supplement; source review dates, prescription values, controls and review counts remain unchanged. Earlier pupil/chief grids labeled near or close sampled **collimated rays through focus-adjusted geometry**. Those labels identify the control geometry, not finite-object illumination. Independently computed finite paraxial residuals and exact-working-f-number probes remain separate; the latter place the object at the close-focus distance divided by the focus position.
 
 The explicit finite-object supplement samples 20 positive focus positions at nine zoom positions. The complete current ABCD matrix, including any rear plates, supplies the real Gaussian object plane. A paraxial entrance-stop seed and inverse chief solve target actual image heights 0, 7.0875 and 14.1750 mm; paraxial object-height scaling alone is not accepted as the actual image-edge solve. Geometric roots are solved before current-aperture classification. The 14.1750 mm edge is the viewer format corner, which may exceed the selected source's image height; these probes do not establish production illumination or source support for an inferred continuous cam.
 
@@ -108,11 +108,11 @@ Selected current close geometries, with Gaussian conjugates and their exact aime
 
 | Zoom control | Aberration control | Gaussian object-to-image (m) | Distance label (m) | Axis / half / edge passing of 193 | Chief result          |
 | -----------: | -----------------: | ---------------------------: | -----------------: | --------------------------------- | --------------------- |
-|            0 |                  0 |                  0.220157802 |           0.220000 | 193 / 180 / 103                   | clear / clear / clear |
-|          0.5 |                  0 |                  0.221282271 |           0.220000 | 193 / 183 / 149                   | clear / clear / clear |
-|            1 |                  0 |                  0.219456993 |           0.220000 | 193 / 187 / 161                   | clear / clear / clear |
+|            0 |                  0 |                  0.220157802 |           0.220158 | 193 / 180 / 103                   | clear / clear / clear |
+|          0.5 |                  0 |                  0.221282271 |           0.221282 | 193 / 183 / 149                   | clear / clear / clear |
+|            1 |                  0 |                  0.219456993 |           0.219457 | 193 / 187 / 161                   | clear / clear / clear |
 
-The largest sampled relative difference between a positive Gaussian object-to-image conjugate and its distance label is 92.969174% at zoom 0.25, focus 0.05, aberration control 0: Gaussian 0.309356345 m versus label 4.400000000 m. This is a first-order conjugate/control distinction, not a new production-distance measurement. Nominal infinity controls remain in their separate collimated checks; their small rounding residual is not converted into a finite-source claim.
+At the three authored zoom stations the distance label solves the same gaps and agrees with the positive Gaussian object-to-image conjugate within 8.99%. Between them the interpolated zoom gaps leave the model out of focus even at infinity, so the label interpolates the inverse distances of the two neighbouring stations instead of reading the Gaussian conjugate. The largest sampled relative difference there is 87.62% at zoom 0.25, focus 0.05: Gaussian 0.309356 m versus label 2.498938 m. These are first-order model distances, not a new production-distance measurement. Nominal infinity controls remain in their separate collimated checks; their small rounding residual is not converted into a finite-source claim.
 
 ## Scoped catalog-source follow-up — 2026-10-31
 

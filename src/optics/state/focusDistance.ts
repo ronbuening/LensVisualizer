@@ -53,28 +53,21 @@ function finiteRangeDistance(focusT: number, farM: number, closeM: number): numb
 }
 
 /**
- * Preserve object distance across a zoom change, clamped to the destination's focus range.
+ * Focus control at which the slider convention reads a distance: the inverse of `focusDistanceAt`.
  *
- * @param focusT - focus control at the zoom being left
+ * @param distanceM - object-to-image distance in metres; `Infinity` for infinity
  * @param L - runtime lens
- * @param fromZoomT - zoom control being left
- * @param toZoomT - zoom control being entered
- * @returns focus control at the destination zoom; 0 for fixed focus
+ * @param zoomT - normalized zoom control
+ * @returns focus control, held at the end the distance lies beyond; 0 for fixed focus
  */
-export function remapFocusAcrossZoom(focusT: number, L: RuntimeLens, fromZoomT: number, toZoomT: number): number {
-  if (!L.focusRange) return remapFocusDistance(focusT, closeFocusAtZoom(fromZoomT, L), closeFocusAtZoom(toZoomT, L));
-  if (L.focusRange.kind === "fixed") return 0;
-  const far = farFocusAtZoom(toZoomT, L)!;
-  const close = closeFocusAtZoom(toZoomT, L);
-  if (!(far > close)) return 0;
-  const fromFar = farFocusAtZoom(fromZoomT, L)!;
-  const fromClose = closeFocusAtZoom(fromZoomT, L);
-  if (far === fromFar && close === fromClose) return clampStationControl(focusT);
-  const distance = finiteRangeDistance(focusT, fromFar, fromClose);
-  if (distance === null || distance >= far) return 0;
-  if (distance <= close) return 1;
+export function focusAtDistance(distanceM: number, L: RuntimeLens, zoomT = 0): number {
+  const close = closeFocusAtZoom(zoomT, L);
+  if (!L.focusRange) return close > 0 ? Math.min(1, close / distanceM) : 0;
+  const far = farFocusAtZoom(zoomT, L)!;
+  if (!(far > close) || distanceM >= far) return 0;
+  if (distanceM <= close) return 1;
   // Solve for reciprocal travel without subtracting nearly equal reciprocals.
-  return ((far - distance) / (far - close)) * (close / distance);
+  return ((far - distanceM) / (far - close)) * (close / distanceM);
 }
 
 export { closeFocusAtZoom, farFocusAtZoom } from "./stationTables.js";

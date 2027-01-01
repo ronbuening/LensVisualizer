@@ -53,11 +53,12 @@ describe("computeOpticalSummary", () => {
     expect(summary.workingFNumber).toEqual({ status: "traced", value: expect.closeTo(21.663, 3), indexLine: "d" });
   });
 
-  it("reports the slider distance between finite focus endpoints", () => {
+  it("reports the distance the state focuses at between finite focus endpoints", () => {
     const L = build(finiteFocusLensFile());
     const summary = computeOpticalSummary(analysisRequestForLens(L, 0.5, 0));
 
-    expect(formatDist(0.5, L)).toBe("40 cm");
+    // The slider convention would read 40 cm here; the interpolated gap focuses nearer.
+    expect(formatDist(0.5, L)).toBe("39 cm");
     expect(summary.focusDistanceM).toBe(focusLabelDistanceM(0.5, L));
   });
 

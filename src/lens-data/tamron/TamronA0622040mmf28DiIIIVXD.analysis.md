@@ -298,16 +298,16 @@ between the printed stations are interpolated, so the near state there is not fo
 | Zoom control (focal length) | Focus control (label) | Current-gap EFL (mm) | Focus on the physical image plane |
 |---|---|---:|---|
 | 0.25 (24.063 mm) | 0 (infinity) | 24.063 | Gaussian focus 0.070 mm beyond the plane |
-| 0.25 | 0.5 (600 mm) | 23.476 | Object-to-image distance 446 mm |
-| 0.25 | 1 (300 mm) | 22.902 | Object-to-image distance 266 mm |
+| 0.25 | 0.5 (440 mm) | 23.476 | Object-to-image distance 446 mm |
+| 0.25 | 1 (266 mm) | 22.902 | Object-to-image distance 266 mm |
 | 0.75 (32.922 mm) | 0 (infinity) | 32.922 | Gaussian focus 0.028 mm beyond the plane |
-| 0.75 | 0.5 (600 mm) | 31.692 | Object-to-image distance 448 mm |
-| 0.75 | 1 (300 mm) | 30.508 | Object-to-image distance 271 mm |
+| 0.75 | 0.5 (447 mm) | 31.692 | Object-to-image distance 448 mm |
+| 0.75 | 1 (271 mm) | 30.508 | Object-to-image distance 271 mm |
 
 Each of the 101 zoom positions stores its own focal length, so the infinity focal-length readout agrees
-with the current-gap EFL to within about 0.002 mm. The focus labels are inverse-distance slider labels,
-not certified conjugates: at the slider midpoint the stored gaps focus nearer than the 600 mm label, and
-at the intermediate near ends they focus nearer than 300 mm.
+with the current-gap EFL to within about 0.002 mm. The focus labels report where the stored gaps focus,
+apart from the infinity state's residual, which they remove. They are not certified conjugates: at the
+intermediate near ends the gaps focus nearer than the printed 300 mm.
 
 ## Aspherical Surfaces
 

@@ -77,7 +77,8 @@ export default function useStickySliders(
           return;
         }
       }
-      const v = cp != null ? snapToCommon(rawT, cp) : rawT;
+      // Two close ends a hair apart put the common point just short of 1, where a snap would hide the real end.
+      const v = stickyActive ? snapToCommon(rawT, cp) : rawT;
       prevFocusT.current = v;
       dispatch({ type: SET_SHARED_FOCUS_T, value: v });
     },

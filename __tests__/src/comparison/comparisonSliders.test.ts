@@ -10,20 +10,33 @@ import {
   sharedFNumber,
   snapToCommon,
 } from "../../../src/comparison/comparisonSliders.js";
+import { focusLabelDistanceM, formatDist, formatDistanceM } from "../../../src/optics/first-order/format.js";
 import { focusDistanceAt } from "../../../src/optics/state/focusDistance.js";
 import type { RuntimeLens } from "../../../src/types/optics.js";
 
 import {
   build,
+  buildImageGapFocusLens,
   buildVariableStopGapLens,
   buildSimplePositiveElementLens,
   zoomSmallestApertureFile,
 } from "../optics/testLensFixtures.js";
 
-/* ── Mock lens objects (only the fields these functions use) ── */
-const focusData = constructionFixtureData(buildVariableStopGapLens([1, 2]));
-const lensA = build({ ...focusData, closeFocusM: 0.45, nominalFno: 1, maxFstop: 16 });
-const lensB = build({ ...focusData, closeFocusM: 0.9, nominalFno: 1.93, maxFstop: 16 });
+/* ── Small lenses whose image gap focuses them; B's shorter travel stops it farther out ── */
+const lensA = build({
+  ...constructionFixtureData(buildImageGapFocusLens([47.54, 60])),
+  closeFocusM: 0.3,
+  nominalFno: 1,
+  maxFstop: 16,
+});
+const lensB = build({
+  ...constructionFixtureData(buildImageGapFocusLens([47.54, 51])),
+  closeFocusM: 0.75,
+  nominalFno: 1.93,
+  maxFstop: 16,
+});
+const closeA = focusLabelDistanceM(1, lensA)!;
+const closeB = focusLabelDistanceM(1, lensB)!;
 
 describe("computeFocusPair", () => {
   const finite: RuntimeLens = { ...lensA, closeFocusM: 0.3, focusRange: { kind: "finite", farFocusM: 0.6 } };
@@ -85,35 +98,47 @@ describe("computeFocusPair", () => {
       expect(none).toEqual({ focusA: 0, focusB: 0, commonPoint: 0, minCloseFocus: 0, maxCloseFocus: 0 });
       const mixed = computeFocusPair(shared, fixed, lensB);
       expect(mixed.focusA).toBe(0);
-      expect(mixed.focusB).toBe(shared);
-      expect(mixed.minCloseFocus).toBe(0.9);
+      expect(formatDist(mixed.focusB, lensB)).toBe(formatSharedFocusDist(shared, mixed.minCloseFocus));
+      expect(mixed.minCloseFocus).toBe(closeB);
       expect(mixed.commonPoint).toBe(1);
-      expect(computeFocusPair(shared, lensB, fixed).focusA).toBe(shared);
+      expect(computeFocusPair(shared, lensB, fixed).focusA).toBe(mixed.focusB);
     }
   });
+
   it("returns 0 for both at infinity (sharedT=0)", () => {
     const r = computeFocusPair(0, lensA, lensB);
     expect(r.focusA).toBe(0);
     expect(r.focusB).toBe(0);
   });
 
-  it("computes correct common point", () => {
+  it("computes the common point from the distances the close ends really focus at", () => {
     const r = computeFocusPair(0, lensA, lensB);
-    expect(r.commonPoint).toBeCloseTo(0.5, 5);
-    expect(r.minCloseFocus).toBe(0.45);
-    expect(r.maxCloseFocus).toBe(0.9);
+    expect(r.commonPoint).toBeCloseTo(closeA / closeB, 12);
+    expect(r.minCloseFocus).toBe(closeA);
+    expect(r.maxCloseFocus).toBe(closeB);
   });
 
-  it("at common point, less-capable lens is at t=1", () => {
-    const r = computeFocusPair(0.5, lensA, lensB);
-    expect(r.focusB).toBeCloseTo(1.0, 5);
-    expect(r.focusA).toBeCloseTo(0.5, 5);
+  it("focuses both panes on the shared distance, not at the shared slider fraction", () => {
+    for (const shared of [0.05, 0.2, 0.35]) {
+      const r = computeFocusPair(shared, lensA, lensB);
+      const requested = closeA / shared;
+      expect(focusLabelDistanceM(r.focusA, lensA)! / requested).toBeCloseTo(1, 9);
+      expect(focusLabelDistanceM(r.focusB, lensB)! / requested).toBeCloseTo(1, 9);
+      expect(formatDistanceM(requested)).toBe(formatSharedFocusDist(shared, r.minCloseFocus));
+      // Labels run nearer than closeFocus / focusT between the rows, so the control sits short of the fraction.
+      expect(r.focusA).toBeLessThan(shared);
+    }
   });
 
-  it("past common point, less-capable lens is clamped at 1", () => {
-    const r = computeFocusPair(0.75, lensA, lensB);
-    expect(r.focusB).toBe(1.0);
-    expect(r.focusA).toBeCloseTo(0.75, 5);
+  it("at and past the common point the less-capable lens is at t=1", () => {
+    const { commonPoint } = computeFocusPair(0, lensA, lensB);
+    for (const shared of [commonPoint, 0.75]) {
+      const r = computeFocusPair(shared, lensA, lensB);
+      expect(r.focusB).toBe(1);
+      expect(focusLabelDistanceM(r.focusA, lensA)).toBeCloseTo(closeA / shared, 9);
+      const swapped = computeFocusPair(shared, lensB, lensA);
+      expect([swapped.focusA, swapped.focusB]).toEqual([r.focusB, r.focusA]);
+    }
   });
 
   it("at sharedT=1, closer-focusing lens is at t=1", () => {
@@ -123,17 +148,9 @@ describe("computeFocusPair", () => {
   });
 
   it("identical lenses: commonPoint=1, both track equally", () => {
-    const same = build({ ...focusData, closeFocusM: 0.45, nominalFno: 1.2, maxFstop: 16 });
-    const r = computeFocusPair(0.6, same, same);
+    const r = computeFocusPair(0.6, lensA, lensA);
     expect(r.commonPoint).toBeCloseTo(1.0, 5);
-    expect(r.focusA).toBeCloseTo(0.6, 5);
-    expect(r.focusB).toBeCloseTo(0.6, 5);
-  });
-
-  it("works when B focuses closer than A", () => {
-    const r = computeFocusPair(0.5, lensB, lensA);
-    expect(r.focusA).toBeCloseTo(1.0, 5);
-    expect(r.focusB).toBeCloseTo(0.5, 5);
+    expect(r.focusA).toBe(r.focusB);
   });
 });
 
@@ -177,7 +194,7 @@ describe("computeAperturePair", () => {
   });
 
   it("identical lenses: commonPoint=0, both track equally", () => {
-    const same = build({ ...focusData, closeFocusM: 0.45, nominalFno: 1.2, maxFstop: 16 });
+    const same = build({ ...constructionFixtureData(lensA), closeFocusM: 0.45, nominalFno: 1.2, maxFstop: 16 });
     const r = computeAperturePair(0.5, same, same);
     expect(r.commonPoint).toBe(0);
     expect(r.stopdownA).toBeCloseTo(r.stopdownB, 5);
@@ -417,24 +434,42 @@ describe("computeMovementPair", () => {
 });
 
 describe("zoom-dependent focus distance", () => {
+  /** Each station's image gap stops the close end at its own distance, nearest at wide. */
+  const { surfaces, elements } = constructionFixtureData(buildImageGapFocusLens([47.54, 60]));
+  const zoomData = constructionFixtureData(
+    buildVariableStopGapLens([
+      [1, 1],
+      [1, 1],
+      [1, 1],
+    ]),
+  );
+  const zoom = build({
+    ...zoomData,
+    surfaces,
+    elements,
+    var: {
+      "2": [
+        [47.54, 60],
+        [47.54, 55],
+        [47.54, 51],
+      ],
+    },
+    closeFocusM: 0.3,
+    zoomCloseFocusM: [0.3, 0.4, 0.75],
+  });
+
   it("preserves distance across zoom, including a change in the closest modeled lens", () => {
-    const zoom = build({
-      ...constructionFixtureData(
-        buildVariableStopGapLens([
-          [1, 2],
-          [2, 3],
-          [3, 4],
-        ]),
-      ),
-      closeFocusM: 0.3,
-      zoomCloseFocusM: [0.3, 0.45, 0.6],
-    });
-    const prime = build({ ...focusData, closeFocusM: 0.4 });
+    // The prime stops at 55 mm of image gap, between the zoom's wide and tele close ends.
+    const prime = build({ ...constructionFixtureData(buildImageGapFocusLens([47.54, 55])), closeFocusM: 0.4 });
+    const wide = computeFocusPair(0.3, zoom, prime, 0, 0);
     const focus = comparisonFocusAfterZoom(0.3, 0, 1, zoom, prime);
-    expect(focus).toBeCloseTo(0.4, 12);
-    const pair = computeFocusPair(focus, zoom, prime, 1, 0);
-    expect(0.6 / pair.focusA).toBeCloseTo(1, 12);
-    expect(0.4 / pair.focusB).toBeCloseTo(1, 12);
+    const tele = computeFocusPair(focus, zoom, prime, 1, 0);
+    expect(wide.minCloseFocus).toBe(focusLabelDistanceM(1, zoom, 0));
+    expect(tele.minCloseFocus).toBe(focusLabelDistanceM(1, prime));
+    const requested = wide.minCloseFocus / 0.3;
+    expect(tele.minCloseFocus / focus).toBeCloseTo(requested, 9);
+    expect(focusLabelDistanceM(tele.focusA, zoom, 1)).toBeCloseTo(requested, 9);
+    expect(focusLabelDistanceM(tele.focusB, prime)).toBeCloseTo(requested, 9);
     expect(comparisonFocusAfterZoom(focus, 1, 0, zoom, prime)).toBeCloseTo(0.3, 12);
     expect(comparisonFocusAfterZoom(1, 0, 1, zoom, prime)).toBe(1);
     expect(comparisonFocusAfterZoom(0, 0, 1, zoom, prime)).toBe(0);
@@ -442,24 +477,22 @@ describe("zoom-dependent focus distance", () => {
     expect(comparisonFocusAfterZoom(0.5, 0, 1, zoom, fixed)).toBe(1);
     expect(comparisonFocusAfterZoom(0.5, 0, 1, fixed, fixed)).toBe(0);
   });
-  it("uses the current zoom endpoint for the distance convention and comparison clamping", () => {
-    const zoom = build({
-      ...constructionFixtureData(
-        buildVariableStopGapLens([
-          [1, 2],
-          [2, 3],
-          [3, 4],
-        ]),
-      ),
-      zoomCloseFocusM: [0.5, 1, 2],
-    });
-    const prime = { ...lensB, closeFocusM: 1 } as RuntimeLens;
-    // Remapping and clamping use the slider convention; labels report the modeled distance instead.
-    expect(focusDistanceAt(1, zoom, 0)).toBe(0.5);
-    expect(focusDistanceAt(1, zoom, 0.5)).toBe(1);
-    expect(focusDistanceAt(1, zoom, 1)).toBe(2);
-    const pair = computeFocusPair(0.5, zoom, prime, 1, 0);
+
+  it("holds the close end across a zoom whose authored close distance stays put, though its rows differ", () => {
+    const constant = build({ ...constructionFixtureData(zoom), zoomCloseFocusM: undefined });
+    const prime = buildSimplePositiveElementLens();
+    expect(comparisonFocusAfterZoom(1, 1, 0, constant, prime)).toBe(1);
+    // Where the authored distance does get nearer, the requested distance stays instead.
+    expect(comparisonFocusAfterZoom(1, 1, 0, zoom, prime)).toBeLessThan(0.6);
+  });
+
+  it("clamps each pane at the current zoom's close end", () => {
+    expect(focusDistanceAt(1, zoom, 0)).toBe(0.3);
+    expect(focusDistanceAt(1, zoom, 0.5)).toBe(0.4);
+    expect(focusDistanceAt(1, zoom, 1)).toBe(0.75);
+    const pair = computeFocusPair(0.8, zoom, lensA, 1, 0);
     expect(pair.focusA).toBe(1);
-    expect(pair.focusB).toBe(0.5);
+    expect(pair.focusB).toBeLessThan(1);
+    expect(computeFocusPair(0.8, zoom, lensA, 0, 0).focusA).toBeLessThan(1);
   });
 });

@@ -28,8 +28,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * G1 is fixed. G2A and G2B with the stop move independently toward the object. Only infinity
  * and the near state are printed. The 63 positions between them are inferred, with both groups
  * driven by one assumed focus parameter, and are not a factory cam. The printed infinity state
- * sits just off its paraxial focus, so the distance law has a pole at focus 0.000474 (label
- * 522.46 m) and distance labels near infinity are unreliable.
+ * sits just off its paraxial focus, so the distance law has a pole at focus 0.000474 and
+ * distance labels near infinity are unreliable.
  * The near state is 247.5954 mm object to image: d0 115 mm plus track 132.5954 mm.
  * Printed image planes are kept, with paraxial residuals of +1.172 and +1.329 um; best-focus
  * MTF is a diagnostic only. Simulated MTF stays weak at the near-state edge: about 0.071

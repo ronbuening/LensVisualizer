@@ -20,7 +20,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * FOCUS: the patent states whole-system focusing (PDF page 9 / column 5), but publishes
  * only infinity spacings. BF 39.00 -> 46.17 mm is the existing approximate unit-focus
  * reconstruction using the correlated product's 0.30 m endpoint, not a source table.
- * Linear intermediate extension is not focus preserving at every displayed distance;
+ * Linear intermediate extension does not follow a reciprocal distance scale;
  * near-focus wide-open iris-rim rays are vignetted at retained source caps.
  *
  * GLASS: six numeric pairs retain the explicit source d-line reference (PDF page 12,

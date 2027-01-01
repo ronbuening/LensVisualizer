@@ -69,6 +69,11 @@ When either lens cannot reach the request, the slider labels it "Requested" and 
 the optional effective-aperture row adds only the close-focus correction. The common-point marker and sticky flash
 follow the current zoom limits, with no common-point marker when the aperture ranges do not overlap.
 
+The shared focus slider requests an object distance, and each traveling pane takes the focus position whose own label
+reads it (`focusAtLabelDistance`), so both lenses focus on the same object and the pane readouts match the shared one.
+The slider ends where the closer-focusing lens's close-end label does. On a lens that focuses past 1:1 the request
+stays on the far side of the turn, and the slider's end goes to the close end.
+
 Focus ranges include only lenses with modeled focus travel. An infinity-only pane stays at infinity and displays
 "Not modeled". When either lens is finite-only, the shared control requests a reciprocal distance across the
 traveling panes' combined range. Each traveling pane clamps the request to its current focus range. A fixed-focus
@@ -78,8 +83,9 @@ when neither pane has modeled travel.
 Sticky common-point detents apply only to pointer drags. Keyboard adjustments and aperture presets select their
 requested value directly and release an existing detent.
 
-Interactive zoom changes rescale normalized focus to preserve the current object distance, clamping to the new
-focus range. Single-lens controls use the same distance conversion. Zoom actions carry the adjusted focus
+Interactive zoom changes rescale normalized focus to preserve the current labelled distance, clamping to the new
+focus range. Single-lens controls do the same through `remapFocusAcrossZoom`. A slider at its close end stays there
+unless a lens's authored close distance gets nearer. Zoom actions carry the adjusted focus
 atomically; URL hydration omits this adjustment so saved focus and zoom restore together without reinterpretation.
 
 ## Scale Modes

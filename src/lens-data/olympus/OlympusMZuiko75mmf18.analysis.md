@@ -130,7 +130,7 @@ Focus status is PUBLISHED. The source gives infinity and |β| = 0.10 mechanical 
 
 At the unchanged near spacings and image plane, the rounded prescription gives EFL 70.467437 mm and magnification −0.10002215. The calculated object lies 760.086022 mm before the first vertex, or 846.926822 mm from object to image. The application endpoint uses 0.846926822 m. This calculated patent conjugate is distinct from the production specification of 0.84 m.
 
-Intermediate positions interpolate the two gaps. No published intermediate distance law exists. The application's closeFocusM/focusT labels remain approximate; independent physical probes use the Gaussian conjugate of each tested interpolated prescription. Olympus describes its product's single-element internal MSC mechanism as shaft-and-screw driven. That supports the architecture, not the exact patent dimensions.
+Intermediate positions interpolate the two gaps. No published intermediate distance law exists. The distance label reports the Gaussian conjugate of each interpolated position, apart from the infinity row's small residual, which it removes; independent physical probes use the same conjugates. Olympus describes its product's single-element internal MSC mechanism as shaft-and-screw driven. That supports the architecture, not the exact patent dimensions.
 
 ## Chromatic and Aberration Strategy
 

@@ -189,7 +189,7 @@ Canon reports a 0.25 m minimum distance at 18–50 mm, increasing to 0.45 m at 1
 
 Spacings are interpolated linearly between keyframes; this is not a measured motor or cam law. At every finite keyframe (2 m and closer at wide, 3.6 m and closer at tele) the calculated object distance equals the label.
 
-Far-distance labels at the printed rows read long. Their rounded infinity spacings leave back-focus residuals of 0.013, 0.035 and 0.052 mm at wide, middle and tele, so the infinity setting already focuses at about 27 m, 68 m and 410 m. The 32 m setting focuses at about 14.9 m at wide and 21.7 m at the middle row. The calculated stations have no residual. The printed rows are kept rather than moving the source image plane; the labels remain estimates.
+Far-distance labels at the printed rows read long. Their rounded infinity spacings leave back-focus residuals of 0.013, 0.035 and 0.052 mm at wide, middle and tele, so the infinity setting already focuses at about 27 m, 68 m and 410 m. The label removes that residual at infinity and fades it out by the first finite keyframe, so the setting labelled 31 m focuses at about 14.9 m at wide and 21.6 m at the middle row. The calculated stations have no residual. The printed rows are kept rather than moving the source image plane; the labels remain estimates.
 
 ## Aspherical Surfaces
 

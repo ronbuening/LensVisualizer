@@ -170,7 +170,7 @@ Each equivalent matches the printed nd to six decimals and νd within 0.05. E2 a
 
 ¶0082 prefers moving the negative unit L2 toward the object for near focus. The model changes D5 and D13 by equal and opposite amounts, leaving the other spacings and the image plane unchanged at each zoom position. All finite focus settings are **derived**: the patent prints no close-focus spacings for this example.
 
-Canon's minimum focus distance is 0.45 m, measured from the image plane. At focus slider position q > 0 the model targets an object-to-image distance of 450/q mm and solves paraxially for the L2 shift that images that object on the fixed image plane. Eleven focus keyframes at q = (i/10)³ are stored for each zoom position; between keyframes the slider's distance label and the distance the interpolated spacings focus on differ by up to about 5 %.
+Canon's minimum focus distance is 0.45 m, measured from the image plane. At focus slider position q > 0 the model targets an object-to-image distance of 450/q mm and solves paraxially for the L2 shift that images that object on the fixed image plane. Eleven focus keyframes at q = (i/10)³ are stored for each zoom position; between keyframes the interpolated spacings focus up to about 5 % away from 450/q mm, and the slider's distance label follows them.
 
 | Printed zoom | L2 travel at q = 1     | Calculated close magnification |
 | ------------ | ---------------------- | ------------------------------ |

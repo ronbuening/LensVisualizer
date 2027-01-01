@@ -14,7 +14,7 @@ import DiagramControls from "../../../../src/components/controls/DiagramControls
 import { buildFixtureLens as buildLens } from "../../optics/constructionFixtures.js";
 import themes from "../../../../src/utils/theme/themes.js";
 import type { LensData, RuntimeLens } from "../../../../src/types/optics.js";
-import { formatDist, formatFNumber } from "../../../../src/optics/optics.js";
+import { focusLabelDistanceM, formatDist, formatFNumber } from "../../../../src/optics/optics.js";
 import type { ParaxialWorkingFNumberResult } from "../../../../src/optics/optics.js";
 import { LENS_CATALOG } from "../../../../src/utils/catalog/lensCatalog.js";
 import { createTemplate, setDraftFocusKind } from "../../../../src/lensBuilder/draft.js";
@@ -152,17 +152,13 @@ describe("DiagramControls", () => {
     expect(callbacks.onSliderPointerUp).toHaveBeenCalledOnce();
   });
 
-  it.each([
-    [0.5, 2 / 3],
-    [1, 1],
-    [0, 0],
-  ])("preserves focus distance or clamps on zoom from focus %s", (focusT, expected) => {
+  it.each([0.5, 1, 0])("preserves the labelled focus distance or clamps on zoom from focus %s", (focusT) => {
     const L = build({
       ...constructionFixtureData(
         buildVariableStopGapLens([
           [1, 2],
-          [2, 3],
-          [3, 4],
+          [2, 4],
+          [3, 5],
         ]),
       ),
       closeFocusM: 0.3,
@@ -172,7 +168,11 @@ describe("DiagramControls", () => {
     fireEvent.change(screen.getByRole("slider", { name: "ZOOM" }), { target: { value: "1" } });
     expect(callbacks.onZoomChange).toHaveBeenCalledTimes(1);
     expect(callbacks.onZoomChange.mock.calls[0][0]).toBe(1);
-    expect(callbacks.onZoomChange.mock.calls[0][1]).toBeCloseTo(expected, 12);
+    const remapped = callbacks.onZoomChange.mock.calls[0][1];
+    if (focusT === 0.5) {
+      expect(remapped).toBeLessThan(0.5);
+      expect(focusLabelDistanceM(remapped, L, 1)).toBeCloseTo(focusLabelDistanceM(0.5, L, 0)!, 9);
+    } else expect(remapped).toBe(focusT);
   });
   it.each([1.03, 1.45, 1.85])("preserves patent aperture precision for f/%s", (nominalFno) => {
     const L = buildLens({ ...constructionFixtureData(LENS_CATALOG["sonnar-50f15"]), nominalFno });

@@ -73,7 +73,7 @@ The file retains the printed indices and Abbe values. All seven pairs fall on ca
 
 Neither the patent nor the FX-1 manual states the focusing mechanism. The model assumes unit focus: the whole lens moves forward and only the back focus changes, reaching the manual's 0.3 m minimum (object to image) at 5.88 mm extension and magnification −0.168. Forty-one keyframes spaced in inverse distance sample the Gaussian extension. This is a reconstruction, not a measured helicoid law.
 
-The 0.012 mm rounding in the printed back focus is carried through the range, so the 300 mm endpoint conjugates at 299.59 mm and the focus labels from 3 m to 0.3 m are off by at most 2.65%, largest near 3 m. The focus scale is therefore not calibrated. The patent gives no close-focus prescription, so finite-conjugate MTF is unavailable.
+The 0.012 mm rounding in the printed back focus is carried through the range, so the 300 mm endpoint conjugates at 299.59 mm and from 3 m to 0.3 m the keyframes focus up to 2.65% nearer than their intended distances, most near 3 m. The focus labels report the distances they reach. The patent gives no close-focus prescription, so finite-conjugate MTF is unavailable.
 
 ## Aperture, Stop and Clear Apertures
 

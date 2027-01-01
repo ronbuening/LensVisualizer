@@ -123,13 +123,14 @@ existing approximate reconstruction using the correlated product's 0.30 m focus 
 | State                       | Final image gap | Source status                     |
 | --------------------------- | --------------: | --------------------------------- |
 | Infinity                    |        39.00 mm | Printed Numerical Example 2 value |
-| Focus 0.5, displayed 0.60 m |       42.585 mm | Linear interpolation, approximate |
-| Focus 1, displayed 0.30 m   |        46.17 mm | Existing rounded reconstruction   |
+| Focus 0.5, labelled 0.51 m  |       42.585 mm | Linear interpolation, approximate |
+| Focus 1, labelled 0.30 m    |        46.17 mm | Existing rounded reconstruction   |
 
 All internal R/d values remain fixed. The 7.17 mm extension gives computed close magnification magnitude 0.184286×,
 while the retained physical image-plane convention gives a close finite-conjugate residual of −0.004093 mm.
-At focus 0.55 / displayed 0.545455 m, the sampled finite-conjugate residual reaches −0.657020 mm. Linear extension
-therefore illustrates whole-system travel and does not preserve focus at every displayed distance. No source cam or
+With the object at 0.30 m divided by the focus position, the sampled finite-conjugate residual reaches −0.657020 mm
+at focus 0.55 (0.545455 m). Linear extension therefore illustrates whole-system travel and does not follow that
+reciprocal scale; the distance label reads 0.470 m there, where the interpolated gap focuses. No source cam or
 production rear-group motion is inferred to eliminate this discrepancy.
 
 ## Aspherical Surfaces
@@ -208,7 +209,7 @@ correlation remain separate conclusions. Full repository gates are coordinated i
 
 ## Runtime Launch Qualification - 2026-10-30
 
-This is a runtime-only supplement to the dated source/shape/glass review above. No original PDF was reinspected for this supplement; source review dates, prescription values, controls and review counts remain unchanged. Earlier pupil/chief grids labeled near or close sampled **collimated rays through focus-adjusted geometry**. Those labels identify the control geometry, not finite-object illumination. Independently computed finite paraxial residuals and exact-working-f-number probes remain separate; the latter use the runtime distance-label object plane.
+This is a runtime-only supplement to the dated source/shape/glass review above. No original PDF was reinspected for this supplement; source review dates, prescription values, controls and review counts remain unchanged. Earlier pupil/chief grids labeled near or close sampled **collimated rays through focus-adjusted geometry**. Those labels identify the control geometry, not finite-object illumination. Independently computed finite paraxial residuals and exact-working-f-number probes remain separate; the latter place the object at the close-focus distance divided by the focus position.
 
 The explicit finite-object supplement samples 20 positive focus positions. The complete current ABCD matrix, including any rear plates, supplies the real Gaussian object plane. A paraxial entrance-stop seed and inverse chief solve target actual image heights 0, 10.8250 and 21.6500 mm; paraxial object-height scaling alone is not accepted as the actual image-edge solve. Geometric roots are solved before current-aperture classification. The 21.6500 mm edge is the viewer format corner, which may exceed the selected source's image height; these probes do not establish production illumination or source support for an inferred continuous cam.
 
@@ -218,6 +219,6 @@ Selected current close geometries, with Gaussian conjugates and their exact aime
 
 | Zoom control | Aberration control | Gaussian object-to-image (m) | Distance label (m) | Axis / half / edge passing of 193 | Chief result          |
 | -----------: | -----------------: | ---------------------------: | -----------------: | --------------------------------- | --------------------- |
-|            0 |                  0 |                  0.299879405 |           0.300000 | 169 / 160 / 121                   | clear / clear / clear |
+|            0 |                  0 |                  0.299879405 |           0.299879 | 169 / 160 / 121                   | clear / clear / clear |
 
-The largest sampled relative difference between a positive Gaussian object-to-image conjugate and its distance label is 31.056566% at zoom 0, focus 0.05, aberration control 0: Gaussian 4.136606023 m versus label 6.000000000 m. This is a first-order conjugate/control distinction, not a new production-distance measurement. Nominal infinity controls remain in their separate collimated checks; their small rounding residual is not converted into a finite-source claim.
+The distance label solves the same gaps as the positive Gaussian object-to-image conjugate and differs only by the infinity row's small residual, which the label removes. The largest sampled relative difference is 4.14% at focus 0.05: Gaussian 4.136606 m versus label 4.315276 m. These are first-order model distances, not a new production-distance measurement. Nominal infinity controls remain in their separate collimated checks; their small rounding residual is not converted into a finite-source claim.

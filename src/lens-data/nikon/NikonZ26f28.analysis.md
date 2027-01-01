@@ -64,7 +64,7 @@ All published polynomial terms are retained. Surface 10 includes A16=−9.66×10
 
 Paragraph 201 specifies translation of the entire optical system toward the object when focusing closer. Table 1 gives BFD 10.760 mm at infinity and 15.873 mm at the near station. Every lens and the stop therefore moves objectward by 5.113 mm relative to the fixed image plane. The four section annotations share this same movement; they are not independent focus groups.
 
-An independent paraxial calculation reproduces f=26.77994 mm and infers a near object-to-image distance of 0.199991 m from the source BFD. The control displays 20 cm. Intermediate gap interpolation and inverse-distance labels remain estimates between the published endpoints.
+An independent paraxial calculation reproduces f=26.77994 mm and infers a near object-to-image distance of 0.199991 m from the source BFD. The control displays 20 cm. Intermediate gaps are interpolated between the published endpoints; their distance labels report where those gaps focus and remain estimates.
 
 ## Aperture and Image Formation
 

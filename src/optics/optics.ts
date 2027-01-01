@@ -6,6 +6,7 @@ export {
 } from "./first-order/fNumber.js";
 export type { ParaxialWorkingFNumberResult, ParaxialWorkingFNumberUnavailableReason } from "./first-order/fNumber.js";
 export { eflAtFocus } from "./first-order/focusBreathing.js";
+export { focusAtLabelDistance, focusLabelEnds, remapFocusAcrossZoom } from "./first-order/focusRemap.js";
 export {
   focusLabelDistanceM,
   formatDist,
@@ -38,7 +39,6 @@ export {
   isFiniteOnlyFocus,
   isFixedFocus,
   isInfinityFocus,
-  remapFocusAcrossZoom,
   remapFocusDistance,
 } from "./state/focusDistance.js";
 export { doLayout, stateSurfaces, thick } from "./state/layout.js";

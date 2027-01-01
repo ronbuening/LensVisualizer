@@ -1,0 +1,1 @@
+Fixed focus distances reading too far between patent positions and drifting as you zoom
