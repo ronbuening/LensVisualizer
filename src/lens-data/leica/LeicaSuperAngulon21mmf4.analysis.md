@@ -88,7 +88,7 @@ Unknown clear apertures, inferred stop dimensions, two unresolved glasses and ab
 ## Sources
 
 1. [DE 1,107,416 B](https://patents.google.com/patent/DE1107416B/), published 25 May 1961: description and repeated claim 2 table, Fig. 1 section and Fig. 2 aberration curves.
-2. [Ernst Leitz, Leica lenses, publication 111-34b/Engl. I](https://www.pacificrimcamera.com/rl/01191/01191.pdf), PDF p. 2: 92° angle, nine elements, f/4–22 and M/screw versions.
+2. [Ernst Leitz, Leica lenses, publication 11-34b/Engl.](https://www.pacificrimcamera.com/rl/01191/01191.pdf), PDF p. 2: 92° angle, nine elements, f/4–22 and M/screw versions.
 3. [Ken Rockwell, Leica 21mm f/4 Super-Angulon](https://www.kenrockwell.com/leica/21mm-f4.htm), history, optical section, 0.4 m minimum focus, nine straight diaphragm blades and f/22 minimum aperture.
 4. [AllPhotoLenses product photograph and optical section](http://allphotolenses.com/public/files/optical/86649b22361edca67e5766be172191bd.jpg): nine-element, four-component arrangement.
 5. [Summichronica, 21mm screw-mount lenses](https://www.summichronica.com/screw-mount-lenses-21mm): Photokina 1958 introduction, SUOON code and mount history.
