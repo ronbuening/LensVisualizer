@@ -163,6 +163,11 @@ const LENS_DATA = {
     // (moved from surfaces[7].sd) radius derived from the design f-number
     { label: "STO", R: "flat" },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This fixed lens forms its image on film. The prescription has no sensor stack.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 0.65,

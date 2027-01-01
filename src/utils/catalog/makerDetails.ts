@@ -37,6 +37,7 @@
  *   2026-11-17  Added Bausch & Lomb maker entry.
  *   2026-11-18  Added Busch, Dallmeyer, Goerz, Ross, and Steinheil maker entries for the historical
  *               literature reconstructions and patent lenses.
+ *   2026-12-22  Added the Polaroid maker entry.
  *   2026-04-26  Detail and accuracy pass on Leica (designer attributions,
  *               Solms→Leitz-Park facility history), Fujifilm (X100, GFX,
  *               2006 holding-company rebrand), Canon (Kwanon-vs-Hansa Canon,
@@ -45,6 +46,7 @@
  *               and Ricoh (GR Digital and GXR eras).
  *   2026-11-17  Added the Projection Optics maker entry and Karl Martin's Omnar to the Busch entry.
  *   2026-12-22  Added the Petri maker entry.
+ *   2026-12-23  Added the Kiron maker entry.
  */
 
 export interface MakerDetails {
@@ -176,6 +178,20 @@ export const MAKER_DETAILS: Record<string, MakerDetails> = {
     notableDesigns:
       "Apochromat 50mm f/2, Apochromat 100mm f/2, Apochromat 150mm f/2.5, Tegea 5.7mm f/1.8, Tegea 9.8mm f/1.8, Super-Tegea 1.9mm f/1.9, Fulgior 50mm f/1.3",
   },
+  // Company, founding, Nerima headquarters, US subsidiary, trademark, Vivitar work and 1989 merger:
+  // https://en.wikipedia.org/wiki/Kiron_Corporation
+  // Vivitar serial numbers beginning with 22: https://www.cameraquest.com/VivLensManuf.htm
+  // 105mm macro specifications: Kiron's instruction manual,
+  // https://allphotolenses.com/public/files/pdfs/aca0d147718b70e44a68009ddcc0711a.pdf
+  kiron: {
+    founded: 1959,
+    headquarters: "Nerima, Tokyo, Japan (Kino Precision Industries, the parent company)",
+    summary:
+      "Lens brand of the Japanese manufacturer Kino Precision Industries, which made Vivitar lenses before selling its own manual-focus SLR lenses, among them the 105mm f/2.8 1:1 macro, in the 1980s.",
+    history:
+      "Kiron was the own brand of Kino Precision Industries, Ltd. (キノ精密工業), founded in 1959 by Tatsuo Kataoka to make lenses for 8 mm movie cameras. From the early 1970s the company made lenses under contract for the American distributor Vivitar, including the Series 1 70-210mm f/3.5; collectors attribute Vivitar lenses with serial numbers beginning with 22 to it.\n\nThe Kiron name was first used in September 1979, and Kiron Corporation, a subsidiary in Carson, California, was set up in 1980 to sell the lenses in the United States. They were made in Japan and offered in the mounts of the main 35 mm manual-focus SLR systems. The line included a 28mm f/2, a 105mm f/2.8 macro that focuses to life size without an extension tube, and several zooms. The macro was also sold under the Vivitar name.\n\nDemand for manual-focus lenses shrank after autofocus SLRs arrived in 1985, and Kiron Corporation had closed by 1988. In 1989 Kino Precision merged with Melles Griot Japan to form Kino-Melles Griot.",
+    notableDesigns: "28mm f/2, 105mm f/2.8 Macro 1:1, 28-85mm f/2.8-3.8 varifocal, 28-210mm varifocal zoom",
+  },
   // Founding, wartime work, postwar products and later company history: https://de.wikipedia.org/wiki/ISCO_G%C3%B6ttingen
   // 30 March 1936 founding and Tronnier: https://cinelenswiki.com/mfg:isco
   // https://www.filmkorn.org/super8data/database/manufacturers_list/i_/isco.htm (gives 1939)
@@ -286,6 +302,22 @@ export const MAKER_DETAILS: Record<string, MakerDetails> = {
       "Kodak grew from George Eastman's dry-plate business in Rochester. Eastman and Henry Strong formed the Eastman Dry Plate Company in 1881, the Kodak camera appeared in 1888 with the promise that the user only had to press the button, and Eastman Kodak Company was incorporated in 1892. Kodak's business model joined cameras, film, processing, printing, and distribution into a complete consumer system, making snapshot photography affordable and familiar at a global scale.\n\nKodak's cameras covered nearly every consumer category: the Brownie box cameras, folding roll-film cameras, Retina and Retinette 35 mm cameras from Kodak AG in Germany, Instamatic cartridge cameras, professional aerial and motion-picture equipment, and later compact digital cameras. Kodak lenses appeared under names including Kodak Anastigmat, Ektar, Anaston, Anastar, and Ektanon; some were Kodak-designed and Kodak-made, while many camera lines used optics from partners such as Schneider Kreuznach, Rodenstock, and other specialist manufacturers.\n\nThe Ektar name became Kodak's prestige photographic-lens label, covering high-quality taking lenses for Ektra, Medalist, large-format, aerial, and process applications. Kodak's motion-picture film business also shaped cinema optics indirectly by setting capture and projection standards. The company filed for Chapter 11 bankruptcy protection in 2012, emerged smaller, and now operates mainly in printing, advanced materials, chemicals, motion-picture film, and licensed consumer products, but its camera and lens history remains foundational to twentieth-century photography.",
     notableDesigns:
       "Kodak Brownie, Kodak Retina, Kodak Ektra, Kodak Medalist, Ektar lenses, Kodak Anastigmat, Aero-Ektar, Cine Ektar, Instamatic",
+  },
+  // Company history: https://en.wikipedia.org/wiki/Polaroid_Corporation
+  // 1937 reincorporation: https://library.harvard.edu/collections/polaroid-corporation-collection
+  // 1947 demonstration and 1948 Model 95 sale:
+  // https://www.library.hbs.edu/special-collections-and-archives/exhibits/polaroid-from-concept-to-product/a-polaroid-timeline-1932-1977
+  // SX-70 introduction: https://spectrum.ieee.org/polaroid-sx-70
+  // Plummer, Land and Baker: https://optica.org/history/biographies/bios/william_t_plummer
+  // SX-70 four-element taking lens: https://www.wtpoptics.com/BRdocB.html
+  polaroid: {
+    founded: 1937,
+    headquarters: "Cambridge, Massachusetts, United States (original company)",
+    summary:
+      "American company founded on Edwin Land's polarizing sheet that created instant photography, and whose 1972 SX-70 folding SLR carried a four-element taking lens.",
+    history:
+      "Polaroid Corporation was formed in Cambridge, Massachusetts, in 1937, when Land-Wheelwright Laboratories, the earlier company of Edwin H. Land and George W. Wheelwright III, was reincorporated. Land demonstrated instant photography in February 1947, and the first Land Camera, the Model 95, went on sale in Boston in November 1948.\n\nThe SX-70, introduced in 1972, was a folding single-lens reflex that ejected a self-developing integral print automatically. William T. Plummer, who joined Polaroid in 1969, worked on the camera with Land and the lens designer James G. Baker. Baker's US 3,695,750, assigned to Polaroid and granted in 1972, describes the four-element lens with a movable front element that is the source of the SX-70 entry in this catalog.\n\nKodak entered instant photography in 1976. Polaroid sued for patent infringement, and the court ordered Kodak to stop its instant business and awarded Polaroid $909.5 million.\n\nThe original corporation filed for bankruptcy in October 2001, and most of its business, including the name, was sold. A successor company filed again in December 2008. The brand later passed to the owners of the Impossible Project's instant-film business, which used the name Polaroid Originals before becoming simply Polaroid in March 2020.",
+    notableDesigns: "Land Camera Model 95, SX-70 folding SLR and its 116mm f/8 lens",
   },
   "meyer-optik-goerlitz": {
     founded: 1896,

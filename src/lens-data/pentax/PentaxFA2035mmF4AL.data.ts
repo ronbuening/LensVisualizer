@@ -425,6 +425,10 @@ const LENS_DATA = {
     "apertureModel": "from-nominal-fno",
     "step": 0.005
   },
+  "sensorStack": {
+    "source": "air",
+    "note": "The prescription lists no camera glass. The final air gap ends within 0.010 mm of paraxial focus across the modeled zoom stations.",
+  },
   "focus": {
     "closeFocusM": 0.3,
     "description": "The patent prints infinity spacings at wide and tele only; focusing is not modeled. The intermediate zoom positions are an inferred reconstruction, not the factory cam: the G2–stop spacing and the back focus follow linear laws between the printed stations and the G1–G2 spacing is solved for infinity focus at each position. The marketed minimum focus distance is 0.3 m."

@@ -435,6 +435,10 @@ const sigmaDgDnA35mmF14Data = {
     { label: "26", R: -42.0436, d: 0.9, sd: 13.9, medium: 15 },
     { label: "27", R: 76.9936, d: 20.9607, sd: 13.2 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 20.961 mm air gap after surface 27 ends within 0.001 mm of paraxial focus.",
+  },
 
   /* ── Focus configuration ── */
   focus: {

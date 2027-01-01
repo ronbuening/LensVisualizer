@@ -1,0 +1,1 @@
+Kept the MTF panel from jumping while a chart is recalculated

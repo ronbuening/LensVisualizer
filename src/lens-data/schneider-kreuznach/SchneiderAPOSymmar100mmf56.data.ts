@@ -176,6 +176,11 @@ const LENS_DATA = {
     { label: "9", R: -428.18, d: 5.2, sd: 11.0, medium: 6 }, // L5–L6 cemented junction
     { label: "10", R: -20.1, sd: 13.0 }, // L6 rear → image (BFD)
   ],
+  sensorStack: {
+    source: "none",
+    note: "The large-format prescription ends at the image plane without a digital back or cover glass.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: {

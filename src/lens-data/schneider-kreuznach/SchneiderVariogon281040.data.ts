@@ -266,6 +266,11 @@ const LENS_DATA = {
     stations: [{ focalLengthMm: 10, published: false, label: "Wide" }, { focalLengthMm: 20, published: true }, { focalLengthMm: 40, published: false, label: "Tele" }],
     apertureModel: "fixed-iris",
   },
+  sensorStack: {
+    source: "none",
+    note: "This historical prescription specifies no digital camera or sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 1.0,

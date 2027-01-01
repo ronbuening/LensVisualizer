@@ -446,6 +446,10 @@ const LENS_DATA = {
   "layout": {
     "yScFill": 0.7
   },
+  "sensorStack": {
+    "source": "air",
+    "note": "The 2 mm rear filter sits 45.2069 mm from the image in the lens itself. It stays in place. The remaining gap to the image is air.",
+  },
   "focus": {
     "closeFocusM": 1.5,
     "keyframes": [

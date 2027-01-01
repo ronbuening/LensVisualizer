@@ -172,6 +172,11 @@ const LENS_DATA = {
       asphere: { K: 0, A4: 1.656e-05, A6: 2.224e-08, A8: 8.509e-11, A10: 9.492e-13 },
     },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 1000000000000000.0,

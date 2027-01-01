@@ -262,6 +262,10 @@ const LENS_DATA = {
     ],
     step: 0.004,
   },
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The final air gap ends within 0.001 mm of paraxial focus across the modeled zoom stations.",
+  },
 
   focus: { closeFocusM: 0.2, description: "Inner focus by image-ward translation of the L21+L22 cemented doublet." },
 

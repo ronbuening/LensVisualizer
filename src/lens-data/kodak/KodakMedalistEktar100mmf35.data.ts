@@ -175,6 +175,11 @@ const LENS_DATA = {
       "sd": 15.5
     }
   ],
+  "sensorStack": {
+    "source": "none",
+    "note": "This fixed lens forms its image on film. The prescription has no sensor stack.",
+    "comparisonAir": true,
+  },
   "focus": {
     "closeFocusM": 1000000000000000.0,
     "description": "Infinity focus only; the patent tabulates no near-focus travel. The Medalist uses whole-lens unit focusing; its manual describes forward lens extension."

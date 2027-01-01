@@ -50,7 +50,9 @@ export const mtfNotes = {
     "Die MTF erfordert eine Bildebene senkrecht zur optischen Achse; Richtungskosinus für geneigte Ebenen sind nicht modelliert.",
   "mtfNotes.backwardPlane":
     "Die MTF erfordert eine nach vorn gerichtete Bildebene; das Modell der bildseitigen Richtungskosinus setzt eine in Achsenrichtung positive Normale voraus.",
-  "mtfNotes.movement": "Bei aktivem Tilt oder Shift ist keine MTF verfügbar.",
+  "mtfNotes.physicalFrame":
+    "Für MTF-Feldkarten und Messungen mit Shift sind ein bekanntes Bildformat, ein flacher Sensor senkrecht zur optischen Achse und ein rotationssymmetrisches refraktives Objektiv erforderlich.",
+  "mtfNotes.movement": "Für MTF muss die Objektivposition bekannt sein.",
   "mtfNotes.foldedDiffraction":
     "Die MTF mit Beugung ist hier nicht verfügbar. Das Schätzverfahren mit gescherten Strahlen liest die Phase aus den Auftreffpunkten entlang der Scherung ab, was über eine zentrale Abschattung hinweg eine falsche Phase ergibt. Das Verfahren muss außerdem noch für gefaltete Strahlengänge validiert werden und die optische Weglänge über Reflexionen hinweg erfassen.",
   "mtfNotes.obstructedDiffraction":
