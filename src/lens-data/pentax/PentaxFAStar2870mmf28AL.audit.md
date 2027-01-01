@@ -217,3 +217,11 @@ other line indices and no partial dispersion.
 US 5,568,323, Example 3 at infinity. The corresponding Figs. 9–10 are incompatible with the four-unit prescription. The archived Ricoh diagram read supports a hybrid L1 with a different flange and marked rear L12–13. The overlay borrows Example 5 Fig. 17, so it cannot resolve the Example 3 openings.
 
 [Source](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/image/construct/sz-faz28-70f28.jpg)
+
+## 2027-01-01 — Production specifications and optical evidence
+
+US 5568323 Example 3 Figs. 9–10 infinity (disputed). Both registers give eight blades for the FA★ 28–70 mm f/2.8 AL power zoom. They do not resolve the attribution of the moving units and hybrid asphere to this example.
+
+Record 8 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[kmp.pentaxians.eu](https://kmp.pentaxians.eu/lenses/short/fa28-70f2-8/) · [Canon PowerShot brochure](https://www.pentaxforums.com/lensreviews/smc-pentax-fa-star-28-70mm-f2.8-macro-power-zoom-lens.html)

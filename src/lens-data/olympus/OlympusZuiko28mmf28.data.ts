@@ -230,6 +230,7 @@ const LENS_DATA = {
   },
   gaps: { "12": { label: "BF", values: [[36.701321864014034, 40.2338651096151]] } },
   aperture: {
+    blades: 6,
     nominalFNumber: 2.8,
     fStops: [2.8, 4, 5.6, 8, 11, 16, 22],
     maxFNumber: 22,

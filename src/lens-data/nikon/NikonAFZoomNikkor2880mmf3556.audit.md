@@ -120,3 +120,11 @@ JPH11-030748 Example 1 Fig. 1 wide. Three 28–80 f/3.5–5.6 AF-D listings supp
 Change the smallest selectable aperture from f/36 to f/22–36. Intermediate limits follow the standard zoom interpolation between the published endpoints. The design opening, surface geometry and traced wide-open aperture are unchanged.
 
 [kenrockwell.com](https://www.kenrockwell.com/nikon/2880.htm) · [uniquephoto.com](https://www.uniquephoto.com/product/usedexcellentconditionnikon2880mmf3556dlexcellent) · [mayanhvietnam.com](https://mayanhvietnam.com/san-pham/ong-kinh-nikon-af-2880-f3556d-260523152617703)
+
+## 2027-01-01 — Production specifications and optical evidence
+
+JPH11-030748 Example 1 Fig. 1 wide. Rockwell separates the 1999 broad-grip 8/8 D, seven rounded blades and f/22–36, from the earlier 7/7 and later G. The external revisions do not resolve air gaps at wide.
+
+Record 7 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[kenrockwell.com](https://www.kenrockwell.com/nikon/2880.htm)

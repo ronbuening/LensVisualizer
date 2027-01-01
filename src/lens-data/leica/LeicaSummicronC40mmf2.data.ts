@@ -178,7 +178,7 @@ const LENS_DATA = {
       "Not modeled — production helical focus reaches 0.8 m, but the patent supplies only the nominal prescription; no finite-focus internal spacing is modeled.",
   },
 
-  aperture: { nominalFNumber: 2, fStops: [2, 2.8, 4, 5.6, 8, 11, 16] },
+  aperture: { blades: 10, nominalFNumber: 2, fStops: [2, 2.8, 4, 5.6, 8, 11, 16] },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "2" },

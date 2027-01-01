@@ -1046,6 +1046,7 @@ const LENS_DATA = {
     apertureModel: "from-nominal-fno",
   },
   aperture: {
+    blades: 9,
     fStops: [4.1, 4.9, 5.8, 8, 11, 16, 22, 32],
     maxFNumber: [22, 32],
   },

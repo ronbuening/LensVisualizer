@@ -1499,6 +1499,7 @@ const LENS_DATA = {
     }
   },
   "aperture": {
+    "blades": 9,
     "fStops": [
       4.8,
       5.6,

@@ -230,7 +230,7 @@ const LENS_DATA = {
 
   gaps: { "6": { label: "T6", values: [[29.311, 43.262]] }, "12": { label: "T12", values: [[21.978, 8.028]] } },
 
-  aperture: { nominalFNumber: 4.59, fStops: [4.5, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32 },
+  aperture: { blades: 9, nominalFNumber: 4.59, fStops: [4.5, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32 },
 
   groups: [
     { text: "Gr1", fromSurface: "1", toSurface: "6" },

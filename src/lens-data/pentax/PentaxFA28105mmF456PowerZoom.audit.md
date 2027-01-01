@@ -455,3 +455,11 @@ US 5264965 Embodiment 4 Tables 7–8 Fig. 14 wide infinity. FA manual printed pp
 Change the smallest selectable aperture from f/22 to f/22–32. Intermediate limits follow the standard zoom interpolation between the published endpoints. The design opening, surface geometry and traced wide-open aperture are unchanged.
 
 [Pentax FA lens manual, PDF p. 36](https://allphotolenses.com/public/files/pdfs/3ee0d46a6dba0477fce85c4aff2e2b16.pdf#page=36) · [Pentax FA lens manual, PDF p. 37](https://allphotolenses.com/public/files/pdfs/3ee0d46a6dba0477fce85c4aff2e2b16.pdf#page=37)
+
+## 2027-01-01 — Production specifications and optical evidence
+
+US 5264965 Embodiment 4 Tables 7–8 Fig. 14 wide infinity. K-Mount Page and PentaxForums give nine blades on the original FA 28–105 mm f/4–5.6 Power Zoom. Exclude the faster f/3.2–4.5 and D FA versions. No intermediate zoom section establishes relative rim heights.
+
+Record 9 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[kmp.pentaxians.eu](https://kmp.pentaxians.eu/lenses/short/fa28-105f4-5-6-i/) · [pentaxforums.com](https://www.pentaxforums.com/lensreviews/SMC-Pentax-FA-28-105mm-F4-5.6-Power-Zoom-Lens.html?reviewasc=0&reviewsort=rec)

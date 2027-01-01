@@ -25,3 +25,11 @@ Patent: GB 673,358 A, Example I / Figure 1.
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2027-01-01 — Production specifications and optical evidence
+
+GB 673358 A Example I Fig. 1 infinity. The French collection records twelve blades for Retrofocus R1 no. 607652 and an engraved scale to f/22. The Exakta listing corroborates the variant. The secondary schematic cannot establish small changes to the rear shoulder.
+
+Record 12 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[collection-appareils.fr](https://collection-appareils.fr/objectifs/html/lens-120-Ang%C3%A9nieux_Retrofocus%20R1.html) · [kamerastore.com](https://kamerastore.com/en-us/products/angenieux-35mm-f2-5-retrofocus-type-r1-exakta)

@@ -16,3 +16,11 @@ Patent: JP H05-164961 A, Example 1
 JP H05-164961 A Example 1 at infinity. Page 7 left Fig. 1 carries the numbered prescription, right Fig. 2 illustrates the axial bundle. The reproduced LTM 35/2 has the deep central cavity, separated inner shells and rear doublet but is a different product. The AF shutter opening and stepped rear heights still need direct comparison to Fig. 3 of the Konica report.
 
 [Production reference](https://research.konicaminolta.com/jp/pdf/technology_report/1993/pdf/8.pdf) · [Comparison section](https://medium.com/rokkorxblog/konica-hexanon-35mm-f2-ltm-d4bcca07262)
+
+## 2027-01-01 — Production specifications and optical evidence
+
+JP H05-164961 A Example 1 corrected Fig. 1 infinity. The Machine Planet describes six diaphragm blades and a circular opening through f/5.6 specifically on the fixed-lens Hexar AF. Distinguish this from the shutter. This observer account supports a blade count but cannot establish the stop plane or settle rear shoulder geometry.
+
+Record 6 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[themachineplanet.wordpress.com](https://themachineplanet.wordpress.com/2018/02/25/konica-hexar-af/)

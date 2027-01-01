@@ -56,3 +56,11 @@ The wide-open axial ray sets the minimum clear radii in millimeters — S8 from 
 US 4,182,550 Embodiment 2 at infinity. Correct the iris reference to Fig. 3. Fig. 2 shows the aberrations of Embodiment 1. Table 2 separates L2 and L3 by 4.2 mm at f = 100. Minolta’s XD-11 brochure, p. 34, explicitly joins this pair and gives five groups for the 55 mm thread MD Rokkor-X. Withdraw the early MD I identification. The 49 mm MD II is a six-group candidate according to Lens QA Works. Its exact production section remains open. No optical changes.
 
 [Production reference](https://www.minolta.suaudeau.eu/ressources_iconographiques/XD_11.pdf#page=18) · [MD II specifications](https://minolta.su/minolta-md-rokkor-50mm-f1-4-md2/)
+
+## 2027-01-01 — Production specifications and optical evidence
+
+US 4182550 Embodiment 2 Fig. 3 infinity. MD II serial 4077444 is a 49 mm 7/6 Rokkor with six blades and f/16. The same control data hold for MD III 8271095 and the earlier 7/5 MD I 3196170. The review distinguishes two glass shapes between MD II and MD III.
+
+Record 6 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[minolta.su](https://minolta.su/minolta-md-rokkor-50mm-f1-4-md2/) · [minolta.su](https://minolta.su/minolta-md-50mm-f1-4/) · [minolta.su](https://minolta.su/minolta-md-rokkor-50mm-f1-4-md1/)

@@ -75,3 +75,11 @@ entries in the data file.
 JP 1969-025743 B Example 2, shared Fig. 1 at infinity. Minolta IV-51 shows the large front negative with its broad bevel, the thin next positive and a third negative before the long iris space. The small four-piece rear cluster is obscured in part by barrel engraving. The sheet identifies the 55 mm filter MC version without an unambiguous revision marker. Preserve the existing rim estimates pending a v2-specific check.
 
 [Production reference](https://www.cameramanuals.org/minolta_pdf/minolta_mc_lenses.pdf#page=9)
+
+## 2027-01-01 — Production specifications and optical evidence
+
+JP S44-25743 B Example 2 shared Fig. 1 infinity. Seven-singlet MC II serial 1577234 has six blades and stops to f/16. This identifies the v2 aperture separately from the earlier wide-barrel version. Minolta SR-T brochure printed p. 6 has the 67 mm version. Its iris before the entire compact rear cell is consistent with the inferred stop in d6 but does not establish the v2 heights. Do not transfer the illustration.
+
+Record 6 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[cameramanuals.org, PDF p. 8](https://cameramanuals.org/lenses/minolta_srt101-lenses.pdf#page=8) · [minolta.su](https://minolta.su/minolta-mc-rokkor-sg-28mm-f3-5-mc2/)

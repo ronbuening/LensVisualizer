@@ -290,3 +290,11 @@ JP 2000-187161 A Example 3 Fig. 3 at wide infinity. The 12/11 Dynax D specificat
 Change the smallest selectable aperture from f/22 to f/22–27. Only the two endpoints are published. The intermediate limit follows the standard zoom interpolation. Wide-open tracing and the stop radius are unchanged.
 
 [Konica Minolta Dynax System, PDF p. 13](https://kurtmunger.com/sitebuildercontent/sitebuilderfiles/dynaxsystem.pdf#page=13) · [mhohner.de](https://mhohner.de/sony-minolta/onelens/af24-105f35d?lg=d)
+
+## 2027-01-01 — Production specifications and optical evidence
+
+JP 2000-187161 A Example 3 Fig. 3 wide infinity. Hohner lists 2672-110 (2000) as 12/11 with seven circular blades through f/22–27. SAL-24105 appears on a different row. The table cannot distinguish Example 3 by the compact rear cluster.
+
+Record 7 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[mhohner.de](https://mhohner.de/sony-minolta/lenses.php?lg=d)

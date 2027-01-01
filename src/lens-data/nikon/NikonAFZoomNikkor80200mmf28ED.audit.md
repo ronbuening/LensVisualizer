@@ -273,3 +273,11 @@ All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugate
 JP S62-108218 A Example 3 Table 3 shared Fig. 1 wide infinity. ФотоКурьер p.42 identifies ED members 2, 3 and 13 in the push-pull AF, 1.8 m ordinary and 1.5 m macro. The introductory cutaway is explicitly the D generation. Do not transfer rear heights. This places the third ED member one position behind model L41 (element 12). Keep the numerical example unchanged pending a marked non-D section.
 
 [lens-club.ru](https://lens-club.ru/public/files/pdfs/ef57d178ddd707c55a62b62422b62472.pdf)
+
+## 2027-01-01 — Production specifications and optical evidence
+
+JP S62-108218 A Example 3 Table 3 shared Fig. 1 wide infinity. Rockwell’s first AF review and comparison identify the 16/11 three-ED push-pull, 77 mm thread and nine conventional leaves from observed diaphragm shape, f/22. A 95 mm manual ED or rotary D section cannot establish this example’s moving pack.
+
+Record 9 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[kenrockwell.com](https://www.kenrockwell.com/nikon/80-200mm-f28-af.htm) · [kenrockwell.com](https://www.kenrockwell.com/nikon/80-200mm-history.htm)

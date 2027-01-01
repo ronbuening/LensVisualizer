@@ -30,3 +30,11 @@ Change the smallest selectable aperture from f/22 to f/22–28. Only the two end
 At infinity the traced f-numbers changed from 3.6370, 3.9665, 4.6295 to 3.6000, 4.0000, 4.6300. The stop limits the axial beam. At full and half stop radius the largest absolute change in the converged photopic diffraction MTF samples at 10 and 30 lp/mm was 0.0104. The largest sampled relative illumination change was 0.0073. Surface validation and the image-circle check pass. No hidden trim appeared across the sampled states.
 
 [Minolta MD Zoom Lenses 9222-9002-06, PDF p. 7](https://www.massimoscottinelweb.com/Immagini%20ridotte%20per%20SITO%20web/Minolta%20pubblicit%C3%A0%20e%20cataloghi%20d%27epoca/Libretti%20di%20Istruzione/Minolta%20MD%20Zoom%20Lenses%20Instruction%20Manual%20E-G-F-S%209222-9002-06%20N002-B1.pdf#page=7) · [Minolta MD Zoom Lenses 9222-9002-06, PDF p. 11](https://www.massimoscottinelweb.com/Immagini%20ridotte%20per%20SITO%20web/Minolta%20pubblicit%C3%A0%20e%20cataloghi%20d%27epoca/Libretti%20di%20Istruzione/Minolta%20MD%20Zoom%20Lenses%20Instruction%20Manual%20E-G-F-S%209222-9002-06%20N002-B1.pdf#page=11) · [Minolta lens catalog 532822, PDF p. 16](https://www.massimoscottinelweb.com/Immagini%20ridotte%20per%20SITO%20web/Minolta%20Cataloghi%20e%20Pieghevoli%20in%20pdf/Minolta%20Obiettivi%20-%20532822%20-%201.84.pdf#page=16)
+
+## 2027-01-01 — Production specifications and optical evidence
+
+JP H01-193709 A Example 1 Fig. 2 wide 28.8 mm infinity. Serial 1057812 has six blades for the 13/10 unit. Its f/22 entry does not supersede the manual’s separate f/28 endpoint. No 28.8 mm registration for the inner motion.
+
+Record 6 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[minolta.su](https://minolta.su/minolta-md-28-85mm-f3-5-4-5-zoom/)

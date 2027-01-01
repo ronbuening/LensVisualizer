@@ -175,3 +175,11 @@ US 4,094,588, Fig. 1, infinity. Switching examples cannot explain the rear cemen
 US 4094588 Embodiment 1 Fig. 1 infinity. The 1978 OM sales information file pairs a 7/6 specification with photographs of G.Zuiko 50/1.4 no. 148879. Text indexes the drawing but its raster could not be recovered. The separate 50/1.4 instruction sheet shows a 7/6 section with black retainers and broad central clearance but does not identify the production revision needed to assign the rear junction curvature. Retain patent and S5 warning.
 
 [alanwood.net, PDF p. 41](https://www.alanwood.net/downloads/olympus-om-sales-information-file-1978.pdf#page=41) · [esif.world-traveller.org, PDF p. 1](https://esif.world-traveller.org/om-sif/lensgroup/manuals/50mm_f14.pdf#page=1)
+
+## 2027-01-01 — Production specifications and optical evidence
+
+US 4094588 Embodiment 1 Fig. 1 infinity. JAPB’s measured 229 g G.Zuiko 50/1.4 has eight straight blades and stops to f/16. The MC reference also lists eight. That agreement does not resolve the distinct generation question or justify moving the limiting rim.
+
+Record 8 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[japb.net](https://japb.net/gear/gear-review-index/ds_olympusom-50f14/) · [ephotozine.com](https://www.ephotozine.com/equipment/item/olympus-om-zuiko-mc-auto-s-50mm-f-1-4-5838)

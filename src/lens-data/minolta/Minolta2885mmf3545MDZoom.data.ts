@@ -341,6 +341,7 @@ const LENS_DATA = {
   },
 
   aperture: {
+    blades: 6,
     fStops: [3.6, 4, 4.5, 5.6, 8, 11, 16, 22, 28],
     maxFNumber: [22, 28], // Minolta MD Zoom Lenses, Setting Aperture
   },

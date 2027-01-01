@@ -133,3 +133,11 @@ MTF at 10 and 30 lp/mm were identical before and after at 0, 50, 85 and 100% fie
 US 4,352,544 sole example, Fig. 1, infinity. The undated Olympus leaflet repeats the cutaway’s distinctive L2 shoulder, long baffled gap, paired edge recesses on thick L3 and iris immediately behind it. The recesses do not resolve a cement line through L3. The same page prints seven glasses in six groups in multiple languages. The two drawings cannot independently establish a six-singlet production revision. Retain the patent topology and tentative identification.
 
 [Section 1](https://esif.world-traveller.org/om-sif/lensgroup/images/28mmf28_diagram.jpg) [Section 2](https://esif.world-traveller.org/om-sif/lensgroup/manuals/28mm_f2.8.pdf#page=1)
+
+## 2027-01-01 — Production specifications and optical evidence
+
+US 4352544 sole Fig. 1 infinity. Dutch sample record identifies the MC as 170 g, 6/6, six blades. AllPhotoLenses corroborates six blades and f/22. This adds support for the iris specification but does not disprove the extra seam depicted on sheet 0181.
+
+Record 6 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[laagwater.com](https://laagwater.com/jalbumsMF/om28/index.html) · [allphotolenses.com](https://allphotolenses.com/lenses/item/c_503.html)

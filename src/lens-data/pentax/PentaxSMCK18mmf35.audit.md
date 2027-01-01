@@ -147,3 +147,11 @@ US 3,841,736, Table III, Fig. 3 at infinity. The lower section on printed p. 9 c
 US3841736 Table III Fig. 3 infinity. Asahi 1976–77 printed p. 9 again shows the giant entrance shell, substantial second element and smaller inward-curved units. A thin plate appears in the train and the text separately lists four built-in filters and provision for rear gelatin. No optical constants or exact plate spacing to resolve the existing difference.
 
 [hirokun.jp, PDF p. 1](https://hirokun.jp/pentax_lens_accessory_catalog_1976-77.pdf#page=1)
+
+## 2027-01-01 — Production specifications and optical evidence
+
+US 3841736 Table III Fig. 3 infinity. The K-Mount Page and Kamerastore describe a five-blade K 18 mm f/3.5. The filter provision still prevents a secure mapping of the production 12/11 count to glass and plate. Keep the published sequence.
+
+Record 5 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[kmp.pentaxians.eu](https://kmp.pentaxians.eu/lenses/ultra-wide/k18f3-5/) · [kamerastore.com](https://kamerastore.com/en-us/products/pentax-18mm-f3-5-smc-k)

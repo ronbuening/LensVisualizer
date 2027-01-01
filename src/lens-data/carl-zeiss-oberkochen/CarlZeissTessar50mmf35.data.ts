@@ -46,7 +46,7 @@ const LENS_DATA = {
   subtitle: "CH 314381 EXAMPLE 1 — CARL ZEISS / LANGE & RICHTER",
 
   catalog: {
-    lensMounts: ["exakta", "m42", "leica-ltm"],
+    lensMounts: ["contax-rf"],
     imageFormat: "135-full-frame",
     specs: ["4 ELEMENTS / 3 GROUPS", "f ≈ 50.0 mm", "F/3.5", "2ω ≈ 48°", "ALL SPHERICAL"],
     elementCount: 4,

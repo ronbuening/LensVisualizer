@@ -190,7 +190,7 @@ const LENS_DATA = {
   gaps: { "13": { label: "BF", values: [[37.16, 44.12]] } },
 
   /* ── Aperture configuration ── */
-  aperture: { nominalFNumber: 1.4, fStops: [1.4, 2, 2.8, 4, 5.6, 8, 11, 16] },
+  aperture: { blades: 8, nominalFNumber: 1.4, fStops: [1.4, 2, 2.8, 4, 5.6, 8, 11, 16] },
 
   /* ── Group and doublet annotations ── */
   groups: [

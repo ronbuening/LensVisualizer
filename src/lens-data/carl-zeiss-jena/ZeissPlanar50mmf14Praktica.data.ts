@@ -178,7 +178,7 @@ const LENS_DATA = {
     description: "Infinity prescription only; the patent gives no focus travel. The production lens focuses to 0.36 m.",
   },
 
-  aperture: { nominalFNumber: 1.4, fStops: [1.4, 2, 2.8, 4, 5.6, 8, 11, 16] },
+  aperture: { blades: 6, nominalFNumber: 1.4, fStops: [1.4, 2, 2.8, 4, 5.6, 8, 11, 16] },
 
   groups: [
     { text: "FRONT", fromSurface: "1", toSurface: "6" },

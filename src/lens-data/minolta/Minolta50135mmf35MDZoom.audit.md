@@ -19,3 +19,11 @@ US 4192577 Embodiment 1 Fig. 1 at intermediate infinity. Minolta MD Zoom Lenses 
 Change the smallest selectable aperture from f/16 to f/32. Wide-open tracing and the stop radius are unchanged.
 
 [Minolta MD Zoom Lenses 9222-9003-06, PDF p. 1](https://www.massimoscottinelweb.com/Immagini%20ridotte%20per%20SITO%20web/Minolta%20pubblicit%C3%A0%20e%20cataloghi%20d%27epoca/Libretti%20di%20Istruzione/Minolta%20MD%20Zoom%20Lenses%20Owner%27s%20Manual%20E-G-F-S%20-%209222-9003-06%20N608-A6.pdf#page=1) · [Minolta lens catalog 532822, PDF p. 16](https://www.massimoscottinelweb.com/Immagini%20ridotte%20per%20SITO%20web/Minolta%20Cataloghi%20e%20Pieghevoli%20in%20pdf/Minolta%20Obiettivi%20-%20532822%20-%201.84.pdf#page=16) · [massimoscottinelweb.com](https://www.massimoscottinelweb.com/Immagini%20ridotte%20per%20SITO%20web/Minolta%20Obiettivi%20Produzione/50-135mm%20f.3.5%20MD%20Zoom%20Rokkor%20-%201977-81%20a%2072.jpg)
+
+## 2027-01-01 — Production specifications and optical evidence
+
+US 4192577 Embodiment 1 Fig. 1 intermediate infinity. Serial 8010506 lists six blades and f/32 for the 12/10 lens, supporting the MD instructions over the f/22 guide entry. The precise station in the production section remains unspecified.
+
+Record 6 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[minolta.su](https://minolta.su/minolta-md-50-135mm-f3-5-zoom/)

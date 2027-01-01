@@ -202,3 +202,11 @@ The renderer's land is vertical, so the chamfers on L3 and L4 stay square corner
 JP S60-111215 A, unnumbered taking-lens example on p. 4, Fig. 2 at infinity with no converter. Minolta’s XD-11 brochure, p. 34, shows three separated front elements and the cemented rear pair before the small positive. This is the 55 mm thread Rokkor-X, so it cannot establish the S6 and S7 lands on the later 49 mm New MD.
 
 [Production reference](https://www.minolta.suaudeau.eu/ressources_iconographiques/XD_11.pdf#page=18)
+
+## 2027-01-01 — Production specifications and optical evidence
+
+JP S60-111215 A main lens Fig. 2 infinity. The 49 mm MD II measured by JAPB and MD III serial 9117464 each have six diaphragm leaves. Their stop scales end at f/16 and f/22 respectively. Scotti 2539404 p. 2 shows the 55 mm f/16 version, with a rounded second crescent and thick bonded pair resembling Fig. 2. Retain uncertainty over the patent master.
+
+Record 6 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[massimoscottinelweb.com, PDF p. 2](https://www.massimoscottinelweb.com/Immagini%20ridotte%20per%20SITO%20web/Minolta%20schede%20in%20pdf%20-%20Obiettivi/50mm%20f.1.7%20MD%20Rokkor%20ed.1979-81%20-%20Matricola%20n.2539404%20ENGLISH.pdf#page=2) · [japb.net](https://japb.net/gear/gear-review-index/ds_minolta-md22-50f17/) · [minolta.su](https://minolta.su/minolta-md-50mm-f1-7/)
