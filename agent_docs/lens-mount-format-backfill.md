@@ -43,6 +43,7 @@ with remaining compatibility questions explained in the lens analysis.
 | Vivitar Series 1 450mm f/4.5 | Secondary material describes T-mount, but the source set lacks a manufacturer mechanical specification for this rare production correlation. |
 | Nikon Ultra-Micro-Nikkor 29.5mm | Photolithography installation; its optical back focus and reduction ratio do not identify a consumer camera mount. |
 | Meyer Kino-Plasmat 100mm; Double-Plasmat 135mm | Historical barrel/specimen evidence and normalized patent scaling do not select a standard factory camera mount. |
+| Canon Macrophoto 20mm f/3.5 | Barrel lens with a microscope-type screw thread for bellows use; Canon supplied adapters for its cameras, and no canonical mount id describes the thread. |
 | Mamiya Macro 120mm f/4 (JP 2003-185916 A Design) | The example fits the Mamiya 645 AF 120mm f/4 Macro by specification only (9/8, 32°, 1:1); no maker section was found to confirm the product, so no mount is assigned. |
 | 7ARTISANS 40mm f/5.6 (CN 221175107 U Design) | CN 221175107 U names no product and no 7Artisans lens with this prescription is documented, so no production mount is assigned. |
 | Minor Photographic Objective 65mm f/2 | US 1,360,667 Figure 2 establishes no production manufacturer, mount, camera format, or image circle. The approximately 65° field and ambiguous focal distance do not establish a format. |
@@ -91,6 +92,7 @@ patent scaling, angular field, or circular image into an unsupported rectangular
 | Goerz Double Objective 240mm f/7.6; Steinheil Orthostigmat Type II 493mm and 476mm; Voigtländer Collinear Type II 150mm | The patents give focal lengths and apertures but no plate size; their field angles and von Rohr's describe coverage, not a recording frame. A period catalog listing the plate size for the matching focal length is needed. |
 | Goerz Doppel-Anastigmat Series III 240mm f/7.7 | A collector record lists the Series III No. 4 for whole-plate (6½ × 8½ in), which has no canonical format id; the Goerz catalogue's plate sizes for the series were not seen. |
 | Carl Zeiss Jena Anastigmat-Satzlinse 500mm f/13 | The patent's "about 90°" field angle describes coverage, not a plate; no source ties the 500 mm example to a plate size. |
+| Carl Zeiss Jena Apo-Germinar 375mm f/9 | Process lens for reproduction cameras; the 621 mm image circle at 1:1 covers many plate sizes and no source names one. Keep `imageCircleMm`. |
 | Zeiss Biotar 50mm f/1.4; Kodak Ektar 52mm f/1.5; Schneider Xenar 50mm f/2.8 | The cited sources do not securely identify the selected scaled patent example with a production variant’s recording frame. Family listings alone do not resolve that boundary. |
 | Russar-21; Russar-22 | Experimental/patent field evidence lacks a manufacturer-issued recording-frame specification for these exact prototypes. |
 | Meyer Kino-Plasmat 100mm; Double-Plasmat 135mm | Exact production mapping and format are not established by the source set; chosen scales and historic specimen names do not supply them. |
