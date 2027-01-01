@@ -257,8 +257,8 @@ const LENS_DATA = {
   ],
 
   zoom: {
-    // Table 4, Example 4, infinity.
     stations: [
+      // Table 4, Example 4, infinity.
       { focalLengthMm: 10.3, nominalFNumber: 3.63, published: true, label: "10 mm" },
       { focalLengthMm: 17.3, nominalFNumber: 4.35, published: true },
       { focalLengthMm: 29.1, nominalFNumber: 5.83, published: true, label: "30 mm" },
