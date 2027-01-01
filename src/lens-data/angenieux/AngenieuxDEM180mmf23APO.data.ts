@@ -222,6 +222,10 @@ const LENS_DATA = {
     { label: "13", R: 51.0804, d: 5.994, sd: 22.4, medium: 8 },
     { label: "14", R: -678.5694, sd: 22.4 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 80.476 mm air gap after surface 14 ends within 0.001 mm of paraxial focus.",
+  },
 
   focus: {
     closeFocusM: 1.7947,

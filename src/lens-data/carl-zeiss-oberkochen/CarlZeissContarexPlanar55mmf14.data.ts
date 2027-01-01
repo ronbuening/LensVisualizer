@@ -170,6 +170,11 @@ const LENS_DATA = {
     { label: "11", R: 131.23, d: 4.648, sd: 14.5, medium: 7 }, // L7 front
     { label: "12", R: -62.541, sd: 14.0 }, // L7 rear → image (BFD)
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: { closeFocusM: 0.45, description: "Unit focus — entire optical assembly translates forward for close focus." },

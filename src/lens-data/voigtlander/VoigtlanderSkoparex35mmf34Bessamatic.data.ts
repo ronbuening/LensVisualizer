@@ -167,6 +167,11 @@ const LENS_DATA = {
     // Infinity BFD is recomputed from the scaled prescription; patent header s'0=1.0493f is rounded.
     { label: "12", R: -19.971875, d: 36.724732365, sd: 8 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* (moved from var) No internal focus motion is reconstructed from the production close-focus specification. */
   focus: {

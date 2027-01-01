@@ -143,6 +143,11 @@ const LENS_DATA = {
       d: 87.11064,
     },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This historical prescription specifies no digital camera or sensor glass at the image plane.",
+    comparisonAir: true,
+  },
   focus: {
     closeFocusM: 1e15,
     description: "The patent describes front-element focusing. Only infinity is modeled.",

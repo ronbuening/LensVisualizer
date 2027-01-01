@@ -136,6 +136,8 @@ Catalog modules live under `src/utils/catalog/`, content registries under `src/u
 - `src/utils/errorReporting.ts` builds the prefilled GitHub issue URLs used by every `ErrorDisplay`.
 - `src/utils/pageViews.ts` counts page views in GoatCounter after each page has set its title. count.js counts the
   first view itself, unless `public/goatcounter-config.js` passes over it: a shell has no title of its own yet.
+  GoatCounter reads a campaign (`utm_campaign`, `utm_source`) from the query string sent with a view, so
+  `keepUncountedCampaign()` holds those parameters on the addresses `useURLSync` writes until a view is counted.
 - `src/utils/errorBeacon.ts` reports boundary, window, and rejection errors as privacy-sanitized GoatCounter events,
   under `/_error/<key>`, or `/_error/ja/<key>` on a translated page;
   startup events wait briefly for the async analytics script instead of being dropped. A `telemetryId` (the lens

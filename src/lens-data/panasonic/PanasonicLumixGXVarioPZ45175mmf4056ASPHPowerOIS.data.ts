@@ -680,6 +680,10 @@ const LENS_DATA = {
     ],
     "step": 0.005
   },
+  "sensorStack": {
+    "source": "air",
+    "note": "The prescription lists no camera glass. The final air gap ends within 0.005 mm of paraxial focus across the modeled zoom stations.",
+  },
   "focus": {
     "closeFocusM": 0.9,
     "description": "Not modeled: the patent moves G4 and G5 imageward for close focus but prints infinity spacings only, so the focus control changes nothing and 0.9 m is the marketed minimum, not a modeled state. G1, G3 and G6 stay fixed while zooming; spacings are printed at 45.17, 87.71 and 167.24 mm and inferred between them. The patent names no O.I.S. group, so no stabilizer shift is modeled.",

@@ -158,6 +158,11 @@ const LENS_DATA = {
     { label: "10", R: -65.972, d: 1.75, sd: 7.0, medium: 6 }, // L5 front
     { label: "11", R: -29.635, d: 13.602, sd: 7.4 }, // L5 rear → image (BFD)
   ],
+  sensorStack: {
+    source: "none",
+    note: "This fixed lens forms its image on film. The prescription has no sensor stack.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   /* (moved from var) ── Variable air spacings ──

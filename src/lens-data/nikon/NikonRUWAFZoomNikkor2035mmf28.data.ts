@@ -265,7 +265,8 @@ const LENS_DATA = {
   ],
   sensorStack: {
     source: "none",
-    note: "The Nikonos RS is a film camera; the only plate is the lens's own rear cover.",
+    comparisonAir: true,
+    note: "The Nikonos RS uses film. Its 1.30 mm protective window belongs to the lens and stays in place. Table 1 gives 38.563 mm of air from the window to the film at every zoom station.",
   },
 
   groups: [

@@ -425,6 +425,10 @@ const LENS_DATA = {
     // need an iris of at least 14.24 mm, past the zero-edge heights of L9 and L10 behind the stop.
     apertureModel: "fixed-iris",
   },
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The final air gap ends within 0.003 mm of paraxial focus across the modeled zoom stations.",
+  },
 
   focus: {
     closeFocusM: 0.49,

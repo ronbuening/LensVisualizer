@@ -233,6 +233,11 @@ const LENS_DATA = {
     { label: "14", R: 23.96, d: 2.68, sd: 10.3, medium: 9 },
     { label: "15", R: -176.94, d: 22.377889, sd: 10.3 }, // printed 21.841; re-solved for paraxial focus
   ],
+  sensorStack: {
+    source: "none",
+    note: "This early motion-picture prescription specifies no digital sensor or filter stack.",
+    comparisonAir: true,
+  },
 
   /* Production close-focus value is metadata only; no finite-focus optical movement is reconstructed. */
   focus: { closeFocusM: 0.2286, description: "Not modeled; the patent supplies only the infinity prescription." },

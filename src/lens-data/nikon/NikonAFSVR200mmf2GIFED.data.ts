@@ -418,6 +418,10 @@ const LENS_DATA = {
       "sd": 21.5
     }
   ],
+  "sensorStack": {
+    "source": "air",
+    "note": "The prescription lists no camera glass. The 59.458 mm air gap after surface 23 ends within 0.004 mm of paraxial focus.",
+  },
   "focus": {
     "closeFocusM": 1.9,
     "description": "PUBLISHED internal-focus states from US 7,411,745 B2 Example 3: G2 moves 9.5995 mm toward the image, with D10 5.5000→15.0995 mm, D16 15.5239→5.9244 mm and BF 59.4575→59.4386 mm. The patent prints β = −0.1258 and no distance; these spacings compute to about 1.897 m object to image, against Nikon's 1.9 m minimum focus.",

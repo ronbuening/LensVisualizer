@@ -308,7 +308,7 @@ const sensorStackDefault = either(
         object(
           {
             role: literal(...SENSOR_STACK_LAYER_ROLES),
-            ...numericFields("thicknessMm", "nd", "vd", "gapAfterMm", "sd"),
+            ...numericFields("thicknessMm", "nd", "vd", "dPgF", "gapAfterMm", "sd"),
             glass: string("glass"),
           },
           ["role", "thicknessMm", "nd", "vd", "gapAfterMm"],
@@ -501,6 +501,7 @@ const schema = object(
     sensorStack: object(
       {
         source: literal(...SENSOR_STACK_SOURCES),
+        comparisonAir: literal(true),
         plates: range(1, 10, true),
         note: freeText,
         defaultMount: taxonomy(LENS_MOUNT_BY_ID),

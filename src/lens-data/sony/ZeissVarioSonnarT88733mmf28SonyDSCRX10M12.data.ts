@@ -421,6 +421,10 @@ const LENS_DATA = {
       { focalLengthMm: 64.678, published: true, label: "Tele" },
     ],
   },
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The last gap includes the air-equivalent thickness of the two plates at surfaces 27–30. The source view omits its aberrations.",
+  },
 
   /* -- Focus configuration --
    *    closeFocusM is product-derived, not a patent value, and no internal focus travel is
