@@ -39,3 +39,11 @@ The S30–31 gap is invariant through zooming and focusing. For the −44.725 an
 radii and 0.17 mm vertex gap, signed sag leaves 0.0424 mm at 10 mm. A shared 11.3 mm edge
 would leave only 0.0050 mm against the 0.017 mm minimum. The issue is the clearance margin,
 not a literal intersection. No new evidence supports unequal blank heights.
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+US 8081392 Numerical Example 3 Fig. 3(a–c) infinity. Olympus 2007 announcement p. 9 gives floating internal focus to 0.35 m, nine diaphragm blades, f/22 and an aspheric ED element in addition to two ED and another asphere. It does not quantify float motion or the G2R clear opening. The axial warning remains independent.
+
+Record the 9 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[sec.gov, PDF p. 87](https://www.sec.gov/Archives/edgar/vprr/0702/07028240.pdf#page=87)

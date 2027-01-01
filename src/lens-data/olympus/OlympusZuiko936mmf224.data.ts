@@ -390,7 +390,7 @@ const LENS_DATA = {
     },
   },
 
-  aperture: { fStops: [2, 2.4, 2.8, 4, 5.6, 8, 11, 16], maxFNumber: 16 },
+  aperture: { fStops: [2, 2.4, 2.8, 4, 5.6, 8, 11], maxFNumber: 11 },
 
   /* ── Filter plate and sensor cover (patent surfaces 29–32): traced, not drawn ── */
   rearPlates: [

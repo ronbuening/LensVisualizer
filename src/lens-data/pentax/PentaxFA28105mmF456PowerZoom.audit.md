@@ -447,3 +447,11 @@ The adjacent FA 28–105 on printed p. 11 is the compact f/3.2–4.5 AL [IF]. It
 US 5,264,965, Embodiment 4, Tables 7–8, Fig. 14 at wide infinity. The Pentax power zoom instructions name the FA 28–105/4–5.6 and illustrate the barrel. The 13/11 specification is consistent with the original version. Neither establishes the heights of the first four lenses, the long gap to the moving iris or the small intermediate block. Exclude the compact AL [IF] illustration from the comparison.
 
 [Source 1](https://c758710.r10.cf2.rackcdn.com/files/support/manual/273_1314744957-1957656331_manual.pdf#page=19) · [Source 2](https://allphotolenses.com/lenses/item/c_1398.html)
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+US 5264965 Embodiment 4 Tables 7–8 Fig. 14 wide infinity. FA manual printed pp. 34–35 specifically identifies the 13/11 zoom, 0.43 m, 0.33×, 515 g and 58 mm. The smallest aperture is f/22–32. This is the power zoom. The later AL [IF] section cannot establish the original G1 steps or diaphragm position.
+
+Change the smallest selectable aperture from f/22 to f/22–32. Intermediate limits follow the standard zoom interpolation between the published endpoints. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[Pentax FA lens manual, PDF p. 36](https://allphotolenses.com/public/files/pdfs/3ee0d46a6dba0477fce85c4aff2e2b16.pdf#page=36) · [Pentax FA lens manual, PDF p. 37](https://allphotolenses.com/public/files/pdfs/3ee0d46a6dba0477fce85c4aff2e2b16.pdf#page=37)

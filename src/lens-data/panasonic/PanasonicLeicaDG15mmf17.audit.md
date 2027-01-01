@@ -89,3 +89,11 @@ Verdict: other — unresolved full-pupil off-axis localization, with missing eff
 US 2015/0268449 A1, Numerical Example 2, Fig. 3 at infinity. At 3600 px page height the first rear arc ends near 167 px with the blank reaching 207 px. The leading concavity of the focusing pair similarly ends around 112 px against 140 px. Preserve the 8.3 and 7.1 mm traced caps and extend S2 and S11 to their existing opposite rim heights of 9.8 and 7.5 mm. These are conservative outline changes. The small reproduced H-X015 drawing shows the split at the iris and steep last meniscus but cannot resolve the cemented interfaces. The existing outer-field illumination limitation remains.
 
 [Source 1](https://www.richardmckenzie.com.au/words/revisiting-the-panasonic-leica-dg-summilux-15mm-f1-7-asph) · [Source 2](https://www.four-thirds.org/en/lens/.assets/c_015mm_f017_panasonic.gif)
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+US 2015/0268449 A1 Numerical Example 2 Fig. 3 infinity. Panasonic SQT0243 p. 11 confirms H-X015, 9/7 with three aspheres, a seven-blade circular diaphragm to f/16 and focus to 0.2 m. No independent concave land width or front contact positions.
+
+Record the 7 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[help.na.panasonic.com, PDF p. 11](https://help.na.panasonic.com/wp-content/uploads/2023/02/HX015_SQT0243_ENG.pdf#page=11)

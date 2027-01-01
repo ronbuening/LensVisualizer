@@ -160,3 +160,11 @@ Checked and correct:
 
 Open: the real-ray trace still flags S10 by 0.04 mm at 290 mm (axial need 12.04 mm, on-axis 97.4%); S10 12.1 mm with
 `checks.gapSagFrac` 1.00 would clear it.
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+US 2001/0006433 Embodiment 1 Fig. 1 wide infinity. Pentax FA manual pp. 34–35 third row from bottom identifies f/4.7–5.8 as 11/9, 410 g, 1.5 m and f/32–38 minimum. The neighboring f/4.5–5.6 has 12/8 and weighs 605 g. No diagram of the tight S9–10 clearance.
+
+Change the smallest selectable aperture from f/32 to f/32–38. Intermediate limits follow the standard zoom interpolation between the published endpoints. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[manuals.plus, PDF p. 36](https://manuals.plus/m/b487494767a348f773593bcc27a5552803d01695d642dc138b7180b2c531000f.pdf#page=36) · [manuals.plus, PDF p. 37](https://manuals.plus/m/b487494767a348f773593bcc27a5552803d01695d642dc138b7180b2c531000f.pdf#page=37)

@@ -41,3 +41,11 @@ Patent: US 7,075,731 B1, Example 1, Figure 1
 US 7075731, sole example, Fig. 1 at wide infinity. The 2019 A09 section repeats the tall blue front block, descending G2, separate yellow relay and stepped rear unit seen in the earlier brochure. Neither reproduction separates the thin terminal layer and adjacent air spaces sufficiently to resolve the previous question.
 
 [Tamron 2019 catalog, PDF p. 11](https://cvp.com/pdf/tamron-all-lenses-2019-8-e.pdf#page=11)
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+US 7075731 sole example Fig. 1, wide infinity. The Tamron specification table lists model A09 with 16 elements in 14 groups, seven blades, 0.33 m close focus and a minimum aperture of f/32. This settles the control limit. The schematic still leaves the final thin layer and adjacent air spaces unresolved.
+
+Change the smallest selectable aperture from f/16 to f/32. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[Tamron lens catalog, PDF p. 16](https://www.handleiding.guide/pdf/627870#page=16)

@@ -394,7 +394,7 @@ const LENS_DATA = {
     },
   },
 
-  aperture: { fStops: [2, 2.8, 4, 5.6, 8, 11], maxFNumber: 11 },
+  aperture: { fStops: [2, 2.8, 4, 5.6, 8, 11], maxFNumber: 11, blades: 7 },
 
   /* ── Plane-parallel member PP (patent surfaces 22–23): traced, not drawn ── */
   rearPlates: [

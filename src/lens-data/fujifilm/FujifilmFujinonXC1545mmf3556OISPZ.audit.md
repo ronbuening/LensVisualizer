@@ -133,3 +133,11 @@ Patent: JP2021015312A.
 Reference evidence: “有限距離物体合焦時（像面から１ｍの距離の物体に合焦時）”
 
 The declared states already carry published focus flags. No prescription, gap, image-plane, or existing conjugate value changes.
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+JP 2021-015312 A Example 3 Fig. 3 wide and tele infinity. Fujinon manual EN-8 gives seven blades, minimum f/22, a 44.2 mm retracted barrel, 65.2 mm wide and 62.1 mm tele. The exterior travel does not establish internal gaps or the L2a shoulder. Keep the source 1 m close station.
+
+Change the smallest selectable aperture from f/16 to f/22. Record the 7 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[dl.fujifilm-x.com, PDF p. 16](https://dl.fujifilm-x.com/support/manual/lenses/lens_xc15-45mmf35-56_manual_17lang_05.pdf#page=16)

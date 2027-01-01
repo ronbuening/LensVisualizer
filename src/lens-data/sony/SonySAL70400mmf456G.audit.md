@@ -17,3 +17,11 @@ The catalog retains the marketed aperture. No glass geometry or clear radius cha
 
 The axial aperture check now traces f/4.110, 5.180 and 5.826 from wide to telephoto. All three stations
 fall within 3% of the design values. The small residual telephoto rim limit remains.
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+US 8049968 B2 Embodiment 6 Fig. 6, wide through tele at infinity. Sony’s launch appendix p. 4 lists SAL70400G with 18 elements in 12 groups, two ED elements, nine blades and f/22–32. Sony’s fall 2012 catalog p. 44 shows the wide configuration. The two ED members occupy the tall front unit immediately ahead of the short variator. The long gap to the compact third unit, two adjacent positive blocks and small separate rear pair agree with the drawing. The tele arrangement would open the first gap instead. The small illustration does not resolve internal bevels. Retain the patent openings at all three stations.
+
+Change the smallest selectable aperture from f/32 to f/22–32. Intermediate limits follow the standard zoom interpolation between the published endpoints. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[Sony Alpha catalog, fall 2012, PDF p. 23](https://static.digitecgalaxus.ch/Files/9/6/2/4/7/6/Alpha_Lens_Brochure_Fall_2012.pdf#page=23) · [sony.jp, PDF p. 1](https://www.sony.jp/ServiceArea/impdf/pdf/42616510M-JP.pdf#page=1) · [sony.com.hk, PDF p. 4](https://www.sony.com.hk/press/pdf/20080910_02e.pdf#page=4)

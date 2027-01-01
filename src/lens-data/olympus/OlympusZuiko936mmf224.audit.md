@@ -34,3 +34,11 @@ Patent: US 2003/0072086 A1, Example 1
 [US 2003/0072086 A1](https://patents.google.com/patent/US20030072086A1/en), Example 1, Figure 11(a–c) (PDF p. 12).
 
 Changed the infinity apertures from f/2.0, f/2.18, f/2.4 to f/2.007, f/2.176, f/2.328. The short end still clips the corner chief ray at S6. Axial trace at full aperture in station order gives f/2.007 (STO), f/2.176 (STO), f/2.328 (STO).
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+US 2003/0072086 A1 Example 1 Fig. 1 wide infinity. E-10 basic manual p. 33 and Olympus E-10 and E-20 technical announcements independently give f/2.0–11 wide, f/2.4–11 tele and 14/11. The exterior focus reference does not establish D5 or the splitter position.
+
+Change the smallest selectable aperture from f/16 to f/11. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[olympus.co.jp](https://www.olympus.co.jp/jp/news/2000b/nr000822e10spj.html) · [olympus.co.jp](https://www.olympus.co.jp/jp/news/2001b/nr010913e20spj.html) · [upload.cyfrowe.pl, PDF p. 33](https://upload.cyfrowe.pl/cyfrowe/instrukcje/aparaty/olympus/instrukcja_olympus_e10_eng.pdf#page=33)
