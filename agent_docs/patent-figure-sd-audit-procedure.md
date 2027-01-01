@@ -56,6 +56,10 @@ is a worked example.
    [Nikon 28–200mm](../src/lens-data/nikon/NikonAFZoomNikkor28200mmf3556GIFED.audit.md) audits needed the cone.
    Printed effective diameters test the reading directly: on the
    [Sony 24–70mm GM II](../src/lens-data/sony/SonyFE2470mmf28GMII.audit.md) most ends land on them.
+   If every curve fills the plot, test whether it was stretched. Pentax plots the passed beam at full width about its
+   center, so fit both ends to the curve's shape. Where the plots pass more than the drawn rims, widen only the faces
+   the end rays meet, by the least that lets them pass, and log both readings
+   ([Pentax DA 18–135mm](../src/lens-data/pentax/PentaxDA18135mmf3556EDALIFDCWR.audit.md)).
 4. Search for the common plane without using the tabulated position, then compare. Rays that share one image
    height cannot locate a plane fixed to the image, so its distance must come from the source.
 5. Fix the radius before opening a chart. Predict every end with the limit in place and report the residual.

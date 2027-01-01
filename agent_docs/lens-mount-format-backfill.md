@@ -42,6 +42,7 @@ with remaining compatibility questions explained in the lens analysis.
 | Tamron SP 70-150mm f/2.8 Soft (51A) | Adaptall-2 lens: the optical unit takes Tamron's interchangeable camera-side adapters, and the reviewed 1980 sources (Tamron's 51A page, the brochure) do not list the adapters issued for this model. Tie a period Adaptall-2 mount list to the 51A before assigning ids. |
 | Vivitar Series 1 450mm f/4.5 | Secondary material describes T-mount, but the source set lacks a manufacturer mechanical specification for this rare production correlation. |
 | Nikon Ultra-Micro-Nikkor 29.5mm | Photolithography installation; its optical back focus and reduction ratio do not identify a consumer camera mount. |
+| Wray 64mm f/0.71 (16:1 reducing) | Lens for photographing X-ray screens at one fixed reduction. The patent and the product pages reviewed name no camera or fitting. |
 | Meyer Kino-Plasmat 100mm; Double-Plasmat 135mm | Historical barrel/specimen evidence and normalized patent scaling do not select a standard factory camera mount. |
 | Mamiya Macro 120mm f/4 (JP 2003-185916 A Design) | The example fits the Mamiya 645 AF 120mm f/4 Macro by specification only (9/8, 32°, 1:1); no maker section was found to confirm the product, so no mount is assigned. |
 | 7ARTISANS 40mm f/5.6 (CN 221175107 U Design) | CN 221175107 U names no product and no 7Artisans lens with this prescription is documented, so no production mount is assigned. |
@@ -88,6 +89,7 @@ patent scaling, angular field, or circular image into an unsupported rectangular
 | Apple iPhone 7 Wide; iPhone 12 Wide | Apple’s cited product specifications do not give active sensor dimensions or establish the patent’s production identity. The iPhone 12 patent image circle remains explicit; neither receives a guessed inch-type format. |
 | Kinoptik Super-Tegea 1.9mm | Manufacturer brochures establish an 8.7 mm circular image and multiple applications, not a single rectangular capture frame. Keep `imageCircleMm`. |
 | Nikon Ultra-Micro-Nikkor 29.5mm | Fixed-conjugate photolithography objective; its reduction ratio/field does not imply a consumer film or sensor class. |
+| Wray 64mm f/0.71 (16:1 reducing) | Sources disagree on the film: Wynne's 1951 paper is about 35 mm cine-radiography, DeltaLenses lists 16 mm. The patent prints no image size. |
 | Goerz Double Objective 240mm f/7.6; Steinheil Orthostigmat Type II 493mm and 476mm; Voigtländer Collinear Type II 150mm | The patents give focal lengths and apertures but no plate size; their field angles and von Rohr's describe coverage, not a recording frame. A period catalog listing the plate size for the matching focal length is needed. |
 | Goerz Doppel-Anastigmat Series III 240mm f/7.7 | A collector record lists the Series III No. 4 for whole-plate (6½ × 8½ in), which has no canonical format id; the Goerz catalogue's plate sizes for the series were not seen. |
 | Carl Zeiss Jena Anastigmat-Satzlinse 500mm f/13 | The patent's "about 90°" field angle describes coverage, not a plate; no source ties the 500 mm example to a plate size. |

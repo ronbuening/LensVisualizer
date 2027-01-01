@@ -94,9 +94,9 @@ Consequences depend on the analysis, not just whether its numerical solver conve
 
 These are model limitations, not corrections to apply empirically or proof of an error in the manufactured lens.
 Use the source-prescription label for results. Model additional source-backed plates through the shared `rearPlates`
-contract in `src/lens-data/LENS_DATA_SPEC.md`; do not add an analysis-specific stack or infer missing plate data. A
-reader who wants a camera's glass behind such a lens chooses it, and every analysis then reads the one simulated system;
-see [Sensor Stack Simulation](#sensor-stack-simulation).
+contract in `src/lens-data/LENS_DATA_SPEC.md`; do not add an analysis-specific stack or infer missing plate data
+outside the approved exception in that section. A reader who wants a camera's glass behind such a lens chooses it, and
+every analysis then reads the one simulated system; see [Sensor Stack Simulation](#sensor-stack-simulation).
 
 ## Simulated MTF
 
