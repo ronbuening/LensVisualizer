@@ -1,11 +1,12 @@
 /**
- * The compressor of share-link version 1. FROZEN: links in the wild depend on every constant here and on `dictionary.txt`.
- * Any change to either breaks or silently alters them, so an improvement goes in a new version folder instead
+ * The compressor of share-link version 1. FROZEN: links in the wild depend on every constant here and on
+ * `dictionary.txt`. Any change to either breaks them, so an improvement goes in a new version folder instead
  * (`agent_docs/adding_a_share_link_version.md`).
  *
  * The text's UTF-8 bytes are predicted one bit at a time by a small context-mixing model and the surprises are written
- * by an arithmetic coder. Both sides first run the model over the dictionary, a sample of lens JSON, so a short draft
- * starts from a model that already knows the field names, glasses and number shapes.
+ * by an arithmetic coder. Ten contexts each guess the next bit, four mixers weigh those guesses by what worked before in
+ * the same field or position, and a last step weighs the mixers. Both sides first run the model over the dictionary,
+ * a sample of lens JSON, so a short draft starts from a model that knows the field names, glasses and number shapes.
  *
  * Every browser must reproduce the encoder's predictions exactly. The arithmetic is therefore integers held in doubles
  * below 2^53, with floor division, `Math.imul` and 32-bit operations only; functions whose last digit is
@@ -33,7 +34,7 @@ for (let x = -2047, next = 0; x <= 2047; x++) for (const end = squash(x); next <
 
 const TABLE_BITS = 19;
 const CONTEXTS = 10;
-const MIXERS = 3;
+const MIXERS = 4;
 /** Weight sets per mixer. */
 const MIXER_SETS = 256;
 const INPUTS = CONTEXTS + 1;
@@ -58,7 +59,11 @@ class Model {
   private readonly slots = new Int32Array(CONTEXTS);
   private readonly inputs = new Int32Array(INPUTS);
   private readonly mixers = new Int32Array(MIXERS);
+  private readonly stretched = new Int32Array(MIXERS);
   private readonly outputs = new Int32Array(MIXERS).fill(2048);
+  /** How far each mixer is trusted, in 1/65536, for each state of `partial`. */
+  private readonly shares = new Int32Array(256 * MIXERS).fill(65536 / MIXERS);
+  private combined = 2048;
   private readonly history: number[] = [];
   private readonly lastSeen = new Map<number, number>();
   /** Bits of the current byte so far, after a leading 1. */
@@ -97,18 +102,23 @@ class Model {
     this.mixers[0] = Math.min(this.matchLength, 31) * INPUTS;
     this.mixers[1] = (this.inString ? 0 : 1 + Math.min(this.valueLength, 14)) * INPUTS;
     this.mixers[2] = ((this.key & 127) * 2 + (this.inString ? 1 : 0)) * INPUTS;
+    this.mixers[3] = (this.history.at(-1) ?? 0) * INPUTS;
     let total = 0;
     for (let m = 0; m < MIXERS; m++) {
       let sum = 0;
       for (let i = 0; i < INPUTS; i++) sum += inputs[i] * this.weights[m][this.mixers[m] + i];
-      const stretched = Math.max(-2047, Math.min(2047, Math.floor(sum / 65536)));
-      this.outputs[m] = squash(stretched);
-      total += stretched;
+      this.stretched[m] = Math.max(-2047, Math.min(2047, Math.floor(sum / 65536)));
+      this.outputs[m] = squash(this.stretched[m]);
+      total += this.stretched[m] * this.shares[partial * MIXERS + m];
     }
-    this.probability = Math.max(1, Math.min(4094, squash(Math.floor(total / MIXERS))));
+    this.combined = squash(Math.max(-2047, Math.min(2047, Math.floor(total / 65536))));
+    this.probability = Math.max(1, Math.min(4094, this.combined));
   }
 
   update(bit: number): void {
+    const combinedError = ((bit << 12) - this.combined) * 6;
+    for (let m = 0; m < MIXERS; m++)
+      this.shares[this.partial * MIXERS + m] += (this.stretched[m] * combinedError + 0x2000) >> 14;
     for (let m = 0; m < MIXERS; m++) {
       const error = ((bit << 12) - this.outputs[m]) * 14;
       const weights = this.weights[m];

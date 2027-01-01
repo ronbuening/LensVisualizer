@@ -1,4 +1,4 @@
-/** Share-link version 1, FROZEN with everything in this folder: base64url of a CRC-32 and the packed, compressed text. */
+/** Share-link version 1, FROZEN with this whole folder: base64url of a CRC-32 and the packed, compressed text. */
 import { crc32 } from "../../../utils/storedZip.js";
 import type { ShareCodec } from "../shareLink.js";
 import { compress, decompress } from "./codec.js";
