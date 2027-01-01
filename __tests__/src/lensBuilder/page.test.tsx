@@ -8,6 +8,8 @@ import { clearBrowserState, installMatchMediaMock, installResizeObserverMock, re
 import { parseUntrustedDraft } from "../../../src/lensBuilder/untrusted.js";
 import { createTemplate } from "../../../src/lensBuilder/draft.js";
 import { exportDataTs, exportJson } from "../../../src/lensBuilder/serialize.js";
+import { buildShareLink } from "../../../src/lensBuilder/share/shareLink.js";
+import { STORAGE_KEY } from "../../../src/lensBuilder/storage.js";
 import {
   DEBUG_CATALOG_KEYS,
   PUBLIC_CATALOG_KEYS,
@@ -292,5 +294,93 @@ describe("lens builder page", () => {
     expect(screen.getByRole("alert").textContent).toContain("at most 1 MB");
     expect(read).toHaveBeenCalledOnce();
     expect(JSON.parse(localStorage.getItem("surface-stop-lens-builder-v2")!)).toEqual(draft);
+  });
+
+  it("copies a link to the draft, drops it after an edit and shows the link when copying is blocked", async () => {
+    renderPage(<LensBuilderPage />);
+    await screen.findByText("Valid prescription");
+    const link = await buildShareLink(createTemplate());
+    fireEvent.click(screen.getByRole("button", { name: "Copy link" }));
+    expect(((await screen.findByLabelText("Share link")) as HTMLInputElement).value).toBe(link);
+    expect(navigator.clipboard.writeText).toHaveBeenCalledWith(link);
+    expect(screen.getByText(/^Link copied/)).toBeTruthy();
+    edit("L1 thickness", "4.5");
+    expect(screen.queryByLabelText("Share link")).toBeNull();
+    await screen.findByText("Valid prescription");
+    vi.mocked(navigator.clipboard.writeText).mockRejectedValue(new Error("blocked"));
+    fireEvent.click(screen.getByRole("button", { name: "Copy link" }));
+    expect(await screen.findByText(/^The browser blocked copying/)).toBeTruthy();
+    expect((screen.getByLabelText("Share link") as HTMLInputElement).value).not.toBe(link);
+  });
+
+  describe("shared lens preview", () => {
+    /* A cited book is the one source whose address the header links; such a lens declares no product format. */
+    const sharedDraft = () => ({
+      ...createTemplate(),
+      catalog: {},
+      name: "A visitor's triplet",
+      source: {
+        literature: { authors: ["A. Author"], title: "Lens book", year: 1950, locator: "p. 1", url: "https://x.test/" },
+      },
+    });
+    const openShared = async (draft = sharedDraft()) =>
+      renderPage(<LensBuilderPage />, {
+        initialEntries: [`/lens-builder/${new URL(await buildShareLink(draft)).hash}`],
+      });
+
+    it("draws the lens read-only, without its outside link, and leaves the reader's draft alone", async () => {
+      const own = exportJson({ ...createTemplate(), name: "My own work" });
+      localStorage.setItem(STORAGE_KEY, own);
+      const { container } = await openShared();
+      await screen.findByText(/A visitor shared this lens/);
+      expect(container.querySelector('svg[aria-label^="Lens cross-section"]')).toBeTruthy();
+      expect(screen.getByText("Lens book")).toBeTruthy();
+      expect(container.querySelector('a[href*="x.test"]')).toBeNull();
+      expect(screen.queryByLabelText("Lens editor")).toBeNull();
+      expect(localStorage.getItem(STORAGE_KEY)).toBe(own);
+      fireEvent.click(screen.getByRole("link", { name: "Open my own draft" }));
+      await screen.findByText("Valid prescription");
+      expect((screen.getByLabelText("Name") as HTMLInputElement).value).toBe("My own work");
+    });
+
+    it("asks before a copy replaces saved work, then edits and saves the whole shared draft", async () => {
+      localStorage.setItem(STORAGE_KEY, exportJson({ ...createTemplate(), name: "My own work" }));
+      const confirm = vi.spyOn(window, "confirm").mockReturnValue(false);
+      await openShared();
+      fireEvent.click(await screen.findByRole("button", { name: "Edit a copy" }));
+      expect(confirm).toHaveBeenCalledOnce();
+      expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).name).toBe("My own work");
+      confirm.mockReturnValue(true);
+      fireEvent.click(screen.getByRole("button", { name: "Edit a copy" }));
+      await screen.findByText("Valid prescription");
+      expect((screen.getByLabelText("Name") as HTMLInputElement).value).toBe("A visitor's triplet");
+      expect(localStorage.getItem(STORAGE_KEY)).toBe(exportJson(sharedDraft()));
+    });
+
+    it("does not ask when the saved draft is the untouched template", async () => {
+      localStorage.setItem(STORAGE_KEY, exportJson(createTemplate()));
+      const confirm = vi.spyOn(window, "confirm");
+      await openShared();
+      fireEvent.click(await screen.findByRole("button", { name: "Edit a copy" }));
+      await screen.findByText("Valid prescription");
+      expect(confirm).not.toHaveBeenCalled();
+      expect((screen.getByLabelText("Name") as HTMLInputElement).value).toBe("A visitor's triplet");
+    });
+
+    it("lists what is wrong with a lens it cannot draw and still offers the copy", async () => {
+      const draft = sharedDraft();
+      draft.surfaces[1].label = "1";
+      await openShared(draft);
+      await screen.findByText("It cannot be drawn:");
+      expect(screen.getByText(/surfaces\[1\]\.label "1" repeats/)).toBeTruthy();
+      expect(screen.getByRole("button", { name: "Edit a copy" })).toBeTruthy();
+    });
+
+    it("explains a damaged link", async () => {
+      renderPage(<LensBuilderPage />, { initialEntries: ["/lens-builder/#lens=1.abcdef"] });
+      expect(await screen.findByText(/This link is damaged/)).toBeTruthy();
+      expect(screen.queryByRole("button", { name: "Edit a copy" })).toBeNull();
+      expect(screen.getByRole("link", { name: "Open my own draft" })).toBeTruthy();
+    });
   });
 });
