@@ -4,7 +4,7 @@ import { builderButtonStyle } from "./CommitInput.js";
 
 /** Draft failures never report private draft data and always leave a local recovery action. */
 export default class BuilderErrorBoundary extends Component<
-  { children: ReactNode; onReset: () => void; theme?: Theme },
+  { children: ReactNode; onReset: () => void; resetLabel?: string; theme?: Theme },
   { failed: boolean }
 > {
   state = { failed: false };
@@ -21,7 +21,7 @@ export default class BuilderErrorBoundary extends Component<
             onClick={this.props.onReset}
             style={this.props.theme ? builderButtonStyle(this.props.theme) : undefined}
           >
-            Reset draft
+            {this.props.resetLabel ?? "Reset draft"}
           </button>
         </div>
       );

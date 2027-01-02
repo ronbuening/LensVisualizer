@@ -59,3 +59,9 @@ Checked and found correct: L1–L6 are the patent's own element designations, so
 
 Open: L3's rear land sits 0.375 mm ahead of the stop, against 1.23 mm in Fig. 10. With L3 raised to the doublet's 13.0 mm, the figure's q puts the cap end at 11.18 mm, where the deep R 18.454 face has a 3.77 mm sag. The absolute rim heights of Fig. 10 are not followed (see Light above).
 - 2026-11-04 coordinator note: doublet labels renamed from the CD series to D1… (corpus convention).
+
+## 2026-12-31 - Production layout check
+
+JP 2014-026184 A, Example 4, Fig. 10 on the page numbered 13, at infinity. The same design appears as Example 2 in the grant. Comparing the overlay with the archived manufacturer measurements, the tallest leading singlet, shoulder on L2, narrow stop between opposed hollow faces and level rear doublet agree. The retained larger blank heights reflect the maker section. The patent’s near-axial envelope alone would truncate the modeled corners.
+
+[Source](https://www.ricoh-imaging.co.jp/japan/products/lens/k/telephoto/smcpentax-da50/)

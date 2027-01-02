@@ -73,3 +73,12 @@ Follow-ups: the endpoint focal-length discrepancy remains queued in Section G.
 - The gap after S12 is the printed d12 at wide and tele. The source prints 6.99 mm at 28 mm; the file uses 5.99 mm,
   the correction its header documents. 28 mm is still a tabulated state, with that one value corrected.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Axial aperture
+
+[US 4,437,733, Embodiment 1](https://patents.google.com/patent/US4437733A/en).
+Only the 69 mm station flags, f/1.267 at S4 against f/1.2.
+The modeled S1–3 radii of 26.75 mm use the published 53.5 mm effective diameter.
+Clearing the requested beam needs about 26.78 mm at S1 as well as changes farther back.
+The shortfall is small enough that source rounding and the inferred iris plane matter.
+A larger blank would not justify increasing a specified clear diameter.

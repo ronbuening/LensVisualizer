@@ -59,3 +59,9 @@ Coverage stays 9/14, all five unresolved coordinates retained. Every source nume
 The patent prints a magnification and no object distance for this state. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 - Production layout check
+
+CN 116520542 A, Example 2, Fig. 3 at infinity. The section credited to Laowa by CineD shows a high thin front pair, an exceptionally long air space, the small biconvex lens ahead of the middle cluster, a second low block with a steep cemented boundary and a taller separated negative and positive at the rear. Relative heights agree with the 58 mm model. The scale of the middle cluster does not resolve the small chamfers well enough to replace the existing inferred edges over the macro range.
+
+[Source](https://www.cined.com/laowa-58mm-f-2-8-2x-ultra-macro-apo-lens-for-mirrorless-cameras-released/)

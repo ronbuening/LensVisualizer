@@ -209,8 +209,7 @@ magnitude of **186.784 mm**. This is a first-order field-curvature quantity and 
 higher-order balance that determines the final best-focus surface.
 
 The patent does not publish surface semi-diameters. The authored values are inferred from the f/1.5 marginal bundle,
-24 × 36 mm off-axis rays, a 600 dpi audit of Figure 2, and geometric clearance. The two pre-stop members now use
-11.5 mm rims, restoring the pronounced scale difference from the large front doublet, while the rear groups use
+24 × 36 mm off-axis rays, a 600 dpi audit of Figure 2, and geometric clearance. The pre-stop members taper from 14.75 to 10.25 mm in semi-diameter. The rear groups use
 11.5–11.9 mm rims. Positive edge thickness, valid spherical rim slopes, and non-intersecting air gaps were rechecked.
 
 No cover glass, filter, dummy plane, flare cutter, or mechanical component appears in the selected active prescription,

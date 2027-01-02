@@ -116,3 +116,9 @@ Direct source: `patents/US3736049.pdf`, PDF p.2 FIG.1 (600dpi/native300dpi), p.5
 The patent prints a magnification and no object distance for this state. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 - Cross-section evidence
+
+US 3736049 sole example Fig. 1 infinity. Nikon March 1972 sheet L-19 and manual p. 11 show a broad negative meniscus, narrow positive with nearly flat rear, smaller matching negative, central cemented pair and three close rear singlets. The factory taper and small bevels on the two negative converter elements support keeping the S2 and S6 lands. The handbook does not dimension them or specify the floating law.
+
+[pacificrimcamera.com p. 4](<https://www.pacificrimcamera.com/rl/00766/00766.pdf#page=4>) · [cameramanuals.org p. 12](<https://cameramanuals.org/lenses/nikon_nikkor_manual_lenses.pdf#page=12>)

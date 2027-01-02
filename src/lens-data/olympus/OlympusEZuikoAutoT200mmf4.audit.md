@@ -73,3 +73,8 @@ L2 now traces its printed 1.48749/69.8 as `Unmatched`: S-FSL5 matches nd but is 
 ## 2026-11-04 — L2 glass restored to S-FSL5
 
 The second review read Fig. 3a's g-line curve relative to d: −0.071 near the axis and +0.127 at the rim (f = 100, reading error ±0.009). The model gives −0.089 / +0.115 with L2 at its printed 1.48749/69.8 and −0.080 / +0.125 with S-FSL5's catalog curve. The patent's own plot favours the S-FSL5 dispersion, so L2 returns to S-FSL5 as a catalog equivalent, reversing the earlier revert made on the νd difference alone.
+
+## 2026-12-31 — Production section
+
+[OM production section archived by eSIF](https://esif.world-traveller.org/om-sif/lensgroup/images/200mmf4_diagram.jpg).
+US 3,838,911, Embodiment 2, Fig. 1 at infinity. A broad front positive, cemented second component with almost flat interface and two widely separated thin rear menisci agree, including the larger final rim.

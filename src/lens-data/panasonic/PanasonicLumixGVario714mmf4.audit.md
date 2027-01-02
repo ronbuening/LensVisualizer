@@ -45,3 +45,9 @@ file quotes no departure for 6A, the only changed asphere; its semi-diameter par
 - The source tabulates all three infinity states. The focal lengths match (7.2006 / 9.9053 / 13.6229 mm).
 - The zoom gaps after S10, the stop, S24, S26 and S29A match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Production drawing comparison
+
+US 2010/0194930 A1 Numerical Example 1 Fig. 1 at wide infinity. Panasonic Lumix G catalog printed p. 19 shows the deep front dome, two diminishing shells with a pink third lens, blue L4 beside the positive lens, long d10, three blue relay elements, slim separate focusing lens and larger pink-ended final pair. This is the wide-like position, not a calibration of d10 or 0.25 m travel. Front cuts remain schematic.
+
+[Panasonic Lumix G catalog, PDF p. 10](https://lens-club.ru/public/files/pdfs/a0236594e18362278e273097724f38f4.pdf#page=10)

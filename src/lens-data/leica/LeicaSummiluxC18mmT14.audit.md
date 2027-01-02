@@ -145,3 +145,11 @@ squashed above.
   - The same designer prints the same 44.800 mm F1 plane in US 8,508,864 B2 Examples 2 and 3 (Summilux-C 40 and 100).
 
 Follow-ups: none.
+
+## 2027-01-01 — Production specifications and optical evidence
+
+EP 2321688 B1 Embodiment 1 Fig. 7 F2. Duclos, B&H 11 410 F and Leica Store Miami each specify ten iris blades for the 18 mm. This constrains aperture shape without locating the moving front group or changing transmission to geometric aperture.
+
+Record 10 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[ducloslenses.com](https://www.ducloslenses.com/collections/summilux/products/18mm-t1-4-summilux-c) · [bhphotovideo.com](https://www.bhphotovideo.com/c/product/1233339-REG/leica_11_410_f_summilux_c_18mm_lens_feet.html/overview) · [leicastoremiami.com](https://leicastoremiami.com/collections/best-selling-products/products/leica-summilux-c-18mm-t1-4-pl-mount-markings-in-feet)

@@ -290,6 +290,8 @@ const LENS_DATA = {
     },
   ],
 
+  // Fig. 1. The first rim spans about 236 px at 40.4 mm diameter.
+  // Extend S2 from 16.2 to 20.2 mm.
   surfaces: [
     {
       label: "1A",
@@ -307,7 +309,7 @@ const LENS_DATA = {
         A14: 6.2892e-21,
       },
     },
-    { label: "2", R: 27.8483, d: 5.9106, sd: 16.2 },
+    { label: "2", R: 27.8483, d: 5.9106, sd: 16.2, rimExtensionSd: 20.2 },
     {
       label: "3A",
       R: 75.5339,

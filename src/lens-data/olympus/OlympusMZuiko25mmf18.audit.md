@@ -201,3 +201,9 @@ Focus movement. The table gives d8 = 8.0395 → 5.1012 mm and d13 = 1.6000 → 4
 Engine comparison before → after: wide-open f-number 1.82 → 1.82, half-field 28.248° → 28.248°, corner coverage 10.80 of 10.80 mm at 24.1° in both, image-circle floor clear, surface validator without errors, no axial clip and no blocked corner chief at either focus end. No aspheric semi-diameter changed, so the departure table stands.
 
 Open limitations: flat lands cannot be drawn, so L1, L4 and L5 remain bevelled; the L8 rear rim sits 0.65 mm nearer L9 than the drawn land; D2 and L7 remain 9 % and 6 % taller than drawn; the movement overlay counts six annotated units for a three-group lens.
+
+## 2026-12-31 — Production drawing comparison
+
+JP 2015-075501 A Numerical Example 1, Fig. 1 on PDF p. 24. The original M.Zuiko 25/1.8 diagram marks the same aspheric elements L3 and L7. The nested front menisci, doublets flanking the diaphragm and two narrow rear menisci agree. The long central space and short gap following L7 match the infinity configuration (8.0395 and 1.6 mm) more closely than 250 mm focus (5.1012 and 4.5383 mm). The factory drawing shows recessed steps on the thick edges of L1, L4 and L5. A single vertical land at each existing curve end would omit the return step. Retain the estimated clear arcs and bevels.
+
+[Section 1](https://jp.omsystem.com/product/lens/single/premi/25_18/feature.html) [Section 2](https://jp.omsystem.com/cms/content/000114335.jpg)

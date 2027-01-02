@@ -32,7 +32,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  quantities validated against on-axis and off-axis ray envelopes, the       ║
  * ║  patent Y=21.6 mm field anchor, the 600-dpi Figure-4 silhouette, and the    ║
  * ║  current edge/slope/cross-gap constraints. Figure-relative rims reduce     ║
- * ║  L4-L6 and slightly enlarge L8; L3 remains geometry-capped at 16.0 mm.      ║
+ * ║  L4-L6. L5 and L6 have square rims sized to pass the f/3.5 beam.          ║
  * ║                                                                            ║
  * ║  GLASS: The patent supplies d-line nd/vd only. Coordinate-compatible         ║
  * ║  catalog curves are supplier-neutral coefficient proxies; no production     ║
@@ -176,11 +176,11 @@ const LENS_DATA = {
     { label: "6", R: 69.199, d: 5.5, sd: 16.0 },
     { label: "7", R: 41.501, d: 4.0, sd: 14.5, medium: 4 },
     { label: "8", R: 251.042, sd: 14.0 },
-    { label: "9", R: 100.564, d: 2.6, sd: 12.5, medium: 5 },
-    { label: "10", R: -292.325, d: 0.1, sd: 12.5 },
-    { label: "11", R: 39.613, d: 4.0, sd: 11.5, medium: 6 },
+    { label: "9", R: 100.564, d: 2.6, sd: 13.1, medium: 5 },
+    { label: "10", R: -292.325, d: 0.1, sd: 13.1 },
+    { label: "11", R: 39.613, d: 4.0, sd: 13.2, medium: 6 },
     // r12 is the resolved overstruck source row; see file header and audit.
-    { label: "12", R: 149.473, d: 0.1, sd: 11.5 },
+    { label: "12", R: 149.473, d: 0.1, sd: 13.2 },
     { label: "13", R: 22.672, d: 5.5, sd: 14.5, medium: 7 },
     // d14 = 5.50 mm total. Source gives no numerical STO split; neutral model assumption:
     // 2.75 + 2.75 mm.

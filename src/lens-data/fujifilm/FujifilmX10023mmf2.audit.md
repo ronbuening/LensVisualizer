@@ -117,3 +117,9 @@ The 2026-09-24 and 2026-09-25 audits above independently modeled the same PP pla
 The merged data keeps the 2026-09-24 semi-diameters and N-BK7 label, and writes the trailing gap as the exact
 expression 5.53 − 2.80 − 2.33/1.51680 (≈ 1.194 mm) instead of the rounded 1.19 mm, so no rounding enters the published
 BF. The difference is 0.004 mm, below one depth of focus. Image-plane offset −0.003651 mm (limit 0.047005 mm).
+
+## 2026-12-31 — Production drawing comparison
+
+US 2012/0069456 A1 Example 1 Fig. 2 at infinity. Both built-in lens sections on p. 6 of Fujifilm’s X100T brochure show the small cemented front pair, diaphragm space, short meniscus before a much thicker cemented group and expanding rear pair with a plane exit. The same sequence of lens radii occurs in the TCL patent US 2015/0226942 A1 Table 7. Its last glass is 2.88 mm thick and PP is 2.80 mm, while this example specifies 3.08 and 2.33 mm. The original X100-series layout is corroborated, not a shared numerical prescription or a near-focus station.
+
+[Section 1](https://media.dustin.eu/media/d200001003286982/x100t-produktinformasjon-1.pdf#page=6)

@@ -106,3 +106,9 @@ Directly inspected `patents/CN120686438A.pdf`, Example 1 Figure 1 (PDF p.21, 600
 All fifteen lens nd/νd rows match Table 1 and resolve to the already qualified catalog proxies. The source's misplaced CG row, its 1.5168/64.198 pair and current Abbe fallback remain explicitly qualified. L02/L03/L04 Abbe bounds support low primary dispersion, not measured partial dispersion; inferred APD flags remain and no line indices or dPgF are invented. The two fitted aspheres, unresolved source table and infinity-only scope are preserved.
 
 `audit:surface` and `audit:image-circle` passed. Nine prepared-state SVG probes were generated, rasterized and viewed, each with fifteen finite paths and zero renderer trim; the prime's inactive controls repeat the static state. Scoped resolver/catalog consistency passed; shared dispersion/resolver/partial-dispersion tests passed (3 files/94 tests).
+
+## 2026-12-31 - Production layout check
+
+CN 120686438 A, Example 1, Fig. 1 at infinity. The AF 85/1.4 Pro FE construction sheet reproduced by Optyczne shows four high front arcs followed by the stepped, smaller cemented pair. The deep cut faces the large central space. The rear starts with a biconcave and positive pair and ends in closely nested elements at nearly equal height. The two existing lands retain that front step. The FE illustration confirms the layout only and does not independently verify the Z version or the fitted aspheres.
+
+[Source](https://www.optyczne.pl/21172-news-Viltrox_AF_85_mm_f_1.4_Pro.html)

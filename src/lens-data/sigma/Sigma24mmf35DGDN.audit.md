@@ -347,3 +347,9 @@ Open limitations. The engine half-field estimate stays 1.8° under the patent's 
 limited by surface 17A, which would need about 10.0 mm to reach the patent angle against the 9.46 mm the air-gap
 rule allows. The corner chief ray itself clears 17A (9.37 mm needed). The aperture read-out stays F/3.62 at the
 near end, where the patent prints 3.92. The three chamfers listed above remain.
+
+## 2026-12-31 — Front element shoulder
+
+JP 2022-067328 A, Numerical Example 1, PDF p. 21. The concave face of the first element ends in a flat shoulder. The [manufacturer section](https://www.sigma-global.com/lenses/c021_24_35_specification_01.png) confirms the front element layout. In the patent drawing (section crop scaled to 560 px on its long side), the curved opening spans roughly 208 px across a 270 px blank. These are visual estimates for identifying the shoulder. The modeled blank diameter remains 24.2 mm.
+
+Extended the flat on S2 from 9.3 to 12.1 mm to meet the front rim. The optical semi-diameter stays at 9.3 mm. The rim clearance check passed. Sampled diffraction MTF and illumination results were unchanged at full and half stop radius at the initial focus and zoom settings.

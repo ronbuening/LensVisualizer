@@ -48,3 +48,17 @@ Patent: US 2025/0231383 A1. PDF pages below use the one-based PDF page index.
 TABLE 7: "Object" row has D0 in Thickness, immediately before surface 1 (PDF p. 25, printed p. 7); ¶0082 specifies thickness and intervals in millimeters. This defines the declared distance from the object plane to the first surface.
 
 The published flags already include the declared keyframes. All gap values, surfaces, image-plane settings and existing focus controls are retained.
+
+## 2026-12-31 — Cross-section and rim check
+
+US 2025/0231383 A1, Embodiment 3, Fig. 9, wide end. The 25 mm bar spans about 148 px. S8 ends at 15.6 mm. Its shoulder extends to about 113 px (19.1 mm). Samyang shows the same step behind the front triplet. Only the rear shoulder is modeled. The opposite side of this compound element remains approximate.
+
+The lands leave the optical caps unchanged. At the initial zoom and focus, sampled 10 and 30 lp/mm MTF and illumination results agree with the previous model at full and half pupil radius.
+
+[Manufacturer section](https://cdn.lksamyang.com/public/legacy/product_media/assets/images/jeon/sp.png)
+
+## 2026-12-31 - Design aperture at infinity
+
+[US 2025/0231383 A1](https://patents.google.com/patent/US20250231383A1/en), Embodiment 3, Table 9 (PDF p. 25).
+
+Changed the infinity apertures from f/2, f/2.5, f/2.8 to f/2.07, f/2.63, f/2.9. Residual axial clipping occurs at S20, S20 and S16 respectively. Preserve the illustrated glass heights. Axial trace at full aperture in station order gives f/2.091 (S20), f/2.665 (S20), f/2.964 (S16).

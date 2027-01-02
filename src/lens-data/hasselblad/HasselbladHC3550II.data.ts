@@ -210,7 +210,8 @@ const LENS_DATA = {
   /* ── Surface prescription ── */
   surfaces: [
     { label: "1", R: 44.666, d: 9.2, sd: 27.2, medium: 1 },
-    { label: "2", R: 26.888, d: 6.47, sd: 20.5 },
+    // Fig. 1 shows a flat shoulder outside the clear opening on L1.
+    { label: "2", R: 26.888, d: 6.47, sd: 20.5, rimExtensionSd: 27.2 },
     { label: "3", R: 85.626, d: 6.5, sd: 19.0, medium: 2 },
     { label: "4", R: 26.887, d: 8.32, sd: 17.2 },
     { label: "5", R: 97.855, d: 9.89, sd: 16.2, medium: 3 },

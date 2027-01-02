@@ -334,9 +334,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 9.2, nominalFNumber: 2.0, published: true, label: "9.2 mm" },
-      { focalLengthMm: 18.2, nominalFNumber: 2.18, published: true, label: "18.2 mm" },
-      { focalLengthMm: 35.5, nominalFNumber: 2.4, published: true, label: "35.5 mm" },
+      { focalLengthMm: 9.2, nominalFNumber: 2.007, published: true, label: "9.2 mm" },
+      { focalLengthMm: 18.2, nominalFNumber: 2.176, published: true, label: "18.2 mm" },
+      { focalLengthMm: 35.5, nominalFNumber: 2.328, published: true, label: "35.5 mm" },
     ],
     step: 0.001,
   },
@@ -390,7 +390,7 @@ const LENS_DATA = {
     },
   },
 
-  aperture: { fStops: [2, 2.4, 2.8, 4, 5.6, 8, 11, 16], maxFNumber: 16 },
+  aperture: { fStops: [2, 2.4, 2.8, 4, 5.6, 8, 11], maxFNumber: 11, blades: 7 },
 
   /* ── Filter plate and sensor cover (patent surfaces 29–32): traced, not drawn ── */
   rearPlates: [

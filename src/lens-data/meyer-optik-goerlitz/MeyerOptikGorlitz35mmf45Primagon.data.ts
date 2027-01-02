@@ -161,7 +161,7 @@ const LENS_DATA = {
 
   /* ── Aperture ── */
   // Calibrated modeled value, not an independently measured production stop.
-  aperture: { nominalFNumber: 4.5, fStops: [4.5, 5.6, 8, 11, 16] },
+  aperture: { nominalFNumber: 4.5, fStops: [4.5, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 10 },
 
   /* ── Visual group annotations ── */
   groups: [

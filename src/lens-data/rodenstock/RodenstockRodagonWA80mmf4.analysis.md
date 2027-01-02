@@ -66,7 +66,7 @@ $n_d = 1.62041$, $\nu_d = 60.32$. Glass: N-SK16 (Schott). $f = +86.311\,\text{mm
 
 L3 is the isolated positive meniscus in the front half. Its two positive radii make it convex to the object side and concave toward the stop. It is the principal positive element in the front half after the weakly negative cemented doublet.
 
-The patent notes that the directly adjacent non-cemented lenses touch at the circumference. For the L2/L3 pair, the scaled $r_3$ to $r_4$ air gap would close at a semi-diameter of about 8.60 mm. The data file uses 8.25 mm for those facing surfaces, preserving the mechanical intent while avoiding literal cross-gap contact in the renderer.
+The patent notes that the directly adjacent non-cemented lenses touch at the circumference. For the L2/L3 pair, the scaled $r_3$ to $r_4$ air gap would close at a semi-diameter of about 8.60 mm. The data file uses 8.10 mm for $r_3$ and 8.00 mm for $r_4$, preserving the mechanical intent while avoiding literal cross-gap contact in the renderer.
 
 ### L4 — Positive Meniscus, Concave to Object
 
@@ -82,7 +82,7 @@ $n_d = 1.61336$, $\nu_d = 44.49$. Glass: N-KZFS4 class (Schott-preferred). $f = 
 
 L5 is the negative component of the rear cemented doublet. It is materially paired with L2 but is optically weaker because its powered surface has a longer radius at production scale. This difference is one of the ways the design avoids strict symmetry.
 
-The L4/L5 facing surfaces are also a near edge-touch pair. The scaled $r_7$ to $r_8$ air gap closes at about 8.47 mm semi-diameter. The data file uses 8.05 mm for the facing surfaces, again preserving a small clearance for renderer stability.
+The L4/L5 facing surfaces are also a near edge-touch pair. The scaled $r_7$ to $r_8$ air gap closes at about 8.47 mm semi-diameter. The data file uses 8.00 mm for $r_7$ and 8.02 mm for $r_8$, again preserving a small clearance for renderer stability.
 
 ### L6 — Plano-Convex Positive
 
@@ -128,7 +128,7 @@ The e-line computed focal length differs from the patent's normalized value by a
 
 The Rodenstock technical table lists a 77.0 mm flange focal length at infinity for the production 80mm Rodagon-WA. That is a mechanical datum from the mounting shoulder, not the same datum as the computed 62.09 mm distance from the final glass surface. The two values are compatible once the barrel geometry and rear-edge offset are recognized as separate from the optical last-surface datum.
 
-The inferred semi-diameters were also checked geometrically. The maximum element front/rear semi-diameter ratio is 1.245, the narrow edge-contact gaps retain approximately 10.5% of their center air spacing at the chosen semi-diameter, and the modeled elements retain positive edge thickness with the selected clear apertures.
+The inferred semi-diameters were also checked geometrically. The outer glass extends beyond the clear apertures on both sides of the stop. The model approximates the beveled edges with flat lands and retains positive edge thickness and clearance across both narrow gaps.
 
 ## Design Heritage and Context
 

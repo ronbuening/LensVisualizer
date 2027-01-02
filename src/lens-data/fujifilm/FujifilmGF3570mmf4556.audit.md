@@ -17,3 +17,9 @@ Patent: US 2022/0236544 A1, Example 1
 - The source tabulates all three infinity states. The focal lengths match (36.046 / 49.434 / 67.893 mm).
 - The zoom gaps after S7, S15 and S19 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 - Design aperture at infinity
+
+[US 2022/0236544 A1](https://patents.google.com/patent/US20220236544A1/en), Example 1, Table 2 (PDF p. 42).
+
+Changed the infinity apertures from f/4.5, f/4.8, f/5.6 to f/4.62, f/4.78, f/5.76. The model derives the iris radius from the design speed and preserves the marketed rating. Axial trace at full aperture in station order gives f/4.620 (STO), f/4.780 (STO), f/5.760 (STO).

@@ -31,3 +31,9 @@ Printed pair 1.52054 / 69.7. L1 now takes the curve of the discontinued SCHOTT P
 −0.0019 in nd and +0.19 in νd. The trace keeps the printed nd; only the dispersion curve changes. On axis at infinity,
 relative to the d focus, g moves from −0.015 to −0.031 mm, F from −0.125 to −0.134 mm and C from +0.152 to +0.155 mm.
 That is 0.012 % of the focal length. The patent's only drawing is the lens section, so there is no colour check.
+
+## 2027-01-01 — Production drawing comparison
+
+CH 479879 sole infinity. Schacht Travemat PDF p. 14 left, third row, S-Travenar 2.8/135. Narrow front against thick positive, a visible separation ahead of the deeply hollowed negative and a thinner, reduced rear after open space agree. The adjacent 3.5/135 has a much longer separation. P. 13 specifies preset for the S 2.8. The small silhouette does not measure edge lands or locate the iris.
+
+[cameramanuals.org, PDF p. 14](https://www.cameramanuals.org/flashes_meters/exakta_travemat.pdf#page=14) · [cameramanuals.org, PDF p. 13](https://www.cameramanuals.org/flashes_meters/exakta_travemat.pdf#page=13)

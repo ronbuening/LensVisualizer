@@ -44,3 +44,9 @@ Final checks are recorded in the shared batch record.
 - The zoom gap after S7 matches the print at every station.
 - The gap after S15 is the file's calculated image distance, not a transcribed row.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Production geometry follow-up
+
+JP S57-19708 A Example 1, Fig. 1(a–b) p. 6 at infinity. The archived constant f/4 version shows the short intercell gap of the telephoto view (b), deep taper of the second element, narrow third and converging rear assembly. The patent f/3.5 remains distinct from the marked f/4.
+
+[Production reference](https://www.buhla.de/Foto/Konica/Objektive/e35-70_4.html)

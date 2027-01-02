@@ -146,7 +146,7 @@ where $c = 1/R$ and $k = 0$ is a spherical base. The data file therefore stores 
 | S21 | L27 front | 0 | -6.4801e-5 | +2.2496e-7 | +6.4591e-10 | -9.7531e-12 | +2.1426e-14 |
 | S22 | L27 rear | 0 | -2.7344e-5 | +2.8107e-7 | +6.1650e-10 | -7.7377e-12 | +1.5239e-14 |
 
-Using the semi-diameters assigned in the data file, the departure from the same-radius spherical base is approximately -0.147 mm at S1, -1.410 mm at S2, -1.022 mm at S21, and +0.328 mm at S22. These values are quoted only at the verified data-file clear apertures; they should not be generalized to unknown production mechanical diameters.
+Using the semi-diameters assigned in the data file, the departure from the same-radius spherical base is approximately -0.936 mm at S1, -2.495 mm at S2, -1.022 mm at S21, and +0.328 mm at S22. These values are quoted only at the verified data-file clear apertures; they should not be generalized to unknown production mechanical diameters.
 
 ## Conditional Expressions
 
@@ -179,7 +179,7 @@ The prescription was re-extracted from the patent tables and recalculated indepe
 | Petzval sum | not listed | +0.002937 mm⁻¹ | Surface-by-surface $φ/(n n')$ formula |
 | Close magnification | -0.172 | -0.1716 | Close-focus gaps d10 = 2.84, d22 = 7.94 |
 
-The data-file clear apertures are not patent values. They are engineering estimates for rendering and tracing, and the tightest checks are the S2 rim limit and the S20-S21 air-gap clearance. All listed element shapes were verified directly from the radius signs and the patent prose in ¶0077-¶0082.
+The data-file clear apertures are not patent values. The front element reaches a 23.5 mm radius in Figure 1 at the patent scale. Its rear asphere ends near 17.2 mm and the remaining flat shoulder is opaque. These dimensions are estimates. The air gap between S20 and S21 also constrains the rear clear apertures. All listed element shapes were verified directly from the radius signs and the patent prose in ¶0077-¶0082.
 
 ## Sources
 

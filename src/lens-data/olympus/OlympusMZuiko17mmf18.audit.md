@@ -36,3 +36,13 @@ Distance-reference basis: `patent-defined`. The patent states: “物像間距�
 - State 0/1: d9=5.7877, d14=3.4951 mm. The printed finite-spacing column matches these authored gaps.
 
 Residuals retain the authored prescription and image plane. Every declared state already has its published-focus flag.
+
+## 2026-12-31 — Aperture and production evidence
+
+JP2013186458 A Numerical Example 3 Fig. 3 infinity. First-generation Olympus 17/1.8 section supports the deep front meniscus, opposed compact pairs before the stop, pinched negative behind it, thicker positive and separate thin final glass. Drawing is too small to determine exact seams or shoulders.
+
+JP 2013-186458 A, Example 3, paragraph 0080, pp. 21–22. Use f/1.716 at infinity. The f/1.8 production setting remains selectable.
+
+At infinity the traced f-number changed from 1.8000 to 1.7160. The stop limits the axial beam. At full and half stop radius the largest absolute change in the converged photopic diffraction MTF samples at 10 and 30 lp/mm was 0.0567. The largest sampled relative illumination change was 0.0323. Surface validation and the image-circle check pass. No hidden trim appeared across the sampled states.
+
+[Olympus lens catalog, PDF p. 12](https://m.media-amazon.com/images/I/C1JlWGLSzmS.pdf#page=12)

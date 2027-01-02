@@ -21,9 +21,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║    The resulting tele-end paraxial magnification is 0.2731x.              ║
  * ║                                                                            ║
  * ║  NOTE ON APERTURE:                                                         ║
- * ║    Sony publishes the marketed endpoint range f/4-5.6. The 167 mm         ║
- * ║    control point uses f/4.5 because it falls in the documented 100-200 mm ║
- * ║    production interval. Patent f-numbers remain design metadata only.      ║
+ * ║    Embodiment 6 (PDF p. 51) sets the three design apertures to            ║
+ * ║    f/4.11, f/5.18 and f/5.79. Sony markets the lens as f/4–5.6.           ║
  * ║                                                                            ║
  * ║  NOTE ON GLASS:                                                            ║
  * ║    The patent gives nd and vd, not supplier names. Hoya names below are    ║
@@ -320,11 +319,11 @@ const LENS_DATA = {
   ],
 
   zoom: {
-    // (moved from nominalFno) The 167 mm control point falls within the measured 100-200 mm f/4.5 production interval.
+    // Embodiment 6, Various Data, PDF p. 51.
     stations: [
-      { focalLengthMm: 72.0562, nominalFNumber: 4, published: true, label: "70 mm" },
-      { focalLengthMm: 167.0619, nominalFNumber: 4.5, published: true },
-      { focalLengthMm: 388.0927, nominalFNumber: 5.6, published: true, label: "400 mm" },
+      { focalLengthMm: 72.0562, nominalFNumber: 4.11, published: true, label: "70 mm" },
+      { focalLengthMm: 167.0619, nominalFNumber: 5.18, published: true },
+      { focalLengthMm: 388.0927, nominalFNumber: 5.79, published: true, label: "400 mm" },
     ],
     step: 0.002,
   },
@@ -390,7 +389,7 @@ const LENS_DATA = {
     },
   },
 
-  aperture: { fStops: [4, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32, blades: 9, bladeRoundedness: 1 },
+  aperture: { fStops: [4, 5.6, 8, 11, 16, 22, 32], maxFNumber: [22, 32], blades: 9, bladeRoundedness: 1 },
 
   groups: [
     { text: "G1 (+)", fromSurface: "1", toSurface: "5" },

@@ -32,3 +32,15 @@ All 16 glass annotations now name their coordinate-compatible catalog proxy. L8/
 - The source tabulates both infinity states. The focal lengths match (7.55 / 12.59 mm).
 - The zoom gaps after S11, S22A, S26A and S30 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 - Production section comparison
+
+JP 2022-155067 A, Example 1, Fig. 1 at both zoom limits. [Manufacturer section](https://www.sony.de/electronics/e-objektive/sel814g).
+
+Sony SEL814G shares the strongly domed entrance and descending negative group. The wide panel places L7 by the small L8–10 block. The commercial drawing isolates a thin element in the large central interval. The patent also gives 7.55–12.59 mm at about f/2.9. Retain the prototype classification pending a station-specific comparison.
+
+## 2026-12-31 - Production reference check
+
+JP 2022-155067, Example 1, Fig. 1 at infinity. The wide and tele panels change d11 from 14.4 to 1.2 mm. In both, L7 ends 2 mm ahead of the stop with a further 1.3 mm to L8. Even interpolation leaves the L7–L8 vertex gap fixed at 3.3 mm. Sony shows a thin element isolated roughly halfway across the wide central interval. A change of zoom station alone cannot give that placement while preserving the patent rear block. The shared 16/13 count cannot reconcile the sections. Keep the 7.55–12.59 mm prototype and its f/2.90–2.89 values separate from the marketed 8–14 mm f/3.5.
+
+[Source 1](https://www.sony.de/electronics/e-objektive/sel814g) · [Source 2](https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel814g/specifications)

@@ -220,7 +220,7 @@ const LENS_DATA = {
   },
 
   /* ── Aperture configuration ── */
-  aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { blades: 6, nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
   // Patent Example 1 publishes 2W = 92° for this rectilinear retrofocus design.
   projection: { kind: "rectilinear", fullFieldDeg: 92, maxTraceFieldDeg: 46 },

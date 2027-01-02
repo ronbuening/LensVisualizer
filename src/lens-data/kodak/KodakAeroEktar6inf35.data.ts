@@ -17,9 +17,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  gives no axial coordinate. The stop is placed at the midpoint of  ║
  * ║  S2; its radius is derived from the design f-number (f/3.5).       ║
  * ║                                                                    ║
- * ║  Semi-diameters: inferred from 14.7° semi-field ray envelopes,     ║
- * ║  then constrained by sd/|R| < 0.90, element SD ratio ≤ 1.25,       ║
- * ║  edge thickness, and signed cross-gap sag intrusion.               ║
+ * ║  Semi-diameters: inferred from Fig. 1 and the section for          ║
+ * ║  Kodak 829871 (Lens Data Information Sheet 2-69). Preserve         ║
+ * ║  off-axis clipping. No numerical clear diameters are listed.       ║
  * ║                                                                    ║
  * ║  Focus: no internal focus mechanism is specified. The BF variable  ║
  * ║  is a unit-focus visualization control to 10 m, not patent data.   ║
@@ -131,17 +131,17 @@ const LENS_DATA = {
   ],
 
   surfaces: [
-    { label: "1", R: 72.7095, d: 9.5951, sd: 43.0, medium: 1 },
-    { label: "2", R: 135.0471, d: 0.6092, sd: 39.0 },
-    { label: "3", R: 43.5739, d: 10.5089, sd: 33.0, medium: 2 },
-    { label: "4", R: 82.9443, d: 5.3306, sd: 32.0, medium: 3 },
-    { label: "5", R: 31.1003, d: 27.4146, sd: 27.8 },
+    { label: "1", R: 72.7095, d: 9.5951, sd: 31.5, medium: 1 },
+    { label: "2", R: 135.0471, d: 0.6092, sd: 31.5 },
+    { label: "3", R: 43.5739, d: 10.5089, sd: 26, medium: 2 },
+    { label: "4", R: 82.9443, d: 5.3306, sd: 26, medium: 3 },
+    { label: "5", R: 31.1003, d: 27.4146, sd: 21 },
     { label: "STO", R: "flat", d: 27.4146 },
-    { label: "6", R: -36.3243, d: 3.0461, sd: 29.0, medium: 4 },
-    { label: "7", R: -2180.9802, d: 9.4428, sd: 28.0, medium: 5 },
-    { label: "8", R: -45.7671, d: 0.1523, sd: 28.0 },
-    { label: "9", R: -1541.3072, d: 7.4629, sd: 31.0, medium: 6 },
-    { label: "10", R: -114.273, sd: 35.0 },
+    { label: "6", R: -36.3243, d: 3.0461, sd: 20.5, medium: 4 },
+    { label: "7", R: -2180.9802, d: 9.4428, sd: 25.5, medium: 5 },
+    { label: "8", R: -45.7671, d: 0.1523, sd: 25.5 },
+    { label: "9", R: -1541.3072, d: 7.4629, sd: 28, medium: 6 },
+    { label: "10", R: -114.273, sd: 28 },
   ],
   sensorStack: {
     source: "none",

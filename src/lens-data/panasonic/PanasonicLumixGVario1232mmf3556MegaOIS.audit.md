@@ -249,3 +249,9 @@ Coordinator follow-up (same day): S2 now carries the land Fig. 3 draws behind L1
 (engine half-field 38.397° → 38.404°, F/3.62286, vignetting identical). The figure draws the cap ending near
 7.9–8.0 mm on a 9.9 mm edge (panel (b), 18.47 px/mm), q ≈ 0.80–0.81; the land is 1.3 mm. The surface validator,
 including the inferred-cut beam check, and the aperture, image-circle and field-coverage audits pass.
+
+## 2026-12-31 - Production section comparison
+
+US 2015/0097989 A1, Numerical Example 2, Fig. 3(a) at wide infinity. [Manufacturer section](https://panasonic.jp/dc/products/H-FS12032.html).
+
+Panasonic H-FS12032 explicitly illustrates the extended wide state at left. The deep negative lead, two thin elements, large gap to a short positive and paired cell, biconcave singlet and tall biconvex rear lens agree. Exclude the 24 mm storage position at right. Retain the modeled clear apertures. The schematic does not resolve additional bevels or lands.

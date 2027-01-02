@@ -79,3 +79,8 @@ Plots, Figs. 2A–2C on page 3, read against each plot's own thin axis line beca
 Text: the header comment and the analysis now give the drawn land position (about 21 mm, 0.85 of the drawn edge) and the analysis adds the colour comparison. No numeric field changed.
 
 Limitations: the F-line and g-line offsets rest on catalog-equivalent glass and cannot be settled from nd and νd alone; the L3 chamfers are not drawn.
+
+## 2026-12-31 — Production section
+
+[OM production section archived by eSIF](https://esif.world-traveller.org/om-sif/lensgroup/images/180mmf28_diagram.jpg).
+US 4,114,992, Embodiment 1, Fig. 1 at infinity. The four close front singlets taper in height. Both sections show the flat land behind L4 and the smaller isolated positive behind the iris.

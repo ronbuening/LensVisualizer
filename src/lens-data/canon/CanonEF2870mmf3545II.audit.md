@@ -201,3 +201,11 @@ that the opening is constant. Keep R18 omitted. A drawing at another setting or 
 - The gap after S17 is the sum of two printed rows.
 - The gap after S21 is the file's calculated image distance, not a transcribed row.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+JP H01-189622 A Numerical Example 1 Fig. 1 p. 6, telephoto at infinity. The Canon EOS 630 system brochure gives f/22–29 in the EF 28–70 mm f/3.5–4.5 II entry, 10 elements in nine groups and 10.1 oz. It cannot set the asphere rim or the heights of the separated rear pair beyond FP.
+
+Change the smallest selectable aperture from f/29 to f/22–29. Intermediate limits follow the standard zoom interpolation between the published endpoints. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[Canon EOS 630 system brochure](https://device.report/m/399d56274ef7f4a3966219083530376bdb3238e0d47eb930096e7cce766b157f)

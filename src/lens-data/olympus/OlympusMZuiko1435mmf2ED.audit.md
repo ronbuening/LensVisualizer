@@ -30,3 +30,26 @@ Distance-reference basis: `patent-defined`. The patent states on PDF p. 18, colu
 - State 2/1: D6=26.5, D14=0.85, D18=9.57, BF=46.6 mm. The printed finite-spacing column matches these authored gaps.
 
 Residuals retain the authored prescription and image plane. Every declared state already has its published-focus flag.
+
+## 2026-12-31 — Axial aperture
+
+[US 8,081,392 B2, Example 3](https://patents.google.com/patent/US8081392B2/en).
+At infinity S30 limits 22.08 and 34.28 mm to f/2.111 and f/2.279 against f/2.04.
+The S30–31 gap is invariant through zooming and focusing. For the −44.725 and −40.315 mm
+radii and 0.17 mm vertex gap, signed sag leaves 0.0424 mm at 10 mm. A shared 11.3 mm edge
+would leave only 0.0050 mm against the 0.017 mm minimum. The issue is the clearance margin,
+not a literal intersection. No new evidence supports unequal blank heights.
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+US 8081392 Numerical Example 3 Fig. 3(a–c) infinity. Olympus 2007 announcement p. 9 gives floating internal focus to 0.35 m, nine diaphragm blades, f/22 and an aspheric ED element in addition to two ED and another asphere. It does not quantify float motion or the G2R clear opening. The axial warning remains independent.
+
+Record the 9 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[sec.gov, PDF p. 87](https://www.sec.gov/Archives/edgar/vprr/0702/07028240.pdf#page=87)
+
+## 2027-01-01 — Optical layout and production evidence
+
+US 8081392 Numerical Example 3 Fig. 3(a–c) infinity. Photographed color-coded SWD plate against wide panel a. Tall nested front, high-shouldered pink negative, thin prism-like G2R, long iris gap, two post-stop positives and cupped waist then green and orange rear positives agree. The illustration does not license enlarging the limiting pupil.
+
+[lenstip.com](https://www.lenstip.com/upload2/34834_oly_1435_1.jpg) · [lenstip.com](https://www.lenstip.com/260.3-Lens_review-Olympus_Zuiko_Digital_ED_14-35_mm_f_2.0_SWD_Build_quality.html) · [sec.gov, PDF p. 87](https://www.sec.gov/Archives/edgar/vprr/0702/07028240.pdf#page=87)

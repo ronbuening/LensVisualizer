@@ -420,6 +420,7 @@ const LENS_DATA = {
     "description": "The model covers infinity only. Tamron's 0.98 m minimum focus distance is catalog metadata; the patent gives no finite-focus travel. The zoom path between the three printed states is interpolated with fixed total length and paraxial image-plane constraints. The soft control moves the rear relay elements while holding the sensor fixed, without refocusing the soft image."
   },
   "aperture": {
+    "blades": 8,
     "nominalFNumber": 2.8,
     "fStops": [
       2.8,

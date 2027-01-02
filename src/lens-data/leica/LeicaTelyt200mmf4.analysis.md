@@ -34,13 +34,13 @@ The example is identified with the Leitz Telyt 1:4/200 mm for the Visoflex refle
 
 1. The patent text addresses the adaptation of its parent principle to a 200 mm objective at a larger aperture than the 400 mm designs of the parent (p. 1 col. 1, lines 15–25), and the example is a 200 mm-class 1:4 objective with a 12° field.
 2. Applicant Ernst Leitz GmbH; inventor Mandler's address is Midland, Ontario, the seat of Ernst Leitz Canada, and secondary sources credit the Telyt 200 mm f/4 to him.
-3. Four separate, uncemented elements in four groups, as reported for the production lens by secondary sources.
+3. Four separate, uncemented elements, as shown in the [Leitz catalogue, p. 11](https://www.pacificrimcamera.com/rl/01076/01076.pdf#page=13) for order 11 063.
 4. The 12° field agrees with the diagonal angle reported for the production lens.
 5. The lens appeared around 1959, close to the July 1959 filing date (secondary sources).
 6. Leitz's own Visoflex II leaflet lists the 200 mm TELYT f/4 with a closest subject-to-film distance of 9 ft 10⅛ in (3.00 m) and a reproduction ratio of 1:12.8 there. A unit-focus reconstruction of this example to 3.00 m gives 1:12.76 (see Focus Mechanism); the ratio was not used to construct the model.
 7. The computed back focal distance of 103.6 mm exceeds the 91.3 mm Visoflex register reported for the mount, so the rear vertex can sit ahead of the flange inside the barrel.
 
-The correlation is strong but not manufacturer-confirmed. Secondary sources also record contradictions: one collector source, citing Thiele's factory handbook, lists a first batch of 1:4/200 Telyts in 1958, before the filing date; production-era dates differ between sources; the blade count is given as 15 or 20; and one dealer description states that the diaphragm was at some point moved from in front of the third element to behind it. Later production may therefore differ from this example, at least in stop position.
+The correlation is strong but not manufacturer-confirmed. Secondary sources also record contradictions: one collector source, citing Thiele's factory handbook, lists a first batch of 1:4/200 Telyts in 1958, before the filing date; production-era dates differ between sources; the blade count is given as 15 or 20; and one dealer description states that the diaphragm was at some point moved from in front of the third element to behind it. The Leitz drawing for 11 063 places the diaphragm behind the third lens. The patent shows D in front of that lens, the position used here. The two sources do not date the change.
 
 ## Optical Architecture
 

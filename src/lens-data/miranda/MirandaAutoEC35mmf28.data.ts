@@ -166,7 +166,7 @@ const LENS_DATA = {
       "Infinity focus only. Miranda gives a 0.30 m closest focus, but no close-focus spacings are published, so focus travel is not modeled; the model stays at the patent's static infinity state.",
   },
 
-  aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16] },
+  aperture: { blades: 6, nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16] },
 
   groups: [],
   doublets: [],

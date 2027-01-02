@@ -12,7 +12,7 @@
 
 US 6,028,720, "High Resolution Objective for Large-Format Photography." Applicant: Jos. Schneider Optische Werke Kreuznach GmbH & Co. KG, Bad Kreuznach, Germany. Inventors: Rolf Wartmann and Udo Schauss. Filed December 7, 1998 (US); priority date December 10, 1997 (DE 197 54 758). Granted February 22, 2000.
 
-The prescription transcribed here is from the patent's **second numerical embodiment** (column 5, lines 1–20; restated in Claim 5), which corresponds to production lenses in the Schneider-Kreuznach APO-Symmar family. Since Example 2 uses an entirely lead-free, arsenic-free, and antimony-free glass palette — a stated design objective — it most likely represents the APO-Symmar L variant ("L" widely understood to denote the later environmentally-reformulated line), rather than the original APO-Symmar. The patent's scalability clause ("any desired scale," column 4) means this prescription covers the entire focal-length family; at the tabulated scale of $f' = 101.2$ mm, it maps to the 100 mm production focal length. Convergent evidence supporting this identification:
+The prescription follows the patent's **second numerical embodiment** (column 5 and Claim 5). The 101.2 mm focal length printed in both places suggests a comparison with the APO-Symmar 100 mm f/5.6. The permission to scale the design does not establish which focal lengths Schneider manufactured from this table. The [Schneider large-format catalogue, PDF p. 10](https://kennethleegallery.com/pdf/SchneiderLargeFormatLenses.pdf#page=10) shows one section for the APO-Symmar L family and lists focal lengths starting at 120 mm. The environmental glass requirements alone cannot identify a 100 mm L version. The following points support a family resemblance:
 
 1. Element and group count: six elements in four groups — matching the production specification (6/4).
 2. All-spherical design: no aspherical surfaces are specified in any embodiment of this patent.
@@ -50,7 +50,7 @@ Key optical parameters:
 | Petzval sum (computed, e-line) | $9.75 \times 10^{-4}$ mm$^{-1}$ |
 | Petzval radius (computed) | ≈1026 mm |
 
-The computed EFL of approximately 103 mm differs from the patent's stated 101.2 mm by roughly 1.8%. This small discrepancy is within the patent's explicitly stated tolerance band of ±5% on thicknesses and distances and ±10% on surface powers. It may also reflect rounding of the tabulated prescription values.
+The computed EFL of approximately 103 mm differs from the patent's stated 101.2 mm by roughly 1.8%. A paraxial calculation with the tabulated e-line indices gives 103.062 mm and a back focal distance of 85.998 mm. The discrepancy therefore already exists at the reference wavelength. Claim 5 specifies tolerances on lens parameters but gives no separate tolerance on effective focal length.
 
 The image circle of 145 mm at f/22 (120 mm at f/5.6) covers the 6×9 cm format (diagonal 101 mm) with generous room for shift and tilt movements, and Schneider's own recommended format for the 100 mm APO-Symmar is 65 × 90 mm. It does not cover 4×5 inch film, whose 153.7 mm frame diagonal is larger than the 145 mm circle. The data file therefore uses the 6×9 format and records the 145 mm circle in `imageCircleMm`.
 
@@ -170,7 +170,7 @@ Paraxial ray tracing using ABCD matrix methods at both the e-line and d-line con
 | EFL | 101.2 mm | 103.06 mm | 103.03 mm |
 | BFD | 84.3 mm | 86.00 mm | 85.97 mm |
 
-The patent-to-computed discrepancies (EFL ≈1.8%, BFD ≈2.0%) fall within the patent's explicitly stated tolerance band of ±5% on distances. The Petzval sum ($9.75 \times 10^{-4}$ mm$^{-1}$) was computed via the surface-by-surface formula $\varphi_i / (n_i \cdot n_i')$ at the e-line.
+The differences from the printed focal length and back focal distance remain unresolved. The Petzval sum ($9.75 \times 10^{-4}$ mm$^{-1}$) was computed via the surface-by-surface formula $\varphi_i / (n_i \cdot n_i')$ at the e-line.
 
 Element focal lengths (d-line, standalone thick-lens in-air convention):
 

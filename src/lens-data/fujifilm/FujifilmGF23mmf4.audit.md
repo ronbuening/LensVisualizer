@@ -42,3 +42,9 @@ offset is +0.014401494 mm (+0.727977 diffraction depths); the other
 reference gives +1.997557443 mm (+95.902456 depths).
 The verdict is `consistent` and the reference is discriminated. The existing published flag and
 all optical geometry remain unchanged.
+
+## 2026-12-31 — Front element shoulder
+
+US 2018/0210178 A1, Example 1, PDF p. 2. The concave face of the first element ends in a flat shoulder. The [manufacturer section](https://fujifilm-x.b-cdn.net/wp-content/uploads/2025/09/gf23mmf4-r-lm-wr_cross.webp?height=327&width=560) confirms the front element layout. In the patent drawing (section crop scaled to 560 px on its long side), the curved opening spans roughly 168 px across a 234 px blank. These are visual estimates for identifying the shoulder. The modeled blank diameter remains 40 mm.
+
+Extended the flat on S2 from 16.2 to 20 mm to meet the front rim. The optical semi-diameter stays at 16.2 mm. The rim clearance check passed. Sampled diffraction MTF and illumination results were unchanged at full and half stop radius at the initial focus and zoom settings.

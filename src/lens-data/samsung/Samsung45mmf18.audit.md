@@ -67,3 +67,11 @@ classification. `apd: false` remains appropriate because the patent provides no 
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+US 20130314588A1 Embodiment 1 Fig. 1 infinity. Samsung Korea’s EX-S45ANB specification, items 7–9, gives f/22, nine blades and 0.45 m. This identifies the 2D lens separately from the 2D/3D version.
+
+Record 9 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[Samsung Korea](https://www.samsung.com/sec/support/model/EX-S45ANB/KR/) · [news.samsung.com](https://news.samsung.com/global/samsung-nx-lens-12-24mm-and-45mm-for-quality-imagery)

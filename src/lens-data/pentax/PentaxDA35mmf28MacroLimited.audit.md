@@ -25,3 +25,9 @@ Patent: US 7,715,118 B2, Example 1
 The patent prints a magnification and no object distance for these states. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 — Production drawing comparison
+
+US 7715118 Example 1 Fig. 1 infinity. Original smc DA 35 Macro Limited in Pentax Japanese 35 mm catalog printed p. 8. The tall forward shells, deep air gap, compact cemented pair, stop, short rising positive train and final closely spaced glasses match. The text specifies FREE rear separation and 3 cm working distance at 1:1. No scale for front shoulders or exact D13 at close focus.
+
+[Pentax 35 mm catalog, PDF p. 5](https://www.ricoh-imaging.co.jp/japan/products/catalog/pdf/35_lenses.pdf#page=5)

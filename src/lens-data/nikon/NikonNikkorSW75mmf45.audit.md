@@ -15,3 +15,7 @@ Coefficient-backed coverage: **4/7**. 802444, 672388, and 520701 remain unresolv
 The assignee is the canonical **Nippon Kogaku K.K.**, already connected to the Nikon corporate family. Historical/legal entities remain distinct from spelling aliases; no further consolidation is needed for this lens.
 
 The wide-angle image-circle proxy overstates the required rear rims: exact chief-ray intersections at the 4×5 corner lie within the retained apertures. Retaining those source-shaped rims does not assert full-pupil corner illumination.
+
+## 2026-12-31 - Production section and rim check
+
+JP S53-57028 A, Example 1, Fig. 1 at infinity, scaled to 75 mm. The right-hand 75/4.5s section on [Nikon’s SW series sheet, PDF p. 3](https://www.bonavolta.ch/hobby/files/Nikkor_LargeFormatLenses.pdf#page=3) shows the deep first shell, stepped central triplet, smaller rear pair and thin final shell. The rear of L1 has a substantial flat annulus in both drawings. Replace the sloping join with a single opaque land from the existing S2 clear radius of 17.6 mm to the existing 26 mm front blank radius. The inferred shoulder leaves 7.64 mm of glass at the rim and a minimum 10.55 mm gap to L2 over the shared aperture. The smaller secondary machining step in the brochure has no dimensioned counterpart in the patent. Leave it out. No bellows extension or change in admitted rays is implied.

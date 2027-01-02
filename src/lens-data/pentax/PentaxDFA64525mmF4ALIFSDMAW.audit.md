@@ -25,3 +25,11 @@ Patent: US 8,422,143 B2, Numerical Embodiment 1
 - Normalized the display name from the duplicated `PENTAX SMC PENTAX-D` form to `PENTAX SMC D`.
 - Confirmed coefficient-backed catalog dispersion for all 12 elements through compatible coordinate-class curves.
   Ambiguous cross-vendor candidates remain vendor-neutral; the patent does not establish a production supplier.
+
+## 2026-12-31 — Front lands and internal plate
+
+The [factory brochure, p. 2](https://www.ricoh-imaging.co.jp/japan/products/catalog/pdf/lens_d-fa645_25mm.pdf#page=2) and [US 8,422,143 B2](https://patents.google.com/patent/US8422143B2/en), Fig. 1, both show horizontal shoulders in the vertically oriented patent section behind F1 and F2. In the brochure the first shoulder starts near 35 of 49 pixels from the axis, the second near 26 of 35, with about two pixels of line and crop uncertainty. Retain the optically clear 27 and 20.5 mm radii on 2 and 4A. Extend the opaque flats to the respective 40.5 and 25 mm outer radii. The posterior elements show no additional resolved square cuts. The drawings supply no independent cut depth.
+
+Table 1 and the brochure both place OP between F5 and R1. Restore surfaces 10 and 11 with 5.00, 3.00 and 19.37 mm physical intervals, nd 1.51680 and vd 64.2. A wide-open beam sweep over the format and diagram fields through focus with oversized plate apertures found maximum radii 16.865 and 16.438 mm, both at mid focus near 46.52°. Adding 5% and rounding up to 0.5 mm gives an 18 mm semi-diameter. This is a clearance estimate. The 12 powered elements, focus travel and nominal aperture are unchanged.
+
+At infinity the modeled wide-open loss at 54.7° changed from 1.644 to 1.642 EV. Design-plane photopic sagittal/tangential MTF at 30 lp/mm at the edge changed from 0.134/0.038 to 0.117/0.035. The plate changes oblique refraction even though its paraxial reduced distance is unchanged.

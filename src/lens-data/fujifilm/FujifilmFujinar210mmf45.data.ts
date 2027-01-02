@@ -160,7 +160,7 @@ const LENS_DATA = {
   },
 
   /* ── Aperture configuration ── */
-  aperture: { nominalFNumber: 4.5, fStops: [4.5, 5.6, 8, 11, 16] },
+  aperture: { nominalFNumber: 4.5, fStops: [4.5, 5.6, 8, 11, 16, 22, 32, 45, 64], maxFNumber: 64, blades: 15 },
 
   groups: [
     { text: "G1 (+)", fromSurface: "1", toSurface: "2A" },

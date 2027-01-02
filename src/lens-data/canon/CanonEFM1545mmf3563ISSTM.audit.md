@@ -65,3 +65,9 @@ the four sampled field heights at wide, mid and tele, at design and best axial f
 - The source tabulates all three infinity states. The focal lengths match (15.45 / 30 / 44.45 mm).
 - The zoom gaps after S6, S14A, S16 and S18A match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Front element shoulder
+
+JP 2016-118658 A, Numerical Example 8, PDF p. 32. The concave face of the first element ends in a flat shoulder. The [manufacturer section](https://global.canon/ja/c-museum/wp-content/uploads/2016/02/ef453-lens-construction.png) confirms the front element layout. In the patent drawing (section crop scaled to 560 px on its long side), the curved opening spans roughly 158 px across a 214 px blank. These are visual estimates for identifying the shoulder. The modeled blank diameter remains 27.5 mm.
+
+Extended the flat on S2 from 10.53 to 13.75 mm to meet the front rim. The optical semi-diameter stays at 10.53 mm. The rim clearance check passed. Sampled diffraction MTF and illumination results were unchanged at full and half stop radius at the initial focus and zoom settings.

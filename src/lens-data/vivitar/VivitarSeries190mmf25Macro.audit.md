@@ -70,3 +70,9 @@ The full-field f/2.5 bundle reaches 13.40 mm at R6 and 13.14 mm at R7, below bot
 
 **Remaining limitations.** The figure is hand-drawn and its curves are flatter than the prescription, so rim heights are good to a few percent at best. L1 stays 6 % taller than drawn because of the light rule. L3 and L4/L5 stay 4 % below the drawing. The corrector-power sign conflict recorded above is unchanged.
 - 2026-11-04 coordinator note: doublet labels renamed from the CD series to D1… (corpus convention).
+
+## 2027-01-01 — Production cutaway and L3 bevel
+
+US 3942875 Table VII Fig. 10 infinity. Physical section of the named Series 1 90 on the cover of Kingslake, Optics in Photography, reproduced by Stanford CS448A slide 3. Tight L6 to L7 gap fits the infinity end. Plano back on L1, thick L2, deeply cupped L3, post-iris compound and thin L6 ahead of the thick corrector and distant negative agree. L3 blank appears about as tall as L2 with beveled edges. Patent active rim is lower. Do not read the uncalibrated blank as clear aperture. The model already limits S5 to 17.5 mm to clear L2. The cutaway does not dimension the bevel needed to extend the blank beyond this radius.
+
+[graphics.stanford.edu, PDF p. 3](https://graphics.stanford.edu/courses/cs448a-10/optics1-07jan10-opt.pdf#page=3)

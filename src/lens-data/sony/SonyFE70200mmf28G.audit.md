@@ -211,3 +211,9 @@ Patent: US 2019/0018229 A1, Numerical Example 1
 - The source tabulates all three infinity states. The focal lengths match (72.1013 / 117.9861 / 193.9863 mm).
 - The zoom gaps after S10, S17, S22, S30 and S32A match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 - Production section comparison
+
+US 2019/0018229 A1, Numerical Example 1, Fig. 1 at infinity, wide through telephoto. [Manufacturer section](https://www.sony.co.uk/electronics/camera-lenses/sel70200gm).
+
+Sony SEL70200GM shows the front collector doublet, large opposed menisci, stepped transition to a much lower central cell, a distinct air break and a dense, slightly flared rear train. Compared the original OSS version. The factory section does not establish exact zoom gaps. Retain the modeled clear apertures. The schematic does not resolve additional bevels or lands.

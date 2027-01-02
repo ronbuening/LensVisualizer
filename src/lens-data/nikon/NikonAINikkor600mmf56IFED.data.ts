@@ -220,7 +220,7 @@ const LENS_DATA = {
     "11": { label: "D11 (IF rear gap)", values: [[17.778, 9.774, 7.352195778]] },
   },
 
-  aperture: { nominalFNumber: 5.6, fStops: [5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { nominalFNumber: 5.6, fStops: [5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 9 },
 
   groups: [
     { text: "G1 (+)", fromSurface: "1", toSurface: "6" },

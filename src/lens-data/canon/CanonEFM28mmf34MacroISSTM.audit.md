@@ -41,3 +41,7 @@ Patent: US 2016/0313535 A1, Numerical Example 1
 The patent prints a magnification and no object distance for this state. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 — Rim heights
+
+[Canon Camera Museum section](https://global.canon/ja/c-museum/wp-content/uploads/2016/11/ef456-lens-construction.png) compared with US 2016/0313535 A1, Fig. 1, PDF p. 2. The second positive sits below the adjacent rims. The last asphere is slightly taller than the rear focusing doublet. At about 16.9 px/mm the half-heights are roughly 88, 132 and 120 pixels. Reduced S3–4, S17A–18A and S20–22 accordingly. The camera plate and focus travel are unchanged. These are inferred semi-diameters. Neither section resolves a separate flat land or a depth cut at the revised edges.

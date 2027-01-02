@@ -128,3 +128,9 @@ Patent: US 2016/0266350 A1, Example 1.
 | 0 / 1 | `focus.conjugates` | No declaration | 235 mm, `first-surface` | FIG. 16 SHORT DISTANCE 1 matches d11/d14/d17/d19; fixed d21=2.3 plus BF=1.0763 is retained by moving the BF increment before the existing rear plate to printed precision. |
 
 The declarations retain the authored prescription and image plane. The axial consistency diagnostics are 0/1: +0.000226117 mm (+0.065976 quarter-wave depths), other reference +283.896633 depths. No production minimum-focus distance or calculated object distance is certified.
+
+## 2026-12-31 - Production layout check
+
+US 2016/0266350 A1, Example 1, Fig. 1 at infinity. The Q2 Monochrom section shows the same tall negative entrance, waist at L5, two short cemented doublets and widely spaced rear menisci. The first and last bevels are schematic. The match is for this Q2 configuration. Other Q generations are not certified separately. Both drawings put the stabilization arrow at L5 before the stop. Paragraph 0051 distinguishes that transverse arrow from the axial focus arrows at G2 and G4. Correct the element roles and analysis that assigned stabilization to G3. The d11 distance starts at the stop. The axial model and clear apertures are unchanged.
+
+[Source 1](https://www.shutterbug.com/content/leica-q2-monochrom-camera-review) · [Source 2](https://patents.google.com/patent/US20160266350A1/en)

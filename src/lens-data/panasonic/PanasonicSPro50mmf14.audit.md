@@ -151,3 +151,9 @@ Patent: JP WO2020/158622 A1 (WO 2020/158622 A1).
 | 0 / 1 | `focus.conjugates` | No declaration | 291.4803 mm, `first-surface` | PDF p. 22; JP WO2020/158622 A1 (WO 2020/158622 A1), Numerical Example 3, Table 3C, −.1500倍(近接物体) column; gaps continue on PDF p. 23: d0 291.4803. d16=7.5963 mm, d18=12.3145 mm, d20=3.2779 mm. |
 
 - State 0/1: paraxial image offset +0.000397365217395 mm (+0.135882660308 diffraction depths); alternate reference +6.54096187708 mm (+1736.94414959 depths). Verdict: `consistent`; reference discriminated: true. Reference evidence: Table 3A (PDF p. 21): "物面 ∞ 可変" immediately precedes surface 1; Table 3C identifies that variable object-side surface interval as d0.
+
+## 2026-12-31 - Production section comparison
+
+WO 2020/158622 A1, Numerical Example 3, Fig. 5 at infinity. [Manufacturer section](https://www.panasonic.com/in/consumer/cameras-camcorders/lenses-learn/article/this-is-the-optical-design-department-first-edition.html).
+
+Panasonic’s S PRO 50 optical designer shows the tall first positive, steep front cement line, stepped central cluster and thin negative near the iris. The large break, small rear positive and bonded cell ending at a negative surface agree. Retain the modeled clear apertures. The schematic does not resolve additional bevels or lands.

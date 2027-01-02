@@ -58,3 +58,9 @@ State 0/2: reference basis is audit-resolved. "In the tables, object distance re
 ## 2026-12-24 — L5 glass label
 
 Printed pair 1.69680 / 56.47. L5 now takes the curve of the discontinued SCHOTT LAK31 (1.69673 / 56.42; Δnd −0.0001, Δνd −0.05) in place of CDGM H-LaK12, which missed by −0.29 in νd. The trace keeps the printed nd; only the dispersion curve changes. On axis at infinity the g focus moves by −0.006 mm, F by −0.003 mm and C by +0.001 mm. That is under 0.01 % of the focal length, so it was not compared with the patent's figures.
+
+## 2026-12-31 — Production geometry follow-up
+
+US 4,764,000 Embodiment 8, Fig. 8 at infinity. The archived AF Macro cutaway shares the long D12, isolated two-element third group and inward taper of the fourth element. Both sections show nearly level first and second rims. The production cutaway gives about 329 and 308 px across the first two elements. Fig. 8 gives about 92 and 87 px on a 650 px page. Both ratios favor 21.5–22 mm on L1 at the retained 20.4 mm L2 scale. Reduce both L1 faces from 27 to 21.5 mm. This is an estimate referenced to the adjacent element. The 55 mm filter thread does not establish a glass diameter. A 21-position sweep from infinity to 1:1 at full and half stop radius found no change in admitted fraction at seven field samples. The floating spacings and iris are unchanged.
+
+[Production reference](https://minolta.eazypix.de/AF/100_2,8_macro_cross.jpg)

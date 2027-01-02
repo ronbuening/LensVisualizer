@@ -263,3 +263,9 @@ Focus is confirmed. Paragraph 0083 moves G2 along the axis toward the object, an
 L3 stays untagged because the patent's glass there has ordinary dispersion: the printed 1.62299/58.15 fits a catalog equivalent with ΔPgF -0.0001, although the brochure marks the position AD. The L3 `Open:` line stays, because Figure 5 draws shape only and the table prints nd and νd only, so neither can say what glass production L3 uses. The brochure-link `Open:` line also stays. The patent's text never uses a word for anomalous dispersion, partial dispersion or resin, and it gives the two 1.51460/49.96 rows no glass name or further line index. L4f and L13f therefore stay `Unmatched`.
 
 Open limitations: G1 and G4 render taller than Figure 5, by the amounts above. A cemented step is still not representable, so L2 and L15 draw a short sloped edge where the figure has a flat and a step. The L4 land keeps its 0.8 mm axial offset to the figure.
+
+## 2027-01-01 — Optical layout and production evidence
+
+JP 2008-003195 A Example 2 Fig. 5 at 18.43 mm inferred infinity. Tamron Lens Catalogue p. 24 upper center and larger LensTip reproduction. Tall LD pair, separate crescent, strong shoulder at the leading hybrid, stepped low variator and widest G2–G3 interval agree. Reduced third unit without the extra B003 hybrid, then the thin hybrid, lens with narrow rim and concave exit. No exact zoom or focus scale.
+
+[device.report, PDF p. 24](https://device.report/m/a9cc582c246bd17c21d12696ec6ca8869b35f709a26579d479407fc28fff476c.pdf#page=24) · [lenstip.com](https://www.lenstip.com/upload3/2758_tam_18250_bud.jpg) · [tamron.com](https://www.tamron.com/jp/consumer/lenses/data/af-lens/a18.html)

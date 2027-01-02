@@ -18,10 +18,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  then 9.15 mm air to IMG) are modeled in `rearPlates` — traced, not        ║
  * ║  drawn. Surface 18 stores the printed physical d18 = 5.0 mm.               ║
  * ║                                                                            ║
- * ║  Semi-diameters are inferred, not patent-published. They were constrained ║
- * ║  by d-line marginal/chief-ray envelopes at all three published focus      ║
- * ║  states, the configured 0.6-field off-axis fan, the ±0.43 mm L214 OSS    ║
- * ║  shift, direct Figure 8 silhouette comparison, and the 49 mm filter.      ║
+ * ║  Semi-diameters follow the Figure 8 section and axial beam.                  ║
  * ║  The stop radius is derived from the design f-number, patent f/1.85, using ║
  * ║  the verified EFL.                                                         ║
  * ╚══════════════════════════════════════════════════════════════════════════════╝
@@ -37,6 +34,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 const LENS_DATA = {
   /* ── Identity ── */
   schema: 2,
+  checks: { gapSagFrac: 0.93 }, // Fig. 8: surfaces 4 and 5 approach to 0.073 mm at the cap edge.
   key: "sony-e-50mm-f18-oss",
   maker: "Sony",
   name: "SONY E 50mm f/1.8 OSS",
@@ -190,25 +188,27 @@ const LENS_DATA = {
   ],
 
   /* ── Surface prescription ── */
+  // Inferred rims from JP 2012-242690 A, PDF p. 17, Fig. 8, rotated (3.505 px/mm at 870 px long side).
+  // Flat lands from cap to blank radius on S4, S6, S14 and S17. Only S6 uses an inferred depth.
   surfaces: [
-    { label: "1", R: 44.8799, d: 4.8446, sd: 10.7, medium: 1 },
-    { label: "2", R: -275.016, d: 0.4, sd: 10.1 },
-    { label: "3", R: 23.3824, d: 3.6557, sd: 10.0, medium: 2 },
-    { label: "4", R: 55.6626, d: 1.0221, sd: 9.6 },
-    { label: "5", R: 263.1267, d: 0.9, sd: 9.0, medium: 3 },
-    { label: "6", R: 15.5392, d: 6.1331, sd: 9.0 },
-    { label: "7", R: -140.202, d: 0.8, sd: 9.0, medium: 4 },
-    { label: "8", R: 67.9694, d: 4.575, sd: 9.0 },
+    { label: "1", R: 44.8799, d: 4.8446, sd: 16.2, medium: 1 },
+    { label: "2", R: -275.016, d: 0.4, sd: 16.2 },
+    { label: "3", R: 23.3824, d: 3.6557, sd: 13.1, medium: 2 },
+    { label: "4", R: 55.6626, d: 1.0221, sd: 11.5, rimExtensionSd: 13.1 },
+    { label: "5", R: 263.1267, d: 0.9, sd: 12.4, medium: 3 },
+    { label: "6", R: 15.5392, d: 6.1331, sd: 12.4, rimCutDepthMm: 3.9 },
+    { label: "7", R: -140.202, d: 0.8, sd: 10.9, medium: 4 },
+    { label: "8", R: 67.9694, d: 4.575, sd: 10.9 },
     { label: "STO", R: "flat", d: 1.5 },
-    { label: "10", R: 30.4655, d: 0.7, sd: 9.6, medium: 5 },
-    { label: "11", R: 18.0217, d: 4.7707, sd: 9.6, medium: 6 },
-    { label: "12", R: -80.3201, sd: 9.6 },
-    { label: "13", R: -142.554, d: 0.7, sd: 8.5, medium: 7 },
-    { label: "14", R: 20.3958, sd: 8.5 },
-    { label: "15", R: 46.8341, d: 6.215, sd: 11.0, medium: 8 },
-    { label: "16", R: -33.8583, d: 7.8104, sd: 11.1 },
-    { label: "17", R: -25.3869, d: 2.0, sd: 9.8, medium: 9 },
-    { label: "18", R: -38.0301, d: 5.0, sd: 9.8 },
+    { label: "10", R: 30.4655, d: 0.7, sd: 10.75, medium: 5 },
+    { label: "11", R: 18.0217, d: 4.7707, sd: 10.75, medium: 6 },
+    { label: "12", R: -80.3201, sd: 10.75 },
+    { label: "13", R: -142.554, d: 0.7, sd: 9.6, medium: 7 },
+    { label: "14", R: 20.3958, sd: 8.2, rimExtensionSd: 9.6 },
+    { label: "15", R: 46.8341, d: 6.215, sd: 13.1, medium: 8 },
+    { label: "16", R: -33.8583, d: 7.8104, sd: 13.1 },
+    { label: "17", R: -25.3869, d: 2.0, sd: 12.3, rimExtensionSd: 13.5, medium: 9 },
+    { label: "18", R: -38.0301, d: 5.0, sd: 13.5 },
   ],
 
   /* ── Focus configuration ── */

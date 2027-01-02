@@ -111,3 +111,7 @@ The largest sampled relative difference between a positive Gaussian object-to-im
 The patent prints a magnification and no object distance for this state. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 — Production section comparison
+
+[Canon optical section](https://www.canon.com.cn/product/ef100f28l/). US 7,864,451 First Numerical Example, Fig. 1A at infinity (100 mm), centered IS. The first positive lens stands above the descending front cluster. A single thin meniscus follows the two diaphragms, centered between long gaps. The closely spaced rear pairs and the two separated final elements agree. The production drawing shows additional steps on the compound rims. Retain S6/S11 lands and the source diameters without adding opaque bonded edges. The comparison supports the layout only. No prescription change.

@@ -180,7 +180,7 @@ const LENS_DATA = {
       "The patent provides only an infinity prescription; the documented 0.99 m minimum focus distance is not modeled.",
   },
 
-  aperture: { nominalFNumber: 3.4, fStops: [3.4, 4, 5.6, 8, 11, 16] },
+  aperture: { nominalFNumber: 3.4, fStops: [3.4, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 5 },
 
   groups: [
     { text: "I", fromSurface: "1", toSurface: "2" },

@@ -111,3 +111,11 @@ LENS_DATA_SPEC Image-Plane Consistency: back focus first, then the focus group a
 
 Follow-ups: none for the image plane. The field/image-height convention and the CL2 magnification remain unresolved
 errata.
+
+## 2027-01-01 — Olympus design paper and ED-DSA position
+
+US 10073255 B2 Example 4 Fig. 4 infinity and CL2. Olympus designers Miyata et al., 日本写真学会誌 82 p. 219 §3.1 Figs. 6–7 explicitly place ED-DSA at L2. The production section shares the deep L1 shell, high shoulder on L2, opposed front waist, broad post-stop positive, two central cemented pairs, small negative focusing doublet and isolated final positive with Fig. 4. L12 is the likely EDA element by elimination. The glass melt remains unconfirmed. Production focus distance unspecified. No dimensional transfer.
+
+The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[Olympus design paper, PDF p. 3](https://www.jstage.jst.go.jp/article/photogrst/82/3/82_217/_pdf#page=3) · [jp.omsystem.com](https://jp.omsystem.com/product/lens/single/pro/17_12pro/spec.html)

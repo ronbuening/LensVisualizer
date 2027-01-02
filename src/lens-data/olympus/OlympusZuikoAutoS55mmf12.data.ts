@@ -20,16 +20,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║    0.68995, matching the patent's stated 0.6899; used here.       ║
  * ║                                                                    ║
  * ║  NOTE ON SEMI-DIAMETERS:                                           ║
- * ║    Estimated from combined marginal + chief ray trace              ║
- * ║    (offAxisFieldFrac = 0.60), then constrained by:                ║
- * ║    • Filter thread: 55 mm → front SD capped at ~23 mm            ║
- * ║    • S6 sphere limit: |R₆| = 16.264 → sd ≤ 14.5 mm              ║
- * ║    • Edge thickness ≥ 0.5 mm (caps L1 at SD ≈ 23, L2 at ~19.5)  ║
- * ║    The full f/1.2 marginal beam (y ≈ 17.4 mm at S5, 16.5 at S6)  ║
- * ║    exceeds L3's sphere-limited clear aperture.  This produces     ║
- * ║    marginal vignetting at f/1.2 — a known characteristic of      ║
- * ║    this design, contributing to its soft wide-open rendering.     ║
- * ║                                                                    ║
+ * ║    Figure 1 shows tapered rims on either side of the stop.         ║
+ * ║    The exact axial trace sets the minimum usable front clearance.  ║
  * ║  IMPORTANT: This file describes ONLY the optical design:           ║
  * ║    ✓ Glass elements and surfaces (front element to image plane)   ║
  * ║    ✓ Aperture stop and variable focus gap                         ║
@@ -156,22 +148,23 @@ const LENS_DATA = {
 
   /* ── Surface prescription ── */
   /* (moved from asph) ── Aspherical coefficients ── */
+  // Inferred rims from US 3,743,387, PDF p. 2, Fig. 1 (2.313 px/mm at 870 px long side).
   surfaces: [
-    { label: "1", R: 39.4075, d: 6.0665, sd: 23.0, medium: 1 },
-    { label: "2", R: 138.259, d: 0.1155, sd: 21.5 },
-    { label: "3", R: 25.861, d: 4.895, sd: 19.5, medium: 2 },
-    { label: "4", R: 39.567, d: 1.9085, sd: 19.0 },
-    { label: "5", R: 47.6465, d: 1.76, sd: 14.5, medium: 3 },
+    { label: "1", R: 39.4075, d: 6.0665, sd: 23.5, medium: 1 },
+    { label: "2", R: 138.259, d: 0.1155, sd: 23 },
+    { label: "3", R: 25.861, d: 4.895, sd: 20, medium: 2 },
+    { label: "4", R: 39.567, d: 1.9085, sd: 20 },
+    { label: "5", R: 47.6465, d: 1.76, sd: 18.7, medium: 3 },
     { label: "6", R: 16.2635, d: 10.3243, sd: 14.5 },
     // STO position estimated from Fig. 1 at ~55% of the d₆ air gap (18.77 mm).
     { label: "STO", R: "flat", d: 8.4472 },
     { label: "7", R: -17.9685, d: 1.76, sd: 14.5, medium: 4 },
-    { label: "8", R: -97.7955, d: 7.634, sd: 15.0, medium: 5 },
-    { label: "9", R: -28.5615, d: 0.099, sd: 17.0 },
-    { label: "10", R: -101.167, d: 5.577, sd: 17.0, medium: 6 },
-    { label: "11", R: -31.5755, d: 0.1155, sd: 17.5 },
-    { label: "12", R: 80.6025, d: 3.4265, sd: 17.0, medium: 7 },
-    { label: "13", R: -917.224, sd: 16.5 },
+    { label: "8", R: -97.7955, d: 7.634, sd: 18.8, medium: 5 },
+    { label: "9", R: -28.5615, d: 0.099, sd: 18.8 },
+    { label: "10", R: -101.167, d: 5.577, sd: 19.5, medium: 6 },
+    { label: "11", R: -31.5755, d: 0.1155, sd: 19.6 },
+    { label: "12", R: 80.6025, d: 3.4265, sd: 18.3, medium: 7 },
+    { label: "13", R: -917.224, sd: 18.3 },
   ],
   sensorStack: {
     source: "none",

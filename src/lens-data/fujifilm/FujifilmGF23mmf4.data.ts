@@ -207,9 +207,10 @@ const LENS_DATA = {
     },
   ],
 
+  // US 2018/0210178 A1, PDF p. 2. S2 ends at 16.2 mm. Its flat land reaches the 20 mm front rim.
   surfaces: [
     { label: "1", R: 37.647, d: 1.74, sd: 20, medium: 1 },
-    { label: "2", R: 18.8736, d: 4.7514, sd: 16.2 },
+    { label: "2", R: 18.8736, d: 4.7514, sd: 16.2, rimExtensionSd: 20 },
     {
       label: "3A",
       R: 29.0985,

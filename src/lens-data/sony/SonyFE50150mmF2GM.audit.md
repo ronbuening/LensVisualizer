@@ -58,3 +58,9 @@ The STO row stored a paraxial calibration instead of the printed effective diame
 - Open, carried over: the note's independent-trace paragraph (no post-stop clipping among its tested rays) describes the original dossier's own trace and was not re-run with the stop row at 21.00 mm. An axial ray that fills the stored radius at Mid is f/2.0601 by the iris alone and is cut to f/2.0603 by the surface 23 clear aperture, behind the stop, so that paragraph's statement covers the dossier's ray set only.
 
 - 2026-11-13 — `source.omissions` records `asphere-term` based on the analysis sentence: "The raw evidence preserves the blank; the implemented polynomial treats the omitted term as numerical zero. This is an interpretation of an absent coefficient, not a source correction." `source.sdSource: "source-table"` rests on the header sentence: "Semi-diameters: refracting-surface SDs use the patent effective diameter φ_i / 2." No optical values change.
+
+## 2026-12-31 - Production section comparison
+
+WO 2025/220324 A1, Example 1, Fig. 1 at wide infinity. [Manufacturer section](https://briansmith.com/sony-announces-fe-50-150mm-f2-gm-lens/).
+
+The Sony FE 50–150 GM launch section reproduced by Brian Smith shows tall front shells, a stepped negative cluster, long open interval, low isolated positive and tightly stacked middle groups. The last three cells agree in curvature and height. The drawing cannot refine the tabulated effective diameters. The factory section does not establish exact zoom gaps. Retain the modeled clear apertures. The schematic does not resolve additional bevels or lands.

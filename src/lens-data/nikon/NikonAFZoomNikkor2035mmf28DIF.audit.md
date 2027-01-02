@@ -78,3 +78,11 @@ wide) and the default on-axis and 0.6-field rays by at least 0.796 mm.
 - The zoom gaps after S8, S16 and S25 match the print at every station.
 - The gaps after S13 and the stop are 45 % and 55 % of the printed d13 (3.5982 / 8.1846 / 11.7305 mm).
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2027-01-01 — Production specifications and optical evidence
+
+US 5276553 Example 1 Fig. 1 wide. Rockwell records nine straight blades to f/22 on the AF-D IF. This ordinary 20–35 is distinct from the R-UW system. No calibrated view of the front asphere’s land.
+
+Record 9 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[kenrockwell.com](https://www.kenrockwell.com/nikon/2035af.htm)

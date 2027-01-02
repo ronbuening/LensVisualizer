@@ -27,6 +27,28 @@ import FrontRearDefocusDiagram from "../diagram/sphericalAberration/FrontRearDef
 import SpherochromatismDiagram from "../diagram/sphericalAberration/SpherochromatismDiagram.js";
 import LensBendingDiagram from "../diagram/sphericalAberration/LensBendingDiagram.js";
 import DesignGoalsDiagram from "../diagram/sphericalAberration/DesignGoalsDiagram.js";
+import ThreeMeaningsDiagram from "../diagram/diffractiveOptics/ThreeMeaningsDiagram.js";
+import PhaseToZonesDiagram from "../diagram/diffractiveOptics/PhaseToZonesDiagram.js";
+import OrdersAndBlazeDiagram from "../diagram/diffractiveOptics/OrdersAndBlazeDiagram.js";
+import ModelScopeDiagram from "../diagram/diffractiveOptics/ModelScopeDiagram.js";
+import ReversedColorDiagram from "../diagram/diffractiveOptics/ReversedColorDiagram.js";
+import DispersionMapDiagram from "../diagram/diffractiveOptics/DispersionMapDiagram.js";
+import HybridPowerBudgetDiagram from "../diagram/diffractiveOptics/HybridPowerBudgetDiagram.js";
+import TelephotoPackagingDiagram from "../diagram/diffractiveOptics/TelephotoPackagingDiagram.js";
+import StrayLightMechanismsDiagram from "../diagram/diffractiveOptics/StrayLightMechanismsDiagram.js";
+import LayerStructuresDiagram from "../diagram/diffractiveOptics/LayerStructuresDiagram.js";
+import BlazeConditionDiagram from "../diagram/diffractiveOptics/BlazeConditionDiagram.js";
+import PlacementDiagram from "../diagram/diffractiveOptics/PlacementDiagram.js";
+import DesignsNormalizedTrackDiagram from "../diagram/diffractiveOptics/DesignsNormalizedTrackDiagram.js";
+import DesignsCommonScaleDiagram from "../diagram/diffractiveOptics/DesignsCommonScaleDiagram.js";
+import SpecialElementsDiagram from "../diagram/diffractiveOptics/SpecialElementsDiagram.js";
+import ChromaticContributionsDiagram from "../diagram/diffractiveOptics/ChromaticContributionsDiagram.js";
+import DispersionFrozenDiagram from "../diagram/diffractiveOptics/DispersionFrozenDiagram.js";
+import UnwantedOrderGeometryDiagram from "../diagram/diffractiveOptics/UnwantedOrderGeometryDiagram.js";
+import ZoomStatesDiagram from "../diagram/diffractiveOptics/ZoomStatesDiagram.js";
+import LikeForLikeDiagram from "../diagram/diffractiveOptics/LikeForLikeDiagram.js";
+import PhaseSurfaceLeverageDiagram from "../diagram/diffractiveOptics/PhaseSurfaceLeverageDiagram.js";
+import TelephotoRatioConvergenceDiagram from "../diagram/diffractiveOptics/TelephotoRatioConvergenceDiagram.js";
 import type { Theme } from "../../types/theme.js";
 import { SITE_URL, canonicalPagePath, localizedPagePath, normalizeSitePageUrl } from "../../utils/seo/siteUrls.js";
 
@@ -307,12 +329,40 @@ const SPHERICAL_ABERRATION_DIAGRAMS: ReadonlyArray<[string, ComponentType<{ isDa
   ["spherical-aberration/09-design-goals", DesignGoalsDiagram],
 ];
 
+/* The diffractive-optics series does the same for its 22 figures. */
+const DIFFRACTIVE_OPTICS_DIAGRAMS: ReadonlyArray<[string, ComponentType<{ isDark: boolean }>]> = [
+  ["diffractive-optics/01-three-meanings", ThreeMeaningsDiagram],
+  ["diffractive-optics/02-phase-to-zones", PhaseToZonesDiagram],
+  ["diffractive-optics/03-orders-and-blaze", OrdersAndBlazeDiagram],
+  ["diffractive-optics/04-model-scope", ModelScopeDiagram],
+  ["diffractive-optics/05-reversed-color", ReversedColorDiagram],
+  ["diffractive-optics/06-dispersion-map", DispersionMapDiagram],
+  ["diffractive-optics/07-hybrid-power-budget", HybridPowerBudgetDiagram],
+  ["diffractive-optics/08-telephoto-packaging", TelephotoPackagingDiagram],
+  ["diffractive-optics/09-stray-light-mechanisms", StrayLightMechanismsDiagram],
+  ["diffractive-optics/10-layer-structures", LayerStructuresDiagram],
+  ["diffractive-optics/11-blaze-condition", BlazeConditionDiagram],
+  ["diffractive-optics/12-placement", PlacementDiagram],
+  ["diffractive-optics/13-designs-normalized-track", DesignsNormalizedTrackDiagram],
+  ["diffractive-optics/14-designs-common-scale", DesignsCommonScaleDiagram],
+  ["diffractive-optics/15-special-elements", SpecialElementsDiagram],
+  ["diffractive-optics/16-chromatic-contributions", ChromaticContributionsDiagram],
+  ["diffractive-optics/17-dispersion-frozen", DispersionFrozenDiagram],
+  ["diffractive-optics/18-unwanted-order-geometry", UnwantedOrderGeometryDiagram],
+  ["diffractive-optics/19-zoom-states", ZoomStatesDiagram],
+  ["diffractive-optics/20-like-for-like", LikeForLikeDiagram],
+  ["diffractive-optics/21-phase-surface-leverage", PhaseSurfaceLeverageDiagram],
+  ["diffractive-optics/22-telephoto-ratio-convergence", TelephotoRatioConvergenceDiagram],
+];
+
+const SERIES_DIAGRAMS = [...SPHERICAL_ABERRATION_DIAGRAMS, ...DIFFRACTIVE_OPTICS_DIAGRAMS];
+
 function renderMarkdownImage(src: string | undefined, alt: string | undefined, t: Theme, isDark: boolean) {
   const caption = alt ? (
     <figcaption style={{ marginTop: 6, fontSize: 11, color: t.muted, fontStyle: "italic" }}>{alt}</figcaption>
   ) : null;
 
-  for (const [pathToken, SaDiagram] of SPHERICAL_ABERRATION_DIAGRAMS) {
+  for (const [pathToken, SeriesDiagram] of SERIES_DIAGRAMS) {
     if (src?.includes(pathToken)) {
       /* The min-width keeps the 640-unit figures from shrinking their labels
        * below legibility on phones; narrow viewports scroll horizontally. */
@@ -320,7 +370,7 @@ function renderMarkdownImage(src: string | undefined, alt: string | undefined, t
         <figure style={{ margin: "24px 0", textAlign: "center" }}>
           <div style={{ overflowX: "auto" }}>
             <div style={{ minWidth: 560 }}>
-              <SaDiagram isDark={isDark} />
+              <SeriesDiagram isDark={isDark} />
             </div>
           </div>
           {caption}

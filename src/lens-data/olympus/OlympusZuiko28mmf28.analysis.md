@@ -43,7 +43,7 @@ The weak front positive meniscus is followed by the substantially stronger negat
 
 nd = 1.62041, νd = 60.27. Glass: OHARA S-BSM16 coordinate equivalent used for dispersion; production melt unconfirmed. f = −25.721 mm.
 
-L2 supplies the dominant negative power in the front component. Its rear radius is only 10.836 mm after scaling. The source section visibly distinguishes the smaller rear powered arc from the stepped mechanical shoulder. The model therefore uses 14.5 mm at the front and 9.7 mm at the rear, rather than extending the rear sphere to the outer body height. The renderer's straight rim join is an inferred closed-solid representation, not a manufacturing drawing of the shoulder.
+L2 supplies the dominant negative power in the front component. Its rear radius is only 10.836 mm after scaling. The source section visibly distinguishes the smaller rear powered arc from the stepped mechanical shoulder. The model therefore uses 14.5 mm at the front and 9.7 mm at the rear, rather than extending the rear sphere to the outer body height. The opaque rear land reaches approximately 12.8 mm from the axis before the bevel to the 14.5 mm front rim.
 
 ### L3: Biconvex positive
 

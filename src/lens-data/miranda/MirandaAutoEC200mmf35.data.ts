@@ -181,7 +181,7 @@ const LENS_DATA = {
       "Infinity focus only. Miranda's 2.5 m minimum focus distance is product information, but JP1976-114926 publishes only one static, unnumbered prescription, so focus travel is not modeled.",
   },
 
-  aperture: { nominalFNumber: 3.5, fStops: [3.5, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { blades: 6, nominalFNumber: 3.5, fStops: [3.5, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
   groups: [],
   doublets: [{ text: "D1", fromSurface: "9", toSurface: "11" }],

@@ -1,40 +1,45 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import ClientOnly from "../components/ClientOnly.js";
 import SEOHead from "../components/SEOHead.js";
-import PageNavBar from "../components/layout/PageNavBar.js";
 import SingleLensContent from "../components/layout/SingleLensContent.js";
 import BuilderErrorBoundary from "../components/lensBuilder/BuilderErrorBoundary.js";
+import BuilderFrame from "../components/lensBuilder/BuilderFrame.js";
 import { builderButtonStyle } from "../components/lensBuilder/CommitInput.js";
+import SharedLensPreview from "../components/lensBuilder/SharedLensPreview.js";
+import useBuilderViewer from "../components/lensBuilder/useBuilderViewer.js";
 import { restoreDraft, STORAGE_KEY, BACKUP_KEY } from "../lensBuilder/storage.js";
 import { parseUntrustedDraft } from "../lensBuilder/untrusted.js";
 import BuilderEditor from "../components/lensBuilder/BuilderEditor.js";
 import { createTemplate, copyCatalogInput, validateDraft } from "../lensBuilder/draft.js";
 import type { DraftValidation } from "../lensBuilder/draft.js";
 import { exportJson } from "../lensBuilder/serialize.js";
+import { sharedLensValue } from "../lensBuilder/share/shareLink.js";
 import type { LensDataV2Input } from "../types/lensDataV2.js";
 import { publicAuthoredInputForKey } from "../utils/catalog/lensCatalog.js";
 import { setGlobalErrorTelemetryId } from "../utils/errorBeacon.js";
-import useLensState from "../utils/state/useLensState.js";
-import usePreferences from "../utils/state/usePreferences.js";
-import { SET_DARK, SET_HIGH_CONTRAST } from "../utils/state/lensReducer.js";
-import { LensStateContext, LensDispatchContext, PanelStateContext } from "../utils/state/LensContext.js";
-import useMediaQuery from "../utils/useMediaQuery.js";
-import {
-  darkPreferenceFromThemeMode,
-  nextThemeMode,
-  resolveActiveTheme,
-  resolveDarkPreference,
-  themeModeFromDarkPreference,
-} from "../utils/theme/themePreferences.js";
-import { useActiveHoliday } from "../utils/theme/useActiveHoliday.js";
-import { FULL_VIEW_HEIGHT } from "../utils/style/styles.js";
-
-const NO_URL_UPDATE = () => {};
 
 export function LensBuilder() {
   const [revision, setRevision] = useState(0);
   const [resetNotice, setResetNotice] = useState("");
+  const { hash } = useLocation();
+  const navigate = useNavigate();
+  const shared = sharedLensValue(hash);
+  /* A shared draft on its way from the preview to the editor, which keeps its own copy from the first render. */
+  const [incoming, setIncoming] = useState<LensDataV2Input | null>(null);
+  useEffect(() => {
+    /* After a preview the editor mounts again and must restore the autosave, even if an earlier one was reset. */
+    if (shared !== null) setRevision(0);
+    else setIncoming(null);
+  }, [shared]);
+
+  // Uncaught errors here may quote draft text; window-level reports carry only the builder's constant id.
+  useEffect(() => {
+    setGlobalErrorTelemetryId("lens-builder");
+    return () => setGlobalErrorTelemetryId(undefined);
+  }, []);
+
+  const openBuilder = () => void navigate("/lens-builder/");
   const reset = () => {
     try {
       localStorage.removeItem(STORAGE_KEY);
@@ -45,19 +50,34 @@ export function LensBuilder() {
     }
     setRevision((value) => value + 1);
   };
+  if (shared !== null)
+    return (
+      <BuilderErrorBoundary key={shared} onReset={openBuilder} resetLabel="Open the lens builder">
+        <SharedLensPreview
+          value={shared}
+          onEditCopy={(draft) => {
+            setIncoming(draft);
+            openBuilder();
+          }}
+        />
+      </BuilderErrorBoundary>
+    );
   return (
     <BuilderErrorBoundary key={revision} onReset={reset}>
-      <LensBuilderEditor skipRestore={revision > 0} onReset={reset} resetNotice={resetNotice} />
+      <LensBuilderEditor skipRestore={revision > 0} incoming={incoming} onReset={reset} resetNotice={resetNotice} />
     </BuilderErrorBoundary>
   );
 }
 
 function LensBuilderEditor({
   skipRestore,
+  incoming,
   onReset,
   resetNotice,
 }: {
   skipRestore: boolean;
+  /** Draft the reader chose to edit in place of the autosave; read on the first render only. */
+  incoming: LensDataV2Input | null;
   onReset: () => void;
   resetNotice: string;
 }) {
@@ -65,6 +85,7 @@ function LensBuilderEditor({
   const navigate = useNavigate();
   const [initial] = useState(() => {
     const saved = skipRestore ? { notice: "", hasBackup: false } : restoreDraft(localStorage);
+    if (incoming) return { ...saved, draft: incoming, saved: false };
     const from = new URLSearchParams(search).get("from");
     const input = !skipRestore && from ? publicAuthoredInputForKey(from) : undefined;
     let copied: LensDataV2Input | undefined;
@@ -103,20 +124,10 @@ function LensBuilderEditor({
     if (!fallback.ok) throw new Error(fallback.issues.join("\n"));
     return { result, lens: result.ok ? result.lens : fallback.lens, draft: initial.draft };
   });
-  const [state, dispatch, isWide] = useLensState([initial.draft.key], initial.draft.key, undefined, build.lens);
+  const viewer = useBuilderViewer(initial.draft.key, build.lens);
+  const { state, isWide, theme } = viewer;
   /* The element whose editor card is hovered or focused; the diagram highlights it like its own hover. */
   const [highlight, setHighlight] = useState<number | null>(null);
-  /* Theme and ray-toggle preferences are shared with the lens pages, as on any viewer route. */
-  usePreferences(state);
-  const systemDark = useMediaQuery("(prefers-color-scheme: dark)", { ssrDefault: true, clientOnly: true });
-  const holiday = useActiveHoliday();
-  const themeMode = themeModeFromDarkPreference(state.display.dark);
-  const theme = resolveActiveTheme(
-    themeMode,
-    resolveDarkPreference(state.display.dark, systemDark),
-    state.display.highContrast,
-    holiday,
-  );
   const handledSearch = useRef<string | null>(null);
 
   useEffect(() => {
@@ -146,12 +157,6 @@ function LensBuilderEditor({
       setEditorRevision((revision) => revision + 1);
     }
   }, [search, pathname, hash, navigate, initial.saved]);
-
-  // Uncaught errors here may quote draft text; window-level reports carry only the builder's constant id.
-  useEffect(() => {
-    setGlobalErrorTelemetryId("lens-builder");
-    return () => setGlobalErrorTelemetryId(undefined);
-  }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -194,92 +199,65 @@ function LensBuilderEditor({
     return true;
   };
   return (
-    <LensStateContext.Provider value={{ state, theme, isWide, updateURLWithSliders: NO_URL_UPDATE }}>
-      <PanelStateContext.Provider value={state.panels}>
-        <LensDispatchContext.Provider value={dispatch}>
-          <div
+    <BuilderFrame
+      viewer={viewer}
+      breadcrumb={
+        <>
+          <span style={{ color: theme.body }}>Lens builder</span>
+          <button
+            type="button"
+            onClick={onReset}
             style={{
-              background: theme.bg,
-              color: theme.body,
-              fontFamily: "'JetBrains Mono','SF Mono','Fira Code',monospace",
-              minHeight: FULL_VIEW_HEIGHT,
-              ...(isWide
-                ? { height: FULL_VIEW_HEIGHT, display: "flex", flexDirection: "column", overflow: "hidden" }
-                : {}),
-              transition: "background 0.3s,color 0.3s",
+              ...builderButtonStyle(theme),
+              display: "inline-flex",
+              verticalAlign: "middle",
+              padding: "1px 8px",
+              marginLeft: 12,
             }}
           >
-            <div style={isWide ? { flex: "0 0 auto" } : undefined}>
-              <PageNavBar
+            Reset draft
+          </button>
+        </>
+      }
+    >
+      <main style={isWide ? { flex: "1 1 auto", minHeight: 0, overflow: "hidden" } : undefined}>
+        <SingleLensContent
+          theme={theme}
+          isWide={isWide}
+          effectiveDesktopView="both"
+          showDesktopToggle={false}
+          mobileView="diagram"
+          telemetryId="lens-builder"
+          lensKey={build.lens.source.key}
+          runtimeLens={build.lens}
+          markdown={null}
+          showPhotoSearch={false}
+          showExport={false}
+          highlightElementId={highlight}
+          sidePanel={
+            <BuilderErrorBoundary key={editorRevision} onReset={onReset} theme={theme}>
+              <BuilderEditor
+                key={editorRevision}
+                onDirty={() => setLocalEdits(true)}
+                draft={draft}
                 theme={theme}
-                themeMode={themeMode}
-                highContrast={state.display.highContrast}
-                onToggleTheme={() =>
-                  dispatch({ type: SET_DARK, dark: darkPreferenceFromThemeMode(nextThemeMode(themeMode)) })
-                }
-                onToggleHC={() => dispatch({ type: SET_HIGH_CONTRAST, highContrast: !state.display.highContrast })}
-              >
-                <Link to="/" style={{ color: theme.descLinkColor, textDecoration: "none" }}>
-                  Home
-                </Link>
-                <span style={{ color: theme.muted, margin: "0 0.35em" }}>/</span>
-                <span style={{ color: theme.body }}>Lens builder</span>
-                <button
-                  type="button"
-                  onClick={onReset}
-                  style={{
-                    ...builderButtonStyle(theme),
-                    display: "inline-flex",
-                    verticalAlign: "middle",
-                    padding: "1px 8px",
-                    marginLeft: 12,
-                  }}
-                >
-                  Reset draft
-                </button>
-              </PageNavBar>
-            </div>
-            <main style={isWide ? { flex: "1 1 auto", minHeight: 0, overflow: "hidden" } : undefined}>
-              <SingleLensContent
-                theme={theme}
+                validation={build.result}
+                pending={draft !== build.draft}
+                focusT={state.sliders.focusT}
+                storageMessage={[recoveryNotice, storageMessage].filter(Boolean).join(" ")}
+                hasBackup={hasBackup}
+                onDiscardBackup={discardBackup}
+                onChange={setDraft}
+                onReplace={replace}
                 isWide={isWide}
-                effectiveDesktopView="both"
-                showDesktopToggle={false}
-                mobileView="diagram"
-                telemetryId="lens-builder"
-                lensKey={build.lens.source.key}
-                runtimeLens={build.lens}
-                markdown={null}
-                showPhotoSearch={false}
-                showExport={false}
-                highlightElementId={highlight}
-                sidePanel={
-                  <BuilderErrorBoundary key={editorRevision} onReset={onReset} theme={theme}>
-                    <BuilderEditor
-                      key={editorRevision}
-                      onDirty={() => setLocalEdits(true)}
-                      draft={draft}
-                      theme={theme}
-                      validation={build.result}
-                      pending={draft !== build.draft}
-                      focusT={state.sliders.focusT}
-                      storageMessage={[recoveryNotice, storageMessage].filter(Boolean).join(" ")}
-                      hasBackup={hasBackup}
-                      onDiscardBackup={discardBackup}
-                      onChange={setDraft}
-                      onReplace={replace}
-                      isWide={isWide}
-                      selectedElementId={state.panels.selectedElementId}
-                      onHighlight={setHighlight}
-                    />
-                  </BuilderErrorBoundary>
-                }
+                selectedElementId={state.panels.selectedElementId}
+                onHighlight={setHighlight}
               />
-            </main>
-          </div>
-        </LensDispatchContext.Provider>
-      </PanelStateContext.Provider>
-    </LensStateContext.Provider>
+            </BuilderErrorBoundary>
+          }
+        />
+      </main>
+    </BuilderFrame>
   );
 }
 

@@ -82,12 +82,12 @@ src/components/           - React UI components and hooks
   layout/                 - LensViewer, diagram panels, page chrome
     lensDiagram/          - Per-panel diagram viewport, drawer, and control wiring
     lensViewer/           - Viewer-level chrome, content layout, and header helpers
-  lensBuilder/            - Prescription editor, commit inputs, and glass picker
+  lensBuilder/            - Prescription editor, commit inputs, glass picker, and shared-lens preview
   markdown/               - Shared markdown renderer
   mount/                  - Mount interface diagram components (MountDiagram, panel)
   relationshipMap/        - focused and universal relationship maps (layouts, SVG renderers, search, details, overview)
   search/                 - Catalog search box and results list
-src/lensBuilder/          - Pure authored V2 draft edits, validation, serialization, and glass search
+src/lensBuilder/          - Pure authored V2 draft edits, validation, serialization, glass search, and share links
 src/i18n/                 - Interface messages per language and their typed lookup
 src/comparison/           - Comparison mode feature module
 src/optics/               - Pure optical engine and analysis helpers

@@ -23,7 +23,7 @@ The production smc PENTAX-FA645 120mm F4 Macro is identified with this patent th
 5. The patent's infinity focal length is 123.09 mm, which is consistent with the marketed 120 mm designation. The computed full-field angle on the nominal 645 frame is approximately 31.6°, close to Ricoh's 32.5° value for 645 film.
 6. The filing and priority dates precede the lens introduction period, and the assignee is Asahi Kogaku Kogyo Kabushiki Kaisha, the Pentax corporate predecessor.
 
-The main production-to-patent discrepancy is the maximum aperture. Example 1 is tabulated as F/3.8 at infinity and F/6.3 at 1:1, while the production lens is marketed as F4. The data file therefore preserves the patent stop size for optical reconstruction (`apertureDesign: 3.8`) while recording the manufacturer-published marketed aperture (`nominalFno: 4`, `apertureMarketing: 4`). Example 3 of the same patent is tabulated at F/4.0, but Example 1 was retained because its numerical design is the one used in the supplied prior analysis and because its computed close-focus distance and architecture align cleanly with the production lens.
+The main production-to-patent discrepancy is the maximum aperture. Example 1 is tabulated as F/3.8 at infinity and F/6.3 at 1:1, while the production lens is marketed as F4. The viewer opens to the design value of f/3.8 and keeps f/4 as a selectable setting. Example 3 of the same patent is tabulated at F/4.0, but Example 1 was retained because its numerical design is the one used in the supplied prior analysis and because its computed close-focus distance and architecture align cleanly with the production lens.
 
 ## Optical Architecture
 
@@ -79,7 +79,7 @@ The aperture stop is positioned between the positive first lens group and the ne
 
 The stop is not fixed to either optical group. The patent describes a driving mechanism that moves the first group, aperture, and second group independently toward the object side as focus approaches minimum distance. The stop movement is intermediate: less than Group 1 movement and greater than Group 2 movement. This is the central mechanism by which the patent controls the increase in effective F-number at close focus.
 
-For the patent Example 1 F/3.8 infinity aperture, the paraxial entrance-pupil radius is 16.196 mm. The first-group matrix maps that to a physical stop semi-diameter of 11.932 mm, which is the stop semi-diameter used in the data file. The production lens is marketed as F4, so the viewer-level nominal aperture is recorded as F4 while the patent stop geometry is preserved.
+At infinity the design aperture of f/3.8 gives a paraxial entrance-pupil radius of 16.196 mm and a stop radius of 11.932 mm. The model retains this opening through focus. The tabulated effective f/6.3 at 1:1 describes the finite conjugate.
 
 ### L7 — Negative Meniscus, Convex to Object
 
@@ -201,7 +201,7 @@ The prescription was independently re-entered and checked with a Python paraxial
 | Group 2 focal length | — | −377.9131 mm | verified |
 | L2/L3 doublet focal length | — | −175.7130 mm | verified |
 | L5/L6 doublet focal length | — | +250.2810 mm | verified |
-| Stop semi-diameter for patent F/3.8 | — | 11.9324 mm | used in data file |
+| Stop semi-diameter for patent F/3.8 | — | 11.9324 mm | derived at infinity |
 | Petzval reciprocal sum | — | +0.00115647 mm⁻¹ | verified |
 | Petzval radius magnitude | — | 864.70 mm | verified |
 | $F_e/[F(1-M_c)]$ | 0.829 | 0.829 | matches |

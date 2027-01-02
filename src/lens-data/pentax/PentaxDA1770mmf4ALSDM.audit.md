@@ -67,3 +67,9 @@ semi-diameter.
 - The gap after the stop is the printed d22 (3.97 / 11.73 / 16.34 mm) less a constant 1.41 mm, the distance the source
   gives from S22 to the diaphragm.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Production section
+
+US7804652 B2 Embodiment 4 Fig. 13 wide infinity. The smc 17–70 SDM section repeats the deep descending front shell, dense low G2, long d17, G3 by the iris with a slim G4 and a conspicuously separate two-glass tail. Supports the step heights without defining focus clearances.
+
+[Ricoh lens catalog, PDF p. 8](https://www.ricoh-imaging.co.jp/english/support/pdf/pentax_acc.pdf#page=8)

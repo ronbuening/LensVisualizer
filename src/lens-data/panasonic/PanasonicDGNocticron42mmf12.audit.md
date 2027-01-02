@@ -40,3 +40,9 @@ Patent: US 2015/0192839 A1.
 | 0 / 1 | `focus.conjugates` | No declaration | 407.5 mm, `first-surface` | PDF p. 20; US 2015/0192839 A1, Numerical Example 5, Table 32 (continued), Object distance 500 column: d0 407.5000. d15=6.5938 mm, d17=2.2756 mm. |
 
 - State 0/1: paraxial image offset +1.21800025283e-05 mm (+0.00524740448759 diffraction depths); alternate reference +1.22827655196 mm (+507.202556092 depths). Verdict: `consistent`; reference discriminated: true. Reference evidence: Table 29 (PDF p. 19): "Object surface" has d="Variable" immediately before surface 1; Table 32 names this object-side interval d0.
+
+## 2026-12-31 - Cross-section evidence
+
+US 20150192839A1 Numerical Example 5 at infinity, Fig. 9 on PDF p. 6. Panasonic H-NS043 shows the tall thin UHR first lens, closely nested front block, pink positive immediately after A, isolated negative and blue/pink rear pair followed by the terminal pair. The schematic does not fix the front clear rim or d15 motion.
+
+[panasonic.jp](<https://panasonic.jp/dc/products/H-NS043.html>)

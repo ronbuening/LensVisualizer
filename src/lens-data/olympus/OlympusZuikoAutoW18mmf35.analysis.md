@@ -46,7 +46,7 @@ The eleven elements form nine components:
 
 This is a distributed negative-front/positive-rear architecture rather than a simple two-block retrofocus. Alternating positive and negative components in the floating section provide additional control over field curvature, astigmatism, distortion, and chromatic balance. The nearly equal and opposite paraxial focal lengths of the two cemented doublets do not cancel as isolated thin lenses because their thicknesses, separation, and surrounding elements remain optically significant.
 
-The patent neither tabulates nor labels an aperture stop. FIG. 2 suggests that the narrow central beam region lies near the $d_{10}$ transition between L5 and the first cemented doublet, so the data file places a modeled stop at the midpoint of that 0.82-unit patent gap. This insertion leaves all patent-tabulated powers and total track unchanged, but its axial position and the resulting pupil geometry remain inferred rather than patent data.
+The [OM 18 mm section archived by eSIF](https://esif.world-traveller.org/om-sif/lensgroup/images/18mmf35_diagram.jpg) shows diaphragm tabs between the two large cemented doublets. The model places the stop halfway across their 1.5732 mm air gap ($d_{13}$). The patent leaves its exact location unspecified, so the midpoint and resulting pupil geometry remain estimates.
 
 ## Element-by-Element Analysis
 
@@ -80,7 +80,7 @@ L4 is the third consecutive S-LAH51-coordinate negative meniscus. Its position i
 
 $nd=1.56732$, $\nu_d=42.83$. Glass: **S-TIL26 (OHARA coordinate match)**. Standalone in-air $f=+46.1$ mm.
 
-L5 reverses the preceding negative sequence and begins the principal converging section. Its lower index and flint-family dispersion differ from the three dense-lanthanum-flint menisci ahead of it. It also lies immediately before the modeled stop, so the assumed stop location makes its surfaces important to pupil and off-axis ray geometry.
+L5 reverses the preceding negative sequence and begins the principal converging section. Its lower index and flint-family dispersion differ from the three dense-lanthanum-flint menisci ahead of it.
 
 ### L6 + L7 — Cemented Positive Doublet D1
 
@@ -193,15 +193,15 @@ All prescription-derived quantities below were recomputed with reduced-angle ABC
 | Cemented D1 EFL | +19.080196 mm |
 | Cemented D2 EFL | -19.081884 mm |
 | Entrance-pupil semi-diameter at f/3.5 | 2.576083 mm |
-| Modeled physical stop semi-diameter | 3.840522 mm |
+| Modeled physical stop semi-diameter | 4.425877 mm |
 | Surface-by-surface Petzval sum $\sum\phi/(nn')$ | +0.00626962 mm$^{-1}$ |
 | Inverse Petzval magnitude | 159.499 mm |
 
 With the convention that Petzval image-surface curvature is the negative of the tabulated sum, the corresponding signed radius is approximately **-159.5 mm**. The sum was calculated surface by surface; no thin-element Petzval approximation was used.
 
-The semi-diameters are modeled values, not patent data. At the common clear aperture of each element, the minimum computed edge thickness is **1.567 mm**. The maximum front/rear semi-diameter ratio is **1.250**, the maximum spherical rim slope is **1.933** against the project limit of 2.065, and the maximum signed cross-gap intrusion is **0.879** of the available gap. The last value occurs across the short airspace between surfaces 16 and 17.
+The three negative menisci L2–L4 have broad rear shoulders in Fig. 2. The model uses blank semi-diameters of 15.4, 9.9 and 7.9 mm with flat opaque lands beyond the estimated 10.16, 6.8 and 5.5 mm rear clear apertures.
 
-Exact spherical checks pass both full on-axis marginal rays, a 30° chief ray, a 30° ray at -0.75 of the modeled stop radius, and a vignetted 50° ray at -0.50 of the stop radius. These samples verify physical traversal of the modeled clear apertures; they do not establish full-pupil illumination at the extreme field.
+At infinity the axial stop admits f/3.5. At the declared 50° half-field the chief ray reaches 20.81 mm image height, about 96% of the 21.65 mm frame corner. Only about 16% of the sampled pupil passes at this angle wide open.
 
 ## Sources
 

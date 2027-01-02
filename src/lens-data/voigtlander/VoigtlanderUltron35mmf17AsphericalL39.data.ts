@@ -7,8 +7,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * NOTE ON SEMI-DIAMETERS: no clear apertures are published. Values are estimated from the drawn outer rims of
  * patent FIG. 1 (scale from the 45 mm vertex track), floor-checked by real-ray trace at f/1.64 and Y = 21.63 mm.
  * L3 is capped at 15.0 mm, just inside its 15.14 mm knife edge (FIG. 1 draws about 15.5 mm). FIG. 1 ends
- * surfaces 1, 9 and 14A at flat annuli (about 11.0, 11.1 and 10.2 mm); the model runs those faces to the drawn
- * outer rim so each element stays square-cut. Rims are not widened to contain off-axis fans.
+ * surfaces 1, 9 and 14A at flat annuli. At 10.53 px/mm the measured cap/rim ratios are 0.887 on 9
+ * and 0.833 on 14A. The latter cut moves out for off-axis clearance. The front lens uses its full rims.
  * LABELS: the patent names six lens groups 11–16 (claim 1: negative, positive, positive, negative, positive,
  * negative) with stop 17 between the third and fourth; `groups` G1–G6 follow that order. `diagramLabel` carries
  * the FIG. 1 numerals: 11, 12, 15 and 16 are single-lens groups, 13a/13b and 14a/14b the components of the two
@@ -159,7 +159,7 @@ const LENS_DATA = {
     { label: "6", R: -28.2716, d: 1.5, sd: 15, medium: 4 },
     { label: "7", R: -106.7545, d: 1.6279, sd: 15 },
     { label: "STO", R: "flat", d: 4.4672 },
-    { label: "9", R: -21.1355, d: 2.0, sd: 12.6, medium: 5 },
+    { label: "9", R: -21.1355, d: 2.0, sd: 12.6, rimCutDepthMm: 3.19, medium: 5 },
     { label: "10", R: 19.8518, d: 5.9115, sd: 12.6, medium: 6 },
     { label: "11", R: -144.725, d: 0.15, sd: 12.6 },
     { label: "12", R: 41.2955, d: 4.2017, sd: 12.5, medium: 7 },
@@ -169,6 +169,7 @@ const LENS_DATA = {
       R: -37.7448,
       d: 2.0,
       sd: 12.4,
+      rimCutDepthMm: 2.87,
       medium: 8,
       asphere: { K: 0, A4: -5.18095e-05, A6: 2.69712e-08, A8: -1.0663e-09, A10: 4.28036e-12, A12: 0, A14: 0 },
     },

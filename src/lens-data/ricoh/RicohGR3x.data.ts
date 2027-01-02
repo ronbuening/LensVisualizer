@@ -2,7 +2,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
  * US20220026670A1 Example 3, Table 3 and Figure 3.
- * S2=24.908 mm is a reconstructed repair of the printed "0 224.908" row.
+ * JP 7243304 B2, Example 3, Table 3 confirms S2 = 24.908 mm (malformed in US Table 3).
  * S12 is marked aspherical but coefficients are absent: spherical placeholder.
  * Filter S14–S15 (1.40 mm, nd 1.51633, νd 64.14) is modeled in `rearPlates`
  * (traced, not drawn); S13 keeps the printed 14.378 mm gap to the filter.
@@ -151,40 +151,42 @@ const LENS_DATA = {
    *  S12 is marked aspherical but its coefficients are unpublished here.
    *  Its zero-coefficient spherical placeholder is an explicit limitation.
    */
-  /* (moved from asph) ── Aspherical coefficients ── */
+  // Fig. 3 at 24.8 native px/mm (S1–7). S3 has a shoulder. The short S4 land
+  // preserves L3's drawn edge while clearing S3. S11 stops at the S12 gap limit.
+  // S2 and S10 use the smaller of the two cemented blanks at each junction.
   surfaces: [
     // ── Group I: cemented doublet D1 (L1 + L2) ──
     {
       label: "1A",
       R: 9.247,
       d: 2.91,
-      sd: 6.0,
+      sd: 6.8,
       medium: 1,
       asphere: { K: 0, A4: -2.63557e-5, A6: -6.86204e-7, A8: 9.51319e-9, A10: -2.99238e-10 },
     }, // L1 front (published asphere)
-    { label: "2", R: 24.908, d: 0.7, sd: 5.3, medium: 2 }, // L1→L2 cemented junction
-    { label: "3", R: 7.36, d: 2.01, sd: 4.3 }, // L2 rear → air
+    { label: "2", R: 24.908, d: 0.7, sd: 6.0, medium: 2 }, // L1→L2 cemented junction
+    { label: "3", R: 7.36, d: 2.01, sd: 4.3, rimExtensionSd: 6.0 }, // L2 rear → air
 
     // ── Group II: L3 (negative) + L4 (positive) ──
-    { label: "4", R: -22.769, d: 0.7, sd: 4.5, medium: 3 }, // L3 front
-    { label: "5", R: 61.496, d: 0.1, sd: 4.2 }, // L3 rear → air (0.10 mm gap)
-    { label: "6", R: 17.395, d: 2.32, sd: 4.5, medium: 4 }, // L4 front
-    { label: "7", R: -113.651, d: 1.2, sd: 4.2 }, // L4 rear → air
+    { label: "4", R: -22.769, d: 0.7, sd: 4.35, rimExtensionSd: 4.8, medium: 3 }, // L3 front
+    { label: "5", R: 61.496, d: 0.1, sd: 4.8 }, // L3 rear → air (0.10 mm gap)
+    { label: "6", R: 17.395, d: 2.32, sd: 4.6, medium: 4 }, // L4 front
+    { label: "7", R: -113.651, d: 1.2, sd: 4.6 }, // L4 rear → air
 
     // ── Aperture stop ──
     { label: "STO", R: "flat", d: 1.2 }, // stop (patent S8)
 
     // ── Group III: cemented doublet D2 (L5 + L6) ──
-    { label: "9", R: 24.522, d: 2.57, sd: 4.0, medium: 5 }, // L5 front
-    { label: "10", R: -9.139, d: 0.6, sd: 4.0, medium: 6 }, // L5→L6 cemented junction
-    { label: "11", R: 33.044, d: 1.15, sd: 4.0 }, // L6 rear → air
+    { label: "9", R: 24.522, d: 2.57, sd: 4.95, medium: 5 }, // L5 front
+    { label: "10", R: -9.139, d: 0.6, sd: 4.95, medium: 6 }, // L5→L6 cemented junction
+    { label: "11", R: 33.044, d: 1.15, sd: 4.85 }, // L6 rear → air
 
     // ── Group IV: L7 (negative meniscus, 2× asph) ──
     {
       label: "12A",
       R: -18.0,
       d: 1.0,
-      sd: 4.8,
+      sd: 5.9,
       medium: 7,
       // (moved from asph["12A"].K) Patent marks S12 aspherical (*) but publishes no coefficients for Ex. 3.
       // Zero coefficients are a spherical fallback, not a patent prescription.
@@ -193,7 +195,7 @@ const LENS_DATA = {
     {
       label: "13A",
       R: -26.676,
-      sd: 5.2,
+      sd: 5.9,
       asphere: { K: 0, A4: 1.30975e-4, A6: -3.75252e-7, A8: 5.96446e-8, A10: -8.12812e-10 },
     }, // Published rear asphere → printed gap to filter
   ],

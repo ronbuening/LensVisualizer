@@ -33,7 +33,7 @@ const LENS_DATA = {
     groupCount: 20,
     acceptsTeleconverters: true, // Nikon lists Z TELECONVERTER TC-1.4x compatibility
     focalLengthMm: { marketing: [100, 400], design: [103.09, 388.17] },
-    fNumber: { marketing: 4.5, design: 5.76 },
+    fNumber: { marketing: 4.5, design: 4.58 },
   },
 
   source: {

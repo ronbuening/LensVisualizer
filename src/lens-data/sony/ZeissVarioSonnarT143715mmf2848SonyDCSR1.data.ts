@@ -414,7 +414,7 @@ const LENS_DATA = {
     },
   },
 
-  aperture: { fStops: [2.8, 4, 5.6, 8, 11, 16] },
+  aperture: { blades: 7, fStops: [2.8, 4, 5.6, 8, 11, 16] },
 
   /* ── LPF and rear plate (patent surfaces 26–29): traced, not drawn ── */
   rearPlates: [
