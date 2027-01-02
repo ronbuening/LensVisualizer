@@ -240,12 +240,18 @@ const LENS_DATA = {
       "sd": 12.3
     }
   ],
+  "sensorStack": {
+    "source": "none",
+    "note": "The source describes a film system with no sensor glass at the image plane.",
+    "comparisonAir": true,
+  },
   "focus": {
     "closeFocusM": 0.45,
     "description": "Unit focus: the whole lens moves forward as one piece. JP S60-111215 A describes this taking lens as a whole-extension type and prints its extension to closest focus as dM = 7.65 mm. Added to the computed infinity back focus of 36.884 mm, that gives 44.534 mm and an object-to-image distance of about 450 mm, in line with the 0.45 m minimum focus of the production lens."
   },
   "gaps": { "11": { "label": "BF", "values": [[36.883733655908784, 44.53373365590878]] } },
   "aperture": {
+    "blades": 6,
     "nominalFNumber": 1.73,
     "fStops": [
       1.73,

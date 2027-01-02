@@ -146,6 +146,11 @@ const LENS_DATA = {
     // paraxial BFD; the back focus is re-solved to that paraxial focus.
     { label: "8", R: -12.6, d: 34.854758, sd: 5.7 }, // printed s′ 101 (35.35 at scale); re-solved for paraxial focus
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* (moved from var) ── Focus ── */
   focus: {
@@ -156,7 +161,7 @@ const LENS_DATA = {
 
   /* ── Aperture ── */
   // Calibrated modeled value, not an independently measured production stop.
-  aperture: { nominalFNumber: 4.5, fStops: [4.5, 5.6, 8, 11, 16] },
+  aperture: { nominalFNumber: 4.5, fStops: [4.5, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 10 },
 
   /* ── Visual group annotations ── */
   groups: [

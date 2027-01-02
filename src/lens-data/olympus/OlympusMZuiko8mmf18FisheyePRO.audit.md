@@ -252,3 +252,9 @@ Open, none of it changeable from this file:
 - Filter F is not drawn, as for every `rearPlates` entry. The traced rays still bend at its two faces, 5 mm and 1 mm ahead of the image plane, with nothing drawn there. Figure 25 draws the plate 12.65 mm tall on each side of the axis.
 - At 0.12 m the page's on-axis fan is too wide. It enters surface 1 at ±0.37, ±1.10 and ±1.83 mm, the same heights as at infinity, while the stop-filling ray from the 23.4602 mm object enters at 1.31 mm. The outer pair reaches 10.11 mm on surface 9A and 10.77 mm on surface 11 and ends at L7's 9.8 mm rim; the middle pair meets the stop at 6.23 mm, 0.84 of its radius. The fan is sized by the entrance-pupil radius applied at the first surface, and this lens's entrance pupil lies 15 mm behind that surface with the object 23 mm in front. No rim is at fault: the stop-filling ray needs 7.45 mm on G2.
 - The aperture readout stays at f/1.82 at the near end; the patent prints 1.83 there.
+
+## 2026-12-31 — Production drawing comparison
+
+JP 2016-184136 A Numerical Example 7 Fig. 25, infinity. The OM cutaway identifies the asphere on the narrow focus doublet just behind the four front lenses. The large following airspace, deeply nested first two elements, narrow stop region and stepped rear menisci agree. At 120 mm shooting distance the model moves that doublet 7.0212 mm toward the image. The drawing cannot measure this travel or its exact station. Keep S2 at 15.4 mm given its steep slope. The mechanical shoulder and the special-glass callouts do not establish larger clear openings or matching melts.
+
+[Section 1](https://jp.omsystem.com/product/lens/single/pro/8_18pro/feature.html) [Section 2](https://jp.omsystem.com/cms/content/000070135_2406.jpg)

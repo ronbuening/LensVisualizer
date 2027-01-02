@@ -164,6 +164,10 @@ const LENS_DATA = {
     { label: "13", R: 3858.4, d: 1.848, sd: 8.2, medium: 7 },
     { label: "14", R: -26.0876, d: 38.8696, sd: 8.2 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 38.870 mm air gap after surface 14 ends within 0.010 mm of paraxial focus.",
+  },
 
   focus: {
     closeFocusM: 0.3,
@@ -171,7 +175,7 @@ const LENS_DATA = {
       "Infinity prescription only. The production lens focuses to 0.3 m, but no finite-focus optical state is published.",
   },
 
-  aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { blades: 7, nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
   groups: [
     { text: "FRONT DIVERGING L1–L3", fromSurface: "1", toSurface: "6" },

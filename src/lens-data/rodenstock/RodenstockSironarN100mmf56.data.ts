@@ -145,12 +145,14 @@ const LENS_DATA = {
   ],
 
   /* ── Surfaces ── */
+  // Inferred clear radii checked against DE 27 29 831 B1, PDF p. 3 (12.016 px/mm at 870 px long side).
+  // The stated axial beam sets the minimum cap heights. See the 2026-12-31 audit.
   surfaces: [
     { label: "1", R: 18.8, d: 6.08, sd: 12.15, medium: 1 },
     { label: "2", R: "flat", d: 1.23, sd: 9.72, medium: 2 },
     { label: "3", R: 14.15, d: 1.09, sd: 7.7 },
     { label: "4", R: 22.75, d: 1.5, sd: 7.5, medium: 3 },
-    { label: "5", R: 33.79, d: 5.79, sd: 6.9 },
+    { label: "5", R: 33.79, d: 5.79, sd: 7.2 },
     { label: "STO", R: "flat", d: 6.15 },
     { label: "6", R: -44.42, d: 1.42, sd: 6.9, medium: 4 },
     { label: "7", R: -27.63, d: 1.09, sd: 7.5 },
@@ -158,6 +160,11 @@ const LENS_DATA = {
     { label: "9", R: "flat", d: 4.85, sd: 9.72, medium: 6 },
     { label: "10", R: -19.28, sd: 12.15 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The large-format prescription ends at the image plane without a digital back or cover glass.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 1.125,

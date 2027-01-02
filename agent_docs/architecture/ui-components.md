@@ -63,7 +63,9 @@ Simulation). It is offered for a lens whose source lists rear plates or that has
 what is on screen: `SENSOR: SOURCE`, the simulated thickness, a request to choose, or a warning when a choice cannot be
 honoured. The panel shows thickness, layers, the basis of the numbers, assumptions, sources and the focus shift, and
 returns to the source in one click. Waiting for a mount or for a glass is not an error and is not shown as one. Profile
-names, evidence and sources are English data and carry `lang`.
+names, evidence and sources are English data and carry `lang`. Both mount and glass choices use `LensSelector`.
+The glass list filters by name or thickness and labels adapted bodies. `DropdownPanel` tracks a nested selector's
+portal so choosing a row or pressing Escape in the list leaves the surrounding dialog open.
 
 Patent-positions mode is the SLIDERS / PATENT POSITIONS group drawn by `PositionModeToggle` in `BreadcrumbBar`, ahead
 of the search link and theme toggles. Below the wide breakpoint it collapses to one PATENT on/off button so the
@@ -123,6 +125,27 @@ To add a tab, follow the five registration points in `agent_docs/adding_an_analy
 thin container over the section components and data hooks in `src/components/display/analysis/aberrations/`; the
 every tab except MTF reads its results through `useAnalysisJob`, which runs the accessor in the panel's analysis worker
 and falls back to the main thread when no worker is available.
+
+With shift or tilt, the MTF chart shows signed sensor heights along the frame's longer side and marks the
+optical axis where it crosses the frame. The frequency overview compares top, center and bottom. The MTF
+tab's own field map of a shifted lens offers a Shift direction choice, along the short side (the default) or
+the long side; the choice is tab state like the map switch itself, not a preference or link field.
+
+A tilted chart or a map is withdrawn while its replacement is calculated. `mtf/HeldHeight.tsx` keeps the
+header, the status note, the chart and the details at their last finished height until the new result is in,
+the progress row keeps its place between calculations, and the status note states unconverged counts only
+for a finished result. Wrap any new block that appears with the result the same way. Tilt restricts MTF to geometric curves,
+hides the diffraction-limit overlay and adds a Subject plane selector alongside the focus control. The
+sensor-parallel default and the optional Scheimpflug prediction share one focus across the frame. The header
+names a Scheimpflug plane by its angle to the sensor and its hinge distance J = f / sin(tilt)
+(`mtfTargetLabel`). Preferences and shared links retain the selection when tilt returns to zero. The signed
+chart shades heights past the plane's infinity, and the field summary counts them as "no subject". When the
+plane is imaged on less than 10% of the sensor height, the chart zooms to that interval automatically. Show
+full sensor restores the whole frame. With zero tilt the single-lens Field map control pairs
+sagittal and tangential MTF at one frequency with an optional comparison aperture. Both it and the separate
+Field Map tab use `FieldMapSvg` to clip the radial profiles to the declared rectangle. Photo orientation
+rotates the projected sensor image by 180° and Sensor orientation matches the signed chart. Switching
+orientation or frequency reuses the same worker result.
 
 `MtfTab` renders one lens's `useMtfTabModel` through the section components in `mtf/MtfSections.tsx`; the comparison
 workspace renders two models through the same sections. `MtfChart` and the two-lens `MtfComparisonChart` build their
@@ -499,6 +522,20 @@ for `PUBLIC_CATALOG_KEYS` only (hidden fixtures and withheld lenses stay out); t
 URL so a reload restores the autosave instead of asking again. Autosave stores the built draft from an effect, so only
 a draft the diagram has rendered is kept, and `src/lensBuilder/untrusted.ts` bounds the numbers that drive per-render
 work (`layout` scale, `maxInteractions`).
+
+"Copy link" (`ShareLinkControl`) encodes a valid draft into `/lens-builder/#lens=<version>.<payload>` through
+`src/lensBuilder/share/shareLink.ts`. The fragment is never sent to a server, so nothing is stored and the draft stays
+out of logs and analytics; for the same reason the page title never names the lens. Each released encoding is frozen in
+its own folder and fetched only when a link needs it (`agent_docs/adding_a_share_link_version.md`). Links leave out the
+explanatory notes a catalog copy brings along (`src/lensBuilder/share/notes.ts`); JSON Export keeps them. The link is shown in
+a field, with its length, in case the browser blocks copying, and goes away with the next edit. Past 2,000 characters
+the control points to JSON Export, because chat apps cut off or refuse long messages.
+
+A `lens` fragment renders `SharedLensPreview` in place of the editor: the full-width viewer under a notice that a visitor
+made the lens and nobody checked it. The decoded text passes the same `parseUntrustedDraft` gate as an import, and the
+preview leaves out the citation's outside link. It never touches the autosave. "Edit a copy" hands the shared draft to the
+editor, after a question when the autosave holds more than the untouched template (`hasSavedWork`); Back returns to the
+preview. `BuilderFrame` and `useBuilderViewer` hold the page chrome and viewer state both share.
 
 The editor pane is an optical train read from the object (top) to the image (bottom), built on the element model in
 `src/lensBuilder/elementModel.ts` (its doc comments are the contract). `BuilderEditor` derives the model from the draft

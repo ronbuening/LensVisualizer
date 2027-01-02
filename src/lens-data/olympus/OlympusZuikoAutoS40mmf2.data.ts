@@ -229,6 +229,11 @@ const LENS_DATA = {
       "sd": 13.5
     }
   ],
+  "sensorStack": {
+    "source": "none",
+    "note": "The source describes a film system with no sensor glass at the image plane.",
+    "comparisonAir": true,
+  },
   "focus": {
     "closeFocusM": 1e15,
     "description": "Infinity focus only; the patent supplies no finite-focus prescription. The production lens uses a straight helicoid and focuses to 0.3 m, as documented in the Olympus handbook."

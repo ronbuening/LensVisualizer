@@ -14,8 +14,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║    to 55 mm production focal length.                              ║
  * ║                                                                    ║
  * ║  NOTE ON SEMI-DIAMETERS:                                           ║
- * ║    Estimated from paraxial marginal + chief ray trace at f/1.4    ║
- * ║    and ±20° half-field, with 8–10% mechanical clearance.          ║
+ * ║    Inferred from the section and the f/1.4 axial ray, with       ║
+ * ║    the original ±20° field estimates on nonlimiting faces.       ║
  * ║    Constrained by B56 filter thread (≈52 mm clear aperture).      ║
  * ║    Patent provides no explicit semi-diameter data.                ║
  * ║                                                                    ║
@@ -159,17 +159,22 @@ const LENS_DATA = {
     { label: "1", R: 46.563, d: 6.32, sd: 22.0, medium: 1 }, // L1 front
     { label: "2", R: 149.38, d: 0.094, sd: 20.5 }, // L1 rear → air
     { label: "3", R: 26.565, d: 9.757, sd: 19.5, medium: 2 }, // L2 front (D1)
-    { label: "4", R: "flat", d: 1.392, sd: 16.0, medium: 3 }, // D1 junction (flat) → L3
+    { label: "4", R: "flat", d: 1.392, sd: 16.9, medium: 3 }, // D1 junction (flat) → L3
     { label: "5", R: 16.522, d: 7.898, sd: 14.5 }, // L3 rear → air (to stop)
     { label: "STO", R: "flat", d: 7.898 }, // STO inferred from Fig. 1, 50% of d6 gap
     { label: "6", R: -19.921, d: 2.046, sd: 12.8, medium: 4 }, // L4 front (D2)
-    { label: "7", R: 205.0, d: 8.173, sd: 12.8, medium: 5 }, // D2 junction → L5
-    { label: "8", R: -33.688, d: 0.094, sd: 14.0 }, // L5 rear → air
-    { label: "9", R: -88.979, d: 4.648, sd: 14.0, medium: 6 }, // L6 front
-    { label: "10", R: -42.713, d: 0.094, sd: 14.5 }, // L6 rear → air
-    { label: "11", R: 131.23, d: 4.648, sd: 14.5, medium: 7 }, // L7 front
-    { label: "12", R: -62.541, sd: 14.0 }, // L7 rear → image (BFD)
+    { label: "7", R: 205.0, d: 8.173, sd: 14.0, medium: 5 }, // D2 junction → L5
+    { label: "8", R: -33.688, d: 0.094, sd: 15.1 }, // L5 rear → air
+    { label: "9", R: -88.979, d: 4.648, sd: 15.2, medium: 6 }, // L6 front
+    { label: "10", R: -42.713, d: 0.094, sd: 15.6 }, // L6 rear → air
+    { label: "11", R: 131.23, d: 4.648, sd: 15.3, medium: 7 }, // L7 front
+    { label: "12", R: -62.541, sd: 15.1 }, // L7 rear → image (BFD)
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: { closeFocusM: 0.45, description: "Unit focus — entire optical assembly translates forward for close focus." },

@@ -233,6 +233,10 @@ const LENS_DATA = {
     // Stop position is inferred from Fig. 1; the patent does not publish a numeric axial station or diameter.
     { label: "STO", R: "flat", d: 99.42930976284507 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 99.429 mm air gap after surface STO ends within 0.001 mm of paraxial focus.",
+  },
 
   // Patent R=2500 mm is measured object-plane to the source-defined image/reference plane.
   focus: {
@@ -256,7 +260,7 @@ const LENS_DATA = {
   gaps: { "9": { label: "D9", values: [[5.134, 16.0229]] }, "14": { label: "D14", values: [[15.8406, 4.9517]] } },
 
   // The stop radius is derived from the design f-number, f/2.9.
-  aperture: { nominalFNumber: 2.9, fStops: [2.9, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { blades: 9, nominalFNumber: 2.9, fStops: [2.9, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "9" },

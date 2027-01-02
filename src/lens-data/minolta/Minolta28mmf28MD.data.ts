@@ -184,6 +184,11 @@ const LENS_DATA = {
     { label: "13", R: 259.378, d: 1.96, sd: 7.4, medium: 7 }, // C7 / dC7
     { label: "14", R: -50.96, d: 36.72681608, sd: 7.5 }, // C8 / computed paraxial BFD
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* (moved from var) No internal focus law is published for Example 2. */
   focus: {

@@ -29,3 +29,17 @@ The October 30, 2026 review directly checked the selected second soft-focus conf
 Both source d-line pairs were checked afresh: L12 1.80384/33.89 and L11 1.62280/57.03. E-LAFH2 and S-BSM10 supply compatible catalog spectral curves, explicitly qualified as proxies. The former is available through a historical catalog entry; this is no evidence of a production supplier or melt. The source supplies no numeric per-glass partial dispersion or C/F/g indices. Source anchors and the existing coefficient curves remain unchanged.
 
 All three source prescriptions pass canonical surface, image-circle and nominal-aperture audits. Fuwatto/Gugutto format corners pass the traced check; Gyogyotto is checked with the independent vector probes described above. All 27 actual SVG states are finite with zero hidden trim. Powered radii, thicknesses, air spacings, source glass coordinates, stop stations, focus travel and validation tolerances are retained.
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+US 5796530 Embodiment 2 Table 2 Fig. 9 soft setting infinity. Removing the back and reversing the cemented pair is supported, as is the absence of an adjustable diaphragm. Catalog fixed f/4.8, patent nominal f/4.95. The earlier model incorrectly offered settings through f/16. Factory photo does not establish the exact stop distance or rim.
+
+Remove all stop-down settings. Keep the fixed opening at the patent value of f/4.95 and the catalog rating at f/4.8. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[awane-camera.com](https://www.awane-camera.com/2/2/amusement_lens_kit_090-soft/index.htm) · [dc.watch.impress.co.jp](https://dc.watch.impress.co.jp/cda/item/2005/11/01/2525.html) · [imaging.nikon.com](https://imaging.nikon.com/imaging/information/story/0052/)
+
+## 2027-01-01 — Production drawing comparison
+
+US 5796530 Embodiment 2 Table 2 Fig. 9 soft setting infinity. Nikon Tale 52, lower drawing of the paired Macro and Soft sections. The detached front stop, shallow concave entrance, thin negative flaring towards a curved cement interface, strongly convex rear and flush rims agree. The gap, glass diameter and center thickness are about 131, 191 and 47 image pixels versus 20, 29 and 7.60 mm. The drawing does not state focus. The doublet and stop extend together. Keep the already corrected fixed design f/4.95.
+
+[Nikon Japan](https://imaging.nikon.com/imaging/information/story/0052/index.html) · [Nikon Japan](https://imaging.nikon.com/imaging/information/story/0052/img/img1.jpg)

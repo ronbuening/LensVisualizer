@@ -61,3 +61,9 @@ Patent: US 2018/0196240 A1.
 The reference follows the declared sibling states in the same source table: image-plane for Table 11 M/T, first-surface for Table 4 closest-focus states. These additional rows are within the limit but the audit cannot independently discriminate their references (`ambiguous-reference`).
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 — Front element shoulder
+
+US 2018/0196240 A1, Example 11, Fig. 30A, wide end. The concave face of the first element ends in a flat shoulder. The [manufacturer section](https://nij.nikon.com/cms/products/nikkor/1mount/1_nikkor_vr_10-30mm_f35-56_pd-zoom/img/spec/pic_03.png) confirms the front element layout. In the patent drawing (page scaled to 1550 px on its long side), the curved opening spans roughly 122 px across a 155 px blank. These are visual estimates for identifying the shoulder. The modeled blank diameter remains 16.8 mm.
+
+Extended the flat on S2 from 6.8 to 8.4 mm to meet the front rim. The optical semi-diameter stays at 6.8 mm. The rim clearance check passed. Sampled diffraction MTF and illumination results were unchanged at full and half stop radius at the initial focus and zoom settings.

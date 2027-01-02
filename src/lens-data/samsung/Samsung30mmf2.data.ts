@@ -122,19 +122,25 @@ const LENS_DATA = {
     },
   ],
 
+  // Inferred rims from US 2010/0149663 A1, PDF p. 2, Fig. 1 (6.227 px/mm at 870 px long side).
+  // Flat lands from cap to blank radius on 4A (6 to 7 mm), 6 (5.6 to 6.7 mm).
   surfaces: [
     { label: "1", R: 12.875, d: 3.34, sd: 9.4, medium: 1 },
     { label: "2", R: 35.4, d: 0.29, sd: 9.4 },
-    { label: "3", R: 13.83, d: 1.85, sd: 7.85, medium: 2 },
-    { label: "4A", R: 8.946, d: 4.25, sd: 7.85, asphere: { K: 0.02, A4: 1.10721e-5, A6: 1.837e-7, A8: 0, A10: 0, A12: 0, A14: 0 } },
+    { label: "3", R: 13.83, d: 1.85, sd: 7, medium: 2 },
+    { label: "4A", R: 8.946, d: 4.25, sd: 7, rimCutDepthMm: 2.34, asphere: { K: 0.02, A4: 1.10721e-5, A6: 1.837e-7, A8: 0, A10: 0, A12: 0, A14: 0 } },
     { label: "STO", R: "flat", d: 5.4 },
-    { label: "6", R: -8.3, d: 0.65, sd: 6.7, medium: 3 },
+    { label: "6", R: -8.3, d: 0.65, sd: 5.6, rimExtensionSd: 6.7, medium: 3 },
     { label: "7", R: -53.59, d: 0.22, sd: 6.7 },
     { label: "8", R: -37.47, d: 3.62, sd: 9.0, medium: 4 },
     { label: "9", R: -11.763, d: 0.12, sd: 9.0 },
     { label: "10", R: 206.3, d: 3.5, sd: 10.2, medium: 5 },
     { label: "11", R: -26.52, d: 21.35, sd: 10.2 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 21.350 mm air gap after surface 11 ends within 0.002 mm of paraxial focus.",
+  },
 
   focus: {
     closeFocusM: 0.25,

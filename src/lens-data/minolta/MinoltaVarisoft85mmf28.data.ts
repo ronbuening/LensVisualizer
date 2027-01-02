@@ -175,6 +175,11 @@ const LENS_DATA = {
     { label: "10", R: -26.825, d: 2.737, sd: 15.4, medium: 6 }, // L6 front
     { label: "11", R: -41.432, d: 64.427, sd: 15.7 }, // L6 rear → image (BFD)
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: {
@@ -209,7 +214,7 @@ const LENS_DATA = {
   gaps: { "7": { label: "D(A7)", values: [[2.346, 11.433]] } },
 
   /* ── Aperture configuration ── */
-  aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 8 },
+  aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16], maxFNumber: 16, blades: 8 },
 
   /* ── Aberration control (soft-focus ring) ──
    *  The separate Varisoft ring opens d_B0 from the sharp #0 setting to

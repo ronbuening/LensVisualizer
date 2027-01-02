@@ -22,8 +22,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * The axial f/2.8 beam and the 38-degree chief ray clear.
  * L1 and L3 are drawn with a flat annular land behind the concave face: outer rims 17.8 and 11.9 mm, the
  * concave spheres ending at about 13.9 and 8.5 mm. Surfaces 2 and 6 store those curve ends (13.85 and 8.3 mm),
- * so the diagram closes each element with a straight edge where the drawing has a step. Neither element can be
- * squared: at the outer rim height the rear spheres have rim slopes of 76.3 and 73.9 degrees (limit 64.2), and
+ * with opaque lands reaching the existing 17.69 and 11.8 mm outer rims. Keep the spheres short: at the outer rim height the rear spheres have rim slopes of 76.3 and 73.9 degrees (limit 64.2), and
  * front faces cut to the curve-end height block the 38-degree chief ray (15.31 mm on surface 1, 9.62 mm on 5).
  * Diagram labels are the patent's reference signs: elements L_I to L_VIII (LI to LVIII), front lens group FLG
  * (surfaces 1-6, negative) and rear lens group RLG (surfaces 7-16, positive, containing the diaphragm D).
@@ -187,11 +186,11 @@ const LENS_DATA = {
 
   surfaces: [
     { label: "1", R: 31.2704, d: 2.6264, sd: 17.69, medium: 1 },
-    { label: "2", R: 18.2056, d: 6.496, sd: 13.85 },
+    { label: "2", R: 18.2056, d: 6.496, sd: 13.85, rimExtensionSd: 17.69 },
     { label: "3", R: 70.3752, d: 2.9764, sd: 13.77, medium: 2 },
     { label: "4", R: -144.9868, d: 0.1008, sd: 13.77 },
     { label: "5", R: 75.3648, d: 1.8452, sd: 11.8, medium: 3 },
-    { label: "6", R: 12.2808, d: 9.324, sd: 8.3 },
+    { label: "6", R: 12.2808, d: 9.324, sd: 8.3, rimExtensionSd: 11.8 },
     { label: "7", R: 22.582, d: 6.9972, sd: 7.79, medium: 4 },
     { label: "8", R: 36.7584, d: 2.093, sd: 7.79 },
     { label: "STO", R: "flat", d: 0.9142 },
@@ -204,6 +203,11 @@ const LENS_DATA = {
     { label: "15", R: 117.3928, d: 2.9988, sd: 10.61, medium: 8 },
     { label: "16", R: -27.4904, sd: 10.61 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 0.3,

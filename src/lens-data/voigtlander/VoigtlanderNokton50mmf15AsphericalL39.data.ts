@@ -14,7 +14,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * paraxial stop rule the f/1.53 axial ray meets it at 14.18 mm, and checks.gapSagFrac 0.93 is the
  * smallest fraction at which the 4→5 cross-gap check admits it (combined sag 1.150 of 1.2378 mm).
  * FIG. 3 seats L3 against the flat rear land of L2, which its front curve reaches at about
- * 14.1-14.3 mm, and draws a flat land above that to 15.3 mm that the renderer cannot show. FIG. 3 draws the cemented pair as one square-cut block 15.0 mm
+ * 14.1-14.3 mm, and draws a flat land above that to 15.3 mm on S5 that would violate cross-gap clearance. Draw the S4, S6 and S8 lands.
+ * FIG. 3 draws the cemented pair as one square-cut block 15.0 mm
  * high, so surfaces 9 and 10 share one rim (15.5 mm, 3 % above the figure); L6 keeps 16 mm
  * (figure 15.2 mm). Surface 12A turns over at 12.95 mm, below the f/1.53 axial ray height of
  * 13.30 mm there, so its rim lies past the turnover; FIG. 3 draws that reversal.
@@ -149,11 +150,11 @@ const LENS_DATA = {
     { label: "1", R: 47.8289, d: 5.1295, sd: 23, medium: 1 },
     { label: "2", R: 205.9071, d: 0.15, sd: 23 },
     { label: "3", R: 23.7302, d: 4.971, sd: 18, medium: 2 },
-    { label: "4", R: 30.4651, d: 1.2378, sd: 14.3 },
+    { label: "4", R: 30.4651, d: 1.2378, sd: 14.3, rimExtensionSd: 17.2 },
     { label: "5", R: 43.8618, d: 3.2, sd: 14.2, medium: 3 },
-    { label: "6", R: 16.757, d: 6.2699, sd: 12 },
+    { label: "6", R: 16.757, d: 6.2699, sd: 12, rimExtensionSd: 15.3 },
     { label: "STO", R: "flat", d: 5.3407 },
-    { label: "8", R: -20.6522, d: 1.5, sd: 11.8, medium: 4 },
+    { label: "8", R: -20.6522, d: 1.5, sd: 11.8, rimExtensionSd: 15.5, medium: 4 },
     { label: "9", R: 19.7851, d: 9.8071, sd: 15.5, medium: 5 },
     { label: "10", R: -56.2503, d: 0.2, sd: 15.5 },
     {
@@ -172,6 +173,11 @@ const LENS_DATA = {
       asphere: { K: 0, A4: 1.656e-05, A6: 2.224e-08, A8: 8.509e-11, A10: 9.492e-13 },
     },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 1000000000000000.0,

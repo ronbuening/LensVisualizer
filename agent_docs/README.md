@@ -49,6 +49,7 @@ Tags: `[policy]` how we work · `[recipe]` steps for one change type · `[archit
 - [recipe] [`adding_a_route.md`](adding_a_route.md) — new page/route with prerender and sitemap wiring
 - [recipe] [`adding_an_analysis_tab.md`](adding_an_analysis_tab.md) — the five registration points for a new analysis drawer tab
 - [recipe] [`adding_url_state.md`](adding_url_state.md) — the three coordinated edits for a URL-shareable view-state field
+- [recipe] [`adding_a_share_link_version.md`](adding_a_share_link_version.md) — frozen encodings of lens builder links and how to add the next one
 - [recipe] [`adding_ui_controls.md`](adding_ui_controls.md) — sliders and toggles via shared controls and dispatch adapters
 - [recipe] [`theme_tokens.md`](theme_tokens.md) — adding or changing theme color tokens across all four variants
 - [recipe] [`testing_recipes.md`](testing_recipes.md) — copy-paste test patterns and the shared `__tests__/testUtils.tsx` helpers
@@ -66,7 +67,7 @@ Tags: `[policy]` how we work · `[recipe]` steps for one change type · `[archit
 - [queue] [`prescription-export-handoff.md`](prescription-export-handoff.md) — cloud-session setup, prompts and gates for the export stages, with sample files in `agent_docs/prescription-export/samples/`
 - [queue] [`sd-audit-queue.md`](sd-audit-queue.md) — semi-diameter floor failures, shape deviations, source blockers, MTF field and image-plane censuses, traced field-coverage shortfalls, prescription errors found in passing, stops still opened to the marketed f-number, stations whose stated axial beam does not pass, mirror-lens obstruction and source mismatches, the in-progress diagram sweep
 - [queue] [`lens-mount-format-backfill.md`](lens-mount-format-backfill.md) — mount/format metadata coverage and review queue
-- [queue] [`sensor-stack-review-queue.md`](sensor-stack-review-queue.md) — plates and lenses whose relation to camera sensor glass is unresolved or unreviewed, and mounts without a default
+- [queue] [`sensor-stack-review-queue.md`](sensor-stack-review-queue.md) — unresolved sensor glass, limits on substitution and mounts without a default
 - [queue] [`finite-conjugate-backfill.md`](finite-conjugate-backfill.md) — published close-focus states without `focus.conjugates`, by what the source prints and why it could not be declared
 - [queue] [`patent-example-queue.md`](patent-example-queue.md) — patent-backed lenses without `source.example`, and the schema decision each needs
 - [queue] [`glass-relabel-followup.md`](glass-relabel-followup.md) — catalog-mismatch relabel status and closed families

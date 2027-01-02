@@ -195,3 +195,9 @@ page shows "Not modeled" on the slider and no group movement in the dialog, whic
 **Clearance.** Engine half-field 6°, f-number 4, stop radius 13.562 mm, before and after. Surface validator clean, image
 circle 0 undersized, coverage 98% (21.19 of 21.65 mm), no axial clip or chief-ray block. `R`, `d`, `nd`, `vd` and `sd` are
 unchanged from the package file.
+
+## 2026-12-31 - Cross-section evidence
+
+JP S54-55424 A Example 1, Fig. 1 at infinity. Konica/Berkey 703-193 section readings in the prior audit, 106, 91, 86, 51 and 56 pixels, independently support the drop from the leading positive to the biconcave second lens and meniscus third, then the increase across the two small separated rear elements. Retain the model’s beam clearance above the schematic patent heights.
+
+[pacificrimcamera.com](<https://www.pacificrimcamera.com/rl/02831/02831.pdf>)

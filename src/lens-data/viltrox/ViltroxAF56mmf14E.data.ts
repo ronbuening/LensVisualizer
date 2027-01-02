@@ -16,11 +16,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  - Patent indices are retained exactly as printed (two decimals). Their   ║
  * ║    rounded precision yields EFL 56.234583 mm from the active arrays versus ║
  * ║    the patent's 55.90 mm; no radius, thickness, or index is silently fixed.║
- * ║  - The patent states Fno 1.4 but does not publish the stop diameter. The   ║
- * ║    stop radius is derived from the design f-number. The modeled            ║
- * ║    nominalFno=1.412094945 comes from the f/1.4 calibration of the          ║
- * ║    higher-precision coordinate proxy used only as a source-rounding check  ║
- * ║    in Stage 1, evaluated with the retained rounded patent indices.         ║
+ * ║  - Paragraph 0084 gives f/1.4. The iris follows this value with            ║
+ * ║    the printed indices. Surface 3 slightly clips the axial beam.           ║
+ * ║    No physical stop diameter is listed.                                    ║
  * ║  - Semi-diameters are inferred from exact spherical ray envelopes at both ║
  * ║    published focus states, including full on-axis pupil rays, 0.6-field    ║
  * ║    off-axis bundles, and full-field chief rays, then checked for element   ║
@@ -64,7 +62,7 @@ const LENS_DATA = {
     specs: [
       "10 ELEMENTS / 9 GROUPS",
       "56 mm MARKETED / 55.90 mm PATENT",
-      "f/1.4 MARKETED / F/1.412 MODEL",
+      "f/1.4 DESIGN / f/1.4 MARKETED",
       "2ω = 28.2°",
       "ALL-SPHERICAL",
       "1-ELEMENT INNER FOCUS",
@@ -270,7 +268,7 @@ const LENS_DATA = {
     "16": { label: "D2", values: [[7.86, 3.684217]] }, // printed 7.86 / 3.85; 0.63 m row re-solved for paraxial focus
   },
 
-  aperture: { nominalFNumber: 1.4120949446201125, fStops: [1.4, 2, 2.8, 4, 5.6, 8, 11, 16], blades: 9 },
+  aperture: { nominalFNumber: 1.4, fStops: [1.4, 2, 2.8, 4, 5.6, 8, 11, 16], blades: 9 },
 
   rearPlates: [
     {

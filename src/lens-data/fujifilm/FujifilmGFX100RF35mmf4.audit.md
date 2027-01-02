@@ -60,3 +60,9 @@ image-circle floor reports nothing undersized. No aspheric surface changed.
 
 - Why the old value differed: close row was solved for 0.20 m from the first surface; 0.2 m is the old (production) value.
 - `catalog.closeFocusM.marketing` 0.2 m keeps the maker's figure; the focus readout names it beside the close-focus label where the two differ by more than 2 %.
+
+## 2026-12-31 — Production drawing comparison
+
+US 2025/0362482 A1 Example 5 Fig. 13 at infinity. The Fujifilm GFX100RF development article shows the compact front pair, diaphragm space and tightly packed positive assembly. Two menisci of increasing height lead to a much broader, isolated final element against the sensor. The pronounced increase in rim height agrees with the patent. The perspective cutaway leaves focus unspecified and cannot dimension molded edges or distinguish minor lands. Retain the patent focus travel and clear radii.
+
+[Section 1](https://www.fujifilm-x.com/en-gb/stories/development-story-vol-03-newly-developed-35mm-f4-lens/) [Section 2](https://fujifilm-x.b-cdn.net/wp-content/uploads/2025/03/3-1.jpeg?height=576&width=1024)

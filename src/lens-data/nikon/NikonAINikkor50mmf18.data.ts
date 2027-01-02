@@ -132,6 +132,10 @@ const LENS_DATA = {
     maxFNumber: 22,
     blades: 7,
   },
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 37.605 mm air gap after surface 11 ends within 0.001 mm of paraxial focus.",
+  },
   focus: {
     closeFocusM: 1e15,
     description: "Infinity focus only. The patent gives one set of spacings. Nikon's distance scale runs to 0.45 m.",

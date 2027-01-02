@@ -145,3 +145,41 @@ FIG. 2A (Sheet 1, PDF page 2) draws the d and g lines. It was read at 600 dpi wi
 | rms difference | | 0.022 | 0.006 |
 
 Changing L6 alone would have fitted the figure worse (rms 0.030 mm, g +0.015 mm on axis and +0.085 mm at full pupil), because the errors of the two previous rows partly cancelled. The two labels therefore change together. Both are catalog equivalents; neither identifies the production supplier.
+
+## 2026-12-31 — Flat rim geometry
+
+US 4,094,588 Fig. 1 (PDF p. 2) shows a square L3 shoulder and a beveled shoulder on L4.
+At 2800 px page height the 44.185 mm vertex span measures about 672 px, or 15.2 px/mm.
+The S6 land reaches the same edge as S5. Use the existing 14.6 mm front rim. The short S7
+land reaches about 204 px before the bevel, or 13.4 mm. The clear radii stay 12.4 and
+11.6 mm. The S6 and S7 lands clear the modeled iris by 0.082 and 3.448 mm respectively.
+The production drawing cannot settle the S5 opening. At a 14.9 mm height, R8 gives only
+0.14 mm of sag. The archive's cement line bows by about a tenth of its height or more.
+Treat that as a possible different version, without changing R8 or the aperture.
+
+[OM production section archived by eSIF](https://esif.world-traveller.org/om-sif/lensgroup/images/50mmf14_diagram.jpg).
+The remaining f/1.483 S5 limit involves pupil aberration. A larger mechanical rim cannot remedy it.
+
+Only the opaque lands changed. Canonical validation passed with no hidden render trims at infinity.
+At full and half stop radius the sampled pupil transmission, illumination sums and photopic diffraction
+MTF at 10 and 30 lp/mm were identical before and after at 0, 50, 85 and 100% field.
+
+## 2026-12-31 — Production drawing comparison
+
+US 4,094,588, Fig. 1, infinity. Switching examples cannot explain the rear cement line in the archived OM section. At 50 mm scale, p. 5 gives positive r8 of 792.345 mm in Embodiment 1 and 4333.05 mm in Embodiment 2. At 14.9 mm height these put the edge about 0.140 mm or 0.026 mm toward the image from the vertex. In the 292 px wide cutaway the edge is about 12 px toward the object over an 84 px half-height. Both the direction and the relative bow differ. Retain Embodiment 1 and its separate S5 aperture warning until a revision-specific section identifies the lens.
+
+[Section 1](https://esif.world-traveller.org/om-sif/lensgroup/images/50mmf14_diagram.jpg)
+
+## 2026-12-31 — Production variant evidence
+
+US 4094588 Embodiment 1 Fig. 1 infinity. The 1978 OM sales information file pairs a 7/6 specification with photographs of G.Zuiko 50/1.4 no. 148879. Text indexes the drawing but its raster could not be recovered. The separate 50/1.4 instruction sheet shows a 7/6 section with black retainers and broad central clearance but does not identify the production revision needed to assign the rear junction curvature. Retain patent and S5 warning.
+
+[alanwood.net, PDF p. 41](https://www.alanwood.net/downloads/olympus-om-sales-information-file-1978.pdf#page=41) · [esif.world-traveller.org, PDF p. 1](https://esif.world-traveller.org/om-sif/lensgroup/manuals/50mm_f14.pdf#page=1)
+
+## 2027-01-01 — Production specifications and optical evidence
+
+US 4094588 Embodiment 1 Fig. 1 infinity. JAPB’s measured 229 g G.Zuiko 50/1.4 has eight straight blades and stops to f/16. The MC reference also lists eight. That agreement does not resolve the distinct generation question or justify moving the limiting rim.
+
+Record 8 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[japb.net](https://japb.net/gear/gear-review-index/ds_olympusom-50f14/) · [ephotozine.com](https://www.ephotozine.com/equipment/item/olympus-om-zuiko-mc-auto-s-50mm-f-1-4-5838)

@@ -175,6 +175,11 @@ const LENS_DATA = {
     { label: "7", R: -20.9076, d: 4.2273, sd: 15.538, medium: 6 },
     { label: "8", R: -46.9896, d: 198.93084187542706, sd: 21.0 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The large-format prescription ends at the image plane without a digital back or cover glass.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: {
@@ -184,7 +189,7 @@ const LENS_DATA = {
   },
 
   /* ── Aperture configuration ── */
-  aperture: { nominalFNumber: 6.8, fStops: [6.8, 8, 11, 16] },
+  aperture: { nominalFNumber: 6.8, fStops: [6.8, 8, 11, 16, 22, 32, 45], maxFNumber: 45 },
 
   groups: [
     { text: "FRONT TRIPLET", fromSurface: "1", toSurface: "4" },

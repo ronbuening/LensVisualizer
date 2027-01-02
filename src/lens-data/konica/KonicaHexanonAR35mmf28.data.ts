@@ -119,19 +119,26 @@ const LENS_DATA = {
     },
   ],
 
+  // Inferred rims from US 4,170,403, PDF p. 2, Fig. 1 (4.717 px/mm at 870 px long side).
+  // Flat lands from cap to blank radius on 2 (10 to 12.6 mm).
   surfaces: [
-    { label: "1", R: 49.5915, d: 1.4805, sd: 16.0, medium: 1 },
-    { label: "2", R: 14.5005, d: 8.89, sd: 12.9 },
-    { label: "3", R: 26.649, d: 11.851, sd: 12.9, medium: 2 },
-    { label: "4", R: -46.865, d: 2.45, sd: 12.1 },
+    { label: "1", R: 49.5915, d: 1.4805, sd: 12.6, medium: 1 },
+    { label: "2", R: 14.5005, d: 8.89, sd: 10, rimExtensionSd: 12.6 },
+    { label: "3", R: 26.649, d: 11.851, sd: 8.6, medium: 2 },
+    { label: "4", R: -46.865, d: 2.45, sd: 8.6 },
     { label: "STO", R: "flat", d: 2.6845 },
-    { label: "5", R: -20.3, d: 2.4675, sd: 7.6, medium: 3 },
+    { label: "5", R: -20.3, d: 2.4675, sd: 8.5, medium: 3 },
     { label: "6", R: 51.443, d: 1.302, sd: 6.6 },
     { label: "7", R: -29.652, d: 2.072, sd: 6.6, medium: 4 },
-    { label: "8", R: -18.3505, d: 0.098, sd: 8.4 },
-    { label: "9", R: -489.51, d: 3.059, sd: 9.4, medium: 5 },
-    { label: "10", R: -22.134, sd: 11.4 },
+    { label: "8", R: -18.3505, d: 0.098, sd: 8.5 },
+    { label: "9", R: -489.51, d: 3.059, sd: 10, medium: 5 },
+    { label: "10", R: -22.134, sd: 10 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 0.3,

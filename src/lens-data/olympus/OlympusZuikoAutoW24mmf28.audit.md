@@ -31,3 +31,9 @@ reports nothing undersized. The analysis quotes no semi-diameter values and is u
 
 - FIG. 2 draws L3 (surfaces 5–6, stored 6.9 / 6.6 mm) at roughly 10 mm, about 45% taller than stored. The corner chief
   ray clears L3, so it was left for a separate figure audit (procedure Steps 3–4, checking for a drawn flange).
+
+## 2026-12-31 — Inferred rim heights
+
+Compared US 3,994,574, PDF p. 2 in `patents/US3994574.pdf`, with the Embodiment 2 model. The outline fit is approximately 4.713 px/mm at a page length of 870 pixels. The rear cluster steps down from the large central component. The two faces of the short square-edged member stay at one height.
+
+The wide-open axial ray sets the minimum clear radii in millimeters — S9 from 5.9 to 6, S10 from 6.0 to 6.3, S11 from 6.0 to 6.3. These values are inferred. The centered infinity trace changed from f/2.896 to f/2.800. The chief ray reached 100.00% of the format corner before and 100.00% after. Canonical validation passed without hidden trim. The patent does not establish the exact bevel dimensions.

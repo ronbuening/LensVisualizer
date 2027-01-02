@@ -1271,6 +1271,10 @@ const LENS_DATA = {
     ],
     "step": 0.005
   },
+  "sensorStack": {
+    "source": "air",
+    "note": "The prescription lists no camera glass. The final air gap ends within 0.006 mm of paraxial focus across the modeled zoom stations.",
+  },
   "focus": {
     "closeFocusM": 0.49,
     "description": "Infinity focus only. The patent does not say which group focuses, prints no near-focus spacings and does not mention PZD, so no focus movement is modeled; the 0.49 m distance is Tamron's specification. The zoom path passes through the patent's six printed states. Between them G3 and G4 follow smooth curves and G1 and G2 are solved for focal length and focus, so that path is inferred, not factory cam data."

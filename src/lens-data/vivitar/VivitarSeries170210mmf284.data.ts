@@ -323,6 +323,11 @@ const LENS_DATA = {
     apertureModel: "fixed-iris",
     step: 0.004,
   },
+  sensorStack: {
+    source: "none",
+    note: "This historical prescription specifies no digital camera or sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: {

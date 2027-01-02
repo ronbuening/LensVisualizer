@@ -145,6 +145,8 @@ const LENS_DATA = {
     },
   ],
 
+  // Fig. 7A. The first powered rim spans about 165 px at 16.7 mm diameter.
+  // Extend S4A from 6.7 to 8.35 mm behind L1.
   surfaces: [
     { label: "1", R: "flat", d: 1.0, sd: 9.0, medium: 1 },
     { label: "2", R: "flat", d: 2.0, sd: 9.0 },
@@ -154,6 +156,7 @@ const LENS_DATA = {
       R: 7.6618,
       d: 4.23,
       sd: 6.7,
+      rimExtensionSd: 8.35,
       asphere: { K: -0.2279, A4: -7.96219e-6, A6: 8.08394e-8, A8: -3.39865e-9, A10: -1.43235e-10 },
     },
     { label: "5", R: -97.7669, d: 0.8, sd: 6.7, medium: 3 },

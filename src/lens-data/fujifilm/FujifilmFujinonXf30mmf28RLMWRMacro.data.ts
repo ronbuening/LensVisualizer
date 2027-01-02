@@ -219,6 +219,7 @@ const LENS_DATA = {
 
   /* ── Surface prescription ── */
   /* (moved from asph) ── Aspherical coefficients ── */
+  // Fig. 1. S8–9 span 43 px / 3.71 mm. Keep ED/2 at S2A, S4 and S10 under the outer lands.
   surfaces: [
     {
       label: "1A",
@@ -241,7 +242,7 @@ const LENS_DATA = {
       label: "2A",
       R: 11.42635,
       d: 2.89,
-      sd: 6.5,
+      sd: 6.5, rimExtensionSd: 7.3,
       asphere: {
         K: 0,
         A4: -4.0187236e-5,
@@ -254,13 +255,13 @@ const LENS_DATA = {
       },
     },
     { label: "3", R: 95.17947, d: 1.13, sd: 6.45, medium: 2 },
-    { label: "4", R: 18.50036, d: 1, sd: 6.35 },
+    { label: "4", R: 18.50036, d: 1, sd: 6.35, rimExtensionSd: 7.4 },
     { label: "5", R: 18.74098, d: 3.75, sd: 6.795, medium: 3 },
     { label: "6", R: -72.28533, d: 2, sd: 6.815 },
     { label: "STO", R: "flat", d: 6.69 },
     { label: "8", R: 79.8183, d: 3.71, sd: 6.965, medium: 4 },
     { label: "9", R: -18.45388, d: 1.87, sd: 6.955 },
-    { label: "10", R: -11.37137, d: 1, sd: 6.725, medium: 5 },
+    { label: "10", R: -11.37137, d: 1, sd: 6.725, rimExtensionSd: 8.5, medium: 5 },
     { label: "11", R: 29.9463, d: 4.71, sd: 7.555, medium: 6 },
     { label: "12", R: -17.25886, d: 0.53, sd: 8.065 },
     {

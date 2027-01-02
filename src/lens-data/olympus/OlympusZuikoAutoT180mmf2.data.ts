@@ -166,6 +166,7 @@ const LENS_DATA = {
       glass: "S-LAL12 (OHARA catalog equivalent; production supplier unspecified)",
     },
   ],
+  // Fig. 1 at ×1.8. The S6 land extends the 31.8 mm clear cap to the 36.8 mm L3 blank.
   surfaces: [
     {
       label: "1",
@@ -204,6 +205,7 @@ const LENS_DATA = {
       label: "6",
       R: 55.593,
       sd: 31.8,
+      rimExtensionSd: 36.8,
       d: 5.004,
     },
     {
@@ -288,6 +290,11 @@ const LENS_DATA = {
       d: 57.72009562276684,
     },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
   focus: {
     closeFocusM: 1.6,
     keyframes: [

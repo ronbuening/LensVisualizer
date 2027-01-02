@@ -120,6 +120,11 @@ const LENS_DATA = {
     { label: "9", R: -498.5232, d: 2.0776, sd: 8.5, medium: 5 },
     { label: "10", R: -30.8952, d: 35.75538554189261, sd: 8.5 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 0.3,
@@ -127,7 +132,7 @@ const LENS_DATA = {
       "Focus travel is not modeled: 0.3 m is production metadata only; US 4,493,536 Example 1 publishes no finite-object spacing state, so the optical model remains at the published infinity prescription.",
   },
 
-  aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { blades: 6, nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
   groups: [],
   doublets: [],

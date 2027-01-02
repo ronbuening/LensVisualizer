@@ -71,3 +71,9 @@ The paraxial image offset is +0.002929997 mm (+0.652466 diffraction depths); ver
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-31 — Production section
+
+US6560042 B2 Numerical Example 3 Fig. 9 infinity. Ricoh identifies the smc FA 31/1.8 AL Limited. The high pink front asphere, shrinking two menisci, free biconvex 20F, deep joined cell before S and smaller negative-to-positive rear stack with green highlight agree. Hood wings are external to the glass.
+
+[Ricoh lens catalog, PDF p. 5](https://www.ricoh-imaging.co.jp/english/support/pdf/pentax_acc.pdf#page=5)

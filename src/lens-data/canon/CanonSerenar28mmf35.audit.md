@@ -116,3 +116,9 @@ axis): L1 161 / 164, L2–L3 136 / 132, L4–L5 144 / 146, L6 219 / 221.
 - Production details in the analysis (f/22 minimum, 34 mm Series VI filters, 6 blades, dimensions, weight) are not
   in the patent and were not re-verified here.
 - Production glass supplier unknown; all labels are catalog equivalents of the printed nd/νd.
+
+## 2026-12-31 - Cross-section evidence
+
+US 2,645,974 sole example Fig. 1 at infinity. Canon-Serenar Lenses No. 202 (10-52), p. 18 shows the 34 mm screw-in original. Behind the meniscus, the first cement is nearly flat, the second arched and wider, with a broad plano-convex collector. Drawn last/front rim ratio about 1.3 agrees with 7.5/5.7. Catalog weight 175 g differs from museum 145 g. The later 40 mm-filter II dates to January 1957 and cannot be this plate.
+
+[pentax-manuals.com p. 18](<https://pentax-manuals.com/manuals/range/serenar.pdf#page=18>) · [pentax-manuals.com p. 52](<https://pentax-manuals.com/manuals/range/serenar.pdf#page=52>) · [global.canon](<https://global.canon/en/c-museum/product/s13.html>) · [global.canon](<https://global.canon/en/c-museum/product/s37.html>) · [pacificrimcamera.com p. 14](<https://www.pacificrimcamera.com/rl/00331/00331.pdf#page=14>)

@@ -347,7 +347,7 @@ const LENS_DATA = {
       label: "15A",
       R: 16.582,
       d: 0.15,
-      sd: 6.5,
+      sd: 6.8,
       medium: 8,
       asphere: {
         K: 0,
@@ -357,7 +357,7 @@ const LENS_DATA = {
         A10: 0,
       },
     },
-    { label: "16", R: 17.341, d: 3.35, sd: 6.5, medium: 9 },
+    { label: "16", R: 17.341, d: 3.35, sd: 6.8, medium: 9 },
     { label: "17", R: -499.849, d: 1.0, sd: 7.0 },
 
     /* L32 singlet */
@@ -405,9 +405,9 @@ const LENS_DATA = {
     // (moved from publishedStations) Patent read 2026-10-06: Close-focus gaps at W/M/T are WO 2022/264542 A1 Example 1 Table 1 close-distance rows (β
     // = -0.151/-0.147/-0.333; object distance 96.613/280.487/248.897 mm).
     stations: [
-      { focalLengthMm: 18.54, nominalFNumber: 3.5, closeFocusM: 0.2, label: "Wide", published: true, publishedFocus: [1] },
-      { focalLengthMm: 50.034, nominalFNumber: 5.0, closeFocusM: 0.4, published: true, publishedFocus: [1] },
-      { focalLengthMm: 135.845, nominalFNumber: 6.3, closeFocusM: 0.4, label: "Tele", published: true, publishedFocus: [1] },
+      { focalLengthMm: 18.54, nominalFNumber: 3.604, closeFocusM: 0.2, label: "Wide", published: true, publishedFocus: [1] },
+      { focalLengthMm: 50.034, nominalFNumber: 4.938, closeFocusM: 0.4, published: true, publishedFocus: [1] },
+      { focalLengthMm: 135.845, nominalFNumber: 6.486, closeFocusM: 0.4, label: "Tele", published: true, publishedFocus: [1] },
     ],
     step: 0.004,
   },

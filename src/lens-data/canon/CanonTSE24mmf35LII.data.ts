@@ -275,6 +275,8 @@ const LENS_DATA = {
   ],
 
   /* ── Surface prescription ── */
+  // Fig. 1 (p. 2, about 11.9 px/mm at 2600 px page height) squares off both
+  // rear concavities beyond ea/2. The opaque lands end at the opposite face radii.
   /* (moved from asph) ── Aspherical coefficients ── */
   surfaces: [
     { label: "1", R: 52.146, d: 3.8, sd: 24.965, medium: 1 },
@@ -283,6 +285,7 @@ const LENS_DATA = {
       R: 13.969,
       d: 7.22,
       sd: 16.425,
+      rimExtensionSd: 24.965,
       asphere: {
         K: -0.660488,
         A4: 1.6903e-6,
@@ -294,7 +297,7 @@ const LENS_DATA = {
       },
     },
     { label: "3", R: 27.17, d: 1.8, sd: 15.72, medium: 2 },
-    { label: "4", R: 16.83, d: 8.98, sd: 13.32 },
+    { label: "4", R: 16.83, d: 8.98, sd: 13.32, rimExtensionSd: 15.72 },
     { label: "5", R: -56.224, d: 1.61, sd: 12.995, medium: 3 },
     { label: "6", R: 33.389, d: 1.62, sd: 12.22 },
     { label: "7", R: 42.438, d: 7.8, sd: 12.195, medium: 4 },
@@ -321,6 +324,10 @@ const LENS_DATA = {
     { label: "26", R: -110.317, d: 1.79, sd: 11.11, medium: 16 },
     { label: "27", R: -51.09, sd: 11.45 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 54.960 mm air gap after surface 27 ends within 0.061 mm of paraxial focus.",
+  },
 
   focus: {
     closeFocusM: 0.21,

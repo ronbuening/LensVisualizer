@@ -49,7 +49,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  NOTE ON FIELD: projection declares ARRI's 31.14 mm design image     ║
  * ║    diameter (real half-field 6.56°); SD-limited chief rays would     ║
  * ║    otherwise imply a ~35 mm image height. Format: ANSI Super 35; ║
- * ║    PL mount remains outside the current mount taxonomy.   ║
+ * ║    the production lens uses the ARRI PL mount.                      ║
  * ║  No scaling (s = 1). Labels keep patent surface numbers.             ║
  * ║                                                                      ║
  * ║  Optical design only: glass surfaces, stop. No sensor glass,         ║
@@ -224,6 +224,10 @@ const LENS_DATA = {
     { label: "19", R: 109.02, d: 3.9, sd: 18.2, medium: 8 }, // L8 front
     { label: "20", R: 2511.9, d: 33.2175, sd: 18.2 }, // L8 rear → image; model paraxial BFL
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 33.218 mm air gap after surface 20 ends within 0.001 mm of paraxial focus.",
+  },
 
   /* ── Focus configuration ── */
   /* (moved from var) ── Variable air spacings ── none: no finite-object spacings are published */
@@ -234,7 +238,7 @@ const LENS_DATA = {
   },
 
   /* ── Aperture configuration ── */
-  aperture: { nominalFNumber: 1.8, fStops: [1.8, 2, 2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { blades: 10, nominalFNumber: 1.8, fStops: [1.8, 2, 2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
   projection: {
     kind: "rectilinear",

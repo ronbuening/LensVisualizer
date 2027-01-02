@@ -15,12 +15,11 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║    specification through metadata fields.                           ║
  * ║                                                                    ║
  * ║  NOTE ON SEMI-DIAMETERS:                                           ║
- * ║    The patent does not publish clear apertures. Semi-diameters      ║
- * ║    below were estimated by combined paraxial marginal/chief-ray      ║
- * ║    tracing at offAxisFieldFrac = 0.4, then limited by element       ║
- * ║    edge thickness, element SD ratio, the tight S20-S21 air gap,     ║
- * ║    and the project sd/|R| < 0.90 spherical rim convention. The       ║
- * ║    second surface of L11 is the binding front-group constraint.      ║
+ * ║    Figure 1 (PDF p. 37, about 7 px/mm at 2400 px page height)      ║
+ * ║    gives L11 a 23.5 mm outer radius. S2A ends at about 17.2 mm,    ║
+ * ║    with an opaque rear land. L12 and L13 follow the next step.     ║
+ * ║    Other openings are estimated from the ray envelope, edge        ║
+ * ║    thickness and air gaps. No clear apertures are tabulated.       ║
  * ║    Surfaces 23-24 (L31) were raised to pass the traced chief ray to  ║
  * ║    the full-frame corner at the patent's ω = 42.36° (Fig. 2 Y =      ║
  * ║    21.63 mm; 2026-09-24 field-coverage audit).                       ║
@@ -228,7 +227,7 @@ const LENS_DATA = {
       label: "1A",
       R: 47.284,
       d: 2.0,
-      sd: 16.3,
+      sd: 23.5,
       medium: 1,
       asphere: { K: 0, A4: 2.6794e-7, A6: -1.545e-8, A8: 3.5857e-11, A10: -4.8835e-14, A12: 2.6703e-17 },
     },
@@ -236,12 +235,13 @@ const LENS_DATA = {
       label: "2A",
       R: 18.11,
       d: 13.76,
-      sd: 16.2,
+      sd: 17.2,
+      rimExtensionSd: 23.5,
       asphere: { K: -3.6126e-1, A4: 4.4434e-6, A6: -1.39e-8, A8: -8.7422e-12, A10: 1.3708e-13, A12: -3.2811e-16 },
     },
-    { label: "3", R: -98.7, d: 1.45, sd: 16.5, medium: 2 },
-    { label: "4", R: 51.12, d: 5.26, sd: 16.4, medium: 3 },
-    { label: "5", R: -155.4, d: 6.08, sd: 16.2 },
+    { label: "3", R: -98.7, d: 1.45, sd: 18.3, medium: 2 },
+    { label: "4", R: 51.12, d: 5.26, sd: 18.3, medium: 3 },
+    { label: "5", R: -155.4, d: 6.08, sd: 18 },
     { label: "6", R: -40.64, d: 1.2, sd: 15.4, medium: 4 },
     { label: "7", R: 800.0, d: 6.73, sd: 15.3 },
     { label: "8", R: 164.76, d: 4.88, sd: 16.3, medium: 5 },
@@ -250,9 +250,9 @@ const LENS_DATA = {
     { label: "11", R: 25.45, d: 7.62, sd: 17.2, medium: 6 },
     { label: "12", R: -388.44, d: 1.25, sd: 16.8, medium: 7 },
     { label: "13", R: 29.43, d: 0.4, sd: 15.6 },
-    { label: "14", R: 28.52, d: 9.69, sd: 15.65, medium: 8 },
-    { label: "15", R: -28.52, d: 1.25, sd: 15.65, medium: 9 },
-    { label: "16", R: -275.22, d: 0.3, sd: 15.6 },
+    { label: "14", R: 28.52, d: 9.69, sd: 14.7, medium: 8 },
+    { label: "15", R: -28.52, d: 1.25, sd: 14.7, medium: 9 },
+    { label: "16", R: -275.22, d: 0.3, sd: 14.2 },
     { label: "17", R: 33.42, d: 5.19, sd: 16.3, medium: 10 },
     { label: "18", R: -256.66, d: 2.33, sd: 15.5 },
     { label: "19", R: 133.09, d: 1.0, sd: 14.1, medium: 11 },
@@ -274,6 +274,10 @@ const LENS_DATA = {
     { label: "23", R: 113.29, d: 2.5, sd: 14.2, medium: 13 },
     { label: "24", R: -1085.07, d: 15.51, sd: 14.0 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 15.510 mm air gap after surface 24 ends within 0.002 mm of paraxial focus.",
+  },
 
   focus: {
     closeFocusM: 0.24,

@@ -317,6 +317,10 @@ const LENS_DATA = {
     /* (moved from zoomPositions) ── Zoom states: infinity focus only; each close value equals its infinity value ── */
     stations: [{ focalLengthMm: 20.5, published: true, label: "Wide" }, { focalLengthMm: 28, published: true }, { focalLengthMm: 34, published: true, label: "Tele" }],
   },
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The final air gap ends within 0.002 mm of paraxial focus across the modeled zoom stations.",
+  },
 
   focus: {
     closeFocusM: 0.5,
@@ -377,7 +381,7 @@ const LENS_DATA = {
     },
   },
 
-  aperture: { nominalFNumber: 2.89, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { blades: 9, nominalFNumber: 2.89, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
   groups: [
     { text: "G1 (−)", fromSurface: "1A", toSurface: "8" },

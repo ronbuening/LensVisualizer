@@ -155,6 +155,11 @@ const LENS_DATA = {
     { label: "9", R: -17.83215, d: 1.66005, sd: 15.8, medium: 6 },
     { label: "10", R: -228.68145, sd: 19.75 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The large-format prescription ends at the image plane without a digital back or cover glass.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 0.75,
@@ -165,7 +170,7 @@ const LENS_DATA = {
   /* (moved from var) ── Unit-focus back-focus change ── */
   gaps: { "10": { label: "BF", values: [[56.152788, 66.57548]] } },
 
-  aperture: { nominalFNumber: 8, fStops: [8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { nominalFNumber: 8, fStops: [8, 11, 16, 22, 32, 45], maxFNumber: 45 },
 
   // Schneider publishes 100° coverage stopped to f/22; full-aperture coverage is 92°.
   projection: { kind: "rectilinear", fullFieldDeg: 100, maxTraceFieldDeg: 50 },

@@ -41,3 +41,11 @@ No radius, thickness, index, asphere coefficient, zoom spacing, focus state, sto
 - The gap after S21 is the printed DD21; at tele it is 4.67 mm against the printed 4.65 mm because the 0.02 mm change
   of DD23 is folded in, as the file header records.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+US 2014/0133036 A1 Example 1 Fig. 1 wide infinity. X10 brochure p. 5 explicitly gives seven blades in the Bokeh panel. The OIS panel illustrates a mobile central cell but does not permit assigning zoom or focus station, measuring the cup overhang or reading the rear cement seam.
+
+Record the 7 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[fujifilm.com.mx, PDF p. 5](https://www.fujifilm.com.mx/productos/camaras_digitales/serie_x/x10/pdf/index/x10_catalogue_01.pdf#page=5)

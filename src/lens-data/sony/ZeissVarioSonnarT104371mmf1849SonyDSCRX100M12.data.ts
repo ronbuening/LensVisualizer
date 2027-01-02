@@ -304,7 +304,7 @@ const LENS_DATA = {
     },
   },
 
-  aperture: { fStops: [1.8, 2, 2.8, 4, 5.6, 8, 11, 16] },
+  aperture: { fStops: [1.8, 2, 2.8, 4, 5.6, 8, 11], maxFNumber: 11, blades: 7 },
 
   /* ── Filter SG (patent Table 9 surfaces 16–19): traced, not drawn ── */
   rearPlates: [

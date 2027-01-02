@@ -162,3 +162,17 @@ Engine before and after: half-field 23.5°, f/2.8, stop 7.001 mm, infinity trans
 surface validator, image-circle and field-coverage checks pass. The `clearap.mjs` flag at S3 (8.62 against 8.6 mm)
 comes from its paraxial-pupil launch: through the engine's 7.001 mm iris the on-axis beam at infinity passes whole
 (98,681 traced rays, none clipped).
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+JP S59-228220 A Embodiment 3 Fig. 3 infinity. Scotti 3410519, 1985–93, p. 2. Tall slender first positive, closely nested pair ahead of iris, short rear doublet, detached positive and taller negative agree with the overlay. Seven blades, 0.2 m. The secondary plate gives no original source or explicit focus registration.
+
+Record 7 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[massimoscottinelweb.com, PDF p. 2](https://www.massimoscottinelweb.com/Immagini%20ridotte%20per%20SITO%20web/Minolta%20schede%20in%20pdf%20-%20Obiettivi/50mm%20f.2.8%20Macro%20Minolta%20AF%20ed.1985-93%20-%20Matricola%20n.3410519.pdf#page=2)
+
+## 2027-01-01 — Production section and element profiles
+
+JP S59-228220 A Embodiment 3 Fig. 3 infinity. The Minolta AF archive cutaway shows the deeply recessed first positive, smaller biconvex, thick negative with broad bevel toward the iris, lower bonded pair with bowed seam, separate positive and rising terminal negative. This independently supports Scotti’s 3410519 outline. The near-touching rear elements indicate a retracted setting. Exact bevel widths and focus travel remain unmeasured.
+
+[Minolta AF section](https://minolta.eazypix.de/AF/50_2,8_macro_cross.jpg) · [massimoscottinelweb.com, PDF p. 2](https://www.massimoscottinelweb.com/Immagini%20ridotte%20per%20SITO%20web/Minolta%20schede%20in%20pdf%20-%20Obiettivi/50mm%20f.2.8%20Macro%20Minolta%20AF%20ed.1985-93%20-%20Matricola%20n.3410519.pdf#page=2)

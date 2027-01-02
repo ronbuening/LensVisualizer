@@ -35,3 +35,25 @@ Original Table3 PDFp32 and Figure3 PDFp4 at600dpi reviewed. BF16.478→16.001281
   3e-15 mm). Physical track grows by 0.477 mm (t(1 − 1/n)) to 32.938 mm, consistent with the source L/f = 1.264.
 
 - 2026-11-13 — `source.omissions` records the stand-in described by "S12 is marked aspherical but coefficients are absent: spherical placeholder." Source: existing header / audit text; no optical values change.
+
+## 2026-12-31 — GR IIIx section and clear apertures
+
+[US 2022/0026670 A1](https://patents.google.com/patent/US20220026670A1/en), Example 3, Fig. 3 (PDF p. 4, infinity), Table 3 (p. 32). [JP 7243304 B2](https://patents.google.com/patent/JP7243304B2/ja), Example 3, Table 3 explicitly prints S2 as 24.908 mm, resolving the U.S. spacing ambiguity without a radius change. The Japanese table also stars S12 and gives polynomials only for S1 and S13. The placeholder remains.
+
+The native 300 dpi drawing spans about 217 px from S1 to S7 over 8.74 mm and 409 px from S1 to S13 over 16.46 mm. At 24.8 px/mm the seven outer radii read about 170, 150, 120, 115, 123, 133 and 147 px. Allow roughly 2 px (0.08 mm) for stroke and registration, plus drawing error. [Ricoh’s GR IIIx section](https://www.ricoh-imaging.co.jp/english/products/gr-3/feature/img/fea01_art1_03.png) confirms the steps and the relative heights. The two drawings differ in scale relative to the vertex span. Neither specifies clear diameters.
+
+| Face | Previous radius (mm) | Revised radius (mm) | Basis |
+|---|---:|---:|---|
+| S1 | 6.0 | 6.8 | Taller front blank of first doublet |
+| S2 | 5.3 | 6.0 | Shared interface at the smaller L2 rim |
+| S3 | 4.3 | 4.3, flat to 6.0 | Retain the cap and extend to the L2 rim |
+| S4 | 4.5 | 4.35, flat to 4.8 | Clearance and drawn height of L3 |
+| S5 | 4.2 | 4.8 | Rear of L3 |
+| S6, S7 | 4.5, 4.2 | 4.6, 4.6 | Equal-height rims of L4 |
+| S9, S10 | 4.0, 4.0 | 4.95, 4.95 | L5 and its shared junction |
+| S11 | 4.0 | 4.85 | Clearance to S12 |
+| S12, S13 | 4.8, 5.2 | 5.9, 5.9 | Rear meniscus has equal-height rims |
+
+The full drawing trial intruded 2.29 mm into the 2.01 mm gap at S3–4 and 1.25 mm into the 1.15 mm gap at S11–12. The adopted intrusions are 1.806 and 1.024 mm, within the 90% limits of 1.809 and 1.035 mm. S4’s short flat is a clearance approximation. The S4 beam reaches 4.254 mm, leaving 0.096 mm. The step behind the stop belongs at the cemented S10 junction. The preliminary S11 land was discarded. A shared interface cannot reproduce the separate blank edges at S2 and S10. The larger L6 outline remains understated.
+
+The canonical and beam probes passed. At infinity, the full stop and entrance pupil radii remain 3.578 and 4.539 mm. At 28.247° the transmitted fraction rises from 60.3% to 78.1% and weighted loss falls from 1.784 to 1.376 EV (64 samples per side). Doubling the linear sampling gave 60.4% and 78.2%. Edge photopic diffraction MTF at the design plane at 30 lp/mm changes from 0.743/0.733 to 0.741/0.731 sagittal/tangential. Half-stop-radius loss stays at 1.096 EV and edge MTF at 0.801/0.696. These comparisons measure the aperture revision, with the same S12 fallback throughout.

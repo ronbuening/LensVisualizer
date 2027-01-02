@@ -402,3 +402,9 @@ Distance-reference basis: `audit-resolved`. The patent does not explicitly defin
 - State 40/1: D6=4.5785, D8=2.8888, D14=19.7513, D18=20.1237 mm. The printed finite-spacing column matches these authored gaps.
 
 Residuals retain the authored prescription and image plane. Every declared state already has its published-focus flag.
+
+## 2026-12-31 — Production section
+
+JP2012173420 A Numerical Example 2 Fig. 2 normal focus. Olympus cutaway best fits wide at infinity. Stepping down from three curved front glasses to the slender G2, large central space, positive then blue/green bonded cell, low narrow G4 and much taller rear meniscus all agree. No evidence here for macro travel.
+
+[Olympus lens guide, PDF p. 13](https://storage.googleapis.com/m.storage.refocus.store/manuals/olympus/olympus-12mm-f2-ed-msc-mzuiko-lens.pdf#page=13) · [Olympus lens catalog, PDF p. 14](https://m.media-amazon.com/images/I/C1JlWGLSzmS.pdf#page=14)

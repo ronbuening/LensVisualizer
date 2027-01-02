@@ -35,3 +35,23 @@ Patent: US 7,075,731 B1, Example 1, Figure 1
 - The zoom gaps after S6, S16 and S25 match the print at every station.
 - The gap after S35A is the file's calculated image distance, not a transcribed row.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Production evidence
+
+US 7075731, sole example, Fig. 1 at wide infinity. The 2019 A09 section repeats the tall blue front block, descending G2, separate yellow relay and stepped rear unit seen in the earlier brochure. Neither reproduction separates the thin terminal layer and adjacent air spaces sufficiently to resolve the previous question.
+
+[Tamron 2019 catalog, PDF p. 11](https://cvp.com/pdf/tamron-all-lenses-2019-8-e.pdf#page=11)
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+US 7075731 sole example Fig. 1, wide infinity. The Tamron specification table lists model A09 with 16 elements in 14 groups, seven blades, 0.33 m close focus and a minimum aperture of f/32. This settles the control limit. The schematic still leaves the final thin layer and adjacent air spaces unresolved.
+
+Change the smallest selectable aperture from f/16 to f/32. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[Tamron lens catalog, PDF p. 16](https://www.handleiding.guide/pdf/627870#page=16)
+
+## 2027-01-01 — Optical layout and production evidence
+
+US 7075731 sole Fig. 1 wide infinity. Tamron p. 25 middle left and Di Series p. 14 top, A09. Tall XR pair, deep separated crescent, strong shoulder and tight negative cluster, broad intergroup interval, rounded center, separate thin lens and thick LD positive and pinched cement at exit match. Focus and resin thickness unresolved by the plate.
+
+[device.report, PDF p. 25](https://device.report/m/a9cc582c246bd17c21d12696ec6ca8869b35f709a26579d479407fc28fff476c.pdf#page=25) · [allphotolenses.com, PDF p. 14](https://allphotolenses.com/public/files/pdfs/49edb3b00544e483b7029f3356d0d660.pdf#page=14)

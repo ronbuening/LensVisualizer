@@ -64,3 +64,44 @@ unchanged.
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-31 — Fisheye field and front glass
+
+US 3,850,509, Table 1, Fig. 1 and Figs. 2B–D (PDF p. 2). The drawing spans about 650 native pixels
+at 300 dpi between the outer vertices, or 16.5 px/mm over 39.50 mm with the filter included. Its scale
+and the thick strokes support only approximate rims. The first rim is 3.8 times the fourth component's
+height. The original model gave 1.45. The drawing shows a broad bevel running into a rear land on L1
+and a shorter land on the concave back of L3. The straight model bevel approximates the small shoulder
+at its outer end. The filter stays omitted under the established reduced-gap convention.
+
+| Surface | Old clear radius (mm) | Revised clear radius (mm) | Evidence |
+| --- | --- | --- | --- |
+| 1–2 | 8, 7 | 23.2, 11.3 | L1 extends ±383 px. Rear land extends to about ±299 px (18 mm). |
+| 3–4 | 6.5, 5.5 | 11.5, 11.5 | L2 extends ±190 px. |
+| 5–6 | 5, 5.5 | 9.7, 7 | L3 extends ±160 px. S6 land reaches 9.7 mm. |
+| 7–9 | 5.5, 5.5, 5 | 6, 6, 6 | Cemented L4 extends ±99 px. |
+| 10–12 | 5, 5, 4.5 | 5.2, 5.2, 5.2 | Square L5 rim extends about ±86 px. S12 is patent r14. |
+
+[Olympus OM System Sales Information File, p. 102](https://www.alanwood.net/downloads/olympus-om-sales-information-file-1978.pdf#page=18)
+gives a 44 mm circle and 180° field. The listed product photograph cannot certify the exact glass outline.
+At 60° the trace gives 15.942 mm against 16 mm equisolid and 16.755 mm equidistant. Use the former
+reference and the bounding-sphere launch. The 90° chief needs 11.240 mm at S2 and 6.954 mm at S6,
+above the approximate 11 and 6.1 mm drawn cap endpoints. The taller clear caps keep both lands.
+S2 requires the 74° slope allowance. The closest S2–3 clearance is 0.843 mm. S4–5 clears by
+0.585 mm and S8–9 glass stays at least 0.665 mm thick. Unit focus leaves these separations fixed.
+
+The old rectilinear field check stopped at S1 at 34.1° and 9.39 mm. The standard field audit skips
+fisheyes. Direct vector chief traces at 0.05° steps through 90° at focus controls 0, 0.5 and 1
+all converged without clipping. The 90° infinity ray lands at 21.515 mm. These are collimated checks,
+not finite-conjugate certification. Aperture changed from f/3.707 (S12) to f/3.500 (iris).
+Surface, image-circle and render diagnostics passed without hidden trims.
+
+The engine excludes fisheyes from diffraction MTF and relative illumination. An isolated S12 change
+on the original model admits 100% of the sampled axial pupil instead of 88.1%. In that control the
+on-axis photopic diffraction MTF at 10/30 lp/mm changes from 0.842/0.198 to 0.856/0.253 wide open
+and stays at 0.930/0.741 at half radius. These control results cover only the S12 change.
+
+## 2026-12-31 — Production section
+
+[OM production section archived by eSIF](https://esif.world-traveller.org/om-sif/lensgroup/images/16mmf35_diagram.jpg).
+US 3,850,509, Example 1, Fig. 1. The broad beveled L1, shouldered L3 and cemented pairs around the built-in filter agree. Corrected the clear radii, lands and fisheye projection. The 90° chief now clears and the iris limits at f/3.500 instead of S12 at f/3.707.

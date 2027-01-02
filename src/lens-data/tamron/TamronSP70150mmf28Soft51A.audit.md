@@ -110,3 +110,21 @@ Live page after edits: viewed normal and soft limits at each printed zoom statio
 Artifacts are in `/private/tmp/claude-501/-Users-ronbuening-Programming-Code-LensVisualizer-LensVisualizer/1168ee07-3a95-429a-8228-c96717740b52/scratchpad/r2/tamron51a/`. `side-by-side-patent-vs-live-wide.png` places patent Fig. 1 on the left and the final live wide diagram on the right at approximately the same optical scale. The `renderq/` PNGs retain every inspected state, and `*-before.txt` / `*-after.txt` retain the numerical comparisons. No full tests, generation, build, dev-server operation or state-changing git command was run.
 
 Remaining source/model limits, unchanged: p. 4 prints Z9 n = 6.71300 rather than the modeled inferred 1.71300; d24 is unprinted and inferred as 2.8 mm; p. 4's variator radii/gaps cannot pass the full stated long-end f/2.8 marginal beam without crossing. No new transcription defect was established, and those numerical fields are outside this review's edit scope. Finite-focus travel, the production soft-ring calibration and historical glass identities remain unsupported.
+
+## 2026-12-31 — Axial beam and facing variator surfaces
+
+[JPS55-124116](https://patents.google.com/patent/JPS55124116A/en), Fig. 1, sole example. S11 limits the last five stations, 143.80–147.36 mm, to f/2.886–2.927. At the 147.36 mm normal setting, the exact ray to the iris edge needs 16.452 mm at S7 and 16.283 mm at S11. Rounding to 16.5 and 16.3 mm would leave 0.056 and 0.082 mm of axial air in the 2.75 and 3.39 mm gaps. Both violate the default 10% reserve. A ray launched at the paraxial f/2.8 pupil edge reaches 16.906 and 16.733 mm, beyond actual contact at 16.670 and 16.499 mm respectively. Keep the 15.8 and 15.6 mm openings and the guard unchanged.
+
+## 2026-12-31 - Cross-section evidence
+
+JPS55124116A sole example Fig. 1 wide normal infinity. The 51A archive section resembles a longer zoom setting with isolated leading doublet and positive, stepped variator, low compensator and three distinct singlets behind the iris. Open d5 and short d13 cannot establish a specific station. Archive describes three soft elements but the patent spacing schedule controls. No attributable catalog plate verifies S7 or S11 clearance at 147.36 mm. Do not transfer the Dual SOFT prototype.
+
+[adaptall-2.com](<https://www.adaptall-2.com/lenses/51A.html>) · [adaptall-2.com](<https://www.adaptall-2.com/lenses/images/Adaptall-2/SP70-150F2dot8_51A_optics.jpg>) · [tamron.com](<https://www.tamron.com/jp/consumer/lenses/data/a2-lens/51a.htm>)
+
+## 2027-01-01 — Production section and aperture review
+
+JP S55-124116 A sole Fig. 1 wide normal infinity. Kamerastore and AllPhotoLenses agree on eight blades for the 14/10 model with 0.98 m close focus. Tamron specifies three soft settings and f/32. These establish the controls without settling the plate’s zoom position or relieving the five axial limits.
+
+Record 8 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[kamerastore.com](https://kamerastore.com/en-jp/products/tamron-70-150mm-f2-8-sp-soft-51a-tamron-adaptall) · [allphotolenses.com](https://allphotolenses.com/lenses/item/c_1106.html) · [tamron.com](https://www.tamron.com/jp/consumer/lenses/data/a2-lens/51a.htm)

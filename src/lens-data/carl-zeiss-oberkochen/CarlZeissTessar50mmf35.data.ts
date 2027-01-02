@@ -46,7 +46,7 @@ const LENS_DATA = {
   subtitle: "CH 314381 EXAMPLE 1 — CARL ZEISS / LANGE & RICHTER",
 
   catalog: {
-    lensMounts: ["exakta", "m42", "leica-ltm"],
+    lensMounts: ["contax-rf"],
     imageFormat: "135-full-frame",
     specs: ["4 ELEMENTS / 3 GROUPS", "f ≈ 50.0 mm", "F/3.5", "2ω ≈ 48°", "ALL SPHERICAL"],
     elementCount: 4,
@@ -131,6 +131,11 @@ const LENS_DATA = {
     { label: "6", R: 10.8813, d: 6.2136, sd: 6.3, medium: 4 }, // L3/L4 cement junction
     { label: "7", R: -24.3598, sd: 7.0 }, // L4 rear (convex) → BFD
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: {

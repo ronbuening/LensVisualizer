@@ -12,3 +12,13 @@
 - Paraxial check against the previous data: EFL identical; defocus changes by 0.0022 mm at both focus positions
   (rounding between the printed 14.678 mm gap and the printed 16.854 mm `in Air` BFD). Physical track grows by 0.854 mm
   and now reaches 115.998 mm at infinity, matching Table 6 OAL = 116 mm.
+
+## 2026-12-31 — Samyang production diagram
+
+[Samyang, AF 85 mm F1.4 FE, MTF / Optics](https://www.lksamyang.com/en/products/67/af-85mm-f14-fe)
+identifies the original 568 g lens. Compare WO 2021/085655, Example 3, Fig. 5 at infinity.
+The tall front positive, flat cement line at the ED lens, separate positive and smaller
+negative meniscus ahead of the stop agree. Behind the stop are two doublets with object-facing
+convex cement interfaces, a thin positive and an isolated rear meniscus. Even the slight increase in
+height at the last shell is visible. The drawing does not dimension its bevel, show the
+camera filter or settle the 0.90 m spacing discrepancy in the numerical tables.

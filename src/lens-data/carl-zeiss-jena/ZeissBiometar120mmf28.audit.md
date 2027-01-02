@@ -14,3 +14,9 @@ used before resolved to CDGM H-ZF1, which misses by −0.00061 / +0.04.
 Paraxial colour from the d focus moves from C +0.132, F −0.112, g −0.003 mm to C +0.126, F −0.099, g 0.000 mm, 0.011 % of the focal length at most. Fig. 3 of
 US 2,968,221 does draw red, yellow and blue coma curves, but it names no wavelengths and does not say which example it shows. A change this small could not be
 read from it, so the plot was not used.
+
+## 2026-12-31 — Production drawing comparison
+
+US 2968221 Example II Fig. 1 infinity. Pentacon 1973 lower right identifies the 120/2.8 for six TL and Praktisix, 41° and 1.3 m. Tall front meniscus, close doublet with plane seam, shoulder narrowing into deep rear hollow, then opposing thin meniscus and thicker final positive agree. The equally drawn rear blanks cannot establish equal clear openings.
+
+[allphotolenses.com, PDF p. 2](https://allphotolenses.com/public/files/pdfs/914500cdeaf3da887a9d0d33ce1e2083.pdf#page=2)

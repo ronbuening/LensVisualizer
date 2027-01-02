@@ -81,3 +81,9 @@ offset is +0.041880285 mm (+6.841431 diffraction depths); the other
 reference gives +3.759375199 mm (+582.888328 depths).
 The verdict is `consistent` and the reference is discriminated. The existing published flag and
 all optical geometry remain unchanged.
+
+## 2026-12-31 - Cross-section evidence
+
+US 2019/0265504 A1 Example 1 Fig. 1 infinity. The bare XF200 drawing places Super ED second and ED on the front members of the next two closely spaced doublets. The focus doublet sits much closer to the following meniscus than the stop, consistent with DD15/DD18 at 18.63/4.92 rather than 7.08/16.47 mm. Narrow stepped rear elements and final broad pair agree. Tiny shoulders around the ED glass are visible but do not specify clear diameters. Example 3 cannot be excluded.
+
+[fujifilm-x.com](<https://www.fujifilm-x.com/ja-jp/products/lenses/xf200mmf2-r-lm-ois-wr/specifications/>) · [fujifilm-x.b-cdn.net](<https://fujifilm-x.b-cdn.net/wp-content/uploads/2019/10/xf200mmf2-r-lm-ois-wr_cross-oefpqmzsgrjbgccr8lma3k9aonaas3uw4txrm8mchy.png?height=327&width=560>)

@@ -19,6 +19,7 @@ const settings: Required<MtfPreferences> = {
   spectrum: "cdf",
   regularSpectrum: "cdf",
   wavelengthNm: DEFAULT_MTF_PREFERENCES.wavelengthNm,
+  targetMode: "scheimpflug",
   focus: "design",
   maxGridSize: 128,
   view: "frequency",
@@ -36,6 +37,11 @@ const settings: Required<MtfPreferences> = {
 const payload = (raw: unknown) => `1.${btoa(JSON.stringify(raw)).replace(/=+$/, "")}`;
 
 describe("MTF URL state", () => {
+  it("defaults legacy links to sensor-parallel and rejects unknown target modes", () => {
+    expect(decodeMtfSettings("1")?.targetMode).toBe("sensor-parallel");
+    expect(decodeMtfSettings(payload({ t: "unrecognized" }))).toBeNull();
+    expect(decodeMtfSettings(encodeMtfSettings(settings))?.targetMode).toBe("scheimpflug");
+  });
   it.each([false, true])("copies only effective settings with Advanced %s", (advanced) => {
     const remembered = {
       ...settings,
@@ -132,6 +138,8 @@ describe("MTF URL state", () => {
     for (const patch of [
       { focus: "auto", spectrum: "reference", fieldStepPercent: 1, pixelPitchUm: 3, frequencyField: 0 },
       { fieldStepPercent: 5, pixelPitchUm: 4, frequencyField: 1 },
+      { frequencyField: -1 },
+      { frequencyField: -0.1 },
       { pixelPitchUm: 6, frequencyField: 0.003000000001 },
       { pixelPitchUm: 8, frequencyField: "overview" },
     ] satisfies Partial<MtfPreferences>[]) {
@@ -169,7 +177,7 @@ describe("MTF URL state", () => {
     payload({ c: 1 }),
     payload({ o: "auto" }),
     payload({ d: "true" }),
-    payload({ r: -0.1 }),
+    payload({ r: -1.1 }),
     payload({ r: 1.1 }),
     payload({ r: "0.5" }),
     payload({ r: null }),

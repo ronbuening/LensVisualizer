@@ -2,7 +2,7 @@
 Original job card unpadded US2004136095A1 retained. No scaling. Source values preserved.
 Source gives phi17=32.364 diameter: surface17 SD16.182 is immutable.
 2026-10-18 Fig. 1 review: L1 rims 31→30 mm; L4 rear rim 15→13.9 mm.
-Other SDs are inferred from Fig1 envelope and exact-ray/geometry checks, not published dimensions.
+S4 and S6 have inferred flat lands per Fig. 1 and the HC 3.5/35 sheet. Other SDs are inferred from Fig1 envelope and exact-ray/geometry checks, not published dimensions.
 Stop position inferred: D12=8.15 split3.15 +5.00 mm. Source aperture target is f/3.6.
 Exact real-trace iris calibration fails; the runtime uses a paraxial fallback.
 The current literal model transmits about f/3.8266 entrance-equivalent (image-sine f/3.823).
@@ -195,16 +195,16 @@ const LENS_DATA = {
   surfaces: [
     { label: "1", R: 60.773, d: 8.08, sd: 30, medium: 1 },
     { label: "2", R: 145.341, d: 0.15, sd: 30 },
-    { label: "3", R: 50.635, d: 2.44, sd: 21.5, medium: 2 },
-    { label: "4", R: 21.362, d: 6.71, sd: 19 },
-    { label: "5", R: 50.584, d: 2.04, sd: 17.5, medium: 3 },
-    { label: "6", R: 22.224, d: 7.08, sd: 17.5 },
+    { label: "3", R: 50.635, d: 2.44, sd: 25.2, medium: 2 },
+    { label: "4", R: 21.362, d: 6.71, sd: 17.4, rimExtensionSd: 25.2 },
+    { label: "5", R: 50.584, d: 2.04, sd: 18.6, medium: 3 },
+    { label: "6", R: 22.224, d: 7.08, sd: 14.7, rimExtensionSd: 18.6 },
     { label: "7", R: -71.429, d: 20.95, sd: 13.9, medium: 4 },
     { label: "8", R: -50.034, d: 0.2, sd: 13.9 },
-    { label: "9", R: 66.905, d: 1.33, sd: 10, medium: 5 },
+    { label: "9", R: 66.905, d: 1.33, sd: 10.6, medium: 5 },
     { label: "10", R: 28.05, d: 0.18, sd: 8.8 },
     { label: "11", R: 31.476, d: 17.17, sd: 8.8, medium: 6 },
-    { label: "12", R: 199.466, d: 3.15, sd: 10 },
+    { label: "12", R: 199.466, d: 3.15, sd: 10.6 },
     { label: "STO", R: "flat", d: 5.0 },
     { label: "13", R: -61.313, d: 7.41, sd: 11.5, medium: 7 },
     { label: "14", R: -29.147, d: 7.82, sd: 11.5 },
@@ -216,6 +216,10 @@ const LENS_DATA = {
     { label: "20", R: -55.071, d: 4.18, sd: 19, medium: 11 },
     { label: "21", R: -41.535, d: 61.0, sd: 19 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 61.000 mm air gap after surface 21 ends within 0.018 mm of paraxial focus.",
+  },
 
   focus: {
     closeFocusM: 1000000000000000.0,

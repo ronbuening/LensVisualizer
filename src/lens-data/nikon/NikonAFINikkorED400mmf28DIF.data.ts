@@ -230,6 +230,10 @@ const LENS_DATA = {
     { label: "18", R: "flat", d: 2.0, sd: 24, medium: 11 },
     { label: "19", R: "flat", d: 104.5069, sd: 24 }, // slip-in filter → image plane
   ],
+  sensorStack: {
+    source: "air",
+    note: "The lens filter stays in the optical path. The table lists no separate sensor glass. The 104.507 mm air gap after surface 19 ends within 0.005 mm of paraxial focus.",
+  },
 
   /* ── Focus configuration ── */
   focus: {
@@ -257,7 +261,7 @@ const LENS_DATA = {
   },
 
   /* ── Aperture configuration ── */
-  aperture: { nominalFNumber: 2.88, fStops: [2.8, 4, 5.6, 8, 11, 16] },
+  aperture: { blades: 9, nominalFNumber: 2.88, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "9" },

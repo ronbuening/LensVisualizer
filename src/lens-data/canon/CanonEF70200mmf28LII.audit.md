@@ -158,3 +158,7 @@ Keep S-FPL51, all 23 source pairs, the two genuine dPgF fields and current APD d
 - The source tabulates all three infinity states. The focal lengths match (72.14 / 135 / 193.97 mm).
 - The zoom gaps after S6, S10, S17 and S23 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Production section comparison
+
+[Canon optical section](https://www.canon.com.cn/product/ef70200f28lisii/). US 2009/0296231 Numerical Embodiment 2, Fig. 4, wide at infinity (72.14 mm), centered IS. The tall three-piece front train, smaller focusing pair, short negative group and widely separated fluorite unit ahead of the stop agree. The narrow stabilizer block and separated last meniscus agree as well. The diagram resolves the stepped blanks but cannot dimension the 14 outer shoulders. The comparison supports the layout only. No prescription change.

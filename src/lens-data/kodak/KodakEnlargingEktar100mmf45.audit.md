@@ -26,3 +26,9 @@ Patent: US 2,279,384, Example 6
 - US 2,279,384 Example 6 gives L2 at nd = 1.573, νd = 57.5.
 - SUMITA's discontinued-inclusive all-glass catalog publishes BAK1 at code `573575`, nd = 1.57250, νd = 57.5.
 - Relabeled L2 as a compatible coefficient-backed BAK1 catalog equivalent; the production supplier remains unspecified and the prescription is unchanged.
+
+## 2026-12-31 - Production reference check
+
+US 2,279,384, Example 6, finite enlarging conjugate. Fig. 2 illustrates Example 4. Example 6 retains the two cemented outer pairs flanking one negative element. Kodak’s illustrated Enlarging Ektar page reproduced by Marco Cavina shows those pairs on the shorter lenses. The 4-inch panel instead shows two separate negative elements facing one another between positive singles. Reversing the drawing cannot remove the discrepancy. Kodak PI-100 (9/51), printed p. 16, confirms the 4-inch f/4.5 listing but gives no section there. George H. Aklin’s US 2,338,614, Figs. 1–2, filed 17 June 1942, shows the four air-spaced elements with a 100 mm f/4.5 table. It is a distinct candidate for the illustrated lens. No serial-range evidence links every barrel to either table. Preserve Altman’s numbers and mark the production attribution disputed.
+
+[Source 1](https://www.marcocavina.com/articoli_fotografici/Kodak_Ektar_100mm_4%2C5/00_pag.htm) · [Source 2](https://www.pacificrimcamera.com/rl/00346/00346.pdf#page=17) · [Source 3](https://patents.google.com/patent/US2338614A/en)

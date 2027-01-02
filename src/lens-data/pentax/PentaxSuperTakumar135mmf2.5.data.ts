@@ -164,18 +164,24 @@ const LENS_DATA = {
    * Patent R1-R9 are labels 1-9 below. STO is the single inferred diaphragm
    * inserted inside the published R7-R8 air gap. All dimensions are scaled x0.135.
    */
+  // Inferred from US 3,459,469 Fig. 1 (8.84 native px/mm).
   surfaces: [
-    { label: "1", R: 81.0, d: 1.08, sd: 28.5, medium: 1 },
-    { label: "2", R: 46.008, d: 9.72, sd: 28.2, medium: 2 },
-    { label: "3", R: 340.79994, d: 0.27, sd: 27.0 },
-    { label: "4", R: 46.71, d: 7.4304, sd: 27.0, medium: 3 },
-    { label: "5", R: 149.999985, d: 29.9997, sd: 24.8 },
-    { label: "6", R: "flat", d: 4.7304, sd: 19.0, medium: 4 },
-    { label: "7", R: 27.0, d: 4.0, sd: 17.3 },
+    { label: "1", R: 81.0, d: 1.08, sd: 27.6, medium: 1 },
+    { label: "2", R: 46.008, d: 9.72, sd: 27.6, medium: 2 },
+    { label: "3", R: 340.79994, d: 0.27, sd: 27 },
+    { label: "4", R: 46.71, d: 7.4304, sd: 27, medium: 3 },
+    { label: "5", R: 149.999985, d: 29.9997, sd: 25 },
+    { label: "6", R: "flat", d: 4.7304, sd: 12.5, medium: 4 },
+    { label: "7", R: 27.0, d: 4.0, sd: 10.9 },
     { label: "STO", R: "flat", d: 17.6 },
-    { label: "8", R: 54.635985, d: 5.4, sd: 15.8, medium: 5 },
-    { label: "9", R: 1069.1865, sd: 15.8 },
+    { label: "8", R: 54.635985, d: 5.4, sd: 13.8, medium: 5 },
+    { label: "9", R: 1069.1865, sd: 13.8 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 1.5,

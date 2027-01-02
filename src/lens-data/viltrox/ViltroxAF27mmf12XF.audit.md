@@ -48,3 +48,9 @@ depths of the authored plane.
   audits are unchanged.
 
 Follow-ups: none.
+
+## 2026-12-31 - Production reference check
+
+CN 115840281 A, Example 4, Fig. 4-1, PDF p. 33 at infinity. The reproduced XF construction drawing carries a full square shoulder on the second front shell where the estimated clear edges step down from 20.1 to 15.5 mm. The thin translating negative behind the stop and the nested rear shell agree with the example. The outer corners on the first two blocks differ in detail, and the factory page needs a legible original before adding a flange. Use the fourth example, as PDF p. 27 shows the third.
+
+[Source 1](https://viltrox.com/pages/af-27-1-2-pro-xf) · [Source 2](https://snapklik.com/en-ca/product/viltrox-af-27mm-f12-pro-xf-lens-for-fujifilm-x-h2s-x-h2-x-t5-x-t4-x-t3-x-s20-x-t30-ii-x-t200-mirrorless-cameras/0W284P771R735)

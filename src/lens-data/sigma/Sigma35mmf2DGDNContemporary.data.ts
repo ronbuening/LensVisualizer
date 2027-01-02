@@ -373,6 +373,10 @@ const LENS_DATA = {
       sd: 13.4,
     },
   ],
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source describes the low-pass filter LPF without a separate layer in the modeled table. The last gap represents the path to the image in air.",
+  },
   focus: {
     closeFocusM: 1.5174782,
     keyframes: [0, 1],

@@ -34,7 +34,7 @@ These mount variants are distinct from the two patent focus configurations model
 
 The manual currently available at its older upload URL includes revised mount and M/A information. Its tables still
 print F4.6–32, although the headings and current product name say F4.5. The web page lists AF F4.5–22 and MF F4.5–32.
-The model retains source f/4.6; its f/32 control limit does not certify the aperture range of every production version. [2], [4]
+Both configurations retain the patent’s f/4.6 opening. The AF configuration uses the f/22 limit of the four AF mounts. The manual path is available on both types of mount, with f/32 representing the manual-only versions. Switching an AF lens to manual focus does not extend its aperture range. [2], [4]
 Example 2 supplies none of this model's numerical data. Numerical equality with the utility-model companion
 CN224190307U is also unestablished because its original numerical publication was not compared.
 

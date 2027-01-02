@@ -27,3 +27,11 @@ Catalog version: local working tree, 2026-08-07
 - Reviewed all six surface-derived element types, air-spaced group boundaries, and rounded Abbe badges; they agree with the stored prescription.
 - Shortened the crowded functional captions from `FRONT G1–G2`, `MIDDLE G3–G4`, and `REAR G5–G6` to `G1–G2`, `G3–G4`, and `G5–G6` without changing their physical spans.
 - The production display name `MAMIYA-SEKOR CS 35mm f/2.8` remains correct.
+
+## 2026-12-31 — Manufacturer and patent sections
+
+[Mamiya’s CS chart, printed p. 27](https://cameramanuals.org/mamiya_pdf/mamiya_nc_1000s-german.pdf#page=29) and JP S53-66222 A, Fig. 1 (PDF p. 3) show the front meniscus with a flat shoulder and a nearly level run of smaller rims. The patent drawing is schematic. The second element spans about 181 native pixels for 10.9837 mm (16.5 px/mm), while the whole stack is stretched around the iris. Use the local scale for the 229 px front and 154 px smaller blanks. Retain the published axial gaps.
+
+S2 ends at about 169/229 = 0.738 ± 0.008 of the front radius, allowing one pixel per endpoint. A direct cut there would clip the uncut beam at 11.376 mm. A 5.95 mm depth ends the cap at 11.480 mm, retaining a 2.42 mm land to 13.9 mm. The G4 rear bevel is diagonal. Preserve the 6.55 and 7.25 mm clear radii facing across the tight G4–G5 gap. The resulting tapers approximate the drawn edge.
+
+All authored zoom stations pass the axial aperture check and reach the format corner at infinity. Glass, curvature, spacing and iris are unchanged.

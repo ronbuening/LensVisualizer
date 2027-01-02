@@ -20,7 +20,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  product's minimum focus distance; focus travel is not modeled.             ║
  * ║                                                                              ║
  * ║  STOP MODEL: the patent locates the diaphragm only within d11, between r11 ║
- * ║  and r12. Figure 3 places it approximately two-thirds of the way from r11   ║
+ * ║  and r12. Figure 1 places it approximately two-thirds of the way from r11   ║
  * ║  toward r12. The scaled 3.924 mm gap is modeled as 2.620 + 1.304 mm.        ║
  * ║  With that inferred axial position, the stop radius is derived from the     ║
  * ║  design f-number, f/2.80000 at EFL 23.999661 mm. Stop position and physical ║
@@ -30,7 +30,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  inferred from exact meridional ray envelopes at the viewer's default       ║
  * ║  off-axis field (0.6 × 42° = 25.2°), including both stop-edge rays and      ║
  * ║  the full-field 42° chief ray, then checked against the relative taper in    ║
- * ║  patent Figure 3. Edge thickness, actual spherical rim slope, shared-band    ║
+ * ║  patent Figure 1. Edge thickness, actual spherical rim slope, shared-band    ║
  * ║  cross-gap intrusion, and render-trim geometry constrain the final values.   ║
  * ║  They are model values, not source data.                                     ║
  * ║                                                                              ║
@@ -184,7 +184,7 @@ const LENS_DATA = {
     { label: "9", R: -78.89856, d: 1.7664, sd: 9.5 },
     { label: "10", R: 30.048, d: 6.0816, sd: 8.8, medium: 6 },
     { label: "11", R: -68.06064, d: 2.62, sd: 8.8 },
-    // STO position inferred from patent Figure 3; 2.620 + 1.304 mm preserves scaled d11 = 3.924 mm.
+    // STO position inferred from patent Figure 1; 2.620 + 1.304 mm preserves scaled d11 = 3.924 mm.
     // Stop radius derived from the design f-number, f/2.8 at EFL 23.999661 mm.
     { label: "STO", R: "flat", d: 1.304 },
     { label: "12", R: -22.52688, d: 2.9424, sd: 7.45, medium: 7 },
@@ -194,6 +194,11 @@ const LENS_DATA = {
     { label: "16", R: 671.01528, d: 2.4528, sd: 9.0, medium: 9 },
     { label: "17", R: -31.91304, d: 37.272, sd: 9.0 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 0.3,

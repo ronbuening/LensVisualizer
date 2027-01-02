@@ -151,3 +151,9 @@ Against the earlier model at the same slider position and object: added defocus 
 The far-focus label error is the infinity defocus expressed as a distance: near the 0.003 focus cutoff a few micrometres of image-side defocus move the in-focus distance by tens or hundreds of metres. Close-focus labels at kept keyframes are unchanged.
 
 Text sync: header: 62 → 30 intermediate zoom stations, eight-keyframe focus cam; analysis: 65 zoom / 33 focus → 33 / 8 positions.
+
+## 2026-12-31 - Production section comparison
+
+US 8,837,056 B2, Numerical Working Example 1, Fig. 1 at wide infinity. [Manufacturer section](https://www.sony.ie/electronics/camera-lenses/sel55210).
+
+Sony SEL55210 has the tall front doublet and thin opposing meniscus, smaller variator, compact central positive cell, narrow negative group and widely separated rear pair. Keep the patent-based shoulders at S5 and S20A. The factory section does not establish exact zoom gaps. Retain the modeled clear apertures. The schematic does not resolve additional bevels or lands.

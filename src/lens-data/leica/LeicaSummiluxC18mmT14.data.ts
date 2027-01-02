@@ -442,6 +442,10 @@ const LENS_DATA = {
     { label: "35", R: 271.963, d: 9.721, sd: 21.27, medium: 18 },
     { label: "36", R: -37.754, sd: 21.41 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 44.800 mm air gap after surface 36 ends within 0.045 mm of paraxial focus.",
+  },
 
   focus: {
     closeFocusM: 0.34155146125108476,
@@ -475,7 +479,7 @@ const LENS_DATA = {
     "36": { label: "BF", values: [[44.8, 45.699, 46.577]] },
   },
 
-  aperture: { nominalFNumber: 1.3209570317518873, fStops: [1.3209570317518873, 1.4, 2, 2.8, 4, 5.6, 8, 11, 16] },
+  aperture: { blades: 10, nominalFNumber: 1.3209570317518873, fStops: [1.3209570317518873, 1.4, 2, 2.8, 4, 5.6, 8, 11, 16] },
 
   groups: [
     { text: "G1a FIXED", fromSurface: "3", toSurface: "6A" },

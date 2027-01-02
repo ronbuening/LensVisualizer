@@ -37,3 +37,17 @@ The 101-position zoom sweep at three focus settings reports zero hidden surface 
 - The source tabulates all three infinity states. The focal lengths match (10.33 / 15.2 / 23.36 mm).
 - The zoom gaps after S8, S14, S17 and S23 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+US 2015/0131163 A1 Example 1 Fig. 1 wide infinity. Non-WR XF10–24 R OIS sheet specifies 410 g, 14/10, four aspheric and four ED elements, 7 blades, 16 third-stop settings ending at f/22. The constant 87 mm barrel does not set front cup height or rear field lens cut.
+
+Change the smallest selectable aperture from f/16 to f/22. Record the 7 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[dl.fujifilm-x.com, PDF p. 16](https://dl.fujifilm-x.com/support/manual/lenses/lens_xf10-24_xf18-55_xf55-200_manual_03.pdf#page=16) · [m.media-amazon.com, PDF p. 1](https://m.media-amazon.com/images/I/71lAvPSrqLS.pdf#page=1)
+
+## 2027-01-01 — Optical layout and production evidence
+
+US 2015/0131163 A1 Example 1 Fig. 1 wide infinity. Fujifilm Indonesia’s original XF 10–24 mm R OIS section shows the stepped front meniscus and nested aspheric shell followed by the ED negative and nearby positive. The large interval behind that group resembles the wide state. The small post-stop asphere and doublet, narrow bonded middle unit, isolated positive, rear ED pair and tall final asphere agree. The drawing has no focus annotation or shoulder dimensions. Keep the patent spacings and clear radii.
+
+[fujifilm-x.id](https://fujifilm-x.id/en/product/instax/lens/xf10-24mmf4-r-ois) · [fujifilm-x.id](https://fujifilm-x.id/app/default/assets/product_lens_specification/86f471d70eec38f33fcb5da66baa7765.jpg?v=1643307465)

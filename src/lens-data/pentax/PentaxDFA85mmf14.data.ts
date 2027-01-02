@@ -210,6 +210,8 @@ const LENS_DATA = {
     },
   ],
 
+  // Fig. 7, S9–14 span 199 px / 21.92 mm. S14 cap/edge = 146/183 (0.798 ± 0.010).
+  // At the S13 rim this gives a 17.55 mm cap. Pentax shows the last glass at 41/99 of the front radius.
   surfaces: [
     { label: "1", R: -189.565, d: 3.0, sd: 40.0, medium: 1 },
     { label: "2", R: 122.53, d: 1.01, sd: 40.0 },
@@ -224,7 +226,7 @@ const LENS_DATA = {
     { label: "11", R: 37.788, d: 10.88, sd: 24.0, medium: 6 },
     { label: "12", R: 213.732, d: 0.93, sd: 22.5 },
     { label: "13", R: 238.884, d: 2.5, sd: 22.0, medium: 7 },
-    { label: "14", R: 22.724, d: 8.9, sd: 19.7 },
+    { label: "14", R: 22.724, d: 8.9, sd: 22, rimCutDepthMm: 8.29 },
     { label: "STO", R: "flat", d: 4.81 },
     { label: "16", R: -42.077, d: 1.3, sd: 17.2, medium: 8 },
     { label: "17", R: 29.272, d: 8.62, sd: 17.2, medium: 9 },
@@ -236,7 +238,7 @@ const LENS_DATA = {
       label: "22A",
       R: 206.484,
       d: 3.46,
-      sd: 22.5,
+      sd: 16.5,
       medium: 12,
       asphere: { K: 0, A4: -0.101e-5, A6: -0.7022e-8, A8: 0.7043e-11, A10: -0.5523e-14, A12: -0.4109e-17 },
     },
@@ -245,7 +247,7 @@ const LENS_DATA = {
       label: "23A",
       R: -144.341,
       d: 38.06,
-      sd: 22.7,
+      sd: 16.5,
       asphere: { K: 0, A4: 0.1762e-5, A6: -0.64e-8, A8: 0.1058e-10, A10: -0.6034e-14, A12: 0 },
     },
   ],

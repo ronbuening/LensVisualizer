@@ -270,6 +270,10 @@ const LENS_DATA = {
       "sd": 15.555
     }
   ],
+  "sensorStack": {
+    "source": "unresolved",
+    "note": "The printed 13.89 mm spacing ends 0.87 mm short of paraxial focus. Figure 1 suggests an unlisted plate. The modeled air gap reaches focus, but the source datum is uncertain.",
+  },
   "focus": {
     "closeFocusM": 1000000000000000.0,
     "description": "Infinity focus only; the patent prints no close-focus spacing or moving group. The image plane is the d-line paraxial focus, 14.7591 mm behind the last surface; Table 1 prints 13.89 mm, which is not where the printed prescription focuses."

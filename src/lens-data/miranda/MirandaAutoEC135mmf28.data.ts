@@ -165,6 +165,11 @@ const LENS_DATA = {
     // IMG is placed at the paraxial BFD computed from the unmodified scaled surface table.
     { label: "9", R: -2032.29, d: 64.5315974682, sd: 13.5 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 1.5,
@@ -172,7 +177,7 @@ const LENS_DATA = {
       "Infinity focus only. The patent's sole example supplies only infinity focus, so focus travel is not modeled. The 1.5 m minimum focus distance is Miranda's marketed figure.",
   },
 
-  aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { blades: 6, nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
   groups: [],
   doublets: [{ text: "G4", fromSurface: "7", toSurface: "9" }],

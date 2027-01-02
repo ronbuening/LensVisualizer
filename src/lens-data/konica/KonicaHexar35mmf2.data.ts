@@ -183,6 +183,11 @@ const LENS_DATA = {
     { label: "12", R: -27.391, d: 0.97825, sd: 12.2, medium: 7 },
     { label: "13", R: -174.3, sd: 15.3 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This fixed lens forms its image on film. The prescription has no sensor stack.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 0.6,
@@ -191,7 +196,7 @@ const LENS_DATA = {
 
   gaps: { "13": { label: "BF", values: [[22.205076, 24.503568]] } },
 
-  aperture: { nominalFNumber: 2.0, fStops: [2, 2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { blades: 6, nominalFNumber: 2.0, fStops: [2, 2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "2" },

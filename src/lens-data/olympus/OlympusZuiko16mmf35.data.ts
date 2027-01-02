@@ -30,11 +30,11 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║    d2 = 0.4157 is used here.                                       ║
  * ║                                                                    ║
  * ║  NOTE ON SEMI-DIAMETERS:                                           ║
- * ║    Front group (L1–L4): estimated from patent Fig. 1 proportions   ║
- * ║    with physical constraints (edge thickness, sd/|R| < 0.9).       ║
- * ║    Stop: radius derived from the design f-number, F/3.5.           ║
- * ║    Rear group (L6–L7): combined marginal + chief ray trace at      ║
- * ║    60% field (54° half-field) with 8% mechanical clearance.        ║
+ * ║    Fig. 1 (PDF p. 2) gives about 16.5 px/mm at 300 dpi. The      ║
+ * ║    front bevel ends at the 18 mm rear land. L3 has a second       ║
+ * ║    land. S2 and S6 clear the 90° chief ray at 11.24 and 6.95 mm. ║
+ * ║    L5 follows the square rim ahead of the derived f/3.5 stop.     ║
+ * ║    All openings are estimates. The filter stays omitted.         ║
  * ║                                                                    ║
  * ║  IMPORTANT: This file describes ONLY the optical design:           ║
  * ║    ✓ Glass elements and surfaces (front element to image plane)    ║
@@ -62,6 +62,18 @@ const LENS_DATA = {
     fNumber: { marketing: 3.5, design: 3.5 },
     closeFocusM: { marketing: 0.2 },
   },
+
+  // Olympus OM System Sales Information File, p. 102, gives 180° on a 44 mm circle.
+  // Equisolid is the comparison law. The actual mapping comes from the trace.
+  projection: {
+    kind: "fisheye-equisolid",
+    fullFieldDeg: 180,
+    maxTraceFieldDeg: 90,
+    focalLengthMm: 16,
+    imageCircleMm: 44,
+  },
+  // The 11.3 mm clear radius on R2 = 11.792 mm gives a 73.4° edge normal.
+  checks: { maxRimAngleDeg: 74 },
 
   source: {
     patentNumber: "US 3,850,509",
@@ -198,18 +210,18 @@ const LENS_DATA = {
    */
   /* (moved from asph) ── Aspherical coefficients ── */
   surfaces: [
-    { label: "1", R: 88.294, d: 1.979, sd: 8.0, medium: 1 }, // L1 front
-    { label: "2", R: 11.792, d: 6.651, sd: 7.0 }, // L1 rear → air
-    { label: "3", R: 25.734, d: 2.97, sd: 6.5, medium: 2 }, // L2 front
-    { label: "4", R: 54.774, d: 1.485, sd: 5.5 }, // L2 rear → air
-    { label: "5", R: -1385.709, d: 1.187, sd: 5.0, medium: 3 }, // L3 front
-    { label: "6", R: 11.144, d: 4.157, sd: 5.5 }, // L3 rear → air
-    { label: "7", R: 29.69, d: 0.99, sd: 5.5, medium: 4 }, // L4a front
-    { label: "8", R: 10.834, d: 2.454, sd: 5.5, medium: 5 }, // L4 cement (L4a→L4b)
-    { label: "9", R: 747.482, d: 3.377, sd: 5.0 }, // L4b rear → air (filter folded)
-    { label: "10", R: 35.336, d: 1.198, sd: 5.0, medium: 6 }, // L5a front
-    { label: "11", R: 10.427, d: 3.227, sd: 5.0, medium: 7 }, // L5 cement (L5a→L5b)
-    { label: "12", R: -106.726, d: 1.693, sd: 4.5 }, // L5b rear → air (pre-stop)
+    { label: "1", R: 88.294, d: 1.979, sd: 23.2, medium: 1 }, // L1 front
+    { label: "2", R: 11.792, d: 6.651, sd: 11.3, rimExtensionSd: 18.0 }, // L1 rear → air
+    { label: "3", R: 25.734, d: 2.97, sd: 11.5, medium: 2 }, // L2 front
+    { label: "4", R: 54.774, d: 1.485, sd: 11.5 }, // L2 rear → air
+    { label: "5", R: -1385.709, d: 1.187, sd: 9.7, medium: 3 }, // L3 front
+    { label: "6", R: 11.144, d: 4.157, sd: 7.0, rimExtensionSd: 9.7 }, // L3 rear → air
+    { label: "7", R: 29.69, d: 0.99, sd: 6.0, medium: 4 }, // L4a front
+    { label: "8", R: 10.834, d: 2.454, sd: 6.0, medium: 5 }, // L4 cement (L4a→L4b)
+    { label: "9", R: 747.482, d: 3.377, sd: 6.0 }, // L4b rear → air (filter folded)
+    { label: "10", R: 35.336, d: 1.198, sd: 5.2, medium: 6 }, // L5a front
+    { label: "11", R: 10.427, d: 3.227, sd: 5.2, medium: 7 }, // L5 cement (L5a→L5b)
+    { label: "12", R: -106.726, d: 1.693, sd: 5.2 }, // L5b rear → air (pre-stop)
     { label: "STO", R: "flat", d: 1.693 }, // Aperture stop (midpoint of d14)
     { label: "13", R: -39.434, d: 1.979, sd: 6.0, medium: 8 }, // L6 front
     { label: "14", R: -18.005, d: 0.099, sd: 6.8 }, // L6 rear → air
@@ -217,6 +229,11 @@ const LENS_DATA = {
     { label: "16", R: 20.939, d: 2.97, sd: 7.0, medium: 10 }, // L7 cement (L7a→L7b)
     { label: "17", R: -17.904, sd: 7.7 }, // L7b rear → BFD
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: {

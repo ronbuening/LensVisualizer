@@ -153,19 +153,24 @@ const LENS_DATA = {
   ],
 
   /* ── Surface prescription ── */
+  // DE 2 222 892, sole section (2300 px page, ~240 px to bevel vs ~200 px to cap end). Keep both inner caps and bevels beyond the lands.
   surfaces: [
     { label: "1", R: 23.9976, d: 2.8, sd: 14.2, medium: 1 },
     { label: "2", R: 54.3276, d: 0.03, sd: 13.98 },
     { label: "3", R: 12.9932, d: 3.6996, sd: 11.31, medium: 2 },
     { label: "4", R: 25.7724, d: 1.31, sd: 10.87, medium: 3 },
-    { label: "5", R: 9.1196, d: 4.8096, sd: 7.91 },
+    { label: "5", R: 9.1196, d: 4.8096, sd: 7.91, rimExtensionSd: 9.5 },
     { label: "STO", R: "flat", d: 4.8096 },
-    { label: "6", R: -12.7992, d: 1.41, sd: 8.05, medium: 4 },
+    { label: "6", R: -12.7992, d: 1.41, sd: 8.05, rimExtensionSd: 9.32, medium: 4 },
     { label: "7", R: -26.2424, d: 1.9, sd: 9.32, medium: 5 },
     { label: "8", R: -17.9808, d: 0.03, sd: 9.8 },
     { label: "9", R: -7914.48, d: 3.7996, sd: 10.96, medium: 6 },
     { label: "10", R: -22.8904, d: 23.639670756819626, sd: 11.3 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 23.640 mm air gap after surface 10 ends within 0.001 mm of paraxial focus.",
+  },
 
   focus: {
     closeFocusM: 0.8,
@@ -173,7 +178,7 @@ const LENS_DATA = {
       "Not modeled — production helical focus reaches 0.8 m, but the patent supplies only the nominal prescription; no finite-focus internal spacing is modeled.",
   },
 
-  aperture: { nominalFNumber: 2, fStops: [2, 2.8, 4, 5.6, 8, 11, 16] },
+  aperture: { blades: 10, nominalFNumber: 2, fStops: [2, 2.8, 4, 5.6, 8, 11, 16] },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "2" },

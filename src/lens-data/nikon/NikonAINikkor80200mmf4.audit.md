@@ -354,3 +354,11 @@ Left open:
 - The source tabulates both infinity states. The focal lengths match (80 / 195.2 mm).
 - The zoom gaps after S5, S11 and S14 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2027-01-01 — Production specifications and optical evidence
+
+US 4452513 Embodiment 1 Fig. 3 wide. Rockwell’s constant f/4 Ai-S review reports 13/9, nine leaves, f/32 and 1.2 m. This isolates the rebuilt version but supplies no reliable spacer thickness.
+
+Record 9 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[kenrockwell.com](https://www.kenrockwell.com/nikon/80200f4ais.htm)

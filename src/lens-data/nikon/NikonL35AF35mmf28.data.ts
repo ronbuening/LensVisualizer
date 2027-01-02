@@ -154,6 +154,11 @@ const LENS_DATA = {
     // STO measured from the Fig. 1 diaphragm mark (0.9 mm behind r9); radius derived from the design f-number, f/2.8.
     { label: "STO", R: "flat" },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This fixed lens forms its image on film. The prescription has no sensor stack.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: {

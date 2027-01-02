@@ -342,14 +342,8 @@ const sigmaDgDnA35mmF14Data = {
    *           1.0 = air.
    *   elemId  binds glass-entry surfaces to their element (1..15) and is 0
    *           for every air-side surface and for the STO.
-   *   sd      semi-diameter (half clear aperture) in mm. Initial SDs were
-   *           solved by an iterative marginal-plus-chief-ray paraxial trace at
-   *           F/1.4, then conservatively rebalanced against Sigma's published
-   *           optical-section diagram so L1 reads as the largest front
-   *           collector, the L2-L8 block steps down, L9 remains visibly
-   *           compact, and the final aspheric doublet rises slightly again.
-   *           All values are validated against edge-thickness ≥ 0.4 mm and
-   *           cross-gap rim sag intrusion ≤ 85% of the centre-axis gap.
+   *   sd      inferred from the native section, with separate clear caps
+   *           and outer lands. The inferred S17 cut clears the uncut beam.
    *
    * Surface labels follow patent numbering. Aspherical surfaces use the "A"
    * suffix per project convention; the aperture stop is labeled "STO".
@@ -359,20 +353,22 @@ const sigmaDgDnA35mmF14Data = {
    * Even-order polynomial: z(h) = c·h²/(1 + √(1 − (1+K)·c²·h²)) + Σ A2i·h^(2i)
    * K = 0 means the base is a sphere; A4..A16 are the polynomial departure.
    * Patent's general form admits A3..A15 odd orders, but Example 1 uses none. */
+  // Inferred clear radii checked against JP 2022-033487 A, PDF p. 32 (1.708 px/mm at 870 px long side).
+  // Blank heights follow the glass vertex span. See the 2026-12-31 native-section audit.
   surfaces: [
     // GFA — L1..L5
-    { label: "1", R: 305.0235, d: 2.2, sd: 22.0, medium: 1 },
-    { label: "2", R: 24.7212, d: 14.4681, sd: 21.6 },
-    { label: "3", R: -50.0835, d: 1.5, sd: 19.2, medium: 2 },
-    { label: "4", R: 76.0889, d: 0.63, sd: 18.9 },
-    { label: "5", R: 59.3842, d: 6.8109, sd: 19.6, medium: 3 },
-    { label: "6", R: -134.6441, d: 3.9968, sd: 19.2 },
+    { label: "1", R: 305.0235, d: 2.2, sd: 25.3, medium: 1 },
+    { label: "2", R: 24.7212, d: 14.4681, sd: 19.2, rimExtensionSd: 25.3 },
+    { label: "3", R: -50.0835, d: 1.5, sd: 19.2, rimExtensionSd: 20.5, medium: 2 },
+    { label: "4", R: 76.0889, d: 0.63, sd: 19.1, rimExtensionSd: 20.5 },
+    { label: "5", R: 59.3842, d: 6.8109, sd: 20.7, medium: 3 },
+    { label: "6", R: -134.6441, d: 3.9968, sd: 20.7 },
     // L4/L5 cemented doublet (D1); S7 aspherical
     {
       label: "7A",
       R: 240.5313,
       d: 6.4886,
-      sd: 18.9,
+      sd: 19.0,
       medium: 4,
       asphere: {
         K: 0,
@@ -385,41 +381,41 @@ const sigmaDgDnA35mmF14Data = {
         A16: 8.3289e-23,
       },
     },
-    { label: "8", R: -43.7781, d: 1.0, sd: 18.4, medium: 5 },
-    { label: "9", R: 58.963, d: 1.1632, sd: 18.1 },
+    { label: "8", R: -43.7781, d: 1.0, sd: 19.0, medium: 5 },
+    { label: "9", R: 58.963, d: 1.1632, sd: 17.1, rimExtensionSd: 19 },
 
     // GFB — L6..L8
     // L6/L7 cemented doublet (D2)
-    { label: "10", R: 46.0805, d: 1.0, sd: 17.4, medium: 6 },
+    { label: "10", R: 46.0805, d: 1.0, sd: 18.6, medium: 6 },
     { label: "11", R: 25.4742, d: 10.9986, sd: 18.6, medium: 7 },
-    { label: "12", R: -128.5813, d: 0.15, sd: 18.4 },
-    { label: "13", R: 54.1975, d: 7.3991, sd: 18.7, medium: 8 },
-    { label: "14", R: -69.1018, d: 1.05, sd: 18.0 },
+    { label: "12", R: -128.5813, d: 0.15, sd: 18.6 },
+    { label: "13", R: 54.1975, d: 7.3991, sd: 18.6, medium: 8 },
+    { label: "14", R: -69.1018, d: 1.05, sd: 18.6 },
 
     // Aperture stop — between L8 and L9, at the GFB / GM boundary
     { label: "STO", R: "flat" },
 
     // GM — L9 (focus element, single biconcave)
-    { label: "16", R: -201.4141, d: 0.9, sd: 13.6, medium: 9 },
-    { label: "17", R: 26.6994, sd: 13.5 },
+    { label: "16", R: -201.4141, d: 0.9, sd: 15.8, medium: 9 },
+    { label: "17", R: 26.6994, sd: 16.0, rimCutDepthMm: 4.12 },
 
     // GRA — L10..L12
     // L10/L11 cemented doublet (D3)
-    { label: "18", R: 37.4241, d: 0.85, sd: 14.8, medium: 10 },
-    { label: "19", R: 23.7169, d: 7.4401, sd: 15.4, medium: 11 },
-    { label: "20", R: -202.1596, d: 0.15, sd: 15.2 },
-    { label: "21", R: 44.6216, d: 6.0412, sd: 14.8, medium: 12 },
-    { label: "22", R: -81.3192, d: 0.3285, sd: 14.6 },
+    { label: "18", R: 37.4241, d: 0.85, sd: 14.7, medium: 10 },
+    { label: "19", R: 23.7169, d: 7.4401, sd: 14.7, medium: 11 },
+    { label: "20", R: -202.1596, d: 0.15, sd: 14.7 },
+    { label: "21", R: 44.6216, d: 6.0412, sd: 15.9, medium: 12 },
+    { label: "22", R: -81.3192, d: 0.3285, sd: 15.9 },
 
     // GRB — L13..L15
-    { label: "23", R: -163.446, d: 0.9, sd: 13.8, medium: 13 },
-    { label: "24", R: 22.8329, d: 4.026, sd: 13.6 },
+    { label: "23", R: -163.446, d: 0.9, sd: 15.6, medium: 13 },
+    { label: "24", R: 22.8329, d: 4.026, sd: 13.7, rimExtensionSd: 15.6 },
     // L14/L15 cemented doublet (D4); S25 aspherical
     {
       label: "25A",
       R: 54.8915,
       d: 6.5602,
-      sd: 15.0,
+      sd: 15.9,
       medium: 14,
       asphere: {
         K: 0,
@@ -432,9 +428,13 @@ const sigmaDgDnA35mmF14Data = {
         A16: -6.58266e-21,
       },
     },
-    { label: "26", R: -42.0436, d: 0.9, sd: 13.9, medium: 15 },
-    { label: "27", R: 76.9936, d: 20.9607, sd: 13.2 },
+    { label: "26", R: -42.0436, d: 0.9, sd: 15.9, medium: 15 },
+    { label: "27", R: 76.9936, d: 20.9607, sd: 15.9 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 20.961 mm air gap after surface 27 ends within 0.001 mm of paraxial focus.",
+  },
 
   /* ── Focus configuration ── */
   focus: {

@@ -293,6 +293,8 @@ const LENS_DATA = {
     },
   ],
 
+  // WO 2024/135126 A1, wide end, PDF p. 1. The flat behind the front element
+  // continues from S2A’s 18.95 mm optical radius to the 26.87 mm rim.
   surfaces: [
     {
       label: "1A",
@@ -317,6 +319,7 @@ const LENS_DATA = {
       R: 17.255,
       d: 11.4,
       sd: 18.95,
+      rimExtensionSd: 26.87,
       asphere: {
         K: -1.01161,
         A4: 8.56396e-6,
@@ -467,6 +470,10 @@ const LENS_DATA = {
       { focalLengthMm: 33.95, label: "35 mm", published: true, publishedFocus: [1] },
     ],
     step: 0.004,
+  },
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The final air gap ends within 0.031 mm of paraxial focus across the modeled zoom stations.",
   },
 
   focus: {

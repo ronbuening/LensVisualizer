@@ -120,23 +120,29 @@ const LENS_DATA = {
 
   /* ── Surface prescription ── */
   /* (moved from asph) ── Aspherical coefficients (all-spherical design) ── */
+  // Inferred rims from US 4,063,802, PDF p. 2, Fig. 1 (2.445 px/mm at 870 px long side).
   surfaces: [
     // ── Component 1: L1 positive meniscus ──
     { label: "1", R: 50.606, d: 6.241, sd: 23.0, medium: 1 },
-    { label: "2", R: 329.267, d: 0.153, sd: 21.8 },
+    { label: "2", R: 329.267, d: 0.153, sd: 22.1 },
     // ── Component 2: L2 positive meniscus ──
-    { label: "3", R: 26.804, d: 10.425, sd: 21.7, medium: 2 },
-    { label: "4", R: 55.228, d: 3.486, sd: 16.7 },
+    { label: "3", R: 26.804, d: 10.425, sd: 20.2, medium: 2 },
+    { label: "4", R: 55.228, d: 3.486, sd: 18.2 },
     // ── Component 3: L3 negative meniscus ──
-    { label: "5", R: 123.958, d: 1.403, sd: 14.9, medium: 3 },
-    { label: "6", R: 18.26, d: 6.803, sd: 14.3 },
+    { label: "5", R: 123.958, d: 1.403, sd: 15, medium: 3 },
+    { label: "6", R: 18.26, d: 6.803, sd: 15 },
     // ── Aperture stop (inferred from Fig. 1, ~40% into d₆ gap from L3) ──
     { label: "STO", R: "flat" },
     // ── Component 4: L4+L5 cemented doublet (floating rear group) ──
-    { label: "7", R: 148.172, d: 7.602, sd: 12.9, medium: 4 },
-    { label: "8", R: -18.217, d: 0.901, sd: 12.6, medium: 5 }, // L4/L5 junction
-    { label: "9", R: -139.345, sd: 12.4 }, // BFD
+    { label: "7", R: 148.172, d: 7.602, sd: 13, medium: 4 },
+    { label: "8", R: -18.217, d: 0.901, sd: 13, medium: 5 }, // L4/L5 junction
+    { label: "9", R: -139.345, sd: 13 }, // BFD
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: {
@@ -159,7 +165,7 @@ const LENS_DATA = {
   gaps: { STO: { label: "D₆b", values: [[10.246, 11.789]] }, "9": { label: "BF", values: [[44.011, 54.708]] } },
 
   /* ── Aperture configuration ── */
-  aperture: { nominalFNumber: 2.0, fStops: [2, 2.5, 2.8, 3.5, 4, 5.6, 8, 11, 16] },
+  aperture: { nominalFNumber: 2.04, fStops: [2, 2.5, 2.8, 3.5, 4, 5.6, 8, 11, 16] },
 
   /* ── Group and doublet annotations ── */
   groups: [

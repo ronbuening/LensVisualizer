@@ -169,6 +169,11 @@ const LENS_DATA = {
     { label: "10", R: 45.76, d: 3.52, sd: 13.4, medium: 6 },
     { label: "11", R: -73.64, d: 57.96, sd: 13.4 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane. The printed plane is retained with a paraxial offset of 0.150 mm at its largest.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 2.5,
@@ -176,7 +181,7 @@ const LENS_DATA = {
       "Infinity focus only. Miranda's 2.5 m minimum focus distance is product information, but JP1976-114926 publishes only one static, unnumbered prescription, so focus travel is not modeled.",
   },
 
-  aperture: { nominalFNumber: 3.5, fStops: [3.5, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { blades: 6, nominalFNumber: 3.5, fStops: [3.5, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
   groups: [],
   doublets: [{ text: "D1", fromSurface: "9", toSurface: "11" }],

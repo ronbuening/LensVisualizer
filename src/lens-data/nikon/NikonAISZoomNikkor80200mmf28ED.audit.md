@@ -17,3 +17,11 @@ All fifteen source nd/νd pairs are exact and preserved, and all fifteen existin
 - The zoom gaps after S5 and S11 match the print at every station.
 - The gap after S14 is the printed d14 (25.318 / 3.280 / 9.334 mm) less a constant 2.000 mm.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2027-01-01 — Production specifications and optical evidence
+
+JP S58-54312 Example 2 Fig. 5 wide. Rockwell’s comparison identifies 15/11 Ai-S with 95 mm filter, 2.5 m and nine blades through f/32. Exclude the prototype 12/9 and 16/11 AF. No replacement manual ED section.
+
+Record 9 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[kenrockwell.com](https://www.kenrockwell.com/nikon/80-200mm-history.htm)

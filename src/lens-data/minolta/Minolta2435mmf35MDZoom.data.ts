@@ -234,6 +234,11 @@ const LENS_DATA = {
       { focalLengthMm: 34.14, label: "Tele", published: true },
     ],
   },
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: {
@@ -268,7 +273,7 @@ const LENS_DATA = {
   },
 
   /* ── Aperture configuration ── */
-  aperture: { nominalFNumber: 3.5, fStops: [3.5, 4, 5.6, 8, 11, 16] },
+  aperture: { nominalFNumber: 3.5, fStops: [3.5, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 5 },
 
   groups: [
     { text: "I (−)", fromSurface: "1", toSurface: "8" },

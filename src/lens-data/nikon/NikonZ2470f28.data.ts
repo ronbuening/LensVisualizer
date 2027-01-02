@@ -396,6 +396,10 @@ const LENS_DATA = {
     // Physical iris schedule inferred by tracing the source f/2.92 entrance pupil at each zoom station.
     step: 0.004,
   },
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source expresses back focus as an air-equivalent distance. The model has no separate sensor plate.",
+  },
 
   /* ── Focus configuration ── */
   focus: {

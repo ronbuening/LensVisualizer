@@ -340,11 +340,15 @@ const LENS_DATA = {
     /* (moved from zoomPositions) ── Zoom lens fields ── */
     /* (moved from nominalFno) ── Aperture configuration ── */
     stations: [
-      { focalLengthMm: 16.46, nominalFNumber: 3.5, closeFocusM: 0.25, published: true, label: "Wide" },
-      { focalLengthMm: 35.04, nominalFNumber: 5.3, closeFocusM: 0.23, published: true },
-      { focalLengthMm: 48.5, nominalFNumber: 6.3, closeFocusM: 0.3, published: true, label: "Tele" },
+      { focalLengthMm: 16.46, nominalFNumber: 3.56, closeFocusM: 0.25, published: true, label: "Wide" },
+      { focalLengthMm: 35.04, nominalFNumber: 5.35, closeFocusM: 0.23, published: true },
+      { focalLengthMm: 48.5, nominalFNumber: 6.36, closeFocusM: 0.3, published: true, label: "Tele" },
     ],
     step: 0.004,
+  },
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source expresses back focus as an air-equivalent distance. The model has no separate sensor plate.",
   },
 
   /* ── Focus configuration ── */

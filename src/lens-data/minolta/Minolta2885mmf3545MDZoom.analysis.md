@@ -19,9 +19,7 @@ Embodiment 1 prints the same prescription as Example 1 here. The Latin forms of 
 US front page. Example 1 is printed on p. 47 (PDF p. 3), with its condition values at the top of p. 48 (PDF p. 4). Its
 lens section and aberration plots are Figs. 2 and 3 on p. 50 (PDF p. 6).
 
-The correlation of Example 1 with the Minolta MD Zoom 28-85mm f/3.5-4.5 is a research identification, not a
-manufacturer confirmation. No Minolta brochure, manual or specification sheet for this lens was located, so every
-marketed value cited here comes from third-party sources (see Sources). The convergent evidence is:
+The proposed identification rests on the following evidence. Minolta’s MD Zoom Lenses manual and January 1984 catalog confirm the production specifications. Neither identifies a patent example.
 
 1. **Construction.** Example 1 has 13 elements in 10 groups, the count reported for the production lens. Examples 3, 4
    and 5 share this count, so it does not by itself single out Example 1.
@@ -101,10 +99,7 @@ falls up to about 3.6 mm from the image plane.
 The patent prints no stop position or diameter. The stop is placed 2.23 mm ahead of r15, inside the L2–L3 space and
 fixed to the image with L3. This position is derived from the S mark in Fig. 2, which falls 2.19–2.29 mm ahead of r15
 when the figure is scaled to the prescription. It also agrees with the patent's remark about a stop in the fixed group
-and with claim 13 of US 4,591,235. A single fixed iris of 7.697 mm semi-diameter gives F/3.64, 3.97 and 4.63 at the
-three stations, matching the printed F3.6 / 4.0 / 4.63 within print rounding. That diameter is a calibration to the
-printed F-numbers, not a published dimension. The rise in F-number through the zoom comes from the entrance pupil
-growing more slowly (semi-diameter 3.96 → 8.91 mm) than the focal length.
+and with claim 13 of US 4,591,235. A fixed axial location does not specify the diameter. The model derives the opening at each station from f/3.6, f/4 and f/4.63. Minolta’s manual gives minimum apertures of f/22 at 28 mm and f/28 at 85 mm. Intermediate limits are interpolated.
 
 ## Element-by-Element Analysis
 
@@ -282,7 +277,7 @@ The patent publishes infinity states only and does not name a focusing group. Th
 constrained reconstruction: L1 focuses as a unit, the image plane stays fixed, and only d8 changes. The mechanism is
 inferred, not documented. The basis is that third-party descriptions place the focus ring at the front of the lens,
 and front-group focusing is the conventional arrangement for a negative-lead zoom. The 0.8 m minimum focusing distance
-is a third-party value, taken here as object-to-image distance. With one moving group and one image constraint, each
+is listed in the Minolta catalog and is taken here as object-to-image distance. With one moving group and one image constraint, each
 zoom station has a single solution:
 
 | Station | d8 infinity | d8 at 0.8 m | L1 extension | Magnification (absolute) |
@@ -370,7 +365,7 @@ exact meridional ray trace.
 |---|---|---|---|
 | EFL, wide / middle / tele | 28.8 / 50.0 / 82.5 mm | 28.800 / 50.006 / 82.505 mm | — |
 | f1 / f2 / f3 / f4 | −41.667 / 30.853 / −39.370 / 56.840 mm | −41.666 / 30.853 / −39.370 / 56.840 mm | — |
-| F-number | 3.6 / 4.0 / 4.63 | 3.64 / 3.97 / 4.63 | iris calibrated to the printed values |
+| F-number | 3.6 / 4.0 / 4.63 | 3.6 / 4.0 / 4.63 | input values by station |
 | Half-angle ω | 36.9° / 23.4° / 14.7° | 36.91° / 23.39° / 14.69° | paraxial, atan(Y′/f) |
 | Full angle, exact chief ray | 76° (wide-end target, p. 45) | 75.95° / 46.61° / 28.54° | depends on the modeled stop |
 | Distortion at Y′ = 21.63 mm | ≈ −4.2 / +0.3 / +2.8 % (Fig. 3) | −3.78 / +0.40 / +3.08 % | figure read by hand |
@@ -423,3 +418,5 @@ patent does not state that reason.
    Sumita (ver. 14.01.03), HIKARI (general catalog) and CDGM (2024-09).
 10. Newport Glass Works. Optical glass cross-reference, nd = 1.800 to 1.899. Code 807316, Schott LaSF8.
     http://www.newportglass.com/OPTGLA8.htm
+
+Minolta, [MD Zoom Lenses, Setting Aperture](https://www.massimoscottinelweb.com/Immagini%20ridotte%20per%20SITO%20web/Minolta%20pubblicit%C3%A0%20e%20cataloghi%20d%27epoca/Libretti%20di%20Istruzione/Minolta%20MD%20Zoom%20Lenses%20Instruction%20Manual%20E-G-F-S%209222-9002-06%20N002-B1.pdf#page=7), document 9222-9002-06, and *Obiettivi intercambiabili Minolta*, 532822, January 1984, specification table.

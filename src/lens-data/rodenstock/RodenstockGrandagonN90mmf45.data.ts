@@ -165,6 +165,11 @@ const LENS_DATA = {
     { label: "11", R: -23.37, d: 3.85, sd: 20.2, medium: 8 },
     { label: "12", R: -116.31, sd: 25.2 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The large-format prescription ends at the image plane without a digital back or cover glass.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 1.135,
@@ -174,7 +179,7 @@ const LENS_DATA = {
 
   gaps: { "12": { label: "BF", values: [[63.3142, 72.482]] } },
 
-  aperture: { nominalFNumber: 4.5, fStops: [4.5, 5.6, 8, 11, 16, 22, 32, 45, 64], maxFNumber: 64 },
+  aperture: { nominalFNumber: 4.5, fStops: [4.5, 5.6, 8, 11, 16, 22, 32, 45], maxFNumber: 45 },
 
   projection: { kind: "rectilinear", fullFieldDeg: 105, maxTraceFieldDeg: 52.5 },
 

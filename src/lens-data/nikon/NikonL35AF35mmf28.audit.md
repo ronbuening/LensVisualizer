@@ -109,3 +109,9 @@ patent's general optical-path figure, but its vertex spacings reproduce the Embo
 ## 2026-11-10 — Metadata fill
 
 - `catalog.fNumber.design` = 2.8: `patents/US4457596.pdf` PDF p8, col. 4, line ~45, Embodiment 1 header "f = 100  F 2.8  2ω = 62.3°". Stop `nominalFNumber` 2.8 is not faster.
+
+## 2026-12-31 - Cross-section evidence
+
+US 4457596 Embodiment 1 Fig. 1 infinity. Nikon Tale 33 confirms the two closely spaced positive menisci, biconcave third element, broad rear cemented doublet and diaphragm behind the glass. The first two rim heights in the Nikon drawing have ratio about 1.12, matching 7.3/6.5. The drawing does not establish shutter dimensions or the inferred near extension.
+
+[imaging.nikon.com](<https://imaging.nikon.com/imaging/information/story/0033/>) · [imaging.nikon.com](<https://imaging.nikon.com/imaging/information/story/0033/img/img1.jpg>)

@@ -11,10 +11,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * lens 12 that FIG. 1 and the Cosina section both draw; gapSagFrac 0.92 is the smallest two-decimal cross-gap
  * limit that admits it (combined sag 6.06 of the 6.60 mm gap; the faces stay 0.54 mm apart).
  * Surfaces 11 and 12 carry the 5.1 mm rim FIG. 1 draws for lens 23, which stands taller than the 31+32 doublet.
- * Surface 17: FIG. 1 ends the concave of lens 41 at 4.8 mm and continues the face as a flat annulus to the 8.25 mm
- * rim, a flat-fronted block. The outline joins the two rims of an element with a straight edge, so the block
- * cannot be drawn; 5.2 mm is the largest value that keeps the front rim of lens 41 behind the rear rim of lens 32
- * (sag 1.693 mm against 1.704 mm), and at 7.5 mm the face wraps the doublet as a bowl.
+ * FIG. 1 (422.5 px over 46.56 mm) and Cosina's L39 section show flat lands at the rear of L11, L12 and
+ * L21 and the front of L41. Extend the drawing to each opposite rim without increasing the clear caps.
+ * The 5.2 mm cap on L41 is slightly taller than the 4.8 mm drawn curve and still clears L32.
  * NAMES: the patent gives reference numerals, not letters. FIG. 1 and paragraphs 0010-0012 call the four lens
  * groups 10, 20, 30, 40 (bracketed here as G1-G4 with the claimed power signs), the lenses 11-13, 21-23, 31-32 and
  * 41-42, the stop 50 and the aspherical surface 42b. Elements are named L11 ... L42 after those numerals and the
@@ -194,13 +193,13 @@ const LENS_DATA = {
 
   surfaces: [
     { label: "1", R: 23.496, d: 1.92, sd: 17, medium: 1 },
-    { label: "2", R: 12.576, d: 6.6000000000000005, sd: 11.3 },
+    { label: "2", R: 12.576, d: 6.6000000000000005, sd: 11.3, rimExtensionSd: 17 },
     { label: "3", R: 64.32000000000001, d: 1.7999999999999998, sd: 12.6, medium: 2 },
-    { label: "4", R: 10.716000000000001, d: 4.32, sd: 8.5 },
+    { label: "4", R: 10.716000000000001, d: 4.32, sd: 8.5, rimExtensionSd: 12.6 },
     { label: "5", R: 86.712, d: 3.3600000000000003, sd: 10, medium: 3 },
     { label: "6", R: -39.804, d: 2.16, sd: 10 },
     { label: "7", R: 12.611999999999998, d: 1.92, sd: 8, medium: 4 },
-    { label: "8", R: 8.376, d: 2.04, sd: 6.5 },
+    { label: "8", R: 8.376, d: 2.04, sd: 6.5, rimExtensionSd: 8 },
     { label: "9", R: 10.992, d: 5.5200000000000005, sd: 6.9, medium: 5 },
     { label: "10", R: -19.644, d: 0.6000000000000001, sd: 6.9 },
     { label: "11", R: 47.147999999999996, d: 3.0, sd: 5.1, medium: 6 },
@@ -209,7 +208,7 @@ const LENS_DATA = {
     { label: "14", R: -21.012, d: 2.2800000000000002, sd: 4.2, medium: 7 },
     { label: "15", R: -9.132, d: 0.96, sd: 4.2, medium: 8 },
     { label: "16", R: -83.69999999999999, d: 1.56, sd: 4.9 },
-    { label: "17", R: -8.832, d: 1.2000000000000002, sd: 5.2, medium: 9 },
+    { label: "17", R: -8.832, d: 1.2000000000000002, sd: 5.2, rimExtensionSd: 8.2, medium: 9 },
     { label: "18", R: 1759.704, d: 4.32, sd: 8.2, medium: 10 },
     {
       label: "19A",
@@ -227,6 +226,11 @@ const LENS_DATA = {
       },
     },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 1000000000000000.0,

@@ -158,6 +158,11 @@ const LENS_DATA = {
     { label: "10", R: -65.972, d: 1.75, sd: 7.0, medium: 6 }, // L5 front
     { label: "11", R: -29.635, d: 13.602, sd: 7.4 }, // L5 rear → image (BFD)
   ],
+  sensorStack: {
+    source: "none",
+    note: "This fixed lens forms its image on film. The prescription has no sensor stack.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   /* (moved from var) ── Variable air spacings ──
@@ -168,7 +173,7 @@ const LENS_DATA = {
   focus: { closeFocusM: 0.85, description: "Coupled rangefinder focus, 0.85 m to infinity. Patent is infinity-only." },
 
   /* ── Aperture configuration ── */
-  aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 2 },
 
   /* ── Group and doublet annotations ── */
   groups: [

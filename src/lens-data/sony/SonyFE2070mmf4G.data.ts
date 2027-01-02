@@ -284,6 +284,8 @@ const LENS_DATA = {
 
   /* ── Surface prescription ── */
   /* (moved from asph) ── Aspherical coefficients ── */
+  // WO 2023/153076 A1, Fig. 92, PDF p. 225.
+  // L21 has a flat shoulder behind its curved rear surface.
   surfaces: [
     // G1 — cemented doublet L11 + L12
     { label: "1", R: 64.762, d: 1.7, sd: 26.2, medium: 1 },
@@ -292,7 +294,7 @@ const LENS_DATA = {
 
     // G2 — L21
     { label: "4", R: 183.794, d: 1.3, sd: 16.44, medium: 3 },
-    { label: "5", R: 14.722, d: 8.42, sd: 11.78 },
+    { label: "5", R: 14.722, d: 8.42, sd: 11.78, rimExtensionSd: 16.44 },
 
     // G2 — L22 (AA, 2× asph)
     {
@@ -393,6 +395,10 @@ const LENS_DATA = {
       { focalLengthMm: 67.56, label: "Tele", published: true, publishedFocus: [1] },
     ],
     step: 0.004,
+  },
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The final air gap ends within 0.050 mm of paraxial focus across the modeled zoom stations.",
   },
 
   /* ── Focus configuration ── */

@@ -144,19 +144,25 @@ const LENS_DATA = {
     },
   ],
 
+  // Inferred rims from JP S53-133028 A, PDF p. 3, Fig. 1, rotated (1.778 px/mm at 870 px long side).
   surfaces: [
     { label: "1", R: 56.42, d: 7.79, sd: 26.0, medium: 1 },
     { label: "2", R: 1414.79, d: 0.12, sd: 25.0 },
-    { label: "3", R: 47.25, d: 15.29, sd: 25.0, medium: 2 },
-    { label: "4", R: 1386.14, d: 6.49, sd: 21.0, medium: 3 },
-    { label: "5", R: 87.29, d: 4.3, sd: 20.0 },
+    { label: "3", R: 47.25, d: 15.29, sd: 24, medium: 2 },
+    { label: "4", R: 1386.14, d: 6.49, sd: 24, medium: 3 },
+    { label: "5", R: 87.29, d: 4.3, sd: 20 },
     { label: "6", R: -456.03, d: 3.8, sd: 17.5, medium: 4 },
-    { label: "7", R: 27.38, d: 10.99, sd: 17.0 },
+    { label: "7", R: 27.38, d: 10.99, sd: 14 },
     { label: "STO", R: "flat", d: 10.99 },
     { label: "8", R: 288.03, d: 2.5, sd: 15.0, medium: 5 },
     { label: "9", R: 46.81, d: 5.1, sd: 15.0, medium: 6 },
     { label: "10", R: -99.01, sd: 15.5 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 1.0,

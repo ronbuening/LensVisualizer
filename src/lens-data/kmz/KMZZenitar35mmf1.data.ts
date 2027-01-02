@@ -326,6 +326,10 @@ const lens = {
       "sd": 11.35
     }
   ],
+  "sensorStack": {
+    "source": "air",
+    "note": "The printed air gap is 17.3 mm. The source lists no camera plate. Paraxial focus falls 0.11 mm behind that plane.",
+  },
 
   "focus": {
     "closeFocusM": 1000000000000000.0,
@@ -345,7 +349,8 @@ const lens = {
       11,
       16
     ],
-    "maxFNumber": 16
+    "maxFNumber": 16,
+    "blades": 10
   },
 
   "groups": [

@@ -338,6 +338,10 @@ const LENS_DATA = {
     { label: "28", R: 68.665, d: 5.55, sd: 13.2, medium: 18 },
     { label: "29", R: -68.665, d: 54.0, sd: 13.2 },
   ],
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source expresses back focus as an air-equivalent distance. The model has no separate sensor plate.",
+  },
 
   focus: {
     closeFocusM: 1.4,

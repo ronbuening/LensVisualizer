@@ -248,10 +248,10 @@ const LENS_DATA = {
     { label: "18", R: -51.857, d: 0.85, sd: 14.0 }, // L9 rear → air
     { label: "19", R: -57.965, d: 0.94, sd: 14.5, medium: 10 }, // L10 front
     { label: "20", R: 57.965, d: 6.96, sd: 14.5 }, // L10 rear → air
-    { label: "21", R: 52.408, d: 9.02, sd: 21.5, medium: 11 }, // L11 front (Gp)
-    { label: "22", R: -63.153, d: 13.69, sd: 21.5 }, // L11 rear → air
-    { label: "23", R: -34.104, d: 1.7, sd: 21.0, medium: 12 }, // L12 front (Gn)
-    { label: "24", R: -95.879, d: 17.6, sd: 21.0 }, // L12 rear → BFD
+    { label: "21", R: 52.408, d: 9.02, sd: 19.0, medium: 11 }, // L11 front (Gp)
+    { label: "22", R: -63.153, d: 13.69, sd: 19.0 }, // L11 rear → air
+    { label: "23", R: -34.104, d: 1.7, sd: 19.0, medium: 12 }, // L12 front (Gn)
+    { label: "24", R: -95.879, d: 17.6, sd: 19.0 }, // L12 rear → BFD
   ],
 
   /* ── Focus configuration ── */
@@ -289,7 +289,10 @@ const LENS_DATA = {
   /* ── Aperture configuration ── */
   aperture: { nominalFNumber: 2.06, fStops: [2.06, 2.8, 4, 5.6, 8, 11, 16, 22, 29], maxFNumber: 29, blades: 9 },
 
-  sensorStack: { source: "air", note: "The source table lists no cover glass or filter behind the last lens surface." },
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source expresses back focus as an air-equivalent distance. The model has no separate sensor plate.",
+  },
 
   /* ── Group and doublet annotations ── */
   groups: [

@@ -219,6 +219,7 @@ const LENS_DATA = {
     { label: "15", R: "flat", d: 2.0, sd: 12.5, medium: 8 },
     { label: "16", R: "flat", d: 62.36114658561912, sd: 12.5 }, // filter → image plane
   ],
+  sensorStack: { source: "none", note: "The folded prescription specifies no camera-side filter stack." },
 
   focus: {
     closeFocusM: 4.0,

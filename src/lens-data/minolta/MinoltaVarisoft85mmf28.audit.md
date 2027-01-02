@@ -103,3 +103,11 @@ All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugate
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-31 — Aperture and production evidence
+
+US 4124276 Embodiment 3 Table 6 Fig. 8, sharp infinity. Scotti's Varisoft drawing shows a long front gap, chamfered L2, thick positive behind the iris, then two bent shells. The cement line bows toward the object as in Fig. 8. The last shell stands farther back, consistent with a variable gap. No setting indicated to fix its actual offset. Factory 532822 p. 16 and Minolta's US lens system chart both specify f/16 minimum.
+
+Change the smallest selectable aperture from f/22 to f/16. Wide-open tracing and the stop radius are unchanged.
+
+[massimoscottinelweb.com](https://www.massimoscottinelweb.com/Immagini%20ridotte%20per%20SITO%20web/Minolta%20Obiettivi%20Produzione/85mm%20f.2.8%20Varisoft%20Rokkor%20-%201977-1981%20a%2072.jpg) · [Minolta lens catalog 532822, PDF p. 16](https://www.massimoscottinelweb.com/Immagini%20ridotte%20per%20SITO%20web/Minolta%20Cataloghi%20e%20Pieghevoli%20in%20pdf/Minolta%20Obiettivi%20-%20532822%20-%201.84.pdf#page=16) · [cameramanuals.org, PDF p. 14](https://www.cameramanuals.org/minolta_pdf/minolta_lenses-1980s.pdf#page=14) · [cameramanuals.org, PDF p. 45](https://cameramanuals.org/minolta_pdf/minolta_lens_system.pdf#page=45)

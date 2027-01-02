@@ -259,3 +259,11 @@ Follow-up validation: typecheck, formatting, lint and all 2,717 tests in 276 fil
 - The source tabulates all three infinity states. The focal lengths match (9.193 / 24.376 / 64.678 mm).
 - The zoom gaps after S5, S12A, S20A and S22A match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2027-01-01 — Production section and aperture review
+
+US 2014/0354857 A1 Example 7 Fig. 25 wide infinity. The original Sony DSC-RX10/B specification, p. 3, lists seven iris blades. The October 2013 launch coverage reproduces the same value. The source concerns the constant-aperture 24–200 equivalent lens. No transfer from the later 600 equivalent.
+
+Record 7 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[retailspecs.com, PDF p. 3](https://www.retailspecs.com/files/pdf/attachment/35129/Specification.pdf#page=3) · [photographic-central.blogspot.com](https://photographic-central.blogspot.com/2013/10/sony-cybershot-rx10-wolf-in-wolfs.html)

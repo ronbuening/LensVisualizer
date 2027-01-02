@@ -49,3 +49,9 @@ Surface/canonical/inferred-cut and image-circle checks pass. Aperture is iris-li
 - The previous label's row, J-SF2 (HIKARI), missed by Δnd −0.00062, Δνd −0.08. PgF changes from 0.5930 to 0.5887.
 - Axial colour at infinity: the g-line focus moves by +0.001 to +0.002 mm; C and F stay within 0.001 mm.
 - Figure 2A (PDF p. 3) draws one spherical-aberration curve and the sine condition, with no second wavelength, so the patent gives no colour check. The production supplier stays open.
+
+## 2026-12-31 - Cross-section evidence
+
+US 3737214 Ex I Fig. 1 infinity. Left 6/2.8 cut confirms nested shells with tall rear lands, steep front height reduction, paired smaller correctors and two tiny separated rear clusters. Exclude neighboring 6/5.6. Schematic does not arbitrate R18 independently.
+
+[cameramanuals.org p. 57](<https://cameramanuals.org/lenses/nikon_nikkor_manual_lenses.pdf#page=57>)

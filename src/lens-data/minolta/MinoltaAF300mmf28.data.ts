@@ -18,8 +18,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║                                                                    ║
  * ║  NOTE ON STOP / SEMI-DIAMETERS:                                    ║
  * ║    The patent does not publish clear apertures or a stop coordinate.║
- * ║    The stop is inserted in the 78.00 mm air gap after surface 6,   ║
- * ║    7.00 mm behind surface 6, preserving the patent axial spacing.  ║
+ * ║    The AF section places the iris assembly just ahead of S16.     ║
+ * ║    Model its plane 3 mm before S16 throughout focus (estimated).  ║
  * ║    Semi-diameters were estimated from paraxial marginal and chief  ║
  * ║    ray envelopes, then constrained by the 114 mm front-filter      ║
  * ║    diameter, minimum edge thickness, and signed cross-gap sag.     ║
@@ -187,9 +187,7 @@ const LENS_DATA = {
     { label: "3", R: 115.956, d: 14.5, sd: 53.75, medium: 2 },
     { label: "4", R: -701.292, d: 2.52, sd: 49.05 },
     { label: "5", R: -474.476, d: 3.7, sd: 46.25, medium: 3 },
-    // Patent d6 = 78.00 mm. Split here to insert an inferred aperture stop: 7.00 + 71.00 = 78.00.
-    { label: "6", R: 170.954, d: 7.0, sd: 46.75 },
-    { label: "STO", R: "flat", d: 71.0 },
+    { label: "6", R: 170.954, d: 78.0, sd: 46.75 },
     { label: "7", R: -131.706, d: 2.5, sd: 26.05, medium: 4 },
     { label: "8", R: -216.4, d: 1.35, sd: 25.8 },
     { label: "9", R: 111.332, d: 4.0, sd: 25.55, medium: 5 },
@@ -199,10 +197,16 @@ const LENS_DATA = {
     { label: "13", R: 366.046, d: 3.15, sd: 22.1 },
     { label: "14", R: -228.633, d: 1.7, sd: 21.1, medium: 8 },
     { label: "15", R: 66.759, sd: 20.85 },
+    // D15 to S16 totals 22.00 → 10.24 mm including the fixed 3 mm after the iris.
+    { label: "STO", R: "flat", d: 3.0 },
     { label: "16", R: 1084.8, d: 7.0, sd: 19.95, medium: 9 },
     { label: "17", R: -42.017, d: 1.6, sd: 19.7, medium: 10 },
     { label: "18", R: -79.965, d: 103.708841, sd: 19.7 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 103.709 mm air gap after surface 18 ends within 0.001 mm of paraxial focus.",
+  },
 
   focus: {
     closeFocusM: 3.0,
@@ -222,7 +226,7 @@ const LENS_DATA = {
     ],
   },
 
-  gaps: { "10": { label: "D10", values: [[3.0, 14.76]] }, "15": { label: "D15", values: [[22.0, 10.24]] } },
+  gaps: { "10": { label: "D10", values: [[3.0, 14.76]] }, "15": { label: "D15", values: [[19.0, 7.24]] } },
 
   aperture: { nominalFNumber: 2.9, fStops: [2.9, 4, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32, blades: 9 },
 

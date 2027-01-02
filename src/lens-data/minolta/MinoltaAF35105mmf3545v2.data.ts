@@ -247,11 +247,16 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 35.998, nominalFNumber: 3.5, published: true, label: "35 mm" },
+      // Claim 29 gives the three design apertures for Example 3 (PDF p. 59).
+      { focalLengthMm: 35.998, nominalFNumber: 3.6, published: true, label: "35 mm" },
       { focalLengthMm: 59.997, nominalFNumber: 4.2, published: true },
-      { focalLengthMm: 101.996, nominalFNumber: 4.5, published: true, label: "105 mm" },
+      { focalLengthMm: 101.996, nominalFNumber: 4.65, published: true, label: "105 mm" },
     ],
     step: 0.004,
+  },
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The final air gap ends within 0.001 mm of paraxial focus across the modeled zoom stations.",
   },
 
   focus: {

@@ -232,6 +232,11 @@ const LENS_DATA = {
       "toSurface": "11"
     }
   ],
+  "sensorStack": {
+    "source": "none",
+    "note": "The source describes a film system with no sensor glass at the image plane.",
+    "comparisonAir": true,
+  },
   "focus": {
     "closeFocusM": 12,
     "description": "The model stays at infinity focus because the patent prints no close-focus spacings and names no focusing group; the production lens focuses to 12 m."
@@ -248,7 +253,8 @@ const LENS_DATA = {
       32,
       45
     ],
-    "maxFNumber": 45
+    "maxFNumber": 45,
+    "blades": 12
   },
   "layout": {
     "yScFill": 0.34

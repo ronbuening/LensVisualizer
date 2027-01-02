@@ -29,3 +29,11 @@ Patent: US 7,307,794 B2, Numerical Embodiment 1
 - The zoom gaps after S13, S16 and S21 match the print at every station.
 - The gap after S8 is the printed spacing less a constant 0.300 mm.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+US 7307794 Example 1 Fig. 1 wide infinity. Ricoh confirms original smc DA 12/9, six blades and f/22–38 minimum. The Japanese 35 mm catalog on pp. 11–12 shows the subsequent 11/8 II. Do not transfer the front recess or small pre-iris pair.
+
+Change the smallest selectable aperture from f/22 to f/22–38. Intermediate limits follow the standard zoom interpolation between the published endpoints. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[ricoh-imaging.co.jp](https://www.ricoh-imaging.co.jp/english/products/lens/k/standard/smcpentax-da18-55al/) · [Pentax 35 mm catalog, PDF p. 7](https://www.ricoh-imaging.co.jp/japan/products/catalog/pdf/35_lenses.pdf#page=7)

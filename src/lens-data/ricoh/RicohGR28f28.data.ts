@@ -185,11 +185,17 @@ const LENS_DATA = {
       R: -9.27,
       d: 1.2,
       sd: 6.9,
+      rimExtensionSd: 8,
       medium: 7,
       asphere: { K: 0.5327, A4: -8.3178e-5, A6: 2.884e-6, A8: -1.0011e-7, A10: 1.0731e-9 },
     }, // L7 front (asph)
     { label: "12", R: -16.394, sd: 8.0 }, // L7 rear → BFD
   ],
+  sensorStack: {
+    source: "none",
+    note: "This fixed lens forms its image on film. The prescription has no sensor stack.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: {

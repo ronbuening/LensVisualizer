@@ -6,13 +6,11 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 // Paraxial verification confirms that the negative sign is required: +219.5 gives a wide EFL of ~57.55 mm;
 // -219.5 gives 25.499 mm, matching the patent's 25.50 mm value.
 //
-// Patent d8 is the variable separation from r8 to r9. The data model inserts STO in this gap, just ahead of
-// the converging group, so surface 8 stores d8 - 0.1 mm and STO.d stores the remaining 0.1 mm. Nikon's
-// design note describes a zoom-cammed aperture that moves with the second group and changes diameter to
-// preserve f/4. The stop radius is derived from the design f-number, the production constant f/4, at each
-// zoom station (8.356 / 9.616 / 11.479 mm). At the tele station r8's rim sags past the stop plane; the trace steps
-// back to the stop there, and the beam traces about f/4.08, limited by the rim of surface 17.
-//
+// US 4,189,212 Example 8, Fig. 8 and table. Keep d8 intact. Nikon's production section
+// (NIKKOR – The Thousand and One Nights No. 46, Fig. 1) places the iris between r15 and r16.
+// Split the 3.8 mm gap approximately 1.4 / 2.4 mm. The iris moves with the converging group,
+// with its opening derived from f/4 at each zoom position. The patent gives no blade plane.
+
 // Semi-diameters: the patent does not publish per-surface clear apertures. Values are visualization estimates
 // from marginal/chief ray envelopes, reduced where needed for positive edge thickness, sane adjacent-surface
 // proportions, and renderer-safe cross-gap sag clearance.
@@ -183,14 +181,14 @@ const LENS_DATA = {
     { label: "6", R: 38.907, d: 18.9, sd: 21.5, rimCutDepthMm: 4.8 },
     { label: "7", R: 57.924, d: 3.6, sd: 19.0, medium: 4 },
     { label: "8", R: 106.702, sd: 18.2 },
-    { label: "STO", R: "flat", d: 0.1 },
     { label: "9", R: 56.8, d: 2.9, sd: 11.8, medium: 5 },
     { label: "10", R: -86.7, d: 1.2, sd: 12.4, medium: 6 },
     { label: "11", R: -219.5, d: 0.1, sd: 12.4 },
     { label: "12", R: 31.648, d: 4.0, sd: 12.4, medium: 7 },
     { label: "13", R: 201.0, d: 0.1, sd: 12.6 },
     { label: "14", R: 21.636, d: 6.8, sd: 12.6, medium: 8 },
-    { label: "15", R: 72.7, d: 3.8, sd: 11.8 },
+    { label: "15", R: 72.7, d: 1.4, sd: 11.8 },
+    { label: "STO", R: "flat", d: 2.4 },
     { label: "16", R: -2100.0, d: 2.4, sd: 9.5, medium: 9 },
     { label: "17", R: 16.739, d: 1.9, sd: 7.6 },
     { label: "18", R: 185.0, d: 3.8, sd: 11.8, medium: 10 },
@@ -198,6 +196,10 @@ const LENS_DATA = {
     { label: "20", R: 174.5, d: 2.3, sd: 13.0, medium: 11 },
     { label: "21", R: -58.829, sd: 13.0 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The final air gap ends within 0.007 mm of paraxial focus across the modeled zoom stations.",
+  },
 
   zoom: { stations: [{ focalLengthMm: 25.5, published: true }, { focalLengthMm: 35.15, published: true }, { focalLengthMm: 48.805, published: true }], step: 0.004 },
 
@@ -211,9 +213,9 @@ const LENS_DATA = {
     "8": {
       label: "ZG",
       values: [
-        [35.312, 35.312],
-        [15.242, 15.242],
-        [0.403, 0.403],
+        [35.412, 35.412],
+        [15.342, 15.342],
+        [0.503, 0.503],
       ],
     },
     "21": {

@@ -120,21 +120,29 @@ const LENS_DATA = {
     },
   ],
 
+  // Zeiss Jena Optik-Daten, 23 September 1975, M 1:1. Keep freier Ø / 2 for tracing.
+  // Linsen Ø sets the blank rims (11.2 mm as amended on part 001.00). S6 meets
+  // the 45° bevel at Ø14. The drawing approximates facets at cemented edges.
   surfaces: [
     { label: "STO", R: "flat", d: 0.0 },
-    { label: "1", R: 12.408, d: 1.4, sd: 5.3, medium: 1 },
-    { label: "2", R: 10.047, d: 1.32, sd: 5.05 },
-    { label: "3", R: 14.412, d: 3.5, sd: 5.1, medium: 2 },
+    { label: "1", R: 12.408, d: 1.4, sd: 5.3, rimExtensionSd: 5.6, medium: 1 },
+    { label: "2", R: 10.047, d: 1.32, sd: 5.05, rimExtensionSd: 5.6 },
+    { label: "3", R: 14.412, d: 3.5, sd: 5.1, rimExtensionSd: 5.5, medium: 2 },
     { label: "4", R: -14.412, d: 0.8, sd: 4.9, medium: 3 },
-    { label: "5", R: 14.412, d: 4.2, sd: 5.2 },
-    { label: "6", R: -8.631, d: 0.8, sd: 5.7, medium: 4 },
+    { label: "5", R: 14.412, d: 4.2, sd: 5.2, rimExtensionSd: 5.5 },
+    { label: "6", R: -8.631, d: 0.8, sd: 5.7, rimExtensionSd: 7, medium: 4 },
     { label: "7", R: 70.74, d: 5.4, sd: 7.75, medium: 5 },
-    { label: "8", R: -12.008, d: 0.1, sd: 8.65 },
-    { label: "9", R: -83.088, d: 3.5, sd: 10.3, medium: 6 },
-    { label: "10", R: -24.235, d: 0.1, sd: 10.85 },
-    { label: "11", R: 101.33, d: 3.2, sd: 11.7, medium: 7 },
-    { label: "12", R: -101.33, d: 26.831280852256565, sd: 11.9 },
+    { label: "8", R: -12.008, d: 0.1, sd: 8.65, rimExtensionSd: 9 },
+    { label: "9", R: -83.088, d: 3.5, sd: 10.3, rimExtensionSd: 11.5, medium: 6 },
+    { label: "10", R: -24.235, d: 0.1, sd: 10.85, rimExtensionSd: 11.5 },
+    { label: "11", R: 101.33, d: 3.2, sd: 11.7, rimExtensionSd: 12.5, medium: 7 },
+    { label: "12", R: -101.33, d: 26.831280852256565, sd: 11.9, rimExtensionSd: 12.5 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This historical prescription specifies no digital camera or sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 1000000000000000.0,

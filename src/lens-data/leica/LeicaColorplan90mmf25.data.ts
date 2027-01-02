@@ -139,6 +139,11 @@ const LENS_DATA = {
     { label: "8", R: 204.03, d: 6.291, sd: 15.2, medium: 5 },
     { label: "9", R: -47.16, sd: 15.6 }, // computed paraxial BFD (a9 x 90 = 52.11)
   ],
+  sensorStack: {
+    source: "none",
+    comparisonAir: true,
+    note: "This projection lens has no sensor glass. The model gives 52.005 mm of air after surface 9 at infinity focus.",
+  },
 
   focus: {
     closeFocusM: 1.0,

@@ -46,6 +46,7 @@ const LENS_DATA = {
     elementCount: 14,
     groupCount: 10,
     focalLengthMm: { marketing: [12, 60], design: [12.325535, 58.80729] },
+    fNumber: { marketing: 2.8, design: 2.88 },
   },
 
   source: {
@@ -366,9 +367,9 @@ const LENS_DATA = {
   zoom: {
     // (moved from publishedStations) The close-focus row is source-tabulated.
     stations: [
-      { focalLengthMm: 12.325535, nominalFNumber: 2.8, label: "12mm", published: true, publishedFocus: [1] },
+      { focalLengthMm: 12.325535, nominalFNumber: 2.88, label: "12mm", published: true, publishedFocus: [1] },
       { focalLengthMm: 26.620635, nominalFNumber: 3.5, published: true, publishedFocus: [1] },
-      { focalLengthMm: 58.80729, nominalFNumber: 4.0, label: "60mm", published: true, publishedFocus: [1] },
+      { focalLengthMm: 58.80729, nominalFNumber: 4.08, label: "60mm", published: true, publishedFocus: [1] },
     ],
     step: 0.004,
   },

@@ -40,3 +40,9 @@ Patent: US 4,560,253, Example 2 / Table 2
 - The zoom gap after S4A matches the print at every station.
 - The gap after S12 is the file's calculated image distance, not a transcribed row.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Production geometry follow-up
+
+US 4,560,253 Embodiment 2, Fig. 3 at the short-gap telephoto end. The AF 35–70/4 mechanical section puts the two large front shells near two smaller positives ahead of the stop, followed by the deep negative and final positive. The first element has a shoulder outside the concave cut. The cutaway cannot measure the resin layer on I-2 or the exact clear edge.
+
+[Production reference](https://minolta.eazypix.de/AF/35-70_4_cross.jpg)

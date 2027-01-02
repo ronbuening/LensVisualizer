@@ -54,3 +54,11 @@ A second, closer inspection supersedes the initial decision to retain the final 
   −0.00003 / +0.17.
 - The colour hardly moves: paraxial C′ +0.058 → +0.060, F′ +0.011 → +0.008, g +0.094 → +0.087 mm from the e focus. The spherical-aberration curve in Fig. 2
   is drawn for one line, so there is no colour plot to compare.
+
+## 2027-01-01 — Production specifications and optical evidence
+
+GB 2066504 A Example 4 infinity. Burgard’s Version 1 specimen data match the 36 cm minimum, seven elements in six groups and f/1.4–16 with six blades. JAPB and Radojuva also find six on the 40 cm build. Avoid transferring the later focus limit and barrel.
+
+Record 6 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[nikolaus-burgard.de](https://www.nikolaus-burgard.de/objektivvorstellungen-lens-reviews/carl-zeiss-jena/carl-zeiss-jena-prakticar-50mm-f1-4-version-1/) · [japb.net](https://japb.net/gear/gear-review-index/ds_carlzeissjena-prakticar-50f14/) · [radojuva.com](https://radojuva.com/en/2018/06/mc-carl-zeiss-jena-prakticar-1-4-50mm/)

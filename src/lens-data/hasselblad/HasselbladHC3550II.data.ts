@@ -210,7 +210,8 @@ const LENS_DATA = {
   /* ── Surface prescription ── */
   surfaces: [
     { label: "1", R: 44.666, d: 9.2, sd: 27.2, medium: 1 },
-    { label: "2", R: 26.888, d: 6.47, sd: 20.5 },
+    // Fig. 1 shows a flat shoulder outside the clear opening on L1.
+    { label: "2", R: 26.888, d: 6.47, sd: 20.5, rimExtensionSd: 27.2 },
     { label: "3", R: 85.626, d: 6.5, sd: 19.0, medium: 2 },
     { label: "4", R: 26.887, d: 8.32, sd: 17.2 },
     { label: "5", R: 97.855, d: 9.89, sd: 16.2, medium: 3 },
@@ -229,6 +230,10 @@ const LENS_DATA = {
     { label: "18", R: -144.9, d: 4.35, sd: 20.6, medium: 11 },
     { label: "19", R: -46.43, sd: 21.0 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 61.835 mm air gap after surface 19 ends within 0.001 mm of paraxial focus.",
+  },
 
   focus: {
     closeFocusM: 0.6,

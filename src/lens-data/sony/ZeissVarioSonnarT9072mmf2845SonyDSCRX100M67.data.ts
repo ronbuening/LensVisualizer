@@ -557,7 +557,7 @@ const LENS_DATA = {
     },
   },
 
-  aperture: { fStops: [2.8, 3.5, 4, 4.5, 5.6, 8, 11, 16] },
+  aperture: { fStops: [2.8, 3.5, 4, 4.5, 5.6, 8, 11], maxFNumber: 11, blades: 7 },
 
   /* ── Optical filter FL (patent Table 7 surfaces S29–S32, scaled x9): traced, not drawn ── */
   rearPlates: [

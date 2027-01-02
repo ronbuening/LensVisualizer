@@ -265,6 +265,11 @@ const LENS_DATA = {
     ],
     apertureModel: "fixed-iris",
   },
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 1.5,
@@ -306,7 +311,7 @@ const LENS_DATA = {
     },
   },
 
-  aperture: { nominalFNumber: 3.6, fStops: [3.6, 4, 5.6, 8, 11, 16] },
+  aperture: { blades: 6, nominalFNumber: 3.6, fStops: [3.6, 4, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32 },
 
   groups: [
     { text: "V1", fromSurface: "1", toSurface: "5" },

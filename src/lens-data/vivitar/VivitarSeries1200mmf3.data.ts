@@ -185,6 +185,10 @@ const LENS_DATA = {
     { label: "13", R: 47.56, d: 75.5, sd: 13.5 },
     // ↑ d = computed BFL at infinity (75.50 mm)
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 75.500 mm air gap after surface 13 ends within 0.005 mm of paraxial focus.",
+  },
 
   focus: {
     closeFocusM: 1.2,
@@ -199,6 +203,7 @@ const LENS_DATA = {
   gaps: { "11": { label: "D11", values: [[3.2, 15.0, 33.8]] } },
 
   aperture: {
+    blades: 8,
     nominalFNumber: 3.0,
     fStops: [3, 4, 5.6, 8, 11, 16, 22],
     maxFNumber: 22,

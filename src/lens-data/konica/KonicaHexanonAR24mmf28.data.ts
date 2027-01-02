@@ -180,6 +180,11 @@ const LENS_DATA = {
     { label: "15", R: 90.3096, d: 2.0832, sd: 7.8, medium: 8 },
     { label: "16", R: -90.3096, d: 35.91969113246681, sd: 8.0 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 0.25,
@@ -188,7 +193,7 @@ const LENS_DATA = {
       "The production minimum focus distance is 0.25 m from the film plane; focus travel is not modeled.",
   },
 
-  aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16] },
+  aperture: { blades: 6, nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
   groups: [],
   doublets: [],

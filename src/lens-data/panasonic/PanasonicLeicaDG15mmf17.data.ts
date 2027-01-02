@@ -175,10 +175,11 @@ const LENS_DATA = {
 
   /* ── Surface prescription ── */
   /* (moved from asph) ── Aspherical coefficients ── */
+  // Fig. 3 (3600 px page), L1 cap/blank ~167/207 px and L6 ~112/140 px. Keep the optical caps.
   surfaces: [
     // ── G1: Front unit (positive) — L1 through L5 ──
     { label: "1", R: -261.1028, d: 1.3211, sd: 9.8, medium: 1 }, // L1 front
-    { label: "2", R: 11.7492, d: 5.5498, sd: 8.3 }, // L1 rear → air
+    { label: "2", R: 11.7492, d: 5.5498, sd: 8.3, rimExtensionSd: 9.8 }, // L1 rear → air
     {
       label: "3A",
       R: -26.3597,
@@ -212,7 +213,7 @@ const LENS_DATA = {
     { label: "STO", R: "flat" }, // 7-blade circular aperture
 
     // ── G2: Focusing unit (positive) — L6+L7+L8 ──
-    { label: "11", R: -9.8596, d: 1.0224, sd: 7.1, medium: 6 }, // L6 front (cemented D2)
+    { label: "11", R: -9.8596, d: 1.0224, sd: 7.1, rimExtensionSd: 7.5, medium: 6 }, // L6 front (cemented D2)
     { label: "12", R: 72.3794, d: 3.368, sd: 7.5, medium: 7 }, // L6→L7 junction — elemId: 7
     {
       label: "13A",
@@ -267,6 +268,10 @@ const LENS_DATA = {
       },
     }, // L9 rear → image (asph)
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 14.231 mm air gap after surface 17A ends within 0.001 mm of paraxial focus.",
+  },
 
   /* ── Focus configuration ── */
   focus: { closeFocusM: 0.2, description: "Inner focus — G2 (L6–L8) translates toward object. Stepping motor drive." },
@@ -279,7 +284,7 @@ const LENS_DATA = {
   gaps: { STO: { label: "D(STO)", values: [[5.8655, 4.7788]] }, "15": { label: "D15", values: [[2.1001, 3.1868]] } },
 
   /* ── Aperture configuration ── */
-  aperture: { nominalFNumber: 1.77, fStops: [1.77, 2, 2.8, 4, 5.6, 8, 11, 16] },
+  aperture: { nominalFNumber: 1.77, fStops: [1.77, 2, 2.8, 4, 5.6, 8, 11, 16], blades: 7 },
 
   /* ── Group and doublet annotations ── */
   groups: [

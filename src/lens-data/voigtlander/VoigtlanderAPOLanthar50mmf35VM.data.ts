@@ -171,23 +171,29 @@ const LENS_DATA = {
     },
   ],
 
+  // Native figure and Cosina VM catalog, pp. 12–13. JP 2025-108279 A, Fig. 1.
+  // S2, S7 and S14 have cut lands. S12 retains its drawn extension.
   surfaces: [
     { label: "1", R: 25.402, d: 1.1, sd: 10.63, medium: 1 },
-    { label: "2", R: 16.246, d: 2.67, sd: 9.34 },
+    { label: "2", R: 16.246, d: 2.67, sd: 10.63, rimCutDepthMm: 3.33 },
     { label: "3", R: 27.07, d: 2.81, sd: 9.41, medium: 2 },
-    { label: "4", R: 51.591, d: 0.46, sd: 8.22 },
+    { label: "4", R: 51.591, d: 0.46, sd: 9.41 },
     { label: "5", R: 16.622, d: 5.07, sd: 7.77, medium: 3 },
     { label: "6", R: -49.139, d: 1.13, sd: 7.76, medium: 4 },
-    { label: "7", R: 11.798, d: 4.41, sd: 5.84 },
+    { label: "7", R: 11.798, d: 4.41, sd: 7.76, rimCutDepthMm: 1.59 },
     { label: "STO", R: "flat", d: 3.49 },
-    { label: "9", R: -34.603, d: 1.5, sd: 6.13, medium: 5 },
+    { label: "9", R: -34.603, d: 1.5, sd: 6.99, medium: 5 },
     { label: "10", R: 48.429, d: 3.56, sd: 6.99, medium: 6 },
     { label: "11", R: -98.252, d: 2.3, sd: 6.99 },
-    { label: "12", R: 344.13, d: 5.03, sd: 8.33, medium: 7 },
+    { label: "12", R: 344.13, d: 5.03, sd: 8.33, rimExtensionSd: 9.58, medium: 7 },
     { label: "13", R: -21.462, d: 1.46, sd: 9.58 },
-    { label: "14", R: -21.458, d: 1.6, sd: 9.27, medium: 8 },
+    { label: "14", R: -21.458, d: 1.6, sd: 10.63, rimCutDepthMm: 2.43, medium: 8 },
     { label: "15", R: -29.225, d: 33.14, sd: 10.63 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 33.140 mm air gap after surface 15 ends within 0.003 mm of paraxial focus.",
+  },
 
   focus: {
     closeFocusM: 0.35,

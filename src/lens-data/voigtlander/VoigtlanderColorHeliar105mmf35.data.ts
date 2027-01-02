@@ -147,6 +147,11 @@ const LENS_DATA = {
     { label: "7", R: 33.80475, d: 7.63455, sd: 15.5, medium: 5 },
     { label: "8", R: -55.64055, d: 86.126294437413, sd: 15.5 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This fixed lens forms its image on film. The prescription has no sensor stack.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 1.0,
@@ -154,7 +159,7 @@ const LENS_DATA = {
       "Infinity focus only. The patent gives one prescription and no close-focus data. The Bessa II's 1.0 m focusing-scale endpoint is product information; focus travel is not modeled.",
   },
 
-  aperture: { nominalFNumber: 3.5, fStops: [3.5, 4, 5.6, 8, 11, 16] },
+  aperture: { nominalFNumber: 3.5, fStops: [3.5, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
   groups: [
     { text: "FRONT MEMBER", fromSurface: "1", toSurface: "3" },

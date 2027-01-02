@@ -143,3 +143,9 @@ Left open: whether the 190.0000 mm total length includes an element the tables o
 - The source tabulates all three infinity states. The focal lengths match (72.0974 / 122.948 / 193.9726 mm).
 - The zoom gaps after S5, S12, S17, S25 and S28A match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 - Cross-section evidence
+
+US 20150226945A1 Numerical Example 1 Fig. 1. The original SEL70200G section corresponds to wide infinity, G2 adjacent to G1 and large spaces on both sides of G3. Sony confirms the tall front doublet and positive L13, compact triplet, compact G41 cluster and separated L414, pinched G42 and positive stabilizer ahead of the terminal meniscus assembly. Relative rim heights agree. The schematic does not fix the exact clear edges.
+
+[sony.com.tw](<https://www.sony.com.tw/zh/electronics/camera-lenses/sel70200g>) · [virtualfoto.it](<https://www.virtualfoto.it/it/obiettivi-mirrorless/9783-sony-fe-70-200mm-f4-g-oss-sel70200g-4905524951363.html>)

@@ -31,9 +31,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  NOTE ON STOP AND FOCUS:                                           ║
  * ║    The patent gives no stop position: Fig. 1 draws no diaphragm,   ║
  * ║    and the text fixes f/2.8 only by entrance height (17.9 per 100  ║
- * ║    mm, col. 1 ll. 60-66). The iris 3.10 mm into air gap a₂, just   ║
- * ║    behind r₅'s clear cap (sag 3.05 mm at its 13.5 mm rim), is a    ║
- * ║    model choice. Its radius derives from f/2.8: about 13.05 mm.    ║
+ * ║    mm, col. 1 ll. 60-66). Leitz shows the iris in a₁, between      ║
+ * ║    the singlet and the first doublet. The 2.5 + 3.8 mm split is    ║
+ * ║    inferred from the 11 129 section (see audit). The derived       ║
+ * ║    f/2.8 iris radius is 14.282 mm.                                 ║
  * ║    The 1 m close-focus gap (84.40 mm) is a calculated paraxial      ║
  * ║    unit-focus extension (+10.07 mm) for 1 m object-to-image.       ║
  * ╚══════════════════════════════════════════════════════════════════════╝
@@ -138,16 +139,19 @@ const LENS_DATA = {
   /* (moved from asph) ── Aspherical coefficients ── */
   surfaces: [
     { label: "1", R: 39.645, d: 6.03, sd: 17.0, medium: 1 },
-    { label: "2", R: -241.146, d: 6.3, sd: 16.0 },
+    { label: "2", R: -241.146, d: 2.5, sd: 16.0 },
+    { label: "STO", R: "flat", d: 3.8 },
     { label: "3", R: -44.136, d: 4.86, sd: 15.0, medium: 2 },
     { label: "4", R: -24.039, d: 2.7, sd: 15.0, medium: 3 },
-    { label: "5", R: 31.383, d: 3.1, sd: 13.5 },
-    // STO is a model choice (Fig. 1 draws no diaphragm) — just behind r₅'s clear cap (sag 3.05 mm) in a₂ (4.32 mm)
-    { label: "STO", R: "flat", d: 1.22 },
+    { label: "5", R: 31.383, d: 4.32, sd: 13.5 },
     { label: "6", R: -1194.003, d: 2.7, sd: 13.5, medium: 4 },
     { label: "7", R: 26.244, d: 8.343, sd: 14.0, medium: 5 },
     { label: "8", R: -44.937, sd: 14.5 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 74.330 mm air gap after surface 8 ends within 0.004 mm of paraxial focus.",
+  },
 
   /* ── Focus configuration ── */
   focus: {

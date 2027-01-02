@@ -199,6 +199,10 @@ const LENS_DATA = {
     { label: "18", R: 95.94, d: 4.3, sd: 20.5, medium: 10 },
     { label: "19", R: -321.938, d: 76.9, sd: 20.5 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 76.900 mm air gap after surface 19 ends within 0.034 mm of paraxial focus.",
+  },
 
   focus: {
     closeFocusM: 0.55,
@@ -221,7 +225,7 @@ const LENS_DATA = {
 
   gaps: { "13": { label: "D13", values: [[6.53, 34.05, 61.58]] } },
 
-  aperture: { nominalFNumber: 4, fStops: [4, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32 },
+  aperture: { blades: 8, nominalFNumber: 4, fStops: [4, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32 },
 
   groups: [
     { text: "1a", fromSurface: "1", toSurface: "8" },

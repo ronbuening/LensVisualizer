@@ -99,6 +99,10 @@ const LENS_DATA = {
     { label: "2", R: 101.0646, d: 6.20004, sd: 14.5, medium: 2 },
     { label: "3", R: -30.57408, sd: 14.5 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 94.777 mm air gap after surface 3 ends within 0.001 mm of paraxial focus.",
+  },
 
   focus: {
     closeFocusM: 0.4,
@@ -107,7 +111,7 @@ const LENS_DATA = {
 
   gaps: { "3": { label: "BF", values: [[94.77708, 144.30234]] } },
 
-  aperture: { nominalFNumber: 4.95, fStops: [4.95, 5.6, 6, 8, 11, 16], maxFNumber: 16 },
+  aperture: { nominalFNumber: 4.95, fStops: [4.95], maxFNumber: 4.95 },
 
   groups: [{ text: "G1 reversed soft-focus doublet", fromSurface: "1", toSurface: "3" }],
   doublets: [{ text: "G1", fromSurface: "1", toSurface: "3" }],

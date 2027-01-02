@@ -149,6 +149,8 @@ const LENS_DATA = {
     },
   ],
 
+  // Cover section. The first rim spans about 198 px at 31 mm diameter.
+  // Extend S8 from 9 to 9.5 mm and S10 from 8.6 to 9 mm on either side of the iris.
   surfaces: [
     { label: "1", R: 33.0214, d: 4.4, sd: 15.5, medium: 1 },
     { label: "2", R: 637.5014, d: 0.1, sd: 15.2 },
@@ -157,9 +159,9 @@ const LENS_DATA = {
     { label: "5", R: 20.9, d: 3.1, sd: 12.6, medium: 3 },
     { label: "6", R: 30.0, d: 0.9, sd: 10.1 },
     { label: "7", R: 55.2655, d: 1.2, sd: 9.5, medium: 4 },
-    { label: "8", R: 10.8367, d: 5.2, sd: 9.0 },
+    { label: "8", R: 10.8367, d: 5.2, sd: 9.0, rimExtensionSd: 9.5 },
     { label: "STO", R: "flat", d: 4.7 },
-    { label: "10", R: -12.293, d: 1.2, sd: 8.6, medium: 5 },
+    { label: "10", R: -12.293, d: 1.2, sd: 8.6, rimExtensionSd: 9, medium: 5 },
     { label: "11", R: 85.0, d: 4.0, sd: 9.0, medium: 6 },
     { label: "12", R: -19.6365, d: 0.3, sd: 10.0 },
     { label: "13", R: -49.0, d: 2.1, sd: 10.4, medium: 7 },

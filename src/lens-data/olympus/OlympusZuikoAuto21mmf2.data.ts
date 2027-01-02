@@ -283,6 +283,11 @@ const LENS_DATA = {
     { label: "19", R: 96.5895, d: 2.9295, sd: 11.0, medium: 11 }, // L10 front
     { label: "20", R: -41.9706, sd: 11.0 }, // L10 rear → image (BFD; US print lacks the minus sign)
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* L2/L3, L3/L4a and L8/L9 meet at the rim in Fig. 7. */
   checks: { gapSagFrac: 0.995 },

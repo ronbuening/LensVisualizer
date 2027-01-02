@@ -197,6 +197,8 @@ const LENS_DATA = {
     },
   ],
 
+  // Fig. 13, wide end. L11 spans about 191 px at 19.8 mm diameter.
+  // Extend S2A from 8 to 9.9 mm.
   surfaces: [
     { label: "1", R: 21.1624, d: 1.3, sd: 9.9, medium: 1 },
     {
@@ -204,6 +206,7 @@ const LENS_DATA = {
       R: 9.1533,
       d: 5.6715,
       sd: 8.0,
+      rimExtensionSd: 9.9,
       asphere: { K: -0.3204, A4: -4.72344e-6, A6: 1.65253e-7, A8: -1.4879e-9, A10: -9.66922e-13 },
     },
     { label: "3", R: 183.3314, d: 1.0, sd: 8.2, medium: 2 },
@@ -254,13 +257,17 @@ const LENS_DATA = {
   ],
 
   zoom: {
-    // (moved from nominalFno) Endpoint values are the marketed maximum apertures; the middle value follows the patent design state.
     stations: [
-      { focalLengthMm: 10.3, nominalFNumber: 3.5, published: true, label: "10 mm" },
+      // Table 4, Example 4, infinity.
+      { focalLengthMm: 10.3, nominalFNumber: 3.63, published: true, label: "10 mm" },
       { focalLengthMm: 17.3, nominalFNumber: 4.35, published: true },
-      { focalLengthMm: 29.1, nominalFNumber: 5.6, published: true, label: "30 mm" },
+      { focalLengthMm: 29.1, nominalFNumber: 5.83, published: true, label: "30 mm" },
     ],
     step: 0.004,
+  },
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The final air gap ends within 0.001 mm of paraxial focus across the modeled zoom stations.",
   },
 
   focus: { closeFocusM: 0.2, description: "Inner focus by image-ward translation of the L21+L22 cemented doublet." },

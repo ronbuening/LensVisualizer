@@ -149,6 +149,11 @@ const LENS_DATA = {
     { label: "9", R: 138.3, d: 4.38, sd: 6.8, medium: 5 },
     { label: "10", R: -15, d: 37.702841, sd: 6.8 }, // printed s′o 122.5 (36.75 at scale); re-solved for paraxial focus
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 0.33,
@@ -156,7 +161,7 @@ const LENS_DATA = {
       "Focus travel is not modeled. The patent supplies one nominal/infinity prescription only; 0.33 m is manufacturer metadata for the historical preselection-aperture variant and does not drive internal motion.",
   },
 
-  aperture: { nominalFNumber: 3.5, fStops: [3.5, 4, 5.6, 8, 11, 16] },
+  aperture: { nominalFNumber: 3.5, fStops: [3.5, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 10 },
 
   groups: [],
   doublets: [],

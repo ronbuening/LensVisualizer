@@ -150,6 +150,7 @@ const LENS_DATA = {
     },
   ],
 
+  // Fig. 10, Example 4. S11–12 span about 81 px / 4.34 mm. S2A and S12 carry flat lands.
   surfaces: [
     {
       label: "1A",
@@ -171,7 +172,7 @@ const LENS_DATA = {
       label: "2A",
       R: 29.818,
       d: 0.2,
-      sd: 4.885,
+      sd: 4.885, rimExtensionSd: 5.375,
       asphere: {
         K: 0,
         A4: 1.053575703948e-3,
@@ -193,7 +194,7 @@ const LENS_DATA = {
     { label: "9", R: 21.2106, d: 2.19, sd: 4.26, medium: 5 },
     { label: "10", R: -47.7372, d: 0.58, sd: 4.46, medium: 6 },
     { label: "11", R: 14.8411, d: 4.34, sd: 4.66 },
-    { label: "12", R: -6.7821, d: 0.5, sd: 5.52, medium: 7 },
+    { label: "12", R: -6.7821, d: 0.5, sd: 5.52, rimExtensionSd: 6.89, medium: 7 },
     { label: "13", R: -31.8496, d: 0.15, sd: 6.89 },
     {
       label: "14A",
@@ -226,6 +227,10 @@ const LENS_DATA = {
       },
     },
   ],
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source expresses back focus as an air-equivalent distance. The model has no separate sensor plate.",
+  },
 
   focus: {
     closeFocusM: 0.2,

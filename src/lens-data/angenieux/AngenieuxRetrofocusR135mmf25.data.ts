@@ -165,6 +165,11 @@ const LENS_DATA = {
     // Active image gap uses the independently traced BFL; patent-scaled BFL is 36.743mm.
     { label: "11", R: -19.32, d: 37.15297793331098, sd: 8.75 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This historical prescription specifies no digital camera or sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 0.914,
@@ -172,7 +177,7 @@ const LENS_DATA = {
       "Infinity focus only. GB 673,358 A gives one fixed infinity prescription and no moving-group or object-distance table, so focus travel is not modeled. The 0.914 m close-focus figure is representative product information for an Exakta production lens only.",
   },
 
-  aperture: { nominalFNumber: 2.5, fStops: [2.5, 2.8, 3.5, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { blades: 12, nominalFNumber: 2.5, fStops: [2.5, 2.8, 3.5, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
   projection: { kind: "rectilinear", fullFieldDeg: 65, maxTraceFieldDeg: 32.5 },
 

@@ -26,12 +26,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Physical element count is 13. The elements array contains 14 modeled media because the thin resin aspherical layer on
  * L41 is represented separately from its glass substrate, as required for a hybrid/composite element.
  *
- * Semi-diameters are Stage-2 modeled clear apertures. The patent publishes none. They were derived by exact meridional
- * tracing over all four zoom states at infinity and the constrained 0.28 m close-focus states, then checked for edge
- * thickness, actual rim slope, conic domain, shared-band cross-gap intrusion, and full-field containment. Surface 1 was
- * reduced after a direct Figure 29 silhouette comparison showed that L11 should be close in height to L12-L14 rather
- * than substantially flared. Surface 2/3 and the G3 cemented pair remain the binding clear-aperture locations; no layout
- * setting is used to conceal invalid geometry.
+ * The Pentax section and patent Figs. 29 and 31 guide the inferred blank radii. The first meniscus has a flat
+ * land at S2. Its inferred cut clears the full beam across zoom and focus. See the audit for measurements.
  *
  * Glass names are vendor-neutral classes because the patent names no glass supplier. nC/nF/ng/dPgF values on matched
  * elements come from current representative OHARA or HIKARI catalog entries that reproduce the patent nd/vd coordinate;
@@ -312,44 +308,44 @@ const LENS_DATA = {
   ],
 
   surfaces: [
-    { label: "1", R: 61.5, d: 1.6, sd: 17, medium: 1 },
-    { label: "2", R: 18.346, d: 8.79, sd: 16.1 },
-    { label: "3", R: 89.373, d: 1.5, sd: 15.97, medium: 2 },
-    { label: "4", R: 29.259, d: 4.67, sd: 16.5 },
-    { label: "5", R: 58.477, d: 2.2, sd: 17, medium: 3 },
+    { label: "1", R: 61.5, d: 1.6, sd: 19.8, medium: 1 },
+    { label: "2", R: 18.346, d: 8.79, sd: 19.8, rimCutDepthMm: 8.69 },
+    { label: "3", R: 89.373, d: 1.5, sd: 15.2, medium: 2 },
+    { label: "4", R: 29.259, d: 4.67, sd: 15.2 },
+    { label: "5", R: 58.477, d: 2.2, sd: 14.6, medium: 3 },
     {
       label: "6A",
       R: 44.918,
       d: 4.98,
-      sd: 17,
+      sd: 14.6,
       asphere: { K: -1, A4: -1.771e-5, A6: -4.591e-9, A8: -5.69e-11, A10: 0 },
     },
-    { label: "7", R: 1012.5, d: 2.6, sd: 17, medium: 4 },
-    { label: "8", R: -108.664, sd: 17 },
+    { label: "7", R: 1012.5, d: 2.6, sd: 14.3, medium: 4 },
+    { label: "8", R: -108.664, sd: 14.3 },
     { label: "STO", R: "flat", d: 1.6 },
-    { label: "9", R: 104.8, d: 2.1, sd: 12, medium: 5 },
-    { label: "10", R: -508.34, d: 0.2, sd: 12.3 },
-    { label: "11", R: 63.95, d: 3.7, sd: 12.5, medium: 6 },
-    { label: "12", R: -63.95, d: 0.52, sd: 12.7 },
-    { label: "13", R: 40.113, d: 5.94, sd: 13, medium: 7 },
-    { label: "14", R: -28.179, d: 1.3, sd: 13, medium: 8 },
-    { label: "15", R: -108.316, sd: 13 },
-    { label: "16", R: -58.917, d: 3.23, sd: 11.2, medium: 9 },
-    { label: "17", R: -16.614, d: 1.2, sd: 11.12, medium: 10 },
-    { label: "18", R: 75.438, sd: 12 },
+    { label: "9", R: 104.8, d: 2.1, sd: 11, medium: 5 },
+    { label: "10", R: -508.34, d: 0.2, sd: 11 },
+    { label: "11", R: 63.95, d: 3.7, sd: 11, medium: 6 },
+    { label: "12", R: -63.95, d: 0.52, sd: 11 },
+    { label: "13", R: 40.113, d: 5.94, sd: 11, medium: 7 },
+    { label: "14", R: -28.179, d: 1.3, sd: 11, medium: 8 },
+    { label: "15", R: -108.316, sd: 11 },
+    { label: "16", R: -58.917, d: 3.23, sd: 7.85, medium: 9 },
+    { label: "17", R: -16.614, d: 1.2, sd: 7.85, medium: 10 },
+    { label: "18", R: 75.438, sd: 7.85 },
     {
       label: "19A",
       R: 278.456,
       d: 0.1,
-      sd: 12.7,
+      sd: 9.9,
       medium: 11,
       asphere: { K: -1, A4: -1.193e-5, A6: 2.91e-9, A8: 0, A10: 0 },
     },
-    { label: "20", R: 280, d: 4.76, sd: 12.7, medium: 12 },
-    { label: "21", R: -30.938, d: 0.1, sd: 13 },
-    { label: "22", R: 575.504, d: 1.3, sd: 12.9, medium: 13 },
-    { label: "23", R: 20.24, d: 5.71, sd: 12.4, medium: 14 },
-    { label: "24", R: -58.125, sd: 12.4 },
+    { label: "20", R: 280, d: 4.76, sd: 9.9, medium: 12 },
+    { label: "21", R: -30.938, d: 0.1, sd: 9.9 },
+    { label: "22", R: 575.504, d: 1.3, sd: 10, medium: 13 },
+    { label: "23", R: 20.24, d: 5.71, sd: 10, medium: 14 },
+    { label: "24", R: -58.125, sd: 10 },
   ],
 
   zoom: {
@@ -360,6 +356,10 @@ const LENS_DATA = {
       { focalLengthMm: 31.9, published: true },
       { focalLengthMm: 43.7, label: "Tele", published: true },
     ],
+  },
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The final air gap ends within 0.019 mm of paraxial focus across the modeled zoom stations.",
   },
 
   focus: {

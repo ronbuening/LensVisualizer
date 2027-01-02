@@ -153,10 +153,10 @@ The prescription was re-entered from Table 4 and checked with an independent y-u
 | Computed BFD from L6 rear (mm) | 42.8187 | 58.9639 | 79.9811 |
 | Patent d13 + d14 (mm) | 42.8194 | 58.9667 | 79.9884 |
 | Patent S-to-image d14 (mm) | 42.8194 | 50.9667 | 63.9884 |
-| Current model stated / traced F-number | 3.300 | 4.500 | 5.600 |
+| Current model stated / traced F-number | 3.400 | 4.500 | 5.800 |
 | Total front-surface-to-image track (mm) | 116.2450 | 106.5778 | 115.1269 |
 
-The EFL agreement is within 0.01% at all three zoom positions. The optical BFD values agree with d13 + d14 to within the rounding expected from the patent table. The current zoom-dependent stop is derived from the model's existing f/3.3, f/4.5, and f/5.6 controls; these remain distinct from the patent's design f/3.4–5.8. The aperture review below gives the current computed stop radii and traced clearances.
+The EFL agreement is within 0.01% at all three zoom positions. The optical BFD values agree with d13 + d14 to within the rounding expected from the patent table. Table 4 specifies f/3.4 and f/5.8 at the endpoints. The intermediate f/4.5 is an estimate.
 
 The Petzval sum was computed surface-by-surface as Σ φ/(n n′), not by thin-lens element approximation. The result is +0.002542 mm^-1, corresponding to a Petzval radius of approximately +393 mm. This weak positive value is consistent with a compact standard zoom that relies on the L5 negative element for field flattening but does not include a dedicated field flattener.
 
@@ -180,6 +180,6 @@ Nikon's later design article identifies the AF Zoom-Nikkor 28-80mm f/3.3-5.6G as
 
 ## Current Aperture and Outline Review
 
-The current model derives the zoom-dependent stop from the existing f/3.3, f/4.5, and f/5.6 controls, giving stop radii 8.608328, 8.216850, and 8.594584 mm. These are model apertures, distinct from Table 4's source design f/3.4–5.8. Fresh Figure 4A–C inspection (PDF page 5) and axial-beam checks support raising surfaces 8/9 together from 7.9/7.4 to 8.3/8.3 mm, surface 10 from 7.7 to 7.9 mm, and surface 11 from 6.45 to 6.9 mm. The stated axial apertures now pass exactly at all three zoom stations. Making L5 fully square at 7.9 mm would exceed the allowed intrusion in the printed 1.35 mm gap: 1.390 mm against the unchanged 1.215 mm bound. Its smaller rear cap therefore remains qualified.
+The model derives the iris radius separately at each station. Figure 4A–C inspection (PDF page 5) and axial-beam checks support raising surfaces 8/9 together from 7.9/7.4 to 8.3/8.3 mm, surface 10 from 7.7 to 7.9 mm, and surface 11 from 6.45 to 6.9 mm. The stated axial apertures now pass exactly at all three zoom stations. Making L5 fully square at 7.9 mm would exceed the allowed intrusion in the printed 1.35 mm gap: 1.390 mm against the unchanged 1.215 mm bound. Its smaller rear cap therefore remains qualified.
 
 Figure 4 also clearly draws a flat outer end on the compound L1 rear face. Extending the current 14.6 mm resin cap to the full 18 mm outer glass rim would give negative resin edge thickness (−1.362 mm at the 16 mm glass/resin interface). That extension is rejected; a flat land cannot be added to the cemented interface under the current surface schema, and an isolated resin wing would be incorrect. Other possible short concave ends, including L5, are not distinguishable from the native figure ink well enough to justify an additional inferred trim. The front compound remains a qualified tapered approximation. Its aspheric clear cap is unchanged at 14.6 mm, with computed same-radius spherical departure −1.435732 mm and rim slope 46.343740°. No source radius, thickness, conic, polynomial, zoom gap, focus rule, or aperture control changed.

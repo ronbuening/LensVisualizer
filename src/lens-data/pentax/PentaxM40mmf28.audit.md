@@ -121,3 +121,9 @@ Over the six ratios the rms error falls from 1.8 % at 8.0 mm to 0.9 % at 8.2 mm,
 Agreement is within 0.07 up to 0.94 of the pupil and 0.15 at the top, or 0.06 mm at this scale. The patent prints no g-line data, so this is the only outside test of the catalog equivalents, and they pass. At full aperture the model has g − d = +0.80, or 0.32 mm.
 
 **Field and corners.** Engine half-field 28.00° and f/2.8 before and after, stop radius 5.99 mm, chief ray clear at 28°, surface validator clean, image-circle floor clear, field coverage 21.15 of 21.65 mm by the declared 28°. Full-pupil transmission at the final rims: 100.0 to 5.6°, 99.3, 96.5, 92.5, 87.2, 81.0, 73.6, 65.8 and 56.1 % at 28°. Before: the same to 22.4°, then 65.5 and 55.1 %. Baseline: 48.7 % at 28°.
+
+## 2026-12-31 - Production layout check
+
+US 4,154,509, sole example, Fig. 1 at infinity. The M 40/2.8 on printed p. 14 shows the thick positive, the shorter biconcave singlet, the cemented pair with its nearly straight internal boundary and the slightly taller thin rear meniscus. The similar heights and narrow air breaks agree. Small corner chamfers in the catalog do not determine machining depths or locate the iris.
+
+[Source](https://allphotolenses.com/public/files/pdfs/115628ebbd0fc71e9ac76c52cfd565c0.pdf#page=15)

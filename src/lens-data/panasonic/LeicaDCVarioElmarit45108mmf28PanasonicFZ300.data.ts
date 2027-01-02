@@ -379,6 +379,10 @@ const LENS_DATA = {
       { focalLengthMm: 103.095, nominalFNumber: 2.90012, published: true, label: "Tele" },
     ],
   },
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The last gap includes the air-equivalent thickness of plate P. The source view omits its aberrations.",
+  },
 
   focus: {
     closeFocusM: 0.01,
@@ -437,7 +441,7 @@ const LENS_DATA = {
     },
   },
 
-  aperture: { fStops: [2.8, 4, 5.6, 8, 11, 16] },
+  aperture: { fStops: [2.8, 4, 5.6, 8], maxFNumber: 8 },
 
   groups: [
     { text: "G1 (+)", fromSurface: "1", toSurface: "6" },

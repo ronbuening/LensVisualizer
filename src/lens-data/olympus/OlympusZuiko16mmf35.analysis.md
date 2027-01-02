@@ -15,6 +15,8 @@ The prescription analyzed here is **Example 1 / Table 1** of **U.S. Patent 3,850
 
 The production match is strong. Olympus sales literature lists the OM **Zuiko 16mm f/3.5** as an 11-element, 8-group, 180° fisheye with 0.2 m minimum focus, 31 mm length, built-in filters, and a 16 mm f/3.5 specification.[^olympus-brochure] The patent's Example 1 is normalized to $f = 1.0$ and $F = 1:3.5$; scaling by 16.0 gives the production focal length. The count also reconciles: the patent uses ten powered glass elements arranged as seven optical "lenses" or components, plus a plane-parallel built-in filter plate. Counting that filter as a glass piece gives the published 11 elements in 8 air-spaced groups.
 
+Olympus specifies a 44 mm image circle at a 180° diagonal field.[^sales] The traced chief ray reaches 21.51 mm at 90° at infinity, just inside the 21.63 mm half-diagonal of a 24 × 36 mm frame. At 60° the ray reaches 15.94 mm, close to the 16.00 mm equisolid reference. This reference describes the comparison curve. The prescription determines the actual mapping.
+
 The identification is not based on a named commercial product in the patent. It is based on the combined evidence of focal length class, f/3.5 aperture, 180° diagonal coverage for 35 mm format, element/group count after including the built-in filter, the internal filter placement, and Olympus's first-party product specifications.
 
 No first-party interview located for this review specifically discusses the 16 mm f/3.5 fisheye or assigns its commercial optical design to a named Olympus lens designer beyond the patent inventor. Olympus's published Maitani lecture and related OM-system materials are useful only as system context: they document the OM program's compact-system objectives and the need to build a complete 35 mm SLR system, but they do not identify the optical calculation of this fisheye.[^maitani]
@@ -221,6 +223,8 @@ The critical erratum is d2: the main Table 1 prints 0.457, but the claims text (
 ## Sources and Notes
 
 [^patent]: U.S. Patent 3,850,509, "Fisheye lens system," Jihei Nakagawa, Olympus Optical Co., Ltd., priority 1971-12-07, filed 1972-11-30, granted 1974-11-26. Google Patents: https://patents.google.com/patent/US3850509A/
+
+[^sales]: Olympus, [OM System Sales Information File, p. 102](https://www.alanwood.net/downloads/olympus-om-sales-information-file-1978.pdf#page=18), “Zuiko Fisheye 16mm F3.5.”
 
 [^olympus-brochure]: Olympus Zuiko interchangeable-lens brochure scan, "Olympus Zuiko 16mm f/3.5–f/22," listing 11 elements / 8 groups, 180° angle of view, minimum focus 0.2 m, built-in filters, and catalog number 103-002. The same page notes "Floating Element Design" for some adjacent lenses but not for the 16 mm fisheye.
 

@@ -286,3 +286,9 @@ No `sd`, `R`, `d`, index, asphere coefficient, `var` value, `glass` string or gr
 ## 2026-10-11 — Cement-layer focal length and applicant name
 
 The cement-layer entry C1 no longer carries `fl`: the inspector printed "FL = +359130.49 mm" for a 0.01 mm layer between equal radii, and the cement-layer entries of the other files have no focal length. The header comment and the analysis now give the applicant's full name, Panasonic Intellectual Property Management Co., Ltd., as `patentAssignees` does, in place of the shortened "Panasonic IP Management Co., Ltd.". No optical value changed; EFL is 48.25374 mm before and after.
+
+## 2026-12-31 — Cross-section refinement
+
+JP 2022-182997 A Fig. 1(a) and the [Leica lens cut, p. 2](https://www.lensrentals.com/product-assets/a2da0f7f-0a55-416c-a4f7-64e7403543e1/pm-90762-EN_Datenblatt%20Summicron-SL%2050%20ASPH.pdf#page=2) show shoulders at S4, S5, S15A and S18. Extend the existing clear radii to the opposing rims at S4, S5 and S18. The rear of E7 has a flat whose inner radius is roughly 0.86 of the blank on the Leica sheet (93/107 pixels). Use 12.9 mm clear on the 15 mm blank at S15A. These are inferred dimensions. The printed profiles do not indicate a second cut on those faces.
+
+The wide-open infinity check preserves the specified aperture and format corner. Spectral data are insufficient for a photopic MTF comparison.

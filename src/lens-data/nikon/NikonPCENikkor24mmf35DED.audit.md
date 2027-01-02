@@ -28,3 +28,8 @@ Patent: JP 2008-151949A, Example 2
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 32. `fStops` lists f/22 and f/32, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-31 — Production section
+
+[Nikon production section](https://nij.nikon.com/cms/products/nikkor/fmount/pc-e_nikkor_24mm_f35d_ed/img/spec/02.png).
+JP 2008-151949 A, Example 2, Fig. 3 at centered infinity. The tall stepped front menisci, narrow correcting block and detached rear cell agree. The section confirms the gross hybrid profiles but cannot override the measured limits on the internal resin interfaces.

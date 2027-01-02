@@ -723,6 +723,35 @@ describe("audits read only V2 files", () => {
     );
   }
 
+  it("audit:aperture finds the iris crossing before an untraceable coarse sample", () => {
+    const pair = FIXTURE_PAIRS.find((candidate) => candidate.family === "prime");
+    if (pair?.kind !== "lens") throw new Error('no lens fixture pair "prime"');
+    // The broad window makes the scan jump from 14 to 28 mm, past both the iris ray and the singlet.
+    const glass = pair.v2.elements[0];
+    const fixture = {
+      ...pair.v2,
+      elements: [
+        { ...glass, type: "Plane-Parallel Plate" },
+        { ...glass, id: 2, name: "L2" },
+      ],
+      surfaces: [
+        { label: "1", R: "flat", d: 1, sd: 448, medium: 1 },
+        { label: "2", R: "flat", d: 1, sd: 448 },
+        { label: "3", R: 50, d: 10, sd: 21, medium: 2 },
+        { label: "4", R: -50, d: 1, sd: 21 },
+        { label: "STO", R: "flat", d: 45 },
+      ],
+      aperture: { nominalFNumber: 1.4, fStops: [1.4, 2, 2.8, 4] },
+    };
+    const file = join(root, "window.data.ts");
+    const report = join(root, "aperture.json");
+    writeFileSync(file, `export default ${JSON.stringify(fixture)};\n`);
+    expect(audit("audit:aperture", file, [`--json=${report}`]).status).toBe(0);
+    const [station] = JSON.parse(readFileSync(report, "utf8"));
+    expect(station).toMatchObject({ diagnosis: "ok", limiter: "STO" });
+    expect(station.traced).toBeCloseTo(1.4, 6);
+  });
+
   it("audit:surface scans a V2 asphere and refuses V1, and derives the radius of a flat stop", () => {
     const prime = twinFiles("prime");
     const [v1, v2] = [

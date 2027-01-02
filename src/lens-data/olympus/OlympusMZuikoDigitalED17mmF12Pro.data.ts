@@ -105,7 +105,7 @@ const LENS_DATA = {
       glass: "FCD1 (HOYA; coordinate equivalent; supplier unconfirmed)",
       apd: "inferred",
       apdNote:
-        "νd 81.61 double-aspherical element, tagged by class: the maker lists one ED-DSA element and, in its Asia listing, one EDA element, and this prescription has two such elements (L2 and L12); which is which is not published.",
+        "Olympus identifies the second element as ED-DSA in its 2019 design paper (§3.1, Fig. 6). The corresponding patent element has two aspheres and νd 81.61.",
       diagramLabel: "L2",
     },
     {
@@ -243,7 +243,7 @@ const LENS_DATA = {
       glass: "FCD1 (HOYA; coordinate equivalent; supplier unconfirmed)",
       apd: "inferred",
       apdNote:
-        "νd 81.61 double-aspherical element, tagged by class: the maker lists one ED-DSA element and, in its Asia listing, one EDA element, and this prescription has two such elements (L2 and L12); which is which is not published. The patent counts L12, with L10, among the low-dispersion positive lenses of G2 that meet its condition (4), νd above 80; it does not say which of the maker's two names applies.",
+        "Double-aspherical element with νd 81.61. The EDA designation is inferred from the production count after Olympus identifies L2 as ED-DSA. L12 and L10 meet patent condition (4) in G2.",
       diagramLabel: "L12",
     },
     {

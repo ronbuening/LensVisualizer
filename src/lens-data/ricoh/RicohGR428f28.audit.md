@@ -48,3 +48,9 @@ equation p15, focus ¶0035 p8, Figure 2 p31 inspected directly.
 - Surface/image-circle audits and4 focused tests pass (finite conjugate,
   fixed rear vs moving front, plate equivalent, conic, aperture, no trims).
   Full gates and commit pending11–20 batch.
+
+## 2026-12-31 - Production section comparison
+
+JP 2025-069516 A, Numerical Example 2, Fig. 2 at infinity. [Manufacturer section](https://news.now.com/home/technology/player?newsId=615775).
+
+The GR IV launch section reproduced by Now and Optyczne shows the thin front shell, deep first cemented interface, reversed cemented pair across the stop, separate short meniscus and much taller final negative. The pattern and relative heights agree through the fixed rear element. The Monochrome perspective illustration alone would be insufficient. Retain the modeled clear apertures. The schematic does not resolve additional bevels or lands.

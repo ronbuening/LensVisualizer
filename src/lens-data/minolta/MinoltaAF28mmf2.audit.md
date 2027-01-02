@@ -59,3 +59,9 @@ unchanged. Every element keeps the header's ≤ 1.25 front/rear SD ratio. No fig
 The validator accepts the new values, the traced edge now reaches 21.65 mm at 38.4° with every rim clear (100%), and the
 image-circle floor still reports nothing undersized. All surfaces are spherical. The analysis quotes no semi-diameters,
 and the constraints it states (≤ 1.25 SD ratio, positive edges, ≤ 90% gap intrusion) still hold.
+
+## 2026-12-31 — Production geometry follow-up
+
+US 4,258,985 Example 4, Fig. 7 at infinity. The archived original AF 28/2 drawing shows a wide almost plane front, two descending negative menisci and an air split inside the fourth unit. The narrow post-stop meniscus, pinched negative and two positives match the modeled sequence. Its smaller middle rims cannot override the field-clearing radii.
+
+[Production reference](https://minolta.eazypix.de/AF/28_2_cross.jpg)

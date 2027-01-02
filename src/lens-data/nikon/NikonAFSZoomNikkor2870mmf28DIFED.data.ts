@@ -560,6 +560,10 @@ const LENS_DATA = {
       }
     ]
   },
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The final air gap ends within 0.001 mm of paraxial focus across the modeled zoom stations.",
+  },
   focus: {
     closeFocusM: 1e15,
     description: "The model is focused at infinity. For closer subjects, G2A moves toward the film and narrows the 7.198 mm gap to G2B. The patent gives no near-focus spacings. The production lens focuses to 0.7 m in its normal range and to 0.5 m in its macro range, measured from the film plane."

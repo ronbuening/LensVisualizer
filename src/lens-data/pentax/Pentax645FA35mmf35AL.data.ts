@@ -286,6 +286,10 @@ const LENS_DATA = {
     { label: "18", R: 182.535, d: 2.752, sd: 10.2, medium: 11 },
     { label: "19A", R: -97.141, sd: 10.5, asphere: { K: 0, A4: 7.658e-6, A6: 9.964e-9, A8: 2.314e-11, A10: 0 } },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 57.800 mm air gap after surface 19A ends within 0.001 mm of paraxial focus.",
+  },
 
   /* ── Focus configuration ── */
   focus: {
@@ -312,7 +316,7 @@ const LENS_DATA = {
   gaps: { "12": { label: "D12", values: [[11.274, 3.464]] }, "19A": { label: "BF", values: [[57.8, 65.61]] } },
 
   /* ── Aperture configuration ── */
-  aperture: { nominalFNumber: 3.6, fStops: [3.6, 4, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32, blades: 9 },
+  aperture: { nominalFNumber: 3.6, fStops: [3.6, 4, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32, blades: 8 },
 
   projection: { kind: "rectilinear", fullFieldDeg: 89.6, maxTraceFieldDeg: 44.8 },
 

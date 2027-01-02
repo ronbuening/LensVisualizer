@@ -123,6 +123,11 @@ const LENS_DATA = {
     { label: "7", R: -35.2222, d: 2.204, sd: 7.0 },
     { label: "STO", R: "flat" },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This fixed lens forms its image on film. The prescription has no sensor stack.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 1.0,
@@ -132,7 +137,7 @@ const LENS_DATA = {
 
   gaps: { STO: { label: "BF", values: [[27.8273158541, 29.4258861114]] } },
 
-  aperture: { nominalFNumber: 2.824, fStops: [2.824, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { nominalFNumber: 2.824, fStops: [2.824, 4, 5.6, 8, 11, 14.3], maxFNumber: 14.3 },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "2" },

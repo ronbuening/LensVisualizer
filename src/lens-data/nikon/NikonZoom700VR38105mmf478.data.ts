@@ -595,6 +595,11 @@ const LENS_DATA = {
       ]
     }
   },
+  "sensorStack": {
+    "source": "none",
+    "note": "This fixed lens forms its image on film. The prescription has no sensor stack.",
+    "comparisonAir": true,
+  },
   "focus": {
     "closeFocusM": 0.75,
     "description": "The patent favors moving G3 toward the image to focus but prints no close state, so this model holds infinity focus at every zoom position and no group moves with focus. The 0.75 m closest distance rests on a single hobby reference page."

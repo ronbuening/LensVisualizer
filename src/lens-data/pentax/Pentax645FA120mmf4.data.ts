@@ -14,11 +14,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║    No scale factor applied. Patent Example 1 computes to            ║
  * ║    f = 123.09 mm at infinity; marketing focal length is 120 mm.     ║
  * ║                                                                    ║
- * ║  NOTE ON APERTURE:                                                  ║
- * ║    The patent Example 1 gives F/3.8 at infinity, recorded in        ║
- * ║    catalog.fNumber.design. The production lens is marketed as F/4,  ║
- * ║    recorded in nominalFNumber and catalog.fNumber.marketing. The    ║
- * ║    stop radius is derived from nominalFNumber (F/4), not F/3.8.     ║
+ * ║  Example 1 gives F/3.8 at infinity and effective F/6.3 at 1:1.      ║
+ * ║  The infinity value determines the stop. The production lens        ║
+ * ║  retains its F/4 rating in the catalog.                             ║
  * ║                                                                    ║
  * ║  NOTE ON SEMI-DIAMETERS:                                            ║
  * ║    The patent does not publish clear-aperture semi-diameters.       ║
@@ -229,6 +227,10 @@ const LENS_DATA = {
     { label: "15", R: 94.754, d: 5, sd: 23.3, medium: 9 },
     { label: "16", R: -540, sd: 23.5 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 76.000 mm air gap after surface 16 ends within 0.004 mm of paraxial focus.",
+  },
 
   /* ── Focus configuration ── */
   focus: {
@@ -257,7 +259,7 @@ const LENS_DATA = {
   },
 
   /* ── Aperture configuration ── */
-  aperture: { nominalFNumber: 4, fStops: [4, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32 },
+  aperture: { nominalFNumber: 3.8, fStops: [3.8, 4, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32, blades: 8 },
 
   /* ── Group and doublet annotations ── */
   groups: [

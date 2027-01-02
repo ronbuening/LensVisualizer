@@ -22,7 +22,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║    + 18.111 in patent-normalized units.                            ║
  * ║                                                                    ║
  * ║  NOTE ON SEMI-DIAMETERS:                                           ║
- * ║    Semi-diameters are inferred from on-axis f/2.8 marginal rays,    ║
+ * ║    Nikon’s diagram sets the blanks, checked against f/2.8 rays,    ║
  * ║    the 52 mm production filter thread constraint, element           ║
  * ║    front/rear SD ratio ≤ 1.25, edge thickness, and cross-gap sag    ║
  * ║    clearance checks. The first element is intentionally close to    ║
@@ -129,23 +129,24 @@ const LENS_DATA = {
 
   /* ── Surface prescription ── */
   /* (moved from asph) ── Aspherical coefficients ── */
-  // 2026-10-29: US4303314 Fig.1, PDF p2, native300ppi. The common schematic
-  // scale≈9.33 native px/mm from a ~707px S1–S8 span /75.7512mm. It
-  // has an exposed vertical land at the concave S6 end (q≈.75±.010;
-  // outer edge≈181native px). Retain the existing optical cap and extend
-  // the opaque rim to S5's height. S2 is continuously curved to L1's
-  // common outer rim, so its clear SD rises to match S1; no seat is invented.
+  // US 4,303,314 Fig. 1 is common to all three embodiments. Scale the
+  // individual blanks from Nikon Tale 76, Fig. 1 (about 3.55 px/mm at
+  // 390 px width). S6 approximates the chamfer with a beam-safe flat cut.
   surfaces: [
-    { label: "1", R: 57.50055, d: 6.75, sd: 25.785, medium: 1 },
-    { label: "2", R: 506.12715, d: 1.30005, sd: 25.785 },
-    { label: "3", R: 40.5, d: 13.2003, sd: 24.57, medium: 2 },
-    { label: "4", R: 97.88445, d: 2.4003, sd: 23.22 },
-    { label: "5", R: 201.83445, d: 7.5006, sd: 21.6, medium: 3 },
-    { label: "6", R: 26.5194, d: 17.55, sd: 20.52, rimExtensionSd: 21.6 },
+    { label: "1", R: 57.50055, d: 6.75, sd: 24.9, medium: 1 },
+    { label: "2", R: 506.12715, d: 1.30005, sd: 24.9 },
+    { label: "3", R: 40.5, d: 13.2003, sd: 22.9, medium: 2 },
+    { label: "4", R: 97.88445, d: 2.4003, sd: 19.0 },
+    { label: "5", R: 201.83445, d: 7.5006, sd: 18.7, medium: 3 },
+    { label: "6", R: 26.5194, d: 17.55, sd: 18.7, rimCutDepthMm: 5.07 },
     { label: "STO", R: "flat", d: 24.44985 },
-    { label: "7", R: 95.80005, d: 2.6001, sd: 18.9, medium: 4 },
-    { label: "8", R: 252.75645, sd: 18.225 },
+    { label: "7", R: 95.80005, d: 2.6001, sd: 13.8, medium: 4 },
+    { label: "8", R: 252.75645, sd: 13.8 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 49.110 mm air gap after surface 8 ends within 0.001 mm of paraxial focus.",
+  },
 
   /* ── Focus configuration ── */
   focus: {

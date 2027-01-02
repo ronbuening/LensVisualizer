@@ -157,6 +157,11 @@ const LENS_DATA = {
     // Computed infinity paraxial BFD; no image-plane spacing is published after r11.
     { label: "11", R: -57.218, d: 37.7959835413548, sd: 16.1 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 1.2192,
@@ -164,7 +169,7 @@ const LENS_DATA = {
       "Infinity focus only. The patent publishes Example 2 at infinity only, with no close-focus spacings. Minolta's 4 ft minimum focus distance is product information; focus travel is not modeled.",
   },
 
-  aperture: { nominalFNumber: 2, fStops: [2, 2.8, 4, 5.6, 8, 11, 16] },
+  aperture: { blades: 7, nominalFNumber: 2, fStops: [2, 2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
   groups: [
     { text: "G1 +", fromSurface: "1", toSurface: "2" },

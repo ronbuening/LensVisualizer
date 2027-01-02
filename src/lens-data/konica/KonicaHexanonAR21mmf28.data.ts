@@ -206,6 +206,11 @@ const LENS_DATA = {
     { label: "16", R: -85.5603, d: 2.3331, sd: 8.14, medium: 9 },
     { label: "17", R: -21.8631, d: 34.5366, sd: 8.61 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: {
@@ -215,7 +220,7 @@ const LENS_DATA = {
   },
 
   /* ── Aperture configuration ── */
-  aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { blades: 6, nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
   // Patent Example 1 publishes 2W = 92° for this rectilinear retrofocus design.
   projection: { kind: "rectilinear", fullFieldDeg: 92, maxTraceFieldDeg: 46 },

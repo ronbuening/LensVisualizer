@@ -142,3 +142,9 @@ Follow-ups:
 The table lists d0 as the gap from the object row (0, OBJ) to surface 1, which reads as an object-to-first-surface distance. Read that way the states do not focus; read as the object-to-image distance they do. They are declared `image-plane` under the ruling recorded in `LENS_DATA_SPEC.md` § Finite conjugates. A second reading of the patent confirms the printed value, its unit and the gaps of each column.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 — Front meniscus shoulder
+
+WO 2021/200206 A1, Example 2, Fig. 6, PDF p. 77. L11 has a broad flat behind the large aspheric dome. L12 starts inside this shoulder. [Sony’s section](https://www.sony.jp/products/picture/y_SEL1224GM_Composition.jpg) confirms the front group layout. With the patent page scaled to 900 px on its long side, the opening spans about 180 px across a 296 px blank. Allow a few pixels for line width and resampling. These proportions identify the shoulder. The existing optical radii supply its dimensions.
+
+S2A retains its 24.845 mm clear radius. Its flat extends to the front rim at 38.98 mm. Canonical validation and the rim check passed. Sampled diffraction MTF and illumination at the initial focus and zoom settings were unchanged at full and half stop radius.

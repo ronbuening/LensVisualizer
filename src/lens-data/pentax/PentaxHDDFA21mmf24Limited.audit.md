@@ -47,3 +47,9 @@ The validator accepts the values, the image-circle floor still reports nothing u
 reaches the corner (46.1° → 21.65 mm, 100%) with every rim clear. The polynomial departures at the new rims are
 −1.211 mm (3A) and −0.840 mm (4A), were −0.305 and −0.121 mm; `PentaxHDDFA21mmf24Limited.analysis.md` quotes them and
 was updated.
+
+## 2026-12-31 - Production section comparison
+
+JP 2022-117775 A, Numerical Example 1, Fig. 1 at infinity. [Manufacturer section](https://us.ricoh-imaging.com/product/hd-pentax-d-fa-21mmf2-4ed-limited-dc-wr/).
+
+Ricoh’s HD D FA 21 Limited drawing shows two large separated front shells stepping down to two shallow cells. The cemented menisci behind the stop, tall positive and thin negative preceding the flared last element agree. Retain the modeled clear apertures. The schematic does not resolve additional bevels or lands.

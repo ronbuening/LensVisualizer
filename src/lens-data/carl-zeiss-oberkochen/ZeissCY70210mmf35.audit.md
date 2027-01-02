@@ -205,3 +205,9 @@ Removed derived zoom stations and focus keyframes that the solves did not need; 
 Against the earlier model at the same slider position and object: added defocus ≤ 0.0039 mm (0.27 R), half-field ≤ 0.065°, stop radius ≤ 0.000 %, f-number ≤ 0.000 %, variable gaps ≤ 0.008 mm, axial diffraction MTF at 30 lp/mm +0.029 at the worst infinity point (wide open, authored plane). Kept station objects, kept gap values and every field outside the thinned arrays are unchanged; published-station EFL, f-number and half-fields are bit-identical; the validator reports no errors.
 
 Text sync: analysis: 257 → 65 nodes (254 → 62 derived), EFL / BFD residuals 0.000357 / 0.000246 → 0.0056 / 0.0039 mm, fixed-plane defocus 0.05935 → 0.0615 mm.
+
+## 2026-12-31 - Cross-section evidence
+
+US 4303312 sole construction Fig. 1 with published 72.15 mm wide infinity gaps. Yashica factory sheet lower 70–210/3.5 matches broad first block and much smaller variator close behind (d5=1.2 mm), long gap to narrow compensator, compact relay, isolated shallow shell and final two singles. Unlike the Cavina patent reproduction this is independent production evidence. Small drawing cannot certify seams or middle and macro spacings.
+
+[marcocavina.com](<https://www.marcocavina.com/articoli_fotografici/Zeiss_varioSonnar_70-210/00_pag.htm>) · [clara.nz p. 13](<https://clara.nz/docs/hardware/Zeiss/carl-zeiss-interchangeable-lenses-catalog-YASHICA.pdf#page=13>) · [clara.nz p. 2](<https://clara.nz/docs/hardware/Zeiss/carl-zeiss-interchangeable-lenses-catalog-YASHICA.pdf#page=2>)

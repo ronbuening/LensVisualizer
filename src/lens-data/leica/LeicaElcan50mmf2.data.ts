@@ -154,6 +154,10 @@ const LENS_DATA = {
     { label: "7", R: 47.6244, d: 5.7653, sd: 12.5, medium: 4 },
     { label: "8", R: -212.1935, sd: 12.5 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 25.255 mm air gap after surface 8 ends within 0.001 mm of paraxial focus.",
+  },
 
   /* ── Focus configuration ── */
   focus: { closeFocusM: 0.762, description: "Unit focusing — entire optical assembly translates as a rigid unit." },
@@ -162,7 +166,7 @@ const LENS_DATA = {
   gaps: { "8": { label: "BF", values: [[25.255, 29.06]] } },
 
   /* ── Aperture configuration ── */
-  aperture: { nominalFNumber: 2, fStops: [2, 2.8, 4, 5.6, 8, 11, 16] },
+  aperture: { blades: 10, nominalFNumber: 2, fStops: [2, 2.8, 4, 5.6, 8, 11, 16] },
 
   /* ── Group and doublet annotations ── */
   groups: [

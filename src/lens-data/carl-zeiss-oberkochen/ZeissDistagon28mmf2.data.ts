@@ -158,6 +158,7 @@ const LENS_DATA = {
     },
   ],
 
+  // S11 and S12 clear the exact f/2.1 axial ray within the Fig. 7 outlines.
   surfaces: [
     { label: "1", R: 76.624128, d: 1.589962, sd: 18.5, medium: 1 },
     { label: "2", R: 21.595392, d: 11.049725, sd: 15.0 },
@@ -169,15 +170,20 @@ const LENS_DATA = {
     { label: "8", R: -21.751488, d: 6.859843, sd: 13.6, medium: 5 },
     { label: "9", R: 163.116, d: 4.999882, sd: 14.5 },
     { label: "10", R: 135.286848, d: 5.969866, sd: 11.3, medium: 6 },
-    { label: "11", R: -42.16896, d: 0.001, sd: 9.1 },
+    { label: "11", R: -42.16896, d: 0.001, sd: 9.5 },
     { label: "STO", R: "flat", d: 1.758968 },
-    { label: "12", R: -25.851456, d: 7.769808, sd: 8.85, medium: 7 },
+    { label: "12", R: -25.851456, d: 7.769808, sd: 9.06, medium: 7 },
     { label: "13", R: 48.346848, d: 2.059949, sd: 10.4 },
     { label: "14", R: -125.887104, d: 2.879942, sd: 12.0, medium: 8 },
     { label: "15", R: -31.17024, d: 0.099994, sd: 10.8 },
     { label: "16", R: -728.60256, d: 3.029933, sd: 10.8, medium: 9 },
     { label: "17", R: -36.255168, sd: 13.3 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 0.24,

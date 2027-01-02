@@ -47,6 +47,7 @@ const LENS_DATA = {
     elementCount: 6,
     groupCount: 6,
     focalLengthMm: { marketing: [28, 80], design: [28.8, 77.6] },
+    fNumber: { marketing: 3.3, design: 3.4 },
   },
 
   source: {
@@ -166,11 +167,16 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 28.8, nominalFNumber: 3.3, published: true, label: "28.8 mm" },
+      { focalLengthMm: 28.8, nominalFNumber: 3.4, published: true, label: "28.8 mm" },
+      // Table 4 specifies only the endpoints. Retain the estimated intermediate aperture.
       { focalLengthMm: 50.0, nominalFNumber: 4.5, published: true, label: "50.0 mm" },
-      { focalLengthMm: 77.6, nominalFNumber: 5.6, published: true, label: "77.6 mm" },
+      { focalLengthMm: 77.6, nominalFNumber: 5.8, published: true, label: "77.6 mm" },
     ],
     step: 0.004,
+  },
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The final air gap ends within 0.008 mm of paraxial focus across the modeled zoom stations.",
   },
 
   focus: {

@@ -79,3 +79,9 @@ Catalog version: bb70259
 - Surface 26 now stores the patent's 12.86 mm, with `rearPlates` GC (N-BK7) and gapAfter 1.00 mm. Paraxial check
   against the previous data: EFL identical; defocus changes by 0.0002 mm (rounding in the old 15.508). Physical track
   grows by 0.852 mm.
+
+## 2026-12-31 - Production section comparison
+
+WO 2025/239028 A1, Example 2, Fig. 6 at infinity. [Manufacturer section](https://www.sony.ie/electronics/camera-lenses/sel85f14gm2).
+
+Sony SEL85F14GM2 retains the close front shells and deep cemented L3–4 crescent. The broad opening behind it, much lower floating cells and tightly packed final group agree. The small step at L4 is insufficient to infer a cut. Retain the modeled clear apertures. The schematic does not resolve additional bevels or lands.

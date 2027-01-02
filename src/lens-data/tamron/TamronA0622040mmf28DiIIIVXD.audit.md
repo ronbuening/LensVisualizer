@@ -297,3 +297,9 @@ Verification: focused surface/inferred-beam and image-circle audits, aperture ce
 `focus.closeFocusM` stays 0.3 m. Source prints the 300 mm state at W/M/T, which the printed stations reproduce; the interpolated stations are described as illustrative. The close row's modeled label reads within -11.3 % of it, so the close-endpoint corpus guard lists this lens as an exemption.
 
 - `catalog.closeFocusM.marketing` 0.17 / 0.29 m (wide / tele) keeps the maker's figure; the focus readout names it beside the close-focus label where the two differ by more than 2 %.
+
+## 2026-12-31 — Production section
+
+JP 2022-131391 A, Example 5, Fig. 17. The A062 section reproduced by PhotoSynthesis shows both large front shells and the thinner hybrid, a low narrow G2, a thick LD lens in G3, the short negative focusing lens and a tall isolated positive followed by a nested rear pair. G2 sits between the wide and tele positions. This supports the layout near mid zoom without calibrating its travel or molded shoulders.
+
+[magazin.photosynthesis.bg](https://magazin.photosynthesis.bg/en/76099-obektiv-tamron-tamron-20-40mm-f28-di-iii.html)

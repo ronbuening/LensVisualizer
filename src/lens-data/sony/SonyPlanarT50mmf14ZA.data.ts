@@ -159,6 +159,8 @@ const LENS_DATA = {
 
   /* ── Surface prescription ── */
   /* (moved from asph) ── Aspherical coefficients ── */
+  // Inferred clear radii checked against US 2014/0071331 A1, PDF p. 8 (4.151 px/mm at 870 px long side).
+  // The stated axial beam sets the minimum cap heights. See the 2026-12-31 audit.
   surfaces: [
     /* ── G1F: L1 (biconvex positive) ── */
     { label: "1", R: 60.388, d: 6.04, sd: 24.0, medium: 1 },
@@ -177,7 +179,7 @@ const LENS_DATA = {
       medium: 3,
       asphere: { K: 0, A4: -1.05e-6, A6: -6.57e-10, A8: -1.73e-12, A10: 4.21e-15 },
     },
-    { label: "6", R: -503.384, d: 1.2, sd: 16.1, medium: 4 },
+    { label: "6", R: -503.384, d: 1.2, sd: 16.2, medium: 4 },
     { label: "7", R: 25.007, sd: 15.8 },
 
     /* ── Aperture stop — moves with G2 ── */
@@ -185,12 +187,12 @@ const LENS_DATA = {
 
     /* ── G2: L5 + L6 cemented doublet (Da) ── */
     { label: "9", R: -21.841, d: 2.8, sd: 13.2, medium: 5 },
-    { label: "10", R: 30.673, d: 7.94, sd: 13.6, medium: 6 },
-    { label: "11", R: -47.908, d: 0.2, sd: 14.3 },
+    { label: "10", R: 30.673, d: 7.94, sd: 14.8, medium: 6 },
+    { label: "11", R: -47.908, d: 0.2, sd: 14.9 },
 
     /* ── G2: L7 + L8 cemented doublet (Db) ── */
-    { label: "12", R: 247.339, d: 2.13, sd: 14.3, medium: 7 },
-    { label: "13", R: 38.671, d: 7.0, sd: 14.1, medium: 8 },
+    { label: "12", R: 247.339, d: 2.13, sd: 14.6, medium: 7 },
+    { label: "13", R: 38.671, d: 7.0, sd: 14.2, medium: 8 },
     {
       label: "14A",
       R: -50.305,
@@ -198,6 +200,10 @@ const LENS_DATA = {
       asphere: { K: -1.6554, A4: 5.1e-6, A6: -9.77e-10, A8: 2.06e-11, A10: -8.11e-15 },
     },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 36.098 mm air gap after surface 14A ends within 0.001 mm of paraxial focus.",
+  },
 
   /* ── Focus configuration ── */
   focus: { closeFocusM: 0.45, description: "Rear focus — G1 fixed, aperture stop + G2 move as a unit (SSM drive)." },

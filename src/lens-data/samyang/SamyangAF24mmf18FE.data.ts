@@ -227,9 +227,11 @@ const LENS_DATA = {
 
   /* ── Surface prescription ── */
   /* (moved from asph) Patent Equation 1 already uses the project standard conic constant K. */
+  // Fig. 1. The front rim spans about 338 px at 34.4 mm diameter.
+  // Extend S2 from 13.2 to 17.2 mm across the flat behind the first meniscus.
   surfaces: [
     { label: "1", R: 45.456, d: 1, sd: 17.2, medium: 1 },
-    { label: "2", R: 16.103, d: 16.958, sd: 13.2 },
+    { label: "2", R: 16.103, d: 16.958, sd: 13.2, rimExtensionSd: 17.2 },
     { label: "3", R: -28.597, d: 1.3, sd: 15.25, medium: 2 },
     { label: "4", R: 62.616, d: 6.6, sd: 15.25, medium: 3 },
     { label: "5", R: -31.724, d: 0.311, sd: 15.25 },
@@ -307,6 +309,10 @@ const LENS_DATA = {
     { label: "19", R: -20.832, d: 1, sd: 14, medium: 11 },
     { label: "20", R: -149.521, d: 15.994, sd: 15.2 },
   ],
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The last gap includes the air-equivalent thickness of the filter at surfaces 21–22. The source view omits its aberrations.",
+  },
 
   focus: {
     closeFocusM: 0.19,

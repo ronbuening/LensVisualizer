@@ -85,3 +85,11 @@ US 2021/0231927 A1 prints for the same coordinate in the XF 50mm f/1.0. Both ele
 coordinate equivalent; production supplier unspecified)" and now trace on that curve. A corpus resolution dump before
 and after changes only these elements and the two in the XF 50mm f/1.0. The analysis glass lines, table and the
 catalog-match paragraph are updated.
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+US 2020/0333569 A1 Example 1 Fig. 1 infinity. Fujifilm Japanese X100V announcement p. 3 draws the front cemented meniscus, a shorter cemented waist with broad concave entrance, two purple aspheres and an increasingly tall, strongly diverging rear pair. Stepped blank margins extend past the modeled clear portions of both doublets. The diagram cannot set their cuts or the near extension. Factory specifications confirm nine blades and f/16.
+
+Record the 9 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[prtimes.jp, PDF p. 3](https://prtimes.jp/a/?c=13110&f=d13110-55-pdf-0.pdf&r=55#page=3) · [dc.watch.impress.co.jp](https://dc.watch.impress.co.jp/docs/news/1233284.html) · [fujifilm-x.com](https://www.fujifilm-x.com/global/products/cameras/x100v/)

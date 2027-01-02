@@ -172,12 +172,17 @@ const LENS_DATA = {
     { label: "STO", R: "flat", d: 29.220368779 },
     { label: "6", R: -876.371177294, d: 4.071557066, sd: 15.5, medium: 4 },
     { label: "7", R: -122.581151309, d: 10.157905257, sd: 15.5 },
-    { label: "8", R: -38.19498301, d: 3.651808915, sd: 22.5, medium: 5 },
-    { label: "9", R: 73.875674595, d: 6.61103338, sd: 22.5, medium: 6 },
-    { label: "10", R: -101.451029382, d: 3.043174096, sd: 22.5 },
-    { label: "11", R: -68.649810114, d: 6.799920048, sd: 24.5, medium: 7 },
-    { label: "12", R: -113.254347392, d: 73.666247345, sd: 24.5 },
+    { label: "8", R: -38.19498301, d: 3.651808915, sd: 19.5, medium: 5 },
+    { label: "9", R: 73.875674595, d: 6.61103338, sd: 19.5, medium: 6 },
+    { label: "10", R: -101.451029382, d: 3.043174096, sd: 19.5 },
+    { label: "11", R: -68.649810114, d: 6.799920048, sd: 21.5, medium: 7 },
+    { label: "12", R: -113.254347392, d: 73.666247345, sd: 21.5 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 7,

@@ -50,3 +50,9 @@ The 6A departure at the new rim is +144.9 µm (was +91.1 µm at 12.5 mm); the an
 - The source tabulates all three infinity states. The focal lengths match (12.36 / 34.62 / 97.98 mm).
 - The zoom gaps after S5, S12, S23A, S26 and S29A match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Production section
+
+JP2017090535 A Numerical Example 1 Fig. 1 wide at infinity. Olympus 12–100/4 IS PRO shows two high blue front menisci, yellow DSA, a much lower compact green cell, long gap to the stop, slim pink element and clustered rear units leading to a taller final doublet. The family of rim heights agrees. Internal cement seams and flange dimensions are unresolved.
+
+[Olympus lens catalog, PDF p. 8](https://m.media-amazon.com/images/I/C1JlWGLSzmS.pdf#page=8)

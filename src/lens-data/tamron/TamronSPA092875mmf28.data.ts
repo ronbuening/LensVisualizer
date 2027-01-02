@@ -403,6 +403,10 @@ const LENS_DATA = {
       { focalLengthMm: 72.65, published: true, label: "Tele" },
     ],
   },
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The final air gap ends within 0.001 mm of paraxial focus across the modeled zoom stations.",
+  },
 
   focus: {
     closeFocusM: 0.33,
@@ -451,7 +455,7 @@ const LENS_DATA = {
     },
   },
 
-  aperture: { nominalFNumber: 2.91, fStops: [2.91, 4, 5.6, 8, 11, 16], blades: 7 },
+  aperture: { nominalFNumber: 2.91, fStops: [2.91, 4, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32, blades: 7 },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "6" },

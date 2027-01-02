@@ -158,9 +158,17 @@ const LENS_DATA = {
   ],
 
   /* ── Surface prescription ── */
+  // Fig. 1 shows a flat shoulder outside the paraboloid on the back of L1.
   surfaces: [
     { label: "1", R: "flat", d: 5.09, sd: 40, medium: 1 },
-    { label: "2A", R: 15, d: 59.09, sd: 26, asphere: { K: -1, A4: 0, A6: 0, A8: 0, A10: 0, A12: 0, A14: 0 } },
+    {
+      label: "2A",
+      R: 15,
+      d: 59.09,
+      sd: 26,
+      rimExtensionSd: 40,
+      asphere: { K: -1, A4: 0, A6: 0, A8: 0, A10: 0, A12: 0, A14: 0 },
+    },
     { label: "3", R: 190, d: 10, sd: 28, medium: 2 },
     { label: "4", R: -81.53, d: 61.15, sd: 28 },
     { label: "5", R: 12.83, d: 2.03, sd: 6.6, medium: 3 },
@@ -173,6 +181,11 @@ const LENS_DATA = {
     { label: "11", R: 44.46, d: 1.13, sd: 6.4, medium: 6 },
     { label: "12", R: -44.46, d: 17.95, sd: 6.4 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This early motion-picture prescription specifies no digital sensor or filter stack.",
+    comparisonAir: true,
+  },
 
   // Manufacturer brochure specifies fixed focus; this value is an infinity sentinel.
   focus: { closeFocusM: 1e6, description: "Fixed focus; no moving groups are modeled." },

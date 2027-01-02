@@ -77,3 +77,9 @@ catalog metadata and close focus remains unmodeled, as disclosed in the data and
   solves D5, D10 and D13 for the focal length, image distance and constant sum.
 - `published` is now `true` at 80 and 200.3 mm and `false` at 126.4 mm; the file gave no answer before. No optical
   value changed.
+
+## 2026-12-31 - Cross-section evidence
+
+US 3615125 Example 1 Fig. 1. Auto 80–200 rendered at wide infinity, small D5 and long D10. Tall single and cemented mate, compact narrow second cluster, isolated compensator, long relay break and separated final positive match. Do not use this station to infer middle zoom movements.
+
+[cameramanuals.org p. 42](<https://cameramanuals.org/lenses/nikon_nikkor_manual_lenses.pdf#page=42>)

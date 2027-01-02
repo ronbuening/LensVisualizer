@@ -34,3 +34,9 @@ Display name now includes SCHNEIDER-KREUZNACH consistently with the catalog. Mar
 Compared the local-site SVG directly with the exact Fig. 1 optical outlines at 600 dpi. Flattened the front doublet's S3/S4 rims to 12.0 mm and the rear doublet's S7/S8 rims to 10.7 mm; retained S5 = 9.8 and S6 = 9.2 mm below the bevels. These are figure-derived estimates, not published clear apertures. This follow-up specifically refines visible taper at the user's request, despite the small percentage change in overall diameter. Published curvatures and spacings are unchanged.
 
 Both patents describe exchanging optical subsystems, not continuously zooming them. This Table A model is fixed: no zoom positions or focus-motion endpoints exist to reverse. Local controls correctly disable focus and provide no focal-length zoom slider. Diagram L1–L6, D1/D2, subsystem I/II and STO labels match the selected prescription. Glass remains ordinary spherical crown/flint; no unsupported ED, aspheric or anomalous-dispersion tags were added.
+
+## 2027-01-01 — Optical layout and production evidence
+
+CH 346706 Table A Fig. 1 infinity. Exakta Pageant printed p. 5 at top, VX-IIa instant-reopen Xenon. Tall narrow leading meniscus, larger opposed cup in front, lower second cup with bowed bond and nearly flat-front last positive agree with the historic 1958 plate. Section too small for shoulder dimensions. Text and table specify 1.8 ft and f/22, whereas model says 0.8 m, covers Exakta and M42 and stops at f/16. Leave limits variant-specific.
+
+[cameramanuals.org, PDF p. 6](https://www.cameramanuals.org/exakta/exakta_pageant.pdf#page=6) · [photobutmore.de](https://photobutmore.de/exakta/schneider/xenon1950-schnitt1958n.jpg) · [photobutmore.de](https://photobutmore.de/exakta/schneider/)

@@ -246,6 +246,10 @@ const LENS_DATA = {
       asphere: { K: 0, A4: -3.70226e-5, A6: 1.10203e-8, A8: -2.88695e-11, A10: 1.86588e-13 },
     }, // L10 rear (asph) → image
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 8.835 mm air gap after surface 19A ends within 0.001 mm of paraxial focus.",
+  },
 
   /* ── Focus configuration ── */
   focus: {
@@ -263,7 +267,7 @@ const LENS_DATA = {
   gaps: { "11": { label: "d11", values: [[1.8, 4.2909]] } },
 
   /* ── Aperture configuration ── */
-  aperture: { nominalFNumber: 2.91, fStops: [2.91, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { nominalFNumber: 2.91, fStops: [2.91, 4, 5.6, 8, 11, 16], maxFNumber: 16, blades: 7 },
 
   /* ── Group and doublet annotations ── */
   groups: [

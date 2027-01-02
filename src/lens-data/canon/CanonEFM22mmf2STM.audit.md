@@ -31,3 +31,7 @@ Patent: US 8,854,747 B2, First Numerical Example
 The patent prints a magnification and no object distance for this state. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 — Rim heights
+
+[Canon Camera Museum section](https://global.canon/ja/c-museum/wp-content/uploads/2015/05/ef423-lens-construction2.png) compared with US 8,854,747, Fig. 1, PDF p. 2. The outer front negative overhangs its neighbor. The post-stop doublet is the lowest cell, followed by three increasing rim heights. The printed half-heights near 93, 89, 80, 106, 136 and 148 pixels at about 14.1 px/mm replace the former ray-envelope tips. S8 stays at 5.55 mm for clearance against S9. These are inferred semi-diameters. Neither section resolves a separate flat land or a depth cut at the revised edges.

@@ -25,3 +25,9 @@ Every added declaration is `consistent` with `referenceDiscriminated: true`. The
 ## 2026-12-24 — L4 glass label
 
 Printed pair 1.735 / 49.8. L4 now takes the curve of the discontinued HOYA NBF3 (1.73500 / 49.79; Δnd 0.0000, Δνd −0.01) in place of HOYA TAC4, which missed by −0.0010 in nd and +1.25 in νd. The trace keeps the printed nd; only the dispersion curve changes. L4 is the strongest negative element of G2, so the axial colour moves: relative to the d focus on axis, g goes from −0.086 to −0.002 mm at 66 mm and from −0.235 to −0.018 mm at 135 mm, F from −0.239 to −0.115 mm and C from +0.188 to +0.139 mm at 135 mm. The publication draws lens sections (Figs. 1–5) and focus-movement curves (Figs. 6–10) and no aberration curves, so there is no colour check.
+
+## 2026-12-31 — Production geometry follow-up
+
+JP S58-149014 A Example 3, Table 7, Fig. 3 p. 7 near telephoto infinity. Sheet 703-154 shows a similar 135 mm arrangement with tall isolated doublet, tight inner units separated by small D8 and a detached relay rising toward the rear. This is a layout comparison only. A 1982 application cannot establish the prescription used in 1972.
+
+[Production reference](https://www.pacificrimcamera.com/rl/01702/01702.pdf#page=3)

@@ -152,23 +152,29 @@ const LENS_DATA = {
     },
   ],
 
+  // Inferred rims from US 5,548,447, PDF p. 2, Fig. 1 (8.500 px/mm at 870 px long side).
   surfaces: [
-    { label: "1", R: 18.597, d: 2.442, sd: 14.0, medium: 1 },
-    { label: "2", R: 25.3692, d: 0.096, sd: 13.6 },
-    { label: "3", R: 17.9484, d: 2.91, sd: 9.7, medium: 2 },
-    { label: "4", R: 24.8694, d: 0.324, sd: 7.8 },
+    { label: "1", R: 18.597, d: 2.442, sd: 10.7, medium: 1 },
+    { label: "2", R: 25.3692, d: 0.096, sd: 10.7 },
+    { label: "3", R: 17.9484, d: 2.91, sd: 9.3, medium: 2 },
+    { label: "4", R: 24.8694, d: 0.324, sd: 9.3 },
     { label: "5", R: 31.839, d: 0.972, sd: 7.8, medium: 3 },
-    { label: "6", R: 13.3884, d: 1.986, sd: 8.2 },
-    { label: "7", R: 32.5086, d: 2.676, sd: 8.2, medium: 4 },
-    { label: "8", R: 69.3306, d: 3.444, sd: 8.8 },
+    { label: "6", R: 13.3884, d: 1.986, sd: 7.8 },
+    { label: "7", R: 32.5086, d: 2.676, sd: 6.4, medium: 4 },
+    { label: "8", R: 69.3306, d: 3.444, sd: 6.4 },
     { label: "STO", R: "flat", d: 3.444 },
-    { label: "9", R: -31.6698, d: 2.082, sd: 8.4, medium: 5 },
+    { label: "9", R: -31.6698, d: 2.082, sd: 7.8, medium: 5 },
     { label: "10", R: -22.1628, d: 0.96, sd: 7.8 },
-    { label: "11", R: -14.5392, d: 1.02, sd: 7.8, medium: 6 },
+    { label: "11", R: -14.5392, d: 1.02, sd: 9.4, medium: 6 },
     // Common cemented interface: patent R12/R13 = -453.111 at f=100; duplicate zero gap omitted.
-    { label: "12", R: -271.8666, d: 4.194, sd: 9.6, medium: 7 },
-    { label: "14", R: -19.728, sd: 11.9 },
+    { label: "12", R: -271.8666, d: 4.194, sd: 9.4, medium: 7 },
+    { label: "14", R: -19.728, sd: 10 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "This fixed lens forms its image on film. The prescription has no sensor stack.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 0.7,

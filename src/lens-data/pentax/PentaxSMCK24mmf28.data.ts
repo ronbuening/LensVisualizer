@@ -212,6 +212,7 @@ const LENS_DATA = {
       R: 10.464,
       d: 5.544,
       sd: 9.4,
+      rimExtensionSd: 13.2, // L2 shoulder in the Pentax section
     },
     {
       label: "5",
@@ -304,6 +305,10 @@ const LENS_DATA = {
       sd: 10.18,
     },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 39.981 mm air gap after surface 17 ends within 0.001 mm of paraxial focus.",
+  },
   focus: {
     closeFocusM: 1000000000000000.0,
     description:

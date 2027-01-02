@@ -56,3 +56,9 @@ Catalog version: local working tree, 2026-06-25
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2027-01-01 — Optical layout and production evidence
+
+DE 1089183 Table 1 Fig. 1a infinity. W. D. Emmanuel, La pratique du Contaflex, printed p. 23, 35 mm row, read right to left. Guide text identifies the 3.2/35. The large front bonded shell with stepped hollow second piece, long air space, stepped collector, positive with lower trailing shoulder, slender fifth and fixed three-piece Tessar block agree. Vertical strokes behind the biconcave differ from the patent stop before it. The view is unscaled and focus is unspecified. Do not move the modeled stop or assign exact step widths.
+
+[cameramanuals.org, PDF p. 13](https://cameramanuals.org/zeiss_ikon/contaflex_la_pratique_du-01.pdf#page=13)

@@ -173,6 +173,11 @@ const LENS_DATA = {
     { label: "13", R: "flat", d: 2.1, sd: 8.2, medium: 7 },
     { label: "14", R: -24.3684, d: 36.714083, sd: 8.2 }, // printed 36.96 (BF 1.32 ×28); re-solved for paraxial focus
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 0.6,
@@ -180,7 +185,7 @@ const LENS_DATA = {
       "Focus travel is not modeled: JP 1969-025743 B, Example 2 supplies one fixed optical state only; 0.6 m is production minimum-focus metadata and no internal focus motion is modeled.",
   },
 
-  aperture: { nominalFNumber: 3.499999895, fStops: [3.5, 4, 5.6, 8, 11, 16] },
+  aperture: { blades: 6, nominalFNumber: 3.499999895, fStops: [3.5, 4, 5.6, 8, 11, 16] },
 
   groups: [
     { text: "FRONT NEGATIVE GROUP", fromSurface: "1", toSurface: "6" },

@@ -105,3 +105,9 @@ Left open.
 - The source tabulates all three infinity states. The focal lengths match (82 / 140 / 195 mm).
 - The zoom gaps after S7, S14 and S19 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Production geometry follow-up
+
+JP S64-39542 A Example 1, Fig. 1 at 82 mm infinity. The archived AF 80–200 APO section has a short D7, long D14, two thin leading positives before a deep cemented pair, square second unit, narrower third unit and separated low rear components. It supports level rims in Group II. The two small edge clearances remain numerical constraints.
+
+[Production reference](https://minolta.eazypix.de/AF/80-200_2,8_apo_cross.jpg)

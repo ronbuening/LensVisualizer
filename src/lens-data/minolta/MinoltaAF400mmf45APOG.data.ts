@@ -203,6 +203,10 @@ const LENS_DATA = {
     { label: "14", R: -72.625, d: 31.0, sd: 22.0 },
     { label: "STO", R: "flat", d: 160.515012 },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 160.515 mm air gap after surface STO ends within 0.001 mm of paraxial focus.",
+  },
 
   focus: {
     closeFocusM: 3.0,
@@ -226,7 +230,7 @@ const LENS_DATA = {
 
   gaps: { "6": { label: "T6", values: [[29.311, 43.262]] }, "12": { label: "T12", values: [[21.978, 8.028]] } },
 
-  aperture: { nominalFNumber: 4.59, fStops: [4.5, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32 },
+  aperture: { blades: 9, nominalFNumber: 4.59, fStops: [4.5, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32 },
 
   groups: [
     { text: "Gr1", fromSurface: "1", toSurface: "6" },

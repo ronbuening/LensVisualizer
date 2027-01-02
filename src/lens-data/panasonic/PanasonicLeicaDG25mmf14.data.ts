@@ -174,14 +174,16 @@ const LENS_DATA = {
 
   /* ── Surface prescription ── */
   /* (moved from asph) ── Aspherical coefficients ── */
+  // Inferred rims from JP 2013-003324 A, PDF p. 25, Fig. 6 (1.900 px/mm at 870 px long side).
+  // Flat lands from cap to blank radius on 4 (8 to 10.6 mm), 5 (8.5 to 10.6 mm), 15 (8.5 to 10 mm).
   surfaces: [
-    { label: "1", R: 21.177, d: 5.484, sd: 16.0, medium: 1 },
-    { label: "2", R: 63.532, d: 2.26, sd: 14.0 },
-    { label: "3", R: 58.354, d: 0.85, sd: 9.5, medium: 2 },
-    { label: "4", R: 10.98, d: 8.267, sd: 8.5 },
-    { label: "5", R: -15.293, d: 0.85, sd: 8.5, medium: 3 },
-    { label: "6", R: 24.969, d: 5.702, sd: 8.5, medium: 4 },
-    { label: "7", R: -23.599, d: 0.15, sd: 10.5 },
+    { label: "1", R: 21.177, d: 5.484, sd: 14.8, medium: 1 },
+    { label: "2", R: 63.532, d: 2.26, sd: 14.8 },
+    { label: "3", R: 58.354, d: 0.85, sd: 10.6, medium: 2 },
+    { label: "4", R: 10.98, d: 8.267, sd: 8, rimExtensionSd: 10.6 },
+    { label: "5", R: -15.293, d: 0.85, sd: 10.6, rimCutDepthMm: 2.58, medium: 3 },
+    { label: "6", R: 24.969, d: 5.702, sd: 10.6, medium: 4 },
+    { label: "7", R: -23.599, d: 0.15, sd: 10.6 },
     { label: "8", R: -54.332, d: 1.852, sd: 10.5, medium: 5 },
     { label: "9", R: -35.3, d: 0.15, sd: 10.8 },
     { label: "10", R: 37.631, d: 0.85, sd: 10.8, medium: 6 },
@@ -192,11 +194,11 @@ const LENS_DATA = {
       label: "14A",
       R: 178.946,
       d: 1.0,
-      sd: 8.5,
+      sd: 10,
       medium: 8,
       asphere: { K: 0, A4: -1.4596e-5, A6: -4.8875e-8, A8: 1.6079e-9, A10: -1.3165e-11, A12: 3.9375e-14 },
     },
-    { label: "15", R: 25.25, sd: 8.5 },
+    { label: "15", R: 25.25, sd: 8.5, rimExtensionSd: 10 },
     {
       label: "16A",
       R: 75.959,
@@ -213,6 +215,10 @@ const LENS_DATA = {
       asphere: { K: 0, A4: 1.3251e-5, A6: 2.7617e-7, A8: -5.5022e-9, A10: 5.2887e-11, A12: -1.6396e-13 },
     },
   ],
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The 21.160 mm air gap after surface 17A ends within 0.002 mm of paraxial focus.",
+  },
 
   /* ── Focus configuration ── */
   focus: {

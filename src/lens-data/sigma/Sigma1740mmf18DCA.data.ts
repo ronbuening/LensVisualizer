@@ -290,6 +290,8 @@ const LENS_DATA = {
     },
   ],
 
+  // Fig. 1. The first rim spans about 236 px at 40.4 mm diameter.
+  // Extend S2 from 16.2 to 20.2 mm.
   surfaces: [
     {
       label: "1A",
@@ -307,7 +309,7 @@ const LENS_DATA = {
         A14: 6.2892e-21,
       },
     },
-    { label: "2", R: 27.8483, d: 5.9106, sd: 16.2 },
+    { label: "2", R: 27.8483, d: 5.9106, sd: 16.2, rimExtensionSd: 20.2 },
     {
       label: "3A",
       R: 75.5339,
@@ -376,6 +378,10 @@ const LENS_DATA = {
       { focalLengthMm: 38.701, published: true, label: "38.7 mm" },
     ],
     step: 0.002,
+  },
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The final air gap ends within 0.002 mm of paraxial focus across the modeled zoom stations.",
   },
 
   focus: {

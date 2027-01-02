@@ -146,6 +146,11 @@ const LENS_DATA = {
     { label: "6", R: 55.6, d: 11.0, sd: 21.5, medium: 4 },
     { label: "7", R: -82.3, d: 184.399752680287, sd: 22.0 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The large-format prescription ends at the image plane without a digital back or cover glass.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: {
@@ -155,7 +160,7 @@ const LENS_DATA = {
   },
 
   /* ── Aperture configuration ── */
-  aperture: { nominalFNumber: 4.5, fStops: [4.5, 5.6, 8, 11, 16] },
+  aperture: { nominalFNumber: 4.5, fStops: [4.5, 5.6, 8, 11, 16, 22, 32, 45, 64], maxFNumber: 64, blades: 15 },
 
   groups: [
     { text: "G1 (+)", fromSurface: "1", toSurface: "2A" },

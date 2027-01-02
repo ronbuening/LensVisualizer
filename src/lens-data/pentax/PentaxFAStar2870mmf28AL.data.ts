@@ -720,6 +720,10 @@ const LENS_DATA = {
       },
     ],
   },
+  sensorStack: {
+    source: "air",
+    note: "The prescription lists no camera glass. The final air gap ends within 0.005 mm of paraxial focus across the modeled zoom stations.",
+  },
   focus: {
     closeFocusM: 0.43,
     keyframes: [0, 1],
@@ -727,6 +731,7 @@ const LENS_DATA = {
       "Finite focusing is not modeled: the patent tabulates infinity only, and both focus positions repeat the infinity spacings at every zoom setting. Pentax specifies a 0.43 m minimum focus distance, but no focusing movement is published. The wide, middle and tele spacings are printed; the middle and tele image planes follow from G3 and the stop staying fixed, because the patent's constant 39.87 mm fB is a printing error. Positions between them are interpolated, not the factory cam.",
   },
   aperture: {
+    blades: 8,
     nominalFNumber: 2.8,
     fStops: [2.8, 4, 5.6, 8, 11, 16, 22],
     maxFNumber: 22,

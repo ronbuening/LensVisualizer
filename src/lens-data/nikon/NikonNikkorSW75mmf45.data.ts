@@ -182,7 +182,7 @@ const LENS_DATA = {
    */
   surfaces: [
     { label: "1", R: 79.79625, d: 1.32, sd: 26.0, medium: 1 },
-    { label: "2", R: 19.84575, d: 13.395, sd: 17.6 },
+    { label: "2", R: 19.84575, d: 13.395, sd: 17.6, rimExtensionSd: 26 },
     { label: "3", R: 26.95725, d: 20.4225, sd: 16, medium: 2 },
     { label: "4", R: -23.7075, d: 0.66, sd: 10.2, medium: 3 },
     { label: "5", R: 33.903, d: 2.4825, sd: 10.2, medium: 4 },
@@ -194,6 +194,11 @@ const LENS_DATA = {
     { label: "10", R: -19.04325, d: 1.2375, sd: 15.0, medium: 7 },
     { label: "11", R: -33.40725, d: 52.248538042606974, sd: 20.0 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The large-format prescription ends at the image plane without a digital back or cover glass.",
+    comparisonAir: true,
+  },
 
   /* ── Focus configuration ── */
   focus: {

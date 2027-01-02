@@ -167,13 +167,18 @@ const LENS_DATA = {
     { label: "12", R: 118.385, d: 3.175, sd: 15.3, medium: 7 },
     { label: "13", R: -137.0, d: 36.6, sd: 15.3 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The source describes a film system with no sensor glass at the image plane.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 0.36,
     description: "Infinity prescription only; the patent gives no focus travel. The production lens focuses to 0.36 m.",
   },
 
-  aperture: { nominalFNumber: 1.4, fStops: [1.4, 2, 2.8, 4, 5.6, 8, 11, 16] },
+  aperture: { blades: 6, nominalFNumber: 1.4, fStops: [1.4, 2, 2.8, 4, 5.6, 8, 11, 16] },
 
   groups: [
     { text: "FRONT", fromSurface: "1", toSurface: "6" },

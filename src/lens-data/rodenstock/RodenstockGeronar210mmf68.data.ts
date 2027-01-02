@@ -114,15 +114,21 @@ const LENS_DATA = {
     },
   ],
 
+  // Inferred rims from DE 28 18 394 B1, PDF p. 3, optical section (8.501 px/mm at 870 px long side).
   surfaces: [
     { label: "1", R: 33.285, d: 5.25, sd: 16.9, medium: 1 },
     { label: "2", R: -1030.281, d: 3.402, sd: 16.9 },
     { label: "3", R: -151.41, d: 0.798, sd: 15.5, medium: 2 },
     { label: "4", R: 30.534, d: 4.809, sd: 15.5 },
     { label: "STO", R: "flat", d: 16.254 },
-    { label: "5", R: 377.58, d: 8.106, sd: 28.0, medium: 3 },
-    { label: "6", R: -141.393, sd: 28.0 },
+    { label: "5", R: 377.58, d: 8.106, sd: 21, medium: 3 },
+    { label: "6", R: -141.393, sd: 21 },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The large-format prescription ends at the image plane without a digital back or cover glass.",
+    comparisonAir: true,
+  },
 
   focus: {
     closeFocusM: 2.0,
@@ -132,7 +138,7 @@ const LENS_DATA = {
 
   gaps: { "6": { label: "BF", values: [[177.896912, 206.359055]] } },
 
-  aperture: { nominalFNumber: 6.8, fStops: [6.8, 8, 11, 16, 22, 32, 45], maxFNumber: 45 },
+  aperture: { nominalFNumber: 6.8, fStops: [6.8, 8, 11, 16, 22, 32, 45, 64], maxFNumber: 64 },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "2" },

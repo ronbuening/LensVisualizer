@@ -22,9 +22,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║ and no close-focus spacings. The 0.14 m closeFocusM value is Fujifilm's    ║
  * ║ product-level minimum distance; focus travel is not modeled.               ║
  * ║                                                                            ║
- * ║ Rear normalization: patent cover/filter plate PP is excluded. Its optical  ║
- * ║ effect is folded into the final air-equivalent M15-to-image spacing of      ║
- * ║ 5.6208142155 mm.                                                           ║
+ * ║ Table 7 M15–M17: 2.50 mm air, then the 2.80 mm camera-side PP plate.       ║
+ * ║ The unprinted trailing air preserves the 5.6208142155 mm paraxial BF.      ║
  * ║                                                                            ║
  * ║ Semi-diameters: the patent supplies none. SDs are a disclosed constrained   ║
  * ║ model derived from d-line ray envelopes, the published field and stop,      ║
@@ -300,8 +299,27 @@ const LENS_DATA = {
     { label: "20", R: -12.593, d: 1.1, sd: 10.2, medium: 11 },
     { label: "21", R: -45.06, d: 0.2, sd: 10.2 },
     { label: "22", R: 46.628, d: 2.88, sd: 12.6, medium: 12 },
-    { label: "23", R: "flat", d: 5.6208142155, sd: 12.6 },
+    { label: "23", R: "flat", d: 2.5, sd: 12.6 },
   ],
+  rearPlates: [
+    {
+      label: "PP",
+      thicknessMm: 2.8,
+      nd: 1.5168,
+      vd: 64.2,
+      glass: "N-BK7",
+      gapAfterMm: 5.6208142155 - 2.5 - 2.8 / 1.5168,
+      source: "US 2015/0226942 A1, Table 7 M15–M17. Trailing air from paraxial back focus.",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The master lens includes optical member PP between its final lens and the image plane, representing camera-side cover glass or filters.",
+      },
+    },
+  ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   focus: {
     closeFocusM: 0.14,
