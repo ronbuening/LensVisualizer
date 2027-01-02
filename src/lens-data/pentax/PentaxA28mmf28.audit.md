@@ -121,3 +121,17 @@ Kogaku Kogyo Co., Ltd." is the catalog's spelling for all 33 Asahi files (front 
 Kaisha).
 
 Open: the iris position, as above.
+
+## 2026-12-31 - Production reference check
+
+US 4,468,100, Example 1, Fig. 1 at infinity. The middle A 28 mm on p. 36 shows the two large front shells stepping down to the third positive, then the smaller positive, flared cemented pair and thin last lens. The diaphragm marks sit closer to L4 than the modeled midpoint of d6. The earlier section estimate puts them about 4.3 mm behind S6 instead of 2.31 mm. The patent does not dimension that coordinate. Keep the station and rear opening provisional pending a better axial measurement.
+
+[Source](https://www.cameramanuals.org/lenses/pentax_smc_a_lenses.pdf#page=39)
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+US 4468100 Example 1 Fig. 1 infinity. Asahi A-series booklet printed p. 36 center, identified between 24 and 35 mm. Two nested object-convex shells reduce into two near-plano collectors flanking the stop, then a negative waist, closely curved L6 and broader L7. Seven separate lenses and iris region match. The iris mark lies closer to L4 but cannot calibrate d6. Five blades separately corroborated.
+
+Record 5 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[cameramanuals.org, PDF p. 39](https://www.cameramanuals.org/lenses/pentax_smc_a_lenses.pdf#page=39) · [ntphotoworks.com](https://ntphotoworks.com/pentax-smc-a-28mm-f2-8-wide-angle-2/) · [pentaxforums.com](https://www.pentaxforums.com/lensreviews/SMC-Pentax-A-28mm-F2.8-Lens.html?page=2&reviewasc=1&reviewsort=author)

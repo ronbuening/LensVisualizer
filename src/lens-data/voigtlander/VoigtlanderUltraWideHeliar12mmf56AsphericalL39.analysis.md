@@ -223,11 +223,10 @@ taking the height where each drawn curve ends, and are floor-checked by exact ra
 value. Surface 2 is held at its rim-slope limit and surface 4 at its air-gap limit. The front of L12 is the 12.6 mm
 blank the figure draws; it closes 92% of the L11–L12 air gap without touching L11, so this lens sets its air-gap
 limit to 92% in place of the default 90%. L23 carries the 5.1 mm rim the figure draws, which stands above the
-L31–L32 doublet behind the stop. The figure ends L41's front concave at 4.8 mm and continues that face as a flat
-annulus out to the 8.25 mm rim, so L41 is drawn as a flat-fronted block. The cross-section joins the front and
-rear rims of an element with one straight edge and cannot draw that annulus; the concave is therefore carried
-to 5.2 mm, 0.4 mm past its drawn end and the largest height at which L41's front rim stays behind L32's rear
-rim, which leaves L41 as a truncated cone that is as full as it can be without cupping the doublet.
+L31–L32 doublet behind the stop. The rear faces of L11, L12 and L21 end in flat lands extending to the
+17, 12.6 and 8 mm outer radii. At the front of L41 the patent draws a shallow concavity ending near 4.8 mm
+and a flat annulus out to about 8.25 mm. The model keeps the 5.2 mm cap just behind L32 and extends the flat
+face to 8.2 mm. These lands represent the glass outside the optical openings.
 Positive edge thickness, real rim angle, conic domain and shared-radial-band air-gap intrusion were checked.
 The minimum sampled element edge thickness is 0.960000000 mm.
 Real state-native project render diagnostics show zero hidden trim; no geometry exception is introduced.

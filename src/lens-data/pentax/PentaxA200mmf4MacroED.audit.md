@@ -26,3 +26,11 @@ Patent: US4666260; Column 4, Example 1 table heading WD and final d13 value (62.
 Reference: patent-defined. The patent states: “WD, the distance between the object and the first lens surface”.
 
 The paraxial image offset is -0.066999373 mm (-3.565040 diffraction depths); verdict `consistent`, `referenceDiscriminated: true`. The alternative `image-plane` reference gives -351.485183436 mm (-9744.788748 depths). All authored prescription, focus-gap and image-plane values are retained.
+
+## 2027-01-01 — Production specifications and optical evidence
+
+US 4666260 Example 1 Fig. 1 infinity and unit magnification. Both the K-Mount Page and Kamerastore specify eight blades for the manual A★ Macro 200 mm f/4 ED. The FA★ has a different diaphragm. The external barrel does not resolve floating group positions.
+
+Record 8 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[kmp.pentaxians.eu](https://kmp.pentaxians.eu/lenses/tele/a200f4-macro/) · [kamerastore.com](https://kamerastore.com/en-us/products/pentax-200mm-f4-smc-ed-pentax-a-macro-pentax-k)

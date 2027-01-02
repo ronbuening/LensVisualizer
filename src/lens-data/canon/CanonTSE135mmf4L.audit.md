@@ -68,3 +68,9 @@ This is a scoped source/catalog assignment follow-up, not a new whole-lens shape
 The patent prints a magnification and no object distance for this state. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 — Rear doublet rim
+
+[Canon Camera Museum section](https://global.canon/ja/c-museum/wp-content/uploads/2018/10/ef465-lens-construction.png) and JP 2018-132674 A, Fig. 1(A), p. 15, both put the rear doublet at approximately the height of the adjacent cemented pair. The Canon half-height is about 40 px over a roughly 248 px glass span (105.44 mm), or 17 mm. The patent gives roughly 15–16 mm with the drawing uncertainty above. S17–19 now share the adjacent 17.3 mm estimate. The former 20.8–21 mm tips ran beyond both sections. No distinct flat land or depth cut is visible there. The resolved S7 shoulder stays intact.
+
+Wide-open sensor-locked trial, three focus settings, five shifts and five tilts, center and four corners, seven radial rings and 24 azimuth samples. The same 353 of 375 samples returned throughput. Four changed by over 0.1%, with a maximum reduction of about 3%. The 22 missing samples remain unresolved. The 14.19° infinity chief solve converges in both versions.

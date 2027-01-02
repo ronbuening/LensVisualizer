@@ -19,8 +19,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  The patent's terminal dummy plane (surface 27) is omitted. Its    ║
  * ║  D(27) spacing is folded into the final surface-to-image distance. ║
  * ║  The patent does not tabulate the diaphragm diameter at each focus ║
- * ║  state. The stop radius is derived from nominal f/2.8;             ║
- * ║  the original calibration targeted F/2.89 at infinity.             ║
+ * ║  state. The iris radius follows the infinity value of f/2.89     ║
+ * ║  in Embodiment 7. Tamron markets this lens as f/2.8.              ║
  * ║  The axial D(14) focus spacing remains variable.                   ║
  * ║                                                                    ║
  * ║  SEMI-DIAMETERS are inferred from combined paraxial marginal- and  ║
@@ -337,7 +337,7 @@ const LENS_DATA = {
     "26": { label: "BF", values: [[47.033197, 47.073197, 47.057997]] }, // printed 46.7393 / 46.7793 / 46.7641; re-solved for paraxial focus, +0.293897 carried to the near rows
   },
 
-  aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32, blades: 9 },
+  aperture: { nominalFNumber: 2.89, fStops: [2.8, 4, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32, blades: 9 },
 
   groups: [
     { text: "G1 (+) / FIXED", fromSurface: "1", toSurface: "7" },

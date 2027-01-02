@@ -23,7 +23,7 @@ Several independent features converge on the smc PENTAX-D FA645 25mm F4 AL[IF] S
 6. The patent is organized around a flat internal optical-filter plate between the theoretical front and rear groups. The production lens incorporates a built-in pull-out holder for a 40.5 mm circular polarizing filter.
 7. The patent priority date precedes the February 8, 2011 production-lens announcement by less than six months.
 
-One group-count caveat remains explicit. The final LensVisualizer prescription contains 12 refractive elements in seven modeled air-separated refractive groups after the patent's internal OP plate is omitted under current data rules. RICOH IMAGING lists the production lens as 12 elements in 8 groups. The manufacturer does not publish the counting convention that explains the one-group difference, so the analysis leaves that difference unresolved rather than assigning the additional production group to OP.
+The production specification lists 12 elements in eight groups. The model has seven air-separated groups of powered lenses and the internal OP filter. The filter is drawn separately and excluded from the powered element count. The manufacturer does not specify how it counts the filter.
 
 ## Optical Architecture
 
@@ -141,7 +141,7 @@ The reconstructed endpoint is:
 
 The two variable gaps change by equal and opposite amounts, preserving the fixed sum of 71.39 mm around the moving block. A paraxial conjugate solve from the raw patent physical coordinates predicts `|m| = 0.112411`, consistent with the manufacturer's rounded 0.11× specification. That agreement is a cross-check of the reconstruction, not an additional input constraint.
 
-The 0.4 m value stored as `closeFocusM` remains production metadata. Because the OP plate is omitted by an air-equivalent coordinate normalization, the normalized LensVisualizer axial track is shorter than the raw physical patent track and is not used to redefine the manufacturer's MFD reference.
+The focus reconstruction uses the physical 0.4 m object-to-image distance, including the internal plate.
 
 ## Aspherical Surfaces
 
@@ -163,19 +163,13 @@ The two F2 surfaces provide paired non-spherical freedom within the negative fro
 
 The positive quartic term on each surface increases positive polynomial sag with radius; the higher-order terms shape that departure differently on the two F2 faces and on R7. No manufacturing process for these specific aspheres is inferred from the prescription alone.
 
-## Distortion-Control Strategy and Plate Normalization
+## Distortion-Control Strategy and Internal Filter
 
 The central concept of US 8,422,143 B2 is the placement of a flat parallel plate between the theoretical negative front group and the positive rear group. The patent states that an oblique ray exits a parallel plate at the same angle but laterally displaced; at the selected location that displacement adds positive distortion intended to counter the negative distortion generated ahead of the diaphragm.
 
 In Example 1 the source plate OP occupies patent surfaces 10 and 11, has thickness **3.00 mm**, and uses `nd = 1.51680`. The patent further states that when the optical filter is not used, a dummy plate of the same thickness is inserted to prevent focus shift. This design premise is consistent with the production lens's built-in pull-out C-PL holder, but the product source does not identify the patent embodiment.
 
-Current LensVisualizer data rules exclude filters and dummy plates from ordinary sequential prescriptions. The final data file therefore omits OP and replaces the physical surface-9-to-surface-12 region with an air-equivalent spacing that preserves the plate region's paraxial reduced distance:
-
-- raw physical 9→12 distance: `5.00 + 3.00 + 19.37 = 27.37 mm`;
-- air-equivalent plate thickness: `3.00 / 1.51680 = 1.977848 mm`;
-- modeled 9→12 air spacing: **26.347848 mm**.
-
-This normalization shortens the modeled physical track by **1.022152 mm** while preserving the paraxial translation through the omitted plate region. The patent's raw `L = 195.91 mm` remains a source fact; the normalized modeled first-surface-to-image track is **194.887848 mm**. This is a modeling normalization, not a correction to the patent prescription.
+The model traces the plate at its physical position. From surface 9 to 12, the path crosses **5.00 mm of air, 3.00 mm of glass and 19.37 mm of air**. The physical track is 195.91 mm. Replacing the plate with 1.977848 mm of air would preserve first-order translation but change oblique ray displacement and remove the plate’s dispersion.
 
 The patent also contains a source-level inconsistency in its printed Formula 1: the second square-root denominator is printed with `N − sin²θ`, whereas Snell-law geometry for a parallel plate requires an `N²` term. The final data file does not use that printed expression to derive any surface value, and no silent numerical correction is applied to Tables 1–3 or to the prescription itself.
 
@@ -209,7 +203,7 @@ $$
 \frac{d}{f}=0.116756,
 $$
 
-which satisfies the condition and reproduces the patent's rounded 0.117. This second check deliberately uses the source plate thickness even though OP is not retained as a LensVisualizer element.
+which satisfies the condition and reproduces the patent's rounded 0.117.
 
 ## Verification Summary
 

@@ -119,3 +119,11 @@ focal lengths. The file therefore carries the patent column and the default per-
 - The source tabulates all three infinity states. The focal lengths match (14.71 / 32.0597 / 69.8725 mm).
 - The zoom gaps after S2, S9, S16A, S18, S20A and S25 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2027-01-01 — Production specifications and optical evidence
+
+US 20080218875A1 Example 1 Fig. 1 wide infinity. The DSC-R1 field report at 35mmc identifies a regular seven-sided opening from stopped-down specular highlights. Record seven iris leaves separately from the leaf shutter. Sony’s preliminary data sheet does not resolve the moving groups in section.
+
+Record 7 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[35mmc.com](https://www.35mmc.com/12/07/2024/sony-r1-the-original-from-2005-revisited-sony-and-aps-c-part-1-of-3/) · [gostreetphoto.com, PDF p. 2](https://www.gostreetphoto.com/wp-content/uploads/SONY-DSC-R1-BROCHURE-1.pdf#page=2)

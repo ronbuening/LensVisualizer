@@ -193,7 +193,7 @@ const LENS_DATA = {
       "The production minimum focus distance is 0.25 m from the film plane; focus travel is not modeled.",
   },
 
-  aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16] },
+  aperture: { blades: 6, nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
   groups: [],
   doublets: [],

@@ -31,3 +31,11 @@ Patent: DE 2444954 A1, Patentanspruch 2
 `focus.closeFocusM` 1 → 1.135 m. The close-focus distance now records where the authored close row focuses — its paraxial in-focus object-to-image distance — so the close-focus label and `closeFocusM` agree within 2 %. The old value was up to 13.5 % from that row. No gap, keyframe, published flag or other optical value changed.
 
 - Why the old value differed: bellows focus; the 1 m endpoint is a UI extension, not a maker MFD.
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+DE 2444954 A1 claim 2 common figure at infinity. LINOS distinguishes 90/4.5 size 1, 82 mm filter and 105° from 90/6.8 size 0, 67 mm filter and 102°. Different six and eight glass versions. No basis to import the inner steps of the slower version. Rodenstock and both equipment tables give f/45 as final stop. Use the 90 mm f/4.5 row with the M82 filter and 98 mm flange distance. The f/45 limit applies to the Copal 1 shutter.
+
+Change the smallest selectable aperture from f/64 to f/45. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[Rodenstock Grandagon-N, PDF p. 1](https://arca-swiss-magasin.com/contents/fr/rodenstock_grandagon-n.pdf#page=1) · [Rodenstock Grandagon-N, PDF p. 2](https://arca-swiss-magasin.com/contents/fr/rodenstock_grandagon-n.pdf#page=2) · [Rodenstock Grandagon-N, PDF p. 4](https://nielspn.dk/files/apo-grandagon%20grandagon-n.pdf#page=4) · [cambo.com, PDF p. 2](https://www.cambo.com/download/161#page=2) · [pacificrimcamera.com, PDF p. 8](https://www.pacificrimcamera.com/rl/02097/02097.pdf#page=8)

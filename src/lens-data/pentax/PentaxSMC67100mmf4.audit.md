@@ -29,3 +29,9 @@ The close row was the patent's short-distance state for use with the close-up at
 - Checks: validator clean; `audit:aperture`, `audit:image-circle`, `audit:field-coverage` and `audit:surface` pass, as before; the f/4 axial beam traces unclipped at the 0.886, 0.591 and 0.443 m rows.
 
 Text sync: header focus note, focus comment and description, analysis Focus Mechanism (attachment-state explanation, reconstruction table and limits).
+
+## 2026-12-31 - Production reference check
+
+US 6,002,533, Embodiment 1, Table 1. Figs. 1 and 3 show the attachment plus the six-element LM at two conjugates. The earlier sheet selection on PDF p. 4 is Fig. 5, Embodiment 2. Disregard that overlay. The correct LM drawing has two tall outer components and a small pair facing across d11. The independent ray reconstruction is based on the same patent. It cannot certify the standalone rims or the assumed 0.443 m focus law.
+
+[Source 1](https://patents.google.com/patent/US6002533A/en) · [Source 2](https://pentaxlens.hatenablog.com/entry/2023/09/11/224759)

@@ -169,7 +169,7 @@ const LENS_DATA = {
 
   gaps: { "10": { label: "FOCUS", values: [[0.87, 10.4, 21.081081]] } },
 
-  aperture: { nominalFNumber: 2.3, fStops: [2.3, 2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { blades: 8, nominalFNumber: 2.3, fStops: [2.3, 2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
   /* ── Diagram annotations ── */
   groups: [

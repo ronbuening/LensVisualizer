@@ -242,3 +242,7 @@ No per-lens test file was added. Coordinator-owned full validation and batch del
 - The source tabulates all three infinity states. The focal lengths match (71.92 / 118.29 / 194.57 mm).
 - The zoom gaps after S8, S15 and S18 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Production section comparison
+
+[Canon optical section](https://allphotolenses.com/public/files/pdfs/f922a75a86fbe23e2edb83ba755a5d1b.pdf#page=10). EF Lens Work III p. 89 lower left, non-IS. JP2000284174A Fig. 1 wide at infinity. Thin separated positive, tall three-element cell, short negative train, two isolated blocks before and after stop and narrow three-piece terminal cluster agree. No clear land or cut resolved. At 194.57 mm iris-edge ray needs S4/S5 22.119 mm. Rounding to 22.2 mm crosses 22.152 contact. Retain 21 mm, f/4.324. The section establishes the illustrated arrangement only. Retain the patent prescription.

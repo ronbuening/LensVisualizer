@@ -40,3 +40,15 @@ Distance-reference basis: `patent-defined`. The patent states: “OD is a subjec
 - State 2/1: D5 G1-G2=40.54294, D11 G2 float=0.77704, D19 G3-G4=0.8, BF=60.80026, D13 G2-STO=7.42963 mm. The printed finite-spacing column matches these authored gaps.
 
 Residuals retain the authored prescription and image plane. Every declared state already has its published-focus flag.
+
+## 2026-12-31 - Design aperture at infinity
+
+[US 7,583,450 B2](https://patents.google.com/patent/US7583450B2/en), Example 4, Example 4, Zooming Data at infinity (PDF p. 21).
+
+Changed the infinity apertures from f/2.8, f/3.5, f/4.0 to f/2.88, f/3.5, f/4.08. The model derives the iris radius from the design speed and preserves the marketed rating. Axial trace at full aperture in station order gives f/2.880 (STO), f/3.500 (STO), f/4.080 (STO).
+
+## 2027-01-01 — Optical layout and production evidence
+
+US 7583450 B2 Example 4 Figs. 4(a–c), infinity and 250 mm. Reproduced SWD diagram against wide panel a. Tall bonded front, detached shell, high flanged pink negative adjacent to ED compound, narrow end, three low post-stop members and expanded ED rear stack agree. No evidence for a specific flat width or exact focus.
+
+[lenstip.com](https://www.lenstip.com/upload3/2853_zd_12_60_bud.jpg) · [lenstip.com](https://www.lenstip.com/206.3-Lens_review-Olympus_Zuiko_Digital_ED_12-60_mm_f_2.8-4.0_SWD_Build_quality.html) · [sec.gov, PDF p. 85](https://www.sec.gov/Archives/edgar/vprr/0702/07028240.pdf#page=85)

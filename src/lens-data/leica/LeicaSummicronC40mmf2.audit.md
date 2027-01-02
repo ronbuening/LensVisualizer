@@ -53,3 +53,17 @@ No further SD change: the remaining rim differences do not provide strong eviden
 **Assignees:** reviewed the 64-name corpus inventory and this publication. The four Panasonic publications share Panasonic Intellectual Property Management Co., Ltd.; the two German publications share Ernst Leitz GmbH. Existing canonical names are already consolidated. Historical legal renames and distinct subsidiaries remain separate.
 
 **Verification:** surface/image-circle audits, five-state render diagnostics, local-site wide/tele controls (zooms), disabled focus controls, and the required typecheck/format/lint/test/build gates.
+
+## 2026-12-31 - Production reference check
+
+DE 2 222 892 A1, Example 3, sole drawing on PDF p. 10, infinity. With a 2300 px page the 24.5984 mm vertex span covers about 708 px. The inner curves meet vertical lands about 200 px from the axis. The bevels begin around 240 px. Applied that local 1.2 ratio to the retained clear caps of 7.91 and 8.05 mm on S5 and S6. The lands end at 9.5 and 9.32 mm, the latter bounded by the existing cemented rim. This preserves the short vertical and the bevel without moving either optical limit. The independent 40/2 illustration shows both steps and the opposed doublets. The CL publication identifies the lens but the provenance of that separate section remains open.
+
+[Source 1](https://plaza.rakuten.co.jp/mikhama202/diary/202401130000/) · [Source 2](https://www.pacificrimcamera.com/rl/01665/01665.pdf)
+
+## 2027-01-01 — Production specifications and optical evidence
+
+DE 2222892 A1 Example 3 infinity, single section PDF p. 10. Leitz CL notice 112-92a/frz. I/74 PDF p. 3, upper 40 mm cutaway. Tall thin first meniscus, thick bonded front cup stepping down at the aperture, smaller opposed rear cup with bowed seam and broad nearly plano-front last positive align. The last rim appears close to front height in the brochure. Retain modeled S1 14.2 and S10 11.3 mm. The plate has no focus label or clear dimensions. Vogelius, Kamerastore and Shih document ten blades. AllPhotoLenses allows eight or ten, so qualify as the documented ten-blade version.
+
+Record 10 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[summilux.net, PDF p. 3](https://summilux.net/documents/LeicaCL-brochure.pdf#page=3) · [gear.vogelius.se](https://gear.vogelius.se/-reviews/leica-summicron-40/index.html) · [kamerastore.com](https://kamerastore.com/en-gb/products/leica-40mm-f2-summicron-c?variant=41449514598598) · [hugoshih.com](https://www.hugoshih.com/p/playing-with-vintage-lenses-leica-summicron-c-40mm-f2/) · [allphotolenses.com](https://allphotolenses.com/lenses/item/c_2937.html)

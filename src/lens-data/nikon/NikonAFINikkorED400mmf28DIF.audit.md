@@ -62,3 +62,19 @@ Patent: US 5,438,455 A.
 
 - Reference definition: “D0 represents the distance from an object to the first lens surface.” (PDF p. 8).
 - The authored gaps and image plane are retained.
+
+## 2026-12-31 — Aperture and production evidence
+
+US 5438455 A Embodiment 1 Fig. 1 infinity. Nikon AF-I manual p. 16 specifies f/2.8–22 on both aperture scales and 10/7 plus a dustproof front plate. The modeled patent filter sits behind the iris. The manual describes separate front glass. No supported dimensions to add the front glass. Retain the patent rear filter and broad front trio.
+
+Change the smallest selectable aperture from f/16 to f/22. Wide-open tracing and the stop radius are unchanged.
+
+[Nikon AF-I manual, PDF p. 16](https://cdn-10.nikon-cdn.com/pdf/manuals/archive/AF-I%20Nikkor%20ED%20400mm%20f-2.8%20D%20IF.pdf#page=16)
+
+## 2027-01-01 — Production section and aperture review
+
+US 5438455 Embodiment 1 Fig. 1 infinity. Rockwell reports nine straight blades specifically for the 400 mm f/2.8 AF-I. NikonDB agrees on the count. The comparison with the later AF-S does not transfer its focusing group.
+
+Record 9 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[mail.kenrockwell.com](https://mail.kenrockwell.com/nikon/40028afi.htm) · [nikondb.com](https://nikondb.com/lenses/v/1119/Nikkor-AF-I-400mm-f2.8D-IF-ED)

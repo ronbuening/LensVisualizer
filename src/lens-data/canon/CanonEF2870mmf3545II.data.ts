@@ -373,7 +373,7 @@ const LENS_DATA = {
   },
   aperture: {
     fStops: [3.6, 4.2, 4.6, 5.6, 8, 11, 16, 22, 29],
-    maxFNumber: 29,
+    maxFNumber: [22, 29],
     blades: 5,
   },
   groups: [

@@ -35,3 +35,9 @@ Gaussian EFL moves from 97.607135 to 97.613188 mm (middle) and from 146.196286 t
 - The source tabulates all three infinity states. The focal lengths match (72.164 / 97.746 / 146.388 mm).
 - The zoom gaps after S5, S12 and S15 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Production geometry follow-up
+
+JP S58-137812 A Example 1, Fig. 1 at 72 mm infinity. The archived 70–150/4 section corroborates the deep taper of the front doublet, tightly packed variator, broad D12 and low thin negative in G4. The small air spaces remain patent values.
+
+[Production reference](https://www.buhla.de/Foto/Konica/Objektive/e70-150_4.html)

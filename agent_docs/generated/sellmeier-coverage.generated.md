@@ -19,9 +19,9 @@ Preview the full glass report set with `npm run generate:glass-reports`.
 - **881** visible lenses fully covered by strict Sellmeier data
 - **9** lenses fully covered only after measured line-index data
 - **9** visible lenses fully covered only after measured line-index data
-- **13561 / 14951** non-air surfaces use strict catalog Sellmeier data
+- **13562 / 14952** non-air surfaces use strict catalog Sellmeier data
 - **90.7%** strict Sellmeier surface coverage overall
-- **13576 / 14951** non-air surfaces use trusted chromatic data
+- **13577 / 14952** non-air surfaces use trusted chromatic data
 - **90.8%** trusted chromatic coverage overall
 - **154 / 472** historical sodium D surfaces use name-verified catalog dispersion data
 - **294 / 355** native e-line surfaces use name-verified catalog Sellmeier data
@@ -629,6 +629,7 @@ Six-digit codes are not considered because their encoded coordinates are nd/νd.
 | [NIKON AI ZOOM-NIKKOR 80-200mm f/4](../../src/lens-data/nikon/NikonAINikkor80200mmf4.data.ts) | 13/13 | 13 | 13/13 |
 | [OLYMPUS M.ZUIKO DIGITAL ED 40-150mm f/4.0-5.6 R](../../src/lens-data/olympus/OlympusMZuiko40150mmf456R.data.ts) | 13/13 | 13 | 13/13 |
 | [PANASONIC LUMIX S PRO 50mm f/1.4](../../src/lens-data/panasonic/PanasonicSPro50mmf14.data.ts) | 13/13 | 13 | 13/13 |
+| [PENTAX SMC D FA645 25mm f/4 AL [IF] SDM AW](../../src/lens-data/pentax/PentaxDFA64525mmF4ALIFSDMAW.data.ts) | 13/13 | 13 | 13/13 |
 | [PENTAX SMC FA 28-105mm f/4-5.6 POWER ZOOM](../../src/lens-data/pentax/PentaxFA28105mmF456PowerZoom.data.ts) | 13/13 | 13 | 13/13 |
 | [SCHNEIDER-KREUZNACH VARIOGON 10-40mm f/2.8](../../src/lens-data/schneider-kreuznach/SchneiderVariogon281040.data.ts) | 13/13 | 13 | 13/13 |
 | [SCHNEIDER-KREUZNACH VARIOGON 8-40mm f/1.8](../../src/lens-data/schneider-kreuznach/SchneiderVariogon18840.data.ts) | 13/13 | 13 | 13/13 |
@@ -670,7 +671,6 @@ Six-digit codes are not considered because their encoded coordinates are nd/νd.
 | [PANASONIC LUMIX G VARIO 45-150mm f/4.0-5.6 ASPH. MEGA O.I.S.](../../src/lens-data/panasonic/PanasonicLumixGVario45150mmf456MegaOIS.data.ts) | 12/12 | 12 | 12/12 |
 | [PENTAX DA 14mm f/2.8 ED [IF]](../../src/lens-data/pentax/PentaxDA14mmf28EDIF.data.ts) | 12/12 | 12 | 12/12 |
 | [PENTAX HD D FA* 85mm f/1.4 ED SDM AW](../../src/lens-data/pentax/PentaxDFA85mmf14.data.ts) | 12/12 | 12 | 12/12 |
-| [PENTAX SMC D FA645 25mm f/4 AL [IF] SDM AW](../../src/lens-data/pentax/PentaxDFA64525mmF4ALIFSDMAW.data.ts) | 12/12 | 12 | 12/12 |
 | [PENTAX SMC FA* MACRO 200mm f/4 ED [IF]](../../src/lens-data/pentax/PentaxFAStarMacro200mmF4EDIF.data.ts) | 12/12 | 12 | 12/12 |
 | [SAMSUNG 18-55mm f/3.5-5.6 OIS](../../src/lens-data/samsung/SamsungNX1855mmf3556OIS.data.ts) | 12/12 | 12 | 12/12 |
 | [SAMYANG XP 35mm f/1.2](../../src/lens-data/samyang/SamyangXP35mmf12.data.ts) | 12/12 | 12 | 12/12 |

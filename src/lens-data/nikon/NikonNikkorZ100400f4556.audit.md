@@ -177,3 +177,9 @@ Patent: JP 2022-092388 A, Example 1.
 Reference basis: audit-resolved. The patent prints the distance without explicitly defining its reference; the first-surface interpretation is consistent and the image-plane interpretation is rejected by the conjugate audit.
 
 The source gap columns match the authored keyframes. The declarations preserve all optical surfaces, gaps, rear plates and the authored image plane.
+
+## 2026-12-31 - Design aperture at infinity
+
+[JP 2022-092388 A](https://patents.google.com/patent/JP2022092388A/en), Example 1, Figure 2(a) and Table 1 (PDF p. 26).
+
+Figure 2(a) gives the wide aperture of f/4.58. Table 1 (PDF p. 14) gives f/5.76 at the long end. The catalog had used that telephoto value for the wide-end comparison with the f/4.5 marking. Both modeled apertures and the optical prescription are unchanged. Axial trace at full aperture in station order gives f/4.580 (STO), f/5.760 (STO).

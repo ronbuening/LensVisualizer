@@ -95,3 +95,7 @@ The published intermediate gap geometry at focus control 0.0818 gives Gaussian o
 The patent prints a magnification and no object distance for these states. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 — Rim heights
+
+[Canon Camera Museum section](https://global.canon/ja/c-museum/wp-content/uploads/2021/10/rf496-lens-construction.png) compared with US 2021/0072505 A1, Fig. 1, PDF p. 2. The rear two elements have matching outer heights below the front menisci. The previous calibrated Fig. 1 measurements give 19 mm for both. Applied that value to S21–24. A centered wide-open trial at three focus positions showed no measurable change in corner transmission. These are inferred semi-diameters. Neither section resolves a separate flat land or a depth cut at the revised edges.

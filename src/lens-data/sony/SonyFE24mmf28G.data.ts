@@ -23,10 +23,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  keeps the patent's 18.907 mm gap; air-equivalent BF = 21.555 mm.  ║
  * ║                                                                    ║
  * ║  Note on semi-diameters: clear apertures are patent-listed H values.║
- * ║  The stop radius is derived from f/2.8; patent Fno = 2.884.         ║
- * ║  The patent H = 5.769 mm is treated as the local                    ║
- * ║  clear/effective radius rather than the aperture stop diameter      ║
- * ║  used for entrance-pupil sizing.                                    ║
+ * ║  The stop radius follows the patent design speed of f/2.884.      ║
+ * ║  Table 1 gives H = 5.769 mm at S6. This is the real-ray height,   ║
+ * ║  distinct from the paraxially derived stop radius.                ║
  * ║                                                                    ║
  * ║  Note on partial dispersion: the patent prints only ΔPgF, the      ║
  * ║  deviation from its own line through glasses C7 (PgF 0.5393,       ║
@@ -202,9 +201,11 @@ const LENS_DATA = {
     },
   ],
 
+  // JP 2022-030896 A, Fig. 1, PDF p. 19. The flat behind the front element
+  // continues from S2’s 7.32 mm optical radius to the 8.93 mm rim.
   surfaces: [
     { label: "1", R: 27.692, d: 0.9, sd: 8.93, medium: 1 },
-    { label: "2", R: 10.708, d: 6.301, sd: 7.32 },
+    { label: "2", R: 10.708, d: 6.301, sd: 7.32, rimExtensionSd: 8.93 },
     { label: "3", R: -29.255, d: 0.7, sd: 5.64, medium: 2 },
     { label: "4", R: 36.278, d: 0.2, sd: 5.42, medium: 3 },
     { label: "5A", R: 72.902, d: 2.215, sd: 5.41, asphere: { K: 0, A4: 1.6217e-4, A6: 5.4176e-7, A8: 1.8017e-8, A10: 0, A12: 0, A14: 0 } },
@@ -258,7 +259,7 @@ const LENS_DATA = {
 
   gaps: { "11": { label: "D(11)", values: [[4.52, 2.978]] }, "16A": { label: "D(16)", values: [[2.535, 4.077]] } },
 
-  aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 7 },
+  aperture: { nominalFNumber: 2.884, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 7 },
 
   /* ── Cover glass CG (patent Table 1 surfaces 19–20): traced, not drawn ── */
   rearPlates: [

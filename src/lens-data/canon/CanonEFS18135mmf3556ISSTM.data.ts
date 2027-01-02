@@ -415,7 +415,7 @@ const LENS_DATA = {
     },
   },
 
-  aperture: { fStops: [3.5, 4, 5.6, 8, 11, 16], blades: 7 },
+  aperture: { fStops: [3.5, 4, 5.6, 8, 11, 16, 22, 32, 36], maxFNumber: [22, 36], blades: 7 },
 
   groups: [
     { text: "L1 (+)", fromSurface: "2", toSurface: "6" },

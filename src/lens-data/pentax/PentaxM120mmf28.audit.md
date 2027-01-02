@@ -194,3 +194,9 @@ and measured from there 53.39 fits both lines within 0.01 while 53.93 misses bot
   −0.124, −0.159, still following Fig. 2. Edge distortion +0.91 % against +0.92 % plotted.
 - Transmission at f/2.8: 97 % at 5.1° and 72 % at the field edge (98 % and 72 % before). No semi-diameter changed.
   Surface, aperture, image-circle and field-coverage audits pass.
+
+## 2026-12-31 - Production reference check
+
+US 4,134,645, Example 1, Fig. 1 at infinity. The bottom section on printed p. 17 identifies the 120/2.8 without the M designation carried by the adjacent 85 and 100. Its large gap lies ahead of a thick concave-backed block, and the rear pair meets at an internal interface. It cannot certify the M version with three large singles before the long gap and two separated small menisci behind it.
+
+[Source](https://allphotolenses.com/public/files/pdfs/115628ebbd0fc71e9ac76c52cfd565c0.pdf#page=18)

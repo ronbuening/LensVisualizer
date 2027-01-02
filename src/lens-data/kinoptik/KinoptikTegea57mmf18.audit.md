@@ -32,3 +32,16 @@ Canonicalized the shared Kinoptik assignee spelling and registered the Kinoptik 
 The localhost silhouette was compared directly with Fig. 1, including the four small rear optical rims. No additional SD change is justified. The manufacturer brochure (page 4) specifies standard 16 mm coverage and fixed focus. Added the 10.26 × 7.49 mm camera format (12.70 mm minimum diagonal), and replaced the secondary 19-inch close-focus claim with the manufacturer fixed-focus description. This diagonal is a format requirement, not a measured maximum image circle. Focus stays disabled at infinity; no zoom travel exists.
 
 Assignee review: all three Kinoptiks use the same canonical Les Appareils de Precision Kinoptik; all three Nikons use Nikon Corporation. The corpus contains no additional spelling duplicate to consolidate. The older Nippon Kogaku K.K. is a historical legal name linked to Nikon, not a spelling alias.
+
+## 2026-12-31 — Axial aperture and section review
+
+[US 3,037,426](https://patents.google.com/patent/US3037426A/en), Fig. 1 on the first PDF page, shows a square blank with a flat shoulder above and below the paraboloid. The section spans about 220 pixels across the 80 mm modeled blank and about 145 pixels across the opening in a 440 px overlay. Stroke and registration uncertainty is several pixels. S2A keeps its 26 mm clear radius and the flat reaches the existing 40 mm S1 rim. The sampled illumination and diffraction MTF at full and half stop radius are unchanged. The f/1.95 trace warning remains. No glass rim limits that axial ray.
+
+## 2026-12-31 — Iris crossing at infinity
+
+The earlier f/1.95 result was a sampling error in the aperture audit. With the 40 mm front radius the coarse
+scan jumped from launch height 1.25 to 2.5 mm, where the ray could no longer reach the stop. Refining that
+interval gives an axial ray at 1.490119 mm that reaches the 4.872463 mm stop rim. S8 carries it at 4.7321 mm
+inside its 5.15 mm opening. Every other glass rim clears too. The audit now reports f/1.800 against the
+calibrated stop of [US 3,037,426](https://patents.google.com/patent/US3037426A/en), Table 1 and Fig. 1.
+The front shoulder, prescription and trace engine are unchanged. The historical iris diameter remains unknown.

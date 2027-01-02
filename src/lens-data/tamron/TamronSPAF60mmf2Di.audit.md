@@ -45,3 +45,9 @@ Actual nine-state buildLens/computeElementShapes SVGs were rasterized and viewed
 The patent prints a magnification and no object distance for this state. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2027-01-01 — Optical layout and production evidence
+
+US 2011/0286116 A1 Embodiment 1 Fig. 1A infinity, 1B macro. Tamron p. 24 lower center, SP AF60 G005. Stepped leading positives, cupped doublet, narrow terminal front cluster, large central gap and the two hourglass rear groups agree in the infinity-like drawing. Focus is unmarked. LD highlights are at L2/L4 while the high-Abbe patent positives are L3/L5. The layout does not resolve that material difference or macro travel.
+
+[device.report, PDF p. 24](https://device.report/m/a9cc582c246bd17c21d12696ec6ca8869b35f709a26579d479407fc28fff476c.pdf#page=24)

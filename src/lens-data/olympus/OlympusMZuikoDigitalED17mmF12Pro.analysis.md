@@ -283,8 +283,8 @@ cemented groups in G1 and G3 distribute positive and negative contributions diff
 Six elements sit at low-dispersion catalog coordinates: L10 (νd 95.10), L2 and L12 (81.61, both double-aspherical), and
 L6, L8 and L15 (68.63). The maker's specification lists one Super ED, three ED and one ED-DSA element (its Asia listing
 adds one EDA element), by count and without positions. The data file tags the six elements by class on that basis:
-L10 as the Super ED element, L6, L8 and L15 as the ED elements, and L2 and L12 as the ED-DSA and EDA pair, whose order
-is not published. No maker construction diagram was viewed, and the patent names no glass. [1, 3, 6]
+L10 as the Super ED element and L6, L8 and L15 as the ED elements. Olympus’s designers identify the second element
+as ED-DSA in their 2019 paper. That leaves L12 as the likely EDA element by elimination. The patent names no glass. [1, 3, 6, 7]
 
 This is a patent-grounded correction strategy rather than proof of a particular residual spectrum. The d-line
 prescription and catalog dispersion curves do not establish apochromatic performance, production secondary-spectrum
@@ -474,3 +474,4 @@ No numerical MTF, production distortion, apochromatic, continuous-focus or measu
 6. OM Digital Solutions Corporation. [M.Zuiko Digital ED 17mm F1.2 PRO specifications](https://explore.omsystem.com/gb/en/m-zuiko-ed-17mm-f1-2-pro),
    viewed 2026-10-13: 15 elements in 11 groups; 1 SED, 3 ED, 1 ED-DSA, 1 aspherical glass and 1 Super HR element; 9 circular
    aperture blades; closest focusing distance 0.2 m.
+7. Miyata et al., [Olympus F1.2 PRO design paper](https://www.jstage.jst.go.jp/article/photogrst/82/3/82_217/_pdf#page=3), Journal of the Society of Photography and Imaging of Japan 82 (2019), pp. 217–220, §3.1 and Figs. 6–7.

@@ -43,3 +43,9 @@ states "an angle of field of 5°" (abstract and description, reread in `patents/
 obstructed, so the field had collapsed to 0° until the engine took it from the annulus reference rays; traced, it ran
 to 2.90°, past the format corner. The analysis field ends on the 21.65 mm corner at 2.46°, where the upper reference
 ray is already clipped and the height is the lower ray's alone. Both rays reach the image at the 1.5° the diagram draws.
+
+## 2027-01-01 — Production drawing comparison
+
+US 3632190 Example 1 Fig. 1 infinity. Nikon manual printed p. 33, PDF 35, 4 m five-element version. The broad weak corrector, central secondary at roughly one third diameter, long free path and much smaller central glasses on the broad primary align. The plate alone does not name the coating. MIR traces this unchanged section through the C marking until the later close-focus redesign. No inference of exact obscuration size.
+
+[cameramanuals.org, PDF p. 35](https://cameramanuals.org/lenses/nikon_nikkor_manual_lenses.pdf#page=35) · [mir.com.my](https://mir.com.my/rb/photography/companies/nikon/nikkoresources/6070nikkor/reflex/500mm.htm) · [mir.com.my](https://mir.com.my/rb/photography/companies/nikon/nikkoresources/late70nikkor/reflex/index.htm)

@@ -55,3 +55,9 @@ All six release lenses retain 81/81 catalog-backed elements; no additional curve
 - Reviewed every convex, concave and cemented end. Figure 1 draws square doublet blanks, while its printed C/2 columns and the owner's 2026-10-16 minimal axial-raise ruling give unequal optical caps. Retain those controlling caps and the missing-C19 closure. Squaring the first two doublets would require growing powered shared interfaces beyond that ruling or opaque interface lands; both rejected. No isolated rear land is added that creates a wing beyond the shared interface. Weak near-flat S2 does not establish an additional resolved land. The constrained taper remains an explicit source/model difference.
 - No R/d, stop calibration, aperture, SD, focus or tolerance change. Retain the approved derived 44.04 mm image gap and source Bf 41.855 mm discrepancy. Infinity-only model remains static despite manufacturer MFD.
 - Canonical build and surface validation pass; image-circle zero undersized; exact centered format corner clear and axial aperture within 3%. Actual production SVGs at focus/zoom 0/.5/1 inspected, all finite with zero hidden trim. Common-field 16×16 lattice across 3 focus × 3 zoom × 5 field fractions: 6696 retained, 0 lost, 0 gained rays; sampled counts, not flux. No inferred cut/source exemption introduced.
+
+## 2026-12-31 — Cross-section and rim check
+
+Fig. 1, S1–8 span about 128 px / 40.61 mm. S5 and S8 end in flat shoulders. KR101802036B1, page 11. The Samyang section confirms steps at the rear of both large front doublets. Use their partner radii of 28.78 and 23.6 mm for the outer lands. Retain the existing beam allowances and the clear ends of 24.29 and 19 mm. No further square shoulder is resolved in the smaller rear groups. Sampled MTF and relative illumination were identical at full and half pupil radius.
+
+[Manufacturer section](https://cdn.shopify.com/s/files/1/0488/0790/3385/t/28/assets/9c2966d7e90fbdea518de7fad94c7233.png?v=1698867551)

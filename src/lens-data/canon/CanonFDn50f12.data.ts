@@ -177,7 +177,7 @@ const LENS_DATA = {
   // (magnification −0.123×), so the close gap is 41.538 mm.
   gaps: { "13": { label: "BF", values: [[35.384, 41.538]] } },
 
-  aperture: { nominalFNumber: 1.2, fStops: [1.2, 1.4, 2, 2.8, 4, 5.6, 8, 11, 16] },
+  aperture: { nominalFNumber: 1.2, fStops: [1.2, 1.4, 2, 2.8, 4, 5.6, 8, 11, 16], blades: 8 },
 
   groups: [
     { text: "FRONT (1st–3rd)", fromSurface: "1", toSurface: "6" },

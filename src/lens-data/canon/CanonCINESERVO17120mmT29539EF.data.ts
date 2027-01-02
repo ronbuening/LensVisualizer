@@ -509,7 +509,7 @@ const LENS_DATA = {
     },
   },
 
-  aperture: { fStops: [2.8, 3.4, 4, 5.6, 8, 11, 16] },
+  aperture: { fStops: [2.8, 3.4, 4, 5.6, 8, 11, 16], blades: 11 },
 
   groups: [
     { text: "U1", fromSurface: "1A", toSurface: "18" },

@@ -260,7 +260,7 @@ const LENS_DATA = {
 
   gaps: { "8": { label: "G1→G2", values: [[102.701, 123.701]] }, "13": { label: "G2→STO", values: [[26.888, 5.888]] } },
 
-  aperture: { nominalFNumber: 2.0, fStops: [2, 2.8, 4, 5.6, 8, 11, 16] },
+  aperture: { blades: 9, nominalFNumber: 2.0, fStops: [2, 2.8, 4, 5.6, 8, 11, 16] },
 
   groups: [
     { text: "G1 (+) / FIXED", fromSurface: "1", toSurface: "8" },

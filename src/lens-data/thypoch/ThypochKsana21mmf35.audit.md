@@ -313,3 +313,12 @@ With the source's two-decimal indices, the printed D15 rows left the image plane
 - Engine checks: EFL 21.726121 mm unchanged. At infinity, the 21.6 mm image-radius chief is 44.134959° (44.368761° printed) and the 45.31° chief reaches 22.598957 mm (22.396276 mm). The near finite-source figures in the analysis predate the re-solve.
 
 Text sync: header, focus.description, conjugate source note, analysis (Optical Architecture track and ratios, Focus Mechanism table and residual paragraph, TTL/f in Conditional Expressions, field-angle paragraph).
+
+## 2026-12-31 — Ksana optical section
+
+[Manufacturer section](https://thypoch.com/en/ksana/21mm)
+
+CN 118534627 A, Example 1, Fig. 1 at infinity. The ED front meniscus, smaller positive,
+stepped cemented block, narrow waist, rear doublet and aspheric last shell agree.
+The maker shows a flat annulus around the deep front hollow. Extend S2 to 11.6 mm with an opaque land at the retained 9.5 mm clear edge. This reproduces the step without continuing the R10.57 sphere beyond its radius. The archived overlay shows the clear arc ending a little farther back than the patent shoulder. The exact seat depth remains uncertain. The second ED marking does not resolve the glass discrepancy
+described above.

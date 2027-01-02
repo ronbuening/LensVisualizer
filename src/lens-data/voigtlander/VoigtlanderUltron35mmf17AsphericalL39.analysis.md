@@ -158,11 +158,11 @@ front face; the higher orders modify that departure away from the axis. This des
 polynomial shape and does not assign a separately measured aberration correction to each coefficient.
 The selected primary sources do not establish a manufacturing process for this particular element.
 
-At the modeled semi-diameter 12.400000 mm, the departure from the same-radius spherical base is
--1.354977963 mm, and the total sag is -3.449954303 mm. This is a calculation at an inferred
-model aperture, not a published manufacturing rim. The actual aspheric rim slope is included in geometry checks.
-Patent Fig. 1 ends the curved face near 10.2 mm and continues with a flat annulus to the 12.4 mm outer rim, so
-the outer 2 mm of the modeled face extends the polynomial past the drawn curved zone.
+At the modeled end of the asphere, 11.615 mm from the axis, its departure from the same-radius
+sphere is −1.039 mm and the sag is −2.870 mm. A flat land continues to the 12.4 mm rim. Fig. 1
+shows the curve ending near 10.35 mm, but that reading would clip oblique rays. The model keeps
+the curved zone wide enough to pass those rays. The front of L5 also ends in a land, from 11.17
+to 12.6 mm. Both faces of L1 need their full clear radii for the off-axis bundles.
 
 ## Verification and Modeling Limits
 

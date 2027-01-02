@@ -46,3 +46,9 @@ Metadata gate correction: canonical assignee is Carl-Zeiss-Stiftung under the re
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 32. `fStops` lists f/22 and f/32, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-31 — Production variant evidence
+
+US 721240 sole infinity. ZEISS history identifies the first production Tessar as f/6.3 with Unar front and rear derived from Protar. The cutaway shows a nearly flat front exit, separated negative and rear join. It cannot verify a 144/5.5 production cell or its rim heights.
+
+[lenspire.zeiss.com, PDF p. 2](https://lenspire.zeiss.com/photo/app/uploads/2022/02/technical-article-lens-names-tessar.pdf#page=2) · [lenspire.zeiss.com, PDF p. 4](https://lenspire.zeiss.com/photo/app/uploads/2022/02/technical-article-lens-names-tessar.pdf#page=4)

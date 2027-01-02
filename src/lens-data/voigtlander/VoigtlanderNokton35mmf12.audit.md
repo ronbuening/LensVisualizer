@@ -63,3 +63,13 @@ The analysis was synced. The inventor romanization was corrected. Glass names we
 - The SDs of L1 (23.0 against about 21.1 mm in the figure), L2a front (16.0 against about 17.4 mm, where surfaces 2 and 3 meet), L4 (13.0/12.9 against about 14.3 mm) and L6/L7 (15–15.5 against about 15.6 mm) are within about 10 % of Fig. 3 and were retained.
 - The production identity of Example 2 (as opposed to Example 1) is inferred. The Version II prescription is undocumented.
 - Glass trade names are catalog equivalents; the patent names none.
+
+## 2026-12-31 — Original 35 mm f/1.2 section
+
+[Cosina's archive, p. 1](https://www.cosina.co.jp/wp-content/uploads/2024/01/vm-wide.pdf#page=1)
+identifies the April 2003 to December 2010 VM lens. At infinity, Example 2, Fig. 3 has the
+same broad front shell and two large cemented groups ahead of the stop. A much smaller
+negative, a third cemented pair, a positive and a biconcave singlet follow. Cosina marks
+aspheric surfaces on the thin negative and penultimate positive. The stepped edges support
+the progression of diameters, but the schematic cannot establish the air clearance of
+the first two groups or select one patent example conclusively.

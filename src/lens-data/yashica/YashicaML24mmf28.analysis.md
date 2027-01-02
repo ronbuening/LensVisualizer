@@ -20,7 +20,7 @@ The production identity and the patent prescription remain distinct in the model
 
 JP 1975-110330 A describes the objective as a retrofocus-type super-wide-angle lens. The scaled prescription satisfies the project's quantitative retrofocus criterion as well: the independently computed back focal distance is 37.263139 mm, larger than the 23.999661 mm EFL (`BFD/EFL = 1.55265`). The first surface to published image-plane track is 91.1232 mm, so the design is not a telephoto form under the separate `TL/EFL < 1` criterion.
 
-The prescription contains 9 elements in 8 air-separated physical groups, but the patent organizes those elements into four functional sections, labeled I through IV in Figure 3. Those patent sections should not be confused with the physical group count used by LensVisualizer:
+The prescription contains 9 elements in 8 air-separated physical groups, but the patent organizes those elements into four functional sections, labeled I through IV in Figure 1. Those patent sections should not be confused with the physical group count used by LensVisualizer:
 
 1. **Functional Group I — L1 to L3:** a net negative front section with independently computed EFL −34.426464 mm. It establishes the long retrofocus back clearance while accepting the wide field.
 2. **Functional Group II — cemented L4+L5:** a strongly opposed negative/positive pair whose standalone powers nearly cancel. Its net cemented EFL is +433.087058 mm, so it contributes little first-order power relative to either component while retaining substantial refracting action at its surfaces.
@@ -29,9 +29,9 @@ The prescription contains 9 elements in 8 air-separated physical groups, but the
 
 These functional-group EFLs are isolated-block first-order powers evaluated with air on both sides. They describe each section's net power but are not additive in-situ contributions to the complete system power.
 
-The aperture stop lies in the air space between L6 and L7. The patent specifies that location qualitatively but does not tabulate the axial split within the published `d11` gap or the physical stop diameter. The data model therefore places `STO` 2.620 mm behind surface 11 and 1.304 mm ahead of surface 12, preserving the scaled 3.924 mm source gap. This is an inference from the iris position in patent Figure 3, not a tabulated patent dimension. The stop semi-diameter of 6.151135 mm is likewise a model value, solved so the entrance pupil reproduces f/2.8 for the 23.999661 mm design EFL.
+The aperture stop lies in the air space between L6 and L7. The patent specifies that location qualitatively but does not tabulate the axial split within the published `d11` gap or the physical stop diameter. The data model therefore places `STO` 2.620 mm behind surface 11 and 1.304 mm ahead of surface 12, preserving the scaled 3.924 mm source gap. This is an inference from the iris position in patent Figure 1, not a tabulated patent dimension. The stop semi-diameter of 6.151135 mm is likewise a model value, solved so the entrance pupil reproduces f/2.8 for the 23.999661 mm design EFL.
 
-The patent also does not publish clear semi-diameters. The values in the data file are inferred model apertures derived from exact meridional ray envelopes, the taper shown in Figure 3, and the current geometry constraints. They should not be read as manufacturing dimensions. No cover glass, filter, dummy plane, or mechanical component is present in the selected numerical prescription, and none is added to the model.
+The patent also does not publish clear semi-diameters. The values in the data file are inferred model apertures derived from exact meridional ray envelopes, the taper shown in Figure 1, and the current geometry constraints. They should not be read as manufacturing dimensions. No cover glass, filter, dummy plane, or mechanical component is present in the selected numerical prescription, and none is added to the model.
 
 ## Element-by-Element Analysis
 
@@ -138,6 +138,6 @@ The inferred semi-diameters also satisfy the modeled geometric limits: the maxim
 
 ## Sources and References
 
-1. Yashica Co., Ltd., JP 1975-110330 A (`特開昭50-110330`), *Retrofocus-type super-wide-angle objective lens*, Example 1. Filed 1974-02-07; published 1975-08-30. The numerical prescription is on patent page 3; Figure 3 and its optical section are on page 4.
+1. Yashica Co., Ltd., JP 1975-110330 A (`特開昭50-110330`), *Retrofocus-type super-wide-angle objective lens*, Example 1. Filed 1974-02-07; published 1975-08-30. The numerical prescription is on patent page 3; Figure 1 and its optical section are on page 4.
 2. Yashica, *Price List No. 10, Effective January 1, 1980*, p. 4, “Interchangeable Yashica ML, DSB, Questar Lens Data.” Archival manufacturer scan: https://www.pacificrimcamera.com/rl/02068/02068.pdf
 3. Yashica FR-system literature describing the Contax/Yashica bayonet and 35 mm SLR system. Archival manufacturer scan: https://www.pacificrimcamera.com/rl/03896/03896.pdf

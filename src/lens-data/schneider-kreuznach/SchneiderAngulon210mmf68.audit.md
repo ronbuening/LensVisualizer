@@ -27,3 +27,11 @@ no nC/nF/ng/dPgF data were invented. The analysis retains the reference-waveleng
 ## 2026-09-17 — Local-site diagram and inspector follow-up
 
 Direct local-site review against US1882530 p. 1 confirms the paired cemented triplets and stepped outer rims. Retained the constrained 21 / 15.538 / 14 mm rim structure; no further SD change is justified. The six inspector cards correctly report TRIPLET T1/T2 and the existing F5 / S-BAL2 / FK3 spectral proxies. These are sodium-D-compatible approximations, not historical supplier identities or measured patent color data. The fixed cell has no modeled focus or zoom travel. Removed the schema placeholder distance and internal reconstruction code from the user-facing focus caption; no minimum focus distance is asserted.
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+US 1882530 sole drawing at infinity. Burleigh Brooks printed p. 6 lists 210/6.8 4/YOKAD and 4/YOKGA (Compound 3) with smallest stop f/45 and 85° field at f/22. Mount diameters 70/57 mm do not specify the triplet overhangs.
+
+Change the smallest selectable aperture from f/16 to f/45. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[Burleigh Brooks Schneider catalog](https://www.pacificrimcamera.com/rl/00068/00068.pdf) · [pacificrimcamera.com](https://www.pacificrimcamera.com/rl/01676/01676.pdf)

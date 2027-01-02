@@ -12,3 +12,9 @@ The V2 lens-data format stores a variable gap once, and its converter requires t
 | Surface | Field | Before | After | Justification |
 |---|---|---|---|---|
 | STO | `d` | 7.887366666666666 | 7.887366666667 | `var.STO[0]`, the infinity value of D11 (STO→GIII) |
+
+## 2026-12-31 — Production geometry follow-up
+
+US 4,806,003 Example 2, Fig. 5 at infinity. The archived AF 35/1.4 barrel section shows the overhanging front meniscus, negative and positive singlets, then a gap before E4. The cemented E5–6 and E7–8 face across the iris with different rim tapers. Two separate positives follow, the last taller. The section supports the floating-group layout recorded in the repair guide. It supplies no independent travel or machining dimensions.
+
+[Production reference](https://minolta.eazypix.de/AF/35_1,4_cross.jpg)

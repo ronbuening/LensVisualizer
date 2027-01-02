@@ -38,3 +38,11 @@ Patent: US 2017/0075089 A1
 
 - Why the old value differed: derived travel; 0.1 m is the old (production) value.
 - `catalog.closeFocusM.marketing` 0.1 m keeps the maker's figure; the focus readout names it beside the close-focus label where the two differ by more than 2 %.
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+US 2017/0075089 A1 Example 1 Fig. 1, infinity reference. X70 brochure printed p. 5 shows a tall thin negative joined to a much smaller positive, the short post-iris doublet with stepped rim, a separate flared asphere and the two much taller rear elements. Both highlighted aspheres agree with L23 and L31. The factory L31 shoulder stands higher relative to L32 than the capped optical opening. Keep the S10 polynomial limit and do not extend the clear edge. Focus travel is unmarked. Specification table confirms nine blades to f/16.
+
+Record the 9 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[cdn2.hubspot.net, PDF p. 1](https://cdn2.hubspot.net/hubfs/134521/Brochure_PDFs/x70_catalogue_01_1.pdf#page=1) · [cdn2.hubspot.net, PDF p. 3](https://cdn2.hubspot.net/hubfs/134521/Brochure_PDFs/x70_catalogue_01_1.pdf#page=3)

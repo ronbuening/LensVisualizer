@@ -232,3 +232,9 @@ the lens as a fisheye. The builder summary is byte-identical to the summary take
 
 Open: the straight-edge rendering of L1's rear annulus, L2's flat top and L3b's flat-then-bevel rim remains a renderer
 limitation. Production clear apertures remain unmeasured.
+
+## 2026-12-31 - Cross-section evidence
+
+US 4,009,943 Example 2, Fig. 3 at infinity. Rechecked against the measured March 1981 Minolta C4 section in the source audit. The front doublet after two menisci, separate positive, filter, stop and three rear doublets distinguish this example. C4 draws R7 farther up the flat rim than Fig. 3. Keep the patent endpoint. The factory near-four-foot setting differs slightly from the only tabulated conjugate.
+
+[pacificrimcamera.com](<https://www.pacificrimcamera.com/rl/00052/00052.pdf>)

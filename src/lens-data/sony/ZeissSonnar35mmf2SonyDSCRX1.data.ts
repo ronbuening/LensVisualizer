@@ -271,7 +271,7 @@ const LENS_DATA = {
     "12": { label: "D12", values: [[14.6, 16.19, 18.6]] },
   },
 
-  aperture: { nominalFNumber: 2.05, fStops: [2.05, 2.8, 4, 5.6, 8, 11, 16] },
+  aperture: { nominalFNumber: 2.05, fStops: [2.05, 2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 9 },
 
   rearPlates: [
     {

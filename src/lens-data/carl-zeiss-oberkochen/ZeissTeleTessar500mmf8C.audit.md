@@ -159,3 +159,11 @@ axial clip or chief-ray block. Vignetting is unchanged at 50.5 % at 4.4°, since
 
 Open: the stop marker is drawn shorter than the patent's diaphragm plate (renderer); exit-pupil diameter 22.47 against
 the sheet's 22.7 mm, as before.
+
+## 2026-12-31 — C-series factory silhouette
+
+[Zeiss, Tele-Tessar 8/500, 10 46 03, p. 1](https://lens-club.ru/public/files/pdfs/977da462e645ae80cc11d1458d2f3753.pdf#page=1)
+shows the tall front singlet and adjacent component, long open space, diaphragm immediately
+ahead of the much smaller rear pair and concave exit. These features match the single drawing
+in US 3,134,841. The white silhouettes merge each cemented pair and are too small to measure
+the front step independently. Retain the patent interface contours and the 12 mm rear radius.

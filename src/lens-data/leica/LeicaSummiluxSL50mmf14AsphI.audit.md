@@ -78,3 +78,12 @@ and the MTF-audit note now cite the source evidence.
   superseded.
 
 Follow-ups: the analysis's residual paragraph could cite the Fig. 5 intercepts (not edited in this pass).
+
+## 2026-12-31 — Production section and focusing group
+
+[Leica Summilux-SL 1.4/50 ASPH., technical sheet, p. 2](https://www.fotokoch.mt/bilddaten/produktdatenblaetter/de/85098-datenblatt-leica-summilux-sl-50mm-f14.pdf#page=2)
+shows the first-generation lens. The tall positive between the two cemented pairs, deep bevel
+on the second pair, smaller three-element focusing cell and last two aspheric faces agree in
+form with EP 3 136 147 A1, Fig. 1. The sheet marks the travel group but gives no separate
+near-focus section. Keep the patent spacings at all three positions and the existing beveled
+outline. The barrel cutaway does not specify optical clear heights.

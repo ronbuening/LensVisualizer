@@ -40,3 +40,10 @@ Patent: US 6,320,698 B1, Example 3 / Table 3
 - The gap after S16 is the printed spacing less a constant 1.500 mm.
 - The gap after S21 is the printed spacing less a constant 2.000 mm.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Production section
+
+[Nikon, Nikkor Lenses, printed p. 12](https://docs.ampnuts.ru/eevblog.docs/Nikon/lenses%20nikkor.pdf#page=7),
+[Nikon No. 39](https://imaging.nikon.com/imaging/information/story/0039/),
+[Fig. 2](https://imaging.nikon.com/imaging/information/story/0039/img/img2.jpg).
+US 6,320,698 B1, Embodiment 3, Fig. 7 at wide infinity. Nikon’s D-model section shows the zoom closer to telephoto, with a much smaller front gap. The stepped negative front, close positive cluster, small third cell and three-lens rear section agree. Nikon No. 39 Fig. 2 resolves more detail on the S predecessor. This supports the centered layout only. The patent vibration reduction mechanism was not fitted to the D lens.

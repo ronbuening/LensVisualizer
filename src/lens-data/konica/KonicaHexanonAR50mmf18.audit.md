@@ -34,3 +34,9 @@ source contradiction were wrong.
 - At patent scale the table now gives f = 99.989 and fB = 69.998 against the printed 100 and 69.999. Infinity offset
   −0.0003 mm. The re-solve is no longer needed.
 - No other row changed. The Σd header (61.060 against the 61.050 row sum) stays the only open mismatch.
+
+## 2026-12-31 — Production geometry follow-up
+
+JP S57-108817 A Example 1, Fig. 2 p. 5 at infinity. The TC-X 50/1.8 section corroborates the Gauss arrangement with beveled third and fourth elements, similar rear heights and thin rounded final positive. The illustration establishes form only.
+
+[Production reference](https://www.buhla.de/Foto/Konica/Objektive/e50_18.html) · [TC-X handbook](https://cameramanuals.org/konica/konica_tc-x-english.pdf#page=5)

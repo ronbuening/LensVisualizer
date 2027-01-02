@@ -23,3 +23,11 @@ Patent: JP 1996-327896 A.
 
 - Zoom 0: the patent prints “撮影距離３ｍ” without an explicit reference definition. The conjugate audit identifies the image-plane reference (`audit-resolved`).
 - The authored gaps and image plane are retained.
+
+## 2027-01-01 — Production specifications and optical evidence
+
+JP H08-327896 A Example 1 Fig. 1 infinity. The two production references independently list nine blades for the 400/4.5 G prime. Keep the f/32 limit. Neither locates the filter relative to the last rear surface.
+
+Record 9 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[ephotozine.com](https://www.ephotozine.com/equipment/item/minolta-af-400mm-f-4-5-apo-g-891) · [juzaphoto.com](https://www.juzaphoto.com/recensione.php?l=en&t=minolta_400_f4-5g)

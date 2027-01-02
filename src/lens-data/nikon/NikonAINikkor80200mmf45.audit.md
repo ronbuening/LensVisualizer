@@ -78,3 +78,11 @@ Follow-ups: none.
   the image-plane pass above; the printed row is 3.229 / 28.213 / 44.014 mm. Re-solved stations stay published
   (LENS_DATA_SPEC, Published Stations).
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2027-01-01 — Production specifications and optical evidence
+
+US 4223981 Embodiment 1 Fig. 1 wide. Rockwell identifies the rectangular rear blind of the 12/9 N and shows the iris at f/5.6, 200 mm, with seven straight leaves. This distinguishes it from the 15/10 Auto without confirming front-cell seating.
+
+Record 7 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[kenrockwell.com](https://kenrockwell.com/nikon/80-200mm-f45-n.htm)

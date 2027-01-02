@@ -71,3 +71,12 @@ Focused `audit:surface` and `audit:image-circle` pass. Actual SVG paths at focus
 - The source tabulates all three infinity states. The focal lengths match (72.1 / 135 / 292.1 mm).
 - The zoom gaps after S5, S10, S12 and S25 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Design aperture at infinity
+
+[US 2021/0026133 A1](https://patents.google.com/patent/US20210026133A1/en), Table 4 (PDF p. 34), specifies f/4.707, f/4.863 and f/6.494. These replace the production settings of f/4.5, f/4.8 and f/6.3. Wide and middle pass. At telephoto S8 still limits the beam to f/6.74, outside the 3% tolerance. No rim or spacing changed.
+
+## 2026-12-31 — Production section
+
+[Nikon production section](https://nij.nikon.com/cms/products/nikkor/fmount/af-p_dx_nikkor_70-300mm_f45-63g_ed_vr/img/spec/pic_03.png).
+US 2021/0026133 A1, Example 4, Fig. 7 at 72.1 mm infinity. The positive and cemented front pair, compact second group, separate positive focusing element and separated rear clusters agree. S8 still limits 292.1 mm at f/6.742. With R8 = 61.046, R9 = −54.537 and d8 = 2.038 mm the gap closes near 10.787 mm. At 10.9 mm the faces overlap by 0.043 mm. Retain both inferred 10.2 mm radii.

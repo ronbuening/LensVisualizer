@@ -190,3 +190,9 @@ or blocked chief ray, and the rim-cut probe clears both lands.
 
 Open: Fig. 2 and Fig. 3 are not in the local copy, so the colour, astigmatism and distortion curves and the close-state
 section remain uncompared.
+
+## 2026-12-31 - Production section comparison
+
+JP H06-138385 A, Example 1, Fig. 1 at infinity. [Manufacturer section](https://w5.fuji.com.tw/bigflie/PENTAXPDF/35_lenses.pdf#page=6).
+
+Pentax FA★ 300 mm f/2.8 ED [IF], printed p. 10. Three large front singles step down to a small central positive assembly facing a negative pair. A long rear interval separates the low rear pair and plate. The neighboring 600 mm uses a different front group. Retain the modeled clear apertures. The schematic does not resolve additional bevels or lands.

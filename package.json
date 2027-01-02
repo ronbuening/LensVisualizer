@@ -31,6 +31,7 @@
     "refresh:reports": "node scripts/refresh-reports.mjs",
     "patents:inventory": "node scripts/update-patent-inventory.mjs",
     "generate:sa-figure-svgs": "SA_FIGURE_SVGS_WRITE=1 vitest run sphericalAberrationStaticSvgs",
+    "generate:do-figure-svgs": "DO_FIGURE_SVGS_WRITE=1 vitest run diffractiveOpticsStaticSvgs",
     "generate:holiday-branding": "node scripts/generate-holiday-branding.mjs",
     "audit:aperture": "node --import ./scripts/ts-js-specifier-hook-register.mjs scripts/audit-aperture.mjs",
     "audit:catalog-pgf": "node --import ./scripts/ts-js-specifier-hook-register.mjs scripts/audit-catalog-pgf.mjs",

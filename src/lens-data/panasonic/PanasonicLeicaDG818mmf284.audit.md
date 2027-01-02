@@ -232,3 +232,9 @@ through L15 38.8614 mm, so the inspector no longer shows "FL = —"; the paraxia
 printed four decimals. L1's rear rim stays 14.4 mm (drawn 13.75 mm) because surface 2 sets the engine's wide
 half-field (13.7 mm would drop it from 46.30° to 44.87°), and L15 stays 10.0 mm (drawn 10.6–10.7 mm, inside the
 measurement noise band).
+
+## 2026-12-31 - Production section comparison
+
+JP 2018-180348 A, Numerical Example 1, Fig. 1(a–c) at infinity. [Manufacturer section](https://store.apac.panasonic.com/au/h-e08018e.html).
+
+Panasonic Leica 8–18 shows the deep front shell, second meniscus and low doublet, large interval before a thin negative lens, compact central stack and isolated rear triplet. The diagram agrees with the wide panel including the rise in rim height towards the rear. The factory section does not establish exact zoom gaps. Retain the modeled clear apertures. The schematic does not resolve additional bevels or lands.

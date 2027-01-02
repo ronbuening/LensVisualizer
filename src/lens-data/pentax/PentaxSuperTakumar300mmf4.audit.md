@@ -121,3 +121,9 @@ Open: the g-line offset of 0.00008F in Fig. 2(b) waits on the coordinator's glas
 Open: Fig. 2(c) ΔS matches at 4° (+0.00029F read and modeled), but the model's tangential curve sits near −0.0002F at
 2 to 3° where the plot reads +0.0001 to +0.0002F; trial stop positions from 20 to 105 mm behind S6 do not give a positive
 tangential focus there, so the stop position is not the cause.
+
+## 2026-12-31 — Production section
+
+US3502394 sole example Fig. 1 infinity. Read Asahi Pentax SL printed p. 26 upper diagram from right to left. A tall convex front collector is separated from a pinched biconcave negative and close positive. The long gap ends in two much shorter spaced glasses, negative then positive. This supports the sign of R3 used from Table I over the contradictory claim.
+
+[Asahi Pentax SL instructions, PDF p. 29](https://cameramanuals.org/pentax_pdf/pentax_sl.pdf#page=29)

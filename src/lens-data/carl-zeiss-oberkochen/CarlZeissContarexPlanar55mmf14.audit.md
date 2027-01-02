@@ -38,3 +38,9 @@ Catalog version: local working tree, 2026-06-25
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-31 — Axial aperture and section review
+
+[DE 1 170 157 B](https://patents.google.com/patent/DE1170157B/en), sole example, section on PDF p. 3. In the reduced overlay the 53.062 mm vertex span measures roughly 334 px. The junction behind the stop reaches about 90 px from the axis and the rear singles about 95–100 px. These suggest radii of 14.3 and 15–16 mm respectively, with roughly 0.5 mm uncertainty. The bevel on the stop side of L4 allows its S6 opening to stay smaller than the S7 junction.
+
+The minimum inferred radii that clear the axial beam at one decimal place are 16.9 mm at S4 and 14.0, 15.1, 15.2, 15.6, 15.3 and 15.1 mm at S7–S12. The aperture census changes from f/1.49 to f/1.40. At 21.96° the sampled pupil transmission rises from 15.6% to 20.2%. No stop or optical prescription parameter other than the inferred apertures changed.

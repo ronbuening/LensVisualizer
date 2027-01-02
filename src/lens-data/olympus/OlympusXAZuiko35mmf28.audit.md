@@ -28,3 +28,11 @@ Patent: US 4,235,521, Embodiment 1 / FIG. 2
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2027-01-01 — Diaphragm specifications and section review
+
+US 4235521 Embodiment 1 Fig. 2 at infinity. Factory XA parts list LEE-22 sheet 2/6 and exploded plate 4 D3 give one each of diaphragm blades A CE319200 and B CE319300. Distinct shutter blades SC0176 are listed on sheet 3/6. The blade count alone does not describe the shape of the opening. No L4–5 cement profile or measured stop split.
+
+Record 2 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[Olympus XA repair guide, PDF p. 4](https://mattsclassiccameras.com/wp-content/uploads/2016/07/OlympusXA_repair.pdf#page=4) · [Olympus XA repair guide, PDF p. 12](https://mattsclassiccameras.com/wp-content/uploads/2016/07/OlympusXA_repair.pdf#page=12)

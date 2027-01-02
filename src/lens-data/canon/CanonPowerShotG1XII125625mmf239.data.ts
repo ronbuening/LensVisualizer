@@ -303,9 +303,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 12.84, nominalFNumber: 2.0, closeFocusM: 0.1315, published: true, label: "Wide" },
+      { focalLengthMm: 12.84, nominalFNumber: 2.06, closeFocusM: 0.1315, published: true, label: "Wide" },
       { focalLengthMm: 22.9, nominalFNumber: 3.5, closeFocusM: 0.2833, published: true, label: "Middle" },
-      { focalLengthMm: 60.72, nominalFNumber: 3.9, closeFocusM: 0.5008, published: true, label: "Tele" },
+      { focalLengthMm: 60.72, nominalFNumber: 4.02, closeFocusM: 0.5008, published: true, label: "Tele" },
     ],
     step: 0.004,
   },
@@ -372,6 +372,7 @@ const LENS_DATA = {
   aperture: {
     fStops: [2, 2.2, 2.5, 2.8, 3.2, 3.5, 3.9, 4, 4.5, 5, 5.6, 6.3, 7.1, 8, 9, 10, 11, 13, 14, 16],
     maxFNumber: 16,
+    blades: 9,
   },
 
   /* ── Sensor/filter optical block (patent surfaces 29–30): traced, not drawn ── */

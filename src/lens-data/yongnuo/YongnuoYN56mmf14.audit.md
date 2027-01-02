@@ -209,3 +209,9 @@ Back focus first, then the focus group GR2 at each printed object distance. Sour
 - Aperture, image-circle, field-coverage and surface-probe audits are unchanged.
 
 Follow-ups: none.
+
+## 2027-01-01 — Production variant evidence
+
+CN 220171327 U Fig. 1 infinity. The reproduced structure chart shows a blue-shaded double-convex member ahead of a reduced central group and closely packed rear glass. The front pair and location of the bonded interface cannot yet be registered unambiguously against Fig. 1.
+
+[yongnuomall.com](https://www.yongnuomall.com/sys-pd/140.html) · [cdn.asp.events, PDF p. 4](https://cdn.asp.events/CLIENT_Future_P_DE4B06E3_5056_B739_54BDCF002C5DE467/sites/TPS-2022/media/libraries/brochures--specs/279864-YONGNUO-NEW-CATALOG.pdf#page=4) · [optyczne.pl](https://www.optyczne.pl/20884-news-Yongnuo_YN_56_mm_f_1.4_DA_DSM_WL_Pro.html)

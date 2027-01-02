@@ -27,6 +27,7 @@ import CommitInput, {
   sectionTitle,
 } from "./CommitInput.js";
 import OpticalTrain, { deriveElementModel } from "./OpticalTrain.js";
+import ShareLinkControl from "./ShareLinkControl.js";
 
 interface BuilderEditorProps {
   draft: LensDataV2Input;
@@ -307,6 +308,18 @@ export default function BuilderEditor({
             >
               Reset
             </button>
+            <ShareLinkControl
+              draft={draft}
+              theme={t}
+              disabled={exportBlocked}
+              touch={touch}
+              buttonStyle={{
+                ...segment(true),
+                border: `1px solid ${t.toggleBorder}`,
+                borderRadius: 5,
+                ...disabledStyle(exportBlocked),
+              }}
+            />
           </div>
         </section>
 

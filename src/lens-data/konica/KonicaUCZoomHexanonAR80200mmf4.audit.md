@@ -151,3 +151,9 @@ The existing unresolved `source.errata` entry and Section G investigation are re
 - The gap after S24 is the file's calculated image distance, 49.50 / 49.49 mm. The source states fB = 48.523 mm, which
   its own table does not reproduce; `source.errata` records that as unresolved.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Production geometry follow-up
+
+JP S51-37247 A sole example, Fig. 1 p. 6 at the long end has large d5 and narrow d10. The UC 80–200 leaflet p. 5 shows the reverse near wide infinity. The tall front doublet and singlet, compact variator, isolated positive, broad cemented center and slender final cluster agree. This does not resolve the numerical discrepancy.
+
+[Production reference](https://cameramanuals.org/lenses/konica_uc_hexanon_lenses.pdf#page=5)

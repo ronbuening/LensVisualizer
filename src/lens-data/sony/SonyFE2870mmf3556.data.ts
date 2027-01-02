@@ -52,6 +52,7 @@ const LENS_DATA = {
     elementCount: 9,
     groupCount: 8,
     focalLengthMm: { marketing: [28, 70], design: [28.82, 67.9] },
+    fNumber: { marketing: 3.5, design: 3.59 },
   },
 
   source: {
@@ -208,9 +209,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 28.82, nominalFNumber: 3.5, closeFocusM: 0.3, published: true, label: "28mm" },
+      { focalLengthMm: 28.82, nominalFNumber: 3.59, closeFocusM: 0.3, published: true, label: "28mm" },
       { focalLengthMm: 44.26, nominalFNumber: 4.5, closeFocusM: 0.359, published: true },
-      { focalLengthMm: 67.9, nominalFNumber: 5.6, closeFocusM: 0.45, published: true, label: "70mm" },
+      { focalLengthMm: 67.9, nominalFNumber: 5.74, closeFocusM: 0.45, published: true, label: "70mm" },
     ],
     step: 0.004,
   },

@@ -64,3 +64,13 @@ Figure check (Fig. 1 of US 1,998,704, PDF page 1, rendered at 200 dpi, read by h
 Result: f/2 traces f/2.00, iris-limited (`audit:aperture`). `audit:image-circle` reports nothing undersized; `audit:field-coverage` reaches the format corner at 23.38°. The rendered section was compared with Fig. 1: L4's junction sits below the L2/L3 tips as drawn, and the stop clears L4's concave tips.
 
 Why the inferred rim was short. It was estimated while the stop plane sat inside r₆'s cap, where the traced f/2 marginal ray could not reach the stop above the f/2.08 beam. The junction was sized against that smaller beam, and no audit traced the stated beam past the stop until the plane moved. It is derived here on the stops sized by paraxial EPD = F/N (#933), against the ray to the iris rim.
+
+## 2026-12-31 — Contax f/2 cutaway
+
+[The Connoisseur and the Contax, p. 25, Fig. 17](https://www.cameramanuals.org/contax/contax_connoisseur.pdf#page=23)
+shows the 5 cm f/2 in its mount. The [archive description](https://www.mikeeckman.com/zeisscamera/doc_1933.html)
+attributes the English booklet to Zeiss. The tall front positive, tightly spaced triplet
+with a deeply hollowed last face, diaphragm and smaller rear doublet with bowed
+cement line agree with Example I, Fig. 1 at infinity. The barrel obscures parts of the
+rim. Retain the step at the triplet and the half-scale model. This view cannot establish
+the exact prescription or furnish clear diameters.

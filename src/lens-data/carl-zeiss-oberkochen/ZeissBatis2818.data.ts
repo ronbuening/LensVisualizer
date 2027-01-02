@@ -247,11 +247,13 @@ const LENS_DATA = {
 
   /* ── Surface prescription ── */
   /* (moved from asph) ── Aspherical coefficients ── */
+  // JP 2016-188967 A, Fig. 1, PDF p. 27.
+  // The first two menisci have flat shoulders behind their clear rear surfaces.
   surfaces: [
     { label: "1", R: 28.832, d: 2, sd: 19.8, medium: 1 },
-    { label: "2", R: 15.623, d: 6.886, sd: 14.0 },
+    { label: "2", R: 15.623, d: 6.886, sd: 14.0, rimExtensionSd: 19.8 },
     { label: "3", R: 29.397, d: 1.5, sd: 14.4, medium: 2 },
-    { label: "4", R: 13.122, d: 5.883, sd: 10.3 },
+    { label: "4", R: 13.122, d: 5.883, sd: 10.3, rimExtensionSd: 14.4 },
     {
       label: "5A",
       R: 52.568,

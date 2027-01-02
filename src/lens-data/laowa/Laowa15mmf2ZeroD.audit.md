@@ -144,3 +144,9 @@ RI refusal. Queue files and shared code are outside this assignment's edit scope
 The patent prints a magnification and no object distance for this state. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2027-01-01 — Production section and element profiles
+
+US 2018/0149842 A1 Example 1 Fig. 1 infinity. Laowa 2021 catalogue printed p. 11, left of the shift lens. The flared first crescent, gray recessed second asphere, smaller third shell, green-sided compound, thin negative after the stop, two green positives separated by the bond region and isolated gray rear asphere agree. The diagram cannot dimension the broad lands or distinguish close extension. The five leaves listed here do not settle the seven-leaf listing for other versions.
+
+[laowa.nl, PDF p. 7](https://laowa.nl/wp-content/uploads/sites/15/2025/05/LAOWA_Product-catalogue_2021.pdf#page=7)

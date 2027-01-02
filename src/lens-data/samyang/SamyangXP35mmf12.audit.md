@@ -52,3 +52,14 @@ Patent: KR 10-2077265 B1, Example 3.
 | 0 / 1 | `focus.conjugates` | No declaration | 175.678043 mm, `first-surface` | Example 3 Table 9 near D1/D2 match; source D3=42.958030 and D4=0.562472 are exactly mapped to file 23A=42.991934 and rear gapAfter=0.528568; D0=175.678043 mm passes. |
 
 The declarations retain the authored prescription and image plane. The axial consistency diagnostics are 0/1: -0.000814630 mm (-0.398275 quarter-wave depths), other reference +12055.492370 depths. No production minimum-focus distance or calculated object distance is certified.
+
+## 2026-12-31 — XP 35 mm
+
+[Manufacturer section](https://www.lksamyang.com/en/products/62/xp-35mm-f12)
+
+KR 10-2077265 B1, Example 3, Fig. 5 at infinity. The deep first meniscus,
+closely packed front cluster and tall doublet facing the stop agree. At
+the rear the pronounced hollow is followed by a cemented pair and separate
+last positive. The maker identifies twelve elements in ten groups. Keep
+the table’s separate L9 and the 0.100 mm gap to L10. The small image
+does not resolve that gap quantitatively.

@@ -40,3 +40,9 @@ and HD DA* entries already did, so all Pentax names now start with PENTAX. The l
 - The source tabulates all three infinity states. The focal lengths match (28.7 / 35 / 43.87 mm).
 - The zoom gaps after S9, the stop, S24 and S32 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2027-01-01 — Optical layout and production evidence
+
+JP 2015-087681 A Numerical Example 1 Fig. 1 wide infinity. The Photographic Society of Japan article (2015, p. 162, Fig. 15 lower panel and §5.2) shows the DA645 28–45 mm. Its front meniscus, nested shell and positive, narrow cement seam in G2, isolated ED element, short third group and rear triplet and pair match. Relative gaps d9, d17 and d24 are about 25∶19∶28 in the drawing. The closest tabulated station is the middle one at 14.684, 9.856 and 15.198 mm. The drawing does not label focus. Keep the stepped front and published spacings. The stabilizer belongs to subgroup 3B within the third group, which stays axially fixed during zoom.
+
+[Photographic Society of Japan, PDF p. 5](https://www.jstage.jst.go.jp/article/photogrst/78/3/78_158/_pdf/-char/ja#page=5)

@@ -95,3 +95,17 @@ The patent names no spectral line for its index and Abbe columns, and the 2026-1
 | Element 15 — focus group | 1.72825 / 28.5 | S-TIH10 | -0.000000 | -0.039 |
 | Element 16 — focus group | 1.83481 / 42.7 | J-LASF05 | +0.000000 | +0.033 |
 | Element 17 | 1.58313 / 59.4 | S-BAL42 | -0.000004 | -0.025 |
+
+## 2026-12-31 — Production geometry follow-up
+
+JP 2004-317867 A Numerical Example 1, Fig. 1 at the wide end, infinity and centered IS. The Canon DO section places the strongly curved diffractive interface in the front unit. At L4, meaning the ninth glass element immediately after SP, the patent has R16 = −26.18 mm and R17 = −232.845 mm. The second face is weakly curved, with approximately −0.31 mm sag at 12 mm height. The factory section looks biconcave here. Zooming or shifting the stabilizer cannot reverse a radius. Keep the printed meniscus and the production comparison open.
+
+[Production reference](https://lens-club.ru/public/files/pdfs/f922a75a86fbe23e2edb83ba755a5d1b.pdf#page=11) · [Comparison section](https://global.canon/en/c-museum/product/ef378.html)
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+JP 2004-317867 A Numerical Example 1 Fig. 1 at wide infinity with IS centered. Canon gives f/32–38 and specifies f/32–40 with third-stop increments. Model the latter endpoint range. Neither setting changes the sign of R17 on the element behind SP. The apparent biconcavity in the production section remains unresolved.
+
+Change the smallest selectable aperture from f/32 to f/32–40. Intermediate limits follow the standard zoom interpolation between the published endpoints. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[Canon Camera Museum](https://global.canon/en/c-museum/product/ef378.html)

@@ -15,8 +15,9 @@ const testsRoot = fileURLToPath(new URL(".", import.meta.url));
  */
 const NODE_ENVIRONMENT_TSX_TESTS = new Set([
   "src/components/SEOHead.test.tsx",
-  // Static-SVG generator: renderToStaticMarkup is SSR and needs no DOM.
+  // Static-SVG generators: renderToStaticMarkup is SSR and needs no DOM.
   "src/components/diagram/sphericalAberrationStaticSvgs.test.tsx",
+  "src/components/diagram/diffractiveOpticsStaticSvgs.test.tsx",
 ]);
 
 // Assembled at runtime: writing the pragma literally would make vitest's

@@ -33,3 +33,13 @@ Catalog version: local working tree, 2026-08-07
 
 - Re-measured the supplied site diagram against the isolated patent figure. The rear group differs by approximately 13–20%, below the audit procedure's approximately 25% strong-evidence threshold; leader-line contamination prevents an independent reliable measurement of the central elements.
 - No additional semi-diameter change was justified. Element shapes, D1/D2 boundaries, functional-group labels, and rounded Abbe badges agree with the prescription.
+
+## 2026-12-31 — Production drawing comparison
+
+JP 2000-028919 A, Example 1 Fig. 1 at infinity. Mamiya 7II brochure p. 18, right-hand 210 mm f/8 drawing. A front singlet almost touches the smaller cemented pair, with a long diaphragm space before the isolated weak L4. The flared negative member cemented to L6 and the taller final meniscus agree. The brochure puts L7 at about 1.26 times L1 height, compared with 1.58 in the former model and about 1.3 in Fig. 1. The rear rim ordering agrees, but neither drawing specifies the optical opening.
+
+[Section 1](https://ianbfoto.com/downloads/Brochures/Mamiya_7II_Brochure_English.pdf#page=18)
+
+At a 316 px first-to-last vertex span for 104.077 mm, the brochure gives roughly 59 px at L5–6 and 66 px at L7. That implies about 19.4 and 21.7 mm. The corresponding Fig. 1 half-heights also favor a smaller rear block. Set S8–10 to 19.5 mm and S11–12 to 21.5 mm, keeping all other lens and stop coordinates. The heights remain schematic estimates.
+
+At infinity, f/8.15 still passes and the chief ray reaches the frame corner at 11.91°. The full-opening corner pupil fraction changes from 0.600 to 0.568 and relative illumination from 0.540 to 0.510. Photopic diffraction sagittal/tangential changes from 0.899/0.888 to 0.900/0.881 at 10 lp/mm and from 0.576/0.654 to 0.569/0.637 at 30. At half stop radius both frequencies agree to five decimals. No validation errors, image-circle shortfall or hidden trim. The source gives no finite station.

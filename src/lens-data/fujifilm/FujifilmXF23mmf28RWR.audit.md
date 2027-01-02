@@ -37,3 +37,9 @@ Patent: US 2026/0118637 A1, Example 4
 The patent prints a magnification and no object distance for this state. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 — Cross-section and rim check
+
+Fig. 10, Example 4. S11–12 span about 81 px / 4.34 mm. S2A and S12 carry flat lands. US20260118637A1, page 11. The first element has a small rear lip. L25 has a deep concave shoulder toward L24, distinct from the final positive asphere. The factory section confirms both steps. Extend the clear caps of 4.885 and 5.52 mm to the partner heights of 5.375 and 6.89 mm. Sampled MTF and relative illumination were identical at full and half pupil radius.
+
+[Manufacturer section](https://fujifilm-x.b-cdn.net/wp-content/uploads/2025/06/XF23mmF2.8-R-WR-%E3%83%AC%E3%83%B3%E3%82%BA%E6%A7%8B%E6%88%90.jpg?height=679&width=1756)

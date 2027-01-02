@@ -23,15 +23,12 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * to d4 = 3.953324 mm and BF = 38.864847 mm so the object-to-image-plane distance is 0.25 m,
  * matching Olympus's production minimum-focus specification.
  *
- * Aperture stop: the patent neither tabulates nor labels a stop. A modeled stop is placed at the
- * midpoint of d10, near the transition from L5 to the first cemented doublet in Fig. 2. Its radius
- * is derived from the design f-number, f/3.5; pupil geometry is therefore less certain than the
- * patent-tabulated radii and thicknesses.
+ * Aperture stop: the OM section archived by eSIF shows diaphragm tabs between the two
+ * cemented doublets. The patent gives no stop coordinate. Split d13 equally there and
+ * derive the stop radius from f/3.5, preserving all glass positions.
  *
- * Semi-diameters: not supplied by the patent. They are estimates from exact spherical marginal and
- * chief-ray traces, then constrained to element SD ratio <= 1.25, common-aperture edge thickness
- * >= 0.5 mm, rim slope <= 2.065, and signed cross-gap sag intrusion <= 90% at every modeled focus
- * state.
+ * Fig. 2 gives the L2-L4 blank heights and flat rear shoulders (S4/S6/S8). Their
+ * rim extensions are opaque. Clear apertures remain estimates. See the audit for scale.
  */
 
 const LENS_DATA = {
@@ -127,7 +124,7 @@ const LENS_DATA = {
       focalLengthMm: 46.057,
       glass: "S-TIL26 (OHARA; coordinate match)",
       apd: false,
-      role: "Positive transition element preceding the modeled aperture and cemented correction groups.",
+      role: "Positive transition element ahead of the first cemented doublet.",
     },
     {
       id: 6,
@@ -211,18 +208,18 @@ const LENS_DATA = {
   surfaces: [
     { label: "1", R: 35.6958, d: 4.4262, sd: 20.4, medium: 1 },
     { label: "2", R: 66.2652, d: 0.099, sd: 19.3 },
-    { label: "3", R: 22.8672, d: 1.476, sd: 12.7, medium: 2 },
-    { label: "4", R: 11.439, sd: 10.16 },
-    { label: "5", R: 19.9224, d: 1.476, sd: 8.3, medium: 3 },
-    { label: "6", R: 10.7424, d: 1.9566, sd: 6.8 },
-    { label: "7", R: 20.4102, d: 0.9828, sd: 6.3, medium: 4 },
-    { label: "8", R: 10.386, d: 1.7496, sd: 5.5 },
+    { label: "3", R: 22.8672, d: 1.476, sd: 15.4, medium: 2 },
+    { label: "4", R: 11.439, sd: 10.16, rimExtensionSd: 15.4 },
+    { label: "5", R: 19.9224, d: 1.476, sd: 9.9, medium: 3 },
+    { label: "6", R: 10.7424, d: 1.9566, sd: 6.8, rimExtensionSd: 9.9 },
+    { label: "7", R: 20.4102, d: 0.9828, sd: 7.9, medium: 4 },
+    { label: "8", R: 10.386, d: 1.7496, sd: 5.5, rimExtensionSd: 7.9 },
     { label: "9", R: 29.088, d: 3.7242, sd: 5.1, medium: 5 },
-    { label: "10", R: -244.9602, d: 0.0738, sd: 4.1 },
-    { label: "STO", R: "flat", d: 0.0738 },
+    { label: "10", R: -244.9602, d: 0.1476, sd: 4.1 },
     { label: "11", R: 28.1016, d: 0.9828, sd: 4.1, medium: 6 },
     { label: "12", R: 8.5086, d: 7.0884, sd: 4.25, medium: 7 },
-    { label: "13", R: -13.878, d: 1.5732, sd: 4.9 },
+    { label: "13", R: -13.878, d: 0.7866, sd: 4.9 },
+    { label: "STO", R: "flat", d: 0.7866 },
     { label: "14", R: -24.0624, d: 6.282, sd: 4.9, medium: 8 },
     { label: "15", R: -12.87, d: 0.9828, sd: 5.45, medium: 9 },
     { label: "16", R: 66.3624, d: 0.5904, sd: 5.3 },

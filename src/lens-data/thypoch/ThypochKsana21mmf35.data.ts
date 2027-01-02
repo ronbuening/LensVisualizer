@@ -161,7 +161,7 @@ const LENS_DATA = {
 
   surfaces: [
     { label: "1", R: 30.29, d: 1.39, sd: 11.6, medium: 1 },
-    { label: "2", R: 10.57, d: 5.02, sd: 9.5 },
+    { label: "2", R: 10.57, d: 5.02, sd: 9.5, rimExtensionSd: 11.6 },
     { label: "3", R: 35.37, d: 3.26, sd: 8.1, medium: 2 },
     { label: "4", R: 816.22, d: 1.19, sd: 8.1 },
     { label: "5", R: -26.03, d: 4.22, sd: 7.2, medium: 3 },

@@ -41,6 +41,7 @@ const LENS_DATA = {
     elementCount: 16,
     groupCount: 12,
     focalLengthMm: { marketing: [50, 250], design: [51.499, 242.804] },
+    fNumber: { marketing: 4.5, design: 4.63 },
   },
 
   source: {
@@ -274,9 +275,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 51.5, nominalFNumber: 4.5, closeFocusM: 0.5, published: true, label: "Wide" },
+      { focalLengthMm: 51.5, nominalFNumber: 4.63, closeFocusM: 0.5, published: true, label: "Wide" },
       { focalLengthMm: 86.28, nominalFNumber: 5.1, closeFocusM: 0.553, published: true },
-      { focalLengthMm: 242.8, nominalFNumber: 6.3, closeFocusM: 1, published: true, label: "Tele" },
+      { focalLengthMm: 242.8, nominalFNumber: 6.34, closeFocusM: 1, published: true, label: "Tele" },
     ],
   },
   sensorStack: {

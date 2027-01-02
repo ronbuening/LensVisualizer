@@ -14,12 +14,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  lens minimum focus distance is 0.1 m, but the patent does not      ║
  * ║  publish that focus position and it is not extrapolated here.       ║
  * ║                                                                    ║
- * ║  Aperture: the patent tabulates F/2.951. This file uses the         ║
- * ║  production marketed wide-open aperture, F/3.5, for nominalFNumber. ║
- * ║  The stop radius is derived from nominalFNumber (F/3.5), not the    ║
- * ║  patent F/2.951. A paraxial calculation for the patent F/2.951      ║
- * ║  gives a stop radius of about 3.413 mm; this is not a published     ║
- * ║  iris dimension.                                                    ║
+ * ║  Example 4 gives F/2.951 at infinity and F/2.955 at 1 m.            ║
+ * ║  The iris uses the infinity value with the 8 mm projection          ║
+ * ║  focal length. F/3.5 remains the H-F008 product rating.             ║
  * ║                                                                    ║
  * ║  Semi-diameters: the patent omits clear-aperture data. SDs are      ║
  * ║  conservative estimates checked by ray height, element edge         ║
@@ -225,7 +222,7 @@ const LENS_DATA = {
 
   gaps: { "16": { label: "D16", values: [[4.513, 4.405]] }, "18": { label: "D18", values: [[2.105, 2.214]] } },
 
-  aperture: { nominalFNumber: 3.5, fStops: [3.5, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 7 },
+  aperture: { nominalFNumber: 2.951, fStops: [2.951, 3.5, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 7 },
 
   projection: {
     kind: "fisheye-equisolid",

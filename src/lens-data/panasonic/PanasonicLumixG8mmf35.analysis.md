@@ -161,13 +161,13 @@ Independent paraxial verification was re-run from the patent tables using a surf
 
 The Petzval sum corresponds to a curvature radius magnitude of about 8.66 m under the sign convention used here. The previous wording that implied a literal zero or a fixed negative Petzval radius has been replaced with the signed computed sum and its magnitude.
 
-The data file's aperture is deliberately not the patent wide-open aperture. The paraxial entrance-pupil trace gives an aperture-stop semi-diameter of about 3.413 mm for the patent F/2.951 state, but the production F/3.5 state requires a smaller stop semi-diameter of about 2.878 mm. The data file uses the latter so that the rendered prescription corresponds to the marketed lens aperture while retaining `apertureDesign: 2.951` for the patent value.
+Numerical Example 4 gives f/2.951 at infinity and f/2.955 at 1 m. The model derives a 3.479 mm stop radius at infinity from the 8 mm equisolid projection focal length and keeps that opening during focus. The 7.850 mm paraxial focal length would instead give about 3.413 mm. Neither radius is a measured iris dimension. Panasonic rates the production H-F008 at f/3.5.
 
 ## Data-File Implementation Notes
 
-The `.data.ts` file transcribes Numerical Example 4 without scaling. The surfaces, glass indices, and focus-variable gaps are the patent values. The only deliberate deviations are documented here:
+The `.data.ts` file transcribes Numerical Example 4 without scaling. The surfaces, glass indices, and focus-variable gaps are the patent values. The reconstruction uses the following conventions.
 
-1. The stop diameter uses the production F/3.5 aperture rather than the patent F/2.951 aperture.
+1. The wide-open setting follows Example 4. The f/3.5 control allows comparison at the marketed aperture.
 2. The focus variables reproduce the patent's 1 m focus state, while the metadata records the production 0.1 m MFD. The production close-focus spacing is not tabulated in the patent and has not been extrapolated.
 3. Semi-diameters are estimated because the patent omits clear-aperture data. They were constrained by front/rear element diameter ratios, edge-thickness checks, signed cross-gap sag intrusion, and `sd/|R| < 0.90`.
 4. Projection metadata is set to equisolid fisheye projection using Panasonic's published projection type and 180° diagonal coverage.

@@ -32,3 +32,9 @@ Patent: US20220011542A1.
 Reference evidence: “The object distance is a distance on the optical axis from the object to the lens surface closest to the object side in the first lens group G1.”
 
 The declared states already carry published focus flags. No prescription, gap, image-plane, or existing conjugate value changes.
+
+## 2026-12-31 — Front element shoulder
+
+US 2022/0011542 A1, Example 1, PDF p. 2. The concave face of the first element ends in a flat shoulder. The [manufacturer section](https://fujifilm-x.b-cdn.net/wp-content/uploads/2025/11/image-103.png?height=327&width=388) confirms the front element layout. In the patent drawing (section crop scaled to 560 px on its long side), the curved opening spans roughly 184 px across a 244 px blank. These are visual estimates for identifying the shoulder. The modeled blank diameter remains 29.6 mm.
+
+Extended the flat on S2A from 12.2 to 14.8 mm to meet the front rim. The optical semi-diameter stays at 12.2 mm. The rim clearance check passed. Sampled diffraction MTF and illumination results were unchanged at full and half stop radius at the initial focus and zoom settings.

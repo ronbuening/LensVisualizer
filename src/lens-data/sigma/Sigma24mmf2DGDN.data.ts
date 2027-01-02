@@ -17,7 +17,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * L22 edges; the drawn curves end at 8.2 and 8.8 mm). Only surfaces 2 and 23 end where
  * the drawn curve meets its land, because the full edge height is geometrically
  * impossible there (R2 = 15.31 mm; 23 held at 12.7 by gap clearance to 24, drawn
- * 12.9), so L11 and L32 render a bevelled rim.
+ * 12.9), so only L32 retains a bevelled rim.
  * The patent publishes no
  * clear apertures. Edge bundle vignetting is retained; this is not a claim
  * of unvignetted full pupil over the native field. No geometry-policy overrides.
@@ -229,9 +229,10 @@ const LENS_DATA = {
     },
   ],
 
+  // JP 2022-073433 A, PDF p. 20. S2 ends at 13.1 mm. Its flat land reaches the 18.2 mm front rim.
   surfaces: [
     { label: "1", R: 45.6037, d: 1.5, sd: 18.2, medium: 1 },
-    { label: "2", R: 15.3074, d: 6.6756, sd: 13.1 },
+    { label: "2", R: 15.3074, d: 6.6756, sd: 13.1, rimExtensionSd: 18.2 },
     { label: "3", R: 58.8288, d: 1.0, sd: 13.8, medium: 2 },
     { label: "4", R: 36.6369, d: 5.9203, sd: 13.8 },
     { label: "5", R: -40.7794, d: 1.2, sd: 12.5, medium: 3 },

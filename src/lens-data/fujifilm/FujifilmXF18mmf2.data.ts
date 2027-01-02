@@ -186,9 +186,10 @@ const LENS_DATA = {
   /* (moved from asph) ── Aspherical coefficients ──
    *  Exact Example 4 Table 8 odd/even coefficients, with K = KA − 1.
    */
+  // US 2014/0240851 A1, PDF p. 3. S2 ends at 6.8 mm. Its flat land reaches the 7.6 mm front rim.
   surfaces: [
     { label: "1", R: -130.0, d: 1.0, sd: 7.6, medium: 1 },
-    { label: "2", R: 8.9033, d: 2.2, sd: 6.8 },
+    { label: "2", R: 8.9033, d: 2.2, sd: 6.8, rimExtensionSd: 7.6 },
     { label: "3", R: 20.1515, d: 2.2, sd: 6.8, medium: 2 },
     { label: "4", R: 296.1613, d: 1.5, sd: 6.5 },
     { label: "STO", R: "flat", d: 3.0 },

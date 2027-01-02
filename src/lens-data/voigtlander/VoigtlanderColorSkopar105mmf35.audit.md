@@ -17,3 +17,12 @@ relative heights in the section drawing.
 
 `npm run audit:surface -- src/lens-data/voigtlander/VoigtlanderColorSkopar105mmf35.data.ts --sd 1=18.5 2=18 3=14 4=14 5=15.5 6=15.5 7=15.5` passed the local geometry checks.
 `npm run audit:image-circle -- src/lens-data/voigtlander/VoigtlanderColorSkopar105mmf35.data.ts` reported no floor failures.
+
+## 2026-12-31 — Bessa II and the Color-Skopar section
+
+The [Bessa II listing](https://www.pacificrimcamera.com/rl/00960/00960.pdf#page=15) identifies the
+105 mm f/3.5. The [left section on p. 3](https://www.pacificrimcamera.com/rl/00960/00960.pdf#page=3)
+shows the flat back of the front positive, central biconcave singlet, diaphragm and flat entrance
+to the cemented pair with its forward-bowed seam. These agree with US 2,573,511, Fig. 1 at infinity.
+The section gives no focal length. The same catalogue offers 50 mm and 80 mm Color-Skopars at
+f/3.5. Keep the Bessa-specific edge comparison open.

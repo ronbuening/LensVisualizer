@@ -71,3 +71,9 @@ Patent: JP 2017-167327 A.
 | 0 / 1 | `focus.conjugates` | No declaration | 111 mm, `first-surface` | PDF p. 11; JP 2017-167327 A, Numerical Example 1, 可変間隔データ, 0.2m column: d0 111.00. d22=2.0736 mm, d24=3.1864 mm, BF=0.9999 mm. |
 
 - State 0/1: paraxial image offset -8.62929458236e-05 mm (-0.0347196067001 diffraction depths); alternate reference +2.63736296472 mm (+984.986341478 depths). Verdict: `consistent`; reference discriminated: true. Reference evidence: PDF p. 10: "単位：mm"; surface table "物面 ∞ (d0)" immediately precedes surface 1.
+
+## 2026-12-31 — Production drawing comparison
+
+JP 2017-167327 A Example 1 Fig. 1 p. 18 infinity. German H-X012 sheet shows the high positive entrance, steep negative shell, pink L3, blue L4 in a short joined block, isolated thin L6, thick blue L9 near pink L11 and pale blue ED in the closing pair. These locations and the intergroup profile agree. Native one-bit patent scan still drops portions of the curves around FS. No change to flare clearance or rim estimates.
+
+[fotokoch.gr, PDF p. 1](https://www.fotokoch.gr/bilddaten/produktdatenblaetter/de/72552-datenblatt-panasonic-summilux-f-12mm-f14-leica-dg.pdf#page=1) · [fotokoch.gr, PDF p. 2](https://www.fotokoch.gr/bilddaten/produktdatenblaetter/de/72552-datenblatt-panasonic-summilux-f-12mm-f14-leica-dg.pdf#page=2)

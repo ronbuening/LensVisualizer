@@ -161,7 +161,7 @@ const LENS_DATA = {
       "Focus travel is not modeled. The patent supplies one nominal/infinity prescription only; 0.33 m is manufacturer metadata for the historical preselection-aperture variant and does not drive internal motion.",
   },
 
-  aperture: { nominalFNumber: 3.5, fStops: [3.5, 4, 5.6, 8, 11, 16] },
+  aperture: { nominalFNumber: 3.5, fStops: [3.5, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 10 },
 
   groups: [],
   doublets: [],

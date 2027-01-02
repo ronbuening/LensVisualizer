@@ -479,7 +479,7 @@ const LENS_DATA = {
     "36": { label: "BF", values: [[44.8, 45.699, 46.577]] },
   },
 
-  aperture: { nominalFNumber: 1.3209570317518873, fStops: [1.3209570317518873, 1.4, 2, 2.8, 4, 5.6, 8, 11, 16] },
+  aperture: { blades: 10, nominalFNumber: 1.3209570317518873, fStops: [1.3209570317518873, 1.4, 2, 2.8, 4, 5.6, 8, 11, 16] },
 
   groups: [
     { text: "G1a FIXED", fromSurface: "3", toSurface: "6A" },

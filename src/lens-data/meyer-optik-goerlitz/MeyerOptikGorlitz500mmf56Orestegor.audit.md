@@ -56,3 +56,9 @@ whole-number s' is source rounding, not a misprint any single value isolates. Th
 - The 2026-09-28 note that image-plane distances are "preserved" is superseded by this entry.
 
 Follow-ups: none.
+
+## 2026-12-31 — Production drawing comparison
+
+DE 1980417 U sole p. 9 at infinity. VEB 1964 Orestegor 5.6/500 shows two close air-separated pairs with long gap containing the iris. Biconvex front, thinner negative meniscus, smaller rear positive with nearly flat back and biconcave last glass. Rear pair about half height. The 125 mm accessory fit cannot set clear diameter. Exact iris position inferred. Terminal f/22 confirmed.
+
+[allphotolenses.com, PDF p. 1](https://allphotolenses.com/public/files/pdfs/b2da4bebe7179744099fb33e53e07684.pdf#page=1) · [allphotolenses.com, PDF p. 2](https://allphotolenses.com/public/files/pdfs/b2da4bebe7179744099fb33e53e07684.pdf#page=2) · [allphotolenses.com, PDF p. 2](https://allphotolenses.com/public/files/pdfs/6c3194c83e8c198302a7e4a7ee8afebd.pdf#page=2)

@@ -11,7 +11,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * L2 front/rear 20/16.5 mm follow FIG. 14's stepped rim (renderer draws a straight join); L13 is
  * 14.0 mm with a 0.98 gap-sag allowance (FIG. 14 draws it ~14.2 mm, meeting L12 at the rim).
  * Second review: L11/L12 square rims 13.3/13.7 mm restore FIG. 14's L11 < L12 < L13 height ordering.
- * Common f/22 aperture limit is supported across the range; maker f/32 tele limit is not reconstructed.
+ * The FA lens manual gives f/22 at wide and f/32 at tele. Intermediate limits are interpolated.
  * The table's spectral line is unspecified; conventional d-line tracing is an interpretation.
  * Infinity-only focus geometry; separate front-group calculations do not supply published finite conjugates.
  */
@@ -1046,8 +1046,9 @@ const LENS_DATA = {
     apertureModel: "from-nominal-fno",
   },
   aperture: {
-    fStops: [4.1, 4.9, 5.8, 8, 11, 16, 22],
-    maxFNumber: 22,
+    blades: 9,
+    fStops: [4.1, 4.9, 5.8, 8, 11, 16, 22, 32],
+    maxFNumber: [22, 32],
   },
   sensorStack: {
     source: "air",

@@ -17,8 +17,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║                                                                            ║
  * ║  NOTE ON APERTURE:                                                        ║
  * ║    The patent example is FNO = 1:2.5. The stop position is patent-copied, ║
- * ║    and the stop radius is derived from nominalFNumber, the production     ║
- * ║    f/2.4 at the scaled 70 mm focal length.                                ║
+ * ║    and its radius follows f/2.5 at the scaled 70 mm focal length.       ║
+ * ║    Pentax markets the production lens as f/2.4.                          ║
  * ║                                                                            ║
  * ║  NOTE ON SEMI-DIAMETERS:                                                  ║
  * ║    The patent omits clear apertures. SDs are estimated from paraxial      ║
@@ -130,20 +130,22 @@ const LENS_DATA = {
     },
   ],
 
+  // Inferred rims from US 7,542,219 B2, PDF p. 2, optical section (5.749 px/mm at 870 px long side).
+  // Flat lands from cap to blank radius on 6 (9.2 to 10.5 mm).
   surfaces: [
-    { label: "1", R: 30.4577, d: 4.53713, sd: 17.36, medium: 1 },
-    { label: "2", R: 116.50611, d: 0.1757, sd: 16.54 },
-    { label: "3", R: 19.82489, d: 4.21674, sd: 15.5, medium: 2 },
-    { label: "4", R: 34.98966, d: 3.92736, sd: 14.99 },
-    { label: "5", R: 41.69717, d: 1.18854, sd: 11.68, medium: 3 },
-    { label: "6", R: 13.70235, d: 6.78089, sd: 10.85 },
+    { label: "1", R: 30.4577, d: 4.53713, sd: 14.6, medium: 1 },
+    { label: "2", R: 116.50611, d: 0.1757, sd: 14.6 },
+    { label: "3", R: 19.82489, d: 4.21674, sd: 13, medium: 2 },
+    { label: "4", R: 34.98966, d: 3.92736, sd: 13 },
+    { label: "5", R: 41.69717, d: 1.18854, sd: 10.5, medium: 3 },
+    { label: "6", R: 13.70235, d: 6.78089, sd: 10.5, rimCutDepthMm: 3.55 },
     { label: "STO", R: "flat", d: 2.87214 },
-    { label: "7", R: -25.96294, d: 1.03352, sd: 9.51, medium: 4 },
-    { label: "8", R: -94.22662, d: 1.65362, sd: 9.82, medium: 5 },
-    { label: "9", R: -47.71843, d: 2.37709, sd: 10.34 },
+    { label: "7", R: -25.96294, d: 1.03352, sd: 8.7, medium: 4 },
+    { label: "8", R: -94.22662, d: 1.65362, sd: 8.7, medium: 5 },
+    { label: "9", R: -47.71843, d: 2.37709, sd: 8.7 },
     { label: "FAD", R: "flat", d: 0.51676, sd: 11.16 },
-    { label: "10", R: 116.32938, d: 2.48044, sd: 11.37, medium: 6 },
-    { label: "11", R: -51.16107, sd: 11.89 },
+    { label: "10", R: 116.32938, d: 2.48044, sd: 9.2, medium: 6 },
+    { label: "11", R: -51.16107, sd: 9.2 },
   ],
   sensorStack: {
     source: "air",
@@ -159,7 +161,7 @@ const LENS_DATA = {
   gaps: { "11": { label: "BF", values: [[39.06501, 47.89441]] } },
 
   aperture: {
-    nominalFNumber: 2.4,
+    nominalFNumber: 2.5,
     fStops: [2.4, 2.8, 4, 5.6, 8, 11, 16, 22],
     maxFNumber: 22,
     blades: 9,

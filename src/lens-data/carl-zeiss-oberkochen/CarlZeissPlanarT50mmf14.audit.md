@@ -60,3 +60,15 @@ Catalog version: local working tree, 2026-06-25
 - Paraxial colour from the d focus moves from C +0.048, F −0.011, g +0.081 mm to C +0.052, F −0.024, g +0.052 mm. For the f/1.4 marginal ray, g moves from
   +0.208 to +0.158 mm.
 - The patent's only drawings are FIGS. 1 and 2, both lens sections. It has no aberration figures, so there is no plot to compare.
+
+## 2026-12-31 — Aperture and the C/Y section
+
+[US 3,874,771](https://patents.google.com/patent/US3874771A/en), Figs. 1 and 2, shows
+separated rear faces where Table 5 and the
+[C/Y Planar sheet, p. 1](https://allphotolenses.com/public/files/pdfs/1cb080bea67679130a7d8278138f283f.pdf#page=1)
+have a cemented pair. At infinity the modeled iris edge admits a launch radius of 18.3367 mm
+with rim checks off. It needs 15.119 mm at S5 and 14.582, 14.902, 15.384 and 15.570 mm at
+S8 through S11. Scaling the production section by its vertex length suggests about 14.6 mm
+at the doublet and 14.9 mm at the following singlet. The trial using those estimates still
+clips at S11 at f/1.450. Neither drawing supports expanding all those openings to pass the
+ray. Retain the S8 limitation and the published f/1.4.

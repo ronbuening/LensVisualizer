@@ -39,8 +39,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  *
  * imageFormat uses the canonical 35mm-cinema id (22 x 16 mm, 27.2 mm minimum
  * diagonal), which the patent's stated 28 mm image diagonal covers; the
- * marketed 33 mm Super 35 circle has no separate canonical id. The taxonomy has
- * no PL mount id, so lensMounts is intentionally omitted rather than fabricated.
+ * marketed 33 mm Super 35 circle has no separate canonical id. The production
+ * lens uses the ARRI PL mount.
  *
  * MTF image-plane audit (2026-09-25): US8508864B2 Example 3, Table 5
  * (PDF pp. 30–31), matches the active radii, spacings, named glass codes
@@ -358,7 +358,7 @@ const LENS_DATA = {
     "26": { label: "BF", values: [[44.8, 51.824, 58.709]] },
   },
 
-  aperture: { nominalFNumber: 1.39761502894306, fStops: [1.4, 2, 2.8, 4, 5.6, 8, 11, 16] },
+  aperture: { blades: 15, nominalFNumber: 1.39761502894306, fStops: [1.4, 2, 2.8, 4, 5.6, 8, 11, 16] },
 
   groups: [
     { text: "G1a (fixed)", fromSurface: "3", toSurface: "12" },

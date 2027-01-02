@@ -117,3 +117,9 @@ Open: Fig. 6's astigmatism places the stop about 24 mm behind S6, not 6.0 mm; mo
 review, and on a scratch copy it would make the present front cuts cost 5.1 points at 8.1°, so the front rims would need
 another look.
 Open: the model's g-line paraxial focus sits 0.040 (F = 100) behind the plotted one; no catalog relabel closes it.
+
+## 2026-12-31 - Production layout check
+
+US 4,134,645, Example 3, Fig. 5 at infinity. The bottom section on printed p. 18 identifies the M 150/3.5. Three tall single lenses sit close together ahead of a long interval. The two small facing rear menisci reach about half the front height and lie closer together than in the neighboring M 135/3.5 drawing. The model has this arrangement and no separate shoulder is resolved.
+
+[Source](https://allphotolenses.com/public/files/pdfs/115628ebbd0fc71e9ac76c52cfd565c0.pdf#page=19)

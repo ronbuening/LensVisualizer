@@ -117,3 +117,7 @@ Catalog source reinspection: [OHARA official downloads](https://www.ohara-gmbh.c
 - The source tabulates all three infinity states. The focal lengths match (72.2 / 135 / 290 mm).
 - The zoom gaps after S5, S10, the stop, S19, S26 and S34 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Production section comparison
+
+[Canon optical section](https://www.canon.com.cn/product/ef70300f456lis/). JP 2013-140404 Example 1, Fig. 1, wide at infinity (72.2 mm), centered IS. The front singlet and shorter negative/positive pair, tightly packed second unit, broad gap to the pre-stop compound, isolated negative pair and four terminal elements agree. Canon steps the third blank slightly below the second. That small difference alone cannot establish a different optical diameter. The comparison supports the layout only. No prescription change.

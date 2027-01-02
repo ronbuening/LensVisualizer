@@ -76,3 +76,7 @@ Checked and found correct:
 - Policy fields: the file has no `checks` block; the engine defaults (gapSagFrac 0.9, rim sine 0.9) pass, so nothing needs applying.
 
 Open: the rims stay about 9 % (front) and 12 % (rear) above Fig. 4's absolute heights and draw the rear at 0.460 of the front against 0.44–0.45 in the figure; closing that would cross the r1 axial floor or cost more than 3 points of corner light.
+
+## 2026-12-31 — Production section comparison
+
+[Canon optical section](https://www.pacificrimcamera.com/rl/00020/00020.pdf#page=2). Canon FL-F 300/5.6 upper section. JP S47-8749 Fig. 4 at infinity. Two steep fluorite front singles, taper into cemented negative pair and separated rear singles at about 44% front height agree. Canon adds the thin front protector already disclosed. Bevel on the front doublet unresolved in the patent. The section establishes the illustrated arrangement only. Retain the patent prescription.

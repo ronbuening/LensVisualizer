@@ -283,3 +283,9 @@ incompatible label was changed to an explicit unmatched 009/291 class; no compat
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-31 — Production section
+
+JP 2026-121744 A Example 3 Fig. 5, infinity. Fdirect launch section via Optyczne confirms both near-flat cement lines, smaller second doublet, taller biconvex singlet then largest rear shell separated by a broad gap. Blue rear element marked aspherical on both faces. Relative steps agree with current continuous rims. No dimension for the clear zone at 10A.
+
+[cosina.co.jp](https://www.cosina.co.jp/voigtlander/en/vm-mount/color-skopar-35mm-f3-5-aspherical/) · [optyczne.pl](https://www.optyczne.pl/20800-news-Voigtlander_Color_Skopar_35_mm_f_3.5.html)
