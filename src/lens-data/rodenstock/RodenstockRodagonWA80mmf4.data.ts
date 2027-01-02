@@ -161,18 +161,20 @@ const LENS_DATA = {
     },
   ],
 
+  // Inferred rims from DE 2818435 B1, PDF p. 3, optical section (8.765 px/mm at 870 px long side).
+  // The blank steps follow Rodenstock Enlarging Lenses, p. 8. Lands approximate the short bevels.
   surfaces: [
-    { label: "1", R: 20.6, d: 6.872, sd: 12.2, medium: 1 },
-    { label: "2", R: "flat", d: 2.856, sd: 10.4, medium: 2 },
-    { label: "3", R: 13.096, d: 1.16, sd: 8.5 },
-    { label: "4", R: 18.976, d: 3.048, sd: 8.0, medium: 3 },
-    { label: "5", R: 27.584, d: 4.6, sd: 7.2 },
+    { label: "1", R: 20.6, d: 6.872, sd: 14.6, rimExtensionSd: 15.1, medium: 1 },
+    { label: "2", R: "flat", d: 2.856, sd: 13.9, medium: 2 },
+    { label: "3", R: 13.096, d: 1.16, sd: 8.1 },
+    { label: "4", R: 18.976, d: 3.048, sd: 8, rimExtensionSd: 9.4, medium: 3 },
+    { label: "5", R: 27.584, d: 4.6, sd: 7.6, rimExtensionSd: 9.4 },
     { label: "STO", R: "flat", d: 3.352 },
-    { label: "6", R: -108.632, d: 4.016, sd: 7.2, medium: 4 },
-    { label: "7", R: -39.96, d: 1.144, sd: 8.0 },
-    { label: "8", R: -18.504, d: 3.096, sd: 8.5, medium: 5 },
-    { label: "9", R: "flat", d: 6.296, sd: 10.4, medium: 6 },
-    { label: "10", R: -20.168, d: 62.089, sd: 12.2 },
+    { label: "6", R: -108.632, d: 4.016, sd: 7.5, rimExtensionSd: 8.9, medium: 4 },
+    { label: "7", R: -39.96, d: 1.144, sd: 8, rimExtensionSd: 8.9 },
+    { label: "8", R: -18.504, d: 3.096, sd: 8.02, medium: 5 },
+    { label: "9", R: "flat", d: 6.296, sd: 12.3, medium: 6 },
+    { label: "10", R: -20.168, d: 62.089, sd: 13.2, rimExtensionSd: 13.7 },
   ],
   sensorStack: {
     source: "none",

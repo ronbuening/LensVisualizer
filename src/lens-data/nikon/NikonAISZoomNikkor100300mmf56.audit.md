@@ -278,3 +278,11 @@ All fourteen source d-line nd/νd pairs are exact and preserved, with fourteen a
 - The source tabulates both infinity states. The focal lengths match (102 / 294.784 mm).
 - The zoom gaps after S5, S11 and S14 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2027-01-01 — Production section and aperture review
+
+US 4641928 Example 2 Fig. 2A wide. The base2photo Ai-S 100–300 mm specimen report describes nine visibly angular diaphragm blades. Nikon Lens Specifications also lists nine on the 930 g model focusing to 2 m or 0.71 m in macro. Neither establishes macro travel.
+
+Record 9 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[base2photo.com](https://www.base2photo.com/Photography/Reviews/Lenses/Nikkor/100-300mm_f56_Ai-S) · [johnmeister.com](https://johnmeister.com/TECH/NIKON/www.photosynthesis.co.nz/nikon/specs.html)

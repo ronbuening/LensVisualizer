@@ -31,10 +31,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  The patent gives no numerical clear apertures. SDs are inferred from     ║
  * ║  combined marginal/chief-ray traces and the FIG. 2 sectional drawing,     ║
  * ║  checked against rim-slope, element-ratio, positive edge-thickness, and   ║
- * ║  signed cross-gap sag-intrusion limits. The displayed off-axis fan is     ║
- * ║  off-axis fan is limited to 30% field because the f/2 design is strongly  ║
+ * ║  signed cross-gap sag-intrusion limits. The display fan is limited to     ║
+ * ║  30% field because the f/2 design is strongly                             ║
  * ║  mechanically vignetted toward the 37.5-degree image-field edge. The      ║
- * ║  rear block now follows the patent's pronounced diameter taper.           ║
+ * ║  S4 land and S6 cut follow FIG. 2. See audit for native scale.            ║
  * ╚════════════════════════════════════════════════════════════════════════════╝
  */
 
@@ -176,25 +176,26 @@ const LENS_DATA = {
   /* ── Surfaces ──
    * Label 11p corresponds to patent surface r11′.
    */
+  // Inferred from US 3,862,794 Fig. 2 (16.3 native px/mm). S4 has a land, S6 a depth cut.
   surfaces: [
-    { label: "1", R: 42.787345, d: 4.407487, sd: 19.0, medium: 1 },
-    { label: "2", R: 182.488436, d: 0.14841, sd: 18.0 },
-    { label: "3", R: 51.661402, d: 1.400091, sd: 13.5, medium: 2 },
-    { label: "4", R: 12.076626, d: 3.724242, sd: 10.15 },
-    { label: "5", R: 22.543427, d: 2.046933, sd: 12.0, medium: 3 },
-    { label: "6", R: 15.542131, d: 7.764905, sd: 10.8 },
-    { label: "7", R: 92.228202, d: 1.041668, sd: 11.0, medium: 4 },
-    { label: "8", R: 18.937912, d: 8.848576, sd: 11.0, medium: 5 },
-    { label: "9", R: "flat", d: 3.275093, sd: 11.5 },
+    { label: "1", R: 42.787345, d: 4.407487, sd: 19.3, medium: 1 },
+    { label: "2", R: 182.488436, d: 0.14841, sd: 19.3 },
+    { label: "3", R: 51.661402, d: 1.400091, sd: 16.4, medium: 2 },
+    { label: "4", R: 12.076626, d: 3.724242, sd: 10.15, rimExtensionSd: 13.2 },
+    { label: "5", R: 22.543427, d: 2.046933, sd: 12.4, medium: 3 },
+    { label: "6", R: 15.542131, d: 7.764905, sd: 12.4, rimCutDepthMm: 3.86 },
+    { label: "7", R: 92.228202, d: 1.041668, sd: 10.2, medium: 4 },
+    { label: "8", R: 18.937912, d: 8.848576, sd: 10.2, medium: 5 },
+    { label: "9", R: "flat", d: 3.275093, sd: 10.2 },
     { label: "STO", R: "flat", d: 0.577958 },
-    { label: "10", R: 894.489653, d: 6.095997, sd: 11.0, medium: 6 },
-    { label: "11", R: -22.970455, d: 1.282483, sd: 11.5 },
-    { label: "11p", R: -21.280545, d: 1.061269, sd: 10.5, medium: 7 },
-    { label: "12", R: 62.580153, d: 1.856521, sd: 9.2 },
-    { label: "13", R: -65.521184, d: 2.92059, sd: 10.0, medium: 8 },
-    { label: "14", R: -20.792753, d: 0.14841, sd: 10.0 },
-    { label: "15", R: 125.420442, d: 2.979394, sd: 11.5, medium: 9 },
-    { label: "16", R: -52.559981, sd: 12.0 },
+    { label: "10", R: 894.489653, d: 6.095997, sd: 10.2, medium: 6 },
+    { label: "11", R: -22.970455, d: 1.282483, sd: 10.2 },
+    { label: "11p", R: -21.280545, d: 1.061269, sd: 10.2, medium: 7 },
+    { label: "12", R: 62.580153, d: 1.856521, sd: 10.2 },
+    { label: "13", R: -65.521184, d: 2.92059, sd: 11.2, medium: 8 },
+    { label: "14", R: -20.792753, d: 0.14841, sd: 11.2 },
+    { label: "15", R: 125.420442, d: 2.979394, sd: 13.1, medium: 9 },
+    { label: "16", R: -52.559981, sd: 13.1 },
   ],
   sensorStack: {
     source: "none",

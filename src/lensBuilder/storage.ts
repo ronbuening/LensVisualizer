@@ -1,4 +1,6 @@
 import type { LensDataV2Input } from "../types/lensDataV2.js";
+import { createTemplate } from "./draft.js";
+import { exportJson } from "./serialize.js";
 import { parseUntrustedDraft } from "./untrusted.js";
 
 export const STORAGE_KEY = "surface-stop-lens-builder-v2";
@@ -31,5 +33,15 @@ export function restoreDraft(storage: Storage): RestoredDraft {
     }
   } catch {
     return { notice: "Draft storage is unavailable. Changes may not be saved.", hasBackup: false };
+  }
+}
+
+/** Whether replacing the autosave would lose anything: visiting the builder already stores the untouched template. */
+export function hasSavedWork(storage: Storage): boolean {
+  try {
+    const text = storage.getItem(STORAGE_KEY);
+    return text !== null && text !== exportJson(createTemplate());
+  } catch {
+    return false;
   }
 }

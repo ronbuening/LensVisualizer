@@ -18,3 +18,9 @@
 The patent prints a magnification and no object distance for these states. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 - Cross-section evidence
+
+JP 2003329924A Example 2 Fig. 5. The SP 180 Di section matches infinity including the first two tall LD positives, descending compound heights, separated concave LG2 pair, broad stop gap, small triplet and spaced final two singlets. Retain scale from 176.9587 to 180 and published floating half and life-size states.
+
+[cdn.inet.se p. 4](<https://cdn.inet.se/pdf/6202315_0.pdf#page=4>)

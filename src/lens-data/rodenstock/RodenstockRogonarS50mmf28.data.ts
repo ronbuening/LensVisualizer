@@ -106,15 +106,16 @@ const LENS_DATA = {
     },
   ],
 
+  // Inferred rims from DE 1,089,991, PDF p. 2, Fig. 1 (11.550 px/mm at 870 px long side).
   surfaces: [
-    { label: "1", R: 20.01904, d: 6.82974, sd: 13.2, medium: 1 },
-    { label: "2", R: -1944.9899, d: 2.73189, sd: 13.2 },
-    { label: "3", R: -33.80224, d: 1.15809, sd: 11.5, medium: 2 },
-    { label: "4", R: 17.32179, d: 1.83858, sd: 9.4 },
+    { label: "1", R: 20.01904, d: 6.82974, sd: 9.9, medium: 1 },
+    { label: "2", R: -1944.9899, d: 2.73189, sd: 9.9 },
+    { label: "3", R: -33.80224, d: 1.15809, sd: 8.2, medium: 2 },
+    { label: "4", R: 17.32179, d: 1.83858, sd: 7 },
     { label: "STO", R: "flat", d: 1.10612 },
-    { label: "5", R: 1755.9349, d: 1.15809, sd: 9.8, medium: 3 },
-    { label: "6", R: 18.9055, d: 4.62739, sd: 9.6, medium: 4 },
-    { label: "7", R: -25.9332, d: 39.28839, sd: 10.2 },
+    { label: "5", R: 1755.9349, d: 1.15809, sd: 7, medium: 3 },
+    { label: "6", R: 18.9055, d: 4.62739, sd: 8.4, medium: 4 },
+    { label: "7", R: -25.9332, d: 39.28839, sd: 8.4 },
   ],
   sensorStack: {
     source: "none",

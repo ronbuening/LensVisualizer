@@ -175,3 +175,8 @@ This is a prime, so there is no zoom. Keyframe 0 is infinity at 96.6325 mm and t
 Before and after are identical. Engine half-field is 3.08°, f-number 6.30 and stop radius 13.84 mm. The `clearap2.mjs` trace reaches 21.65 mm at ω = 3.09° at infinity and 2.49° at 5 m, with no clip or block flag. Transmission at 0.0, 0.5, 1.0, 1.5, 2.1, 2.6 and 3.1° is 100.0, 99.8, 95.7, 90.7, 85.7, 80.5 and 74.8 %, equal to the baseline rims. The surface validator, image-circle check and field-coverage check pass, the last at 21.62 of 21.65 mm. The rim trials above reproduce: L1 open gives 75.2 % at the corner, L2 open 91.8 % at 1.5° and 75.1 %, both open 94.0 % and 79.2 %, and L3 open changes nothing.
 
 After the edits the local page shows the F (+) and R (−) brackets, the same labels in the movement overlay, the corrected L3 type and the helicoid sentence.
+
+## 2026-12-31 — Production section
+
+[OM production section archived by eSIF](https://esif.world-traveller.org/om-sif/lensgroup/images/400mmf63_diagram.jpg).
+US 3,864,027, Example 1, Fig. 1 at infinity. Steep front positive, two near-flat air-spaced lenses, long clear barrel and widely separated small rear negative and positive lenses agree.

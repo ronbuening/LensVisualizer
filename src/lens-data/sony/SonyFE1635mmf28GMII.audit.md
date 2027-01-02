@@ -36,3 +36,9 @@ The retained rows are `consistent` under the 25-diffraction-depth criterion. Exi
 - State 2/1: D8 G1-G2=1.13 mm; D11 G2-STO=3.64 mm; D19 G4-G5=7.69 mm; D22 G5-G6=3.92 mm; D14 G3-G4=3.23 mm; BF=33.08 mm.
 
 Reference evidence: Table 1 (PDF p. 23, printed p. 21): "0(OBJ)" has "(d0)" in the di column, immediately before surface 1.
+
+## 2026-12-31 — Front meniscus shoulder
+
+WO 2024/135126 A1, Example 1, wide end, PDF p. 1. The rear of L11 terminates in a flat around L12. The mid and telephoto views repeat this outline. [Sony’s section](https://www.sony.jp/products/picture/y_SEL1635GM2_Composition.jpg) confirms the front group layout. With the patent page scaled to 900 px on its long side, the opening spans about 46 px across a 66 px blank. Allow a few pixels for line width and resampling. These proportions identify the shoulder. The existing optical radii supply its dimensions.
+
+S2A retains its 18.95 mm clear radius. Its flat extends to the front rim at 26.87 mm. Canonical validation and the rim check passed. Sampled diffraction MTF and illumination at the initial focus and zoom settings were unchanged at full and half stop radius.

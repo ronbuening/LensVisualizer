@@ -23,3 +23,8 @@ The data file cites `US 10,690,896 B2`, First Example / Table 1. I checked the l
 - The source tabulates all three infinity states. The focal lengths match (18.5 / 35 / 53.4 mm).
 - The zoom gaps after S6, S8, S10, the stop, S19 and S23 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Production section
+
+[Nikon production section](https://nij.nikon.com/cms/products/nikkor/fmount/af-p_dx_nikkor_18-55mm_f35-56g_vr/img/spec/pic_03.png).
+US 10,690,896 B2, Example 1, Fig. 1 at 18.5 mm infinity. The tall shouldered front negative, second compound component, thin independently spaced middle elements and compact rear pair agree. The maker shows a shorter intergroup gap without identifying the zoom station. The internal hybrid shoulder remains constrained by S2.

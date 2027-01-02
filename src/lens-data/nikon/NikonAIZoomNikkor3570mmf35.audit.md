@@ -86,3 +86,11 @@ Rim margins against the on-axis ray to the iris rim (`audit:aperture --raise`), 
 - The source tabulates both infinity states. The focal lengths match (36.02194 / 68.79028 mm).
 - The zoom gaps after S8 and S19 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2027-01-01 — Production specifications and optical evidence
+
+US 4266860 Embodiment 2 Fig. 3 wide. Rockwell identifies the 62 mm Ai-S HN-22 revision, with seven straight blades, f/22 and 0.7/0.35 m. A 72 mm predecessor cannot establish the correct second element orientation.
+
+Record 7 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[kenrockwell.com](https://www.kenrockwell.com/nikon/35-70mm-35-ais.htm)

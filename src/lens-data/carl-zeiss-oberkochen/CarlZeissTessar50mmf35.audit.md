@@ -50,3 +50,11 @@ Catalog version: local working tree, 2026-06-25
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2027-01-01 — Production specifications and optical evidence
+
+CH 314381 Example 1 Fig. 1 infinity. Contax IIIa instructions printed p. 34 identify the f/3.5 2-inch Tessar, list No. 543/00 L, among interchangeable lenses. Pacific Rim separates the rigid Western Zeiss-Opton and Carl Zeiss versions from earlier Jena examples. The Oberkochen record’s stated IIa/IIIa application warrants Contax RF metadata. The external illustration gives no rear cement-line drawing.
+
+Use the Contax rangefinder mount for this version. Remove Exakta, M42 and Leica thread mount from this record. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[cameramanuals.org, PDF p. 19](https://www.cameramanuals.org/contax/contax_iiia.pdf#page=19) · [pacificrimcamera.com](https://www.pacificrimcamera.com/pp/zicontax50f35.htm)

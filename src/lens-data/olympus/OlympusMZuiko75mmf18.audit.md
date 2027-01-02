@@ -208,3 +208,11 @@ Open limitations. The renderer has no flat annulus, so L3 keeps a pointed tip an
 The patent prints a magnification and no object distance for this state. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 — Cross-section and rim check
+
+JP 2013-161076 A, Numerical Example 1, Fig. 1. The 400 dpi transverse scale is 12.65 px/mm. Extend S6 and S8 to the 17 and 15.3 mm rims of L3 and L4. The OM section confirms the sequence of narrowing front elements. Retain the full S13 cap. A trial cut at 2.52 mm gave a 9.98326 mm radius against 9.93351 mm beam reach, just short of the required 0.05 mm clearance.
+
+The lands leave the optical caps unchanged. At the initial zoom and focus, sampled 10 and 30 lp/mm MTF and illumination results agree with the previous model at full and half pupil radius.
+
+[Manufacturer section](https://jp.omsystem.com/cms/content/000114260.jpg)

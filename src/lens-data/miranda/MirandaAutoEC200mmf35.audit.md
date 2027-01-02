@@ -51,3 +51,11 @@ table rounding.
 
 Follow-ups: the N5 correction hypothesis is recorded in the header, analysis and this log but has no `source.errata`
 entry in the data file.
+
+## 2027-01-01 — Production specifications and optical evidence
+
+JP S51-114926 A sole Fig. 1 infinity. JAPB records six straight blades and f/22 on the 62 mm filter Auto EC 200 mm f/3.5. The measured 593 g belongs to that specimen. The images cannot establish the thickness of the narrow rear cell.
+
+Record 6 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[japb.net](https://japb.net/gear/gear-review-index/ds_miranda-200f35-ec/)

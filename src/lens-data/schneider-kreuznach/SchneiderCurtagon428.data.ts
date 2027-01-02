@@ -198,7 +198,7 @@ const LENS_DATA = {
   },
 
   /* ── Aperture ── */
-  aperture: { nominalFNumber: 4, fStops: [4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { blades: 5, nominalFNumber: 4, fStops: [4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
   /* ── Diagram annotations ── */
   groups: [

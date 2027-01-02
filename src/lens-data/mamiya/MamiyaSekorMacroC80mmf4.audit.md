@@ -45,3 +45,9 @@ Catalog version: local working tree, 2026-08-07
 The patent prints a magnification and no object distance for this state. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 - Cross-section evidence
+
+JP S55-24081 B2 sole example Fig. 1 infinity. Mamiya Macro 80/4 instructions show broad cemented components at both ends around two shorter central menisci and a central iris. The front component is close to the first meniscus as in Fig. 1. The text confirms floating correction from infinity to 1:2, with an accessory for 1:1. Small print cannot dimension rim bevels or resolve exact stop position.
+
+[cameramanuals.org p. 5](<https://www.cameramanuals.org/mamiya_pdf/mamiya_m645_super_lenses.pdf#page=5>) · [cameramanuals.org p. 3](<https://www.cameramanuals.org/mamiya_pdf/mamiya_m645_super_lenses.pdf#page=3>)

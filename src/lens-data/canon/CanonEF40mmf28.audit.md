@@ -109,3 +109,7 @@ printed effective-ray diameter. The printed aperture sets the loss, and the land
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-31 — Production section comparison
+
+[Canon optical section](https://www.canon.com.cn/product/ef40f28stm/). US 8,970,966 Example 2, Fig. 2A at infinity (39 mm). The front cemented pair has a flat shoulder facing the narrow meniscus. Both the air space across the stop and the smaller rear pair tucked against the last asphere agree. Canon draws the rear pair nearly as tall as the asphere. Retain printed effective diameters and S3/S7 lands. The comparison supports the layout only. No prescription change.

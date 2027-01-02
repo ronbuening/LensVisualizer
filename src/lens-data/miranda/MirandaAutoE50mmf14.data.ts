@@ -120,18 +120,20 @@ const LENS_DATA = {
     },
   ],
 
+  // Inferred clear radii checked against US 3,634,001 A, PDF p. 2 (4.865 px/mm at 870 px long side).
+  // The stated axial beam sets the minimum cap heights. See the 2026-12-31 audit.
   surfaces: [
-    { label: "1", R: 38.975, d: 5.775, sd: 18, medium: 1 },
-    { label: "2", R: 131.525, d: 0.095, sd: 18 },
-    { label: "3", R: 26.035, d: 7.89, sd: 16.2, medium: 2 },
-    { label: "4", R: -163.565, d: 1.73, sd: 16.2, medium: 3 },
-    { label: "5", R: 15.565, d: 7.9175, sd: 12 },
+    { label: "1", R: 38.975, d: 5.775, sd: 18.6, medium: 1 },
+    { label: "2", R: 131.525, d: 0.095, sd: 18.6 },
+    { label: "3", R: 26.035, d: 7.89, sd: 16.7, medium: 2 },
+    { label: "4", R: -163.565, d: 1.73, sd: 16.7, medium: 3 },
+    { label: "5", R: 15.565, d: 7.9175, sd: 12.1 },
     { label: "STO", R: "flat", d: 7.9175 },
     { label: "6", R: -14.97, d: 1.83, sd: 12, medium: 4 },
     { label: "7", R: 288.645, d: 7.59, sd: 15, medium: 5 },
-    { label: "8", R: -23.265, d: 0.175, sd: 15 },
-    { label: "9", R: -108.02, d: 4.755, sd: 15.4, medium: 6 },
-    { label: "10", R: -30.635, d: 0.095, sd: 15.4 },
+    { label: "8", R: -23.265, d: 0.175, sd: 15.5 },
+    { label: "9", R: -108.02, d: 4.755, sd: 16.2, medium: 6 },
+    { label: "10", R: -30.635, d: 0.095, sd: 16.2 },
     { label: "11", R: 78.07, d: 3.52, sd: 16, medium: 7 },
     { label: "12", R: -328.775, d: 35.53, sd: 16 },
   ],

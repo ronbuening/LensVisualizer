@@ -227,3 +227,11 @@ Against the earlier model at the same slider position and object: added defocus 
 The far-focus label error is the infinity defocus expressed as a distance: near the 0.003 focus cutoff a few micrometres of image-side defocus move the in-focus distance by tens or hundreds of metres. Close-focus labels at kept keyframes are unchanged.
 
 Text sync: header: 78 → 48 intermediate stations, 17- → 10-keyframe focus law; analysis: 78 → 48 stations, station spacing described, seventeen → ten focus keyframes, "all 81 zoom stations" → "every zoom station".
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+JP 2011-186095 A Example 2 Fig. 8 wide infinity. The original 2010 Olympus 430 g lens uses a small cemented pair for internal focus, consistent with E15/E16. Seven blades, f/22 minimum, 0.9 m at 75 mm and 1.5 m elsewhere. This supports the moving unit but does not validate its derived cam or the transfer of rim heights from II.
+
+Record the 7 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[olympus.co.jp](https://www.olympus.co.jp/jp/news/2010b/nr100914zuikoj.html)

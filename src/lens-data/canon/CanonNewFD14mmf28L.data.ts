@@ -234,9 +234,12 @@ const LENS_DATA = {
     },
   ],
 
+  // JP S57-64716 Fig. 1, p. 4, about 9.7 px/mm at 3400 px page height.
+  // R2 ends at the beam-sized clear rim. The opaque land stops at the bevel,
+  // roughly 273 px above the axis, short of the 300 px outer blank radius.
   surfaces: [
     { label: "1", R: 42.002138, d: 3.039168, sd: 31.6, medium: 1 },
-    { label: "2", R: 25.615842, d: 11.302342, sd: 24.3 },
+    { label: "2", R: 25.615842, d: 11.302342, sd: 24.3, rimExtensionSd: 28.1 },
     {
       label: "3A",
       R: 57.492089,

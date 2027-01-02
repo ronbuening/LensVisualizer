@@ -29,3 +29,9 @@ Patent: US 2,896,506, Claim 3
 - Visually rechecked local `patents/US2896506.pdf`, PDF page 3, claim 3. L3 is printed at `nd = 1.6206`, `νd = 38.0`; the table defines these as d-line coordinates and does not name a supplier.
 - Added HOYA F9 from the first-party 2026-07-07 obsolete-inclusive OpticStudio catalog. Its polynomial evaluates to `1.620446 / 38.090`, within `Δnd = -0.000154` and `Δνd = +0.090` of the patent row.
 - Relabeled L3 as an F9 legacy catalog equivalent while retaining the patent coordinates and leaving the production supplier unspecified. L2 remains unresolved; no geometry changed.
+
+## 2026-12-31 — Inferred rim heights
+
+Compared US 2,896,506, PDF p. 1 in `patents/US2896506.pdf`, with the Sole example model. The outline fit is approximately 4.17 px/mm at a page length of 870 pixels. The cemented front pair narrows toward the stop. Only its seam needs more height.
+
+The wide-open axial ray sets the minimum clear radii in millimeters — S4 from 7.6 to 8.2. These values are inferred. The centered infinity trace changed from f/1.909 to f/1.800. The chief ray reached 100.00% of the format corner before and 100.00% after. Canonical validation passed without hidden trim. The patent does not establish the exact bevel dimensions.

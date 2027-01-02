@@ -84,3 +84,11 @@ The four Panasonic fixed-camera lenses consistently use Panasonic maker metadata
 - The last gap is the file's calculated image distance. It is within 0.03 mm of the printed d23 (12.6772 / 13.6458 /
   13.5187 mm).
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Diaphragm specifications and section review
+
+US 2016/0054550 A1 Example 1 Fig. 1(a) wide infinity. The LX100 II launch explicitly specifies nine blades, 11/8, two ED and five aspheres with eight aspheric surfaces. All zoom groups move. DVQP1769 gives f/16 as the aperture endpoint. Neither source defines the shoulder on L2 or d15.
+
+Record the 9 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[panasonic.com](https://www.panasonic.com/my/corporate/news/articles/the-lumix-lx100-ii-with-new-17-megapixel-multi-aspect-4-3-type-inch-sensor-featuring-f1-7-leica-dc-vario-summilux-lens-and-4k-video.html) · [help.na.panasonic.com, PDF p. 65](https://help.na.panasonic.com/wp-content/uploads/2023/02/DCLX100M2_DVQP1769ZA_ENG.pdf#page=65)

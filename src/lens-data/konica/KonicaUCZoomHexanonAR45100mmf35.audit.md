@@ -45,3 +45,9 @@ Left open:
 - The zoom gaps after S5 and S11 match the print at every station.
 - The gap after S13 is the printed d13 (6.5 / 2.5 / 7.1 mm) less a constant 1.5 mm.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 — Production geometry follow-up
+
+JP S51-34741 A Example 1, Fig. 1 p. 10 near 99 mm infinity has large d5 and small d11. The UC 45–100 leaflet p. 4 shows the opposite, wide-end configuration near 46.76 mm. The tall cemented pair and singlet, variator, isolated small positive and compact four-element rear agree across the station change.
+
+[Production reference](https://cameramanuals.org/lenses/konica_uc_hexanon_lenses.pdf#page=4)

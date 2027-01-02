@@ -236,3 +236,9 @@ The second review above renamed the elements E1–E9 (the patent calls its group
 - E2 `dPgF` 0.0307 entered. Absolute P_g,F = 0.0282 + 0.6483 − 0.0018 × 20.88 = 0.6389; the engine's normal line at the printed νd 21.13 is 0.6083. E2 stays Unmatched on the Abbe estimate, where the value places its g-line index. Paraxial g-line focus against green moved from +104 µm to +31 µm; red and blue are unchanged at +28 µm and +26 µm.
 - E3 needs no entry: it traces on the FDS90 catalog curve, whose own deviation is the 0.0137 the patent prints.
 - The Table 1 row still pairs the deviation with νd 20.88 where the prescription prints 21.13 and an index E-FDS1 does not reproduce; that contradiction is in `apdNote` and the analysis.
+
+## 2026-12-31 — Cross-section refinement
+
+JP 2019-191502 A Fig. 1 and the [ZEISS optical layout](https://www.zeiss.es/content/dam/pno/downloads/photo-lenses/datasheets/batis-lenses/datasheet-zeiss-batis-240cf.pdf#page=1) show short flat shoulders at the rear of E1, front of E3, rear of E5, rear of E8 and front of E9. The published section gives no mechanical dimensions. At approximately 7.8 pixels/mm on the 720 px patent crop, the five curved portions end near 16, 11.4, 11, 11.4 and 12.5 mm. The initial 11.4 mm estimate at S5 clipped the axial bundle in a close-position collimated check (f/2.22 versus f/2.08). Use 12.3 mm there as a clearance estimate. Retain all five outer heights as flat extensions. The collimated check at the close setting tests clearance only.
+
+The wide-open infinity check preserves the specified aperture and format corner. Spectral data are insufficient for a photopic MTF comparison.

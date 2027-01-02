@@ -15,3 +15,9 @@ All source geometry, glass values, source qualifications and controls stay byte-
 65 focus states:12,545/12,545collimated axial rays clear; separate Gaussian finite supplement 3,185/3,185 axial and 195chiefs clear, 0 aim failures. Interval conjugates are illustrative; Gaussian near 170.369814 mm differs slightly from authored published 170.3769 mm. Separate actual source near object 85.0203 mm ahead of first surface inverse-solves real image heights 0/7.0875/14.175 mm and clears 3/3 chiefs;193-point pupil bundles pass 193/174/96, with 116 clips/0 failed/0 unaimed. These inverse fields differ from the Gaussian grid's paraxial object-field fractions.
 
 Source infinity 51.645° bounding-vector chief clears at 14.199006 mm. Centered APS-C field gate100%. All 910 actual SVG paths across 65 focus states remain finite/closed/connected with 0 hidden trim. Surface/image-circle/aperture/field gates pass. No cuts, new media, source overrides, production vendor/chemistry claim or continuous corner-clearance claim is introduced. No extra fresh source-review count.
+
+## 2026-12-31 — Front element shoulder
+
+JP 2025-186709 A, Numerical Example 1, PDF p. 28. The concave face of the first element ends in a flat shoulder. The [manufacturer section](https://www.sigma-global.com/lenses/c025_12_14_specification_01_01.png) confirms the front element layout. In the patent drawing (section crop scaled to 560 px on its long side), the curved opening spans roughly 204 px across a 302 px blank. These are visual estimates for identifying the shoulder. The modeled blank diameter remains 36 mm.
+
+Extended the flat on S2A from 13.8 to 18 mm to meet the front rim. The optical semi-diameter stays at 13.8 mm. The rim clearance check passed. Sampled diffraction MTF and illumination results were unchanged at full and half stop radius at the initial focus and zoom settings.

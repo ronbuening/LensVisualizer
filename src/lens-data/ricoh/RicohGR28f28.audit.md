@@ -44,3 +44,11 @@ Patent: US 5,760,973
 - Supplier-neutral single catalog counterparts replace mixed vendor labels. All7 resolve; no patent APD claims. f2.86 first shortcut replaces2.8; removed unavailablef22 shortcut above the existingf16 UI limit. Analysis rewritten with source/inference and figure-sharing limitations.
 - Production∞/close/motion chart inspected before edits. Local∞/close/midpoint/f16 reviewed after: BF17.22/19.98/18.60, focus35cm/70cm, f2.86/f16; all4groups move2.76mm objectward with zoom disabled. Stop9.34mm wide open and1.67mm atf16. Revised silhouette retains larger final component and no overlap.
 - Three focused regressions pass for finite conjugate, fixed-camera rigid travel, and untrimmed rims. Full gates/glass reports remain for batch11–20.
+
+## 2026-12-31 — Production drawing comparison
+
+US 5,760,973 Example 1 Fig. 1, infinity. A reposted Ricoh leaflet is consistent with the negative singlet, cemented doublet, stop, triplet and wider rear meniscus. Its reproduction does not establish the S11A shoulder height. At the 6.5 mm shared rim, the tabulated 2.45 mm gap plus the sag difference of −3.151 and −1.137 mm leaves about 0.435 mm of air. Extrapolating both curves to 6.9 mm would overlap by 0.093 mm. S10 actually ends at 6.5 mm. Do not enlarge it to the neighboring blank or infer a larger aspheric clear zone from the short flat.
+
+[Section 1](https://forum.mflenses.com/rough-japanese-ricoh-slr-and-compact-camera-leaflet-t83169.html)
+
+The higher-resolution [Ricoh Technical Report 23, Fig. 1, PDF p. 2](https://jp.ricoh.com/-/Media/Ricoh/Sites/jp_ricoh/technology/techreport/23/pdf/127_130.pdf#page=2) resolves the flat on the object side of the final meniscus. US 5,760,973 Fig. 1 shows the same abrupt step. Draw the opaque land from the existing 6.9 mm S11A clear limit to the 8.0 mm S12 blank radius. This leaves 2.94 mm of glass at the outside edge, with S10 and the 0.435 mm common clearance unchanged. There is no extrapolation of the asphere. All 21 sampled focus states render without trimming. The reported 18.9 mm production length differs from the 18.24 mm Example 1 span. Retain the printed spacings.

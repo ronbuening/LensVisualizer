@@ -22,7 +22,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * 22.25 mm). That needs gapSagFrac 0.98 (S2/S3 gap sag 0.979). S25/S26 share 16.6 mm, where the figure draws them meeting (gap sag 0.968; the
  * fitted faces cross near 16.8 mm), also within that 0.98 limit.
  * The engine's exact-marginal f/1.48 keeps the fitted iris radius (14.52 mm); the patent's
- * f/1.47 stays as the design label. Only the wide-open stop is modelled.
+ * f/1.47 stays as the design label. The production specifications supply the stop-down range and blade count.
  * Infinity focus only: the printed near gaps (G2 moves 7.859 mm) do not give a usable near
  * state on the fitted radii. The marketed 0.45 m minimum focus is metadata only.
  * Glass: 13 elements carry catalog-equivalent spectral proxies (nd within 5e-5, vd within
@@ -464,8 +464,9 @@ const LENS_DATA = {
   },
   aperture: {
     nominalFNumber: 1.4797064855506794,
-    fStops: [1.4797064855506794],
-    maxFNumber: 1.4797064855506794,
+    fStops: [1.4797064855506794, 2, 2.8, 4, 5.6, 8, 11, 16],
+    maxFNumber: 16,
+    blades: 11,
   },
   rearPlates: [
     {

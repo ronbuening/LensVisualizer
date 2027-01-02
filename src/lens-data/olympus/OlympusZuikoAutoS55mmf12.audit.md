@@ -42,3 +42,11 @@ Patent: US 3,743,387
 ## 2026-11-10 — Metadata fill
 
 - `catalog.fNumber.design` = 1.2: `patents/US3743387.pdf` PDF p4, col. 3, lines 12–15, "the relative aperture F is 1:1.2" for the sole example (f = 1). Stop `nominalFNumber` 1.2 is not faster.
+
+## 2026-12-31 — Cross-section and traced aperture
+
+US 3,743,387, PDF p. 2, Fig. 1 in `patents/US3743387.pdf`. The axial fit is approximately 2.313 px/mm on a sheet rendered at 870 pixels along its long side. The rim dimensions are estimates.
+
+The two stop-side lenses taper strongly. Surface 6 stays at 14.5 mm. The front face of the same lens and the rear train must be taller to transmit the axial beam. The earlier attribution of axial clipping to the production design was unsupported.
+
+The centered, wide-open infinity trace changed from f/1.498 to f/1.199. The chief ray reached 100.00% of the format corner before and 100.00% after. The geometry validator passed. Radii, axial gaps, glass and stop position are unchanged.

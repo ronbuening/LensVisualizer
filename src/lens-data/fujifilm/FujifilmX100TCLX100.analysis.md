@@ -52,9 +52,11 @@ terminology, the mounted design is neither telephoto nor retrofocus: its active 
 back focal distance is substantially shorter than its focal length. “Teleconverter” describes the accessory's function,
 not a telephoto architectural classification.
 
-The patent's plane-parallel cover/filter member PP is excluded from the sequential model. Its optical-path effect is
-retained by replacing the rear plate assembly with the final 5.6208142155 mm air-equivalent spacing from surface 23 to
-the image plane. The stop position is published, but its 5.1915021168 mm semi-diameter is inferred from the modeled
+The model traces the plane-parallel camera plate PP from Table 7. A 2.50 mm air gap separates the last lens
+from 2.80 mm of glass with nd = 1.51680 and νd = 64.2. The table leaves the final air gap unspecified.
+Subtracting 2.50 + 2.80/1.51680 mm from the paraxial back focal distance gives 1.2748 mm of air behind PP.
+The physical distance from surface 23 to the image is therefore 6.5748 mm.
+The stop position is published, but its 5.1915021168 mm semi-diameter is inferred from the modeled
 32.8181 mm focal length and f/2.05 aperture.
 
 The patent publishes no clear apertures. Every surface semi-diameter is therefore a disclosed modeling inference derived
@@ -179,8 +181,8 @@ L38 is the final active glass element. Its curved object-side surface and plane 
 power before the normalized image-space gap. It restores convergence after L37 and terminates the master prescription
 without adding another curved glass-to-air surface at the rear.
 
-The plane rear surface is followed directly by the air-equivalent image spacing. The excluded PP cover/filter plate is
-not treated as a thirteenth lens element and is not included in the stated element or group counts.
+The plane rear surface faces the camera-side cover/filter plate PP. That plate lies outside the count of twelve
+lens elements in ten groups.
 
 ## Glass Identification and Selection
 

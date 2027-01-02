@@ -24,3 +24,13 @@ Patent: WO 2021/246545 A1. PDF pages below use the one-based PDF page index.
 Table 1: "Object" row has D0 in Thickness, immediately before surface 1 (PDF p. 9, printed p. 8). This defines the declared distance from the object plane to the first surface.
 
 The published flags already include the declared keyframes. All gap values, surfaces, image-plane settings and existing focus controls are retained.
+
+## 2026-12-31 — AF 18 mm FE
+
+[Manufacturer section](https://www.lksamyang.com/en/products/72/af-18mm-f28-fe)
+
+WO 2021/246545 A1, Embodiment 1, Fig. 1 at infinity. The strong front cup
+steps down to an aspheric meniscus followed by a cemented pair. The smaller
+central lenses straddle the stop. The last ED positive gives way to an
+asphere and biconcave rear lens. The production drawing supports a front
+shoulder but gives no dimension for the transition into the concave cap.

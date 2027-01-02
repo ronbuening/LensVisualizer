@@ -257,3 +257,9 @@ L9 gains the qualified existing curve, coverage 8/13 → 9/13. Additional NHG 26
 The patent prints a magnification and no object distance for these states. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 - Production layout check
+
+CN 116520542 A, Example 1, Fig. 1 at infinity. The 90 mm RF diagram reproduced by Photosynthesis shows the slender front window across a long gap from the two dispersion-marked singlets, the opposing cemented stacks with their narrow inner waist and the strongly separated final negative and positive. The earlier 7.16 px/mm factory reading places the L10–11 block lower than the illustrated patent rim. The illustration does not justify shrinking the pair across the three macro positions or unbalancing L6–7.
+
+[Source](https://magazin.photosynthesis.bg/bg/75343-obektiv-laowa-90mm-f28-2x-ultra-macro-ap.html)

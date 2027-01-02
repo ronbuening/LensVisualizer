@@ -175,7 +175,7 @@ const LENS_DATA = {
       "Infinity prescription only. The production lens focuses to 0.3 m, but no finite-focus optical state is published.",
   },
 
-  aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { blades: 7, nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
   groups: [
     { text: "FRONT DIVERGING L1–L3", fromSurface: "1", toSurface: "6" },

@@ -123,3 +123,9 @@ The declared states already carry published focus flags. No prescription, gap, i
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-31 - Production section and rim check
+
+US 2019/0302431 A1, Example 1, Fig. 2. The long gap behind the front group in [Fujifilm’s section](https://fujifilm-x.b-cdn.net/wp-content/uploads/2025/09/xf8-16mmf28-r-lm-w_cross.webp?height=327&width=560) resembles the wide end. The three descending front menisci have flat shoulders on their concave sides in both zoom drawings and in the factory section. The low group behind the stop, taller middle block and isolated last positive also agree.
+
+Draw the opaque annuli at S2, S4A and S6A to the respective front blank radii of 30.5, 21.8 and 16.1 mm. The clear caps stay at 21.3, 16.1 and 13.7 mm. The prior diagonal joins cut across the illustrated shoulders. The new lands leave 1.57, 3.71 and 5.65 mm of glass at the outside edges and at least 0.69 mm of sampled gap to the following lenses. Neither asphere is extrapolated. The 21 × 21 zoom and focus check through the published 500 mm station found no hidden trim. The outer-field illumination limitation recorded above remains open.

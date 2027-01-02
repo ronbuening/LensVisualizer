@@ -21,3 +21,9 @@ The documented r2 sign correction remains explicit; no source prescription numbe
 
 Rewrote the focus caption, subtitle and analysis focus section in plain language; the internal focus-status code no
 longer appears in public text. No optical data, rim or focus value changed.
+
+## 2027-01-01 — Production drawing comparison
+
+US 2721501 sole at infinity. Schacht Travemat PDF p. 14 left, second row, specifically Travenar 2.8/90. Thin tall leading member, broad solid center with concave rear cut, long clear interval and isolated shorter thin rear agree. Distinct from the split center and relatively closer rear of the S-Travenar 135 mm alongside it. Opaque silhouette cannot resolve the cement line or establish bevel widths. P. 13 lists automatic and fully automatic versions.
+
+[cameramanuals.org, PDF p. 14](https://www.cameramanuals.org/flashes_meters/exakta_travemat.pdf#page=14) · [cameramanuals.org, PDF p. 13](https://www.cameramanuals.org/flashes_meters/exakta_travemat.pdf#page=13) · [manuellfokus.no](https://www.manuellfokus.no/a-schacht-ulm-travenar-90mm-f2-8/)

@@ -217,9 +217,11 @@ const LENS_DATA = {
     },
   ],
 
+  // Fig. 35, wide and tele. The wide front rim spans about 212 px at 30.171 mm diameter.
+  // Carry the S2 land from the 11.853 mm clear radius to 15.0855 mm.
   surfaces: [
     { label: "1", R: 34.7628, d: 1.0, sd: 15.0855, medium: 1 },
-    { label: "2", R: 13.5266, d: 8.71, sd: 11.853 },
+    { label: "2", R: 13.5266, d: 8.71, sd: 11.853, rimExtensionSd: 15.0855 },
     {
       label: "3A",
       R: -82.8134,

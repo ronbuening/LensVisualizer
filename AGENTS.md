@@ -28,7 +28,7 @@ src/pages/            - Route-level page components (lensIndex/ holds the lens l
 src/components/       - React UI: controls, diagram layers, display/analysis, layout, hooks, markdown, mount, search
 src/i18n/             - Interface messages per language (messages/en is the source) and msg()
 src/comparison/       - Comparison mode feature module
-src/lensBuilder/      - Pure authored V2 draft edits, validation, export, and glass search
+src/lensBuilder/      - Pure authored V2 draft edits, validation, export, glass search, and share links
 src/optics/           - Pure optical engine and analysis helpers (public barrels; geometry, math, trace, field, prescription, state, first-order, analysis, mount)
 src/types/            - Shared TypeScript types
 src/utils/            - State, URL sync, themes, catalog, SEO, metadata utilities
@@ -124,6 +124,8 @@ Read the smallest relevant doc before changing an area. `agent_docs/README.md` i
   with `src/components/markdown/ThemedMarkdown.tsx`.
 - Add analysis drawer tabs by following `agent_docs/adding_an_analysis_tab.md`; add shareable view state by following
   `agent_docs/adding_url_state.md`.
+- Released share-link versions (`src/lensBuilder/share/v1/`) are frozen: links people sent decode only with that exact code
+  and dictionary. Put improvements in a new version (`agent_docs/adding_a_share_link_version.md`).
 - Keep perspective-control movement in `src/optics/perspective.ts` (implemented in `perspective/lensMovement.ts`) unless explicitly upgrading full moved-optics analysis.
 - Interface text that has a key in `src/i18n/messages/` is read with `msg()`, one whole sentence or label per key.
   Workers and `src/optics/` return keys, never text (`agent_docs/architecture/localization.md`).

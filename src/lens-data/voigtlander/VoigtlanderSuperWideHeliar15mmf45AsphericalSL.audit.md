@@ -30,3 +30,15 @@ Standardized patentNumber to JP H11-326756 A: the compact JPH11326756A string re
 No finite-focus law is published; the slider correctly remains disabled, with production 0.3 m described separately. No zoom. Cosina's official SL archive confirms Nikon F only as the native mount; Nikon S, Contax RF, LTM and M use adapters. Nikon F / 135-full-frame metadata retained. All eight catalog proxies resolve; no source supports additional APD tags.
 
 Batch assignees are already consolidated as Carl-Zeiss-Stiftung, Voigtländer & Sohn AG, Cosina Co., Ltd. and Sony Corporation. Reviewed the catalog assignee registry: later Carl Zeiss AG, Voigtländer AG and Sony Group Corporation, and the historical Schneider legal styles remain distinct with their sourced lineage links; they are not spelling duplicates. No additional release entry was added.
+
+## 2026-12-31 — Super Wide-Heliar SL
+
+[Cosina’s SL sheet, p. 2](https://www.cosina.co.jp/wp-content/uploads/2024/01/SL.pdf#page=2)
+identifies the 15 mm reflex lens used with the mirror raised. Compare Example 3, Fig. 5 at
+infinity. The first two negative menisci step down at their hollow rear faces. A smaller
+positive lens precedes the long gap to the little cemented pair. Across the stop the next
+pair is larger, with a more deeply curved join. The final shell carries the asphere.
+
+The sheet supports the lands on 2, 4 and 14A. The first dome extends higher in the
+patent drawing than in the numerical overlay. The sheet supplies no clear diameters
+to resolve that difference, so retain the present caps.

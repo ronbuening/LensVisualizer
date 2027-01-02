@@ -33,3 +33,15 @@ L3/L4 (source νd 81.5) retain S-FPL51; L12 (81.6) retains FCD1. L6's source nd 
 Canonical/surface, image-circle, source-format field and aperture checks pass at all three stations: corner ≥99%, aperture within 3%. Full inferred-cut guards report no errors or untraced fields. A supplemental 96 finite-point states cover three zoom stations and 32 existing non-infinity reconstructed focus keys: the 1 m endpoint and inferred inverse-distance intermediates. These also pass, with unchanged beam maxima. This is diagnostic reconstruction, not source certification. R/d, glass coordinates, stop, focus/aperture, derived image gap and tolerances remain invariant.
 
 Actual nine-state SVGs were rasterized and viewed: connected outlines and zero hidden trim. The identical d-line collimated grid gives 110282 retained, 0 lost, 0 gained and 34123 blocked in both versions, out of 144405 samples. Counts are not flux or production-aperture measurements. Existing dispersion, resolver and partial-line suites pass: 3 files / 94 tests. No shared engine/catalog edit or source-aberration repair.
+
+## 2026-12-31 — Nikon VCM-S catalogue section
+
+[Tokina catalogue, p. 7](https://cvp.com/pdf/tokina-lens-catalog-2016-includes-dx--dx-ii-and-nh-lens.pdf#page=7)
+shows the Nikon version. Compare Example 1, Figs. 1–2 at 72 mm and infinity. The gap
+within G1, short separation from G2, long space to the isolated G3 pair and shorter
+gap behind it identify the wide layout. The three highlighted SD lenses are the two
+large positives after the front pair and the first lens of G4. The VCM label identifies
+the biconcave component. The last three singlets step back up in height.
+
+The catalogue supplies no dimensions for the air-facing lands or close-focus
+movement. Retain the existing clearances and the table's 105 and 194 mm positions.

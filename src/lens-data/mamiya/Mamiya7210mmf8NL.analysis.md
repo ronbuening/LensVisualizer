@@ -60,7 +60,7 @@ The aperture stop lies in the long air space between the two power groups. The p
 Figure 1 and does not publish an axial coordinate or diameter. The data places it at 0.483 of the published d5 space
 after surface 5 and solves its physical radius, 8.9409mm at production scale, from the modeled f/8.15 entrance pupil.
 The stop placement and diameter are therefore modeling inferences. The semi-diameters are likewise inferred from the
-patent figure, ray containment, and physical geometry; they are not patent dimensions.
+patent figure, Mamiya’s production drawing, ray containment and physical geometry.
 
 ## Element-by-Element Analysis
 
@@ -231,12 +231,11 @@ Its principal results are:
 | Petzval sum | +0.000587510299mm⁻¹ |
 | Reciprocal Petzval magnitude | 1702.097820mm |
 
-The authored semi-diameters were not published by the patent. They were constrained by the inferred f/8.15 stop,
-Figure 1 proportions, exact meridional ray bundles, positive edge thickness, actual rim slope, shared-gap clearance, and
-no standalone geometric trimming requirement. The smallest computed edge thickness is 0.541mm, the maximum spherical
-rim-slope angle is 36.092°, and the narrowest remaining clearance to the cross-gap limit is 1.473mm. The default on-axis
-and 0.60-field ray bundles clear every surface. Full-field pupil sampling accepts 87.1% of the tested pupil interval,
-which is consistent with some corner vignetting and is not represented as full-pupil transmission.
+[Mamiya’s 210 mm section](https://ianbfoto.com/downloads/Brochures/Mamiya_7II_Brochure_English.pdf#page=18)
+and patent Fig. 1 show the rear cemented pair slightly shorter than L7. Their estimated semi-diameters are
+19.5 and 21.5 mm respectively. L6 has the thinnest modeled edge at 2.10 mm. The steepest rim is on the
+front of L5 at 30.7°. At infinity the chief ray reaches the frame corner, where about 57% of the sampled
+pupil passes at f/8.15 and 86% passes at half stop radius.
 
 No cover glass, filter, dummy plane, flare cutter, or mechanical surface appears in the active Example 1 path, and none
 has been added. The final image spacing is the computed infinity back focal distance. Because the prescription has no

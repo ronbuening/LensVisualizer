@@ -185,3 +185,9 @@ Current runtime iris is3.265408mm from the existingF5.6 rule; stale public prose
 - Printed pair: 1.548 / 45.9. Label is now SCHOTT LLF1 (1.54814 / 45.75; Δnd +0.00014, Δνd −0.15). The previous row, HIKARI J-LLF1, has the same index and missed by Δνd −0.39.
 - Axial colour at the paraxial focus: F from d −0.010 → −0.006 mm, g 0.085 → 0.095 mm, C 0.045 → 0.044 mm.
 - The patent's Figure 2 draws spherical aberration for one line only, and it belongs to the aspheric embodiment, so there is no figure to check the curve against. The label is a catalog equivalent; the production supplier stays unresolved.
+
+## 2026-12-31 - Cross-section evidence
+
+JP S48-71634 second, spherical reference table at infinity. Fig. 1 illustrates aspheric relative. Nikon QD 15/5.6 cut confirms enormous paired front lenses, three descending shells, plate, bulky center and thin stepped relay to flared exit. It cannot identify spherical versus aspheric surface or coating.
+
+[cameramanuals.org p. 10](<https://cameramanuals.org/lenses/nikon_nikkor_manual_lenses.pdf#page=10>)

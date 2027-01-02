@@ -485,7 +485,7 @@ const LENS_DATA = {
    *    the original estimates were about 4.75 / 6.30 / 7.59 mm. This is
    *    a calculated model, not a published diameter schedule. The f-stop series ends at the RX10's
    *    marketed F16 minimum aperture. */
-  aperture: { nominalFNumber: 2.912, fStops: [2.8, 3.5, 4, 5.6, 8, 11, 16] },
+  aperture: { blades: 7, nominalFNumber: 2.912, fStops: [2.8, 3.5, 4, 5.6, 8, 11, 16] },
 
   /* -- Group and doublet annotations -- visual only. */
   groups: [

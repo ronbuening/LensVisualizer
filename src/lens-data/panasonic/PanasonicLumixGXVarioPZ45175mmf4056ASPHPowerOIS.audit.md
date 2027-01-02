@@ -204,3 +204,9 @@ Removed derived zoom stations and focus keyframes that the solves did not need; 
 Against the earlier model at the same slider position and object: added defocus ≤ 0.0183 mm (0.46 R), half-field ≤ 0.001°, stop radius ≤ 0.018 %, f-number ≤ 0.000 %, variable gaps ≤ 0.004 mm, axial diffraction MTF at 30 lp/mm -0.029 at the worst infinity point (wide open, authored plane). Kept station objects, kept gap values and every field outside the thinned arrays are unchanged; published-station EFL, f-number and half-fields are bit-identical; the validator reports no errors.
 
 Text sync: analysis: 201 stations with printed rows at 0/100/200 → 51 stations at 0/25/50, 198 → 48 inferred.
+
+## 2026-12-31 — Production drawing comparison
+
+JP 5649252 B2 Example 1 Fig. 1(a) wide infinity. Panasonic Lumix G catalog printed p. 17 shows a very short d5 and long gap after G2, reversing the tele arrangement. The first collector, thick ED member, much smaller G2, pink L7, second blue ED and pink-edged bonded pair, slim separated meniscus and distant final two all agree. No dimensional support for changing the inferred S3 edge or close motion.
+
+[Panasonic Lumix G catalog, PDF p. 9](https://lens-club.ru/public/files/pdfs/a0236594e18362278e273097724f38f4.pdf#page=9)

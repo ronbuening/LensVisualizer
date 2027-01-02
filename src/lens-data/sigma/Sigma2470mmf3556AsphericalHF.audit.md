@@ -58,3 +58,9 @@ independent axial distance and radius before splitting the last gap.
 [JP 2002-236254 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP002002236254A) calls SP2 a fixed stop that cuts upper-ray flare near the tele end. Fig. 5 (printed p. 6) confirms that it does not move
 with zoom. It draws SP2 as one line through the axis, without a gap, and draws the iris SP1 the same way. The aberration sheets plot no ray curves.
 The source gives the station and no opening.
+
+## 2026-12-31 - Cross-section evidence
+
+JP2002-236254 A Num. 2 Fig. 5 wide. Sigma HF section confirms hollow front shell with stepped edges, colored aspheric second, smaller positive, long gap to isolated iris then compact positive train ending in thin separated meniscus. No confirmation of SP2 distance.
+
+[w5.fuji.com.tw p. 6](<https://w5.fuji.com.tw/pdf/SIGMA-lens-English.pdf#page=6>)

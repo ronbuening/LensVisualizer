@@ -435,7 +435,7 @@ const LENS_DATA = {
     },
   },
 
-  aperture: { fStops: [1.4, 2, 2.8, 4, 5.6, 8, 11, 16] },
+  aperture: { fStops: [1.4, 2, 2.8, 4, 5.6, 8], maxFNumber: 8 },
 
   /* ── Plane-parallel plate P (patent surfaces 24–25): traced, not drawn ── */
   rearPlates: [

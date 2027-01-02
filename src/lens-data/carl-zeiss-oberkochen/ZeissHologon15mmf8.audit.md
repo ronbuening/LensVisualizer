@@ -44,3 +44,9 @@ Catalog version: local working tree, 2026-06-25
   "Öffnungsverhältnis … 1:8,0" (no text layer; read from a 110 dpi render). The stop's `nominalFNumber` 8 matches it.
 - `catalog.focalLengthMm.design: 15` from the same block, "Brennweite f … 1,0000", times the ×15 scale in the data
   header. No optical value changed.
+
+## 2026-12-31 — Axial aperture and section review
+
+[DE 1 241 637 B](https://patents.google.com/patent/DE1241637B/en), PDF p. 3, col. 5, specifies f/8. The sole figure on p. 4 places the stop inside the central positive lens. Its physical radius is inferred. The previous 0.9375 mm was the nominal entrance pupil radius. Rays refract three times before reaching the stop.
+
+At the d line the scaled prescription gives a 15.001012 mm focal length. A parallel ray of unit height reaches the middle of L_II at paraxial height 0.8179268. The stop radius is therefore 15.001012 × 0.8179268 / 16 = 0.766858 mm. The aperture census changes from f/6.54 to f/8.00. All glass rims and the axial placement remain unchanged. Sampled design-plane edge diffraction MTF at 30 lp/mm changes from 0.521/0.339 to 0.452/0.299 sagittal/tangential at 55.28°.

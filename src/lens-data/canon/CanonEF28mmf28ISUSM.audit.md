@@ -66,3 +66,7 @@ The largest sampled relative difference between a positive Gaussian object-to-im
 
 The S14 land stays and S14 stays at 6.41 mm. Opening it would pass 4.6 more points of light, but that radius is half the patent's
 printed effective diameter. The printed aperture sets the loss, and the land outside it adds none. The S3 and S7 lands cost nothing.
+
+## 2026-12-31 — Production section comparison
+
+[Canon optical section](https://www.canon.com.cn/product/ef28f28is/). JP 2013-054269 Example 1, Fig. 1 at infinity (28.6 mm), centered IS. The front lens steps down to the second at its rear shoulder. The widely separated negative singlet, short pair before the stop, narrow stabilizer, cemented rear doublet and final aspheric meniscus reproduce the section. No new land is resolved. The comparison supports the layout only. No prescription change.

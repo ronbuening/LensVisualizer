@@ -34,3 +34,9 @@ Patent: US 2018/0164556 A1, Numerical Example 1
 - The source tabulates all three infinity states. The focal lengths match (11.25 / 14 / 17.7 mm).
 - The zoom gaps after S10, S17, S21 and S28A match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 - Cross-section evidence
+
+US 20180164556A1 Numerical Example 1 Fig. 1, wide infinity. Ricoh shows the tall leading shell descending to L14/15, gap to four smaller G2 members, slim L31/32 then a thicker G4 block ending in a thin meniscus. Layout corroborated. Existing material discrepancy remains. Ricoh marks a rear ED asphere, while the patent separates ED and aspheric positions and treats L12 as a glass-resin hybrid. The key does not supply clear diameters.
+
+[ricoh-imaging.co.jp](<https://www.ricoh-imaging.co.jp/english/products/star_lens/special/sp_da11-18/>)

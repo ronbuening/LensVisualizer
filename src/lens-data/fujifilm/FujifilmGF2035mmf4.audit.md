@@ -117,3 +117,9 @@ analysis departure table now quotes 3A at 17.4 mm (+882.139 µm) and 4A at 14.3 
 The patent prints a magnification and no object distance for these states. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 — Front element shoulder
+
+US 2022/0236544 A1, Example 10, PDF p. 26. The concave face of the first element ends in a flat shoulder. The [manufacturer section](https://www.fujifilm.com.hk/products/digital_cameras/gfx/fujinon_lens_gf20_35mmf4_r_wr/fujifilm-x.com/wp-content/uploads/2022/09/gf20-35mmf4-r-wr_specifications_mv_en_sdfg.jpg) confirms the front element layout. In the patent drawing (section crop scaled to 560 px on its long side), the curved opening spans roughly 164 px across a 214 px blank. These are visual estimates for identifying the shoulder. The modeled blank diameter remains 44 mm.
+
+Extended the flat on S2 from 17.8 to 22.0 mm to meet the front rim. The optical semi-diameter stays at 17.8 mm. The rim clearance check passed. Sampled diffraction MTF and illumination results were unchanged at full and half stop radius at the initial focus and zoom settings.

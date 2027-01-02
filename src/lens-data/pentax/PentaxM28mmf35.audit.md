@@ -120,3 +120,9 @@ and ΔM −0.44 / −0.28 / −0.56, close to the printed shape. That plane lies
 stop radius, so it is not a physical iris position. The stop placement stays as transcribed.
 Open: L3 stays about 1.0 mm above Fig. 3 by this reading (7.3 against 6.3) and taller than L6, held there by corner
 light.
+
+## 2026-12-31 - Production layout check
+
+US 3,955,883, Example 2, Fig. 3 at infinity. On printed p. 11 the M 28/3.5 has two high front lenses, a long air space and a shorter thick positive followed by a tight triplet of singles. The front diameters fall to roughly half height at the rear as in the model. The flat at the back of the second lens and the step at the central positive in the catalog differ from the patent chamfer and smooth arc. Neither drawing specifies a clear diameter. Keep the patent silhouette and the recorded transmission checks.
+
+[Source](https://allphotolenses.com/public/files/pdfs/115628ebbd0fc71e9ac76c52cfd565c0.pdf#page=12)

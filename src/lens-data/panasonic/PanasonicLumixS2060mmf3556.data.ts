@@ -210,6 +210,8 @@ const LENS_DATA = {
 
   /* ── Surface prescription ── */
   /* (moved from asph) ── Aspherical coefficients ── */
+  // Fig. 3, middle station. The first variator element spans about 76 px at 30.8 mm diameter.
+  // S4 has a flat from 12.5 to 15.4 mm.
   surfaces: [
     /* ── G1: Front collector (L1) ── */
     { label: "1", R: 79.0512, d: 3.9852, sd: 20.5, medium: 1 },
@@ -217,7 +219,7 @@ const LENS_DATA = {
 
     /* ── G2: Variator (L2, L3+L4, L5) ── */
     { label: "3", R: 52.4162, d: 1.1, sd: 15.4, medium: 2 },
-    { label: "4", R: 14.3826, d: 9.6762, sd: 12.5 },
+    { label: "4", R: 14.3826, d: 9.6762, sd: 12.5, rimExtensionSd: 15.4 },
     { label: "5", R: -53.5391, d: 3.575, sd: 11.5, medium: 3 }, // L3 front
     { label: "6", R: 17.398, d: 8.74, sd: 11.5, medium: 4 }, // L3→L4 junction
     { label: "7", R: -37.416, d: 0.4308, sd: 10.5 },

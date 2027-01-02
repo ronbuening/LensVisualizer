@@ -47,3 +47,9 @@ Notes:
 The patent prints a magnification and no object distance for this state. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 — Cross-section and rim check
+
+Example 4, page 125. S1A–2A span about 17 px / 3.31 mm. Lands at S2A, S4 and S20A. WO2024195273A1. The Fujifilm GF 30mm TS diagram confirms the two front shoulders and the step on the negative asphere in G2. Stop each cap at its effective radius and carry the flats to the opposite rims of 24.2475, 17.045 and 11.143 mm. Keep the smaller steps at shared glass interfaces continuous. Sampled MTF and relative illumination were identical at full and half pupil radius.
+
+[Manufacturer section](https://fujifilm-x.b-cdn.net/wp-content/uploads/2023/09/wfqs_GF30mmF5.6_lens_configuration_jp.png?height=320&width=380)

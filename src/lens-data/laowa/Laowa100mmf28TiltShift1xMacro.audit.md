@@ -207,3 +207,9 @@ unchanged and passes the beam rule.
 The patent prints a magnification and no object distance for these states. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-31 - Production reference check
+
+CN 118584637 A, Example 1, Fig. 1, infinity and centered. The isolated front pair, deeply separated moving group and thin last pair match the earlier manufacturer section reading. The earlier reading puts the second ED mark near L11 instead of L12 and does not establish the relative height of the two terminal rims.
+
+[Source](https://www.venuslens.net/product/laowa-100mm-f-2-8-tilt-shift-1x-macro/)

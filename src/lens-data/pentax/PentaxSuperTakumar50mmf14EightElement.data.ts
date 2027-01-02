@@ -259,6 +259,7 @@ const LENS_DATA = {
     nominalFNumber: 1.4,
     fStops: [1.4, 2, 2.8, 4, 5.6, 8, 11, 16],
     maxFNumber: 16,
+    blades: 6,
   },
   projection: {
     kind: "rectilinear",

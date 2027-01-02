@@ -158,7 +158,7 @@ const LENS_DATA = {
       "Production MFD is 1.50 m; the patent publishes only one design state, so no internal focus movement is reconstructed.",
   },
 
-  aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16] },
+  aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32, blades: 15 },
 
   groups: [
     { text: "FRONT", fromSurface: "1", toSurface: "5" },

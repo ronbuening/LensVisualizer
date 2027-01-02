@@ -66,7 +66,7 @@ L3 is the positive dense-flint member inside the negative front group. It balanc
 
 ### Aperture Stop
 
-The stop is surface 7 in the patent and sits immediately before G2. It travels with G2 during zooming. The patent lists stop semi-diameters of 5.36785 / 5.56235 / 5.97654 mm for the close-focus states; the data file authors a 6.0 mm stop semi-diameter, and the wide-open iris traced from `nominalFno` is 5.678 / 5.689 / 6.204 mm at the wide, middle, and telephoto stations.
+The stop is surface 7 in the patent and sits immediately before G2. It travels with G2 during zooming. The patent gives f/3.70, f/4.60 and f/5.80 at infinity. These set the three modeled iris radii. The separate stop semi-diameters of 5.36785, 5.56235 and 5.97654 mm apply at the 243.2 mm close conjugate. The model holds each infinity radius fixed through focus.
 
 ### G2 — Positive Main Group
 

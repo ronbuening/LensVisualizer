@@ -206,6 +206,8 @@ const LENS_DATA = {
 
   /* ── Surface prescription ── */
   /* (moved from asph) ── Aspherical coefficients ── */
+  // US 2020/0319427 A1, Fig. 1(a), PDF p. 2.
+  // The rear of L14 ends in a short flat around S6.
   surfaces: [
     // ── G1: front group (positive), 4 elements in 2 cemented doublets ──
     // B11: L11 (neg) + L12 (pos) — positive meniscus cemented doublet, convex to object
@@ -216,7 +218,7 @@ const LENS_DATA = {
     // B12: L13 (pos) + L14 (neg) — negative meniscus cemented doublet, convex to object
     { label: "4", R: 23.972, d: 6.3, sd: 11.65, medium: 3 },
     { label: "5", R: 129.0, d: 1.3, sd: 9.85, medium: 4 }, // L13→L14 cement
-    { label: "6", R: 15.62, d: 8.75, sd: 8.35 },
+    { label: "6", R: 15.62, d: 8.75, sd: 8.35, rimExtensionSd: 9.85 },
 
     // ── Aperture stop ──
     // US 2020/0319427 A1 Fig. 2 prescription table, Example 1, row [7] (STOP) prints effective diameter Di = 15.1 mm.

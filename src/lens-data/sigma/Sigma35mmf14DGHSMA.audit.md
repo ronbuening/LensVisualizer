@@ -33,3 +33,9 @@ Patent: JP2014048488A, Numerical Example 4.
 "物面 ∞ (d0)" appears in the d column of [面データ], immediately before surface 1 (PDF/printed p.16); d0 is the object-side surface interval. The declared reference is patent-defined.
 
 The audit uses the open physical stop and the authored image plane. Published flags already include these keyframes. Prescription values, gap schedules and image position are retained.
+
+## 2026-12-31 - Cross-section evidence
+
+JP 2014048488A Numerical Example 4 Fig. 16, infinity. The separate patent image preserves the damaged PDF figure. A012 shows the same large concave entrance with rear land, thin negative L2, thick positive ahead of the large G1 gap, tapering compound before S and close rear cluster with smaller last positive. Retain constrained S22–23, floating d0=164 mm state and patent F1.45.
+
+[sigma-global.com](<https://www.sigma-global.com/en/lenses/a012_35_14/>) · [patentimages.storage.googleapis.com](<https://patentimages.storage.googleapis.com/75/1f/88/c1fbfd2cb537df/2014048488-19.png>)

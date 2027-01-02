@@ -59,3 +59,7 @@ Movement: infinity only. Both focus keyframes are at infinity, the movement over
 
 Open: the g-line focus stays about 150 µm behind Fig. 8, and the cause (melt partial dispersions or the CaF2 curve) is not identified. The L1 → L2 step is wider than drawn because of the light rule. probe reports the t = 1 keyframe with the image plane at paraxial BFD (last gap 125.444 mm against 125.600 mm at t = 0). That is engine handling for an infinity-only lens with no visible effect, and it was not changed.
 - 2026-11-04 coordinator note: doublet labels renamed from the CD series to D1… (corpus convention).
+
+## 2026-12-31 — Production section comparison
+
+[Canon optical section](https://www.pacificrimcamera.com/rl/00020/00020.pdf#page=2). FL-F 500/5.6 lower section. Correct figure is JP S47-8109 Fig. 3 at infinity, not the prior Fig. 4 overlay. Tall fluorite positive, shorter concave negative and positive, long space and compact rear cemented pair at 38% front height agree. Outer protective meniscus already excluded. The section establishes the illustrated arrangement only. Retain the patent prescription.

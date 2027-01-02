@@ -29,3 +29,9 @@ Reviewed display formatting and romanized inventor metadata against existing can
 The localhost silhouette and rear stop were compared directly with Fig. 3. Retained the revised 5 mm L3 rims; no further rim correction is justified. The inspector reports L3 as an Abbe estimate rather than implying a catalog match. The AF600/AF600 QD display name correctly identifies the fixed-camera association. The disabled focus control explicitly distinguishes the static patent model from Nikon’s documented unit focusing with a fixed rear stop. No zoom travel exists.
 
 Assignee review: all three Kinoptiks use the same canonical Les Appareils de Precision Kinoptik; all three Nikons use Nikon Corporation. The corpus contains no additional spelling duplicate to consolidate. The older Nippon Kogaku K.K. is a historical legal name linked to Nikon, not a spelling alias.
+
+## 2026-12-31 — Production drawing comparison
+
+JP H06-235857 A Example 2, Fig. 3 at infinity. Nikon’s Tale 94 Fig. 2 shows a tall front meniscus, recessed biconcave middle element, nearly equal-height rear element and external rear stop. Nikon explicitly describes edge contact and equal absolute radii on the last element. The model has ±18.69336 mm there. At the smaller of each adjacent pair of clear radii the model still leaves 0.034 mm (4.26 mm height) and 0.110 mm (4.05 mm height) of air. The mechanical contacts and bevels lie beyond these modeled openings. Retain positive clearances and the inferred stop split. The production drawing does not specify actual bevel depths.
+
+[Section 1](https://imaging.nikon.com/imaging/information/story/0094/index.html) [Section 2](https://imaging.nikon.com/imaging/information/story/0094/img/pic_04.jpg)

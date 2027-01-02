@@ -86,3 +86,11 @@ CN 211955966 U Table 9 (PDF p. 17) prints F4/F = 2.68 for Example 1. The printed
 1.51 and shows the same conflict. Against the change, 1.50 moves the focal length from 49.07 to 49.87 mm (stated 49) and
 the infinity offset from +0.989 to +1.522 mm, so the stated focal length does not support it. The value is kept and
 queued in Section G of `agent_docs/sd-audit-queue.md`.
+
+## 2027-01-01 — Production specifications and optical evidence
+
+CN 211955966U Example 1 Fig. 1, infinity. Viltrox Taiwan identifies AF 50/1.8 FE, 11/10, 55 mm, 350 g. 光圈葉片數 gives nine circular leaves and f/16. The Air f/2 is a separate design. No clear edge dimensions.
+
+Record 9 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[viltrox.com.tw](https://www.viltrox.com.tw/product/viltrox-%E5%94%AF%E5%8D%93%E4%BB%95-viltrox-50mm-f1-8-fe-e-mount-lnvt5018fe/)

@@ -251,6 +251,7 @@ const LENS_DATA = {
   },
   "gaps": { "11": { "label": "BF", "values": [[36.883733655908784, 44.53373365590878]] } },
   "aperture": {
+    "blades": 6,
     "nominalFNumber": 1.73,
     "fStops": [
       1.73,

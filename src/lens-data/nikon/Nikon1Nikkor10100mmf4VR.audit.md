@@ -40,3 +40,15 @@ is unchanged.
 - `catalog.closeFocusM.marketing` 0.35 m keeps the maker's figure; the focus readout names it beside the close-focus label where the two differ by more than 2 %.
 
 Text sync: analysis: the 0.35 m wide-end figure is marketed metadata; per-station values give the Table 3 close rows.
+
+## 2026-12-31 — Cross-section and rim check
+
+Fig. 18A. S6A–9 span about 35 px / 6.55 mm. S8 carries the shoulder of the compound element. US20200348497A1, page 19. Nikon’s f/4–5.6 section confirms the flat on the rear of L21. Keep the 6.1 mm cap and carry the land to the 8.1 mm substrate edge. The adjacent polymer layer extends to 8.2 mm. The smaller moving pair and rear train show no comparable cut. Sampled MTF and relative illumination were identical at full and half pupil radius.
+
+[Manufacturer section](https://nij.nikon.com/cms/products/nikkor/1mount/1_nikkor_vr_10-100mm_f4-56/img/spec/pic_03.jpg)
+
+## 2026-12-31 - Design aperture at infinity
+
+[US 2020/0348497 A1](https://patents.google.com/patent/US20200348497A1/en), Example 8, Example 8, Table 8 (PDF p. 54).
+
+Changed the infinity apertures from f/4, f/5.6, f/5.6 to f/4.12, f/5.48, f/5.81. The model derives the iris radius from the design speed and preserves the marketed rating. Axial trace at full aperture in station order gives f/4.120 (STO), f/5.480 (STO), f/5.810 (STO).

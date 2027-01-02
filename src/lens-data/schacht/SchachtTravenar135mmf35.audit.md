@@ -46,3 +46,9 @@ Direct local-site review against DE 843305 C p. 4 Fig. 2 confirms the retained 1
 
 Rewrote the subtitle and analysis focus section in plain language; the internal focus-status code no longer appears in
 public text. No optical data, rim or focus value changed.
+
+## 2026-12-31 - Cross-section evidence
+
+DE 843305 Example 2 Fig. 2 infinity. Schacht Travemat plate p. 14 left fourth row. Separate front positive, thick meniscus, smaller opposite hollow, long air gap and remote thin shell agree. The neighboring 135/2.8 has a shorter interval. Schematic does not dimension chamfers.
+
+[cameramanuals.org p. 14](<https://www.cameramanuals.org/flashes_meters/exakta_travemat.pdf#page=14>)

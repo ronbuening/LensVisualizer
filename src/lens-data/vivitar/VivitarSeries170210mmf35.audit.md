@@ -100,3 +100,11 @@ Added an `unresolved` `source.errata` entry, a header disclosure, and a Section 
 - The source tabulates both infinity states. The focal lengths match (70 / 205 mm).
 - The zoom gaps after S5, S10 and S13 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2027-01-01 — Production specifications and optical evidence
+
+JP S51-63635 Table 1 PDF 4 (gazette 266), Fig. 1(b), initial tele arrangement before the near-focus movement arrow. Fig. 2(c) labels 205 mm, while Fig. 1(a) is wide. Ponder & Best September 1974 Section 3 Series 1 p. 3, 210 marking and unextended normal tele arrangement. Front compound and meniscus, long D5, crowded II/III ahead of the master packet, long post-iris bay and isolated negative shell with final positive. D5 and D21 are nearly equal, consistent with 47.555 and 49.846 mm. BFL 40 mm. No calibration of the final concave cut or macro station. JAPB identifies the first version by serial prefix 22 and six straight blades. Rockwell confirms six in the Diaphragm section.
+
+Record 6 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[allphotolenses.com, PDF p. 1](https://allphotolenses.com/public/files/pdfs/f2d48d923d066af952397d02e26d52ca.pdf#page=1) · [japb.net](https://japb.net/gear/gear-review-index/ds_vivitar_70-210f35/) · [kenrockwell.com](https://www.kenrockwell.com/vivitar/70-210mm.htm)

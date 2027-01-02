@@ -248,3 +248,9 @@ The patent names no spectral line for its index and Abbe columns, and the 2026-1
 | Element 9 | 1.883 / 40.8 | S-LAH58 | -0.000003 | -0.035 |
 | Element 10 | 1.883 / 40.8 | S-LAH58 | -0.000003 | -0.035 |
 | Element 11 | 1.55963 / 61.2 | S-BAL50 | -0.000005 | -0.027 |
+
+## 2026-12-31 — Production geometry follow-up
+
+US 4,717,245 Numerical Example 2, Fig. 2 at infinity. Corrected the analysis citation to Canon EF283 for the September 1989 EF 50mm f/1.0L USM. EF295 is the later f/1.8 II. The two shallow entrance menisci and short lands on the opposing central concavities remain patent-derived pending an inspectable production section.
+
+[Production reference](https://global.canon/en/c-museum/product/ef283.html)

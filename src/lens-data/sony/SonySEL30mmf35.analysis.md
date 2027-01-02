@@ -44,7 +44,7 @@ L111 is the front negative meniscus, convex toward the object side, specified by
 
 The surface data show a glass body of nd = 1.61800 and νd = 63.4, matching OHARA S-PHM52. This is a high-index, low-dispersion phosphate crown. Its elevated index lets the front meniscus carry strong negative bending without using an excessively small front radius.
 
-The image-side resin cap has nd = 1.53610 and νd = 41.2. It is thin, only 0.20 mm on axis, and is best treated as a mechanical aspheric carrier rather than as a separate power element. The aspheric departure on surface 3A is the dominant distortion-control surface in the design. Solving the polynomial departure for the patent's |asp1nr| = 0.20 mm gives h = 5.121 mm; at the inferred data-file semi-diameter h = 6.0 mm, the polynomial departure is -0.458 mm.
+The image-side resin cap has nd = 1.53610 and νd = 41.2. It is thin, only 0.20 mm on axis, and is best treated as a mechanical aspheric carrier rather than as a separate power element. The aspheric departure on surface 3A is the dominant distortion-control surface in the design. Solving the polynomial departure for the patent's |asp1nr| = 0.20 mm gives h = 5.121 mm; at the inferred data-file semi-diameter h = 5.3 mm, the polynomial departure is -0.238 mm.
 
 ### L112 - Positive Dense-Flint Collector
 
@@ -76,7 +76,7 @@ L115 is the strongest positive element in the system. It follows the cemented ac
 
 The prior draft treated the glass as unmatched. That was too conservative. The nd/νd pair 1.59201/67.02 is an exact HOYA M-PCD51 catalog match. The M-prefix is significant: this is a precision-molding glass, which is consistent with a small positive element carrying two aspherical surfaces.
 
-At the inferred clear semi-diameter h = 7.7 mm, the front-surface polynomial departure on 10A is -0.0347 mm and the rear-surface polynomial departure on 11A is +0.3617 mm. The rear surface therefore carries a stronger high-order correction than a casual reading at smaller semi-diameters would suggest.
+At the inferred clear semi-diameter h = 6 mm, the front-surface polynomial departure on 10A is -0.0469 mm and the rear-surface polynomial departure on 11A is +0.0978 mm. The rear surface therefore carries a stronger high-order correction than a casual reading at smaller semi-diameters would suggest.
 
 ### L121 - Single Moving Negative Hybrid Focus Element
 
@@ -86,7 +86,7 @@ L121 is the complete G12 focus group. It is a biconcave negative lens with a thi
 
 The glass body is low-dispersion fluorine crown. It is not the production lens's advertised ED element; that role belongs to L114. Its high νd is still useful because this element moves substantially through focus. A high-dispersion focus element would vary chromatic balance more strongly with conjugate distance.
 
-Surface 14A, the rear resin-air surface, is the focus-group asphere. At the inferred semi-diameter h = 7.5 mm, its polynomial departure is -0.312 mm. This is large enough to matter for off-axis aberration stability at macro distances.
+Surface 14A, the rear resin-air surface, is the focus-group asphere. At the inferred semi-diameter h = 6.3 mm, its polynomial departure is -0.141 mm. This is large enough to matter for off-axis aberration stability at macro distances.
 
 ### L131 - Fixed Rear Positive Relay Element
 

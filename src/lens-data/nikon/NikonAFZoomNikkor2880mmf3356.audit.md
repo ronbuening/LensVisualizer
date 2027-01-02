@@ -32,3 +32,9 @@ Patent: US 5,485,314, Fourth Embodiment / Table 4
 - The source tabulates all three infinity states. The focal lengths match (28.8 / 50 / 77.6 mm).
 - The zoom gaps after S5, S13 and S14 match the print at every station.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2026-12-31 - Design aperture at infinity
+
+[US 5,485,314](https://patents.google.com/patent/US5485314A/en), Embodiment 4, Table 4 (PDF pp. 11–12 and 16).
+
+Changed the infinity apertures from f/3.3, f/4.5, f/5.6 to f/3.4, f/4.5, f/5.8. Table 4 gives only the endpoints. The retained middle f/4.5 remains an estimate. Axial trace at full aperture in station order gives f/3.400 (STO), f/4.500 (STO), f/5.800 (STO).

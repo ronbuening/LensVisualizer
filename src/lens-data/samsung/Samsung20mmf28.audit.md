@@ -51,3 +51,9 @@ identifies Samsung's production supplier.
 - The later-added K-VC80-M catalog curve is the unique compatible coefficient-backed entry for this coordinate, so
   L6 is now recorded as an optical equivalent with Samsung's production supplier unspecified.
 - This supersedes the 2026-08-04 unresolved disposition. No patent constant, asphere, or geometry value changed.
+
+## 2026-12-31 - Production reference check
+
+US 2012/0056976, Embodiment 1, Fig. 1 at infinity. The first rear curve ends in a short land. A trial carrying S2 from its 5.85 mm clear cap to the 7.8 mm front rim violates the S2–3 air-gap check. At 6 mm shared height it consumes 3.446 mm of the 3.820 mm space against the 3.438 mm allowance. Keep both openings and the clearance rule. The handling sheet shows barrel and mounting views only. An independent optical section is still needed.
+
+[Source](https://www.bhphotovideo.com/lit_files/93339.pdf#page=2)

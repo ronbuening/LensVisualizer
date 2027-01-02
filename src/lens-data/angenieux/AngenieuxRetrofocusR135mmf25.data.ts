@@ -177,7 +177,7 @@ const LENS_DATA = {
       "Infinity focus only. GB 673,358 A gives one fixed infinity prescription and no moving-group or object-distance table, so focus travel is not modeled. The 0.914 m close-focus figure is representative product information for an Exakta production lens only.",
   },
 
-  aperture: { nominalFNumber: 2.5, fStops: [2.5, 2.8, 3.5, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { blades: 12, nominalFNumber: 2.5, fStops: [2.5, 2.8, 3.5, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
   projection: { kind: "rectilinear", fullFieldDeg: 65, maxTraceFieldDeg: 32.5 },
 

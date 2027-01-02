@@ -55,3 +55,12 @@ remain unmatched across seven elements. The patent gives no supplier identities 
 and no compatible coefficient-backed catalog entry was established. No generic glass or polymer identity is assigned.
 The display name already identifies the Samsung 4.3mm f/1.5 and Galaxy S9 association; the subtitle preserves
 its inferred, unconfirmed status. Image-circle floor screening lacks a supported image-format entry.
+
+## 2026-12-31 — Wide iris and effective radii
+
+For [US 2021/0149156 A1](https://patents.google.com/patent/US20210149156A1/en), Fig. 1 and
+Tables 1–4, the f/1.5 infinity beam needs a 1.43781 mm launch radius. With clipping disabled,
+the marginal ray reaches 1A, 2A and 3A at 1.4378, 1.4387 and 1.3455 mm and 5A and 6A at
+1.2473 and 1.1972 mm. All five exceed the corresponding modeled openings. Enlarging 3A alone
+would leave both front faces and the third lens clipping. The drawing does not establish larger
+clear apertures or fix the axial distance to VST. Keep the existing effective-radius allowances.

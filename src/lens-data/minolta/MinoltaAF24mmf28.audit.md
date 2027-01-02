@@ -155,3 +155,9 @@ L1's printed 1.71060/43.25 has no exact catalog row. HOYA LAFL4 (1.71270/43.30) 
 ## 2026-12-24 — L4 glass label
 
 Printed pair 1.77551 / 37.9. L4 had no catalog row and was traced from νd; it now takes the curve of the discontinued SCHOTT LAF13 (1.77551 / 37.84; Δnd 0.0000, Δνd −0.06). The trace keeps the printed nd; only the dispersion curve changes. On axis at infinity no line moves by more than 0.001 mm. The patent prints d-line curves only, so there is no colour check.
+
+## 2026-12-31 — Production geometry follow-up
+
+US 4,759,619 Embodiment 2, Table 2, Fig. 4 at infinity. The AF 24/2.8 mechanical section shows the broad thin first element over the deep second shell, then a smaller negative, a thick nearly flat-backed positive, diaphragm and narrow four-element tail. The stepped seat around the fourth element is mechanical evidence only. Keep the patent rear movement.
+
+[Production reference](https://minolta.eazypix.de/AF/24_2,8_cross.jpg)

@@ -117,3 +117,8 @@ With the corrected d16, traced from the finite object at close focus and without
 Neither plane gives one height. At Y = 21.6 mm the infinity curve runs along the axis line, and at close focus the color
 curves end between 0.56 and 0.61, so those ends read to about ±0.05 (±1 mm at the stop). Keep both stops
 omitted. A dimensioned rear filter section or a cleaner scan of Fig. 2(d) would settle it.
+
+## 2026-12-31 — Production section
+
+[Nikon, Nikkor Lenses, printed pp. 22–23](https://docs.ampnuts.ru/eevblog.docs/Nikon/lenses%20nikkor.pdf#page=12).
+US 5,745,306 A, Example 1, Fig. 1, infinity. The AF-S 300/2.8D II section shows two large ED lenses and a separated ED component. The model targets the 1996 first version. The drawing does not resolve that variant.

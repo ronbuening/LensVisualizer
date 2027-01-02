@@ -53,3 +53,11 @@ Worst loss against lands open: full loss of the outer fields before, 1.1 points 
 - The zoom gaps after S6, S9 and S12 match the print at every station.
 - The gap after S21 is the file's calculated image distance, not a transcribed row.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
+
+## 2027-01-01 — Production specifications and optical evidence
+
+US 3975089 Table I Fig. 1 wide and tele infinity. Vivitar service manual 3746050A (6/79), p. 1. First shell, thick positive and stepped meniscus, smaller compound with deeply cut back opposing another smaller compound, singlet and doublet before iris, then positive and isolated rear negative meniscus agree. D6 exceeds wide and D9/D12 exceed tele, consistent with an intermediate view. No explicit zoom or focus calibration or authority for changing the L5 land. JAPB records six straight blades and AllPhotoLenses agrees on the count.
+
+Record 6 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[allphotolenses.com, PDF p. 7](https://allphotolenses.com/public/files/pdfs/e4c891cf5f6d2a0e55c84cbfd3ba29c0.pdf#page=7) · [japb.net](https://japb.net/gear/gear-review-index/ds_vivitar_35-85f28/) · [allphotolenses.com](https://allphotolenses.com/lenses/item/c_669.html)

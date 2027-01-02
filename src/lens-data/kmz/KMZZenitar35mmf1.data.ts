@@ -349,7 +349,8 @@ const lens = {
       11,
       16
     ],
-    "maxFNumber": 16
+    "maxFNumber": 16,
+    "blades": 10
   },
 
   "groups": [

@@ -1,0 +1,1 @@
+Added share links to the lens builder: one link carries a whole lens and opens it as a preview that others can copy and edit

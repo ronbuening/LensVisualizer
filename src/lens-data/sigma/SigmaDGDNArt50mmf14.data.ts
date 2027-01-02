@@ -11,10 +11,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  Focus: single-element inner focus (GR1, L8 moves).               ║
  * ║                                                                    ║
  * ║  NOTE ON SEMI-DIAMETERS:                                           ║
- * ║    Estimated from combined marginal + chief ray trace at 60%       ║
- * ║    field with ~8% mechanical clearance. Cross-gap sag and sd/|R|   ║
- * ║    constraints applied. Front elements constrained by 72 mm        ║
- * ║    filter thread.                                                  ║
+ * ║    Outer heights estimated from JP2023183894A Fig. 1 and         ║
+ * ║    Sigma's production section. S4/5 and S24/25 retain their        ║
+ * ║    clear radii with flat lands. S16A has a rear shoulder.          ║
  * ║                                                                    ║
  * ║  NOTE ON CLOSE FOCUS:                                              ║
  * ║    Patent documents infinity and 1.0 m only. Close-focus gaps      ║
@@ -244,19 +243,19 @@ const LENS_DATA = {
   /* (moved from asph) ── Aspherical coefficients ── */
   surfaces: [
     // ── GF1: Negative front subgroup (L1, L2, L3) ──
-    { label: "1", R: 75.1052, d: 8.0761, sd: 29.0, medium: 1 },
-    { label: "2", R: -663.2678, d: 3.2104, sd: 26.5 },
-    { label: "3", R: -221.0442, d: 1.3, sd: 21.5, medium: 2 },
-    { label: "4", R: 28.0267, d: 12.2601, sd: 18.3 },
-    { label: "5", R: -43.0741, d: 1.2859, sd: 18.3, medium: 3 },
-    { label: "6", R: 150.887, d: 1.0283, sd: 19.5 },
+    { label: "1", R: 75.1052, d: 8.0761, sd: 30.3, medium: 1 },
+    { label: "2", R: -663.2678, d: 3.2104, sd: 30.3 },
+    { label: "3", R: -221.0442, d: 1.3, sd: 25.9, medium: 2 },
+    { label: "4", R: 28.0267, d: 12.2601, sd: 18.3, rimExtensionSd: 25.9 },
+    { label: "5", R: -43.0741, d: 1.2859, sd: 18.3, rimExtensionSd: 20.4, medium: 3 },
+    { label: "6", R: 150.887, d: 1.0283, sd: 20.4 },
 
     // ── GF2: Positive rear subgroup (L4 asph, L5+L6 cemented, L7) ──
     {
       label: "7A",
       R: 89.29,
       d: 7.4823,
-      sd: 22.0,
+      sd: 20.6,
       medium: 4,
       asphere: {
         K: -2.0205,
@@ -275,7 +274,7 @@ const LENS_DATA = {
       label: "8A",
       R: -55.1739,
       d: 0.5621,
-      sd: 22.5,
+      sd: 20.6,
       asphere: {
         K: 0.3182,
         A4: 1.1423e-6,
@@ -289,11 +288,11 @@ const LENS_DATA = {
         A20: 0,
       },
     },
-    { label: "9", R: 76.095, d: 10.974, sd: 22.2, medium: 5 },
-    { label: "10", R: -36.3741, d: 1.2, sd: 20.5, medium: 6 },
-    { label: "11", R: -419.5413, d: 0.15, sd: 20.5 },
-    { label: "12", R: 249.5104, d: 5.3632, sd: 20.5, medium: 7 },
-    { label: "13", R: -67.6164, d: 2.3076, sd: 19.5 },
+    { label: "9", R: 76.095, d: 10.974, sd: 21.1, medium: 5 },
+    { label: "10", R: -36.3741, d: 1.2, sd: 21.1, medium: 6 },
+    { label: "11", R: -419.5413, d: 0.15, sd: 21.1 },
+    { label: "12", R: 249.5104, d: 5.3632, sd: 21.1, medium: 7 },
+    { label: "13", R: -67.6164, d: 2.3076, sd: 21.1 },
 
     // ── Aperture stop ──
     { label: "STO", R: "flat" },
@@ -303,7 +302,7 @@ const LENS_DATA = {
       label: "15A",
       R: 89.357,
       d: 1.8779,
-      sd: 17.0,
+      sd: 17.8,
       medium: 8,
       asphere: {
         K: 0,
@@ -321,27 +320,28 @@ const LENS_DATA = {
     {
       label: "16A",
       R: 26.4444,
-      sd: 17.0,
+      sd: 16.0,
+      rimExtensionSd: 17.8,
       asphere: { K: 0, A4: -3.2846e-5, A6: 1.8693e-7, A8: -9.2909e-10, A10: 2.5316e-12, A12: -2.7979e-15, A14: 0 },
     },
 
     // ── GR2F: Positive relay (L9+L10 cemented, L11) ──
-    { label: "17", R: 143.6922, d: 10.0848, sd: 17.3, medium: 9 },
-    { label: "18", R: -21.2474, d: 0.9, sd: 17.3, medium: 10 },
-    { label: "19", R: -220.4492, d: 0.15, sd: 17.3 },
-    { label: "20", R: 78.1343, d: 5.6421, sd: 19.2, medium: 11 },
-    { label: "21", R: -59.5828, d: 0.15, sd: 19.2 },
+    { label: "17", R: 143.6922, d: 10.0848, sd: 15.8, medium: 9 },
+    { label: "18", R: -21.2474, d: 0.9, sd: 15.8, medium: 10 },
+    { label: "19", R: -220.4492, d: 0.15, sd: 15.8 },
+    { label: "20", R: 78.1343, d: 5.6421, sd: 16.5, medium: 11 },
+    { label: "21", R: -59.5828, d: 0.15, sd: 16.5 },
 
     // ── GR2R: Negative field flattener (L12+L13 cemented, L14 asph) ──
-    { label: "22", R: 202.6288, d: 3.5861, sd: 17.0, medium: 12 },
-    { label: "23", R: -80.8939, d: 1.0025, sd: 15.5, medium: 13 },
-    { label: "24", R: 32.3684, d: 6.7925, sd: 14.0 },
-    { label: "25", R: -35.5202, d: 2.1, sd: 14.0, medium: 14 },
+    { label: "22", R: 202.6288, d: 3.5861, sd: 16.3, medium: 12 },
+    { label: "23", R: -80.8939, d: 1.0025, sd: 16.3, medium: 13 },
+    { label: "24", R: 32.3684, d: 6.7925, sd: 14.0, rimExtensionSd: 16.3 },
+    { label: "25", R: -35.5202, d: 2.1, sd: 14.0, rimExtensionSd: 16.7, medium: 14 },
     {
       label: "26A",
       R: -68.5557,
       d: 19.3272,
-      sd: 14.5,
+      sd: 16.7,
       asphere: {
         K: 0,
         A4: 1.0284e-5,

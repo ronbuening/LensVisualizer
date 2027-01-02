@@ -114,3 +114,9 @@ at those heights; r₃ and r₉ are drawn flatter, so only the rim heights and t
 - Source conflict: claim 4 prints d₁ = 0.104 against the description table's 0.105 (file follows the table).
 - Production details in the analysis (June 1952 launch, unit counts, 20 blades, 58 mm filter, 730 g, 62.5 × 82.8 mm)
   are not in the patent and were not re-verified here.
+
+## 2026-12-31 — Production geometry follow-up
+
+US 2,645,973 Illustrative Embodiment 1, Fig. 1 at infinity. Canon publication 327B (September 1958), p. 23 predates the March 1960 II. Its 730 g lens has a deep front triplet with two seams and a cut at the stop, a lower rear doublet and a thin, similarly low terminal positive. These agree with the modeled section. The drawing does not fix the clear radius through the cut.
+
+[Production reference](https://global.canon/en/c-museum/product/s23.html) · [Canon 327B, p. 23](https://www.pacificrimcamera.com/rl/00331/00331.pdf#page=23) · [Version II](https://global.canon/en/c-museum/product/s53.html)

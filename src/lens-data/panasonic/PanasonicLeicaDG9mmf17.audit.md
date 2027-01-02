@@ -106,3 +106,19 @@ Patent: US 2023/0367186 A1.
 | 0 / 1 | `focus.conjugates` | No declaration | 129.0009 mm, `first-surface` | PDF p. 24; US 2023/0367186 A1, First Example of Numerical Values, Table 1C, Close-object column: d0 129.0009. d19=1.6129 mm, d23=4.6917 mm. |
 
 - State 0/1: paraxial image offset -0.00026749693059 mm (-0.0726759531922 diffraction depths); alternate reference +0.623520912505 mm (+165.10792101 depths). Verdict: `consistent`; reference discriminated: true. Reference evidence: Table 1A (PDF p. 23): "object surface" has d="Variable" immediately before surface 1; paragraph 0256: "the length is expressed in millimeters (mm)" and "d indicates the surface interval".
+
+## 2026-12-31 — Axial beam and section review
+
+[US 2023/0367186 A1](https://patents.google.com/patent/US20230367186A1/en), Numerical Example 1, Fig. 1A, PDF p. 2, infinity. Registration at an 870 px page length gives about 4.31 px/mm. Allow 1–2 px for the ink and registration. The drawing constrains shape. The estimated clear radii come from the on-axis design ray rounded up to 0.1 mm, keeping square pairs level.
+
+The rear doublet and asphere stand well above the former S12–S17 outlines. Their combined footprint requires a maximum increase of 22.4% at S16A. The larger trial stays inside the drawn blank there. The two front menisci also show flat shoulders behind the curved openings. The model extends S2 from 10.1 to 14.2 mm and S4A from 8.0 to 9.5 mm without opening those faces. The retained caps end slightly short of the drawn curves, so these flats approximate the shoulder positions.
+
+Changed radii in mm — S12 5.6 → 6.5, S13 5.6 → 6.5, S14 5.8 → 6.9, S15A 6.0 → 7.1, S16A 5.8 → 7.1, S17 5.5 → 5.9, S18 5.5 → 5.9. S14 limited the model to f/2.07. The iris now limits it to f/1.77.
+
+Canonical, rim and aperture checks passed. No rendered trim at sampled positions. Image-circle coverage was at least 99% at every tested station. At the initial position, wide open at 52.31°, the old model gave 11.0% transmitted pupil and 0.385/0.604 MTF. The revision gives 11.2% transmitted pupil and 0.385/0.595 MTF. MTF is photopic diffraction at 30 lp/mm, sagittal/tangential at the design plane.
+
+## 2026-12-31 - Production section comparison
+
+US 2023/0367186 A1, Numerical Example 1, Fig. 1A at infinity. [Manufacturer section](https://shop.panasonic.com/products/g-series-9mm-f1-7-asph-leica-lens).
+
+Panasonic Leica 9 mm shows two deep menisci followed by a smaller crescent, stepped positive core and low middle single. The thick bonded pair after the opening, separated positive and thin trailing cells agree. Preserve the patent-based physical rim extensions. Retain the modeled clear apertures. The schematic does not resolve additional bevels or lands.

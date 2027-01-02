@@ -35,3 +35,13 @@ Existing display name retained; product correlation remains qualified in the ana
 Rechecked the local-site SVG against the exact patent figure cited above, including optical rims, element order, labels and glass colors. Retained the reviewed SDs: the optical silhouette is consistent within drawing/measurement uncertainty, excluding bevels, leaders and mechanical extensions. All elements are spherical; there is no source evidence for ED or anomalous-dispersion tags. The focus control is disabled and no focal-length zoom slider is present. This fixed prescription supplies no focus/zoom endpoints whose direction could be reversed. User-facing focus text now states the modeling limit in plain language.
 
 Retained the source-title-sheet assignee Jos. Schneider & Co., Optotechnische Gesellschaft rather than merging a distinct historical legal style into Optische Werke. A sourced Schneider-Kreuznach corporate-family link consolidates their lineage in the assignee catalog.
+
+## 2026-12-31 — Five-element Xenar
+
+[Schneider, p. 15](https://www.cameramanuals.org/booklets/schneider_lenses_1937.pdf#page=12)
+shows the f/2.8 section above a barrel engraved **F = 5 cm**. The heading also lists 7.5 cm.
+Compare the sole DE 753329 C section at infinity. The broad first positive with almost flat
+rear, separate meniscus and shorter negative precede a larger gap and cemented positive
+combination. The last seam bows toward the object. This supports the five-element 5 cm
+layout. The drawing does not resolve the two bevels on the third element closely enough to
+move its clear edge, nor does it establish the prescription of the other focal length.

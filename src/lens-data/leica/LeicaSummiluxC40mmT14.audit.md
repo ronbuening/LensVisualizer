@@ -55,3 +55,11 @@ The only edit is a header line.
   - The source's finite 1,000,010 mm "infinity" accounts for only 0.0015 mm.
 
 Follow-ups: none.
+
+## 2027-01-01 — Production specifications and optical evidence
+
+US 8508864 B2 Example 2 Fig. 13a first station. B&H 11 404 F and Leica Store Miami both give eleven blades for 40 mm. The blank field at Duclos cannot be filled by assuming the shorter 18 mm count. No moving-cell diagram established.
+
+Record 11 diaphragm blades. The design opening, surface geometry and traced wide-open aperture are unchanged.
+
+[bhphotovideo.com](https://www.bhphotovideo.com/c/product/1233344-REG/leica_11_404_f_summilux_c_40mm_lens_feet.html/overview) · [leicastoremiami.com](https://leicastoremiami.com/collections/best-selling-products/products/leica-summilux-c-40mm-t1-4-pl-mount-markings-in-feet)

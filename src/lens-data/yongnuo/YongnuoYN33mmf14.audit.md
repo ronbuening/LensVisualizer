@@ -182,3 +182,9 @@ page 7 for Table 2) and Fig. 2 (PDF page 8).
 - Aperture, image-circle, field-coverage and surface-probe audits are unchanged.
 
 Follow-ups: none.
+
+## 2027-01-01 — Production variant evidence
+
+CN 220137479 U sole Fig. 1 infinity. The European distributor’s Z-mount diagram shows a large negative front, a compact central positive pair and a reduced rear cell beyond a wide gap. The tiny reproduction cannot separate the inner triplet surfaces.
+
+[yongnuomall.com](https://www.yongnuomall.com/sys-pd/138.html) · [upload.sunsky-online.com, PDF p. 1](https://upload.sunsky-online.com/res/guide/DCA4833_Manual.pdf#page=1) · [Yongnuo Europe](https://yongnuo.eu/yongnuo-33mm-f-1-4-aps-c-lens/)

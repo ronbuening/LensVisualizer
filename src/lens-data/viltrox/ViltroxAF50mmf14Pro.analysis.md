@@ -189,7 +189,7 @@ The fit varied 23 of the 25 finite radii (each within ±10 % of its printed valu
 
 Clear semi-diameters are estimated from the patent's Figure 1, not measured. The figure draws flat-topped rims. L01–L05 sit near 23 mm and the elements behind the stop between 14 and 17.4 mm. Every rim clears the axial f/1.48 marginal ray, and L04's rim sits on it. The figure draws L01 and the L02–L03 doublet as one square-cut block, with L01 meeting L02 at the rim. S1–S5 therefore share 22.0 mm, about 0.9 mm below the drawn block, which takes a 98 % cross-gap sag allowance; the fitted S2 and S3 would cross at 22.25 mm. S25/S26 share 16.6 mm, where the figure draws them meeting, at 97 % of their gap; the fitted faces would cross near 16.8 mm. The inferred outlines include L07’s rear flat land from its 15.1671 mm clear cap to the 19.5679 mm drawn rim; these are optical outline estimates, not barrel dimensions.
 
-The patent's f/1.47 is a paraxial entrance-pupil value. The model's iris radius of 14.52 mm gives f/1.48 by exact marginal-ray tracing; the catalog keeps the f/1.47 design and f/1.4 marketed labels. Only the wide-open aperture is modelled.
+The patent's f/1.47 is a paraxial entrance-pupil value. The model's iris radius of 14.52 mm gives f/1.48 by exact marginal-ray tracing; the catalog keeps the f/1.47 design and f/1.4 marketed labels. The stop-down range through f/16 and the 11-blade diaphragm come from the [Viltrox production specifications](https://viltrox.com/products/af-50mm-f1-4-fe).
 
 ## Model Scope and Limitations
 
